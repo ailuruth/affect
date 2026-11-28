@@ -383,8 +383,19 @@ class Pool:
         return "model_changed"
 
     # ---------------------------------------------------------------- lifecycle
+    OPERATOR_NOTICES = frozenset({"model_recorded", "model_changed", "model_unknown", "model_unrecorded"})
+
     def _note(self, what: str, **kw) -> None:
-        self.log.append(dict(kw, event=what, t=time.time()))
+        rec = dict(kw, event=what, t=time.time())
+        self.log.append(rec)
+        if what in self.OPERATOR_NOTICES:              # D107: kept where the operator can read them
+            try:
+                path = self.cfg.state_dir / "notices.jsonl"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with open(path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(rec) + "\n")
+            except OSError:
+                pass
 
     def _system(self, i: int | None) -> str:
         return self.instruction if i is None else self.instruction + "\n" + self.lines[i]

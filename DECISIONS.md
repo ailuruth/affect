@@ -601,3 +601,10 @@ To change: set `safety_net` to "ledger_only" or "scaled_rev2" in engine/config/o
 - make ci green: 345 passed, 2 xfailed.
 
 To change: delete `_write_usage` and its call in engine/memory/store.py.
+
+## D107. Model notices persist for the operator; one guard on text reaching Claude (recorded 2026-11-28T16:13:30Z)
+- The pool's model notices (model_recorded, model_changed, model_unknown, model_unrecorded) are now also appended to notices.jsonl in the omega state directory, where the operator can read them. This closes D5 of the pass-19 critique.
+- An AST test checks that `restored_text` (text read back from disk) is called only by the store's transcript reader and the retrieval index. Any new path for stored text to reach Claude fails the test until reviewed. This is a data-flow guard, not a behaviour rule (D104).
+- make ci green: 347 passed, 2 xfailed.
+
+To change: remove OPERATOR_NOTICES from engine/omega/pool.py, or extend the test's known callers after review.

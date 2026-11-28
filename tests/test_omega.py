@@ -582,3 +582,27 @@ def test_model_check_fails_closed(env):
     rs, pool = run(one(env.cfg(base_env={"FAKE_CLAUDE_MODEL": "m-b"}), "Still?"))
     assert rs[0].reply is None and pool.entries[-1].text == his("Still?").text
     assert not spoken and len(env.log("recv")) >= sends
+
+
+# ------------------------------------------------------------- D107: model notices persist for the operator; Rule M guard
+def test_model_notices_persist_for_the_operator(env):
+    env.set({"text": "Hello there. Second."})
+    run(session(env.cfg(base_env={"FAKE_CLAUDE_MODEL": "m-a"}), [(his("Hi."), ())]))
+    run(session(env.cfg(base_env={"FAKE_CLAUDE_MODEL": "m-b"}), [(his("Hi again."), ())]))
+    lines = [json.loads(x) for x in (env.state / "notices.jsonl").read_text().splitlines()]
+    assert [r["event"] for r in lines] == ["model_recorded", "model_changed"]
+    assert lines[1]["was"] == "m-a" and lines[1]["now"] == "m-b"
+
+
+def test_restored_text_has_only_its_known_callers():
+    """Text restored from disk reaches Claude only as raw transcript lines (the store's transcript and the retrieval
+    index's snippets). Any new caller would be a new path for text to reach Claude and must be reviewed."""
+    import ast
+    known = {"engine/memory/store.py", "engine/memory/retrieval_index.py", "engine/state/types.py"}
+    callers = set()
+    for py in (ROOT / "engine").rglob("*.py"):
+        tree = ast.parse(py.read_text(encoding="utf-8"))
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Call) and getattr(n.func, "id", getattr(n.func, "attr", None)) == "restored_text":
+                callers.add(py.relative_to(ROOT).as_posix())
+    assert callers <= known and callers, callers
