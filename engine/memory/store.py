@@ -11,6 +11,9 @@ Layout under the store root (never inside the checkout; tools/ci.py's data guard
   consolidated/                         what replay keeps: learned weights, per-person latches, slot snippet lines
   live.lock / replay.lock               a live session and replay never run together (spec §2.4)
   quarantine/                           files A12 moved out of the store (the operator is told)
+  reports/usage.jsonl                   one line per closed session (date, start, end, minutes) for the operator's
+                                        weekly usage report (Q37 U0, D106). Written here only; nothing in engine/
+                                        reads it (tests/test_usage_report.py); tools/usage_report.py summarises it
 
 The writer's API has no audio or image buffer type: `append` takes only floating-point arrays of a registered
 stream's width (an int16 PCM buffer, a uint8 frame, bytes or a 3-D image are refused before anything is written);
@@ -194,6 +197,7 @@ class SessionWriter:
         self.manifest["t_end"] = float(t_end)
         self._write_manifest()
         self.closed = True
+        self.store._write_usage(self.manifest["session"], self.manifest["t0"], float(t_end))
         self.store._release("live.lock")
 
 
@@ -239,7 +243,20 @@ class SessionReader:
         os.replace(tmp, self.dir / "manifest.json")
 
 
+USAGE_FILE = ("reports", "usage.jsonl")
+
+
 class Store:
+    def _write_usage(self, sid: str, t0: float, t_end: float) -> None:
+        """Append one line to the operator's usage report (Q37 U0, D106). Write-only: no reader exists in engine/."""
+        import time as _time
+        path = self.root.joinpath(*USAGE_FILE)
+        path.parent.mkdir(exist_ok=True)
+        rec = {"date": _time.strftime("%Y-%m-%d", _time.gmtime(t_end)), "session": sid, "t0": float(t0),
+               "t_end": float(t_end), "minutes": round(max(0.0, t_end - t0) / 60.0, 2)}
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec) + "\n")
+
     def __init__(self, root, switches: dict | None = None):
         self.root = Path(root)
         self.switches = switches
@@ -361,6 +378,10 @@ def check_a12(root) -> list:
             ok = parts[0] in ("live.lock", "replay.lock") and size == 0
             if not ok:
                 out.append((r, "unregistered file"))
+            continue
+        if tuple(parts) == USAGE_FILE:
+            if _magic_hit(head):
+                out.append((r, "media magic number"))
             continue
         if parts[0] == "consolidated" and len(parts) == 2:
             if parts[1] not in CONSOLIDATED_FILES:

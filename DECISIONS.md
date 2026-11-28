@@ -594,3 +594,10 @@ To change: the operator answers again; each answer is one switch in engine/confi
 - Not built: per-minute logging of the binding key (`latched_key()` exposes it). Governor update takes about 0.8 ms per 33 channels every third frame (0.27 ms per frame on average, under budget; spikes above 0.5 ms).
 
 To change: set `safety_net` to "ledger_only" or "scaled_rev2" in engine/config/operator.py.
+
+## D106. The weekly usage report is write-only (recorded 2026-11-28T15:57:24Z)
+- Q37 U0 (D104): each closed session appends one line (date, session, start, end, minutes) to the store's reports/usage.jsonl. tools/usage_report.py prints sessions and minutes per ISO week for the operator.
+- Nothing in engine/ reads the file: an AST test checks that no engine module names the file or the tool, and that the store has no reader for it. A12 accepts the file.
+- make ci green: 345 passed, 2 xfailed.
+
+To change: delete `_write_usage` and its call in engine/memory/store.py.
