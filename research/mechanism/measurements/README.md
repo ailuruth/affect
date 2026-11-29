@@ -4,4 +4,4 @@ Measurements of open questions about people that decide between designs whatever
 
 | Spec | Question | Status |
 |---|---|---|
-| [face-foretells-words.md](face-foretells-words.md) | Do a person's own face and head before they speak foretell what they then say, beyond a strong text model, polarity cues and matched distractors? | draft, from candidate 4's M with the corrections of its failures critique §4.4; to be critiqued |
+| [face-foretells-words.md](face-foretells-words.md) | Do a person's own face and head before they speak foretell what they then say, beyond a strong text model, polarity cues and matched distractors? | draft, critiqued ([critique](critique-face-foretells-words.md)): ready after 12 listed fixes (distractor pool infeasible as written; window exceeds required silence; context term cancels; no local text model yet; no positive control; predictions ill-formed); revision next |
