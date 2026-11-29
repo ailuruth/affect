@@ -2,6 +2,26 @@
 
 Newest first.
 
+## Report 2: a second candidate, four independent sketches, and a pattern (2026-11-29T19:37:11Z)
+
+- **What was read since report 1.** A second round of 39 primary sources in three groups (index.md):
+  - **The algebra of event-driven state:** which architectures can tell "bad then good" from "good then bad", and the Krohn–Rhodes decomposition of state machines into counters and switches.
+  - **Measured order effects, holding and resets in human feeling.** Feeling moves with surprise relative to an expectation kept for each partner, and the effect fades within seconds. Switch-and-hold moods are shown only in clinical depression, and nothing measured resets feeling abruptly. A core built on switches would give the agent capacities people have not been shown to have.
+  - **Feelings about another person as one relational object.** It adds structure but no new ability, and copying is its natural default.
+
+  Some classics were unreachable (Kahneman 1993 on peak and end, Mellers 1997, Aronson & Linder 1965, the OCC book); each note says what was read instead.
+- **Four independent sketches.** Four designers worked from different fields and never saw each other's work: operator theory, infant development, neuromodulation, and coupling to Claude. Each judged its own sketch a recombination. Two arrived at the same idea independently: read him by how his face *answers* shared events, in terms that ignore which of his channels moved, so copying his face is impossible on that route.
+- **Candidate 2, character reading, built on that idea.** Two independent critics dropped it:
+  - as written, it read camera noise rather than his face;
+  - facial readings cannot go below zero, so a smile he holds still leaks in, and the "impossible to copy" guarantee fails on real sensors;
+  - in live use, his face shapes the agent's words, and those words shape its face, by a route the safety net cannot see;
+  - two of its uses would reward his reactions to the agent;
+  - every part already exists.
+
+  One small typing idea survives as a possible component.
+- **The pattern** (lesson L15). In both candidates, every route that makes the agent's state depend on *him* turned out to be an existing method, or reopened a route for copying him or for rewarding his reactions. The search now looks for novelty in what the state is and how it learns: a reading round on networks that change their own learning, emotion as the control of one's own learning, and what emerges without labels in learning agents.
+- **Nothing has gone to the Mac yet.** No candidate has survived critique. Two sketches are kept as possible components: the two-fork measurement of what the state does to Claude, and comfort credited to its source.
+
 ## Report 1: first reading round, a first candidate, and why it was dropped (2026-11-29T18:00:18Z)
 
 - **What was read.** 44 primary sources in four groups, one note each (index.md):
