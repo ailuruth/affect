@@ -25,3 +25,8 @@ Not a literature note: a summary, for design, of what the Mac session has measur
 1. Cross-person face coupling at the minute scale is weak and confined to smiles. A core whose capability rests on rich face-to-face coupling has little to work with in these data; most of what links two people here runs through words and turns.
 2. Rare events are rare: a 4-minute stranger conversation holds about 2 laughs and 2–3 "trouble" moments. Any mechanism that must learn person-specific structure from events has a handful of events per conversation (lesson L14).
 3. The speaking face is dominated by articulation; the listening face is the cleaner window on a person's state.
+
+## Correction (2026-11-29, from the critique of measurement spec 2)
+- "Mostly single-session pairs" (used in the sketch briefs and earlier candidate files) is wrong. A Seamless V00 session is one pair doing a median of 9 interactions on different prompts, about 30 minutes together. Naturalistic participants also meet up to 10 different partners across sessions (a partial round-robin), so the Social Relations Model's relationship component (what a pair shares beyond each person's effects) is estimable. Naturalistic interactions average about 208 s.
+- On the test side (splits_v2), 149 of 170 naturalistic interactions are between familiar partners; only about 21 (about 4 people) are between strangers. The improvised test side is mostly 5 repeat actor pairs (194 of 267 interactions).
+- D134: words predict a listener's face change with R² 0.0017 (r about 0.04, about 10 SE on about 56,000 utterances): tiny but real.
