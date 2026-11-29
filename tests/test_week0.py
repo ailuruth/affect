@@ -235,3 +235,16 @@ def test_m1_test_call_switch_is_answered_in_the_repository():
     """Q34 item 1 answered 2026-11-28 (D97): a few week-0 test calls through his login are allowed."""
     assert op.SWITCHES["claude_test_calls_m1"].answered is True
     assert op.require("claude_test_calls_m1")["claude_test_calls_m1"] is True
+
+
+def test_sandbox_probe_counts_only_an_explicit_block():
+    assert sandbox_check.probe_blocked("BLOCKED\n")
+    assert not sandbox_check.probe_blocked("CONNECTED\n")
+    assert not sandbox_check.probe_blocked("")                   # the profile failed to load: a leak, not a pass
+    assert not sandbox_check.probe_blocked("sandbox-exec: error\n")
+
+
+def test_claude_tokens_shortened_window_is_named():
+    v = T.claude_tokens(3768.6, 3200)
+    assert o(v) == "branch" and "3,200" in v.selects
+    assert "shortened until" in T.claude_tokens(4100, 3200).selects

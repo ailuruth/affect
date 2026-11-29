@@ -53,14 +53,20 @@ def scripted_core(seconds: float, fs: float = 30.0) -> None:
 
 
 def asr_loop(kind: str, seconds: float) -> None:
-    """A recogniser kept busy on a looped synthetic noise buffer (no recording)."""
+    """A recogniser fed a looped synthetic noise buffer (no recording) at the rate audio arrives in a session: each
+    10-s buffer is processed, then the worker waits until those 10 s have passed. The first version ran the buffers
+    back to back, about three times the demand of a live session on the operator's Mac (D110). The buffer is at
+    the recogniser's own rate (Kyutai 24 kHz, Whisper 16 kHz)."""
     import numpy as np
     from tools.week0 import asr_common
-    audio = (0.01 * np.random.default_rng(1).standard_normal(16000 * 10)).astype(np.float32)
+    rate = 16000 if kind == "asr_utterance" else 24000
+    audio = (0.01 * np.random.default_rng(1).standard_normal(rate * 10)).astype(np.float32)
     t_end = time.time() + seconds
     rec = asr_common.utterance_recogniser() if kind == "asr_utterance" else asr_common.stream_recogniser()
     while time.time() < t_end:
+        t0 = time.time()
         rec(audio)
+        time.sleep(max(0.0, 10.0 - (time.time() - t0)))
 
 
 def main(argv=None) -> int:

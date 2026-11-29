@@ -1,1 +1,36 @@
-{"files":{},"note":"SHA-256 of every model file, filled at M1 on the Mac (A17)"}
+{
+ "files": {
+  "all_minilm_l6_v2/1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+  "all_minilm_l6_v2/config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+  "all_minilm_l6_v2/config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+  "all_minilm_l6_v2/model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "all_minilm_l6_v2/modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+  "all_minilm_l6_v2/sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+  "all_minilm_l6_v2/special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+  "all_minilm_l6_v2/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+  "all_minilm_l6_v2/tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+  "all_minilm_l6_v2/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+  "face_landmarker/face_landmarker.task": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "kyutai_stt_1b_en_fr/config.json": "5e6aee8007000d844152932184fb7c7112d73cb9a4be562a313b6fa2b89a68f9",
+  "kyutai_stt_1b_en_fr/mimi-pytorch-e351c8d8@125.safetensors": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50",
+  "kyutai_stt_1b_en_fr/model.safetensors": "7c21d5adb06f87aaaff2fa34f16dce91a8fe4f1772820453cf3eb0a5285ed129",
+  "kyutai_stt_1b_en_fr/tokenizer_en_fr_audio_8000.model": "cd87dd5d17169151782ac700280ec057e5d658a9afbe238a048ea5ff318cce69",
+  "mediapipe_tasks_vision_0.10.35/package/README.md": "aadce68d35bfc0dc75fd191bbf9e6285816e907eb43a6301b43bd9a29768f7c5",
+  "mediapipe_tasks_vision_0.10.35/package/package.json": "5c96247445e57a2d087758114b116fed7d46eb401342aee19b1acc56d36fe707",
+  "mediapipe_tasks_vision_0.10.35/package/vision.d.ts": "3825dba564fc06720dc0934b72a22711ac6b7491ae8662e573ac205699ea016b",
+  "mediapipe_tasks_vision_0.10.35/package/vision_bundle.cjs": "7fba4f9807297e229371318df577e96fc9f1b3d93e79075e3798ade2fc790c9e",
+  "mediapipe_tasks_vision_0.10.35/package/vision_bundle.cjs.map": "5e452f1e3892a00f0e1088e59da4a2ae22de349519fc05adad7125653ce50168",
+  "mediapipe_tasks_vision_0.10.35/package/vision_bundle.mjs": "55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe",
+  "mediapipe_tasks_vision_0.10.35/package/vision_bundle.mjs.map": "6dd23c35b608c11952cee3bcfea74cadd24291ba3126abd9f297a146097dda02",
+  "mediapipe_tasks_vision_0.10.35/package/wasm/vision_wasm_internal.js": "e7fd9858e8e8f221d9b96eddc11f8e077f263e0b7bbd79d3cbe882b134274f8c",
+  "mediapipe_tasks_vision_0.10.35/package/wasm/vision_wasm_internal.wasm": "6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc",
+  "mediapipe_tasks_vision_0.10.35/package/wasm/vision_wasm_module_internal.js": "1f1d6215324a1fe62f6742d49a3db911170987ca18ad8c1b75f1a1c82acf2b44",
+  "mediapipe_tasks_vision_0.10.35/package/wasm/vision_wasm_module_internal.wasm": "617b8e0248dbd27e9d7ece4218004eae4cefb499196d1bb4fa0e3fef21708756",
+  "mediapipe_tasks_vision_0.10.35/package/wasm/vision_wasm_nosimd_internal.js": "438d1fe8ff7f4d946025bc211c291543c037d8a3785ed4eee60f1f521b236296",
+  "mediapipe_tasks_vision_0.10.35/package/wasm/vision_wasm_nosimd_internal.wasm": "8a3092d34c79d3f57e6ba8592105e8a90f6b07c27891ffecd14cca428bfd3e31",
+  "whisper_small/config.json": "e8f58e638208af66d5d5d67801259dc7a12d199e971967a9f9d33a8e3635668e",
+  "whisper_small/weights.npz": "55b6674c9b339702d486e2b1573839a66f8ec8f821ed2886993ef717a86b09f5"
+ },
+ "note": "SHA-256 of every model file, written by tools/week0/download_models.py (A17)",
+ "root": "$AFFECT_MODELS_DIR"
+}

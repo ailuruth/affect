@@ -49,7 +49,9 @@ SWITCHES = {
     "account_training_use_checked": Switch("the operator checks his account setting himself (answer of 2026-11-28)",
                                            "Q34 item 7", True, "Claude route off"),
     "overage_confirmed_off": Switch(True, "Q34 item 8", True, "Claude route off"),
-    "context_tokens_max": Switch(4000, "Q34 item 9", True, "Claude route off"),
+    # M1 branch (D110): at the 4,000-token window the CLI counted 4,793 tokens per call (p90), over the 4,500 line;
+    # at 3,200 it counted 3,769, under the branch's 4,000. The CLI adds about 800 tokens of its own to every call.
+    "context_tokens_max": Switch(3200, "Q34 item 9; M1 tokens branch (D110)", True, "Claude route off"),
     # SHA-256 of engine/omega/instruction.txt and the three fork lines, as he read and approved them (spec §6 M6 Ask;
     # engine/omega/lines.py `text_digest`). Any change to that text needs his approval again.
     # Q36 answered A (2026-11-28): the text is kept as it is, with no situation-specific bans.

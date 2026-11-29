@@ -1,10 +1,16 @@
 ;; Deny-network profile for the engine processes (spec §7.5, A16). Everything else as the user may; network only to
 ;; loopback and unix sockets. Started with: sandbox-exec -f engine/config/sandbox.sb <command>
-;; Checked at M1 by tools/week0/sandbox_check.py (written without a Mac: confirm the syntax there).
+;; Checked on the operator's Mac at M1 (2026-11-29, D110). The first version allowed `network*` with the filter
+;; `(local ip "localhost:*")`, and on macOS that filter matches every outbound connection: a sandboxed process
+;; reached huggingface.co. Loopback is now allowed only as a bind or inbound connection on a local localhost address,
+;; or an outbound connection to a remote localhost address. The system resolver's socket is denied so that no DNS
+;; query leaves the Mac; "localhost" still resolves (from /etc/hosts).
 (version 1)
 (allow default)
 (deny network*)
-(allow network* (local ip "localhost:*"))
-(allow network* (remote ip "localhost:*"))
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
 (allow network* (local unix-socket))
 (allow network* (remote unix-socket))
+(deny network-outbound (remote unix-socket (path-literal "/private/var/run/mDNSResponder")))

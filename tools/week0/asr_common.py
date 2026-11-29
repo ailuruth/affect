@@ -120,26 +120,51 @@ def stream_recogniser():
     model.load_weights(str(weights), strict=True)
     text_tok = spm.SentencePieceProcessor(str(root / cfg["tokenizer_name"]))
     other = lm_config.other_codebooks
-    mimi = rustymimi.Tokenizer(str(root / cfg["mimi_name"]), num_codebooks=max(lm_config.generated_codebooks, other))
+    n_cb = max(lm_config.generated_codebooks, other)
     model.warmup()
+    blocking = rustymimi.Tokenizer(str(root / cfg["mimi_name"]), num_codebooks=n_cb)
+    probe = np.zeros((1, 1, 1920), dtype=np.float32)
+    enc_s = []
+    for _ in range(12):
+        t0 = time.perf_counter()
+        blocking.encode_step(probe)
+        enc_s.append(time.perf_counter() - t0)
+    del blocking
 
     def run(audio):
+        """The live arrangement of Kyutai's microphone script (delayed-streams-modeling stt_from_mic_mlx.py): the
+        Mimi encoder (rustymimi.StreamTokenizer, on the CPU in its own thread) works ahead of the language model's
+        per-frame step (MLX, GPU), so the two overlap. All frames are queued at once; `last_compute[i]` is the time
+        between frame i-1's and frame i's model step completing (the pipeline's service time per frame, the input of
+        measure.realtime_finish), and `encode_lead_s` is the encoder's own time for one frame, which every word waits
+        for before its first model step (added to each delivery time by the caller). The first adapter ran the
+        blocking encoder and the model step one after the other: 23 + 21 ms per 80-ms frame on the operator's Mac."""
         steps = len(audio) // 1920
         gen = models.LmGen(model=model, max_steps=steps + 1, text_sampler=utils.Sampler(top_k=25, temp=0),
                            audio_sampler=utils.Sampler(top_k=250, temp=0.8), check=False)
-        pcm = np.asarray(audio, dtype=np.float32)[None, :]
-        out, compute = [], []
+        pcm = np.asarray(audio, dtype=np.float32)
+        enc = rustymimi.StreamTokenizer(str(root / cfg["mimi_name"]), num_codebooks=n_cb)
+        last = time.perf_counter()
         for i in range(steps):
-            t0 = time.perf_counter()
-            block = pcm[:, i * 1920:(i + 1) * 1920][None, :, :]
-            toks = mx.array(mimi.encode_step(block)).transpose(0, 2, 1)[:, :, :other]
-            tok = gen.step(toks[0])[0].item()
-            compute.append(time.perf_counter() - t0)
+            enc.encode(pcm[i * 1920:(i + 1) * 1920])
+        out, compute, i = [], [], 0
+        while i < steps:
+            data = enc.get_encoded()
+            if data is None:
+                time.sleep(0.0005)
+                continue
+            toks = mx.array(np.asarray(data, dtype=np.int32)).transpose(1, 0)[:, :other]
+            tok = gen.step(toks)[0].item()
+            now = time.perf_counter()
+            compute.append(now - last)
+            last = now
             if tok not in (0, 3):
                 out.append((i, compute[-1], text_tok.id_to_piece(tok)))
+            i += 1
         run.last_compute = compute
         return out
     run.last_compute = []
+    run.encode_lead_s = float(np.median(enc_s))
     return run
 
 

@@ -626,3 +626,22 @@ To change: set `own_display_mask` back to True in engine/config/operator.py.
 - **New: tools/week0/text_probe.py**, the Q36 text check: 60 published or scripted prompts through the engine's own prompt builder, flags and pinned model. It writes the replies locally and scores nothing.
 
 To change: set `claude_model` in engine/config/operator.py to another exact id; the adapter fixes are code changes (revert the files named above).
+
+## D110. M1, second pass: the extras installed, the deny-network profile fixed, four more adapters fixed, the token branch applied (recorded 2026-11-29T14:45:00Z)
+- **Engine and mac extras installed** (torch 2.15 with MPS, mlx 0.26.5 on the GPU, moshi-mlx 0.3.0, mlx-whisper, pyworld 0.3.5, sentence-transformers 5.7). Two pins in pyproject.toml:
+  - `sentencepiece==0.2.1` as a uv override. moshi-mlx pins 0.2.0, which has no Python 3.13 wheel, and its source build needs cmake. 0.2.1 is the bug-fix release that added the 3.13 wheels.
+  - `setuptools<81` in the engine extra. pyworld 0.3.5 imports `pkg_resources`, which setuptools 81 removed. pyworld 0.3.6 has neither a source release nor macOS wheels.
+- **The four M1 models are downloaded and hashed** (models.lock, 30 files; 2.8 GB in ~/affect-models). 1.14 GB remains above the 10 % floor.
+- **The deny-network profile did not deny the network.** `(allow network* (local ip "localhost:*"))` matches every outbound connection on macOS: a sandboxed process connected to huggingface.co:443. The check would still have passed, because its probe target (1.1.1.1:443) is unreachable from this Mac's network even without the sandbox, and a profile that failed to load counted as "blocked".
+  - The profile now allows only bind and inbound connections on localhost, outbound connections to localhost, and unix sockets. It denies the system resolver's socket, so no DNS query leaves the Mac; "localhost" still resolves.
+  - The check now probes the model hub's own host, requires the same probe to connect without the sandbox (a control), and counts a probe as blocked only when it says so.
+  - A new test (tests/test_sandbox_profile.py, macOS only) covers each of these.
+- **Kyutai adapter:** the Mimi encoder now runs ahead of the model in its own thread (rustymimi.StreamTokenizer, as in Kyutai's microphone script). The first adapter ran the blocking encoder and the model step in turn: 23 + 21 ms per 80-ms frame, RTF 0.56 with no load. Pipelined, it measured RTF 0.31 on locally synthesised speech. The encoder's one-frame lead (21 ms) is added to every delivery time.
+- **Claude latency check:** it now times a warm process (message written after 5 s idle, until the first sentence ends), as the pool's forks are timed in the spec §1.8 budget. Before, the CLI's start-up was included.
+- **Claude token check:** it fills the window by the engine's own token count. The first version sent about 30 % more text than the engine can.
+- **Load session:** the recognisers are paced at the audio clock (the first version ran them about three times faster than a session delivers audio), and `make week0` now starts the load with the models once they are approved and on disk.
+- **Branches selected (week0.md):**
+  - **latency:** warm p90 3.38 s, in the "> 3.0 s: report to the operator (a slower agent)" row. Reported in research/questions.md.
+  - **tokens:** p90 4,793 at the 4,000 window selects "shortened until ≤ 4,000". At 3,200 the p90 was 3,769, so `context_tokens_max` is set to 3,200. The CLI adds about 800 tokens of its own to every call.
+
+To change: `context_tokens_max` in engine/config/operator.py (3,200 now; 4,000 is the INNATE maximum); the pins and adapter fixes are code changes in the files named above.

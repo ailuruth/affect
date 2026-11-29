@@ -288,9 +288,16 @@ def claude_compaction(switch_found: bool, switch_off: bool) -> Verdict:
     return _v("claude_compaction", "branch", "detection only (spec §1.8)", found=False)
 
 
-def claude_tokens(p90_tokens: float) -> Verdict:
+def claude_tokens(p90_tokens: float, window: int = 4000) -> Verdict:
     """Tokens per call (CLI count) at the 4,000-token window: <= 4,500 pass; > 4,500: the window is shortened until
-    <= 4,000."""
+    <= 4,000. A shortened window is measured again with `window` set; it is the branch's window once its count is
+    <= 4,000 (the selects text names the window measured)."""
+    if window < 4000:
+        if p90_tokens <= 4000:
+            return _v("claude_tokens", "branch", f"context window {window:,} tokens (shortened)", tokens=p90_tokens,
+                      window=window)
+        return _v("claude_tokens", "branch", "window shortened until tokens per call <= 4,000", tokens=p90_tokens,
+                  window=window)
     if p90_tokens <= TH["tokens_per_call"]:
         return _v("claude_tokens", "pass", "context window 4,000 tokens", tokens=p90_tokens)
     return _v("claude_tokens", "branch", "window shortened until tokens per call <= 4,000", tokens=p90_tokens)

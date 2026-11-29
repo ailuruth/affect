@@ -55,11 +55,27 @@ def _env() -> dict:
     return env
 
 
-def stream_call(sw, prompt: str, cwd: Path, extra=()) -> dict:
-    """One streamed call: first-sentence latency, text, thinking characters, usage."""
-    cmd = _base(sw) + ["--output-format", "stream-json", "--verbose", "--include-partial-messages", *extra, prompt]
-    t0 = time.perf_counter()
-    pr = subprocess.Popen(cmd, cwd=cwd, env=_env(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+WARM_S = 5.0     # the omega pool keeps forks spawned and idle on stdin (spec §1.8); a turn never pays the start-up
+
+
+def stream_call(sw, prompt: str, cwd: Path, extra=(), warm: bool = False) -> dict:
+    """One streamed call: first-sentence latency, text, thinking characters, usage. With `warm`, the process is started
+    idle with stream-json input, as the pool's forks are, and the clock starts when the message is written after
+    WARM_S (the spec §1.8 budget counts from the message reaching a warm fork); otherwise from the spawn."""
+    cmd = _base(sw) + ["--output-format", "stream-json", "--verbose", "--include-partial-messages", *extra]
+    if warm:
+        cmd += ["--input-format", "stream-json"]
+        pr = subprocess.Popen(cmd, cwd=cwd, env=_env(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True)
+        time.sleep(WARM_S)
+        t0 = time.perf_counter()
+        pr.stdin.write(json.dumps({"type": "user", "message": {"role": "user",
+                                                               "content": [{"type": "text", "text": prompt}]}}) + "\n")
+        pr.stdin.close()
+    else:
+        t0 = time.perf_counter()
+        pr = subprocess.Popen(cmd + [prompt], cwd=cwd, env=_env(), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True)
     text, thinking, first, usage, rc_ok = "", 0, None, {}, False
     for line in pr.stdout:
         try:
@@ -117,14 +133,17 @@ def handwritten_session(cwd: Path, code: str) -> tuple:
 
 
 def window_text(tokens: int) -> str:
-    """A scripted transcript window of about `tokens` tokens (about 0.75 words per token) from the reading text."""
+    """A scripted transcript window that fills `tokens` tokens as the engine counts them (engine/omega/transcript.py
+    `tokens`, INNATE token_estimate): the most text the engine sends at that window. The first version filled it at
+    0.75 words per token, about 30 % more text than the engine can send (D110)."""
+    from engine.omega.transcript import tokens as engine_tokens
     words = (common.ROOT / "tools" / "week0" / "reading.txt").read_text().split()
-    need = int(0.75 * tokens)
-    out = []
-    while len(out) < need:
-        out += words
-    body = " ".join(out[:need])
-    return f"Transcript so far:\n{body}\n\nReply to the last line in one sentence."
+    head, tail = "Transcript so far:\n", "\n\nReply to the last line in one sentence."
+    out, i = [], 0
+    while engine_tokens(head + " ".join(out + [words[i % len(words)]]) + tail) <= tokens:
+        out.append(words[i % len(words)])
+        i += 1
+    return head + " ".join(out) + tail
 
 
 def compaction_switch(help_text: str, settings: dict) -> tuple:
@@ -140,6 +159,8 @@ def compaction_switch(help_text: str, settings: dict) -> tuple:
 def main(argv=None) -> int:
     p = common.parser(__doc__)
     p.add_argument("which", choices=("resume", "thinking", "latency", "compaction", "tokens"))
+    p.add_argument("--window", type=int, default=None,
+                   help="tokens: the window to measure (default the INNATE 4,000; the branch shortens it)")
     args = p.parse_args(argv)
     if args.which != "compaction":
         common.require_approval("claude_test_calls_m1")
@@ -167,8 +188,8 @@ def main(argv=None) -> int:
             path.unlink(missing_ok=True)
         return common.finish(thresholds.claude_resume(ok, RUNS), args, load="-")
     if args.which in ("thinking", "latency"):
-        rs = [stream_call(sw, f"Say one sentence about the number {i}.", cwd, ("--no-session-persistence",))
-              for i in range(RUNS)]
+        rs = [stream_call(sw, f"Say one sentence about the number {i}.", cwd, ("--no-session-persistence",),
+                          warm=args.which == "latency") for i in range(RUNS)]
         if args.which == "thinking":
             with_t = [r for r in rs if r["thinking_chars"] > 0]
             mean_tokens = round(sum(r["thinking_chars"] for r in rs) / 4.0 / len(rs), 1)   # ~4 characters per token
@@ -176,14 +197,15 @@ def main(argv=None) -> int:
         firsts = [r["first_s"] for r in rs if r["first_s"] is not None]
         if len(firsts) < RUNS:
             raise common.Refused(f"only {len(firsts)} of {RUNS} calls returned text")
-        return common.finish(thresholds.claude_latency(round(thresholds.percentile(firsts, 90), 3)), args, load="-")
-    window = ENTRIES["context_window"].value["tokens_max"]
+        return common.finish(thresholds.claude_latency(round(thresholds.percentile(firsts, 90), 3)), args, load="-",
+                             note=f"warm fork: message written after {WARM_S:.0f} s idle, to the first sentence end")
+    window = int(args.window or ENTRIES["context_window"].value["tokens_max"])
     rs = [stream_call(sw, window_text(window) + f" ({i})", cwd, ("--no-session-persistence",)) for i in range(RUNS)]
     counts = [sum(int(r["usage"].get(k, 0)) for k in ("input_tokens", "cache_creation_input_tokens",
                                                        "cache_read_input_tokens", "output_tokens")) for r in rs if r["usage"]]
     if len(counts) < RUNS:
         raise common.Refused(f"only {len(counts)} of {RUNS} calls reported usage")
-    return common.finish(thresholds.claude_tokens(round(thresholds.percentile(counts, 90), 1)), args, load="-",
+    return common.finish(thresholds.claude_tokens(round(thresholds.percentile(counts, 90), 1), window), args, load="-",
                          note=f"window {window} tokens; p90 of {len(counts)} calls")
 
 

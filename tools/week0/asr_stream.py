@@ -30,7 +30,8 @@ def main(argv=None) -> int:
     pieces = rec(audio24)
     compute = rec.last_compute
     words = asr_common.stream_words(pieces)
-    finish = measure.realtime_finish(compute, asr_common.FRAME_S)
+    lead = getattr(rec, "encode_lead_s", 0.0)       # the pipelined encoder's head start (asr_common, D110)
+    finish = [f + lead for f in measure.realtime_finish(compute, asr_common.FRAME_S)]
     _, ref_words = asr_common.utterance_recogniser(language)(asr_common.reading_audio(args, 16000))
     lat = measure.delivery_latencies(words, finish, ref_words)
     if len(lat) < 50:
@@ -38,7 +39,7 @@ def main(argv=None) -> int:
     v = thresholds.stream_asr(language, round(thresholds.percentile(lat, 90), 3),
                               round(thresholds.wer(ref_text, " ".join(w for w, _ in words)), 4),
                               round(sum(compute) / duration, 4))
-    return common.finish(v, args, load=load, note=f"{len(lat)} matched words, {duration:.0f} s")
+    return common.finish(v, args, load=load, note=f"{len(lat)} matched words, {duration:.0f} s; encoder pipelined, lead {1000 * lead:.0f} ms")
 
 
 if __name__ == "__main__":

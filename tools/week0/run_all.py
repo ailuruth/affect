@@ -25,6 +25,19 @@ AFTER = ("sandbox_check", "claude_checks resume", "claude_checks thinking", "cla
 LOAD_S = 900
 
 
+def load_flags() -> list:
+    """`--with-models` once Q34 items 4, 5 and 10 are answered and the models are on disk: full load includes the two
+    recognisers (spec §6 M1). The first version never passed it, so every timed check ran without them."""
+    from engine.config import operator as op
+    from tools.week0 import asr_common
+    try:
+        op.require("downloads_approved", "conversation_language", "hub_offline_after_download")
+    except op.Unanswered:
+        return []
+    have = all((asr_common.MODELS_DIR / d).is_dir() for d in ("kyutai_stt_1b_en_fr", "whisper_small"))
+    return ["--with-models"] if have else []
+
+
 def _run(step: str) -> int:
     print(f"\n=== {step} ===", flush=True)
     mod, *rest = step.split()
@@ -43,7 +56,8 @@ def main(argv=None) -> int:
     under = pick(UNDER_LOAD)
     want_memory = only is None or "memory" in only
     if under or want_memory:
-        load = subprocess.Popen([sys.executable, "-m", "tools.week0.load_session", "--seconds", str(LOAD_S)], cwd=common.ROOT)
+        load = subprocess.Popen([sys.executable, "-m", "tools.week0.load_session", "--seconds", str(LOAD_S),
+                                 *load_flags()], cwd=common.ROOT)
         mem = None
         try:
             for _ in range(30):

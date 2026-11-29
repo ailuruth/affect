@@ -16,6 +16,7 @@ engine = [
     "torch",
     "sentence-transformers",
     "pyworld",              # needs the Xcode command line tools on macOS
+    "setuptools<81",        # pyworld 0.3.5 imports pkg_resources, removed from setuptools 81 (D110)
     "websockets",
     "claude-agent-sdk",
 ]
@@ -40,3 +41,8 @@ include = ["engine*"]
 testpaths = ["tests"]
 addopts = "-m 'not slow'"
 markers = ["slow: full-length reference regressions (minutes; run with -m slow)"]
+
+[tool.uv]
+# moshi-mlx 0.3.0 pins sentencepiece==0.2 (0.2.0), which has no Python 3.13 wheel; its source build needs cmake.
+# 0.2.1 is the bug-fix release that added the 3.13 wheels (D110).
+override-dependencies = ["sentencepiece==0.2.1"]
