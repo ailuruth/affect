@@ -2,15 +2,17 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Operator note of 2026-11-30: commit author and trailers (recorded 2026-11-29T16:53:05Z; an instruction; replaces the note of 16:52Z)
+## Operator note of 2026-11-30: commit author and trailer, and the history rewrite (recorded 2026-11-29T16:57:50Z; an instruction; replaces the earlier notes of that day)
 
-- **Author:** `ailuruth <65430552+ailuruth@users.noreply.github.com>`, the address on the latest commits authored by ailuruth on main. Never nobel2040ne, and never the gmail address. This repository's git user.name and user.email are set to it (local to this repository).
-- **Trailers:** every commit carries two:
-  - `Co-Authored-By: ailuruth <65430552+ailuruth@users.noreply.github.com>`;
-  - the Claude Co-Authored-By line.
-- **Past commits are not rewritten.** For the record, the commits of this Mac session before this note carry another author:
-  - fa55294, 83abb90, 81bb6ae, 0ed31e5, 6e914da, 6939499 and 696c59d: `nobel2040ne <65430552+ailuruth@users.noreply.github.com>`;
-  - e5d5819: `nobel2040ne` with the no-reply address.
+- **Every commit:** author and committer `ailuruth <65430552+ailuruth@users.noreply.github.com>`, the no-reply address on the commits authored by ailuruth on main. This repository's git user.name and user.email are set to it.
+- **Trailer:** exactly one, the Claude Co-Authored-By line.
+- **History:** main's whole history was rewritten once, at the operator's request, and force-pushed (new head 01b904e).
+  - In all 226 commits, author and committer are now ailuruth with that address.
+  - The extra trailer lines (four ailuruth, two nobel2040ne) are removed.
+  - Contents, dates and the rest of every message are unchanged (checked commit by commit).
+  - No author, committer or message anywhere in main's history now contains nobel2040ne or the gmail address.
+  - Commit ids from before the rewrite, quoted in older notes and in DECISIONS.md, no longer exist on main.
+- No further rewrite of history.
 
 ## Operator note of 2026-11-30: the new-core search moves to its own session (recorded 2026-11-29T16:44:35Z; an instruction)
 
