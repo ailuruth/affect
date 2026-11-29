@@ -81,6 +81,7 @@ class Speech:
                    model=str(Path(model_dir) / "kokoro-v1_0.pth")).eval()
         self.pipe = KPipeline(lang_code=sw["voice"][0], repo_id="hexgrad/Kokoro-82M", model=m)
         self.scale = prosody.voice_scale(self._raw(CALIBRATION_TEXT)[0], FS)
+        self.a9 = []                        # (sentence, violations) of phrases rendered in neutral prosody (A9)
 
     def _raw(self, text: str) -> tuple:
         """Kokoro's audio for one sentence and its tokens [(text, start_s, end_s, phonemes)]."""
@@ -114,6 +115,10 @@ class Speech:
             kinds.append(kind)
             joined = np.concatenate([p for p in pieces if len(p)]) if any(len(p) for p in pieces) else raw
             y, factor = prosody.render(joined, FS, self.scale, t, kind)
+            bad = prosody.check_a9_phrase(y, FS, prosody.render.last)
+            if bad:                         # A9 fail-safe: this phrase in neutral prosody, and say why
+                self.a9.append((sent, bad))
+                y, factor = prosody.render(joined, FS, self.scale, {}, kind)
             # put the pauses back where the commas were, in the re-timed audio
             pos, start = 0, 0
             for k, p in enumerate(pieces):

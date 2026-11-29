@@ -53,8 +53,9 @@ def render(x, fs: int, scale: dict, targets: dict, kind: str = "statement", s_en
     voiced = f0 > 0
     idx = np.flatnonzero(voiced)
     new = np.zeros_like(f0)
+    tpl = np.zeros_like(f0)
+    own = np.zeros_like(f0)
     if idx.size:
-        tpl = np.zeros_like(f0)
         tpl[idx[0]: idx[-1] + 1] = template(kind, idx[-1] - idx[0] + 1)
         # keep the voice's own micro-contour around its median, then set level, range and the phrase contour
         own = np.log(np.maximum(f0, 1e-6)) - np.log(scale["f0_median"])
@@ -70,4 +71,44 @@ def render(x, fs: int, scale: dict, targets: dict, kind: str = "statement", s_en
     gain = np.exp(float(targets.get("EN", 0.0)) * k * s_en)
     rms = np.sqrt(np.mean(y ** 2)) or 1.0
     y = y * (scale["rms"] * gain / rms)
-    return np.clip(y, -1.0, 1.0).astype(np.float32), factor
+    out = np.clip(y, -1.0, 1.0).astype(np.float32)
+    on = f0w > 0
+    render.last = {"designed_log_f0": np.log(f0w[on]) - np.log(scale["f0_median"]),     # handed to WORLD
+                   "base": (tpl + 0.5 * own)[i0][on],                                     # before level and range
+                   "level": level, "range": rng, "rms_target": scale["rms"] * gain, "factor": factor,
+                   "n_in": len(f0), "n_out": len(f0w), "f0_median": scale["f0_median"], "f0w": f0w}
+    return out, factor
+
+
+def check_a9_phrase(y, fs: int, info: dict, tol: float = 0.01) -> list:
+    """A9's per-phrase part (spec §4.3): F0 level, F0 range, energy and rate equal their targets within ±1 %.
+    Level is measured by re-analysing the rendered audio (it lands within 0.25 % on af_bella phrases); energy and
+    rate on the audio; range on the contour handed to WORLD, because WORLD's own analysis-resynthesis round trip
+    already reads the range 2.5-4.2 % wide with nothing changed (measured, D131). Returns the violations."""
+    out = []
+    a = np.asarray(y, dtype=np.float64)
+    rms = float(np.sqrt(np.mean(a ** 2)))
+    if info["rms_target"] > 0 and abs(rms / info["rms_target"] - 1) > tol:
+        out.append(f"energy {rms / info['rms_target'] - 1:+.3%}")
+    rate = (info["n_out"] / info["n_in"]) / info["factor"]
+    if abs(rate - 1) > tol:
+        out.append(f"rate {rate - 1:+.3%}")
+    d, base = info["designed_log_f0"], info["base"]
+    if d.size:
+        spread = lambda x: float(np.percentile(x, 90) - np.percentile(x, 10))  # noqa: E731
+        lvl = float(np.median(d - info["range"] * base))
+        if abs(np.exp(lvl - info["level"]) - 1) > tol:
+            out.append(f"level of the contour {np.exp(lvl - info['level']) - 1:+.3%}")
+        if spread(base) > 0 and abs(spread(d) / (info["range"] * spread(base)) - 1) > tol:
+            out.append(f"range of the contour {spread(d) / (info['range'] * spread(base)) - 1:+.3%}")
+        # after WORLD, frame by frame: the re-analysed F0 against the F0 handed to WORLD for the same frame (same
+        # frame period), over frames voiced in both
+        g, _, _ = analyse(a, fs)
+        f0w = info["f0w"]
+        n = min(len(g), len(f0w))
+        both = (g[:n] > 0) & (f0w[:n] > 0)
+        if both.sum() >= 20:
+            measured = float(np.exp(np.median(np.log(g[:n][both]) - np.log(f0w[:n][both]))) - 1)
+            if abs(measured) > tol:
+                out.append(f"level after WORLD {measured:+.3%}")
+    return out

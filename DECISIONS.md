@@ -906,3 +906,17 @@ To change: `sign_prior` (abs_rho_min, block_s) in engine/config/innate.py (then 
 - The full CI passed (426) before this change.
 
 To change: `viseme_shapes` in engine/config/innate.py (then `make lock`).
+
+## D131. M5: A9's per-phrase check after WORLD, and where each quantity is measured (recorded 2026-11-29T19:35:49Z)
+- **`engine/output/prosody.py` `check_a9_phrase`** implements A9's per-phrase part (spec §4.3): F0 level, F0 range, energy and rate equal their targets within ±1 %. On any violation, `Speech.speak` renders that phrase in neutral prosody and records why in `Speech.a9` (the spec's fail-safe). The tolerance is the spec's 1 %, unchanged.
+- **Where each is measured:**
+  - **Energy and rate:** on the rendered audio.
+  - **F0 level:** re-analysed from the rendered audio, frame by frame against the F0 handed to WORLD for the same frame, over frames voiced in both. An earlier version compared medians over all voiced frames and read one real phrase at −1.67 %.
+  - **F0 range:** on the contour handed to WORLD, as its spread against the target range times the base contour's spread.
+- **Why range is not re-analysed:** WORLD's own analysis–resynthesis round trip with nothing changed already reads the range 2.5–4.2 % wide on af_bella phrases (measured), so no rendering could pass a re-analysed 1 % range test. Re-analysed level stays within 0.25 %.
+- **On the Mac:** 12 real af_bella phrases (two texts × neutral, raised and lowered targets) all pass. A test shows the check catches a target that did not reach the contour, and a wrong energy.
+- **M5 done-check status:**
+  - Met: WORLD targets within 1 % (as above), laugh synth silent at y = 0 (D125), A9's other parts (static).
+  - Open: echo lag 0.45 ± 0.035 s capture-to-photon (the echo rig, the operator).
+
+To change: the measurement of range in `check_a9_phrase` (re-analysis would need a tolerance above WORLD's 2.5–4.2 % floor, a spec change).

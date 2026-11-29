@@ -62,3 +62,18 @@ def test_af_bella_speaks_and_reports_word_times():
     ends = [t for _, t in r["words"]]
     assert [w for w, _ in r["words"]] == ["Hello", "there", "how", "was", "your", "walk"]
     assert ends == sorted(ends) and ends[-1] <= len(r["audio"]) / r["fs"]
+
+
+def test_a9_phrase_check_passes_a_correct_render_and_catches_a_lost_target(prosody):
+    fs = 24000
+    x = _voice(1.0)
+    t = np.arange(len(x)) / fs
+    x = x * (1 + 0.3 * np.sin(2 * np.pi * 2 * t))            # some movement for a range
+    scale = {"f0_median": 200.0, "f0_spread": 0.15, "rms": float(np.sqrt(np.mean(x ** 2)))}
+    y, _ = prosody.render(x, fs, scale, {"F0": 0.05, "FR": 0.1, "EN": 0.05, "RT": -0.05}, "question")
+    info = dict(prosody.render.last)
+    assert prosody.check_a9_phrase(y, fs, info) == []
+    lost = dict(info, level=info["level"] + 0.05)              # a target the contour did not get
+    assert any("level of the contour" in v for v in prosody.check_a9_phrase(y, fs, lost))
+    quiet = dict(info, rms_target=info["rms_target"] * 1.2)
+    assert any("energy" in v for v in prosody.check_a9_phrase(y, fs, quiet))
