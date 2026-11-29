@@ -2,6 +2,16 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q1 (voice): the Kokoro samples are ready to listen to (2026-11-30)
+
+Open the folder research/build/voices/ on your Mac. It holds 28 short files, each one voice saying the same four sentences, about 17 s each. Listen to as many as you like and tell me a name, for example "af_heart".
+- **Pick one voice:** speech is built with that voice and stays off until then. It goes through the engine's re-rendering step, which changes pitch, loudness and timing per phrase within limits, not who it sounds like.
+- **Pick two to blend:** Kokoro can mix two voices. I render the mix for you to hear before anything is built.
+- **None of them:** I prepare samples of the macOS voices (option 2 of Q1) the same way.
+- **Later:** speech stays off; nothing else waits on this.
+
+One licence note: Kokoro is Apache-2.0, but its English pronunciation front end falls back to espeak-ng (GPL-3.0) for unusual words. That only matters if the engine were ever given to others.
+
 ## Report 21: M1 numbers so far, and what needs you in person (2026-11-29T15:18:43Z)
 
 - **Measured on your Mac** (research/build/week0.md):

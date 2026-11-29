@@ -30,6 +30,8 @@ MODELS = (
     ("whisper_small", "hub", "mlx-community/whisper-small-mlx", 0.5),
     ("all_minilm_l6_v2", "hub", "sentence-transformers/all-MiniLM-L6-v2", 0.1),
 )
+# The Kokoro voice samples for Q1 (M5; D114): the operator listens before choosing; not the engine's TTS choice.
+VOICE_SAMPLE_MODELS = (("kokoro_82m", "hub", "hexgrad/Kokoro-82M", 0.37),)
 # Hub repositories: the exact revision (the commit listed on 2026-11-29) and the files the runtimes load. Without the
 # file list, the MiniLM repository brings 0.98 GB of ONNX, OpenVINO, TensorFlow and Rust copies of a 91 MB model.
 HUB_FILES = {
@@ -37,6 +39,8 @@ HUB_FILES = {
                                 ["config.json", "model.safetensors", "mimi-pytorch-e351c8d8@125.safetensors",
                                  "tokenizer_en_fr_audio_8000.model"]),
     "mlx-community/whisper-small-mlx": ("45f3915923c7a79a5a5b5a7d909d39aeb0e5630e", ["config.json", "weights.npz"]),
+    "hexgrad/Kokoro-82M": ("f3ff3571791e39611d31c381e3a41a3af07b4987",
+                           ["config.json", "kokoro-v1_0.pth", "voices/a*.pt", "voices/b*.pt"]),
     "sentence-transformers/all-MiniLM-L6-v2": ("1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
                                                ["config.json", "config_sentence_transformers.json", "modules.json",
                                                 "sentence_bert_config.json", "1_Pooling/config.json", "model.safetensors",
@@ -85,6 +89,8 @@ def download(name: str, kind: str, source: str, dest_root: Path) -> Path:
 
 def main(argv=None) -> int:
     p = common.parser(__doc__)
+    p.add_argument("--voice-samples", action="store_true",
+                   help="only the Kokoro model and its English voices, for the Q1 listening samples")
     args = p.parse_args(argv)
     ok = common.require_approval("downloads_approved", "hub_offline_after_download")
     if not ok["downloads_approved"].get("models"):
@@ -93,7 +99,7 @@ def main(argv=None) -> int:
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
     os.environ.pop("HF_HUB_OFFLINE", None)               # the one online step (spec §7.5); every other process is offline
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    for name, kind, source, size in MODELS:
+    for name, kind, source, size in (VOICE_SAMPLE_MODELS if args.voice_samples else MODELS):
         left = spare_gb(MODELS_DIR)
         if left < size:
             raise common.Refused(f"{name} needs about {size} GB; only {left:.2f} GB above the 10 % floor")
@@ -111,6 +117,9 @@ def main(argv=None) -> int:
     MODELS_LOCK.write_text(json.dumps({"files": files, "root": "$AFFECT_MODELS_DIR",
                                        "note": "SHA-256 of every model file, written by tools/week0/download_models.py (A17)"},
                                       sort_keys=True, indent=1) + "\n")
+    if args.voice_samples:
+        print(f"{len(files)} files hashed into {MODELS_LOCK.name}; {spare_gb(MODELS_DIR):.2f} GB above the floor")
+        return 0
     got = {name for name, *_ in MODELS if (MODELS_DIR / name).is_dir() and any((MODELS_DIR / name).rglob("*"))}
     v = thresholds.downloads(len(got), len(MODELS), spare_gb(MODELS_DIR))
     return common.finish(v, args, load="-", note=f"{len(files)} files hashed")

@@ -115,8 +115,8 @@ def test_models_lock_lists_only_the_approved_models():
     folders and is a SHA-256 digest; nothing else may load (A17)."""
     import re
     from engine.config import innate
-    from tools.week0.download_models import MODELS
+    from tools.week0.download_models import MODELS, VOICE_SAMPLE_MODELS
     files = json.loads(innate.LOCK_PATH.with_name("models.lock").read_bytes())["files"]
-    roots = {name for name, *_ in MODELS}
+    roots = {name for name, *_ in MODELS + VOICE_SAMPLE_MODELS}
     assert files and all(k.split("/", 1)[0] in roots for k in files)
     assert all(re.fullmatch(r"[0-9a-f]{64}", v) for v in files.values())

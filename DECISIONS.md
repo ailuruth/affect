@@ -689,3 +689,11 @@ To change: `asr_encoder_handover` and `asr_text_handover` in engine/config/innat
 - **`engine/boundary/embed.py`**: MiniLM from local files, each checked against models.lock (A17), hub offline. The 64-d projection refuses until the M3 fit writes it.
 
 To change: `voice_features` and `asr_normaliser` in engine/config/innate.py (then `make lock`).
+
+## D114. The Kokoro listening samples for Q1 (recorded 2026-11-29T16:15:11Z)
+- A separate extra, `voice-samples` (kokoro 0.9.4, and the spaCy English model it needs, pinned by URL), is used only to render samples. It is not the choice of the engine's TTS, which waits for the Q1 answer.
+- Kokoro-82M is pinned at commit f3ff357, limited to the config, the weights and the 28 English voices, and hashed into models.lock (`download_models --voice-samples`). 0.75 GB remains above the 10 % floor.
+- `tools/voices/render_samples.py` renders the four sentences of research/build/voices/sentences.txt in every English voice, to research/build/voices/<voice>.wav. The audio stays out of git.
+- The front end can fall back to espeak-ng (GPL-3.0), which is stated to the operator in Q1.
+
+To change: remove the `voice-samples` extra from pyproject.toml and the kokoro_82m folder from ~/affect-models (and its lines from models.lock).
