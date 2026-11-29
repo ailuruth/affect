@@ -2,6 +2,21 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 23: learning from the recorded conversations is under way (2026-11-29T19:13:16Z)
+
+- **The download** has reached about 10,600 of 22,600 recorded conversation files. Each is turned into numbers at once and the original deleted. 86 released files were empty and are skipped. About 21 GB of disk room is left.
+- **First things learned from them,** on the part downloaded so far:
+  - **How often things happen:** about 2.5 laughs per conversation, about 2 in 100 utterances followed by the speaker looking strained, about 4–5 in 100 followed by the listener doing so. These counts set nothing; they check that there is enough of each to learn from.
+  - **Which faces move together across two people:** only the smile muscles (lip corners with cheeks, dimples and the lips' funnel), minute by minute. This becomes the agent's only allowed "toward" link between your face and its own beyond the built-in limits.
+  - **The word models** (how sentences are summarised, and how expected each next word is) are built and timed. They are fitted on the full set when the download finishes.
+- **One thing that went wrong and was fixed:**
+  - To read recorded people's faces on the agent's own scale, the agent needs a sense of its own range of expression, which it does not have before it has lived.
+  - My first two tries gave nonsense counts (laughs and troubles off by a factor of ten or more).
+  - The third takes the range from the agent's own built-in expressions, and gives sensible numbers. The details and one judgement call are written down (D127).
+- **Also built since Report 22:** the agent's laugh sound (please listen, see the next item), your words recognised live as you speak, and your words stored after each sentence.
+- **Tests:** all 424 automatic checks pass.
+- **What needs you:** the laugh listening test (next item), and the sittings of Report 21 when convenient (camera, reading aloud, breathing; about 30 minutes, on mains power).
+
 ## Listening test: the agent's laugh (2026-11-29T18:34:33Z; spec M5 asks for it; nothing waits on it)
 
 The agent's laugh is a small built-in sound maker, not a recording of anyone, at the pitch of its af_bella voice. Three examples are in research/build/voices/: laugh_chuckle.wav, laugh_full.wav and laugh_breathy.wav, about 2 s each.

@@ -887,3 +887,11 @@ To change: `sigma_ref_innate_divisor` in engine/config/innate.py (then `make loc
 - **Checked:** fake-feed framing and word timing; Kyutai on synthesised speech ("…stood very still in the shallow river"). A lag of the encoder at the end of a stream was found and fixed (`drain`).
 
 To change: the resampling block and context in engine/boundary/asr/live.py.
+
+## D129. M3: the dyad sign prior, built and first fitted on the partial train side (recorded 2026-11-29T19:13:16Z)
+- **`engine/dyads/fit_signs.py`** builds the dyad sign prior. It takes the sign of the within-conversation co-variation of a listener's 1-min block means of channel k with the speaker's channel j, pooled over both directions of every train conversation, kept at |ρ| ≥ 0.2 on face pairs only (INNATE `sign_prior`, `face_channels`). It writes the (33 × 33) `dyad_prior` the cone's `pair_sign` reads.
+- **First fit, on 5,565 train conversations so far (27,294 blocks):** 6 signed pairs, all positive (LP–DIM 0.32, LP–FUN 0.23, CR–LP 0.22, in both directions). No other face pair reaches 0.2.
+  - The file (~/affect-models/fitted/dyad_sign_prior.npz, local) is a partial fit. It is refitted when the train side is complete, and the engine does not load it before then.
+- **Report 23** is at the top of research/questions.md.
+
+To change: `sign_prior` (abs_rho_min, block_s) in engine/config/innate.py (then `make lock`).
