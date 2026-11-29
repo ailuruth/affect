@@ -847,3 +847,17 @@ To change: `calib_spread` back to the MAD form (`calib_mad_factor` 1.4826) or `s
 - **Listening examples** for the operator (the M5 Ask, at the top of questions.md): research/build/voices/laugh_*.wav (local).
 
 To change: `laugh_synth_body` in engine/config/innate.py (then `make lock`).
+
+## D126. M3: the two text fits, built and timed (recorded 2026-11-29T18:43:33Z)
+- **`engine/dyads/fit_text.py`** builds the two §3.2 text fits that need no face and no calibration, on the train side of splits_v2 only, with every utterance passed through the live ASR normaliser:
+  - the 64-d projection: PCA of the MiniLM embeddings by an accumulated covariance, written where engine/boundary/embed.py reads it;
+  - the population words model: an interpolated Kneser–Ney trigram, discount 0.75, words seen fewer than twice mapped to <unk>, saved as plain arrays.
+- **Trial on 20,000 real train utterances** (nothing saved):
+  - 1,290 utterances/s for embedding and PCA;
+  - the 64 directions keep 62 % of the variance;
+  - the trigram fits in 0.3 s;
+  - perplexity 18 on seen text;
+  - peak resident memory 0.8 GB.
+- The full fit runs once the transfer's train side is complete; it is estimated at about 8 min.
+
+To change: `DISCOUNT` and `MIN_COUNT` in engine/dyads/fit_text.py; the projection size k = 64 is the spec's.
