@@ -227,9 +227,10 @@ _TABLE = (
        "ridge of the innate inverse Pi~0 of Pi0 over the loads (drop, rise, word_latch, low_energy, activation): "
        "small, so a face of BI 0.5, LD 0.4, CHR 0.3 reads V about 1 as design r5 states", "fit definition"),
     _C("calib_sigma_floor", 0.25, "fraction of sigma_ref", "r6 §2.1", "bias", "sigma_id >= 0.25 sigma_ref, at most x4"),
-    _C("sigma_ref_prior", 0.1, "nominal range", "spec §1.3, §3.1 (gap: sigma_ref before day 1)", "generic",
-       "the agent's own rendered spread per channel is the calibration's reference (sigma_ref); before the agent has "
-       "rendered anything (the M3 fits and instruments) every channel uses this prior spread instead (D124)",
+    _C("sigma_ref_innate_divisor", 2.5, "-", "spec §1.3, §3.1 (gap: sigma_ref before day 1); D127", "generic",
+       "before the agent has rendered anything, its reference spread on channel k is its own largest innate display "
+       "amplitude there (Pi0's rows) / 2.5: a full innate expression counts as 2.5 spreads, as rare and strong as a "
+       "person's 99th-percentile movement; channels with no innate amplitude take the median of the others",
        "fit definition"),
     _C("calib_spread", {"quantile": 95.0, "divisor": 1.645}, "-", "r6 §2.1; D124", "bias",
        "sigma = (95th percentile - median) / 1.645 per channel (sigma for a normal channel): his own range of "

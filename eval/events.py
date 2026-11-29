@@ -4,7 +4,9 @@ imports this module (an import test); `engine/dyads/` calls it only to write the
 Each person is calibrated on the agent's scale (engine/dyads/calibrate.py) and his face read through the innate
 inverse Π̃₀ (engine/routes/free_display.py) with the masked channels left out.
 - E-trouble: an utterance after which the listener's masked face (LP, CR left out; BU is not in Seamless) reads
-  V ≥ 0.4 within 0.5–5 s of its end.
+  V ≥ 0.4 within 0.5–5 s of its end, read as the window's mean (as E-need is). The spec's "within" also allows the
+  window's maximum; the mean was chosen after the maximum marked 28 % of utterances, because momentary brow raises
+  of attentive listeners cross 0.4 (D127).
 - E-need: an utterance after which the speaker's own masked face reads V ≥ 0.4 over the next 20 s (mean).
 - E-laugh: E⁺ of (LP + CR)/2 at 30 Hz (x minus its 4-s low-pass, positive part) crossing 0.25, with a 3–7 Hz
   JawDrop component (RMS over 1 s ≥ LAUGH_JAW_MIN).
@@ -89,10 +91,10 @@ def count_pair(a: dict, b: dict) -> dict:
     people = (a, b)
     for p in people:
         bsc, sig = p["scale"]
-        p["cal"] = calibrate(p["u10"].astype(float), bsc, sig)
         cols = list(p["cols"])
+        p["cal"] = calibrate(p["u10"].astype(float), bsc, sig, cols)
         hi_idx = [cols.index(x) for x in ("LP", "CR", "JO")]
-        p["hi_cal"] = calibrate(p["hi30"].astype(float), bsc[hi_idx], sig[hi_idx])
+        p["hi_cal"] = calibrate(p["hi30"].astype(float), bsc[hi_idx], sig[hi_idx], ["LP", "CR", "JO"])
         p["v"] = v_series(p["cal"], cols)
         p["laughs"] = laugh_onsets(p["hi_cal"])
         c["laugh"] += len(p["laughs"])
@@ -102,7 +104,7 @@ def count_pair(a: dict, b: dict) -> dict:
         for t0, t1, txt in segments(s["tr"]):
             c["utterances"] += 1
             i0, i1 = int((t1 + K.TROUBLE_WINDOW_S[0]) * FPS10), int((t1 + K.TROUBLE_WINDOW_S[1]) * FPS10)
-            if i1 <= n_l and l["valid10"][i0:i1].any() and l["v"][i0:i1][l["valid10"][i0:i1]].max() >= K.EVENT_V_MIN:
+            if i1 <= n_l and l["valid10"][i0:i1].any() and l["v"][i0:i1][l["valid10"][i0:i1]].mean() >= K.EVENT_V_MIN:
                 c["trouble"] += 1
                 trouble_ends.append(t1)
             j0, j1 = int(t1 * FPS10), int((t1 + K.NEED_WINDOW_S) * FPS10)

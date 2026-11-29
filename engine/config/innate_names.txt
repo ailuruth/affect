@@ -163,7 +163,7 @@ replay_windows_s
 ring_buffer_s
 sigh_pattern
 sigh_rate
-sigma_ref_prior
+sigma_ref_innate_divisor
 sign_prior
 slots_shape
 store_limits

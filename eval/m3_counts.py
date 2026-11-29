@@ -58,7 +58,7 @@ def main() -> int:
              f"Counted on {len(files)} reduced files ({sum(pairs_done.values())} complete conversations) of the "
              "22,624 planned; the transfer is still running, so these are partial. Counted before any fit, by "
              "movement and words only (eval/events.py; instrument thresholds in eval/config.py). Each person is on "
-             "the agent's scale with the prior spread sigma_ref_prior (D124).", "",
+             "the agent's scale, its reference spread taken from its own innate display (D127).", "",
              "| side | label | conversations | " + " | ".join(keys) + " |",
              "|---|---|---|" + "---|" * len(keys)]
     for (side, label) in sorted(totals):
@@ -70,6 +70,9 @@ def main() -> int:
               f"{sum(h >= 1.0 for h in test_hours)}; total valid hours: {sum(test_hours):.1f}.",
               "- F22 and F1 need at least 50 test people with at least 2 h each; if fewer, they use every test person "
               "with at least 1 h and the shortfall is stated (spec §3.1).", ""]
+    history = REPORT.with_name("m3-events-history.md")
+    if history.exists():
+        lines += ["", history.read_text()]
     REPORT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0

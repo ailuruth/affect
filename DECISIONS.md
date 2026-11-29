@@ -861,3 +861,17 @@ To change: `laugh_synth_body` in engine/config/innate.py (then `make lock`).
 - The full fit runs once the transfer's train side is complete; it is estimated at about 8 min.
 
 To change: `DISCOUNT` and `MIN_COUNT` in engine/dyads/fit_text.py; the projection size k = 64 is the spec's.
+
+## D127. M3: the agent's own scale from its innate display; the event counts are plausible (recorded 2026-11-29T18:54:28Z)
+- **INNATE `sigma_ref_innate_divisor` = 2.5** (generic, fit definition) replaces `sigma_ref_prior`. Before the agent has rendered anything, its reference spread on channel k is its own largest innate display amplitude there (Π₀'s rows) / 2.5, and the median of those for channels without one.
+  - Example: LP 0.22, BI 0.18, LD 0.14, JO 0.12.
+  - It keeps "the agent's scale" literal instead of a free prior. Spec §1.3 has the agent's rendered spread replace it once that exists.
+- **E-trouble is read as the mean V over its 0.5–5 s window**, not the maximum. The mean was chosen after the maximum marked 28.5 % of utterances, and that is recorded (research/build/m3-events.md).
+- **Counts on 9,129 reduced files** (4,410 train-side conversations; partial):
+  - E-trouble about 4–5 % of utterances, E-need about 2 %;
+  - E-laugh about 2.5 per conversation;
+  - E-misfortune laugh 199 so far;
+  - E-silence about 6–7 per conversation.
+- The step stood down in D124 is resumed with this different method. It is the third attempt; the first two are in the report.
+
+To change: `sigma_ref_innate_divisor` in engine/config/innate.py (then `make lock`); the E-trouble reading in eval/events.py `count_pair`.

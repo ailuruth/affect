@@ -13,12 +13,20 @@ def test_two_people_with_different_scales_land_on_one_scale():
     a = 0.2 + 0.05 * rng.standard_normal((1000, 3))          # a reserved person
     b = 1.0 + 0.40 * rng.standard_normal((1000, 3))          # an expressive one, on another offset
     v = np.ones(1000, bool)
-    ca = C.calibrate(a, *C.person_scale([(a, v)]))
-    cb = C.calibrate(b, *C.person_scale([(b, v)]))
+    cols = ["BI", "LD", "JO"]
+    ca = C.calibrate(a, *C.person_scale([(a, v)]), cols)
+    cb = C.calibrate(b, *C.person_scale([(b, v)]), cols)
     assert abs(np.median(ca)) < 0.01 and abs(np.median(cb)) < 0.01
     from engine.learn.nightly import spread
     sa, sb = spread(ca[:, :1], np.median(ca[:, :1], 0))[0], spread(cb[:, :1], np.median(cb[:, :1], 0))[0]
-    assert abs(sa - C.SIGMA_REF) < 0.01 and abs(sb - C.SIGMA_REF) < 0.01
+    ref = C.sigma_ref_innate(cols)[0]
+    assert abs(sa - ref) < 0.01 and abs(sb - ref) < 0.01
+
+
+def test_reference_spread_is_the_agents_own_innate_range():
+    """D127: sigma_ref,k = innate amplitude / 2.5 (LP 0.55 -> 0.22); no amplitude -> the median of the others."""
+    r = dict(zip(["LP", "BI", "JO"], C.sigma_ref_innate(["LP", "BI", "JO"])))
+    assert abs(r["LP"] - 0.22) < 1e-9 and abs(r["BI"] - 0.18) < 1e-9 and 0.05 < r["JO"] < 0.2
 
 
 def test_a_channel_resting_at_zero_keeps_its_range():
