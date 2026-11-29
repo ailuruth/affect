@@ -799,3 +799,16 @@ To change: the drawing in web/face.js; a different look is the operator's choice
   | no frames | 0.06 | 0.01 |
 
 To change: the inverse table in engine/output/rig.py (innate, mirrors P₀); the watchdog times in web/app.js.
+
+## D122. M2: his words into the store (recorded 2026-11-29T18:03:24Z)
+- **`engine/boundary/asr/utterance.py`**: Whisper-small through mlx-whisper. Every model file is checked against models.lock (A17), the hub is offline, and the MLX cache is limited (D111).
+- **The boundary session recorder** cuts his audio into utterances: speech joined across gaps under the 1-s turn gap, recognised only once it has ended.
+  - Each utterance is recognised on a worker thread (the once-a-second flush never waits), normalised, and stored as his TranscriptText with the word end times of the words kept.
+  - The writer is shared under one lock.
+  - One limit: an utterance longer than the 30-s audio ring loses its beginning.
+- **Tested:**
+  - With a fake recogniser: two utterances 2 s apart give two lines; fillers and "haha" are removed from the text and the word list.
+  - With Whisper itself on locally synthesised speech.
+- **Not yet:** Kyutai's streaming words for the live gates (M4), and the agent's own lines (they come with the Claude route, M6).
+
+To change: the turn gap that ends an utterance is `voice_features.turn_gap_s` in engine/config/innate.py.

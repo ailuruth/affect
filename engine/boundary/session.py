@@ -6,7 +6,10 @@
   phrase channels at 0, his own median, until the calibration that maps them to his scale exists;
 - `breath` [2] at 10 Hz (`breath.estimate`);
 - `voice_phrase` [8] at 2 Hz: the last finished phrase's raw [F0, FR, EN, RT, PAU, LAT] (unknown values 0), a
-  bitmask of which of the six are known, and the overlap flag (the agent is not speaking yet: 0).
+  bitmask of which of the six are known, and the overlap flag (the agent is not speaking yet: 0);
+- his transcript: each utterance (speech joined across gaps under the 1-s turn gap) is recognised once it has ended
+  (`recogniser`, Whisper-small by default, on a worker thread so the flush never waits), normalised
+  (engine/boundary/asr/normaliser.py) and stored as his TranscriptText with its word end times.
 Audio is kept only in a 30-s ring in memory, to compute these numbers, and is never written. Face frames carry no
 pixels. Rows are written once a second (the writer rewrites its manifest on every append).
 
@@ -18,6 +21,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import os
+import queue
 import threading
 import time
 from pathlib import Path
@@ -40,8 +44,15 @@ FACE_IDX = np.array([FM.INDEX[c] for c in FM.FACE_CHANNELS])
 
 
 class Recorder:
-    def __init__(self, writer, t0: float | None = None):
+    def __init__(self, writer, t0: float | None = None, recogniser=None):
         self.w = writer
+        self.wlock = threading.Lock()          # the writer is shared by the flush and the recogniser thread
+        self.recogniser = recogniser
+        self.utt_done_until = 0.0              # utterances ending at or before this time are queued already
+        self.asr_q = queue.Queue()
+        self.lines = 0
+        if recogniser is not None:
+            threading.Thread(target=self._asr_loop, daemon=True).start()
         self.t0 = time.monotonic() if t0 is None else t0
         self.lock = threading.Lock()
         self.face = []                      # (t, u_face[33] or None)
@@ -123,17 +134,63 @@ class Recorder:
                 want = self.next_b + np.arange(nb) / BREATH_HZ
                 k = np.clip(np.searchsorted(bt, want), 0, len(bt) - 1)
                 rows = np.nan_to_num(feat[k])
-                self.w.append("breath", rows)
+                with self.wlock:
+                    self.w.append("breath", rows)
                 self.rows["breath"] += nb
                 self.next_b += nb / BREATH_HZ
         np_ = int((now - self.next_p) * PHRASE_HZ)
         if np_ > 0:
-            self.w.append("voice_phrase", np.tile(self.last_phrase, (np_, 1)))
+            with self.wlock:
+                self.w.append("voice_phrase", np.tile(self.last_phrase, (np_, 1)))
             self.rows["voice_phrase"] += np_
             self.next_p += np_ / PHRASE_HZ
-        self.w.append("u", u)
+        with self.wlock:
+            self.w.append("u", u)
         self.rows["u"] += n_u
         self.next_u += n_u / U_HZ
+        if self.recogniser is not None and t_end is not None and len(ring) >= RATE:
+            self._queue_utterances(ring, t_end, fr)
+
+    # ------------------------------------------------------------------------------------------------ words
+    def _queue_utterances(self, ring, t_end, fr) -> None:
+        t_first = t_end - len(ring) / RATE
+        gap = V._P["turn_gap_s"]
+        for a, b in V.segments(fr["vad"], gap):
+            ts, te = t_first + a * V._P["hop_s"], t_first + b * V._P["hop_s"]
+            if te <= self.utt_done_until or te > t_end - gap:    # already queued, or not ended yet
+                continue
+            i0, i1 = max(0, int((ts - t_first) * RATE)), int((te - t_first) * RATE)
+            self.asr_q.put((ring[i0:i1].copy(), t_first + i0 / RATE))
+            self.utt_done_until = te
+
+    def _asr_loop(self) -> None:
+        from engine.boundary.asr.normaliser import normalise, normalise_words
+        from engine.state.types import Utterance, his_text
+        while True:
+            audio, t0 = self.asr_q.get()
+            if audio is None:
+                return
+            try:
+                text, words = self.recogniser(audio, t0)
+            except Exception:                    # a failed recognition loses that utterance's words only
+                self.asr_q.task_done()
+                continue
+            kept = normalise_words([w for w, _, _ in words])
+            norm = normalise(text)
+            if norm:
+                ws = tuple((wn, words[i][1], words[i][2]) for i, wn in kept)
+                t_end = ws[-1][2] if ws else t0 + len(audio) / RATE
+                entry = his_text(Utterance("him", ws, norm, t_end, text))
+                with self.wlock:
+                    self.w.append_transcript(entry, [(w, te) for w, _, te in ws])
+                self.lines += 1
+            self.asr_q.task_done()
+
+    def close_asr(self) -> None:
+        """Wait for queued utterances, then stop the recogniser thread."""
+        if self.recogniser is not None:
+            self.asr_q.join()
+            self.asr_q.put((None, 0.0))
 
 
 async def _run(seconds: float, store_root: Path, port: int) -> dict:
@@ -142,7 +199,8 @@ async def _run(seconds: float, store_root: Path, port: int) -> dict:
     store = Store(store_root)
     sid = time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())
     writer = store.open_session(sid, "operator", time.time())
-    rec = Recorder(writer)
+    from engine.boundary.asr.utterance import UtteranceRecogniser
+    rec = Recorder(writer, recogniser=UtteranceRecogniser())
     t_end = time.monotonic() + seconds
     try:
         async with make_server(rec.on_frame, port, on_audio=rec.on_audio):
@@ -152,8 +210,9 @@ async def _run(seconds: float, store_root: Path, port: int) -> dict:
                 await asyncio.to_thread(rec.flush)
     finally:
         rec.flush()
+        rec.close_asr()
         writer.close(time.time())
-    return {"session": sid, **rec.rows}
+    return {"session": sid, **rec.rows, "lines": rec.lines}
 
 
 def main(argv=None) -> int:
