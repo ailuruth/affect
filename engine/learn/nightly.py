@@ -14,7 +14,8 @@ before the step) and logged with the assertion's id.
   3  calibration, H_id, adapter, word->V   calibration (session end): b_read from his low-need moments (Dp_word <
                                            0.05), tau 1 in the first three sessions, then tau 6, or tau 60 when the
                                            session's read V-hat > 0.20 (slow toward aversive readings, S38); sigma_id
-                                           = 1.4826 MAD over the last 6 sessions, within [0.25, 4] sigma_ref; sigma_ref
+                                           = (q95 - median)/1.645 (D124) over the last 6 sessions, within [0.25, 4]
+                                           sigma_ref; sigma_ref
                                            the spread of the agent's own rendered channels. H_id: ridge 2 from his
                                            calibrated face over the 20 s after each of his utterances to the frozen
                                            population reader's decoding of those words, once >= 400 utterances.
@@ -56,7 +57,13 @@ HID_RIDGE = float(ENTRIES["head_id_ridge"].value)
 CAL0 = ENTRIES["calib_initial"].value
 CALT = ENTRIES["calib_read_tau_sessions"].value
 SIG_FLOOR = float(ENTRIES["calib_sigma_floor"].value)
-MAD = float(ENTRIES["calib_mad_factor"].value)
+SPREAD = ENTRIES["calib_spread"].value
+
+
+def spread(x, centre) -> np.ndarray:
+    """Per-channel spread (INNATE calib_spread, D124): (95th percentile - centre) / 1.645, floored at 0."""
+    x = np.asarray(x, dtype=np.float64)
+    return np.maximum((np.percentile(x, SPREAD["quantile"], axis=0) - centre) / SPREAD["divisor"], 0.0)
 SIG_N = int(ENTRIES["calib_sigma_sessions"].value)
 E_SET = float(ENTRIES["drive_terms"].value["E"][0])
 SLOW_HZ = float(ENTRIES["loop_rates_hz"].value["slow"])
@@ -260,7 +267,7 @@ def step_calibration(night: Night) -> str:
     for s in night.sessions:
         if s.n:
             r = s.rendered[:, list(READ_IDX)]
-            hist.append(list(MAD * np.median(np.abs(r - np.median(r, 0)), 0)))
+            hist.append(list(spread(r, np.median(r, 0))))
     del hist[:-SIG_N]
     sigma_ref = np.median(np.array(hist), 0) if hist else np.zeros(len(READ_IDX))
     agent["sigma_ref"] = list(sigma_ref)
@@ -281,7 +288,7 @@ def step_calibration(night: Night) -> str:
             tau = CALT["high_need"] if v_hat > CALT["V_threshold"] else CALT["low_need"]
         b = np.asarray(p["b_read"], dtype=np.float64)
         p["b_read"] = list(b + (m_s - b) / tau)
-        p["sigma_hist"] = (p["sigma_hist"] + [list(MAD * np.median(np.abs(sample - m_s), 0))])[-SIG_N:]
+        p["sigma_hist"] = (p["sigma_hist"] + [list(spread(sample, m_s))])[-SIG_N:]
         sig = np.median(np.array(p["sigma_hist"]), 0)
         p["sigma_id"] = list(np.maximum(sig, SIG_FLOOR * sigma_ref))      # at most x4 amplification
         p["sessions"] += 1

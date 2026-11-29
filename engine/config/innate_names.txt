@@ -21,10 +21,10 @@ burst_mod_band_hz
 burst_mod_window_s
 burst_split_brow_gain
 calib_initial
-calib_mad_factor
 calib_read_tau_sessions
 calib_sigma_floor
 calib_sigma_sessions
+calib_spread
 channel_G
 channel_c
 channel_codes
@@ -162,6 +162,7 @@ replay_windows_s
 ring_buffer_s
 sigh_pattern
 sigh_rate
+sigma_ref_prior
 sign_prior
 slots_shape
 store_limits

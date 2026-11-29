@@ -821,3 +821,14 @@ To change: the turn gap that ends an utterance is `voice_features.turn_gap_s` in
 - **Why now:** the event instruments of spec §5.0 (the trouble and need events, counted before any M3 fit) and the population word reader's target (§3.2) read faces through Π̃₀. The engine's `PiTilde0` stub is unchanged.
 
 To change: `pi_tilde0_ridge` in engine/config/innate.py (then `make lock`).
+
+## D124. M3: event instruments built; calibration spread changed; the count step stood down (recorded 2026-11-29T18:26:38Z)
+- **Built:** `eval/events.py` (the spec §5.0 event classes, by movement and words only), `eval/m3_counts.py` (the counts and the test-people data check), and `engine/dyads/calibrate.py` (each recorded person on the agent's scale, the operator's formula).
+- **New INNATE `sigma_ref_prior` = 0.1** (generic): the calibration's reference spread until the agent's own rendered spread exists. That spread is undefined before day 1, a spec gap.
+- **Calibration spread changed, engine-wide:** σ = (95th percentile − median) / 1.645 instead of 1.4826 MAD (INNATE `calib_spread`, bias, replacing `calib_mad_factor`).
+  - MAD is near 0 on channels that rest at 0 most of the time, which every action-unit channel does. That amplified every brief movement to the maximum gain.
+  - This applies to the operator's live calibration too (engine/learn/nightly.py `spread`), since the instruments must use one definition live and recorded.
+- **The count step is stood down after two attempts** (research/build/m3-events.md): both gave implausible rates, in opposite directions. The thresholds are in the agent's units, and the counts hinge on the unknown σ_ref. The next attempt derives σ_ref from the agent's innate display (Π₀'s rows).
+- **Data check:** splits_v2 holds only 41 test-split people, below the 50 that F22 and F1 ask for. Per spec §3.1, those tests will use every test person with at least 1 h, and the shortfall is stated.
+
+To change: `calib_spread` back to the MAD form (`calib_mad_factor` 1.4826) or `sigma_ref_prior` in engine/config/innate.py (then `make lock`).

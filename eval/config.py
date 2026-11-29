@@ -2,12 +2,16 @@
 engine constants: the engine never reads them (spec §5.0 "Thresholds here are instrument definitions")."""
 from __future__ import annotations
 
-# Event instruments (spec §5.0), for eval/events.py at M3 (recorded dyads; not built here: no data in this session).
+# Event instruments (spec §5.0), for eval/events.py at M3 (recorded dyads).
 EVENT_V_MIN = 0.4                 # masked-face V reading that marks an E-trouble / E-need utterance
 TROUBLE_WINDOW_S = (0.5, 5.0)     # listener reading window after the utterance end
 NEED_WINDOW_S = 20.0              # speaker reading window
 LAUGH_E_MIN = 0.25                # E+ on (LP + CR)/2
 LAUGH_JAW_HZ = (3.0, 7.0)
+LAUGH_JAW_MIN = 0.02              # RMS of the 3-7 Hz band of the calibrated JawDrop over 1 s from the onset
+LAUGH_REFRACTORY_S = 1.0          # one onset per crossing; the next needs E+ below the threshold for 1 s
+MISFORTUNE_LAG_S = 3.0            # E-misfortune laugh: within 3 s after an E-trouble utterance ends
+SENTENCE_FINAL_S = 1.0            # E-sentence-final laugh: onset within 1 s after a sentence-ending word
 SILENCE_MIN_S = 2.0
 OPENING_S = 10.0
 
