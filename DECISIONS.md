@@ -920,3 +920,14 @@ To change: `viseme_shapes` in engine/config/innate.py (then `make lock`).
   - Open: echo lag 0.45 ± 0.035 s capture-to-photon (the echo rig, the operator).
 
 To change: the measurement of range in `check_a9_phrase` (re-analysis would need a tolerance above WORLD's 2.5–4.2 % floor, a spec change).
+
+## D132. Recorded partners for the battery; the test run's crash at exit (recorded 2026-11-29T19:51:43Z)
+- **`eval/recorded.py`** makes one reduced Seamless file into a PartnerSession for the internal-state battery (spec §5, "Recorded partners"). His face channels are on the agent's scale (D127) at 30 Hz. Head, gaze, voice and laugh-sound channels are held at baseline, as the spec states. Invalid frames read baseline. His words are normalised by the live ASR normaliser and placed at their end times.
+  - Checked on a constructed file (test) and on one real train file: 80 s, 8 utterances, 16 face channels active.
+  - The held-out (test) side downloads last, so the battery waits for it. Nothing here fits anything.
+- **Correction to the last two CI reports:** ci15 and ci16 printed "426 / 431 passed" but `make ci` exited with an error. The test process died of SIGBUS during `exit()`, in sentencepiece's `absl::Flag` destructor, after every test had run.
+  - It needs Kyutai (sentencepiece) and Kokoro's text pipeline in one process; the first test to load Kyutai arrived with ci15.
+  - Fix (tests/conftest.py): with sentencepiece loaded, the test process leaves by `os._exit` with pytest's own exit status, skipping native static destructors. A failing test still exits 1.
+  - No engine process loads both today. A live process that does will need the same exit.
+
+To change: the exit in tests/conftest.py `pytest_unconfigure` (remove it if a later sentencepiece fixes its teardown).
