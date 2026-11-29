@@ -9,8 +9,9 @@ and the hashed model files is served.
   before it is served (A17); a file not in the lock, or with another hash, is refused.
 - Every response carries a Content-Security-Policy that lets the page reach only this server and the week-0
   sample port on 127.0.0.1 (Q3: no telemetry endpoint can be reached even if a build tried).
-- `/face`, `/audio` and `/render` accept websocket connections from this server's own origin only. `/render` carries
-  RenderFrames from the engine to the page (`RenderHub.push`). `/audio` carries 20-ms
+- `/face`, `/audio`, `/render` and `/speech` accept websocket connections from this server's own origin only.
+  `/render` carries RenderFrames from the engine to the page (`RenderHub.push`); `/speech` carries the agent's PCM
+  to the page and the page's playback reports back (engine/output/speech_out.py, `SpeechHub`). `/audio` carries 20-ms
   frames of 16-kHz 16-bit PCM to `on_audio`, which measures features from them; the sound itself is never stored.
 - `/face` messages: one FaceFrame each (JSON:
   t_capture, t_source, present, bs[52] in ARKit order, M[16] column-major, tag "his" or "own"); `on_frame` receives
@@ -38,7 +39,7 @@ MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-mode
 LOCK = ROOT / "engine" / "config" / "models.lock"
 PORT = 8764
 WEEK0_PORT = 8765
-PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js")
+PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js", "speech.js")
 VENDOR = {"/vendor/tasks-vision/": "mediapipe_tasks_vision_0.10.35/package/",
           "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task"}
 TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
@@ -97,7 +98,21 @@ class RenderHub:
         broadcast(self.clients, json.dumps(frame))
 
 
-def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_audio=None, hub: RenderHub | None = None):
+class SpeechHub:
+    """The pages connected to /speech: `send` delivers a message to all of them; their playback reports go to
+    `on_report` (SpeechOut.report)."""
+
+    def __init__(self, on_report=None):
+        self.clients = set()
+        self.on_report = on_report
+
+    def send(self, msg) -> None:
+        from websockets.asyncio.server import broadcast
+        broadcast(self.clients, msg)
+
+
+def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_audio=None, hub: RenderHub | None = None,
+                speech: SpeechHub | None = None):
     """An unstarted websockets server coroutine factory: `await make_server(...)` serves until closed."""
     from websockets.asyncio.server import serve
     from websockets.datastructures import Headers
@@ -113,7 +128,7 @@ def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_aud
 
     def process_request(connection, request):
         bound = connection.local_address[1]
-        if request.path in ("/face", "/audio", "/render"):
+        if request.path in ("/face", "/audio", "/render", "/speech"):
             if request.headers.get("Origin") != f"http://127.0.0.1:{bound}":
                 return respond(403, "Forbidden", b"origin", "text/plain", bound)
             return None
@@ -135,6 +150,20 @@ def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_aud
                 await ws.wait_closed()
             finally:
                 hub.clients.discard(ws)
+            return
+        if ws.request.path == "/speech":             # engine -> page PCM; page -> engine playback reports
+            if speech is None:
+                return
+            speech.clients.add(ws)
+            try:
+                async for msg in ws:
+                    if isinstance(msg, str) and speech.on_report is not None:
+                        try:
+                            speech.on_report(json.loads(msg))
+                        except ValueError:
+                            continue
+            finally:
+                speech.clients.discard(ws)
             return
         if ws.request.path == "/audio":
             async for msg in ws:                      # 20-ms frames of 16-bit PCM; never written anywhere

@@ -931,3 +931,21 @@ To change: the measurement of range in `check_a9_phrase` (re-analysis would need
   - No engine process loads both today. A live process that does will need the same exit.
 
 To change: the exit in tests/conftest.py `pytest_unconfigure` (remove it if a later sentencepiece fixes its teardown).
+
+## D133. M5: the agent's speech reaches the page, and OwnHeard comes from playback (recorded 2026-11-29T20:03:32Z)
+- **`engine/output/speech_out.py`** sends a reply's audio to the page over a new `/speech` websocket, as spec §1.7 asks: 24-kHz int16 PCM in 100-ms chunks with a 12-byte header (id, chunk, last). A `{"stop": id}` message cuts a reply short.
+- **`web/speech.js`** plays the chunks gaplessly in the page's own AudioContext and keeps no audio after it has played. It reports two things:
+  - **"start":** when the context clock actually reaches the first sample, with the time since the first chunk arrived plus the device's output latency (lag_ms).
+  - **"end":** with the seconds played.
+- **OwnHeard (§1.3.1)** is made from those reports through `heard_at_playback`:
+  - The page clock is never mapped onto the engine's. Start is the engine's send stamp plus lag_ms (loopback transit well under 1 ms).
+  - Word end times are shifted to that start and truncated at the played length when cut short. A reply with no "start" report is heard as nothing.
+- **Server:** `SpeechHub` in engine/boundary/server.py, with the same own-origin rule as the other sockets.
+- **`tools/speech_loop_check.py`** runs it end to end in a headless, muted Chrome with a real af_bella reply:
+  - start lag 86–93 ms (the page's 50-ms scheduling lead included);
+  - all 16 words heard, not interrupted;
+  - a reply stopped at 0.8 s heard as "Hello there", interrupted.
+  - The viseme frames, timed from the reported start, read back through the own-face tracker as jaw 0.028 while speaking against 0.009 in silence. That is small but clear, and consistent with the 0.4 read-back gain of D121's JO 0.8 phase on fast, smaller mouth shapes.
+- **Not yet:** the live tts process that joins Claude's chosen reply, the rendered phrase targets and this path (M6, with the Ω pool).
+
+To change: the chunk size (CHUNK) or the page's scheduling lead (0.05 s in web/speech.js).

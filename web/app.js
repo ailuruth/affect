@@ -2,6 +2,7 @@
 // 10 Hz on the avatar canvas, FaceFrames to the engine over /face, and the week-0 samples (checks 1 and 3) posted to
 // the check on 127.0.0.1:8765. The avatar (M5) is not drawn yet: the canvas stays a flat neutral grey.
 import { drawFace } from "/face.js";
+import { startSpeech } from "/speech.js";
 const statusEl = document.getElementById("status");
 const video = document.getElementById("video");
 const avatar = document.getElementById("avatar");
@@ -13,6 +14,7 @@ const log = (s) => { statusEl.textContent = s; };
 const ws = new WebSocket(`ws://127.0.0.1:${location.port}/face`);
 const pending = { track_ms: [], clock: [] };
 const stats = { his: 0, own: 0, dropped: 0, sent: 0 };
+window.__speech = startSpeech(location.port, stats);   // the agent's voice (spec §1.7)
 let busy = { his: false, own: false };
 
 function worker(tag) {

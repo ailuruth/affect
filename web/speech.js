@@ -1,0 +1,75 @@
+// The agent's speech (engine/output/speech_out.py): int16 PCM at 24 kHz over /speech, played gaplessly; the page
+// reports when each reply's first sample reaches the speaker ("start", lag_ms from the first chunk's arrival, output
+// latency included) and how much of it was played ("end", played_s). The page keeps no audio once it has played.
+export function startSpeech(port, stats) {
+  const ws = new WebSocket(`ws://127.0.0.1:${port}/speech`);
+  ws.binaryType = "arraybuffer";
+  const ctx = new AudioContext({ sampleRate: 24000 });
+  const replies = new Map();          // id -> {t0, end, sources, arrival, started, total}
+  let nextT = 0;
+  const send = (m) => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(m)); };
+  const resume = () => { if (ctx.state !== "running") ctx.resume(); };
+  addEventListener("pointerdown", resume);
+  addEventListener("keydown", resume);
+  resume();
+
+  function finish(id, played) {
+    const r = replies.get(id);
+    if (!r || r.done) return;
+    r.done = true;
+    send({ id, event: "end", played_s: Math.max(0, played) });
+    replies.delete(id);
+  }
+
+  function watchStart(id) {
+    const r = replies.get(id);
+    if (!r || r.started) return;
+    if (ctx.state === "running" && ctx.currentTime >= r.t0) {
+      r.started = true;
+      const lat = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
+      send({ id, event: "start", lag_ms: performance.now() - r.arrival + 1000 * lat });
+      return;
+    }
+    requestAnimationFrame(() => watchStart(id));
+  }
+
+  ws.onmessage = (ev) => {
+    if (typeof ev.data === "string") {
+      const m = JSON.parse(ev.data);
+      const r = replies.get(m.stop);
+      if (r) {
+        r.sources.forEach((s) => { try { s.stop(); } catch (e) { /* already ended */ } });
+        nextT = ctx.currentTime;
+        finish(m.stop, r.started ? ctx.currentTime - r.t0 : 0);
+      }
+      return;
+    }
+    const h = new DataView(ev.data, 0, 12);
+    const id = h.getUint32(0, true), last = (h.getUint32(8, true) & 1) === 1;
+    const pcm = new Int16Array(ev.data, 12);
+    let r = replies.get(id);
+    if (!r) {
+      nextT = Math.max(nextT, ctx.currentTime + 0.05);
+      r = { t0: nextT, sources: [], arrival: performance.now(), started: false, total: 0, done: false };
+      replies.set(id, r);
+      requestAnimationFrame(() => watchStart(id));
+    }
+    if (pcm.length) {
+      const buf = ctx.createBuffer(1, pcm.length, 24000);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 32768;
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(nextT);
+      nextT += buf.duration;
+      r.total += buf.duration;
+      r.sources.push(src);
+      if (last) src.onended = () => finish(id, r.total);
+    } else if (last) {
+      finish(id, r.total);
+    }
+    stats.speech = (stats.speech || 0) + 1;
+  };
+  return { ctx, replies };
+}

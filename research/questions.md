@@ -14,7 +14,7 @@ Decisions that are yours (visual identity, data leaving this Mac, new paid servi
   - My first two tries gave nonsense counts (laughs and troubles off by a factor of ten or more).
   - The third takes the range from the agent's own built-in expressions, and gives sensible numbers. The details and one judgement call are written down (D127).
 - **Also built since Report 22:** the agent's laugh sound (please listen, see the next item), your words recognised live as you speak, and your words stored after each sentence.
-- **Tests:** all 424 automatic checks pass.
+- **Tests:** all 424 automatic checks pass. *(Correction, later the same night: every check passed, but the test run itself then crashed while closing, so the overall result was a failure. Found and fixed in D132; the full run now passes cleanly.)*
 - **What needs you:** the laugh listening test (next item), and the sittings of Report 21 when convenient (camera, reading aloud, breathing; about 30 minutes, on mains power).
 
 ## Listening test: the agent's laugh (2026-11-29T18:34:33Z; spec M5 asks for it; nothing waits on it)
