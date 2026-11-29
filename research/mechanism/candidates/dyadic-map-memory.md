@@ -146,3 +146,44 @@ All on held-out Seamless people (person-disjoint split), judged on internal stat
 - **G0, the gate.** On held-out conversations, for pairs of time points (k_1, k_2) within a conversation whose positions g^s are close but whose recent event histories (last 60 s) differ (different routes), does the listener's response after k_2 resemble the listener's response after k_1 more than for time-matched pairs with distant positions, and more than for pairs matched on content embedding alone? A null here drops the candidate.
 - **C1 (one-shot, route-general binding).** Lesion the memory (reset per minute) vs. keep it; swap the position key for a content key and for a recency key at equal memory size; measure the person-specific information the retrieved content carries about the listener's next response at revisits reached by new routes, against surrogate listeners (another held-out person's memory). Predictions sealed before the run.
 - **C2 (context-split reading).** For moments with near-identical speaker face, does R (position + face key) carry information about the listener's response that the face-only key (associative mirror) does not?
+
+---
+
+## Critiques and answer (recorded 2026-11-29T17:54:40Z)
+
+Two independent critics, neither of whom wrote the design:
+- **Novelty and reduction:** [critique-dyadic-map-memory-novelty.md](critique-dyadic-map-memory-novelty.md).
+- **Concrete failures and argument checks:** [critique-dyadic-map-memory-failures.md](critique-dyadic-map-memory-failures.md) (numbers from a scratch numpy check of the design's own update rules on synthetic values: algebra, not evidence).
+
+**Findings accepted, in brief.**
+1. **Novelty: a recombination; the capability test fails.**
+   - The abelian default is a cumulative content key read through RoPE-style mixed frequencies (RoPE-Mixed, LieRE, CoPE-like positions). P1 is the commutativity of addition, so a key on the pooled sum of the same embeddings has it too.
+   - The free variant is TEM-t with continuous actions, close to PaTH's data-dependent products.
+   - C1 is covered by Ritter et al. 2018: the agent's own past internal state reinstated after one exposure, with frozen weights.
+   - C3 is co-occurrence pairs, as in ASL with a common stimulus, weighted by position.
+   - C4 is episodic-control draft scoring.
+   - The "no" entries for TEM in §4 described what TEM was tested on, not limits of the mechanism.
+2. **Copying.** r(y) is a held, delayed-copy route with one whole-face gain. The agent's own stored face includes its echo of him, and it is stored again at each visit:
+   - at gain 0.9 the stored lip pull reaches 2.4 c over 60 visits;
+   - at gain 1 the display is held for ever after he stops.
+   The ledger cannot see it (lags of minutes to days, beyond the 300-s scan). This breaks Q18.
+3. **Pass 14 broken through the body.** r(b) pulls the care drive, which the echo gate g and g_o read. Either P2 does not reach the pass-13 gap (overclaimed), or it reaches it by the route pass 14 rejected.
+4. **His face moves the position** with map.landmarks = T, through echo-driven display onsets in a_k and through the agent's own words, which are chosen by drafts.
+5. **The write rule reads his face.**
+6. **T1 broken.** The never-decaying g^s integrates counts and dwell times, so his tempo reaches the face through it, unseen by the ledger.
+7. **Draft scoring.** Scoring by care at the predicted place is scoring by his predicted state, the piece withdrawn in Report 2.
+8. **The nightly refit trains on a target that includes his face** (approval-open).
+9. **Mechanics.** P1 fails for the key as written (g^d in the key). Retrieval at β = log|𝓜| is effectively 1-nearest-neighbour. The regulation spans are circular. P5's categories percolate into one.
+10. **Tests.** C1 and C2 as sketched are listener-face prediction, a surface criterion (Q15). With the listener's face as the body proxy, a C2 "success" would certify a learned mimicry map.
+
+**Answer: dropped.** The novelty finding alone settles it: the default is a cumulative-content key, and the free variant is TEM-t, so there is no capability for a hand-off to test. The copy findings (2–4, 6) show that the design as written would also open routes the build core closed. No revision is attempted.
+
+**Lessons carried to the next candidates.**
+- **L1.** Integrating T events into a position gives a bag of events (an abelian code). A map earns route generalisation only through non-abelian structure with measured loop closure on real conversations. Absent that, "position" is pooled content.
+- **L2.** Any memory that replays the agent's own past displays is a cross-session delayed-copy route. Retrieval may only use partner-free content (the shadow's), with per-channel gains below 1.
+- **L3.** Nothing memory-derived may reach the echo gate g, g_o or any gain, including through the body or the drives. This is the pass-14 rule extended to the body.
+- **L4.** No write, consolidation or replay weight may read his face; no nightly refit may have his face in its target.
+- **L5.** Draft scoring may read only the agent's own predicted body change, never his predicted state.
+- **L6.** T fields must stay T1-compliant after integration; an integrator of T values is itself a count.
+- **L7.** Internal-state tests for any memory-like mechanism: put the engine in the listener's seat. A pass shows anticipation that leads the speaker's face, persists when his face is held neutral, vanishes when the memory is removed or swapped for another person's, and couples to his later words rather than his face. A copy audit runs at the lag between visits.
+- **L8.** Untried in the field, but an application, not a mechanism: a per-partner episodic store in listener models.
