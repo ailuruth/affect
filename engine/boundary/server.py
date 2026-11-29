@@ -37,7 +37,7 @@ MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-mode
 LOCK = ROOT / "engine" / "config" / "models.lock"
 PORT = 8764
 WEEK0_PORT = 8765
-PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js")
+PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js")
 VENDOR = {"/vendor/tasks-vision/": "mediapipe_tasks_vision_0.10.35/package/",
           "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task"}
 TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",

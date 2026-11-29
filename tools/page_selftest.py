@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import time
 import urllib.request
+from pathlib import Path
 
 from websockets.asyncio.client import connect
 
@@ -67,6 +68,16 @@ async def main(fake_media: bool = False, seconds: float = 20.0):
                 s = r["result"]["result"].get("value", "")
                 if s.startswith("self-test ok") or "error" in s.lower():
                     print("status:", s)
+                    for _ in range(60):                # the read-back runs after the status line
+                        r = await call("Runtime.evaluate", expression="window.__neutralPng || ''")
+                        png = r["result"]["result"].get("value", "")
+                        if png:
+                            import base64
+                            out = Path(__file__).resolve().parents[1] / "research" / "build" / "face_placeholder.png"
+                            out.write_bytes(base64.b64decode(png.split(",", 1)[1]))
+                            print("neutral placeholder saved to", out)
+                            break
+                        await asyncio.sleep(1)
                     break
                 await asyncio.sleep(1)
             else:

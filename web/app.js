@@ -1,6 +1,7 @@
 // The boundary page (spec §1.2.1): camera capture, the partner tracker at the camera rate and the own-face tracker at
 // 10 Hz on the avatar canvas, FaceFrames to the engine over /face, and the week-0 samples (checks 1 and 3) posted to
 // the check on 127.0.0.1:8765. The avatar (M5) is not drawn yet: the canvas stays a flat neutral grey.
+import { drawFace } from "/face.js";
 const statusEl = document.getElementById("status");
 const video = document.getElementById("video");
 const avatar = document.getElementById("avatar");
@@ -52,10 +53,10 @@ function onVideoFrame(now, meta) {
   video.requestVideoFrameCallback(onVideoFrame);
 }
 
+let ARKIT = null;
+fetch("/arkit.json").then((r) => r.json()).then((a) => { ARKIT = a; drawNeutral(); });
 function drawNeutral() {
-  const g = avatar.getContext("2d");
-  g.fillStyle = "#888";
-  g.fillRect(0, 0, avatar.width, avatar.height);
+  if (ARKIT) drawFace(avatar, new Array(52).fill(0), ARKIT);
 }
 
 function ownLoop() {
@@ -103,10 +104,30 @@ document.getElementById("selftest").onclick = async () => {
   });
   for (let i = 0; i < 30; i++) times.push((await one()).track_ms);
   times.sort((a, b) => a - b);
-  const msg = `self-test ok: tracker loaded in ${loadMs.toFixed(0)} ms; 30 frames of a blank canvas, ` +
-              `median ${times[15].toFixed(1)} ms, max ${times[29].toFixed(1)} ms (no face: not the check-1 number)`;
+  let seen = 0;
+  for (let i = 0; i < 10; i++) { const m = await one(); seen += m.present ? 1 : 0; }
+  const msg = `self-test ok: tracker loaded in ${loadMs.toFixed(0)} ms; 30 frames of the placeholder canvas, ` +
+              `median ${times[15].toFixed(1)} ms, max ${times[29].toFixed(1)} ms (not the check-1 number); ` +
+              `placeholder face found by the tracker in ${seen} of 10 frames`;
   console.log("[affect] " + msg);
   log(msg);
+  // read-back: each expression drawn on the placeholder, as the own-face tracker sees it (P3)
+  const probes = [["neutral", null], ["mouthSmileLeft", "mouthSmileRight"], ["jawOpen", null],
+                  ["browInnerUp", null], ["eyeBlinkLeft", "eyeBlinkRight"], ["mouthFrownLeft", "mouthFrownRight"]];
+  const rows = [];
+  for (const [a1, a2] of probes) {
+    const bs = new Array(52).fill(0);
+    if (a1 !== "neutral") { bs[ARKIT.indexOf(a1)] = 1; if (a2) bs[ARKIT.indexOf(a2)] = 1; }
+    drawFace(avatar, bs, ARKIT);
+    const reads = [];
+    for (let i = 0; i < 5; i++) reads.push((await one()).bs);
+    const mean = (n) => reads.reduce((s, r) => s + r[ARKIT.indexOf(n)], 0) / reads.length;
+    const watch = ["mouthSmileLeft", "jawOpen", "browInnerUp", "eyeBlinkLeft", "mouthFrownLeft"];
+    rows.push(a1 + ": " + watch.map((n) => `${n} ${mean(n).toFixed(2)}`).join(", "));
+  }
+  drawNeutral();
+  console.log("[affect] read-back | " + rows.join(" | "));
+  window.__neutralPng = avatar.toDataURL("image/png");
 };
 
 document.getElementById("mic").onclick = async () => {

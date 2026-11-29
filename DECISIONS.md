@@ -765,3 +765,22 @@ To change: `AU_MAP` and the kept arrays in engine/dyads/reduce.py; `MIN_ROOM` in
 - **Transfer:** network errors are now waited out with back-off (about 19 min in all) instead of failing the file. A dropped connection had failed 4,460 files in minutes. The run was restarted (resumable) and has had no failures since.
 
 To change: `voice_template_shapes`, `voice_render` and `voice_reply_limit` in engine/config/innate.py (then `make lock`); the 0.5 weight of Kokoro's own contour in engine/output/prosody.py; `RETRY_WAITS_S` in engine/dyads/transfer.py.
+
+## D120. M5: the neutral placeholder face, and what the own-face tracker reads from it (recorded 2026-11-29T17:44:22Z)
+- **`web/face.js` (`drawFace`)**: a procedural face on the avatar canvas, in greys only. It has an oval head with soft shading, eyes with gaze and a closing upper lid, brows, a nose, and a mouth with smile, frown, stretch, press, pucker and funnel, plus a lower face that drops with the jaw, and head pose.
+  - It is driven by the 52 ARKit blendshapes of each RenderFrame.
+  - It has no skin colour, hair, age or gender cues (Principle 8; Q2 stays open until the operator approves a look).
+- **The own-face tracker (P3) finds this face in 10 of 10 frames** in headless Chrome (`tools/page_selftest.py`), at a median of 13 ms per frame. It reads each expression back as:
+
+  | Expression drawn at 1 | Tracker reads |
+  |---|---|
+  | smile | 0.91 |
+  | inner-brow raise | 0.90 |
+  | blink | 0.72 (cross-talk: inner brow 0.60) |
+  | jaw open | 0.43 |
+  | frown | 0.00 |
+
+  The frown limits the agent's own reading of LD, whose copy ceiling is 0.05. A local picture of the neutral face is research/build/face_placeholder.png (git-ignored).
+- **Not yet:** the engine-to-page RenderFrame path that drives the face from the engine's action-unit output, and the page-side watchdog that eases to rest when frames stop.
+
+To change: the drawing in web/face.js; a different look is the operator's choice (Q2).
