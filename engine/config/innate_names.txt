@@ -144,6 +144,7 @@ pi0_rise_envelope_s
 pi0_rise_row
 pi0_rise_voice
 pi0_word_latch_row
+pi_tilde0_ridge
 pi_tilde_pull
 play_qhat_gain
 play_rise_tau_h

@@ -54,6 +54,31 @@ def pi0_matrix(own_rise_brow: bool = True) -> np.ndarray:
     return P
 
 
+PI_TILDE0_LOADS = ("drop", "rise", "word_latch", "low_energy", "activation")
+
+
+def pi_tilde0(present=None, own_rise_brow: bool = True) -> np.ndarray:
+    """Pi~0 (design r5 §2.6; spec §1.3): the ridge inverse of Pi0 over the loads PI_TILDE0_LOADS on the channels
+    `present` (indices into the 33; default all), as a (len(present), 3) matrix giving (V, A, T) = (rise +
+    word_latch, activation, low_energy) before clipping to [0, 1]. A masked channel is simply left
+    out of `present`. Innate from day 1: the face is read as the agent's own state that would have produced it."""
+    idx = list(range(N)) if present is None else list(present)
+    P = pi0_matrix(own_rise_brow)[idx][:, [DRIVERS.index(d) for d in PI_TILDE0_LOADS]]     # (n, 5)
+    lam = float(ENTRIES["pi_tilde0_ridge"].value)
+    inv = np.linalg.solve(P.T @ P + lam * np.eye(P.shape[1]), P.T)                         # (5, n)
+    to_vat = np.zeros((len(PI_TILDE0_LOADS), 3))
+    to_vat[PI_TILDE0_LOADS.index("rise"), 0] = 1.0
+    to_vat[PI_TILDE0_LOADS.index("word_latch"), 0] = 1.0
+    to_vat[PI_TILDE0_LOADS.index("activation"), 1] = 1.0
+    to_vat[PI_TILDE0_LOADS.index("low_energy"), 2] = 1.0
+    return (to_vat.T @ inv).T                                                              # (n, 3)
+
+
+def read_vat(x, present=None) -> np.ndarray:
+    """(V, A, T) in [0, 1] of face rows x[..., len(present)] through Pi~0."""
+    return np.clip(np.asarray(x, dtype=float) @ pi_tilde0(present), 0.0, 1.0)
+
+
 class DisplayDelta:
     """Delta: T inputs (161) -> 128 -> 18 open synergies (tanh x bound) -> channels (synergy matrix 18 x 33)."""
 

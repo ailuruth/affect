@@ -812,3 +812,12 @@ To change: the inverse table in engine/output/rig.py (innate, mirrors P₀); the
 - **Not yet:** Kyutai's streaming words for the live gates (M4), and the agent's own lines (they come with the Claude route, M6).
 
 To change: the turn gap that ends an utterance is `voice_features.turn_gap_s` in engine/config/innate.py.
+
+## D123. Π̃₀, the innate inverse of Π₀, built for the M3 instruments and fits (recorded 2026-11-29T18:13:56Z)
+- **`engine/routes/free_display.py`**: `pi_tilde0(present)` and `read_vat`.
+  - Π̃₀ is the ridge inverse of Π₀ over its five loads (drop, rise, word_latch, low_energy, activation) on the channels present, so masking a channel means leaving it out.
+  - It reads (V, A, T) = (rise + word_latch, activation, low_energy), clipped to [0, 1] (design r5 §2.6).
+- **New INNATE `pi_tilde0_ridge` = 0.01** (generic, fit definition). The design's day-1 check holds: a face of BI 0.5, LD 0.4, CHR 0.3 reads V = 1.0, A = 0, T = 0.
+- **Why now:** the event instruments of spec §5.0 (the trouble and need events, counted before any M3 fit) and the population word reader's target (§3.2) read faces through Π̃₀. The engine's `PiTilde0` stub is unchanged.
+
+To change: `pi_tilde0_ridge` in engine/config/innate.py (then `make lock`).

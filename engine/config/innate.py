@@ -218,6 +218,9 @@ _TABLE = (
     _C("grad_clip", 1.0, "-", "r6 §2.1", "bias", "gradient clip in replay"),
     _C("theta0_pull", 0.1, "-", "r6 §2.1", "bias", "pull to the initial weights"),
     _C("pi_tilde_pull", 0.1, "-", "spec §1.9", "bias", "pull of the own inverse to its ridge start"),
+    _C("pi_tilde0_ridge", 0.01, "-", "spec §1.3; design r5 §2.6", "generic",
+       "ridge of the innate inverse Pi~0 of Pi0 over the loads (drop, rise, word_latch, low_energy, activation): "
+       "small, so a face of BI 0.5, LD 0.4, CHR 0.3 reads V about 1 as design r5 states", "fit definition"),
     _C("calib_sigma_floor", 0.25, "fraction of sigma_ref", "r6 §2.1", "bias", "sigma_id >= 0.25 sigma_ref, at most x4"),
     _C("calib_mad_factor", 1.4826, "-", "r6 §2.1", "bias", "sigma_id from the median absolute deviation"),
     _C("calib_sigma_sessions", 6, "sessions", "r6 §2.1", "bias", "window of sigma_id"),
