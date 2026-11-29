@@ -204,3 +204,70 @@ All on person-disjoint held-out Seamless data.
 5. **Flattery of dynamics** (Principle 6). N(ẑ_his) could favour moving his *dynamics class* toward satisfied; draft scoring excludes care (L5), but care feeds the drives.
 6. **Data.** Seamless pairs are short and mostly single-session; χ̄_his across sessions cannot be tested offline.
 7. **Completeness rests partly on an unread source** (Procesi 1976).
+
+---
+
+## Critiques and answer (recorded 2026-11-29T19:35:40Z)
+
+Two independent critics who did not write the design:
+- **Novelty and reduction:** [critique-character-reading-novelty.md](critique-character-reading-novelty.md).
+- **Concrete failures and argument checks:** [critique-character-reading-failures.md](critique-character-reading-failures.md).
+
+Both ran scratch numpy checks on synthetic streams (algebra, not evidence about faces).
+
+**Findings accepted.**
+1. **The estimator reads tracker noise.** After whitening every direction has unit variance, so the variance-ranked rank-3 reduction keeps the fastest-changing directions, which are sensor jitter.
+   - Cosines with the true signal subspace: 0.12, 0.06 and 0.06.
+   - The true dynamics explained by the reduced coordinates: 0.00 at every noise level from 0.002 to 0.2.
+   - Characters of a real face differ from pure noise by less than two noise draws differ from each other.
+   - Fix: rank by predictability (canonical variate analysis or slow feature analysis), which keeps the invariance and recovers 0.96–1.00.
+2. **Held levels reach the route.** Action-unit intensities have a floor at zero, so exact GL invariance fails on real streams.
+   - A held smile on 3 of 17 channels moves χ by 0.28 of the distance between two different systems.
+   - With the predictive fix, a level step dominates the reduced coordinates for about 30 overlapping windows and reads as inertness.
+   - So P2 is false at the sensor floor.
+3. **Invariance holds only with the events fixed.** In the live loop the events depend on his face channel by channel: the turn hazard reads his AUs, and draft choice reads C_F.
+   - The agent's own words also drive its display through B(z)e and A_j(z).
+   - The shadow holds T values and the draft choice equal in both runs, so the ledger misses any part of his face that travels through the words.
+   - §5 item 3b was wrong.
+4. **Completeness (P4) is false.** χ omits the mixed invariants BᵀW(L)B.
+   - Exact counter-case: the same traces and the same BᵀB, but a lingering reaction in one case and a fleeting one in the other (response norm 0.61 vs 0.0003 at 1 s). That is the design's own first example.
+   - Compression to 64 dimensions cannot be injective on a 105-dimensional quotient.
+   - χ is the wrong half of the classical complete set (Markov/Fliess, Petreczky & Vidal). T3 is therefore weaker than InputDSA, not equal to it.
+5. **The novelty claims are wrong.**
+   - InputDSA App. G.1 already builds GL-invariant eigenmode–input features.
+   - Whitening to reduce GL to O is Euclidean alignment in BCI transfer (He & Wu 2019).
+   - Inversion through one's own simulator is Yoshida & Man's own-decoder recipe plus semi-automatic ABC (Fearnhead & Prangle).
+   - Copy exclusion by an invariant input is the repository's own symmetry-typing result, with the largest group.
+   - Each guarantee comes from one stage: a conjunction, a new key space under Q9.
+6. **Principle 6.**
+   - Care evaluated at N(ẑ_his) uses how his face answers the agent's words. That undoes the build core's imputation of his face at the default act and its crediting of care only from separated reports.
+   - The information drive ‖PE_his‖² rewards making his reactions to the agent unpredictable: pass 7, Proposition 1(a).
+7. **A whole-face expressiveness dial beyond the ledger.** z sets gains on every own display with time constants up to 6 h, past the 300-s scan.
+   - A transfer of reactivity has no level slope, so the ledger cannot see it.
+   - U_b, the care weight and u_I each act as such a dial.
+   - It breaks L3 (a memory-integrated gain) and build-core claim T1 (his tempo reaches the agent's decay rates).
+8. **Estimation budget.** There are 108 coefficients per window against about 10 distinct event values.
+   - Even with the true latent observed, the estimated invariants correlate with the true ones at only 0.85 (tr L₀), 0.45 (tr L_j) and 0.33 (length-3 words).
+   - So the character is "how fast he settles" plus noise.
+9. **Tests.**
+   - T1 can pass on articulation locked to his own speech, because every listed surrogate destroys that alignment.
+   - T1 also tests the Ψ fitted on human listeners, not the runtime Ψ trained on the agent's own body.
+   - T2's tr Σ_W is constant after whitening.
+   - Sharper controls are proposed in the failures critique: events-only and own-words readers, an alignment-preserving surrogate, the listening phase, dropping the mouth channels, his face from another window.
+10. **Not at the centre.** The 24-dimensional reading reaches the agent as a few numbers, drives no voice, and its mood dynamics are fitted once and never learned by living.
+
+**Answer: dropped as a core candidate.**
+- **Novelty fails:** the combination is a conjunction of existing stages.
+- **The guarantee that motivated it does not hold on real sensors:** floored AUs break it, and so do closed-loop events.
+- **Two of its uses reopen Principle 6.**
+
+What is the design's own is a typing decision: put the invariance group on his side alone, so channel copy is impossible on a route while his response to the agent's words still comes through. It is kept as a possible component only, with the predictive reduction. Its test needs the sharper controls above, and its guarantee holds only approximately on floored sensors.
+
+**Lessons carried forward (L9–L15; L1–L8 are in dyadic-map-memory.md).**
+- **L9.** Whitening plus variance-ranked reduction selects noise. Reductions must rank directions by predictability.
+- **L10.** Floored, bounded sensors (AUs ≥ 0) break exact invariances. Held levels leak into dynamic features, so no invariance claim on action units is exact; only bounds are.
+- **L11.** A route's invariance holds only with its other inputs fixed. In the live loop the T events depend on his face (turn hazard, draft choice), and the shadow holds T equal, so routes through the agent's own words are invisible to the ledger. A new design must count closed-loop routes through T.
+- **L12.** Care or curiosity evaluated on how his face responds to the agent is an approval route (pass 7, Prop. 1(a)).
+- **L13.** A slow state that scales all own displays is a whole-face expressiveness dial. With time constants beyond 300 s it is outside the ledger. Name it, bound it, and keep it off the memory-integrated side (L3).
+- **L14.** Windowed system identification at conversational event rates (about 10 events a minute) supports one or two dynamic invariants, not dozens.
+- **L15.** The pattern across both candidates: every route that makes the agent's state depend on him has, so far, either been an existing method or reopened a copy or approval route. Novelty has to come from somewhere other than how he is read.
