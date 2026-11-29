@@ -167,3 +167,32 @@ Each is registered under `M.partner_spec.<id>.v1`. A change to a threshold, wind
   - peak memory under 2 GB;
   - disk: VAD 23 MB, features under 0.5 GB;
   - run time about 1–2 h including the cross-fit of P0\*.
+
+---
+
+## Addendum after the SRM reading (2026-11-29; notes listed in research/mechanism/index.md, "The Social Relations Model …")
+
+The literature-first step is done as far as this network allows. Kenny's own primaries (Kenny 1994; Kenny & La Voie 1984; Back & Kenny 2010; Kenny, Kashy & Cook 2006; Kenny & Malloy 1988) were unreachable and are not cited. The SRM is read in Nestler et al. 2020 and Pillinger et al. 2023. Behavioural SRM studies: Wood et al. 2022, Hubbard et al. 2023, Kluger & Malloy 2019, Berrios et al. 2015.
+
+**What the literature leaves open, so the measurement is not redundant (Q15).**
+- No study read estimates a nonverbal relationship component that is stable across occasions.
+- None estimates one at the grain of single response windows.
+- None measures its formation among strangers within a session.
+
+Published "relationship" shares (30–62 %) are dyad × occasion on interaction-level aggregates, and are not comparable with this spec's per-window ICC.
+
+**Changes to version 2, to be folded into version 3 before the second critique.**
+1. **Estimator.** A cross-classified random-effects SRM per channel group is the primary estimate of Rel_S(1): random actor, partner, dyad, dyad × interaction and residual, fitted by REML or Bayes. The pair-pair moment estimator and gate G2 are cross-checks.
+2. **Symmetric matching.** S, O, X and N are matched identically on relative position. O and N have the same prompt status (both same-prompt where available, else both unmatched). Otherwise the subtraction carries σ_position² and (1 − w)·σ_topic² biases.
+3. **Minimum partners.** At least 3 distinct partners per listener and per speaker in the deciding sample. O is defined within the same stratum (stranger or familiar).
+4. **Standard readouts added:**
+   - dyadic reciprocity (i's relationship effect toward j against j's toward i);
+   - generalized reciprocity;
+   - an interaction-aggregate decomposition with odd/even-window indicators, comparable with Hubbard and Wood.
+5. **Bootstrap.** A person-level crossed (or connected-component) bootstrap is co-primary with the session bootstrap.
+6. **Expected gate behaviour, sealed:** G1 should pass easily; C_X ≈ 0 on the smile group is expected (partner effects on positive expression are near zero) and is not an instrument fault.
+7. **Predicted values revised.**
+   - Rel_S(1): 10⁻³–10⁻² (familiar), lower for strangers.
+   - Q1b (contingent): ≈ 0, since partner-driven moment-to-moment tracking is ≈ 0 in Pillinger.
+   - L clearly positive.
+   - Q1 null among strangers is the most likely outcome, and an informative one.

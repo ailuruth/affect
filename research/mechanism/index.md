@@ -157,3 +157,17 @@ Several PMC texts were read through the fetch tool's structured summaries (PMC s
 
 Reader's synthesis: a valenced coordinate emerges when the training signal has one dominant persistent latent cause, and discovery from scratch took billions of bytes; one person's year is 3–5 orders of magnitude less. Nothing in ML shows a label-free state that is global and reorganises perception, memory and action. The only mechanism is Eldar's pooled prediction-error integrator, which is designed. Proposed route (the reader's inference, unsupported by any study): globality derived from the body (all domains pay out through the same few regulated variables, so outcomes correlate), integrals of the agent's own credit signals with learned timescales and broadcast gains, tested by Calhoun's criterion (does the state switch input-output mappings?) and Flavell's five features. Objection: trained to predict him, what emerges is his evaluative state (copy and approval route); trained on its own body, it is the homeostatic core read out.
 
+## The Social Relations Model and partner-specific expressive behaviour (for measurement spec 2, 2026-11-29)
+
+Not read (hosts outside the network or paywalled): Kenny 1994, Kenny & La Voie 1984, Back & Kenny 2010, Kenny, Kashy & Cook 2006, Kenny & Malloy 1988. The SRM is read in open restatements by estimator authors.
+
+- [ML estimation of a social relations SEM (Nestler, Lüdtke & Robitzsch 2020)](notes/nestler-2020-ml-social-relations-sem.md) — SRM equations, round robin, ANOVA vs ML vs Bayes; few small groups estimate person effects poorly.
+- [A dynamic SRM for clustered longitudinal dyadic data (Pillinger et al. 2023)](notes/pillinger-2023-dynamic-social-relations-model.md) — repeated measures separate relationship from error; relationship ≈7–24 % of a 20-s snapshot (reader's derivation); partner-driven cross-lags ≈0.
+- [Tendency to laugh is a stable trait (Wood et al. 2022)](notes/wood-2022-laughter-round-robin.md) — laughter: actor 56 %, partner 4 %, relationship + error 39 %; dyadic reciprocity .38.
+- [Children's emotion expression, an SRM approach (Hubbard et al. 2023)](notes/hubbard-2023-children-emotion-expression-srm.md) — "happy": actor 20–44 %, partner ≈0, relationship 38–62 % (dyad × occasion); reciprocity .66.
+- [Question asking as a dyadic behavior (Kluger & Malloy 2019)](notes/kluger-malloy-2019-question-asking-srm.md) — a turn behaviour: actor ≈31–34 %, partner ≈13–18 %, relationship ≈29–39 %.
+- [Affective presence in speed-dating (Berrios, Totterdell & Niven 2015)](notes/berrios-2015-affective-presence-speed-dating.md) — felt positive affect: actor 30 %, partner 15 %, relationship ≈5 % after 4 min.
+- [Young children's emotional responses to new peers (Sosa-Hernandez et al. 2026)](notes/sosa-hernandez-2026-new-peer-affect-one-with-many.md) — one-with-many design; weak source.
+
+Reader's synthesis: for expressive behaviour, actor variance is large, partner variance near zero for positive expressions, and the dyad-specific term is large but in every study is dyad × occasion; no study estimates a relationship component stable across occasions for nonverbal behaviour, at the grain of single windows, or its formation among strangers. ICC 0.005 is a reasonable minimal effect (extrapolated). The spec's S-group replication is stronger than common practice; its hand-built estimator should be backed by a cross-classified random-effects SRM; matching must be symmetric across groups; seal a minimum number of partners per person; add reciprocity readouts and a crossed bootstrap.
+
