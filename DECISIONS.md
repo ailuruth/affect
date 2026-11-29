@@ -677,3 +677,15 @@ To change: `mlx_cache_limit_mb`, `breath_estimator` and `face_map_spans` in engi
   - With it, the same reading is transcribed to the end: WER 0.0435 on the synthetic voice. Tested with fake streams for every-word-once and word-start switching.
 
 To change: `asr_encoder_handover` and `asr_text_handover` in engine/config/innate.py (then `make lock`).
+
+## D113. M2: voice features, the ASR normaliser and the utterance embedding (recorded 2026-11-29T16:04:06Z)
+- **`engine/boundary/voice.py`** (spec §1.2.4): 10-ms analysis of his microphone audio.
+  - Per frame: pyworld F0 in semitones re 100 Hz, energy, a VAD at 9 dB above his own floor, burst energy BU, the 4–6 Hz modulation share r, the unvoiced-noise tilt q, breathiness BRE and the onset envelope.
+  - Per phrase: F0 level, F0 range, energy, a syllable-rate proxy, pauses inside his turn and his latency.
+  - Plus the innate burst split S42. Values are raw physical units; mapping them to his scale is the calibration's job, as for recorded people.
+  - One INNATE entry, `voice_features`, generic engineering.
+  - Checked on constructed tones (r separates 5-Hz modulated from steady voice) and on locally synthesised speech; not yet on his voice.
+- **`engine/boundary/asr/normaliser.py`**: one function for live and Seamless text. Lower case; bracketed events, laughter tokens and a filler list removed. "oh" and "ah" are kept, because they can carry meaning. INNATE `asr_normaliser`.
+- **`engine/boundary/embed.py`**: MiniLM from local files, each checked against models.lock (A17), hub offline. The 64-d projection refuses until the M3 fit writes it.
+
+To change: `voice_features` and `asr_normaliser` in engine/config/innate.py (then `make lock`).

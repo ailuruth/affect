@@ -13,6 +13,7 @@ appraisal_objective_l2
 appraisal_orient_basis
 appraisal_return_channels
 asr_encoder_handover
+asr_normaliser
 asr_text_handover
 assert_tol
 breath_estimator
@@ -169,6 +170,7 @@ token_estimate
 trace_taus_s
 turn_model_form
 turn_silence_min_s
+voice_features
 voice_onset_after_deadline_s
 voice_pause_s
 voice_templates

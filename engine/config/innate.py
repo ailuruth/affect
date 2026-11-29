@@ -340,6 +340,23 @@ _TABLE = (
     _C("asr_text_handover", {"period_steps": 1500, "warm_steps": 250}, "steps (12.5 Hz)", "spec §1.2.6", "generic",
        "a fresh recogniser model stream every 2 min, run 20 s alongside the old one, taking over at a word start: "
        "the model's cache state degrades after about 2,000 steps (D112)", "engineering"),
+    _C("voice_features", {"hop_s": 0.01, "f0_floor_hz": 60.0, "f0_ceil_hz": 500.0, "f0_ref_hz": 100.0,
+                          "vad_floor_pct": 10.0, "vad_floor_window_s": 30.0, "vad_above_db": 9.0, "vad_hang_s": 0.2,
+                          "phrase_gap_s": 0.25, "turn_gap_s": 1.0, "energy_span_db": 30.0,
+                          "am_window_s": 1.0, "am_band_hz": [4.0, 6.0], "am_total_hz": [1.0, 12.0],
+                          "syllable_band_hz": [3.0, 8.0], "syllable_min_gap_s": 0.1,
+                          "tilt_low_hz": [500.0, 2000.0], "tilt_high_hz": [4000.0, 8000.0], "tilt_mid_db": -6.0,
+                          "tilt_span_db": 6.0, "out_hz": 30.0},
+       "s, Hz, dB, %", "spec §1.2.4 (GeMAPS-lite; S42 inputs)", "generic",
+       "10-ms analysis, pyworld F0, an energy VAD above his own floor, phrase and turn gaps, the 4-6 Hz modulation "
+       "share of the burst envelope (r), the high/low tilt of unvoiced noise (q), the syllable-rate proxy; raw "
+       "physical units, mapped to his own scale by the calibration", "engineering"),
+    _C("asr_normaliser", {"fillers": ["uh", "uhm", "um", "umm", "er", "erm", "hmm", "hm", "mm", "mmm", "mhm"],
+                          "laugh_token_regex": "^(?:(?:ha|he|hi|ho)h?){2,}!*$|^hah$|^heh$|^lol$|^lmao$",
+                          "bracketed_regex": "[\\[(<{][^\\])>}]*[\\])>}]"},
+       "-", "spec §1.2.6; design r8.3 §6.7 item 3", "generic",
+       "one normaliser for live and Seamless text: lower case; bracketed events, laughter tokens ('haha') and the "
+       "filler list removed; numbers as the recogniser emits them", "engineering"),
     _C("breath_estimator", {"frame_s": 0.1, "band_hz": [150.0, 2000.0], "high_hz": [2000.0, 6000.0],
                             "rate_window_s": 30.0, "rate_min_s": 10.0, "rate_range_per_min": [5.0, 40.0],
                             "floor_window_s": 60.0, "floor_pct": 10.0, "hold_db": 3.0, "hold_min_s": 4.0,
