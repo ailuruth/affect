@@ -2,6 +2,13 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Operator note of 2026-11-30: commit trailers (recorded 2026-11-29T16:52:09Z; an instruction)
+
+- Every commit keeps the Claude Co-Authored-By line as it is, and adds the operator's own trailer: `Co-Authored-By: nobel2040ne <65430552+ailuruth@users.noreply.github.com>`.
+  - GitHub has no account named nobel2040ne, and the GitHub login on this Mac is ailuruth (ID 65430552). The operator chose that account's no-reply address when asked.
+- This repository's git user.email is set to that address (local to this repository).
+- Past commits are not rewritten.
+
 ## Operator note of 2026-11-30: the new-core search moves to its own session (recorded 2026-11-29T16:44:35Z; an instruction)
 
 - The search for a new core mechanism now runs in a separate cloud session, which writes only under research/mechanism/. This loop no longer runs a daily search pass.
