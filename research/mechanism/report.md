@@ -2,6 +2,26 @@
 
 Newest first.
 
+## Report 3: a third reading round, candidate 3, and a question about the novelty test (2026-11-29T20:11:44Z)
+
+- **Read** (19 sources, index.md):
+  - **Networks that change their own learning:** Backpropamine, Hebbian meta-learning, VSML, ANML, mood as momentum. "Emotion as the control of one's own learning" largely exists already. Rules learned from 4-minute conversations between strangers would only learn to adapt to a stranger for a few minutes.
+  - **What emerges without labels.** A valence direction appears in language models trained only to predict text, but only with billions of words, and it tracks the writer's feeling. No study shows a label-free state that is global and reorganises perception, memory and action. One person's year of conversation is 3–5 orders of magnitude too little for emergence by scale.
+- **Measured on the recorded conversations** (from your Mac's M3 work):
+  - partners' faces co-vary minute by minute only in the smile muscles;
+  - a conversation holds about two laughs and two or three strained moments;
+  - most of what links the two people runs through words and turns.
+- **Candidate 3, concern attention** (candidates/concern-attention.md).
+  - **The bottleneck:** today the agent reads each of your sentences as a few numbers, and only the latest one, so its feelings cannot be *about* anything you said earlier.
+  - **The design:** the agent keeps a few concerns, things said that mattered to its body. Each new sentence, together with the agent's needs, looks back over the conversation: concerns it touches are refreshed, the rest fade. Its face, its voice and the words Claude is shown come from the live concerns.
+  - **What it gives:** feelings that are about something, come back when the topic does, and last as long as the conversation keeps them alive. That last part is how long human episodes last in the data.
+  - **Status:** critique comes next.
+- **A question about the novelty test, for you to answer if you want to** (nothing waits on it). Every candidate so far, including this one, is judged a recombination by the critics, because they compare it with the general mechanism it is built from, wherever that mechanism has been used. Attention itself would fail that reading: Bahdanau's alignment is a soft lookup that already existed in statistics. Two readings are possible:
+  - **A. As now:** a capability counts as new only if no existing mechanism anywhere shows the same capability in an equivalent problem. I expect most candidates to keep failing, and the search to continue on that basis.
+  - **B. Domain reading:** a capability counts as new if no method used for this problem (affective agents, listener-reaction models, the current core) shows it, and its reason to exist is a measured bottleneck here, as attention's was in translation. More candidates would reach your Mac for testing.
+
+  Until you answer, the critics keep reading A, and each candidate file states its verdict under both.
+
 ## Report 2: a second candidate, four independent sketches, and a pattern (2026-11-29T19:37:11Z)
 
 - **What was read since report 1.** A second round of 39 primary sources in three groups (index.md):
