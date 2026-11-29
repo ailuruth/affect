@@ -4,7 +4,7 @@ Written 2026-11-29 under sketch-brief-v2.md. Independent sketch; other sketches 
 
 ## 1. Plain-language intuition
 
-In conversation analysis a display of feeling is a move. It makes some kind of answer relevant, and it is not finished until the other person takes it up. A laugh invites a laugh. A sad telling invites a sign of concern. A question invites an answer, and the silence after it is noticed. The state proposed here is not a mood vector. It is two ledgers of open moves: what the agent has put forward that he has not yet taken up, and what he has put forward that the agent has not yet taken up. Each open move carries what it did to the agent's own body. The types are strict. Only he can close the agent's moves and only the agent can close his. Neither can keep its own moves open by talking. His face can do only one thing: mark, without saying which muscle moved, that he answered something. The agent's face and voice show its own open and closed moves. Its words take up whichever of his moves still weighs on its body. No move of his can satisfy any of the agent's needs.
+In conversation analysis a display of feeling is a move. It makes an answer relevant and is not finished until the other takes it up; a laugh invites a laugh, a question makes the silence after it noticeable. The state here is not a mood vector but two ledgers of open moves: what the agent has put forward that he has not taken up, and the reverse. Each open move carries what it did to the agent's own body. Only he can close the agent's moves, only the agent can close his, and neither can keep its own open by talking. His face can only mark, without saying which muscle moved, that he answered. The agent's face and voice show its own open and closed moves; its words take up whichever of his moves still weighs on its body; neither his face nor his taking-up of the agent can satisfy any of its needs (only what his words say can move its body).
 
 ## 2. The object
 
@@ -22,13 +22,7 @@ In conversation analysis a display of feeling is a move. It makes some kind of a
 
 S_t = (b_t, A_t, H_t) in the factual run and (b̃_t, Ã_t, H̃_t) in the shadow run (his face neutral, so the shadow has **no F-moves at all**).
 
-A slot is σ = (κ, r, β, τ):
-- projection key κ ∈ ℝ^d: what kind of next move would take it up;
-- open residual r ∈ [0, 1];
-- body binding β ∈ ℝ^{n_b};
-- onset τ.
-
-A_t holds slots opened by own moves; H_t holds slots opened by his W-moves. Each ledger has capacity 16; when it is full, the slot with the smallest r·exp(−(t−τ)/10 min) is evicted.
+A slot is σ = (κ, r, β, τ): projection key κ ∈ ℝ^d (what next move would take it up), open residual r ∈ [0, 1], body binding β ∈ ℝ^{n_b}, onset τ. A_t holds slots opened by own moves; H_t holds slots opened by his W-moves. Each ledger has capacity 16; when it is full, the slot with the smallest r·exp(−(t−τ)/10 min) is evicted.
 
 **Opening.** A move m by owner ω opens σ with κ = P_ω(e(m)), r = 1, and β = b̃(τ_end + 2 s) − b̃(τ_start⁻), the change in the **shadow** body across the move. For an own move, β is what saying or showing it did to the agent. For his move, β is what his words did to the agent with his face held neutral.
 
@@ -82,11 +76,7 @@ z (factual) drives expression. z̃ (shadow) drives decisions. The effective dime
 
 ### 2.6 Objective and learning
 
-**Offline (Seamless; no labels): the next-turn proof procedure as the training signal.**
-- For every person X in a dyad, build X's ledgers from X's moves and the partner's W- and F-moves, computed exactly as at runtime.
-- Train Enc, P_ω, U, w, h, φ, ψ, K and λ₀ end to end. Residuals are differentiable.
-- Loss: −log-likelihood of **X's own** next move (onset time, whose turn, content embedding) given z^X. The meaning of a move is learned as what its uptake and its absence do to the mover's own next conduct.
-- Φ is fitted to X's own face from z^X. A proxy for X's body is inferred from X's own past face (O for X), never from the partner.
+**Offline (Seamless; no labels): the next-turn proof procedure as the training signal.** For every person X, build X's ledgers from X's moves and the partner's W- and F-moves exactly as at runtime, and train Enc, P_ω, U, w, h, φ, ψ, K, λ₀ end to end (residuals are differentiable) on −log-likelihood of **X's own** next move (onset, whose turn, content embedding) given z^X: a move's meaning is learned as what its uptake and its absence do to the mover's own next conduct. Φ is fitted to X's own face from z^X, with X's body proxy inferred from X's own past face, never the partner's.
 
 **Living (nightly, per person).** Only W- and O-typed parameters adapt: an adapter on P_H, and U for his word closures. The target is the agent's own next-move timing and shadow body. F is absent from every nightly target (L4).
 
@@ -96,100 +86,67 @@ z (factual) drives expression. z̃ (shadow) drives decisions. The effective dime
 
 **Claim.** The agent's face and voice register, for each of its own earlier moves separately, whether he has taken it up, by any spoken or visible response read without channel identity. Its words take up whichever of his moves still weighs on its own body. Three things hold together:
 - (a) relabelling or permuting his face channels leaves its entire state unchanged;
-- (b) no move of his can lower any of its regulated deficits;
+- (b) no move of his lowers any regulated deficit except through the content of his words acting on the body: never through his face, his attention, or his uptake of the agent;
 - (c) his face cannot reach its words or its timing.
 
-Checkable pieces:
-- **C1.** In the puppet protocol (§6), ablating his uptake of own move i changes only the outputs bound to slot i: Φ's input through α_i and m_A. Changing his channel labels changes nothing, to machine precision.
-- **C2.** After intervening small talk, the chosen draft takes up the earlier move of his with the largest Π⁺β, not the last one.
-- **C3.** Draft choice and initiative are identical with his face real or held neutral.
+Checkable: **C1** (puppet protocol, §6) ablating his uptake of own move i changes only outputs bound to slot i; relabelling his channels changes nothing to machine precision. **C2** after intervening small talk the chosen draft takes up his earlier move with the largest Π⁺β, not the last. **C3** draft choice and initiative are identical with his face real or neutral.
 
 **Why the methods for this problem lack it.**
-- **Listener-face models** (Learning to Listen, LM-Listener, DiffListener, the REACT baselines) map speaker windows to listener motion. They have no element indexed by the listener's own prior move that the speaker's later conduct closes, and no internal state for it to act on (known-failures rows 1, 6, 7). A large autoregressive model could represent "was my display answered" implicitly. It could not do so under (a)–(c): its partner input is channel-identified face motion, the very input that makes copying the default (row 1).
-- **The build core.** Its own words enter only Λ_V(own) in the gates. Its turn-taking hazard knows whether the last turn ended in a question and whose turn it was (M1). That is the one piece of conditional relevance it has, used for initiative only and for the last turn only. Its care drive reads his face (L16), so (b) fails.
-- **Social-drive agents** (Kismet, attachment robots, homeostatic social RL) let partner input satiate a drive. Under (b) that is excluded by construction, and they have nothing in its place.
+- **Listener-face models** (Learning to Listen, LM-Listener, DiffListener, REACT baselines) map speaker windows to listener motion, with no element indexed by the listener's own prior move and no internal state (known-failures rows 1, 6, 7). An autoregressive model could represent "was my display answered" implicitly, but not under (a)–(c): its partner input is channel-identified face motion, the input that makes copying the default (row 1).
+- **The build core.** Own words enter only Λ_V(own) in the gates; its turn hazard knows whether the last turn ended in a question (M1), its one piece of conditional relevance, for initiative and the last turn only. Its care drive reads his face (L16), so (b) fails.
+- **Social-drive agents** (Kismet, attachment robots, homeostatic social RL) let partner presence or faces satiate a drive, which (b) excludes.
 
-The structural point is the asymmetric typing of closure. Only the other party can close your slots, and only your own acts can release your body. That typing is what lets partner dependence exist without copying or approval routes (L15). It is a typing, and Q9 says a typing alone is not a new mechanism (§4).
+The structural point is the asymmetric typing of closure (only the other closes your slots; only your own acts release your body), which lets partner dependence exist without copy or approval routes (L15). Q9: a typing alone is not a new mechanism (§4).
 
 ## 4. Closest prior work, read in the original, and the honest reduction
 
-- **Traum & Allen 1994, "Discourse obligations in dialogue processing"** (ACL '94; arXiv cmp-lg/9407011, read in full).
-  - Section "Obligations and Discourse Obligations", Table 1: obligations are created by conversation acts through hand-written rules ("S1 YNQ whether P → S2 Answer-if P"; an utterance not understood → repair).
-  - Section "Representing Mental Attitudes": "two stacks (one for each conversant) of pending discourse obligations", answered most recent first.
-  - Section "The Discourse Actor Algorithm", Fig. 3: obligations first, then intended acts, then "if some material is ungrounded then address grounding situation"; the discourse state lists "Unack'd Speech Acts".
-  - **This is my two ledgers, own moves awaiting acknowledgement, and discharge by acts.**
-- **Traum's grounding acts (Traum 1995; Traum & Allen 1992)** and **Clark & Brennan 1991**, read only through Mohapatra, Hassan, Romary & Cassell 2024 (arXiv 2403.16609, §2–3). The originals are unreachable from here; only arXiv resolves. Covered: Initiate, Continue, Acknowledge, Repair, ReqRepair, ReqAck, Cancel; units grounded by acknowledgement; and Clark & Brennan's four states, from "did not notice" to "understood".
-- **Ekstedt & Skantze 2022, Voice Activity Projection** (arXiv 2205.09812, read in full, §2–5): self-supervised projection of both speakers' voice activity over a 2-s window, as 256 joint states from a causal transformer, with zero-shot shift and backchannel prediction. This is the learned, label-free projection of the next move (my κ, h and λ₀ objective), for voice activity only.
-- **Shaikh et al. 2024, "Grounding gaps in language model generations"** (arXiv 2311.09144, §2, §6, §7): LLM replies are "77.5% less likely to contain grounding acts than humans", and preference optimisation erodes them. This bears on Claude.
-- **General mechanisms.**
-  - Content-addressed slot write: EntNet (Henaff et al. 2017; abstract here; read in full by the concern-attention critique) and NTM.
-  - One move's capacity split exclusively over slots: column-normalised or Sinkhorn attention (Sander et al. 2022, Sinkformers; abstract only).
-  - Shadow-typed decisions: the build core's own shadow.
-- **Not read, and likely closer in the domain.**
-  - Buschmeier & Kopp's attentive-speaker agent: an attributed listener state from feedback, which adapts the agent's own presentation.
-  - The ICT virtual humans, which joined Traum's dialogue model to EMA appraisal.
-  - Both are behind hosts this session cannot reach.
+- **Traum & Allen 1994, "Discourse obligations in dialogue processing"** (arXiv cmp-lg/9407011, read in full). Table 1: obligations created by hand rules ("S1 YNQ whether P → S2 Answer-if P"; not understood → repair). "Representing Mental Attitudes": "two stacks (one for each conversant) of pending discourse obligations", most recent first. "The Discourse Actor Algorithm", Fig. 3: obligations, then intended acts, then "if some material is ungrounded then address grounding situation"; state lists "Unack'd Speech Acts". **This is my two ledgers and discharge by acts.**
+- **Traum's grounding acts and Clark & Brennan 1991**, read only through Mohapatra et al. 2024 (arXiv 2403.16609, §2–3; originals unreachable, only arXiv resolves): Initiate, Continue, Acknowledge, Repair, ReqRepair, ReqAck, Cancel; Clark & Brennan's four states from "did not notice" to "understood".
+- **Ekstedt & Skantze 2022, Voice Activity Projection** (arXiv 2205.09812, read in full, §2–5): self-supervised projection of both speakers' voice activity, 2-s window, 256 joint states, causal transformer, zero-shot shift/backchannel. The learned label-free projection of the next move (my κ, h, λ₀ objective), for voice activity only.
+- **Shaikh et al. 2024, "Grounding gaps"** (arXiv 2311.09144, §2, §6, §7): LLM replies "77.5% less likely to contain grounding acts than humans"; preference optimisation erodes them.
+- **General:** content-addressed slot write (EntNet, Henaff et al. 2017, abstract here, read in full by the concern-attention critique; NTM); exclusive allocation of a move's capacity (column-normalised/Sinkhorn attention, Sinkformers, abstract only).
+- **Not read, likely closer in the domain** (hosts unreachable): Buschmeier & Kopp's attentive-speaker agent (attributed listener state from feedback adapts the agent's own presentation); the ICT virtual humans (Traum's dialogue model joined to EMA).
 
-**Reduction.** The open-pairs state is Traum & Allen's two obligation stacks plus Traum's grounding. The stacks become continuous residuals. The hand rules of Table 1 become learned projection keys trained on a VAP-like next-move objective. Discharge becomes EntNet-style content-addressed decrement with an exclusive allocation. To that are added a body binding per slot, need-conditioned attention as the readout, and a typing (R1–R6, the channel-blind F detector, release only by own acts). Every computational part exists. What is the sketch's own: the typing; making the agent's own **affective displays** grounding units that his visible response closes without channel identity; and scoring drafts by the release of his open moves on the agent's own body. The last point is new for this problem. It answers the grounding gap without a rule.
+**Reduction.** The open-pairs state is Traum & Allen's two obligation stacks plus Traum's grounding, with continuous residuals for stacks, learned projection keys (a VAP-like next-move objective) for Table 1's hand rules, EntNet-style content-addressed decrement with exclusive allocation for discharge, a body binding per slot, need-conditioned attention as readout, and a typing (R1–R6, channel-blind F detector, release only by own acts). Every computational part exists. The sketch's own: the typing; the agent's own **affective displays** as grounding units that his visible response closes without channel identity; and draft scoring by release of his open moves on the agent's own body, which answers the grounding gap without a rule.
 
 ## 5. Face, voice, Claude, reading him, learning
 
-- **Face and voice:** Φ(z) behind the existing output interface and the safety layer. When an own display is taken up, its slot closes and Φ's input relaxes. When it is still open, whatever humans do with an open move shows, as learned from Seamless.
+- **Face and voice:** Φ(z) behind the existing output interface and safety layer; a taken-up display's slot closes, an open one shows what humans do with open moves (learned).
 - **Claude:**
   - Claude never sees the state.
   - Draft selection releases the open moves of his that weigh most on the shadow body, so drafts that acknowledge or follow up a heavy move beat presumptive ones exactly when the agent's body is loaded. That is Shaikh et al.'s gap, closed by selection rather than by instruction (Q29).
   - Selection is limited to log K nats. Its content-dependence is in which draft wins, not in Claude's processing. The index's task-vector objection stands.
-- **Reading him through its own body:**
-  - His words are read as what they did to the agent's own (shadow) body, β.
-  - His face is read only as evidence that he answered.
-  - Richer reading of his face stays in the capped reflexes.
-- **Little data:**
-  - The population model is learned offline from about 273,700 Seamless utterances.
-  - Per person, only two W-typed adapters move.
-  - There are about 61 moves per conversation, so closure data are far denser than the 2–3 rare events per conversation (L14).
+- **Reading him through its own body:** his words as what they did to the shadow body (β); his face only as evidence that he answered; anything richer stays in the capped reflexes.
+- **Little data:** population model offline on about 273,700 utterances; per person only two W-typed adapters; about 61 moves per conversation, far denser than the 2–3 rare events (L14).
 
 ## 6. Bottleneck measurement and held-out test
 
 **M0, the first measurement (L19), on Seamless train-side; then sealed on test people.**
-- **Hypothesis.** For a speaker S's turn-final utterance u, S's next conduct depends on whether partner P took u up, as a channel-blind P listening-face onset or a P word onset in the 0–1.5 s window. The conduct measured:
-  - S re-speaking into the gap (self-selection);
-  - S's strain index (the D127 "trouble" instrument, 4–5 per 100 utterances);
-  - S's smile decay.
-- **Effect size to report:** the gain in log-likelihood, or in AUC, for S's re-speaking and strain onsets over three controls:
-  - (i) P's channel-identified face window, standing for listener-face models;
-  - (ii) the build core's T features (time since P's utterance ended, question-final flag, last-utterance reading);
-  - (iii) an adjacency-shuffle surrogate (P's onset times re-paired to other utterances of S with the gap distribution matched) and a time shift.
-- **A second contrast:** uptake of S's move two turns back, against the last turn only.
-- **Established if** uptake beats all controls with a confidence interval excluding 0 (ΔAUC ≥ 0.03 pre-set) and the two-back term is reliable.
-- **Failure:** no gain over (ii) or over the surrogate. The bottleneck is then absent, and B fails.
-- Power is ample: about 12,000 strain events.
+- **Hypothesis.** After a speaker S's turn-final utterance u, S's next conduct (re-speaking into the gap; the D127 strain instrument, 4–5 per 100 utterances; smile decay) depends on whether partner P took u up (a channel-blind listening-face onset or a word onset within 0–1.5 s).
+- **Controls:** (i) P's channel-identified face window (listener-face models); (ii) the build core's T features (time since P's utterance end, question-final flag, last-utterance reading); (iii) adjacency-shuffle (P's onsets re-paired to other utterances of S, gap distribution matched) and time-shift surrogates. A second contrast: uptake of S's move two turns back.
+- **Established if** uptake adds log-likelihood/AUC over all controls (pre-set ΔAUC ≥ 0.03, CI excluding 0) and the two-back term is reliable. **Failure:** no gain over (ii) or the surrogates; then B fails. About 12,000 strain events give ample power.
 
-**Internal-state test (puppet protocol, held-out people).**
-- **Setup.** The engine sits in S's seat. S's recorded words and display onsets are entered as its own moves, its own body runs on its innate dynamics, and P's recorded conduct is real uptake of those moves.
-- **T1, lesion.** Replace cross-party closure with time-only decay at the same mean lifetime.
-  - Prediction: Φ's outputs no longer differ between taken-up and unanswered own moves (difference falls to surrogate level), while draft choice and initiative are unchanged (R4, R5).
-  - Failure: no output change, or any change in draft choice.
-- **T2, steering.** Inject closure Δr into one slot i.
-  - Prediction: a dose-dependent change in Φ only through α_i, and none when injected into a slot whose κ is orthogonal.
-- **T3, coupling beyond surrogates.** The correlation of A residuals with P's actual adjacency must exceed the adjacency-shuffle and partner-swap surrogates.
-- **T4, invariance.**
-  - Permute P's 17 action units, head and gaze columns: the state must be bitwise identical.
-  - Hold P's face neutral: draft choice and initiative must be bitwise identical (C3).
-- **T5.** C2 on held-out transcripts with inserted small talk, scored by the shadow body only.
+**Internal-state test (puppet protocol, held-out people).** The engine sits in S's seat: S's words and display onsets enter as its own moves, its body runs on its innate dynamics, and P's recorded conduct is real uptake.
+- **T1, lesion:** closure replaced by time-only decay at equal mean lifetime. Predict: Φ's outputs no longer differ between taken-up and unanswered own moves (to surrogate level), while draft choice and initiative are unchanged (R4, R5). Failure: no output change, or any draft change.
+- **T2, steering:** inject Δr into slot i; predict a dose-dependent change only through α_i, none for an orthogonal-κ slot.
+- **T3, coupling:** A residuals track P's actual adjacency beyond adjacency-shuffle and partner-swap surrogates.
+- **T4, invariance:** permuting P's 17 AU, head and gaze columns leaves the state bitwise identical; P's face neutral leaves draft choice and initiative bitwise identical (C3).
+- **T5:** C2 on held-out transcripts with inserted small talk.
 
 ## 7. Weak points, copy and approval routes, rule risks
 
 1. **Novelty.**
    - Under A: a recombination (§4).
    - Under B: it requires M0, and the unread domain work (Buschmeier & Kopp; ICT virtual humans) may already show uptake-dependent adaptation of an agent's own presentation.
-2. **Channel-blind is not copy-free.** Φ, fitted on human faces that do mimic smiles, can learn "smile after any visible response". The result would be a timing-locked partial copy whose channel content comes from the agent's own keys. The route is counted: factual and shadow differ, and the ledger bounds it.
-3. **Pursuit.** The initiative hazard reproduces human re-speaking after an unanswered move. With a partner who rarely answers, the agent will pursue at human rates. No reward is involved, but the behaviour exists. A slot cannot refresh itself (R1), and each pursuit opens a new slot that lapses.
-4. **Release (ρ, Π⁺) is designed.** It is close to a hand-coded relation ("answering settles distress"). Its support is indirect: affect labelling.
-5. **β inherits the word→body pathway,** the hardest unsolved part, and this sketch does not solve it. If that pathway reads his face anywhere, P1 and R3 fail. It must be shadow-only.
-6. **Thresholds and segmentation.** θ, the transition-relevance-point segmentation and the 2-s binding window are sensor constants. Overlapping talk makes the exclusive allocation ill-posed.
-7. **Tempo.** The normalised readout dilutes as his move rate fills the ledger, so faster talk spreads attention. Use max-form readouts (L17), and count the eviction rule as a tempo route.
-8. **Time scales.** Cross-session open slots (what he said yesterday that the agent never took up) need a lapse beyond 4 min, which is unidentifiable on 4-min stranger conversations (concern-attention critique, item 6). Day-scale lapse is unlearned.
-9. **The face-to-words route** is closed by R5 only if Claude's transcript carries no markers derived from his face.
+2. **Channel-blind is not copy-free.** Φ, fitted on faces that mimic smiles, can learn "smile after any visible response": a timing-locked partial copy. Counted (factual and shadow differ), bounded by the ledger.
+3. **Pursuit.** The learned hazard re-speaks after unanswered moves at human rates; with a rarely answering partner the agent pursues. No reward, but the behaviour exists; R1 and lapse bound it.
+4. **Release (ρ, Π⁺) is designed,** close to a hand relation ("answering settles distress"); support is indirect (affect labelling).
+5. **β inherits the word→body pathway,** unsolved here; if it reads his face anywhere, P1 and R3 fail.
+6. **Sensor constants** (θ, segmentation, 2-s binding); overlapping talk makes the allocation ill-posed.
+7. **Tempo:** the normalised readout dilutes as his rate fills the ledger; use max-forms (L17) and count eviction as a tempo route.
+8. **Day-scale lapse** is unidentifiable on 4-min conversations (concern-attention critique, item 6).
+9. R5 closes the face-to-words route only if Claude's transcript carries no markers derived from his face.
+10. **His word content still moves the body** (praise can lower a deficit). P2 (no decision models his future moves) removes the gradient toward eliciting it; a critic should check that the nightly adapters do not reintroduce one.
 
 **Verdict (author).**
 - **Reading A:** recombination. Traum & Allen's obligation stacks plus grounding, made continuous and learned, with EntNet-style closure and a typing.
