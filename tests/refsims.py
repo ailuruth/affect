@@ -15,6 +15,37 @@ ROOT = Path(__file__).resolve().parents[1]
 SIMS = ROOT / "research" / "foundations" / "sims"
 
 
+def lfilter_unfused(b, a, x, axis=-1):
+    """scipy.signal.lfilter's direct form II transposed recursion, with every product rounded before it is added.
+
+    The sims references were computed on x86-64, where scipy's compiled lfilter rounds each product. scipy's
+    arm64 macOS build fuses them (clang contracts `z + b*x` into one fused multiply-add by default), so on the
+    operator's Mac lfilter differs from the reference's arithmetic in the last bits (about 4e-17, measured
+    2026-11-29). The regression tests compare the engine with the reference arithmetic, not with whichever build of
+    scipy is installed, so they use this. Same operation order as scipy's `_imp_lfilter`; b and a are normalised
+    by a[0] as scipy does."""
+    b = np.atleast_1d(np.asarray(b, dtype=float))
+    a = np.atleast_1d(np.asarray(a, dtype=float))
+    b, a = b / a[0], a / a[0]
+    k = max(len(a), len(b))
+    b = np.concatenate([b, np.zeros(k - len(b))])
+    a = np.concatenate([a, np.zeros(k - len(a))])
+    x = np.moveaxis(np.asarray(x, dtype=float), axis, -1)
+    y = np.empty_like(x)
+    z = [np.zeros(x.shape[:-1]) for _ in range(k - 1)]
+    for n in range(x.shape[-1]):
+        xn = x[..., n]
+        if k == 1:
+            y[..., n] = xn * b[0]
+            continue
+        yn = z[0] + b[0] * xn
+        for i in range(k - 2):
+            z[i] = z[i + 1] + xn * b[i + 1] - yn * a[i + 1]
+        z[k - 2] = xn * b[k - 1] - yn * a[k - 1]
+        y[..., n] = yn
+    return np.moveaxis(y, -1, axis)
+
+
 def _lines(path: Path, start: str, count: int = 1) -> str:
     src = path.read_text().splitlines()
     i = next(n for n, ln in enumerate(src) if ln.startswith(start))
@@ -25,7 +56,7 @@ def g9(fs: float = 10.0) -> dict:
     """lp, delay and fast of design-g9/ledger_lag120.py, executed at sample rate fs."""
     p = SIMS / "design-g9" / "ledger_lag120.py"
     src = (_lines(p, "def lp(x, tau)") + _lines(p, "def delay(x, n)", 2) + _lines(p, "def fast(u, G, dl=0.45)"))
-    ns = {"np": np, "lfilter": lfilter, "fs": fs}
+    ns = {"np": np, "lfilter": lfilter_unfused, "fs": fs}
     exec(src, ns)
     return ns
 

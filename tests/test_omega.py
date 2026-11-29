@@ -149,7 +149,7 @@ def test_isolation_flags_and_environment(env, traffic_off):
         assert a[a.index("--tools") + 1] == ""
         assert "--strict-mcp-config" in a and json.loads(a[a.index("--mcp-config") + 1]) == {"mcpServers": {}}
         assert a[a.index("--permission-mode") + 1] == "default"
-        assert a[a.index("--model") + 1] == "haiku" and a[a.index("--effort") + 1] == "low"
+        assert a[a.index("--model") + 1] == op.SWITCHES["claude_model"].value and a[a.index("--effort") + 1] == "low"
         assert a[a.index("--output-format") + 1] == "stream-json" and "--include-partial-messages" in a
         assert a[a.index("--input-format") + 1] == "stream-json"
         assert a[a.index("--system-prompt") + 1] == L.instruction()

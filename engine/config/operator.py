@@ -30,8 +30,9 @@ SWITCHES = {
     "restore_lost_behaviours": Switch((), "Q32", True, "none", True),
     # Q36 (answer of 2026-11-28): pin an exact model. The exact id is not known before the first call; the first id
     # the CLI reports is recorded and any other id silences the agent (D102, D103). At the week-0 test calls the
-    # operator sets this to that exact id (research/build/handoff.md).
-    "claude_model": Switch("haiku", "D84; Q36 (pin the exact id at week 0)", True, "as listed"),
+    # operator sets this to that exact id (research/build/handoff.md). Pinned 2026-11-29 from the first week-0 test
+    # call on his Mac: the CLI (Claude Code 2.1.332) reported claude-haiku-5-5 for `--model haiku` (D109).
+    "claude_model": Switch("claude-haiku-5-5", "D84; Q36 (pinned at week 0, D109)", True, "as listed"),
     "effort": Switch("low", "D84", True, "as listed"),
     "pool_size": Switch(3, "D84", True, "as listed"),
     "send_text_to_anthropic": Switch(True, "Q34 item 1", True, "Claude route off"),

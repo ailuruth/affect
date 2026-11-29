@@ -1,8 +1,9 @@
 """Checks 11-15: the Claude Code command-line tool, through the operator's own login, text only (D84).
 
 Refuses until `claude_test_calls_m1` (Q34 item 1, M1 test calls only) is answered. Every call sends only short
-scripted text written here (no audio, video, features, state or anything about him), with model `haiku`, effort
-`low`, no tools, a fixed one-line system prompt, and the auto-updater off. Sub-commands, 20 calls each:
+scripted text written here (no audio, video, features, state or anything about him), with the pinned model and
+effort (operator switches), the engine's isolation flags (no settings, hooks, tools or MCP servers), a fixed one-line
+system prompt, and the auto-updater off. Sub-commands, 20 calls each:
   resume      a hand-written transcript (a session file with a code word) is resumed with --fork-session: accepted
               if the reply contains the code word, identical if the hand-written file is byte-identical afterwards
   thinking    calls at effort low: runs whose stream contains any thinking content
@@ -24,7 +25,9 @@ import time
 import uuid
 from pathlib import Path
 
+from engine.config import operator as op
 from engine.config.innate import ENTRIES
+from engine.omega.isolation import ENV_REMOVED
 from tools.week0 import common, thresholds
 
 SYSTEM = "Answer in one or two short plain sentences."
@@ -33,12 +36,23 @@ SENTENCE_END = re.compile(r"[.!?](\s|$)")
 
 
 def _base(sw) -> list:
-    return [common.require_tool("claude", "install Claude Code and log in first"), "-p", "--model", sw["claude_model"],
-            "--effort", sw["effort"], "--tools", "", "--system-prompt", SYSTEM, "--strict-mcp-config"]
+    """The engine's isolation flags (engine/omega/isolation.py `command`), so the checks measure the calls the engine
+    will make: without `--setting-sources ""` the operator's own hooks, plugins and CLAUDE.md files load into every
+    call (measured on his Mac: about 6,100 input tokens instead of about 600)."""
+    return [common.require_tool("claude", "install Claude Code and log in first"), "-p", "--setting-sources", "",
+            "--tools", "", "--strict-mcp-config", "--mcp-config", json.dumps({"mcpServers": {}}),
+            "--permission-mode", "default", "--model", sw["claude_model"], "--effort", sw["effort"],
+            "--system-prompt", SYSTEM]
 
 
 def _env() -> dict:
-    return dict(os.environ, DISABLE_AUTOUPDATER="1")
+    """The engine's environment for its Claude processes (isolation.ENV_REMOVED dropped, auto-updater off, and
+    non-essential traffic off as the operator chose, Q34 item 3)."""
+    env = {k: v for k, v in os.environ.items() if k not in ENV_REMOVED}
+    env["DISABLE_AUTOUPDATER"] = "1"
+    if op.SWITCHES["nonessential_traffic_off"].value is True and op.SWITCHES["nonessential_traffic_off"].answered:
+        env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
+    return env
 
 
 def stream_call(sw, prompt: str, cwd: Path, extra=()) -> dict:

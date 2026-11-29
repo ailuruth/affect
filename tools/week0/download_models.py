@@ -26,10 +26,23 @@ MODELS_LOCK = common.ROOT / "engine" / "config" / "models.lock"
 MODELS = (
     ("mediapipe_tasks_vision_0.10.35", "npm", "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.35.tgz", 0.02),
     ("face_landmarker", "url", "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", 0.01),
-    ("kyutai_stt_1b_en_fr", "hub", "kyutai/stt-1b-en_fr-mlx", 2.0),
+    ("kyutai_stt_1b_en_fr", "hub", "kyutai/stt-1b-en_fr-mlx", 2.4),
     ("whisper_small", "hub", "mlx-community/whisper-small-mlx", 0.5),
     ("all_minilm_l6_v2", "hub", "sentence-transformers/all-MiniLM-L6-v2", 0.1),
 )
+# Hub repositories: the exact revision (the commit listed on 2026-11-29) and the files the runtimes load. Without the
+# file list, the MiniLM repository brings 0.98 GB of ONNX, OpenVINO, TensorFlow and Rust copies of a 91 MB model.
+HUB_FILES = {
+    "kyutai/stt-1b-en_fr-mlx": ("2b995724eef1e964b7ccb6a762b35a665c4abe0d",
+                                ["config.json", "model.safetensors", "mimi-pytorch-e351c8d8@125.safetensors",
+                                 "tokenizer_en_fr_audio_8000.model"]),
+    "mlx-community/whisper-small-mlx": ("45f3915923c7a79a5a5b5a7d909d39aeb0e5630e", ["config.json", "weights.npz"]),
+    "sentence-transformers/all-MiniLM-L6-v2": ("1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+                                               ["config.json", "config_sentence_transformers.json", "modules.json",
+                                                "sentence_bert_config.json", "1_Pooling/config.json", "model.safetensors",
+                                                "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json",
+                                                "vocab.txt"]),
+}
 
 
 def spare_gb(path: Path) -> float:
@@ -57,7 +70,8 @@ def download(name: str, kind: str, source: str, dest_root: Path) -> Path:
     dest = dest_root / name
     if kind == "hub":
         hub = common.lazy("huggingface_hub", "uv sync --extra engine")
-        hub.snapshot_download(repo_id=source, local_dir=str(dest))
+        revision, files = HUB_FILES[source]
+        hub.snapshot_download(repo_id=source, revision=revision, allow_patterns=files, local_dir=str(dest))
     elif kind == "npm":
         tgz = dest / "package.tgz"
         _fetch(source, tgz)

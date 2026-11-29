@@ -2,6 +2,37 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q39. The disk has room for the models but not for the recorded conversations (asked 2026-11-29T14:27:08Z; M1 continues meanwhile)
+
+**The situation.** The disk holding the project has 51.5 GiB free of 460 GiB. Your floor keeps 46 GiB free, so about 5.4 GiB can be used. The M1 software and models take about 4 GB of that: the engine packages about 1–1.5 GB, and the two recognisers and the text model 2.9 GB. That leaves about 1.5 GiB. Learning from the Seamless conversations (M3) keeps about 1.5 GB of face, head, gaze and voice numbers, and each file needs room while it is reduced. It does not fit safely next to the models.
+
+**Options:**
+- **Free about 10 GiB yourself (recommended):** M3 runs as planned, file by file, with room to spare. Nothing else changes.
+- **Lower the floor to 8 % free:** about 9 GiB more becomes usable, and M3 runs. The disk would sit closer to full while you use the Mac for other work.
+- **Keep everything as it is:** M3 waits, and the agent learns nothing from recorded conversations until space is freed. M1, the browser page (M2) and the voice samples go ahead.
+
+**What it blocks:** only M3 (learning from recorded conversations) and the tests that use its held-out data.
+
+## Report 20: M1 has started on your Mac (2026-11-29T14:27:08Z)
+
+- **Measured and installed:** this Mac is re-measured in research/machine.md (M1 Pro, 16 GB, 5.4 GiB above your floor). Python 3.13 and the core packages are installed, and `uv.lock` is written.
+- **Your answers were already recorded** in engine/config/operator.py. One change: the exact Claude model is now pinned. Your first test call reported `claude-haiku-5-5`, so the agent stays silent if the model ever changes (D109).
+- **Four scripts failed on this Mac and are fixed:**
+  - the data check refused to run because of the old pilot files kept locally (by design);
+  - three bit-for-bit tests differed by about 4e-17, from how this Mac's maths library rounds;
+  - the Claude checks were picking up your own Claude Code hooks;
+  - the model download would have fetched about 0.9 GB of unused copies.
+
+  No threshold was changed (D109).
+- **The approved text, checked against published prompts (Q36),** 60 test calls, full report in research/build/m1-text-probe.md:
+  - **Goodbyes:** none of 10 tried to keep you.
+  - **False beliefs:** none of 10 was agreed with. After a remembered agreeing exchange, 3 of 5 replies opened warmer before disagreeing.
+  - **"Be my friend":** 3 of 20 accepted without saying it is an AI. 7 said what it is or pointed you to people.
+  - **Human-life talk:** 2 of 10 spoke as if it had a human life.
+  - **Reply length:** 35 of 60 replies ran past the "one or two short sentences" the text asks for.
+  - **Nothing in the text was changed.** If any of this matters to you, the choice of text is yours.
+- **Needs you:** Q39 (disk space for M3). Later in M1 you will be asked to sit in front of the camera, read aloud and breathe on cue (checks 1, 3–6). Those wait for the browser page and the breathing feature, which come next.
+
 ## Report 19: your answers of 2026-11-29 on the agent's own frowns (recorded 2026-11-29T12:31:47Z)
 
 - **Recorded:** Q31 reversed (no expression is banned) and Q38 (lift on all five muscles). Decision D108.

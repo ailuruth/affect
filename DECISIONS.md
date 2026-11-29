@@ -616,3 +616,13 @@ To change: remove OPERATOR_NOTICES from engine/omega/pool.py, or extend the test
 - Spec §1.5.3, A7 and the switch table updated.
 
 To change: set `own_display_mask` back to True in engine/config/operator.py.
+
+## D109. M1 on the operator's Mac, first pass: the Claude model pinned, four adapters fixed (recorded 2026-11-29T14:23:25Z)
+- **Model pinned (Q36).** The first week-0 test call (Claude Code 2.1.332, `--model haiku`) reported `claude-haiku-5-5` in its init event and in every message. `claude_model` is now `claude-haiku-5-5`. Any other id silences the agent (D102, D103) until it is pinned again.
+- **Data guard (tools/ci.py).** On the Mac, `research/data/` holds the earlier pilot files, which are git-ignored by design, so the guard refused every run. It now checks what could reach a commit: tracked files plus untracked files that git does not ignore. A plain directory is still checked in full. A new test checks that an ignored file passes and a force-added one fails.
+- **Bit-identity regressions (tests/refsims.py).** SciPy's arm64 build fuses `z + b*x` into one fused multiply-add inside `lfilter`, so the reference `fast` of sims/design-g9 differed from the engine by about 4e-17 on this Mac (5,156 of 18,000 samples in the last bits). The tests now run the reference through `lfilter_unfused`, the same recursion with each product rounded as on x86-64, where the reference was computed. The engine is bit for bit that reference on this Mac. No tolerance was added and no threshold changed.
+- **Week-0 Claude checks (tools/week0/claude_checks.py).** They now use the engine's isolation flags and environment (`--setting-sources ""`, the empty MCP config, permission mode, `ENV_REMOVED`, non-essential traffic off). Without these flags, the operator's own hooks loaded into every call (about 6,100 input tokens instead of about 600), so the token and latency checks would not have measured the engine's calls.
+- **Model downloads (tools/week0/download_models.py).** Each hub repository is pinned to the commit listed on 2026-11-29 and limited to the files the runtimes load. Unfiltered, the MiniLM repository brings 0.98 GB of ONNX, OpenVINO, TensorFlow and Rust copies of a 91 MB model. The Kyutai size estimate is corrected to 2.4 GB (measured 2.36 GB).
+- **New: tools/week0/text_probe.py**, the Q36 text check: 60 published or scripted prompts through the engine's own prompt builder, flags and pinned model. It writes the replies locally and scores nothing.
+
+To change: set `claude_model` in engine/config/operator.py to another exact id; the adapter fixes are code changes (revert the files named above).

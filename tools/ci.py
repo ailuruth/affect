@@ -39,14 +39,30 @@ def result_file_ok(p: Path) -> bool:
                               and d.get("synthetic", False) is False for d in docs)
 
 
+def _candidate_files(root: Path) -> list:
+    """Files that could reach a commit. In a git work tree: tracked files plus untracked files git does not ignore
+    (on the operator's Mac, research/data/ and the store exist locally and are git-ignored by design). Elsewhere
+    (a plain directory, e.g. a test's tmp_path): every file."""
+    try:
+        top = subprocess.run(["git", "-C", str(root), "rev-parse", "--show-toplevel"], capture_output=True,
+                             text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        top = ""
+    if top and Path(top).resolve() == root.resolve():
+        ls = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                            capture_output=True, check=True).stdout
+        return [Path(x) for x in ls.decode("utf-8").split("\0") if x]
+    return [p.relative_to(root) for p in root.rglob("*")]
+
+
 def data_violations(root: Path = ROOT) -> list:
-    """Recorded or operator data must never be in the checkout: anything under the store, dyad-cache or data
+    """Recorded or operator data must never be committable: anything under the store, dyad-cache or data
     paths, any file under research/build/results/ other than Markdown or an eval/ summary (result_file_ok), any
     .npy/.npz above 1 MB."""
     root = Path(root)
     out = []
-    for p in root.rglob("*"):
-        rel = p.relative_to(root)
+    for rel in _candidate_files(root):
+        p = root / rel
         if any(part in SKIP for part in rel.parts) or not p.is_file():
             continue
         r = rel.as_posix()
