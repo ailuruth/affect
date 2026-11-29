@@ -2,6 +2,24 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 18: the day's one search, about frowns and how fast feelings reach the face (new Q38; 2026-11-29T00:29:44Z)
+
+- **What was read:** seven studies (one reading pass, the one allowed today):
+  - facial signals in questions and answers;
+  - the "not face" people make for "no";
+  - how observers read moving faces;
+  - mimicry of fear and disgust;
+  - anger shown in negotiation;
+  - two studies timing appraisal in the face.
+
+  Several older primary sources could not be reached and are listed as such.
+- **What it found:**
+  - **The zero limit on copied anger, disgust and contempt matches people.** People in conversation do not copy a partner's frown, sneer or disgust. The safety net's session-long cut to zero on those muscles needs no change.
+  - **What the agent cannot do comes from your earlier ban, not the safety net.** The agent's own displays from your words never reach the safety net. Your Q31 choice (no learned anger, disgust or contempt) works by muscle, and the same muscles also make a puzzled or questioning frown, the face for "no", the sad brow and the eye squeeze in laughter. So the agent cannot learn those either. This is new **Q38**.
+  - **Timing.** Appraisal reaches a person's face 0.1–1.4 s after the event. The agent's built-in displays fit that. Its learned listener display is coarser (2-s steps from the end of your sentence). The one-minute evidence floor does not delay single displays.
+- **One test to add later:** whether a route that relaxes the agent's brow when you smile could trip the zero limit.
+- **No new core:** twenty passes.
+
 ## Report 17: how companion AIs harm people over months, and three new questions for you (2026-11-28T13:37:33Z)
 
 - **What was read:** a reading pass on documented long-term harms of companion AIs. The sources were:
@@ -919,3 +937,19 @@ In a four-week trial with about a thousand people, heavier daily use of a chatbo
 Whichever you choose, the limit shows only as silence, never as the agent being tired or needing anything.
 
 **Answer (operator, 2026-11-28; recorded 2026-11-28T14:53:34Z): U0.** A weekly usage report for the operator only; the engine never reads it. Recorded as D104.
+
+## Q38. Should the agent be able to learn brow lowering and lid tightening of its own? (asked 2026-11-29T00:29:44Z; nothing changes until you answer)
+
+You chose (Q31, D96) that the agent never learns to show anger, disgust or contempt. That ban works by muscle. People use the same muscles to:
+- ask a question (a frown in about 13 % of questions, often starting just before the words);
+- say "no" or disagree;
+- show they did not follow;
+- look sad;
+- squeeze their eyes when laughing.
+
+Copying these from you stays impossible whatever you choose; the safety net holds that.
+- **Keep the ban on all five muscles (as now):** no anger face at you, but also no puzzled, questioning or "no" face, and no eye squeeze in its laughter.
+- **Lift it on brow lowering and lid tightening only:** the agent can learn these from recorded listeners' reactions to words, at most 0.45 strength. Puzzled or concerned frowns at your words become possible, and so does a frown you may read as anger.
+- **Lift it on all five (Q31's other option):** also lip press, nose wrinkle and the dimpler, including the mouth of the "no" face and looks you may read as disgust.
+
+Before you choose, the fit on the recorded conversations can report how often recorded listeners actually frown after words. If they rarely do, the choice changes little in practice. Details: research/new-core-search-20-synthesis.md.
