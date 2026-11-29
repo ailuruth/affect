@@ -645,3 +645,35 @@ To change: set `claude_model` in engine/config/operator.py to another exact id; 
   - **tokens:** p90 4,793 at the 4,000 window selects "shortened until ≤ 4,000". At 3,200 the p90 was 3,769, so `context_tokens_max` is set to 3,200. The CLI adds about 800 tokens of its own to every call.
 
 To change: `context_tokens_max` in engine/config/operator.py (3,200 now; 4,000 is the INNATE maximum); the pins and adapter fixes are code changes in the files named above.
+
+## D111. M1 third pass: memory measured as macOS counts it; first parts of M2 (breathing, P₀, the page) (recorded 2026-11-29T15:00:20Z)
+- **The memory check under-read by gigabytes.** It summed `ps` RSS, which leaves out the GPU buffers MLX allocates on Apple silicon. Its 2.46 GB "pass" was false: the physical footprints (macOS `proc_pid_rusage`, the number `footprint` and Activity Monitor show) were 7.0 GB for the Kyutai worker and 2.3 GB for the Whisper worker. The load run was stopped as soon as this was seen, because it was over the operator's 6 GB ceiling. The check now sums physical footprints. That row of week0.md is marked invalid.
+- **Why the recognisers were that large:**
+  - The load session gave Kyutai a fresh stream every 10 s, and its footprint grew with each one. The worker now runs one continuous stream, one frame every 80 ms, as a session does.
+  - MLX kept up to 1.5 GB of freed memory cached in the Whisper worker. A cache limit of 256 MB per recogniser process (INNATE `mlx_cache_limit_mb`, generic engineering) brings Whisper from 2.38 to 1.21 GB.
+- **The heartbeat** is now written atomically and read with retries. A half-written file had ended the memory check early.
+- **Full load now includes three idle warm Claude Code processes**, as the pool keeps them. They start with the engine's flags and are never sent a message, so they make no model call.
+- **Fast tick:** p99 was 6.84 ms under load, and 9.84 ms (p50 4.2 ms) with no load, on battery power. The branch is Plan B (a native extension of the fast tick's numeric core, spec §2.1), and that is the next build step after the load run.
+- **M2, first parts:**
+  - `engine/boundary/breath.py`: breathing from the microphone. The breath-band envelope's autocorrelation over the trailing 30 s gives the rate, with the period doubled when the inhale's spectral tilt alternates within it. A hold is flagged when the envelope stays within 3 dB of its own floor for 4 s. Depth is measured against his own trailing rest. One INNATE entry, `breath_estimator`. Check 6 can now run.
+  - `engine/boundary/face_map.py`: P₀ as spec §1.2.2 lists it, head angles from the tracker's transform (new INNATE body entry `face_map_spans`: 30° pitch, 45° yaw, 30° roll at ±1), and the reflection P.
+  - `engine/boundary/server.py`: the loopback page server, which serves only `web/` and model files whose hashes match models.lock, with a strict CSP and the `/face` websocket accepted from the page's own origin only.
+  - `web/`: the page. Partner tracker at the camera rate and own tracker at 10 Hz, in module workers. FaceFrames go to the engine. Week-0 samples go to checks 1 and 3. A self-test runs without the camera. The avatar canvas stays flat grey until M5.
+
+To change: `mlx_cache_limit_mb`, `breath_estimator` and `face_map_spans` in engine/config/innate.py (then `make lock`); the rest are code changes in the files named.
+
+## D112. M1 full load measured again; the speech encoder handed over every 4 minutes (recorded 2026-11-29T15:18:43Z)
+- **The full-load run** ran with the core, both recognisers fed as a session feeds them, three idle warm Claude processes, and memory counted as physical footprint.
+  - **Slow tick:** p99 4.39 ms, pass (Plan A, 2 Hz).
+  - **Memory:** peak 5.91 GB, pass (Plan A). That is 0.09 GB under the ceiling before the page (about 0.8 GB budgeted) and the voice (about 0.4 GB) exist, so when they join, the table's first step (4-bit Kyutai) is expected to apply.
+  - **Fast tick:** p99 3.33 ms, pass (Plan A). Earlier the same check read 6.84 ms (Plan B) under a burstier load, and 9.84 ms with no load at all. The Mac was on battery each time, and the number follows the CPU's clock state more than the load. **Plan B is not built on numbers that disagree.** The timing checks are to be repeated on mains power (asked in research/questions.md), and the branch is taken from those.
+- **The streaming speech encoder fails after a fixed number of frames.** rustymimi's StreamTokenizer keeps every step in a buffer that never wraps (measured: with `max_seq_len` L it stops after L/2 frames). The default stopped the load session's recogniser after about 11 minutes, and its memory grew until then.
+  - New: `engine/boundary/asr/incremental.py` `EncoderHandover`. Every 3,000 frames (4 min) a fresh encoder starts. It is fed 250 frames (20 s) alongside the old one, and its codes are used from the end of that overlap. INNATE `asr_encoder_handover`, generic engineering.
+  - A fresh encoder's first codebook equalled the running one's in 100 % of frames after 200 frames, and all 32 codebooks matched in 88 % after 300. Tested with a fake encoder for order and coverage, and with the real model end to end.
+  - Both Kyutai paths (file and continuous session) use it.
+
+- **The recogniser's model stream also degrades after about 2,000 steps** (moshi-mlx 0.3.0). A 217-s reading of tools/week0/reading.txt, synthesised locally with macOS `say`, stopped producing words after 160 s, with WER 0.31. A fresh model started at 96 s transcribed the rest. A larger cache did not help, and neither did computing RoPE in float32. The adapter also reused the model's cache across streams, so a second stream was dead from its first frame.
+  - New: `TextHandover` in the same module, with INNATE `asr_text_handover`. Every 1,500 steps (2 min) a fresh model stream with its own cache starts, runs 250 steps (20 s) alongside, and takes over at its first word start, so no word is split.
+  - With it, the same reading is transcribed to the end: WER 0.0435 on the synthetic voice. Tested with fake streams for every-word-once and word-start switching.
+
+To change: `asr_encoder_handover` and `asr_text_handover` in engine/config/innate.py (then `make lock`).

@@ -2,6 +2,34 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 21: M1 numbers so far, and what needs you in person (2026-11-29T15:18:43Z)
+
+- **Measured on your Mac** (research/build/week0.md):
+  - **Passes:**
+    - the network sandbox: no connection got out, and a control showed the probe could reach the internet without it;
+    - a slow engine tick of 4.4 ms (limit 50);
+    - peak memory of 5.9 GB (limit 6.0);
+    - resume of a hand-written conversation: 20 of 20;
+    - no hidden thinking at low effort.
+  - **Branch:** the text sent per Claude call was too long at 4,000 tokens: about 800 of the CLI's own tokens come on top. The window is now 3,200 tokens, which measured 3,769 per call.
+  - **Reported to you as the table asks: Claude is slower than planned.** Its first sentence takes 3.4 s or less in 9 of 10 calls; the plan hoped for 1.5 s. Replies will feel slower than a person's. Haiku is already the fastest model, so nothing needs you unless you want to change something.
+- **Four things that were wrong and are fixed:**
+  - **The network sandbox let everything through.** The first version blocked nothing, and its check would have passed anyway. It now blocks the internet, and a test proves it.
+  - **The memory check under-read by gigabytes.** It missed the graphics memory the speech models use. The first "pass" was false: the real use was over 9 GB, so I stopped that run at once. The speech models now keep their memory in check, and the 5.9 GB above is the real number.
+  - **The streaming speech recogniser stopped working after a few minutes.** Two parts wore out: its audio encoder after about 11 minutes, and its language model after about 2½ minutes. A 3½-minute test reading lost its last minute, with 31 % of words wrong. Each part is now handed over to a fresh copy every few minutes, and the same reading now comes out with 4 % of words wrong (on a synthetic voice; your own reading gives the real number).
+  - **The Claude timing checks timed the wrong interval.** They now time a ready process, as the agent uses one.
+- **One number needs a second look:** the engine's fast 30-per-second step measured 3.3 ms once (pass) and 6.8 ms another time (a slower fallback would be needed). On battery the Mac changes speed, so I'll repeat it on mains power before building the fallback.
+- **Built for M2:** breathing from the microphone, the map from the face tracker to the agent's channels, and the browser page with the face tracker. Nothing is sent off your Mac; the page is only reachable from this Mac.
+- **Needs you in person, when convenient** (about 30 minutes in all; each step prints its own instructions):
+  1. **Plug the Mac into power** and leave it on power for the timing checks.
+  2. **Face tracker and clock (checks 1 and 3):** open the page, press Start camera, and sit in front of the camera for about 6 minutes.
+  3. **Reading aloud (checks 4 and 5):** read tools/week0/reading.txt aloud once, about 5 minutes. The recording stays on your Mac, and you can delete it afterwards.
+  4. **Breathing (check 6):** breathe to on-screen cues, hold your breath ten times, and rest, about 20 minutes.
+  5. **The echo rig (check 2):** film two screens with a phone, as in research/build/handoff.md. This can wait.
+
+  Tell me when you want to do 2–4, and I'll start the load and the page for you.
+- **Still open:** Q39 (disk space for learning from the recorded conversations), Q1 (the voice).
+
 ## Q39. The disk has room for the models but not for the recorded conversations (asked 2026-11-29T14:27:08Z; M1 continues meanwhile)
 
 **The situation.** The disk holding the project has 51.5 GiB free of 460 GiB. Your floor keeps 46 GiB free, so about 5.4 GiB can be used. The M1 software and models take about 4 GB of that: the engine packages about 1–1.5 GB, and the two recognisers and the text model 2.9 GB. That leaves about 1.5 GiB. Learning from the Seamless conversations (M3) keeps about 1.5 GB of face, head, gaze and voice numbers, and each file needs room while it is reduced. It does not fit safely next to the models.

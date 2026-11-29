@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affect boundary</title>
+<style>
+  :root { color-scheme: light dark; font: 14px/1.5 -apple-system, system-ui, sans-serif; }
+  body { margin: 16px; max-width: 720px; }
+  button { margin: 0 8px 8px 0; }
+  #status { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+  #avatar { width: 320px; height: 320px; background: #888; display: block; margin: 8px 0; }
+  video { display: none; }
+</style>
+</head>
+<body>
+<h1>Affect boundary</h1>
+<p>The camera opens only when you press Start. No picture leaves this page: the tracker runs here and sends only
+numbers to the engine on this Mac.</p>
+<button id="start">Start camera</button>
+<button id="selftest">Self-test (no camera)</button>
+<label><input type="checkbox" id="week0"> send week-0 samples</label>
+<canvas id="avatar" width="320" height="320"></canvas>
+<video id="video" playsinline muted></video>
+<div id="status">idle</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

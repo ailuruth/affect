@@ -12,7 +12,10 @@ appraisal_net_shape
 appraisal_objective_l2
 appraisal_orient_basis
 appraisal_return_channels
+asr_encoder_handover
+asr_text_handover
 assert_tol
+breath_estimator
 burst_mod_band_hz
 burst_mod_window_s
 burst_split_brow_gain
@@ -63,6 +66,7 @@ energy_decay_per_min
 envelope_shape_s
 event_amplitude_half
 face_channels
+face_map_spans
 fast_gear_delay_s
 fast_gear_onset_tau_s
 fit_windows_s
@@ -117,6 +121,7 @@ loud_threshold
 lr_gate_coeff
 m1_thresholds
 marker_template
+mlx_cache_limit_mb
 mu_ladder
 muscle_filter
 omega_prior

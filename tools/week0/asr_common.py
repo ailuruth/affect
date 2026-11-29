@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import json
 import os
+from collections import deque
 import subprocess
 import time
 import wave
 from pathlib import Path
 
+from engine.boundary.asr.incremental import EncoderHandover, TextHandover
 from tools.week0 import common
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -77,10 +79,18 @@ def reading_audio(args, rate: int):
     return load_wav(kept, rate)
 
 
+def limit_mlx_cache() -> None:
+    """INNATE mlx_cache_limit_mb in this process (D111)."""
+    from engine.config.innate import ENTRIES
+    mx = common.lazy("mlx.core", "uv sync --extra engine --extra mac")
+    mx.set_cache_limit(int(ENTRIES["mlx_cache_limit_mb"].value) * 2 ** 20)
+
+
 # ------------------------------------------------------------------------------------------------ Whisper-small
 def utterance_recogniser(language: str | None = None):
     """Callable audio (16 kHz float32) -> (text, [(word, start_s, end_s)]) with mlx-whisper on local weights."""
     mw = common.lazy("mlx_whisper", "uv sync --extra engine --extra mac")
+    limit_mlx_cache()
     path = MODELS_DIR / "whisper_small"
     if not path.is_dir():
         raise common.Refused(f"{path} not found: run tools.week0.download_models first")
@@ -97,7 +107,9 @@ def utterance_recogniser(language: str | None = None):
 # ------------------------------------------------------------------------------------------------ Kyutai STT 1B
 def stream_recogniser():
     """Callable audio (24 kHz float32) -> [(frame_index, compute_s, piece)] for every non-empty text piece, plus the
-    per-frame compute times as the attribute `last_compute` of the callable (for the real-time queue)."""
+    per-frame compute times as the attribute `last_compute` of the callable (for the real-time queue). The callable's
+    `session(max_steps)` attribute is one continuous stream, as live: `feed(frame)` takes 1920 samples and returns
+    the pieces finished so far."""
     mx = common.lazy("mlx.core", "uv sync --extra engine --extra mac")
     nn = common.lazy("mlx.nn", "uv sync --extra engine --extra mac")
     rustymimi = common.lazy("rustymimi", "uv sync --extra engine --extra mac")
@@ -105,6 +117,7 @@ def stream_recogniser():
     models = common.lazy("moshi_mlx.models", "uv sync --extra engine --extra mac")
     utils = common.lazy("moshi_mlx.utils", "uv sync --extra engine --extra mac")
     import numpy as np
+    limit_mlx_cache()
     root = MODELS_DIR / "kyutai_stt_1b_en_fr"
     if not (root / "config.json").is_file():
         raise common.Refused(f"{root} not found: run tools.week0.download_models first")
@@ -131,6 +144,25 @@ def stream_recogniser():
         enc_s.append(time.perf_counter() - t0)
     del blocking
 
+    def text_stream_factory(max_steps: int):
+        """Model streams for TextHandover: each has its own attention cache, put on the model before its step."""
+        def make():
+            cache = model.transformer.make_rot_cache()
+            gen = models.LmGen(model=model, max_steps=max_steps, text_sampler=utils.Sampler(top_k=25, temp=0),
+                               audio_sampler=utils.Sampler(top_k=250, temp=0.8), check=False)
+
+            class Stream:
+                def step(self, codes):
+                    model.transformer_cache = cache
+                    tok = gen.step(codes)[0].item()
+                    return text_tok.id_to_piece(tok) if tok not in (0, 3) else None
+            return Stream()
+        return make
+
+    def new_encoder():
+        return rustymimi.StreamTokenizer(str(root / cfg["mimi_name"]), num_codebooks=n_cb,
+                                         max_seq_len=EncoderHandover.max_seq_len())
+
     def run(audio):
         """The live arrangement of Kyutai's microphone script (delayed-streams-modeling stt_from_mic_mlx.py): the
         Mimi encoder (rustymimi.StreamTokenizer, on the CPU in its own thread) works ahead of the language model's
@@ -140,31 +172,44 @@ def stream_recogniser():
         for before its first model step (added to each delivery time by the caller). The first adapter ran the
         blocking encoder and the model step one after the other: 23 + 21 ms per 80-ms frame on the operator's Mac."""
         steps = len(audio) // 1920
-        gen = models.LmGen(model=model, max_steps=steps + 1, text_sampler=utils.Sampler(top_k=25, temp=0),
-                           audio_sampler=utils.Sampler(top_k=250, temp=0.8), check=False)
+        text = TextHandover(text_stream_factory(steps + 1))     # fresh caches, handed over (D112)
         pcm = np.asarray(audio, dtype=np.float32)
-        enc = rustymimi.StreamTokenizer(str(root / cfg["mimi_name"]), num_codebooks=n_cb)
+        h = EncoderHandover(new_encoder)
         last = time.perf_counter()
+        ready = deque()
         for i in range(steps):
-            enc.encode(pcm[i * 1920:(i + 1) * 1920])
+            ready.extend(h.feed(pcm[i * 1920:(i + 1) * 1920]))
         out, compute, i = [], [], 0
         while i < steps:
-            data = enc.get_encoded()
-            if data is None:
-                time.sleep(0.0005)
+            if not ready:
+                ready.extend(h.drain())
+                if not ready:
+                    time.sleep(0.0005)
                 continue
+            _, data = ready.popleft()
             toks = mx.array(np.asarray(data, dtype=np.int32)).transpose(1, 0)[:, :other]
-            tok = gen.step(toks)[0].item()
+            pieces = text.step(toks)
             now = time.perf_counter()
             compute.append(now - last)
             last = now
-            if tok not in (0, 3):
-                out.append((i, compute[-1], text_tok.id_to_piece(tok)))
+            out += [(i, compute[-1], piece) for piece in pieces]
             i += 1
         run.last_compute = compute
         return out
+    def session(max_steps: int):
+        text = TextHandover(text_stream_factory(max_steps))
+        h = EncoderHandover(new_encoder)
+
+        def feed(frame):
+            out = []
+            for _, data in h.feed(np.asarray(frame, dtype=np.float32)):
+                out += text.step(mx.array(np.asarray(data, dtype=np.int32)).transpose(1, 0)[:, :other])
+            return out
+        return feed
+
     run.last_compute = []
     run.encode_lead_s = float(np.median(enc_s))
+    run.session = session
     return run
 
 

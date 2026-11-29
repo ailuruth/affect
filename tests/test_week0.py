@@ -145,7 +145,7 @@ def test_rig_onsets():
 def test_pearson_memory_and_lsof_parsing():
     assert measure.pearson([1, 2, 3], [2, 4, 6]) == pytest.approx(1.0)
     rows = [(1, 0, 100), (2, 1, 50), (3, 2, 25), (4, 0, 1000)]
-    assert memory.tree_sum(rows, [1]) == 175
+    assert memory.tree_pids(rows, [1]) == {1, 2, 3}
     out = ("COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME\n"
            "python 9 u 3u IPv4 0x1 0t0 TCP 127.0.0.1:5000->127.0.0.1:6000 (ESTABLISHED)\n"
            "python 9 u 4u IPv4 0x2 0t0 TCP 10.0.0.2:5001->1.1.1.1:443 (SYN_SENT)\n"
@@ -248,3 +248,13 @@ def test_claude_tokens_shortened_window_is_named():
     v = T.claude_tokens(3768.6, 3200)
     assert o(v) == "branch" and "3,200" in v.selects
     assert "shortened until" in T.claude_tokens(4100, 3200).selects
+
+
+def test_memory_reads_the_physical_footprint():
+    import os
+    import sys
+    if sys.platform != "darwin":
+        return
+    me = memory.footprint_bytes(os.getpid())
+    assert me > 10_000_000                       # this interpreter with numpy loaded
+    assert memory.footprint_bytes(2 ** 30) == 0  # no such process

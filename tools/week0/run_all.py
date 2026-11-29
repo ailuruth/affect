@@ -35,7 +35,10 @@ def load_flags() -> list:
     except op.Unanswered:
         return []
     have = all((asr_common.MODELS_DIR / d).is_dir() for d in ("kyutai_stt_1b_en_fr", "whisper_small"))
-    return ["--with-models"] if have else []
+    flags = ["--with-models"] if have else []
+    if op.SWITCHES["claude_test_calls_m1"].answered and op.SWITCHES["claude_test_calls_m1"].value is True:
+        flags.append("--with-pool")
+    return flags
 
 
 def _run(step: str) -> int:

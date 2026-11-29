@@ -326,6 +326,28 @@ _TABLE = (
        "with the population word reader; lowers N_L by c (N_L - r)+", "fit definition"),
     _C("turn_silence_min_s", 0.2, "s", "spec §3.2", "generic", "which gaps are turn opportunities", "fit definition"),
     _C("dyad_split", [0.70, 0.15, 0.15], "fraction", "spec §3.1; harness splits_v2", "generic", "person-disjoint train, val, test", "fit definition"),
+    _C("face_map_spans", {"pitch_deg": 30.0, "yaw_deg": 45.0, "roll_deg": 30.0, "gaze": 1.0}, "deg, -",
+       "spec §1.2.2 (P0, body/perception)", "body",
+       "head angles (from the tracker's transform) and the eye-look difference at which the signed head-gaze channels "
+       "reach their nominal range of +-1; clipped there"),
+    _C("mlx_cache_limit_mb", 256, "MB", "spec §2.4 (memory budget)", "generic",
+       "the most freed GPU memory MLX keeps for reuse in each recogniser process; without a limit Whisper-small kept "
+       "1.5 GB cached on the operator's Mac (D111)", "engineering"),
+    _C("asr_encoder_handover", {"period_frames": 3000, "warm_frames": 250}, "frames (12.5 Hz)",
+       "spec §1.2.6", "generic",
+       "a fresh streaming audio encoder every 4 min, fed 20 s alongside the old one before its codes are used: "
+       "the encoder's buffer never wraps (D112)", "engineering"),
+    _C("asr_text_handover", {"period_steps": 1500, "warm_steps": 250}, "steps (12.5 Hz)", "spec §1.2.6", "generic",
+       "a fresh recogniser model stream every 2 min, run 20 s alongside the old one, taking over at a word start: "
+       "the model's cache state degrades after about 2,000 steps (D112)", "engineering"),
+    _C("breath_estimator", {"frame_s": 0.1, "band_hz": [150.0, 2000.0], "high_hz": [2000.0, 6000.0],
+                            "rate_window_s": 30.0, "rate_min_s": 10.0, "rate_range_per_min": [5.0, 40.0],
+                            "floor_window_s": 60.0, "floor_pct": 10.0, "hold_db": 3.0, "hold_min_s": 4.0,
+                            "rest_window_s": 600.0},
+       "s, Hz, /min, dB", "spec §1.2.4; design §3.17 item 15 (S4, knowing only)", "generic",
+       "breath-band energy envelope at 10 Hz; rate from its autocorrelation over the trailing window, the period "
+       "doubled when the inhale-exhale spectral tilt alternates within it; hold when the envelope stays within hold_db "
+       "of its own floor; depth relative to his own trailing rest", "engineering"),
 )
 
 ENTRIES = {c.name: c for c in _TABLE}

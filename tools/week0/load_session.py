@@ -19,6 +19,7 @@ import signal
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from tools.week0 import common
 
@@ -53,26 +54,37 @@ def scripted_core(seconds: float, fs: float = 30.0) -> None:
 
 
 def asr_loop(kind: str, seconds: float) -> None:
-    """A recogniser fed a looped synthetic noise buffer (no recording) at the rate audio arrives in a session: each
-    10-s buffer is processed, then the worker waits until those 10 s have passed. The first version ran the buffers
-    back to back, about three times the demand of a live session on the operator's Mac (D110). The buffer is at
-    the recogniser's own rate (Kyutai 24 kHz, Whisper 16 kHz)."""
+    """A recogniser fed synthetic noise (no recording) the way a session feeds it. Kyutai: one continuous stream,
+    one 80-ms frame every 80 ms. Whisper: one 10-s utterance every 10 s. The first version ran 10-s buffers back
+    to back (about three times a session's demand) and gave Kyutai a new stream every 10 s, which grew its memory
+    to 7 GB in 8 minutes on the operator's Mac (D110, D111)."""
     import numpy as np
     from tools.week0 import asr_common
-    rate = 16000 if kind == "asr_utterance" else 24000
-    audio = (0.01 * np.random.default_rng(1).standard_normal(rate * 10)).astype(np.float32)
     t_end = time.time() + seconds
-    rec = asr_common.utterance_recogniser() if kind == "asr_utterance" else asr_common.stream_recogniser()
+    rng = np.random.default_rng(1)
+    if kind == "asr_utterance":
+        rec = asr_common.utterance_recogniser()
+        audio = (0.01 * rng.standard_normal(16000 * 10)).astype(np.float32)
+        while time.time() < t_end:
+            t0 = time.time()
+            rec(audio)
+            time.sleep(max(0.0, 10.0 - (time.time() - t0)))
+        return
+    feed = asr_common.stream_recogniser().session(int(seconds / asr_common.FRAME_S) + 10)
+    frame = (0.01 * rng.standard_normal(1920)).astype(np.float32)
+    t0, n = time.time(), 0
     while time.time() < t_end:
-        t0 = time.time()
-        rec(audio)
-        time.sleep(max(0.0, 10.0 - (time.time() - t0)))
+        feed(frame)
+        n += 1
+        time.sleep(max(0.0, t0 + n * asr_common.FRAME_S - time.time()))
 
 
 def main(argv=None) -> int:
     p = common.parser(__doc__)
     p.add_argument("--seconds", type=float, default=600.0)
     p.add_argument("--with-models", action="store_true", help="also load the two recognisers (Q34 items 4, 5, 10)")
+    p.add_argument("--with-pool", action="store_true",
+                   help="also three idle warm Claude Code processes, as the pool keeps them (never sent a message)")
     p.add_argument("--worker", choices=("core", "asr_stream", "asr_utterance"), help=argparse_hidden())
     args = p.parse_args(argv)
     if args.worker == "core":
@@ -88,6 +100,9 @@ def main(argv=None) -> int:
     env = dict(os.environ, HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
     procs = [subprocess.Popen([sys.executable, "-m", "tools.week0.load_session", "--worker", c,
                                "--seconds", str(args.seconds)], cwd=common.ROOT, env=env) for c in components]
+    if args.with_pool:
+        procs += idle_pool(pool_size())
+        components.append(f"claude_pool_idle_{pool_size()}")
     stop = {"now": False}
     signal.signal(signal.SIGTERM, lambda *a: stop.update(now=True))
     t_end = time.time() + args.seconds
@@ -96,7 +111,7 @@ def main(argv=None) -> int:
         while time.time() < t_end and not stop["now"] and all(pr.poll() is None for pr in procs):
             hb = {"t": time.time(), "components": components, "pids": [os.getpid()] + [pr.pid for pr in procs],
                   "ends": t_end}
-            common.local_path(common.HEARTBEAT.name).write_text(json.dumps(hb))
+            common.write_heartbeat(hb)
             time.sleep(1.0)
     except KeyboardInterrupt:
         pass
@@ -116,6 +131,28 @@ def main(argv=None) -> int:
     bad = [pr.returncode for pr in procs if pr.returncode not in (0, -signal.SIGTERM)]
     print("load session ended" + (f" (a worker exited with {bad})" if bad else ""))
     return 1 if bad else 0
+
+
+def pool_size() -> int:
+    from engine.config import operator as op
+    return int(op.SWITCHES["pool_size"].value)
+
+
+def idle_pool(n: int) -> list:
+    """n warm forks as the omega pool keeps them: the CLI started with the engine's isolation flags and stream-json
+    input, idle on stdin. No message is ever written, so no model call is made; they are stopped with the session."""
+    import tempfile
+    from engine.config import operator as op
+    from engine.omega import isolation
+    from engine.omega import lines as L
+    common.require_approval("claude_test_calls_m1")
+    cli = common.require_tool("claude", "install Claude Code first")
+    work = Path(tempfile.mkdtemp(prefix="affect-pool-", dir=common.WEEK0_DIR))
+    cfg = isolation.OmegaConfig.from_operator(cli, work, common.WEEK0_DIR / "pool_state")
+    argv = isolation.command(cfg, L.instruction(), None)
+    env = isolation.environment(cfg)
+    return [subprocess.Popen(argv, cwd=work, env=env, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL) for _ in range(n)]
 
 
 def argparse_hidden():

@@ -1,0 +1,152 @@
+"""The page server of the boundary (spec §1.2.1, §2.1): the browser page, its vendored face tracker, and the `/face`
+websocket on which the page sends FaceFrames. Loopback only (127.0.0.1); no CDN; nothing but the page's own files
+and the hashed model files is served.
+
+- Page files come from `web/`; `/arkit.json` is engine/boundary/face_map.py's ARKit order, so the page and P₀ share
+  one list.
+- `/vendor/tasks-vision/...` and `/vendor/face_landmarker.task` come from the downloaded models
+  ($AFFECT_MODELS_DIR, default ~/affect-models). Every vendored file is checked against engine/config/models.lock
+  before it is served (A17); a file not in the lock, or with another hash, is refused.
+- Every response carries a Content-Security-Policy that lets the page reach only this server and the week-0
+  sample port on 127.0.0.1 (Q3: no telemetry endpoint can be reached even if a build tried).
+- `/face` accepts websocket connections from this server's own origin only. Each message is one FaceFrame (JSON:
+  t_capture, t_source, present, bs[52] in ARKit order, M[16] column-major, tag "his" or "own"); `on_frame` receives
+  it. No pixel ever reaches the engine.
+
+Run (the camera opens in the page, only after Q34 items 4, 5 and 10 are answered):
+    uv run python -m engine.boundary.server [--port 8764]
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import mimetypes
+import os
+from pathlib import Path
+
+from engine.boundary.face_map import ARKIT_52
+from engine.config import operator as op
+
+ROOT = Path(__file__).resolve().parents[2]
+WEB = ROOT / "web"
+MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-models"))
+LOCK = ROOT / "engine" / "config" / "models.lock"
+PORT = 8764
+WEEK0_PORT = 8765
+PAGE_FILES = ("index.html", "app.js", "worker_track.js")
+VENDOR = {"/vendor/tasks-vision/": "mediapipe_tasks_vision_0.10.35/package/",
+          "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task"}
+TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
+         ".task": "application/octet-stream", ".json": "application/json", ".html": "text/html; charset=utf-8"}
+
+
+def csp(port: int) -> str:
+    return ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; "
+            f"connect-src 'self' ws://127.0.0.1:{port} http://127.0.0.1:{WEEK0_PORT}; img-src 'self' blob: data:; "
+            "media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
+            "base-uri 'none'; frame-ancestors 'none'")
+
+
+def _lock() -> dict:
+    try:
+        return json.loads(LOCK.read_text()).get("files", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def resolve(path: str, lock: dict | None = None, models_dir: Path | None = None) -> tuple:
+    """(file path, content type) for a request path, or (None, reason). Vendored files must match models.lock."""
+    path = path.split("?", 1)[0]
+    if path in ("/", "/index.html"):
+        return WEB / "index.html", TYPES[".html"]
+    if path.lstrip("/") in PAGE_FILES:
+        p = WEB / path.lstrip("/")
+        return p, TYPES.get(p.suffix, "application/octet-stream")
+    models_dir = MODELS_DIR if models_dir is None else models_dir
+    lock = _lock() if lock is None else lock
+    for prefix, rel in VENDOR.items():
+        if path == prefix.rstrip("/") or path.startswith(prefix):
+            tail = path[len(prefix):] if prefix.endswith("/") else ""
+            key = rel + tail
+            if ".." in Path(key).parts or key not in lock:
+                return None, "not in models.lock"
+            p = models_dir / key
+            try:
+                digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            except OSError:
+                return None, "missing"
+            if digest != lock[key]:
+                return None, "hash differs from models.lock"
+            return p, TYPES.get(p.suffix, mimetypes.guess_type(p.name)[0] or "application/octet-stream")
+    return None, "not found"
+
+
+def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1"):
+    """An unstarted websockets server coroutine factory: `await make_server(...)` serves until closed."""
+    from websockets.asyncio.server import serve
+    from websockets.datastructures import Headers
+    from websockets.http11 import Response
+
+    arkit = json.dumps(list(ARKIT_52)).encode()
+    cache: dict = {}
+
+    def respond(status: int, reason: str, body: bytes, ctype: str, bound: int = port) -> Response:
+        return Response(status, reason, Headers([("Content-Type", ctype), ("Content-Security-Policy", csp(bound)),
+                                                 ("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"),
+                                                 ("Content-Length", str(len(body)))]), body)
+
+    def process_request(connection, request):
+        bound = connection.local_address[1]
+        if request.path == "/face":
+            if request.headers.get("Origin") != f"http://127.0.0.1:{bound}":
+                return respond(403, "Forbidden", b"origin", "text/plain", bound)
+            return None
+        if request.path == "/arkit.json":
+            return respond(200, "OK", arkit, TYPES[".json"], bound)
+        if request.path not in cache:
+            cache[request.path] = resolve(request.path)
+        p, ctype = cache[request.path]
+        if p is None or not Path(p).is_file():
+            return respond(404, "Not Found", str(ctype).encode(), "text/plain", bound)
+        return respond(200, "OK", Path(p).read_bytes(), ctype, bound)
+
+    async def handler(ws):
+        async for msg in ws:
+            try:
+                frame = json.loads(msg)
+            except ValueError:
+                continue
+            if on_frame is not None:
+                on_frame(frame)
+
+    return serve(handler, host, port, process_request=process_request, max_size=1 << 16)
+
+
+async def _main(port: int) -> None:
+    stats = {"his": 0, "own": 0}
+
+    def on_frame(f):
+        stats[f.get("tag", "his")] = stats.get(f.get("tag", "his"), 0) + 1
+    async with make_server(on_frame, port):
+        print(f"page at http://127.0.0.1:{port}/ (Ctrl-C to stop)", flush=True)
+        while True:
+            await asyncio.sleep(10)
+            print(f"frames received: {stats}", flush=True)
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description="the boundary's page server (loopback only)")
+    p.add_argument("--port", type=int, default=PORT)
+    args = p.parse_args(argv)
+    op.require("downloads_approved", "conversation_language", "hub_offline_after_download")
+    try:
+        asyncio.run(_main(args.port))
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

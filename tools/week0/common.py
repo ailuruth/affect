@@ -70,12 +70,26 @@ def require_tool(binary: str, hint: str) -> str:
 
 def load_status(now: float | None = None) -> dict | None:
     """The running load session's heartbeat (components, pids), or None if none is running."""
-    try:
-        hb = json.loads(HEARTBEAT.read_text())
-    except (OSError, ValueError):
+    hb = None
+    for _ in range(3):              # a read can meet a writer of an older version mid-write; try again
+        try:
+            hb = json.loads(HEARTBEAT.read_text())
+            break
+        except (OSError, ValueError):
+            time.sleep(0.05)
+    if hb is None:
         return None
     now = time.time() if now is None else now
     return hb if now - float(hb.get("t", 0.0)) <= HEARTBEAT_MAX_AGE_S else None
+
+
+def write_heartbeat(hb: dict) -> None:
+    """Atomic: written to a temporary file and renamed, so a reader never sees half a file (D111: a half-written
+    heartbeat ended the memory check early)."""
+    path = local_path(HEARTBEAT.name)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(hb))
+    os.replace(tmp, path)
 
 
 def require_full_load(args) -> str:
