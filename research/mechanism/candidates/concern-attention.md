@@ -149,3 +149,54 @@ Held-out Seamless people, engine in the listener's seat, judged on internal stat
   - Failure: no concentration, meaning it is generic context, not return.
 - **T3, lesion.** `need_query = off` (only content in the query) on the living agent, not offline.
 - **T4, steering.** Insert an artificial concern (a past utterance key with a set somatic pull). Face channels, phrase targets and the retrieved snippets should move together and dose-dependently. A random key should move them less.
+
+---
+
+## Critiques and answer (recorded 2026-11-29T20:41:40Z)
+
+Two independent critics who did not write the design:
+- **Novelty, under readings A and B:** [critique-concern-attention-novelty.md](critique-concern-attention-novelty.md).
+- **Concrete failures and argument checks:** [critique-concern-attention-failures.md](critique-concern-attention-failures.md). Its numbers come from a scratch numpy check of the design's own update rules: algebra, not evidence.
+
+**Findings accepted.**
+1. **Novelty.**
+   - *Reading A:* a recombination. Keyed slots refreshed by content with forgetting are EntNet (§2.2). Lifetime extended by recall is MemoryBank (§2.3) and Generative Agents' last-access recency. Concurrent cause-bound emotions with per-type decay are FAtiMA (§3.4).
+   - *Reading B:* not new as stated. Methods for this problem already show each leg: FAtiMA and EMA for aboutness, ECHO (2026) for long dialogue history driving a dyadic face, the build core for need-keyed retrieval. The combination is unmet, but B's second condition fails: the bottleneck was asserted, not measured.
+2. **§0 overstated the bottleneck.** The build core already has:
+   - 𝓜 with about 2 min of utterance history;
+   - need-conditioned retrieval (∇𝒟, N̂, a 7-day recency slope), which the design mislabelled "content-keyed";
+   - Claude reading the full transcript;
+   - a 10-min word-driven hurt latch.
+
+   No number shows that history beyond the last utterance predicts listener behaviour.
+3. **P5 is false at the core input.**
+   - The somatic value v comes from 𝓜, whose inputs include his face, voice and timing.
+   - The need query includes care, which reads his face (C = 𝒟_p(max(N̂_F, N̂_L))).
+   - So f_t carries his face into the free display, L_d and the phrase targets (E1, rules 7 and 14), with concern lifetimes beyond the ledger's 300-s scan.
+   - The shadow-draft mitigation closes one of four routes and shows Claude words never said.
+4. **Tempo.**
+   - σ rises from 0.30 to 0.71 as his rate goes from 5 to 30 utterances a minute, and the live slots from 2.8 to 8.
+   - The per-minute normalisation is itself a counter (T1).
+   - P3 is a rate effect by definition.
+5. **Principle 6.** Scoring drafts "given the concerns" credits drafts that steer back to topics his engagement opened (0.11–0.27 deficit units): a flattery loop. Refresh by |v| makes "what happened?" score worse than changing the subject.
+6. **Learning.**
+   - The nightly target contains drives his face moves (L4), and it fits f_t to changes f_t causes (×2.7 to ×20 inflation).
+   - The offline proxy and the runtime v differ, so nothing transfers.
+   - W_n is unfittable offline, and τ_σ beyond 4 min is unidentifiable on 4-min conversations.
+   - 𝓜 is not built yet.
+7. **Aboutness does not reach the face.** Face and voice see only f_t, a few numbers in drive space, where opposed concerns cancel. Σσ is a whole-face expressiveness dial beyond the ledger (L13).
+8. **Cross-session re-entry.** Stored v were computed under his face (L2). At thousands of entries the read becomes a store-wide mood. Re-storing re-entered values grows a hard moment ×6.5 in 10 returns.
+9. **Rumination.** The agent's own turns alone hold a concern at σ* 0.87–0.98. Showing Claude the top concern's words closes a loop through his replies.
+10. **Tests.**
+    - T1 and T2 are listener-face prediction (Q15), and they test the offline proxy, not what runs.
+    - Returns at least 3 min apart occur about 1–3 times per conversation; returns to hard moments about 20–60 on the whole test side.
+    - Sharper controls are proposed in the failures critique.
+
+**Answer: dropped.** No novelty under A or B. Its safety claim (P5) is false. The capability it claimed for the face does not survive the reduction to drive space.
+
+**Lessons carried forward (L16–L20).**
+- **L16.** The build core's 𝓜 and its care need read his face. Any design that plugs a "words-only" mechanism into them inherits his face; "T-only" must be checked at every input, including derived quantities such as 𝓜's predictions and the need vector.
+- **L17.** Refresh, re-entry and "lasts while the topic returns" are rate effects. Under T1 they must use max-of-decaying-latch forms or be counted as tempo routes.
+- **L18.** Scoring drafts by anything his reactions shaped (concerns opened by his engagement, his relief) is an approval route. Draft scoring stays on the agent's own predicted body change from a state his face cannot write (L5, sharpened).
+- **L19.** Before claiming a bottleneck in the build core, measure it. A candidate's first hand-off may be the measurement itself, with controls standing for existing methods.
+- **L20 (meta).** All three candidates were plug-ins to the build core and inherited its face-typed internals and its routes. A candidate at the centre must define its own state and its own typing from the ground up, not attach to 𝓜, care or the gates.
