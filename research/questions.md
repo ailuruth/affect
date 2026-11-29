@@ -12,6 +12,9 @@ Decisions that are yours (visual identity, data leaving this Mac, new paid servi
   - Contents, dates and the rest of every message are unchanged (checked commit by commit).
   - No author, committer or message anywhere in main's history now contains nobel2040ne or the gmail address.
   - Commit ids from before the rewrite, quoted in older notes and in DECISIONS.md, no longer exist on main.
+- **A second rewrite (operator request, recorded 2026-11-29T17:07:34Z)** replaced the gmail address with the no-reply address in every version of every file on main.
+  - Two commits' file contents changed; metadata and messages are byte-identical. The new head was 616d70a, pushed with a lease.
+  - The address appears nowhere in main's history now: no file version, author, committer or message.
 - No further rewrite of history.
 
 ## Operator note of 2026-11-30: the new-core search moves to its own session (recorded 2026-11-29T16:44:35Z; an instruction)
