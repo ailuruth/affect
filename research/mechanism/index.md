@@ -82,3 +82,25 @@ Reader's verdict: the one capability is separating "where we are" from "what was
 
 Reader's synthesis: the right object is an input-driven semiautomaton — events act as norm-≤1 operators (gated Householder products), resets collapse rank and hold (hysteresis without a time constant), relief vs disappointment is cascade dependency (measurable as commutators); flip-flop cascades are admissible under T1, group (counting/cycle) components are not. Gains over a GRU are parallel training, inspectable operators and guaranteed structure, not expressivity. Objection: Krohn–Rhodes needs finite semigroups; on noisy ~4-min dyads with ~100 events a gated GRU or diagonal SSM stack already learns flip-flop cascades; no mechanism-level reason for a separation was found.
 
+## Order effects, hysteresis and resets in human affect (reading round 2, 2026-11-29)
+
+Unreachable and not cited for any result: Kahneman et al. 1993, Redelmeier & Kahneman 1996, Alaybek 2022, Mellers 1997, Aronson & Linder 1965, Kuppens & Verduyn 2017, DynAffect 2010. Read through the fetch tool's structured summaries of open full texts; each note says how much.
+
+- [All's bad that ends bad: peak-end bias in anxiety (Müller et al. 2019)](notes/muller-2019-peak-end-anxiety.md) — 3 min of milder fear after the peak lowers remembered frightfulness by ~11/100 (η² .09).
+- [Peak-end for complex experiences (Strijbosch et al. 2019)](notes/strijbosch-2019-peak-end-complex-experience.md) — for a 14-min mixed film the average beats peak and end.
+- [Momentary vs end-of-day affect (Neubauer et al. 2019)](notes/neubauer-2019-retrospective-vs-momentary-daily-affect.md) — in daily life peak and last add < 3 % beyond the mean; mild recency.
+- [Retrospective evaluation of sequential events (Lim et al. 2020)](notes/lim-2020-sequence-evaluation-averaging.md) — the plain average wins; mild recency weights.
+- [Momentary subjective well-being (Rutledge, Skandali, Dayan & Dolan 2014)](notes/rutledge-2014-momentary-happiness-rpe.md) — happiness is an exponentially forgetting sum of expectations and prediction errors (γ 0.61, r² .47); relief and disappointment are expectation-then-outcome.
+- [Dynamic changes in self-esteem (Will et al. 2017)](notes/will-2017-self-esteem-social-prediction-errors.md) — self-esteem follows social prediction errors against a slowly learned per-rater expectation (η 0.04, ~5–7 min).
+- [Emotional inertia and maladjustment (Kuppens, Allen & Sheeber 2010)](notes/kuppens-2010-emotional-inertia.md) — carry-over .20–.33 at ~1.5 h; higher in depression.
+- [Critical slowing down before depression (van de Leemput et al. 2014, with critique and reply)](notes/van-de-leemput-2014-critical-slowing-down-depression.md) — between-person early warnings; hysteresis not tested; months.
+- [Depression as a nonlinear dynamic system (Hosenfeld et al. 2015)](notes/hosenfeld-2015-depression-bimodality.md) — two-state fits in clinical, retrospective data; hysteresis untested.
+- [Stimulus-driven affective change (Vanhasbroeck et al. 2022)](notes/vanhasbroeck-2022-stimulus-driven-affect-models.md) — with known inputs, a multistable model beats a linear one for only about half of people.
+- [Mood instability from mood–learning interaction (Eldar & Niv 2015)](notes/eldar-niv-2015-mood-instability-feedback.md) — mood scales the perceived value of later rewards in high-hypomanic-trait people; oscillation above loop gain ~1.2.
+- [Positive emotions speed cardiovascular recovery (Fredrickson & Levenson 1998)](notes/fredrickson-levenson-1998-positive-emotion-speeds-recovery.md) — smiles speed recovery (36 s vs 56 s): faster decay, not a reset.
+- [The undoing effect of positive emotions (Fredrickson et al. 2000)](notes/fredrickson-2000-undoing-effect.md) — replicated; positive films alone do nothing.
+- [Time course of distraction and reappraisal (Schönfelder et al. 2013)](notes/schonfelder-2013-distraction-reappraisal-time-course.md) — distraction gates input from ~1 s, reappraisal from ~2 s; no reset.
+- [Intensity and duration of negative emotions (Brans & Verduyn 2014)](notes/brans-verduyn-2014-emotion-duration.md) — episodes last ~30 min to ~18 h; rumination and importance lengthen them.
+
+Reader's synthesis: order dependence in non-clinical humans is real but small and affine (decay plus expectation-dependent prediction errors; relief and disappointment as expectation-then-outcome); hysteresis and switch-and-hold are undemonstrated outside contested clinical data; no abrupt resets were found (positive input speeds decay; distraction gates input); time scales run from seconds to hours. A flip-flop semigroup would add capacity humans have not been shown to have, and where it matches data it matches pathology. What a faithful state must have: a fast felt term, a slower per-partner expectation, prediction-error updates with forgetting, context-dependent inertia, positive input that speeds decay, prolongation by re-entry, and many time scales.
+
