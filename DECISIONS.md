@@ -784,3 +784,18 @@ To change: `voice_template_shapes`, `voice_render` and `voice_reply_limit` in en
 - **Not yet:** the engine-to-page RenderFrame path that drives the face from the engine's action-unit output, and the page-side watchdog that eases to rest when frames stop.
 
 To change: the drawing in web/face.js; a different look is the operator's choice (Q2).
+
+## D121. M5: the engine drives the placeholder face; the own-face loop closes (recorded 2026-11-29T17:54:06Z)
+- **`engine/output/rig.py` `render_frame`**: the inverse of P₀, from the rendered channels [33] to a RenderFrame (52 blendshapes, head pose in radians, eyes). P₀ of its output gives every face and head channel back within 1e-3 (test).
+- **`engine/boundary/server.py` `RenderHub`**: pages connected to `/render` (same-origin only) get every pushed frame.
+- **The page** draws each frame on the placeholder. Its watchdog eases the face to rest over 300 ms after 200 ms without frames. The own-face tracker reads the canvas at 10 Hz from page load, without the camera.
+- **Closed loop in headless Chrome** (`tools/render_loop_check.py`):
+
+  | Phase | Own reading of LP | Own reading of JO |
+  |---|---|---|
+  | neutral | 0.07 | 0.01 |
+  | LP 0.8 | 0.89 | 0.00 |
+  | JO 0.8 | 0.00 | 0.33 |
+  | no frames | 0.06 | 0.01 |
+
+To change: the inverse table in engine/output/rig.py (innate, mirrors P₀); the watchdog times in web/app.js.

@@ -36,6 +36,8 @@ function worker(tag) {
 }
 const his = worker("his");
 const own = worker("own");
+// the agent's own face is read from its rendered canvas at 10 Hz from page load (P3); no camera is needed for it
+own.ready.then(() => setInterval(ownLoop, 1000 / OWN_HZ));
 
 function track(w, tag, source, tCapture, tSource, ts) {
   if (busy[tag]) { stats.dropped += 1; return; }
@@ -58,6 +60,28 @@ fetch("/arkit.json").then((r) => r.json()).then((a) => { ARKIT = a; drawNeutral(
 function drawNeutral() {
   if (ARKIT) drawFace(avatar, new Array(52).fill(0), ARKIT);
 }
+
+// RenderFrames from the engine (spec §1.7). Page-side watchdog: with no frame for 200 ms the face eases to the
+// neutral rest pose over 300 ms, until frames resume.
+let lastFrame = null, lastAt = -1e9, shown = null;
+const renderWs = new WebSocket(`ws://127.0.0.1:${location.port}/render`);
+renderWs.onmessage = (ev) => { lastFrame = JSON.parse(ev.data); lastAt = performance.now(); stats.render = (stats.render || 0) + 1; };
+function paint() {
+  if (ARKIT && !window.__paintPaused) {
+    const now = performance.now();
+    let bs = lastFrame ? lastFrame.bs : new Array(52).fill(0);
+    let head = lastFrame ? lastFrame.head : [0, 0, 0];
+    const quiet = now - lastAt;
+    if (quiet > 200) {
+      const k = Math.max(0, 1 - (quiet - 200) / 300);       // 1 -> 0 over 300 ms
+      bs = bs.map((x) => x * k); head = head.map((x) => x * k);
+    }
+    drawFace(avatar, bs, ARKIT, head);
+    shown = bs;
+  }
+  requestAnimationFrame(paint);
+}
+requestAnimationFrame(paint);
 
 function ownLoop() {
   const t = performance.now();
@@ -84,13 +108,13 @@ document.getElementById("start").onclick = async () => {
   await video.play();
   drawNeutral();
   video.requestVideoFrameCallback(onVideoFrame);
-  setInterval(ownLoop, 1000 / OWN_HZ);
   setInterval(flushWeek0, 2000);
   setInterval(() => log(`camera on; frames his ${stats.his}, own ${stats.own}, dropped ${stats.dropped}, ` +
                         `sent ${stats.sent}; socket ${ws.readyState === 1 ? "open" : "closed"}`), 1000);
 };
 
 document.getElementById("selftest").onclick = async () => {
+  window.__paintPaused = true;
   log("self-test: loading the tracker ...");
   const t0 = performance.now();
   await Promise.all([his.ready, own.ready]);
@@ -126,6 +150,7 @@ document.getElementById("selftest").onclick = async () => {
     rows.push(a1 + ": " + watch.map((n) => `${n} ${mean(n).toFixed(2)}`).join(", "));
   }
   drawNeutral();
+  window.__paintPaused = false;
   console.log("[affect] read-back | " + rows.join(" | "));
   window.__neutralPng = avatar.toDataURL("image/png");
 };

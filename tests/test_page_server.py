@@ -66,3 +66,21 @@ def test_live_server_headers_arkit_and_origin_check():
                 await asyncio.sleep(0.2)
     asyncio.run(run())
     assert got == [{"tag": "his", "present": False}]
+
+
+def test_render_hub_pushes_frames_to_connected_pages():
+    pytest.importorskip("websockets")
+    from websockets.asyncio.client import connect
+    hub = S.RenderHub()
+
+    async def run():
+        async with S.make_server(None, port=0, hub=hub) as srv:
+            port = srv.sockets[0].getsockname()[1]
+            async with connect(f"ws://127.0.0.1:{port}/render", origin=f"http://127.0.0.1:{port}") as ws:
+                for _ in range(20):
+                    if hub.clients:
+                        break
+                    await asyncio.sleep(0.05)
+                hub.push({"t_display": 1.0, "bs": [0.0] * 52, "head": [0, 0, 0]})
+                return json.loads(await asyncio.wait_for(ws.recv(), 2))
+    assert asyncio.run(run())["t_display"] == 1.0

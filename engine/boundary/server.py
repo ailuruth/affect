@@ -9,7 +9,8 @@ and the hashed model files is served.
   before it is served (A17); a file not in the lock, or with another hash, is refused.
 - Every response carries a Content-Security-Policy that lets the page reach only this server and the week-0
   sample port on 127.0.0.1 (Q3: no telemetry endpoint can be reached even if a build tried).
-- `/face` and `/audio` accept websocket connections from this server's own origin only. `/audio` carries 20-ms
+- `/face`, `/audio` and `/render` accept websocket connections from this server's own origin only. `/render` carries
+  RenderFrames from the engine to the page (`RenderHub.push`). `/audio` carries 20-ms
   frames of 16-kHz 16-bit PCM to `on_audio`, which measures features from them; the sound itself is never stored.
 - `/face` messages: one FaceFrame each (JSON:
   t_capture, t_source, present, bs[52] in ARKit order, M[16] column-major, tag "his" or "own"); `on_frame` receives
@@ -85,7 +86,18 @@ def resolve(path: str, lock: dict | None = None, models_dir: Path | None = None)
     return None, "not found"
 
 
-def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_audio=None):
+class RenderHub:
+    """The pages connected to /render; `push` sends one RenderFrame (engine/output/rig.py) to all of them."""
+
+    def __init__(self):
+        self.clients = set()
+
+    def push(self, frame: dict) -> None:
+        from websockets.asyncio.server import broadcast
+        broadcast(self.clients, json.dumps(frame))
+
+
+def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_audio=None, hub: RenderHub | None = None):
     """An unstarted websockets server coroutine factory: `await make_server(...)` serves until closed."""
     from websockets.asyncio.server import serve
     from websockets.datastructures import Headers
@@ -101,7 +113,7 @@ def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_aud
 
     def process_request(connection, request):
         bound = connection.local_address[1]
-        if request.path in ("/face", "/audio"):
+        if request.path in ("/face", "/audio", "/render"):
             if request.headers.get("Origin") != f"http://127.0.0.1:{bound}":
                 return respond(403, "Forbidden", b"origin", "text/plain", bound)
             return None
@@ -115,6 +127,15 @@ def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_aud
         return respond(200, "OK", Path(p).read_bytes(), ctype, bound)
 
     async def handler(ws):
+        if ws.request.path == "/render":              # engine -> page; the page sends nothing back here
+            if hub is None:
+                return
+            hub.clients.add(ws)
+            try:
+                await ws.wait_closed()
+            finally:
+                hub.clients.discard(ws)
+            return
         if ws.request.path == "/audio":
             async for msg in ws:                      # 20-ms frames of 16-bit PCM; never written anywhere
                 if isinstance(msg, (bytes, bytearray)) and on_audio is not None:

@@ -2,6 +2,24 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 22: your answers are built in; voice, face and recorded conversations under way (2026-11-29T17:54:06Z)
+
+- **Your voice, af_bella, now speaks.**
+  - Claude's words go through Kokoro, then the engine sets pitch, loudness and pace within their limits, and puts its own pauses in.
+  - Filler words and "haha" are taken out, and a reply stops after two sentences.
+  - Whisper transcribed the result word for word.
+  - Two short examples are in research/build/voices/ (render_neutral.wav, render_higher_slower.wav) if you want to hear how the engine changes the voice.
+- **The placeholder face is built,** in plain greys with no look chosen (that stays your call, Q2).
+  - The engine now draws it live. If the engine stops, the face eases back to rest within half a second.
+  - The agent reads its own face with the same tracker it uses on yours. It reads the smile (0.89 when 0.8 is drawn) and the brows well, the open jaw and the blink partly, and the frown not at all.
+- **Learning from the recorded conversations (M3) has started,** now that your disk answer allows it.
+  - A first check of 20 files found which files hold head turns and gaze: nods show on one axis around "yes", head shakes on another around "no".
+  - The full download of about 22,600 files is running. Each file is reduced to numbers at once and the original is deleted.
+  - A network drop failed many files at first. It now waits the drop out and carries on.
+  - 20 released files turned out to be empty and are skipped.
+- **Also built for M2:** the microphone path, voice measurements, breathing, and a recorder that stores only numbers. Tested end to end with Chrome's fake camera and microphone, never yours.
+- **What needs you, when convenient:** the sittings listed in Report 21 (camera, reading aloud, breathing; about 30 minutes, on mains power). Nothing else is waiting on you.
+
 ## Operator note of 2026-11-30: commit author and trailer, and the history rewrite (recorded 2026-11-29T16:57:50Z; an instruction; replaces the earlier notes of that day)
 
 - **Every commit:** author and committer `ailuruth <65430552+ailuruth@users.noreply.github.com>`, the no-reply address on the commits authored by ailuruth on main. This repository's git user.name and user.email are set to it.
