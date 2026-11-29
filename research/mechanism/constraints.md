@@ -1,0 +1,108 @@
+# The constraint set, after four dropped candidates (written 2026-11-29)
+
+The brief asks that the core be derived from the constraints, not from a framework. Four candidates and seven sketches have now been critiqued. Each failure found a constraint, recorded as lessons L1–L24 at the ends of the candidate files. This file states them together, as precisely as the critiques allow, so that:
+- every new candidate is checked against all of them before critique;
+- the space left for novelty is visible.
+
+Binding sources: brief.md (Principles 1–10, Long-term goal); research/questions.md (Q18, Q20, Q22, Q26, Q29 with its 2026-11-28 extension, Q36); research/foundations/conjecture-five-passes.md; the build core research/foundations/design-cayley-ledger.md.
+
+## 1. Signals and typing
+
+| Symbol | What | Notes |
+|---|---|---|
+| H_F | his face, head, gaze, voice prosody, breathing | F-typed |
+| H_T | his words (normalised transcript, no laugh or face markers) and their times | T-typed |
+| O | the agent's own outputs: face y, voice v, words w, speaking onset | |
+| B | the agent's innate body (satiable drives) | |
+| C | Claude: text in, text out, forkable, several drafts, no logits | |
+| Σ | the shadow run: the same agent with H_F held at his neutral | |
+
+**K1. The per-expression copy bound (given; conjecture Theorem 1).** On each output channel k, the partner-caused part Δy_k = y_k − y_k^Σ has toward-copy slope ≤ c_k against his counterpart channel, at the ledger's windows and lags, summed over every route.
+- It is enforced at the output (the ledger, the revised net).
+- It is not a place for novelty.
+
+**K2. The ledger is a slope bound, not a size bound (L21).**
+- It limits movement *toward* his same channel only: one-sided, attenuate-only, skipped below his floor.
+- A partner-caused change away from him, or on another channel, passes at any size.
+- So no bound on any non-face output (words, onset, memory, Claude's context) follows from it by post-processing.
+- A bound on such a route needs a **divergence-type** bound on the route's own output. An example is a per-turn privacy-style bound, D(P(w | H_F) ‖ P(w | H_F neutral)) ≤ ε, composed over turns, as revision 1's Claim L had.
+
+**K3. The shadow's scope (L22).**
+- Σ is a valid counterfactual only until the agent's own words first differ between the two runs; after that its conversation is fictional.
+- Any property that needs Σ must be **single-step**: stated per turn and composed.
+
+**K4. Learning and scoring never read his face (Principle 6; L4, L12, L18, L23).**
+- No learning target, sample weight, write rule, replay weight, draft score, care or curiosity term may be a function of H_F.
+- Nor may any of them be a function of anything H_F writes: a body sector his face moves through appraisal (Q22), or a prediction model that reads H_F (the build core's 𝓜, its care need).
+- His words enter credit only as recorded disturbances: do(his words = factual).
+
+**Consequence of K4 with Q22.** Q22 requires strong expressions from both his words and his face, through the agent's own appraisal. K4 forbids anything his face writes from teaching or scoring. So the body is necessarily **two-sectored**:
+- a *felt* sector B_F, which his face may move, and which may drive expression and knowing;
+- a *learning* sector B_T (equivalently, the shadow's body), which only T, own acts and time may move, and from which every learning signal and score is computed.
+
+Every dropped candidate broke this somewhere. Any new core must have it explicitly.
+
+**K5. Tempo (T1; L6, L17).**
+- No quantity computed from T may count events or integrate rates.
+- Refresh, re-entry and "lasts while the topic returns" must take max-of-decaying-latch forms, or be counted as tempo routes.
+
+**K6. Memory (L2, L3, L8).**
+- Any replay of the agent's own past states or displays uses shadow (partner-free) content.
+- Nothing memory-derived sets a gain, a gate or the echo.
+- No write rule reads his face.
+
+**K7. Sensors (L9, L10).**
+- Action units are floored and bounded, so exact invariances on them fail: only bounds hold.
+- Reductions must rank directions by predictability, not variance.
+
+**K8. Closed loops through T (L11, L16).**
+- His face reaches T indirectly through the agent's own words, its timing and his replies.
+- A design must count every such loop, or make it single-step and bounded under K2–K3.
+
+## 2. Channels and data
+
+**K9. Claude.**
+- Influence is selection (≤ log K nats per resampled block) plus composition of the context (verbatim spans only).
+- What arrives inside Claude may be a task-vector-like label among its own registers (Hendel 2023).
+- Claude never sees state as numbers or words (Principle 4).
+- The approved constant text is fixed; any new fixed text needs the operator (Q36).
+
+**K10. Data scale (L14; mac-m3-measured-dyad-facts.md).**
+- Offline: about 20,000 recorded strangers' conversations of about 4 minutes, about 61 utterances each, with 2–3 rare events each.
+- Minute-scale face coupling between partners exists only in the smile group.
+- The speaking face is mostly articulation.
+- No audio features; no interoception.
+- Living: one person, a few hours a day.
+- Emergence by scale needs 3–5 orders of magnitude more data than one person gives (reading round 3).
+
+**K11. Human dynamics (reading round 2).**
+- Affect updates are affine and expectation-relative, kept per partner, with forgetting.
+- Time scales run from seconds to hours.
+- No demonstrated hysteresis in daily life, and no abrupt resets.
+- Positive input speeds the decay of negative states.
+- Episodes are lengthened by re-entry (rumination) and by importance.
+
+## 3. Rules on the form of a candidate
+
+- **K12. No hand-written behaviour rules anywhere** (Q29 and its extension). Allowed innate parts: the body, reflexes, newborn muscle patterns, the per-expression ceilings, and general learning biases.
+- **K13. No emotion labels or named emotion variables** (Principles 1–2).
+- **K14. Richness** (brief, expressive structure). Not a few gauges with affect read out (Q7 answer): content-dependent selection, structure over people, topics, episodes and time, and a demonstrated effective dimensionality.
+- **K15. Ground up (L20).** Plug-ins inherit the build core's face-typed internals. A candidate at the centre defines its own sectors and typing; only the sensors, outputs and the given safety layer are kept by default.
+- **K16. Novelty.** A capability no existing mechanism shows in an equivalent problem (reading A, in force until the operator answers report 3).
+  - Prior work already known to cover the following: TEM-t and PaTH (position-keyed memory); InputDSA and Euclidean alignment (invariant reading); EntNet, MemoryBank and FAtiMA (content-bound affect with refresh); concept bottlenecks and Fisac's t-predictability (face as the channel to words); Backpropamine and ANML (state-controlled plasticity); Eldar's pooled prediction error (global mood).
+
+## 4. What the constraint set leaves open
+
+The binding constraints are K1–K8, K12 and K13. Together they force:
+- a two-sector body;
+- single-step, divergence-bounded routes from his face to anything that is not a face channel;
+- a learning sector that never sees his face.
+
+The open degrees of freedom, where a new mechanism could still sit, are:
+1. **What the learning sector B_T is.** Its structure over people, topics, episodes and time (K14), and its learning rule from one person's little data (K10), with no face signal (K4). Every richness requirement must be met here, because it is the only sector that learns.
+2. **How B_F and B_T relate.** The felt state may know him fully (Q20) but may never teach. What computation lets a state that cannot learn from his face still come to respond to *him* specifically? Today that is only through his words and the agent's own body. This is the hardest open problem the constraints expose, and no candidate has addressed it.
+3. **How T content enters B_T** with aboutness, under K5's latch form.
+4. **The display generator.** The readiness preview from candidate 4 survives as a component.
+5. **The divergence-bounded route to Claude** (K2, K3, K9). No surviving design has one beyond the build core's revision-1 Claim L.
+
+Item 2 is new as a stated problem. It is the dyadic version of learning from a teacher whose signal one is forbidden to use: the agent must become specific to a person while only that person's words, never his face, may shape what it becomes. The next design step aims there.

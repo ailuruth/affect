@@ -8,6 +8,7 @@ Started 2026-11-29T16:43:54Z. A cloud session invents candidate core mechanisms;
 - **to-test/<name>.md**: a hand-off to the Mac: what to build, which switch, which internal-state test on held-out Seamless data, the sealed prediction, and what counts as failure. The cloud session does not build or run experiments.
 - **results/**: written by the Mac. Each new file is read at the next tick and the candidate revised or dropped.
 - **report.md**: short plain-language reports, newest at the top.
+- **constraints.md**: the constraint set K1–K16 consolidated from lessons L1–L24 and the binding rules; every candidate is checked against it before critique.
 - **log.md**: one line per tick (time, step, what changed), so the search can be resumed after the container is reclaimed.
 
 Givens, not places to look for novelty: the per-expression gain bound and the safety net (research/foundations/conjecture-five-passes.md). Binding: brief.md Principles and Long-term goal; research/questions.md operator answers (Q17 as relaxed by Q19, Q18, Q29 and its extension: no hand-coded behaviour rules anywhere, Claude's instructions included).
