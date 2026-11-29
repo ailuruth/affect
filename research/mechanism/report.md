@@ -2,6 +2,31 @@
 
 Newest first.
 
+## Report 4: candidates 3 and 4 dropped, a second round of sketches, and a second question (2026-11-29T21:31:35Z)
+
+- **Candidate 3, concern attention** (feelings about things said, kept alive while the talk returns to them). Two critics dropped it:
+  - not new under either reading of the test;
+  - my claim that the current core only reads your last sentence was overstated: its prediction model already keeps about 2 minutes of history;
+  - its "words only" promise was false: both of its inputs carry your face, through the core's prediction model and through care.
+- **What all three dropped candidates had in common** (lesson L20). Each was attached to the current core and inherited parts of it that already read your face. The next sketches were asked for ground-up cores.
+- **A second round of three independent sketches:**
+  - **pragmatics:** open conversational moves that only the other person can close;
+  - **action readiness:** the face shows what one is about to say;
+  - **commitment:** the face as the only channel to one's own words.
+
+  The last two converged again, independently.
+- **Candidate 4, face-led speech, built on that convergence.** The agent's face previews what it is ready to say, and its words are picked to complete what the face showed. My addition was a claim that the face's safety limit would then cover the words too. Two critics dropped it:
+  - that claim is false: the safety net limits only movement *toward* copying your face, not how large your influence is. It was also not new, since an earlier revision of the core had a stronger version;
+  - your face reaches the body that scores the agent's plans, which would reward what you respond well to;
+  - the selection principle exists in robotics (Fisac's "t-predictability").
+- **What survived:** the face previewing the agent's candidate next acts, as a component, and one open question about people. Do a person's face movements before speaking foretell what they then say, beyond what the words so far predict? No one has measured it on content; Seamless's own work measured only timing and length.
+- **Second question, for you to answer if you want to** (nothing waits on it). Your rule is that only a candidate that survives critique goes to the Mac. Four have not survived. Some open questions about people could decide between designs whatever happens to any one candidate, and the Mac could measure them on Seamless. The face-before-speech question above is one; another is whether listeners' faces respond to *what was said minutes ago*. Options:
+  - **C1. As now:** only surviving candidates go to the Mac.
+  - **C2. Also allow measurement hand-offs:** a measurement with sealed predictions, controls standing for existing methods and a minimum effect size, critiqued like a candidate before it goes. Its result would steer the next designs.
+
+  Until you answer, nothing is handed off.
+- **Count so far:** 4 candidates written, critiqued and dropped; 7 independent sketches; about 140 sources read in three rounds; 24 lessons recorded.
+
 ## Report 3: a third reading round, candidate 3, and a question about the novelty test (2026-11-29T20:11:44Z)
 
 - **Read** (19 sources, index.md):
