@@ -731,3 +731,17 @@ To change: `disk_budget` in engine/config/innate.py (then `make lock`); `tts_eng
 - **Loader:** `engine/dyads/loader.py` with A13. Fields are allow-listed; refused names are rejected before any URL or file open; no pickles; a disk-limit check before every download. The S3 path uses Seamless's own label and split from filelist.csv; our person-disjoint split decides only which people are used.
 
 To change: `ALLOW_FIELDS` and `HEAD_AXES` in engine/dyads/loader.py.
+
+## D118. M3: the Seamless transfer and its reduction (recorded 2026-11-29T17:24:11Z)
+- **`engine/dyads/reduce.py`**, applied to each file as it arrives:
+  - the 17 action-unit columns of the design's channel map (r7 §6.7 item 4), head pose [HP, YAW, TILT] and gaze [2], as float16 block means at 10 Hz over valid frames only;
+  - LP, CR and JawDrop at full 30 Hz, for the laugh-onset events;
+  - the transcript as released.
+- **One deviation from spec §3.1:** the 30-Hz laugh channels are kept whole, not as ±3-s windows around onsets, so the onset definition can be set after the transfer without a second one. Cost: about 0.25 GB more.
+- **`engine/dyads/transfer.py`**: every V00 file of the splits_v2 people, 22,624 files.
+  - Train 20,356 (11,028 improvised, 9,328 naturalistic), val 1,394, test 874. v1 `movement/` streams only.
+  - Eight downloads in parallel, each reduced at once and its raw files deleted; resumable.
+  - The operator's disk limits are checked before every file, and the run stops with 2 GB still in hand.
+- **Trial:** 10 files in 6 s, 1.6 MB through and 0.17 MB kept per file, nothing raw left. Estimate: about 4 h, about 35 GB through, about 3.8 GB kept.
+
+To change: `AU_MAP` and the kept arrays in engine/dyads/reduce.py; `MIN_ROOM` in engine/dyads/transfer.py.
