@@ -1,0 +1,37 @@
+# Hernández-Marcos & Ros 2024: eight "emotion" clusters found by compressing an RL agent's own reward and value time courses, with no labels
+
+Hernández-Marcos, A. & Ros, E. (2024). "A generic self-learning emotional framework for machines." *Scientific Reports* 14:25858 (28 Oct 2024). doi:10.1038/s41598-024-72817-x. PMC11519482. Publisher correction (Supplementary Information only): doi:10.1038/s41598-024-84229-y, not read.
+
+**What I read (2026-11-29):** the PMC full text, in three passes through a fetch tool that returns structured notes and short quotes: theory, agent and environment, the autoencoder and clustering, the label question, the human survey, the episode analyses (Fig. 5), the discussion and limitations. The first 100,000 of 117,322 characters were covered (the main text and Methods); the rest is references and supplement links. **Not read:** Fig. 2 and the Supplementary Information, which hold the full list of the 30 "LOVE" reward/value profiles; the PPO training budget (steps) was not in what I read.
+
+Found by searching arXiv broadly first (export.arxiv.org API: "emergent ∧ emotion ∧ reinforcement", "homeostatic ∧ reinforcement", "emotion-like", "affect-like", "fear ∧ agent ∧ emerge", "valence ∧ world model", and others). arXiv returned **no** primary study in which a deep RL agent trained on a survival or homeostatic task develops an emotion-like internal representation that is then measured; this paper (not on arXiv) was the closest primary I could find.
+
+## Exact setup
+- **Agent:** PPO actor-critic (OpenAI Spinning Up), MLP (64, 64), ReLU; γ = 0.99, λ = 0.97, policy lr 3e-4, value lr 1e-3, target KL 0.01. Trained on Gym **LunarLander-v2** to the solve criterion (mean episode reward ≥ 200 over 100 episodes). Episodes 250–300 steps, up to 1000 when failing.
+- **Data for the emotion model:** 60 episodes of the *already trained* agent → 20,220 windows of 20 steps (16,281 train / 3,939 test). Each window has only **two channels: instantaneous reward and the critic's state value**, z-scored against training-set statistics (the authors call this the homeostatic reference: positive/average/negative relative to history).
+- **Theory:** "All emotions correspond to distinct temporal patterns perceived in crucial values for a living being, such as recent rewards, expected future rewards or anticipated world states." Orders of emotion: I (instantaneous reward), II (+ short memory), III (+ prediction); the case study is Order III.
+- **Emotion model:** a 1-D convolutional autoencoder (2 conv layers each side, 32 and 16 filters, kernel 5, stride 2), 20 × 2 input → **5-D latent** (3,333 encoder parameters), trained by reconstruction (29 epochs; RMSE 2.97 reward, 4.33 value; a 10-D latent reconstructs better but was rejected for compression). Then a full-covariance Gaussian mixture on the latent; BIC suggested 7 or 8 components, **8 chosen** ("The final choice was arbitrary, following practical experimentation"). Smoothing: 5-step moving average, 0.9 posterior threshold.
+
+## What emerged and how it was measured
+- Eight clusters, named **after** clustering by matching each centroid to a hand-written reward/expectation profile table ("LOVE 2:5x6", 30 profiles): distress (below-average reward, expectation well below −σ), optimism (average reward, expectation ≈ +σ), neutral/slight concern (29.8 % of time, the most frequent), satisfaction (increased reward, expectation decreased to average; the rarest), high optimism, concern (expectation well below −σ), excitement (expectation increasing), **fear (average reward, expectation decreasing to negative)**. Positive clusters 44.1 % of time, negative 26.1 %.
+- Fear is a *falling value estimate with no reward change*, i.e. a value-derivative pattern; anger, per the authors, would be a shallower drop.
+- Episode readings (Fig. 5, described not quantified): in a successful landing, fear appears at a minor incident near step 200, then neutral → excitement → optimism; in a failed landing excitement never appears, concern grows during descent, fear at the precarious touchdown, then distress.
+- **Human validation:** N = 96 Spanish-speaking adults rated 48 videos of the lander (3–6 s, 6 per cluster) on the Self-Assessment Manikin (2,304 PAD ratings). ICC2k good-to-excellent; clusters pairwise distinguishable by Hotelling's T² (all p < .001 except optimism vs high optimism, p = .116, and excitement vs neutral, p = .002). Mapped onto five published PAD word norms by distance.
+
+## Labels and post hoc interpretation
+- Training used no emotion labels; the only inputs are reward and value. But (i) the number of clusters is arbitrary, (ii) the authors state cluster colours were "instrumental in the final selection of the autoencoder", i.e. model selection was guided by how the clusters looked, and (iii) every name comes from a hand-built appraisal table. What is label-free is the **partition of reward/value trajectories**; the emotional reading is the authors'.
+- **The clusters are never fed back.** "The integration of the emotional encoder within the extended RL actor-critic architecture … was not addressed in this experiment." Nothing about perception, memory or action is reorganised by them; benefits are "anticipated".
+
+## What it implies for an engine where emotion must emerge
+- **Training signal:** the minimal sufficient substrate here is the agent's own scalar reward and its own value prediction over a ~20-step window. Everything "emotional" is a shape class of (r_t, V_t) trajectories: level relative to habit, and direction of change of V. That is the same space Rutledge's happiness model lives in (recent outcomes and expectation changes).
+- **Structure:** a 5-D code of a 40-number window was enough to separate eight patterns; so an emotion-like partition needs very little capacity once the value signal exists. **Scale:** 60 episodes, ~20k windows, ~3k parameters — tiny. The expensive part (a competent critic) is outside the emotion model.
+- **What it does not give:** persistence beyond 20 steps (habituation and extinction "were not reproduced"), globality (nothing is broadcast), or a causal role. As a mechanism it is a *readout*: a learned vector quantiser on the agent's value stream. For our engine the analogue would be clustering the drive and drive-prediction stream of the body; that would be emergence by naming, not by function.
+
+## Limits
+- One toy environment, one trained agent, offline; short episodes; arbitrary K; human raters judged lander videos, so the survey tests whether people read the lander's motion the same way, not whether the agent has states.
+
+## Relation to repo notes
+- mechanism/notes/rutledge-2014-momentary-happiness-rpe.md: the same two ingredients (outcome relative to expectation, expectation change) with a leaky sum; here a non-linear partition of their 20-step shapes instead of a linear filter.
+- research/keramati-gutkin-2014-homeostatic-rl.md and research/yoshida-sprekeler-gutkin-2025-hrrl.md: in HRRL the reward is drive reduction, so an engine with a body would give this method a body-grounded reward channel; this paper uses an exogenous game reward.
+- research/moerland-2018-emotion-rl-survey.md: the survey's "emotion elicited from value/TD signals" family; this paper's novelty is only that the categories are clustered rather than defined by formula.
+- research/liu-2024-emotion-selectivity-object-cnn.md: same pattern — label-free structure, named with external affect norms afterwards.

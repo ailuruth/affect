@@ -1,0 +1,27 @@
+# Measured facts about the recorded conversations, from the Mac's M3 work (collected 2026-11-29)
+
+Not a literature note: a summary, for design, of what the Mac session has measured on Seamless Interaction so far. Sources in the repository: research/build/m3-pilot.md (D117), research/build/m3-events.md (D127), DECISIONS.md D118, D129, research/questions.md Report 23. All numbers are partial (the transfer was about half done) and come from train-side people only; nothing here was measured on test people.
+
+## What the data are
+- 22,624 planned files (train 20,356: 11,028 improvised, 9,328 naturalistic; val 1,394; test 874). Kept per person: 17 facial action units, head pose (pitch, yaw, roll), gaze (2 columns), as 10-Hz block means; lip pull, cheek raise and jaw drop at 30 Hz; the released transcript. No audio features (D118 transfers movement streams only). 86 released files were empty.
+- Conversations: the event table counts 4,462 complete conversations with about 273,700 utterances, about 61 utterances per conversation.
+
+## Event rates (movement and words only, on the agent's own scale; D127)
+- Laughs: about 2.3–2.5 per conversation.
+- Utterances followed by the speaker looking strained ("trouble"): 4–5 per 100 (instrument read as the window mean; the choice was made after seeing the maximum's rate, and the file says so).
+- Utterances followed by the listener's need signal: about 2 per 100.
+- Laughs at misfortune: about 200 in 4,462 conversations; sentence-final laughs about 2,700.
+- These rates moved by orders of magnitude with the choice of spread estimator before D127; they are plausible, not validated.
+
+## Coupling between the two faces (D129)
+- Minute-scale co-variation of a listener's channel with the speaker's channel, pooled over 5,565 train conversations (27,294 one-minute blocks): **only 6 face pairs reach |ρ| ≥ 0.2, all positive, all in the smile group** (lip pull–dimpler 0.32, lip pull–lip funneler 0.23, cheek raise–lip pull 0.22, each in both directions). No other face pair reaches 0.2.
+
+## Face and speech (pilot, 0.98 h)
+- Jaw drop follows the person's own speech most (r 0.27); inner brow raise 0.17, lip pucker 0.16. So own articulation dominates the face's movement while speaking (relevant to any reader of a speaker's face: articulation is the confound; critique of candidate 2, finding on T1).
+- Head: nods (pitch power ×1.97) around own yes-type words, shakes (yaw ×4.15) around no-type words.
+- Gaze is almost uncorrelated with head rotation.
+
+## What this implies for candidate design
+1. Cross-person face coupling at the minute scale is weak and confined to smiles. A core whose capability rests on rich face-to-face coupling has little to work with in these data; most of what links two people here runs through words and turns.
+2. Rare events are rare: a 4-minute stranger conversation holds about 2 laughs and 2–3 "trouble" moments. Any mechanism that must learn person-specific structure from events has a handful of events per conversation (lesson L14).
+3. The speaking face is dominated by articulation; the listening face is the cleaner window on a person's state.

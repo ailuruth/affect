@@ -137,3 +137,7 @@ Not read: Doya 2002 and Behrens 2007 (paywalled; open copies on blocked or unres
 
 Reader's synthesis: Backpropamine already is "unnamed broadcast modulators that decide which coincidences become weight changes", and ANML adds "where learning happens"; the one capability worth testing joins them with Eldar's momentum, with the gate keyed on the agent's own body and drives: what is learned in one state is not overwritten in another, and two states with the same output differ in weight change after the same probe. Principle 6 requires hard input masks on the modulator and gate, no plastic route from his face to displays, and a self-prediction plus not-forgetting meta-objective. Objection: 4-minute stranger conversations can only meta-train rules for minutes of adapting to a stranger (horizon gap; GPICL predicts task identification rather than learning him), and the population objective includes mimicry.
 
+## Measured on the recorded conversations (from the Mac)
+
+- [Measured facts about the recorded conversations (M3 work, D117–D129)](notes/mac-m3-measured-dyad-facts.md) — event rates (about 2.4 laughs and 2–3 strained moments per 4-min conversation), minute-scale face coupling between partners only in the smile group (6 pairs ≥ 0.2), the speaking face dominated by articulation; design implications.
+
