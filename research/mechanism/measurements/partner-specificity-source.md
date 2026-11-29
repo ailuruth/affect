@@ -1,90 +1,169 @@
-# Measurement spec: does a listener become partner-specific within one conversation, and do the partner's words or his face carry it? (version 1, draft)
+# Measurement spec: is a listener's response specific to the partner, and do his words and turn times or his face carry it? (version 2)
 
-Status: **draft, prepared, not handed off** (2026-11-29). To be critiqued; held until the operator answers report 4 (C1/C2).
+Status: **version 2, prepared, not handed off** (2026-11-29).
+- Version 1 was critiqued in [critique-partner-specificity-source.md](critique-partner-specificity-source.md): not ready; 17 findings. Version 2 applies the critique's whole checklist (§7 there) and adopts its estimand, statistics, sealed predictions and outcome table.
+- Because the fixes change the unit, the control, the statistic and the deciding sample, version 2 goes to a **second critique** before any hand-off.
+- Held until the operator answers report 4 (C1/C2).
 
 ## 1. Why it matters
 
-constraints.md K4 and its consequence force the agent's learning sector to be taught only by his words, his turn times, the agent's own acts and time, never by his face. Open problem 2 there asks how the agent can then become specific to *him*. Before designing for that, the search needs to know how people do it in conversation:
-- (a) Does a listener's response to a partner become more partner-specific over a few minutes?
-- (b) Is that adaptation better carried by what the partner *said* earlier, or by how his face moved earlier?
+constraints.md K4 forces the agent's learning sector to be taught only by his words, his turn times, the agent's own acts and time, never by his face. Open problem 2 asks how the agent can then become specific to *him*. This measures, in people as an agent's sensors would see them:
+- (a) how much of a listener's response is specific to the partner, beyond what the listener shows to anyone and what the partner draws from anyone;
+- (b) whether that specificity is a per-partner **offset** or a partner-specific **response function** (contingent on what he does);
+- (c) for the contingent part, whether T-typed inputs (his words and turn times) or F-typed inputs (his face, head and gaze) carry more of it.
 
-**Readings of the outcome.**
-- **If words carry most of it**, the constraint costs little: the agent can be as partner-specific as people by learning from words alone.
-- **If the face carries most of it**, the constraint removes something people use. Then the gap belongs in plain terms in a report to the operator, since the constraint comes from his Principle 6 and Q22 choices.
+**How to read the outcome.**
+- *T carries more:* an **upper** bound on T's share, because voice prosody is F-typed and unmeasured in these data.
+- *F carries more:* conclusive.
+- *Either way:* what is measured is what is available to a learner with sensors like the agent's (a 17-AU tracker at 10 Hz), not what people perceive.
 
-The source of the evidence: pass 13 (research/new-core-search-13-synthesis.md) found partner-specific smile return forming in about 30 pairings, about 15 minutes, in lab tasks where the teacher was the observer's own outcome or one sentence about the partner. Nothing measured this in free conversation.
+**Data structure** (corrected from version 1; notes/mac-m3-measured-dyad-facts.md).
+- A Seamless V00 session is one pair doing a median of 9 interactions on different prompts, about 30 minutes together.
+- Naturalistic participants meet up to 10 partners across sessions.
+- Sessions are labelled familiar or stranger (relationships.csv, session metadata, not an emotion label).
 
-## 2. Units and definitions
+## 2. Estimand: the relationship component (Social Relations Model)
 
-- **Pairs.** In each conversation, every turn-taking utterance u_j by the partner (the "speaker"), followed by the listener's response window: the listener's face, head and gaze over [0.3, 4.0) s after u_j ends. Units are kept only if the listener does not speak in that window, or the window is cut at the listener's onset, whichever is fixed before sealing.
-- **Response target** r_j:
-  - the listener's face and head, as 2-s block means, on the listener's own session scale, minus the listener's own 20-s pre-utterance mean;
-  - **residualised on the speaker's concurrent face** (linear, lags 0–3 s, fitted on train), so that mimicry is not counted as response;
-  - the listener's next-turn latency (if any) as a second target.
-- **Time in conversation.** Pairs indexed by order j and minute.
-- **Strata.** Naturalistic and improvised are reported separately; naturalistic decides.
+**Residuals.** Every response unit's target is residualised on **P0\***, fitted on train people with 5-fold person-disjoint cross-fitting (always out of fold). P0\* contains:
+- his words (e64) and his turn timing (utterance duration, words per second, the preceding gap, overlap);
+- his face during the utterance (non-articulator channels, head, gaze);
+- laugh-onset indicators for both people (the D127 instrument);
+- relative position in the interaction;
+- nonlinear echo terms (binned his-smile × window-lag on the D129 smile group).
 
-## 3. Predictors (all fitted on train people; scored on held-out people)
+**Pair-pairs.** Two response units of the same listener, in five groups:
 
-1. **Population model** P0. r_j from the speaker's utterance (frozen sentence embedding of u_j) and the conversation phase, using no information about this listener or this speaker.
-2. **Listener trait** P1. P0 plus the listener's own mean response profile estimated from the listener's *other* conversations (if any). Otherwise from the first 60 s of this one, which is then excluded from scoring.
-3. **In-conversation adaptation, word-keyed** P2w. P1 plus a kernel regression over this conversation's earlier pairs (u_i, r_i), i < j, keyed by the similarity of the speaker's utterance embeddings. That is: "how did this listener respond earlier to this speaker saying things like this?"
-4. **In-conversation adaptation, face-keyed** P2f. The same, keyed by the similarity of the speaker's face during u_i and u_j (his 17 AUs, head and gaze, 2-s means over the utterance).
-5. **Both** P2wf. Keys are the concatenation, with the weighting fitted on validation people.
-6. **Shuffled-pair control** P2s. P2w with the earlier pairs taken from *another* conversation of the same listener, or else of a matched listener. It removes partner specificity while keeping in-context smoothing.
+| Group | Pair-pair | Removes |
+|---|---|---|
+| **S** (primary) | same listener, same partner, a *different interaction* of the same session, matched on relative position ±10 % | topic (a different prompt), phase, momentary state (minutes apart) |
+| **W** | same listener, same interaction, \|Δt\| ≥ 30 s, no overlap of windows or baselines | – (the within-conversation case) |
+| **O** | same listener, another partner (another session), matched position, same prompt hash where available | gives the listener (actor) component |
+| **X** | another listener, same speaker, another session | gives the speaker (partner) component |
+| **N** | another listener, another speaker, same prompt hash, matched position | gives the topic and phase component shared by everyone |
 
-The kernel bandwidths and the weight of the in-context term are fitted on validation people. Every arm has the same number of fitted parameters, since the in-context term has none beyond its bandwidth.
+**Components** (C_g = mean product of standardised residuals over the group's pair-pairs, each listener averaged first):
+- **Offset relationship component** Rel_g(1) = C_g − C_O − C_X + C_N, for g ∈ {S, W}.
+- **Contingent relationship component** CRel_g(K) = Rel_g(K) − Rel_g(1), where Rel_g(K) uses only pair-pairs whose key K marks them similar: the extra covariance among similar pairs, beyond the dyad's offset.
+- **Within-conversation surplus** Rel_W − Rel_S: topic, momentary state and local exchange. It is reported and not counted as partner specificity.
 
-## 4. Readouts
+**Keys** (equal strength):
+- **T key:** e64 of his words from the utterance start to the window end, plus the four timing numbers. Words alone is a sensitivity.
+- **F key:** his non-articulator AUs (JO, PUK, FUN, LS, LPR, LRO and CHR dropped), head and gaze, as the utterance mean plus the mean of its last 2 s.
+- **Projection:** each key is projected on train to its own rank-4 reduced-rank regression onto the target. A pair-pair is "similar" by a key if it is in the top 20 % of that key's similarity among same-dyad pair-pairs. The threshold is fixed on train and applied to every group. The whitened full-key version is a sensitivity.
+- **Source contrast:** cross the two similarity indicators into a 2 × 2 table (T only, F only, both, neither). D = CRel_S(T only) − CRel_S(F only) decides Q3. The rank correlation of the two similarities and the cell shares are reported. **Q3 is undefined** if either off-diagonal cell holds < 10 % of S pair-pairs.
 
-- **Adaptation gain** A = held-out predictive log-likelihood (Gaussian on r, in nats per pair) of P2w (or P2f, P2wf) minus P1, on pairs in minute 3 onward.
-- **Partner specificity** = A(P2·) − A(P2s): the gain from *this* partner's earlier pairs beyond any earlier pairs.
-- **Growth** = partner specificity in minutes 3–4 minus that in minute 1–2 (within conversations long enough).
-- **Source share** = (A(P2w) − A(P2s)) / (A(P2wf) − A(P2s)): the share of partner specificity that words carry.
+## 3. Units, targets and strata
 
-## 5. Sealed predictions (to be fixed and timestamped before the run)
+**Face unit.** The end of any partner segment followed by at least 3.7 s of listener silence by VAD *and* words, with a 0.5-s margin before any listener onset. The partner may go on speaking; his words up to the window end are in the T key, and his concurrent face is in P0\*.
+- **Window:** [0.3, 4.0) s after the segment end.
+- **Baseline:** the listener's listening-only frames (no VAD speech, no words, ±0.5 s margin) in the 20 s before, with at least 5 s of them, or the unit is dropped.
+- **Exclusion band:** no two compared units share a window or a baseline (|Δt| ≥ 24 s; W uses ≥ 30 s).
+
+**Latency unit**, a separate set. Every end of a partner turn. Target = the listener's signed gap (negative for overlap), rank-transformed per listener. No reply within 5 s is recorded as censored, not dropped.
+
+**Target, per face unit.** A rank-based normal-score transform per listener-interaction and channel, then the baseline is subtracted. The target is then reduced to **6 fixed channel groups**, each the mean of its standardised members over the window:
+- smile: LP, CR, DIM;
+- brow: BI, BO, BL;
+- lids: UL, LT;
+- head pitch;
+- head yaw;
+- gaze.
+
+Sensitivities:
+- two half-windows, [0.3, 2.15) and [2.15, 4.0);
+- the unresidualised target;
+- windows within ±2 s of either person's laugh onset excluded;
+- the smile group alone.
+
+**Strata, never pooled for a decision:**
+- **naturalistic stranger** decides formation within a session;
+- **naturalistic familiar** decides established partner specificity;
+- **improvised** (scenario-driven actors) is a replication only.
+
+**Session check.** On the improvised repeat actor pairs, Rel for the same dyad across sessions over Rel in the same session (readout SC).
+
+## 4. Statistics and the deciding sample
+
+- **Primary decision: a sealed 5-fold person-disjoint cross-fit on train people.** Every threshold (similarity rank, the 30-s lag, windows, groups, the minimal effect) is fixed beforehand. It is sealed in eval/registry.py before any readout of this kind is computed on any side. D129 and D134 computed population coupling and the words → face fit, not these readouts.
+- **The test side is read once, as a replication.** Its expected inconclusiveness for strangers is stated in the sealed entry: about 5 stranger groups; SE of Rel_S(1) about 0.012.
+- **This departs from "test decides".** It is stated here, and the operator may overrule it. The justification: this is a measurement of people, not a ranking of cores, so nothing is tuned on its readouts.
+- **Bootstrap:** 95 % percentile, 2,000 resamples, seed 0. The resampling unit is the session (one dyad). A bootstrap over connected components of the partner graph is a sensitivity.
+- **Units:** ICC-type covariance of standardised residuals, averaged over the 6 channel groups.
+- **Minimal effect:** ICC 0.005. That is below the population words → face R² of 0.0017 × 3 groups and about the smallest partner offset that would change a design. Sealed with this reason.
+- **Count on train first,** and seal from the counts:
+  - face units and latency units per listener-conversation (expected about 4 face units);
+  - interactions per session;
+  - distinct partners per listener;
+  - same-prompt recurrence per listener with different partners;
+  - stranger and familiar sessions per side;
+  - the dyad graph's connected components on test.
+
+**Expected power** (estimates from the critique, Finding 12):
+
+| Sample | SE of Rel_S(1) | SE of D |
+|---|---|---|
+| Train, familiar | ~0.001 | ~0.0045 |
+| Train, stranger | ~0.002 | ~0.009 |
+| Test, familiar | ~0.005 | ~0.02 |
+
+## 5. Sealed predictions
+
+Each is registered under `M.partner_spec.<id>.v1`. A change to a threshold, window, rank, K or group definition is a new id. Gates are scored first.
 
 | Id | Readout | Pass | Null / fail | Otherwise |
 |---|---|---|---|---|
-| **P0** (gate) | P1 over P0 (the listener trait helps) | lower bound > 0 | pipeline or target broken | – |
-| **Q1** | partner specificity of P2wf, minute 3 onward | lower bound > 0 | upper bound < a minimal effect set on train (stated before sealing) | inconclusive |
-| **Q2** | growth of partner specificity | lower bound > 0 | upper bound < 0 | inconclusive |
-| **Q3** | source share of words | lower bound ≥ 0.5: words carry most | upper bound < 0.5: the face carries most | inconclusive |
+| **G1** (gate) | actor component C_O(1) − C_N(1) | lower bound > 0 | instrument broken; nothing below is scored | – |
+| **G2** (gate) | recovery of a planted ICC 0.005 contingent component (T and F separately), 200 replicates | lower bound > 0 in ≥ 80 %, bias within ±20 % | instrument insensitive; a Q1 null is not reported as a null | – |
+| **G3** (gate) | Rel with another partner's session substituted as S | interval contains 0, \|point\| < 0.002 | bootstrap or matching miscalibrated; fix and re-seal | – |
+| **Q1a** | Rel_S(1), offset, per stratum | lower bound > 0 | upper bound < 0.005: no partner offset | inconclusive |
+| **Q1b** | CRel_S(T ∨ F), contingent, per stratum | lower bound > 0 | upper bound < 0.005 | inconclusive |
+| **Q1w** (report) | Rel_W − Rel_S at \|Δt\| ≥ 30 s | – | – | not counted as partner specificity |
+| **Q2** | growth G (below), naturalistic | lower bound > 0 | both bounds within ±0.005: no growth; upper bound < 0: declines | inconclusive |
+| **Q3** (if Q1b passes) | D = CRel_S(T only) − CRel_S(F only) | lower bound > 0: T carries more | upper bound < 0: F carries more | inconclusive; **undefined** if either off-diagonal cell < 10 % |
+| **Q3s** (report) | the share CRel(T) / CRel(T ∨ F), Fieller interval | only if CRel_S(T ∨ F)'s lower bound > 0.005 | – | – |
+| **SC** (report) | repeat actor pairs: Rel across sessions / Rel within a session | ≥ 0.5: Rel_S read as "partner" | < 0.5: Rel_S read as "dyad × session" | – |
+| **L** (report) | Rel_S(1) on the latency units | – | – | – |
+| **R** (report) | Q1–Q3 with each sensitivity of §3, words-only T, whitened full keys, and the two test IDs with a twin in train (P0844, P1024A under splits_v2) dropped | – | – | – |
 
-All bounds are 95 % percentile bootstraps over held-out people (2,000 resamples), each person weighted equally.
+**Growth G** (Q2): within an interaction, the W-group component at matched lag for pair-pairs in the second half minus that in the first half, minus the same difference in the O group (which removes position effects common to all partners). Growth *across* interactions cannot be measured, because their order within a session is not released; this is stated.
 
 **Author's predicted values**, separate from the thresholds:
-- Q1, small but positive;
-- Q2, weakly positive;
-- Q3, words ≥ 0.5, from D129's finding that minute-scale face coupling is weak outside the smile group.
+- Rel_S(1): about 0.002–0.01 in familiar pairs, lower in strangers;
+- CRel_S: about 0–0.005;
+- Q3: most likely inconclusive or undefined;
+- L clearly positive (turn-timing entrainment within dyads).
 
-## 6. What each outcome decides
+## 6. Outcomes and what each decides
 
 | Outcome | Meaning | Design consequence |
 |---|---|---|
-| Q1 null | In 4-min stranger conversations, listeners show no detectable partner-specific adaptation of their responses | Open problem 2 cannot be informed by these data; partner specificity must be designed from the lab literature and tested in living (S6) |
-| Q1 passes, Q3 ≥ 0.5 | People's within-conversation adaptation is mostly carried by what the partner says | The words-only learning sector is human-like; a candidate for open problem 2 can be fitted on this structure |
-| Q1 passes, Q3 < 0.5 | People adapt mainly through the partner's face | The words-only constraint removes something people use; reported to the operator as a cost of Principle 6 and K4 |
-| Q2 null with Q1 passing | Specificity exists from the start (first impressions) rather than growing | The agent's partner specificity should come from fast first-impression priors, not slow accumulation |
+| G1, G2 or G3 fails | Instrument broken or insensitive | Fix; new id; nothing concluded |
+| Q1a and Q1b null (strangers), gates pass | Below ICC 0.005 of partner-specific response within a ~30-min session among strangers, in these recordings | Open problem 2 gets no human target for within-session formation from these data; the lab literature (pass 13) and living tests (S6) decide |
+| Q1a passes, Q1b null | A partner-specific offset, not a partner-specific response function | A per-partner offset suffices at this scale. It is learnable from anything identifying him, so the source question does not arise |
+| Q1w positive, Q1a and Q1b null | Within-conversation "specificity" is topic, momentary state or local exchange | Not a partner mechanism |
+| Q1b passes, Q3: T more | Partner-specific contingency is mostly available from his words and turn times (an upper bound) | The words-and-times learning sector is not shown to lose what these sensors carry; a candidate for open problem 2 can be fitted on this structure |
+| Q1b passes, Q3: F more | Partner-specific contingency is mostly in his face, as an agent's sensors see it (conclusive) | The words-only constraint removes something available; reported to the operator plainly as a cost of Principle 6 and K4 |
+| Q3 inconclusive or undefined | Keys inseparable here, or effect too small | No source claim; the overlap numbers are reported |
+| Familiar ≫ stranger | Specificity is mostly a property of established relationships | The agent's specificity is a long-run quantity; weight design toward slow accumulation over sessions |
+| Q2 passes (strangers) | Specificity grows within a conversation | Within-minutes accumulation is human-like |
+| Q2 no growth, Q1 passing | Specificity present early, or a session property | Fast first impressions, or the session confound; SC decides |
+| SC < 0.5 | Rel_S is mostly session (day, setup, tracker) | Q1 is read as an upper bound on partner specificity |
 
-## 7. Feasibility, rules and budget
+## 7. Rules
 
-- **Feasibility count first, on train people:**
-  - pairs per conversation (expect about 25–30 speaker turn-taking utterances per conversation, so about 25 pairs per listener);
-  - conversations at least 4 min long;
-  - listeners with other conversations available.
-  - K, the windows and the minimal effect for Q1 are sealed from those counts.
-- **Rules.**
-  - Labels are never read (A13). No sentiment or emotion model runs on the text; the frozen sentence encoder is the engine's existing MiniLM (A17).
-  - Only summary numbers go to git.
-  - Test people are read once, after sealing.
-  - This is a measurement of people, not a criterion for ranking cores (Q15).
-- **Budget:** small; kernel regressions over at most about 60 pairs per conversation; under 1 h on the Mac.
-
-## 8. Known weaknesses (author's, before critique)
-
-1. **No interoception and no audio**, so "response" is the listener's face, head and latency only.
-2. **Residualisation is linear and short-lag;** nonlinear echo remains in r.
-3. **Common cause:** the speaker's words and face both reflect the topic; the word key and the face key are correlated, so the source share has an identifiability limit. Its confidence interval will be wide where they correlate.
-4. **Most pairs meet once,** so this measures adaptation within about 4 minutes, not relationship formation over sessions.
-5. **The improvised sessions** have scripted roles that may set partner specificity by instruction.
+- **Labels.**
+  - The A13 loader and denylist are in force; `emotion_*` is never opened. No sentiment or emotion model runs on the text; MiniLM (A17) and e64 (D126) are the only text models.
+  - relationships.csv (familiar or stranger) is session metadata already used by splits_v2, not an emotion label.
+  - participants.csv (BFI-2) is never read.
+- **VAD.** The face unit needs it (about 23 MB). spec.md row A13 says "VAD ... never opened", so the transfer needs A13's allowlist amended. This is named for the operator together with C1/C2.
+- **Data stays on the Mac.** Only summary numbers and registry entries go to git. The Mac session is itself a Claude Code session, so the scripts print and write only aggregates: no transcript text, utterance, embedding row or per-unit row in their output.
+- **Q15.** This measures a human regularity. It is not a criterion for ranking cores, and no fitted kernel or P0\* is loaded by the engine. Its result must not become a "human-like specificity" score for the agent's face.
+- **Q15, literature first.** The Social Relations Model literature on dyadic nonverbal behaviour (Kenny 1994; Kenny, Kashy & Cook 2006) should be read before the run. *Not yet read here; a reading step is owed before hand-off.*
+- **Split discipline.**
+  - Every choice is made on train or val, or fixed a priori; test is read once.
+  - 41 test people is below D124's 50; the shortfall is stated.
+  - The engine uses splits_v2 while the harness uses v3 (D76). The two test IDs with a twin in train are dropped in readout R.
+- **Budget** (estimates; research/machine.md):
+  - peak memory under 2 GB;
+  - disk: VAD 23 MB, features under 0.5 GB;
+  - run time about 1–2 h including the cross-fit of P0\*.
