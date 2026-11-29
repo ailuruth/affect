@@ -1,7 +1,9 @@
 """The page's self-test in a headless Chrome with a throwaway profile: no camera, no extension, no sign-in, nothing
 of the operator's Chrome profile. Needs the page server running (`uv run python -m engine.boundary.server`). Run:
     uv run python -m tools.page_selftest
-Prints the page's console lines and its self-test status (the tracker on a blank canvas; not a check-1 number)."""
+Prints the page's console lines and its self-test status (the tracker on a blank canvas; not a check-1 number).
+With --fake-media it presses Start camera and Start microphone on Chrome's own fake devices (a test pattern and a
+tone) for 20 s instead, to exercise the whole path into the engine without any real camera or microphone."""
 import asyncio
 import json
 import shutil
@@ -16,11 +18,12 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE = "http://127.0.0.1:8764/"
 
 
-async def main():
+async def main(fake_media: bool = False, seconds: float = 20.0):
     prof = tempfile.mkdtemp(prefix="affect-headless-")
+    media = ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] if fake_media else []
     pr = subprocess.Popen([CHROME, "--headless=new", f"--user-data-dir={prof}", "--remote-debugging-port=9333",
                            "--no-first-run", "--no-default-browser-check", "--disable-sync", "--disable-extensions",
-                           "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           *media, "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(50):
             try:
@@ -48,6 +51,15 @@ async def main():
             await call("Page.enable")
             await call("Page.navigate", url=PAGE)
             await asyncio.sleep(3)
+            if fake_media:
+                # Chrome's own fake camera and microphone (a test pattern and a tone), never a real device
+                await call("Runtime.evaluate", expression="document.getElementById('start').click(); "
+                                                          "document.getElementById('mic').click(); 1")
+                await asyncio.sleep(seconds)
+                r = await call("Runtime.evaluate", expression="document.getElementById('status').textContent + ' | ' "
+                                                              "+ (document.getElementById('status').dataset.audio||'')")
+                print("status:", r["result"]["result"].get("value"))
+                return
             await call("Runtime.evaluate", expression="document.getElementById('selftest').click(); 1")
             t0 = time.time()
             while time.time() - t0 < 90:
@@ -65,4 +77,6 @@ async def main():
         shutil.rmtree(prof, ignore_errors=True)
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    import sys
+    asyncio.run(main(fake_media="--fake-media" in sys.argv))

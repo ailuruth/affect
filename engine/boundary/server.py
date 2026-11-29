@@ -9,7 +9,9 @@ and the hashed model files is served.
   before it is served (A17); a file not in the lock, or with another hash, is refused.
 - Every response carries a Content-Security-Policy that lets the page reach only this server and the week-0
   sample port on 127.0.0.1 (Q3: no telemetry endpoint can be reached even if a build tried).
-- `/face` accepts websocket connections from this server's own origin only. Each message is one FaceFrame (JSON:
+- `/face` and `/audio` accept websocket connections from this server's own origin only. `/audio` carries 20-ms
+  frames of 16-kHz 16-bit PCM to `on_audio`, which measures features from them; the sound itself is never stored.
+- `/face` messages: one FaceFrame each (JSON:
   t_capture, t_source, present, bs[52] in ARKit order, M[16] column-major, tag "his" or "own"); `on_frame` receives
   it. No pixel ever reaches the engine.
 
@@ -35,7 +37,7 @@ MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-mode
 LOCK = ROOT / "engine" / "config" / "models.lock"
 PORT = 8764
 WEEK0_PORT = 8765
-PAGE_FILES = ("index.html", "app.js", "worker_track.js")
+PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js")
 VENDOR = {"/vendor/tasks-vision/": "mediapipe_tasks_vision_0.10.35/package/",
           "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task"}
 TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
@@ -83,7 +85,7 @@ def resolve(path: str, lock: dict | None = None, models_dir: Path | None = None)
     return None, "not found"
 
 
-def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1"):
+def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1", on_audio=None):
     """An unstarted websockets server coroutine factory: `await make_server(...)` serves until closed."""
     from websockets.asyncio.server import serve
     from websockets.datastructures import Headers
@@ -99,7 +101,7 @@ def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1"):
 
     def process_request(connection, request):
         bound = connection.local_address[1]
-        if request.path == "/face":
+        if request.path in ("/face", "/audio"):
             if request.headers.get("Origin") != f"http://127.0.0.1:{bound}":
                 return respond(403, "Forbidden", b"origin", "text/plain", bound)
             return None
@@ -113,6 +115,11 @@ def make_server(on_frame=None, port: int = PORT, host: str = "127.0.0.1"):
         return respond(200, "OK", Path(p).read_bytes(), ctype, bound)
 
     async def handler(ws):
+        if ws.request.path == "/audio":
+            async for msg in ws:                      # 20-ms frames of 16-bit PCM; never written anywhere
+                if isinstance(msg, (bytes, bytearray)) and on_audio is not None:
+                    on_audio(bytes(msg))
+            return
         async for msg in ws:
             try:
                 frame = json.loads(msg)

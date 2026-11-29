@@ -109,5 +109,19 @@ document.getElementById("selftest").onclick = async () => {
   log(msg);
 };
 
+document.getElementById("mic").onclick = async () => {
+  const audioWs = new WebSocket(`ws://127.0.0.1:${location.port}/audio`);
+  audioWs.binaryType = "arraybuffer";
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: {
+    echoCancellation: true, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+  const ctx = new AudioContext({ sampleRate: 16000 });
+  await ctx.audioWorklet.addModule("/worklet_audio.js");
+  const node = new AudioWorkletNode(ctx, "capture");
+  let sent = 0;
+  node.port.onmessage = (ev) => { if (audioWs.readyState === WebSocket.OPEN) { audioWs.send(ev.data); sent += 1; } };
+  ctx.createMediaStreamSource(stream).connect(node);
+  setInterval(() => { statusEl.dataset.audio = `audio frames sent ${sent}`; }, 1000);
+};
+
 ws.onopen = () => log("socket open; press Start camera, or Self-test");
 ws.onclose = () => log("socket closed: is the engine's page server running?");

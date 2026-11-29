@@ -343,7 +343,7 @@ _TABLE = (
     _C("voice_features", {"hop_s": 0.01, "f0_floor_hz": 60.0, "f0_ceil_hz": 500.0, "f0_ref_hz": 100.0,
                           "vad_floor_pct": 10.0, "vad_floor_window_s": 30.0, "vad_above_db": 9.0, "vad_hang_s": 0.2,
                           "phrase_gap_s": 0.25, "turn_gap_s": 1.0, "energy_span_db": 30.0,
-                          "am_window_s": 1.0, "am_band_hz": [4.0, 6.0], "am_total_hz": [1.0, 12.0],
+                          "am_window_s": 1.0, "am_band_hz": [4.0, 6.0], "am_total_hz": [1.0, 12.0], "am_depth_full": 0.3,
                           "syllable_band_hz": [3.0, 8.0], "syllable_min_gap_s": 0.1,
                           "tilt_low_hz": [500.0, 2000.0], "tilt_high_hz": [4000.0, 8000.0], "tilt_mid_db": -6.0,
                           "tilt_span_db": 6.0, "out_hz": 30.0},

@@ -8,7 +8,8 @@ Per 10-ms hop (100 Hz):
 - F0 (pyworld `dio` + `stonemask`), in semitones re 100 Hz, nan when unvoiced; RMS energy in dB;
 - VAD: energy more than 9 dB above his own floor (10th percentile of the trailing 30 s), held 0.2 s;
 - burst energy BU: energy above the floor over a 30-dB span, in [0, 1];
-- r: the share of the BU envelope's modulation power in 4–6 Hz among 1–12 Hz, over the trailing 1 s, in [0, 1];
+- r: the share of the amplitude envelope's modulation power (inside speech) in 4–6 Hz among 1–12 Hz, over the
+  trailing 1 s, times its modulation index (std / mean, full at 0.3), in [0, 1]: a depth, so a steady voice reads 0;
 - q: the tilt (4–8 kHz against 0.5–2 kHz) of unvoiced vocal noise, through a logistic centred at −6 dB, in [0, 1];
   inhaled noise is tilted higher;
 - BRE: unvoiced vocal energy over the same 30-dB span; a_on: the rise of the energy envelope, in [0, 1].
@@ -69,7 +70,9 @@ def frames(audio, rate: int = 16000) -> dict:
             last = i
         vad[i] = i - last <= hang
     bu = np.clip(above / _P["energy_span_db"], 0.0, 1.0) * vad
-    # r: 4-6 Hz share of the burst envelope's modulation power, trailing window
+    # r: 4-6 Hz share of the modulation power of the amplitude envelope inside speech, trailing window. (Not of BU,
+    # which is clipped at the top of its span: a loud burst over a quiet floor reads flat there.)
+    amp = np.power(10.0, energy_db / 20.0) * vad
     wa = int(_P["am_window_s"] * fs_hop)
     fam = np.fft.rfftfreq(wa, _P["hop_s"])
     band = (fam >= _P["am_band_hz"][0]) & (fam <= _P["am_band_hz"][1])
@@ -77,12 +80,13 @@ def frames(audio, rate: int = 16000) -> dict:
     r = np.zeros(n)
     hw = np.hanning(wa)
     for i in range(wa - 1, n):
-        seg = bu[i + 1 - wa: i + 1]
+        seg = amp[i + 1 - wa: i + 1]
         if seg.max() <= 0:
             continue
         pw = np.abs(np.fft.rfft((seg - seg.mean()) * hw)) ** 2
         tot = pw[total].sum()
-        r[i] = float(pw[band].sum() / tot) if tot > 0 else 0.0
+        depth = min(1.0, float(seg.std() / seg.mean()) / _P["am_depth_full"]) if seg.mean() > 0 else 0.0
+        r[i] = float(pw[band].sum() / tot) * depth if tot > 0 else 0.0
     lo, hi = _band_energy(spec, fq, *_P["tilt_low_hz"]), _band_energy(spec, fq, *_P["tilt_high_hz"])
     tilt_db = 10.0 * np.log10((hi + 1e-12) / (lo + 1e-12))
     unv = vad & ~voiced

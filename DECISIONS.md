@@ -697,3 +697,16 @@ To change: `voice_features` and `asr_normaliser` in engine/config/innate.py (the
 - The front end can fall back to espeak-ng (GPL-3.0), which is stated to the operator in Q1.
 
 To change: remove the `voice-samples` extra from pyproject.toml and the kokoro_82m folder from ~/affect-models (and its lines from models.lock).
+
+## D115. M2: the microphone path and the boundary session recorder (recorded 2026-11-29T16:27:33Z)
+- **The page** has a Start microphone button. Capture uses an AudioWorklet at 16 kHz mono, with the browser's echo canceller on and noise suppression and gain control off (spec §1.2.3). It sends 20-ms 16-bit frames over `/audio`, which accepts only the page's own origin.
+- **`engine/boundary/session.py` (`Recorder`)** writes one live session to the store (default ~/affect-store), once a second:
+  - `u` [33] at 30 Hz: his face through P₀ and P; the burst channels from the voice features and the S42 split. The six phrase channels are held at 0, his own median, until the calibration exists.
+  - `breath` [2] at 10 Hz.
+  - `voice_phrase` [8] at 2 Hz: the raw phrase values, a bitmask of the known ones, and an overlap flag.
+  - Audio lives only in a 30-s ring in memory.
+- **Fix in voice.py:** r measured the modulation of BU, which is clipped at the top of its span, so a loud burst over a quiet floor read flat (r = 0). r now comes from the amplitude envelope inside speech. It is scaled by the envelope's modulation index (full at 0.3, `am_depth_full`), so a steady voice reads 0.
+- **Checked end to end in headless Chrome**, on Chrome's own fake camera and microphone (`tools/page_selftest.py --fake-media`): 30 s gave u 906 rows, breath 302, voice_phrase 60. A12 is clean, and the store holds only `.f16`, `.json` and `.jsonl` files. The first of two runs did not start the devices, cause not yet known.
+- **Not yet:** the recognisers writing his words to the transcript, the calibration of the phrase channels, and the own-face stream (the avatar is M5).
+
+To change: `am_depth_full` in engine/config/innate.py (then `make lock`); the store root with $AFFECT_STORE.
