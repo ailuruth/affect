@@ -1,0 +1,33 @@
+"""A13 and the allow-list of the Seamless loader (engine/dyads/loader.py): refused fields never reach a URL or a
+file open; only allow-listed (or, for the pilot, pilot) fields; arrays load without pickles."""
+import numpy as np
+import pytest
+
+from engine.dyads import loader as Ld
+
+
+def test_denied_fields_refused_before_any_url():
+    for f in Ld.DENY_FIELDS:
+        with pytest.raises(Ld.Refused):
+            Ld.url("naturalistic", "train", f"movement/{f}", "V00_S0001_I00000001_P0001")
+        with pytest.raises(Ld.Refused):
+            Ld.check_a13(f"movement:{f.upper()}")
+
+
+def test_only_allow_listed_fields_and_pilot_fields_only_for_the_pilot():
+    u = Ld.url("naturalistic", "train", "movement/FAUValue", "V00_S0001_I00000001_P0001")
+    assert u.endswith("/naturalistic/train/movement/FAUValue/V00_S0001_I00000001_P0001.npy")
+    with pytest.raises(Ld.Refused):
+        Ld.url("naturalistic", "train", "movement/head_encodings", "V00_S0001_I00000001_P0001")
+    assert Ld.url("naturalistic", "train", "movement/head_encodings", "V00_S0001_I00000001_P0001", pilot=True)
+    assert Ld.url("naturalistic", "train", "movement/alignment_head_rotation", "V00_S0001_I00000001_P0001")
+    for f in ("movement/expression", "movement/frame_latent", "video", "audio"):
+        with pytest.raises(Ld.Refused):
+            Ld.url("naturalistic", "train", f, "x", pilot=True)
+
+
+def test_pickles_refused(tmp_path):
+    p = tmp_path / "a.npy"
+    np.save(p, np.array([{"x": 1}], dtype=object), allow_pickle=True)
+    with pytest.raises(ValueError):
+        Ld.load_npy(p)

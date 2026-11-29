@@ -1,0 +1,86 @@
+"""The allow-listed Seamless Interaction loader (spec §3.1; D70 widened by D95; A13).
+
+Only these streams are ever requested or opened, on the operator's Mac only:
+- `movement/FAUValue`, `movement/is_valid` (the face, D70);
+- `metadata/transcript` (words with timestamps, D70);
+- head pose and gaze (D95), as the M3 pilot found them (research/build/m3-pilot.md, D117):
+  `movement/alignment_head_rotation` [pitch, yaw, roll] (axis order from nods and shakes around his own yes and no
+  words; signs not yet confirmed; units radian-like) and `movement/gaze_encodings` [2] (documented as an encoding of
+  gaze direction; its axes are not yet confirmed). `movement/head_encodings` (documented as a neural encoding of
+  head position and rotation) stays a pilot-only field;
+- the audio, read only to compute pitch, loudness and timing numbers, file by file (D95). It is never kept.
+  The audio fetch is not built yet.
+
+`DENY_FIELDS` are refused by name before any URL is built or any file is opened (A13). Every `.npy` is loaded
+with allow_pickle=False (one released `is_occluded` file was a pickled object array). Every download first asks
+engine/config/disk.py for room within the operator's limits.
+"""
+from __future__ import annotations
+
+import os
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+
+from engine.config import disk
+
+BASE = "https://dl.fbaipublicfiles.com/seamless_interaction"
+ROOT = Path(__file__).resolve().parents[2] / "research" / "data" / "seamless"
+DENY_FIELDS = ("emotion_scores", "emotion_valence", "emotion_arousal", "EmotionValenceToken", "EmotionArousalToken")
+ALLOW_FIELDS = {"movement/FAUValue": "npy", "movement/is_valid": "npy", "metadata/transcript": "jsonl",
+                "movement/alignment_head_rotation": "npy", "movement/gaze_encodings": "npy"}
+PILOT_FIELDS = {"movement/head_encodings": "npy"}
+HEAD_AXES = ("HP", "YAW", "TILT")          # columns of movement/alignment_head_rotation (pilot, D117)
+
+
+class Refused(PermissionError):
+    pass
+
+
+def check_a13(name: str) -> None:
+    """A13: a denied field name anywhere in a field, URL or array key is refused."""
+    low = str(name).lower()
+    for d in DENY_FIELDS:
+        if d.lower() in low:
+            raise Refused(f"A13: {name!r} names a refused field ({d})")
+
+
+def _ext(field: str, pilot: bool) -> str:
+    check_a13(field)
+    allowed = dict(ALLOW_FIELDS, **(PILOT_FIELDS if pilot else {}))
+    if field not in allowed:
+        raise Refused(f"{field!r} is not on the allow-list")
+    return allowed[field]
+
+
+def url(label: str, split: str, field: str, file_id: str, pilot: bool = False) -> str:
+    u = f"{BASE}/{label}/{split}/{field}/{file_id}.{_ext(field, pilot)}"
+    check_a13(u)
+    return u
+
+
+def path(label: str, split: str, field: str, file_id: str, pilot: bool = False, root: Path = ROOT) -> Path:
+    return Path(root) / "s3" / label / split / field / f"{file_id}.{_ext(field, pilot)}"
+
+
+def fetch(label: str, split: str, field: str, file_id: str, pilot: bool = False, root: Path = ROOT,
+          min_room_bytes: int = 50_000_000) -> Path:
+    """Download one allow-listed file (skipped if present). Refuses below the operator's disk limits."""
+    dst = path(label, split, field, file_id, pilot, root)
+    if dst.exists():
+        return dst
+    if disk.room_bytes(root if Path(root).exists() else root.parent) < min_room_bytes:
+        raise Refused("no room within the operator's disk limits")
+    src = url(label, split, field, file_id, pilot)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_suffix(dst.suffix + ".part")
+    urllib.request.urlretrieve(src, tmp)
+    os.replace(tmp, dst)
+    return dst
+
+
+def load_npy(p: Path) -> np.ndarray:
+    check_a13(p.name)
+    check_a13(str(p.parent))
+    return np.load(p, allow_pickle=False)

@@ -721,3 +721,13 @@ To change: `am_depth_full` in engine/config/innate.py (then `make lock`); the st
 - **Q1: af_bella.** Operator switches `tts_engine` = "kokoro" and `voice` = "af_bella", answered. Speech is built with this voice through the WORLD re-rendering step (M5).
 
 To change: `disk_budget` in engine/config/innate.py (then `make lock`); `tts_engine` and `voice` in engine/config/operator.py.
+
+## D117. M3 pilot: which Seamless streams carry head pose and gaze (recorded 2026-11-29T17:18:03Z)
+- **20 files, 10 naturalistic pairs** of train-side people, 0.98 h (research/build/m3-pilot.md). No label was read.
+- **Head pose** is `movement/alignment_head_rotation` as [pitch, yaw, roll]. The axes come from the 1–4 Hz power around each person's own words: yaw is ×0.84 of baseline around yes-type words and ×4.15 around no-type words (shakes); pitch is ×1.97 around yes-type words (nods). Signs are open.
+- **Gaze** is `movement/gaze_encodings` [2], its axes open.
+- **`movement/head_encodings`** stays pilot-only.
+- **FAUValue:** column order supported by JawDrop (r 0.27 with own speech, the highest); column 19 duplicates 12 in 20/20 files.
+- **Loader:** `engine/dyads/loader.py` with A13. Fields are allow-listed; refused names are rejected before any URL or file open; no pickles; a disk-limit check before every download. The S3 path uses Seamless's own label and split from filelist.csv; our person-disjoint split decides only which people are used.
+
+To change: `ALLOW_FIELDS` and `HEAD_AXES` in engine/dyads/loader.py.
