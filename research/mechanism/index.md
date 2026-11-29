@@ -141,3 +141,19 @@ Reader's synthesis: Backpropamine already is "unnamed broadcast modulators that 
 
 - [Measured facts about the recorded conversations (M3 work, D117–D129)](notes/mac-m3-measured-dyad-facts.md) — event rates (about 2.4 laughs and 2–3 strained moments per 4-min conversation), minute-scale face coupling between partners only in the smile group (6 pairs ≥ 0.2), the speaking face dominated by articulation; design implications.
 
+## What emerges without labels in learning systems (reading round 3, 2026-11-29)
+
+Several PMC texts were read through the fetch tool's structured summaries (PMC served a captcha for direct downloads); unreachable: Yoshida et al. 2024 bioRxiv preprint, Goh et al. 2021 (distill.pub).
+
+- [A generic self-learning emotional framework for machines (Hernández-Marcos & Ros 2024)](notes/hernandez-marcos-ros-2024-self-learning-emotion-patterns.md) — eight label-free clusters of a PPO lander's reward and value windows, named afterwards from a hand-built appraisal table; never fed back.
+- [Basic emotions and adaptation (Pacella et al. 2017)](notes/pacella-2017-evolved-fear-agents.md) — negative case: evolved "fear" built on designed inputs.
+- [Co-constructed emotion via collective predictive coding (Zhang, Hoang, Taniguchi & Horii 2026)](notes/zhang-2026-co-constructed-emotion-cpc.md) — unsupervised categories from face, voice and a simulated body aligned between two agents by a naming game; the body is generated from labels.
+- [Learning to generate reviews and discovering sentiment (Radford, Jozefowicz & Sutskever 2017)](notes/radford-2017-sentiment-neuron.md) — one causal, persistent sentiment unit from next-byte prediction on 38 billion bytes; it tracks the writer's valence.
+- [Linear representations of sentiment in LLMs (Tigges et al. 2023)](notes/tigges-2023-linear-sentiment-direction.md) — one bipolar causal direction, stored on commas and names and re-read by attention, not carried as a state.
+- [Unsupervised identification of internal states that shape natural behavior (Calhoun, Pillow & Murthy 2019)](notes/calhoun-2019-glm-hmm-internal-states.md) — 46 h of fly courtship yields 3 hidden states, each a different input-to-output mapping; the operational test of a state.
+- [The emergence and influence of internal states (Flavell et al. 2022)](notes/flavell-2022-emergence-influence-internal-states.md) — review: five testable features (pleiotropy, persistence, scalability, generalisation, valence).
+- [Mood as representation of momentum (Eldar et al. 2016), second reading](notes/eldar-2016-mood-as-momentum.md) — a normative reason for one global valenced variable when outcomes across sources are correlated (duplicate of eldar-2016-mood-momentum.md from the other reader; both kept).
+- [Emotions as computations (Emanuel & Eldar 2023)](notes/emanuel-eldar-2023-emotions-as-computations.md) — emotions as three RL signals (value change, controllability-weighted advantage, prospect deviation); moods as their integrals.
+
+Reader's synthesis: a valenced coordinate emerges when the training signal has one dominant persistent latent cause, and discovery from scratch took billions of bytes; one person's year is 3–5 orders of magnitude less. Nothing in ML shows a label-free state that is global and reorganises perception, memory and action. The only mechanism is Eldar's pooled prediction-error integrator, which is designed. Proposed route (the reader's inference, unsupported by any study): globality derived from the body (all domains pay out through the same few regulated variables, so outcomes correlate), integrals of the agent's own credit signals with learned timescales and broadcast gains, tested by Calhoun's criterion (does the state switch input-output mappings?) and Flavell's five features. Objection: trained to predict him, what emerges is his evaluative state (copy and approval route); trained on its own body, it is the homeostatic core read out.
+

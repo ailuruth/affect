@@ -1,0 +1,37 @@
+# Calhoun, Pillow & Murthy 2019: three hidden internal states of courting flies found without labels, each a different mapping from sensory feedback to song
+
+Calhoun, A. J., Pillow, J. W. & Murthy, M. (2019). "Unsupervised identification of the internal states that shape natural behavior." *Nature Neuroscience* 22(12):2040–2049. doi:10.1038/s41593-019-0533-x. PMC7819718 (author manuscript; the article was corrected 19 Dec 2019, and the correction was not read). bioRxiv 691196 was not opened.
+
+**What I read (2026-11-29):** the PMC author manuscript through a fetch tool that returns structured notes with short quotes (the PMC page refuses direct download with a CAPTCHA). I made four passes: (1) full overview; (2) model formulation, state selection, state descriptions, opposite-sign effects, dwell times, the sensory-explanation question, optogenetics and discussion; (3) abstract, introduction, model comparisons, occupancy, longer time scales; (4) the last 37,000 characters, which turned out to be data availability, funding and references only. The Methods equations came to me as described text, not typeset. Extended Data figures were seen only through their legends as summarised. **Not read:** the supplementary PDFs.
+
+## Exact setup
+- **Data:** 2,765 minutes (≈ 46 h) of courtship from 276 wild-type male–female pairs, previously recorded. The fit used a 40-fly training set, with testing on held-out flies.
+- **Outputs:** male song in 33-ms bins, categorical with four values: no song, Pfast, Pslow, sine.
+- **Inputs:** 17 "feedback cues" (male and female velocities, distance, orientation, and so on) at 30 Hz, each with 120 samples of history (≈ 4 s), so 2,040 regressors plus a bias.
+- **Model (GLM–HMM):** a hidden Markov chain over K discrete states. **Each state has its own multinomial GLM from cue history to song output, and its own multinomial GLM from cues to transition probabilities.** Fitted by EM (an adapted Baum–Welch E-step, with a regularised M-step using a smoothness penalty on filter coefficients), many restarts, and selection by cross-validated log-likelihood.
+- **No behavioural or emotional labels enter.** States are named afterwards from their mean cue values.
+
+## What emerged and how it was measured
+- **Three states:** 3 beats 2 (P = 2.2 × 10⁻³³) and 5 (P = 4.1 × 10⁻³⁰), and does not differ from 4 (P = 0.16; the rarely used fourth state resembles "Whatever"). The authors chose 3 as the most parsimonious.
+- **Prediction:** about 32 bits/s above chance vs 6 for a single GLM. The GLM–HMM captures **84.6 %** of the remaining information about song (single GLM: 14.6 %). On song *transitions*, it gives 1.02 bits per transition, 53 % of the remaining information (+110 % over the GLM), while a **standard HMM without inputs is worse than chance (−2.7 bits per transition)**, although it is almost as good on all-song likelihood (within ≈ 1 bit/s).
+- **States are named after fitting:** "Close" (near the female, moving slowly towards her, mostly sine), "Chasing" (close and fast, mostly pulse), "Whatever" (far, slow, oriented away, mostly no song). The cue distributions overlap heavily, and "there is not a simple one-to-one mapping between states and song outputs".
+- **The defining property is that the same cue has opposite effects in different states.** For example, male forward velocity raises pulse in Close but sine in Chasing. Predictions were best with each state's own filters. **So a state is a change of input–output mapping, not a change of output level.**
+- **Dwell times:** non-exponential, mostly **hundreds of milliseconds to a few seconds**. Males switch states within song bouts. State probabilities are steady across the courtship. Near copulation there is only a slight rise in Chasing.
+- **Is the state "internal"?** It is inferred from cues and from song history. Cues alone improve on chance (P = 6.8 × 10⁻³²), but a model without feedback cues predicts song choice poorly. So the state is latent and partly driven by the sensory situation.
+- **Causal neurons:** optogenetic activation of the descending neurons **pIP10** (n = 41 ATR-fed vs 28 controls; 627 nm, 500 ms pulses at 5–25 s intervals) "always increased the probability that the animal would transition into the Close state", and shifted 13 of 17 cue-to-song transfer functions toward Close. **P1a** activation raised song in general with little state change. **vPR6** produced pulse song without a state change. "Changing state is not synonymous with changing song production."
+
+## What it implies for an engine where emotion must emerge
+- **What an internal state is, operationally:** a slowly switching latent that *selects how inputs map to outputs*. That is the "reorganises perception and action" property, measured. It agrees with Nair 2023 (position on the line selects which behaviour is emitted). A design where emotion is a gain on expression would fail this definition, and one where it selects the input–output map would pass it.
+- **Training signal and structure for discovery:** prediction of the agent's own outputs given its inputs, with a small discrete latent whose emissions *and transitions* are input-conditioned. Input-free HMMs miss the state structure (transitions worse than chance), which is the lesson: a state can be recovered only when it is modelled as modulating the response to input.
+- **Data scale is in reach:** about 46 h from 276 animals, with a few thousand parameters per state, recovered 3 states. One person at 3 h a day accumulates 46 h in about two weeks, though from one individual rather than 276. This is the one discovery method in this batch whose data budget is compatible with the engine.
+- **But it is a method for finding states, not a mechanism that makes them.** The fly's states exist because the fly's nervous system has them (pIP10 can set them). The GLM–HMM shows that if an engine's latent dynamics already have input-mapping-switching structure, it can be identified post hoc from about a day or two of data.
+- **Time scale caution:** these states last seconds. They are behavioural strategies, closer to "modes" than to moods. Nothing here shows minutes-to-hours persistence.
+
+## Limits
+- One behaviour, one species. The number of states is a parsimony judgement. The names are post hoc. The state partly tracks sensory context. How pIP10 shifts state is unknown. The data were not analysed blind to condition.
+
+## Relation to repo notes
+- research/nair-2023-vmhvl-line-attractor.md: there a continuous slow latent was fitted with rSLDS to neural data, and its position selects the behaviour. Here a discrete latent was fitted to behaviour alone, and its value selects the cue-to-behaviour map. Both define the state by what it does to the mapping.
+- research/vinograd-2024-causal-line-attractor.md: there the state was set causally by stimulating the fitted slow neurons. Here it was set by stimulating pIP10. In both, a small neuron set moves the state while other song-driving neurons (vPR6) do not.
+- flavell-2022-emergence-influence-internal-states.md (this folder): the review that places this method among unsupervised state-inference tools.
+- research/mechanism/candidates/character-reading.md L14: windowed system identification supports only one or two invariants at about 10 events a minute. The GLM–HMM gets its power from 30-Hz continuous cues over 46 h, a much denser input than conversational events.
