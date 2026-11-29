@@ -608,3 +608,11 @@ To change: delete `_write_usage` and its call in engine/memory/store.py.
 - make ci green: 347 passed, 2 xfailed.
 
 To change: remove OPERATOR_NOTICES from engine/omega/pool.py, or extend the test's known callers after review.
+
+## D108. No own-display ban; the mask is off (operator answers to Q31 reversed and Q38; dated 2026-11-29, recorded 2026-11-29T12:31:47Z)
+- Q31 reversed: no expression is banned. The agent may learn to show anger, disgust and contempt of its own, like any other display. Q38: the ban is lifted on all five muscles (BL, LT, LPR, NW, DIM), and LS and CHR are no longer limited to its own a_d, so questioning and puzzled frowns, the "no" face, the sad brow and the laughter eye squeeze can be learned. Replaces D96's first item.
+- Built: operator switch `own_display_mask` = False; new `engine/config/display_mask.py` returns the mask in force (empty now; the S46 definition stays in the innate table so the switch can restore it). Δ, the learned appraisal bases and L_d read it.
+- Unchanged: the zero copy ceilings on these channels and the safety net (D105). A new test checks the copy ceilings stay 0; the A7 undo test now runs with the S46 mask switched on for the test.
+- Spec §1.5.3, A7 and the switch table updated.
+
+To change: set `own_display_mask` back to True in engine/config/operator.py.

@@ -30,3 +30,8 @@ def test_answers_of_2026_11_28_second_set():
     assert sw["speak_first_limits"] is None and sw["usage_report"] == "weekly_operator_only"
     with pytest.raises(op.Unanswered):
         op.require("voice")
+
+
+def test_answers_of_2026_11_29():
+    """D108: Q31 reversed and Q38 lifted on all five: no own-display mask."""
+    assert op.require("own_display_mask")["own_display_mask"] is False

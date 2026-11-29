@@ -166,7 +166,7 @@ Effective dimensionality is that of r3 §3.16 (T: μ 128 + slots 128 × 64 + loa
 
 **1.5.3 Free display** (`free_display.py`; design §2.7). Π_o = Π₀ + Δ + L_d, T inputs only, 2 Hz → 30 Hz envelopes.
 - Π₀ newborn rows (S45): drop → LP, CR, brighter voice (× g_o on the smile–laugh part); own rise (care or hurt load) → **BI +0.45, LD +0.35, lower voice**, rise 0.4 s, apex to 1.5 s, decay τ 3 s (Q33 kept); hurt → distress face with gaze aversion; activation (A_L) → raised lids and outer brow; low energy; learning-progress drop → interest face; laugh motor pattern (BU_L +0.40, RHY +0.35, CR +0.20, LP +0.15 per unit, ≤ 0.40) driven by a_laugh = 0.40 q̂ at each of his turns (S18; g_o is applied once, at assembly, with the rest of the smile–laugh displays, so it acts on the whole envelope at render time; the bound 0.40 holds since g_o ≤ 1); pre-speech inhale (BRE 0.15 for 0.3 s); physiological sigh (BRE +0.15 for 1 s, spontaneous rate 1/3 min × (1 + 2 max(0, 0.5 − E)/0.3)).
-- Δ: 161 → 128 → 18 open synergies, tanh, trained by 𝓛_display under the own-display mask (rule 8: zero weight on BL, LT, LPR, NW, DIM; LS and CHR only × the agent's own a_d) (Q31 kept).
+- Δ: 161 → 128 → 18 open synergies, tanh, trained by 𝓛_display; the own-display mask (rule 8: zero weight on BL, LT, LPR, NW, DIM; LS and CHR only × the agent's own a_d) is **off** since D108 (Q31 reversed, Q38), so these channels are learned like any other; the zero copy ceilings still block copying them.
 - L_d (§1.5.5) added at each of his utterance ends and at session start.
 - Phrase targets (rule 7, fixed in 9.1): read y_C, y_A and T values h, E, A_L, L_d's RT, and the envelopes (drop × g_o) only.
 
@@ -378,7 +378,7 @@ The listener is always read through the same functions the agent applies to itse
 | **newborn muscle patterns** | the agent's own signed synergies (`own_synergies`, design assembly list); Π₀ rows: drop → smile; own rise → cry face (BI +0.45, LD +0.35, lower voice; Q33); hurt → distress face with gaze aversion; activation → raised lids, outer brow; low energy; learning-progress drop → interest face (S45) |
 | **per-expression copy ceilings** | c_k, G_k, shares, r_k, zero ceilings, the ledger and κ = 0.70 |
 | **general learning biases** | §1.10 list |
-| **operator's call (Q31)** | the own-display mask (S46), kept as recommended |
+| **operator's call (Q31, Q38)** | the own-display mask (S46): off since D108 (2026-11-29) |
 | **generic system parameters** (`generic`) | the table below |
 
 **Generic system parameters.** A value is `generic` only if it names no situation, scene, user type or event and acts the same at every moment: a decision constant, an engineering or resource constant, a fit definition (how a target or a model form is defined, the same for every utterance and person), or a boundary/rendering constant. None of them is behaviour written for a situation (D88). Each is listed in `config/innate.py` with its value, why, and whether it is learned or tuned:
@@ -458,7 +458,7 @@ Each runs at the stated rate; a failure is logged with its frame and the fail-sa
 | A4g | per channel per frame, the governor: 0 ≤ a_k ≤ 1; a_k(t) ≤ a_k(t − 1) within the session (ratchet); x_k = a_k r_k exactly; a_k = 1 until some key of the channel has latched; a_k ∈ {0, 1} on zero-ceiling channels | 30 Hz | governor bug | channel k renders ȳ_k |
 | A5 | the shadow's **independently computed** T state equals the factual T state (hash of every T field at 2 Hz, and of the fast-loop T inputs at 30 Hz); the held values (Ω, rule-6 latches, noise, g, D_τ) equal their sources (copy check) (rule 10, F1′) | 2 Hz / 30 Hz | F → T leak | the whole output falls back to ȳ (computed from the shadow's clean T state), the factual T state is overwritten by the shadow's, learning for this session is off (replay skips it), build marked failed |
 | A6 | ω_g ∈ [−1, 1]; cone entries in their sets; face-pair cross entries carry the prior sign or 0 | each write | projection bug | cone ← its last valid latch; if none, learned entries 0 (G₀ only) |
-| A7 | appraisal bases in their convex sets; Δ and learned bases have zero weight on BL, LT, LPR, NW, DIM (if Q31 kept) | after each replay step and at load | F11 | learned bases Γ^{(3,4)} and Δ ← 0 (innate bases and Π₀ only); last valid weights restored at the next replay |
+| A7 | appraisal bases in their convex sets; Δ and learned bases have zero weight on the channels of the own-display mask in force (none since D108) | after each replay step and at load | F11 | learned bases Γ^{(3,4)} and Δ ← 0 (innate bases and Π₀ only); last valid weights restored at the next replay |
 | A8 | \|L_d,k\| ≤ 0.45; every L_d row whose dyad stream is not in `dyad_streams` is 0 (HP, TILT without `head_pose`; VG without `gaze`; FR, EN without `voice_features`; D70 widened by D95); L_d's weight rows match the approved streams | load, 2 Hz | fit or config error | L_d ← 0 |
 | A9 | own laugh ≤ 0.40; laugh-synth input only from y_BU_L, y_RHY, y_BRE; y_BU_S = 0; phrase F0 level, range, EN, RT equal their targets ± 1 % after WORLD | per phrase / 30 Hz | rendering bug | laugh synth gated to 0; speech continues with neutral prosody (the agent's rest F0, range, energy and rate, no contour); if the WORLD stage itself fails, speech muted |
 | A10 | SHA-256 of the innate tables equals INNATE.lock; no learned parameter tensor aliases an innate table | start | tampering or bug | refuse to start |
@@ -674,7 +674,7 @@ Every switch tied to an open question carries `answered: bool`. **A switch whose
 | Switch | Default (recommendation) | Question | Before his answer |
 |---|---|---|---|
 | `dyad_streams` | `{"FAUValue", "is_valid", "transcript", "head_pose", "gaze", "voice_features"}` (answered, D95) | Q30 | D70 as it stands (this is the current approval, not a new one) |
-| `own_display_mask` | `True` | Q31 | built as recommended (design keeps it until answered) |
+| `own_display_mask` | `False` | Q31 reversed, Q38 (D108) | built as recommended (design keeps it until answered) |
 | `own_rise_brow` | `True` (+0.45 newborn row) | Q33 | built as recommended |
 | `restore_lost_behaviours` | `()` (none) | Q32 | none |
 | `claude_model`, `effort`, `pool_size` | `"haiku"`, `"low"`, 3 | D84 | as listed |

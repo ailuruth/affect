@@ -2,6 +2,13 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 19: your answers of 2026-11-29 on the agent's own frowns (recorded 2026-11-29T12:31:47Z)
+
+- **Recorded:** Q31 reversed (no expression is banned) and Q38 (lift on all five muscles). Decision D108.
+- **Built:** the own-display mask is switched off. The agent's learned displays may now use brow lowering, lid tightening, lip press, nose wrinkle, the dimpler, lip stretch and chin raise of its own, like any other channel.
+- **Unchanged:** copying these from you stays impossible. Their copy limits stay at zero and the safety net still cuts any part you cause. A new test checks that those limits stay zero.
+- **Still to measure (later, on your Mac):** how often recorded listeners actually frown after words, which decides how much of this the agent will learn.
+
 ## Report 18: the day's one search, about frowns and how fast feelings reach the face (new Q38; 2026-11-29T00:29:44Z)
 
 - **What was read:** seven studies (one reading pass, the one allowed today):
@@ -828,6 +835,8 @@ Guards on what data reaches what (types and tests), and limits the operator sets
 
 **Answer (operator; dated 2026-11-28 by the operator, recorded 2026-11-27T15:30:29Z): keep the ban.** D96.
 
+**Answer reversed (operator, 2026-11-29; recorded 2026-11-29T12:31:47Z): remove the ban.** Do not ban any expression. The agent may learn to show anger, disgust and contempt of its own, like any other display. Only copying them from you stays impossible, through the zero copy ceilings and the safety net. D108.
+
 ## Q32. Are any of the lost behaviours needed from day 1? (asked 2026-11-26T21:23:14Z; work continues meanwhile)
 
 **Why this comes up.** Without situation-specific rules, these are absent until the agent learns them: a clear concern look before anyone speaks; holding back a glad smile in the first seconds a mourner arrives; the greeting brow flash; holding back a chuckle at a laugh that ends bad news. Each could come back only through one of the three allowed sources: Claude's judgement, recorded conversations, or a general learning bias.
@@ -953,3 +962,5 @@ Copying these from you stays impossible whatever you choose; the safety net hold
 - **Lift it on all five (Q31's other option):** also lip press, nose wrinkle and the dimpler, including the mouth of the "no" face and looks you may read as disgust.
 
 Before you choose, the fit on the recorded conversations can report how often recorded listeners actually frown after words. If they rarely do, the choice changes little in practice. Details: research/new-core-search-20-synthesis.md.
+
+**Answer (operator, 2026-11-29; recorded 2026-11-29T12:31:47Z): lift it on all five.** Questioning and puzzled frowns, the "no" face, the sad brow and the eye squeeze in laughter can all be learned. Built with Q31's reversal as D108: the own-display mask is off (operator switch `own_display_mask` = False); copying stays blocked by the zero copy ceilings and the safety net.

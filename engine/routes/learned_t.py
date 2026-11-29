@@ -22,13 +22,14 @@ from __future__ import annotations
 import numpy as np
 
 from engine.config.channels import TABLE
+from engine.config.display_mask import own_display_mask
 from engine.config.innate import ENTRIES
 from engine.config.operator import require
 from engine.routes.gates import MonotoneAdditive
 
 _LDF = ENTRIES["listener_display_form"].value
 _STREAM_ROWS = ENTRIES["listener_display_stream_rows"].value
-_MASK = ENTRIES["own_display_mask"].value
+_MASK = own_display_mask()
 _MASKED = frozenset(_MASK["zero"]) | frozenset(_MASK["own_rise_only"])
 LD_MAX = ENTRIES["listener_display_max"].value
 N_FEAT, N_BINS, BIN_S = _LDF["features"], _LDF["bins"], _LDF["bin_s"]

@@ -22,7 +22,10 @@ SWITCHES = {
     # computed from the audio on the Mac file by file and the audio is discarded (only the numbers are kept).
     "dyad_streams": Switch(frozenset({"FAUValue", "is_valid", "transcript", "head_pose", "gaze", "voice_features"}),
                            "Q30", True, "D70 as it stands (the current approval)", True),
-    "own_display_mask": Switch(True, "Q31", True, "built as recommended", True),
+    # Q31 reversed and Q38 answered 2026-11-29 (D108): no own-display mask; the agent may learn its own displays
+    # on BL, LT, LPR, NW, DIM, LS and CHR like any other channel. Copying them from him stays impossible (zero copy
+    # ceilings, safety net). True turns the S46 mask back on.
+    "own_display_mask": Switch(False, "Q31 reversed; Q38 (2026-11-29)", True, "built as recommended", True),
     "own_rise_brow": Switch(True, "Q33", True, "built as recommended", True),
     "restore_lost_behaviours": Switch((), "Q32", True, "none", True),
     # Q36 (answer of 2026-11-28): pin an exact model. The exact id is not known before the first call; the first id

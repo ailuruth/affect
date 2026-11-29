@@ -20,6 +20,7 @@ import numpy as np
 
 from engine.config.channels import TABLE
 from engine.config.innate import ENTRIES
+from engine.config.display_mask import own_display_mask
 from engine.config.operator import require
 from engine.state.body import envelope_sum
 
@@ -27,7 +28,7 @@ N = len(TABLE.codes)
 CODES = TABLE.codes
 _DS = ENTRIES["pi0_driver_shape"].value
 DRIVERS = ("drop", "rise", "word_latch", "activation", "low_energy", "progress_drop", "laugh")
-_MASK = ENTRIES["own_display_mask"].value
+_MASK = own_display_mask()
 MASK_ZERO = tuple(CODES.index(c) for c in _MASK["zero"])
 MASK_RISE_ONLY = tuple(CODES.index(c) for c in _MASK["own_rise_only"])
 INHALE = ENTRIES["inhale_pattern"].value
@@ -76,7 +77,7 @@ class DisplayDelta:
         return y * (1.0 - rise_only) + y * rise_only * env_rise
 
     def mask_violations(self) -> list:
-        """A7 on Delta: no weight on the masked rows (the synergy matrix columns of BL, LT, LPR, NW, DIM)."""
+        """A7 on Delta: no weight on the masked rows (the synergy matrix columns of the mask in force; none since D108)."""
         return [CODES[k] for k in MASK_ZERO if np.any(self.syn[:, k] != 0)]
 
 

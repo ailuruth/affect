@@ -218,9 +218,13 @@ def test_assertions_stay_green_in_a_session_after_replay(night):
 
 
 def test_a7_failure_in_a_step_is_undone(tmp_path, monkeypatch):
+    """With the S46 mask switched on (D108 turned it off) and a projection bug, A7 undoes the Delta step."""
     st = _store(tmp_path, n=1)
     L = Learned()
+    from engine.config.innate import ENTRIES
     from engine.learn import projections
+    from engine.routes import free_display as FD
+    monkeypatch.setattr(FD, "MASK_ZERO", tuple(FD.CODES.index(c) for c in ENTRIES["own_display_mask"].value["zero"]))
     real = projections.project_delta
     monkeypatch.setattr(projections, "project_delta", lambda d: None)        # a projection bug
     monkeypatch.setattr(NL.PJ, "project_delta", lambda d: None)

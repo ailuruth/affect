@@ -22,6 +22,7 @@ from __future__ import annotations
 import numpy as np
 
 from engine.config.channels import TABLE
+from engine.config.display_mask import own_display_mask
 from engine.config.innate import ENTRIES
 from engine.invariants.typetrace import TypedState
 from engine.routes.cone import (CODES, DERIVED, GROUP_OF, N, N_IN, is_face_pair, is_reflected, pair_sign)
@@ -30,7 +31,7 @@ LO_S, HI_S = ENTRIES["appraisal_band_s"].value
 CROSS = ENTRIES["appraisal_cross_max"].value
 SHAPE = ENTRIES["appraisal_net_shape"].value
 N_BASES = SHAPE["bases"]
-MASK_ZERO = tuple(CODES.index(c) for c in ENTRIES["own_display_mask"].value["zero"])
+MASK_ZERO = tuple(CODES.index(c) for c in own_display_mask()["zero"])
 RETURN = tuple(CODES.index(c) for c in ENTRIES["appraisal_return_channels"].value)
 _OR = ENTRIES["appraisal_orient_basis"].value
 

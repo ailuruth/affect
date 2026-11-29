@@ -56,13 +56,37 @@ def test_inhale_sigh_and_p_name():
 
 
 def test_delta_respects_the_own_display_mask():
+    """D108 (Q31 reversed, Q38): no channel is masked, so Delta may write BL, LT, LPR, NW, DIM, LS and CHR of its own."""
+    assert FD.MASK_ZERO == () and FD.MASK_RISE_ONLY == ()
     dl = FD.DisplayDelta()
     r = np.random.default_rng(0)
     dl.W1, dl.W2, dl.syn = (r.normal(size=a.shape) for a in (dl.W1, dl.W2, dl.syn))
     y = dl(r.normal(size=161), 0.0)
-    assert np.all(y[list(FD.MASK_ZERO)] == 0) and np.all(y[list(FD.MASK_RISE_ONLY)] == 0)
+    for c in ("BL", "LT", "LPR", "NW", "DIM", "LS", "CHR"):
+        assert y[FD.CODES.index(c)] != 0
     assert np.all(np.abs(y) <= 0.3 * np.abs(dl.syn).sum(0) + 1e-12)
-    assert dl.mask_violations()                                   # the raw synergy matrix itself writes them: A7
+    assert dl.mask_violations() == []
+
+
+def test_own_display_mask_switch_turns_the_s46_mask_back_on(monkeypatch):
+    """The innate S46 definition is kept; the operator switch alone decides whether it applies."""
+    from engine.config import display_mask as DM, operator as op
+    from engine.config.innate import ENTRIES
+    assert DM.own_display_mask() == DM.EMPTY
+    on = dict(op.SWITCHES)
+    on["own_display_mask"] = op.Switch(True, "test", True, "-", True)
+    monkeypatch.setattr(op, "SWITCHES", on)
+    assert DM.own_display_mask() == ENTRIES["own_display_mask"].value
+    assert ENTRIES["own_display_mask"].value["zero"] == ["BL", "LT", "LPR", "NW", "DIM"]
+
+
+def test_lifting_the_own_display_mask_keeps_the_zero_copy_ceilings():
+    """Copying BL, LT, LPR, NW and DIM from him stays impossible: their copy ceilings remain 0 (D108)."""
+    from engine.config.channels import TABLE, ZERO_CEILING
+    c = TABLE.array("c")
+    for code in ("BL", "LT", "LPR", "NW", "DIM"):
+        k = TABLE.index(code)
+        assert k in ZERO_CEILING and c[k] == 0.0
 
 
 FACE_ONLY = {"FAUValue", "is_valid", "transcript"}
@@ -113,7 +137,8 @@ def test_listener_display_zero_rows_follow_dyad_streams(removed, zero):
 
 
 def test_listener_display_never_writes_the_own_display_mask():
-    mask = FD._MASK["zero"] + FD._MASK["own_rise_only"]
+    from engine.config.innate import ENTRIES
+    mask = ENTRIES["own_display_mask"].value["zero"] + ENTRIES["own_display_mask"].value["own_rise_only"]
     for streams in (FACE_ONLY, ALL_STREAMS):
         out, _ = LT.listener_display_rows(streams)
         assert not {TABLE.codes[k] for k in out} & set(mask)
