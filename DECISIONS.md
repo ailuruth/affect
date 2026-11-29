@@ -949,3 +949,16 @@ To change: the exit in tests/conftest.py `pytest_unconfigure` (remove it if a la
 - **Not yet:** the live tts process that joins Claude's chosen reply, the rendered phrase targets and this path (M6, with the Ω pool).
 
 To change: the chunk size (CHUNK) or the page's scheduling lead (0.05 s in web/speech.js).
+
+## D134. M3: the text fits and Λ, fitted on the train side downloaded so far (recorded 2026-11-29T20:27:48Z)
+- **`engine.dyads.fit_text` on the about 16,000 train files present** (693,056 normalised utterances, 475 s): the 64-d projection keeps 58.9 % of MiniLM's variance. The words model has 26,095 words and 1.99 M trigrams, with perplexity 34.6 on seen text. Both are written under ~/affect-models/fitted/ (local, never committed).
+- **New `engine/dyads/fit_lambda.py`** fits Λ (spec §3.2): ridge λ 5 from an utterance's e[64] to the listener's masked (V, A, T) read 0.5–5 s after its end, minus the 5 s before it began.
+  - The read: calibrated to the agent's scale, then Π̃₀ with LP, CR and BU masked, the E-trouble instrument. It is made in the engine because the engine cannot import eval/.
+  - Windows need half their frames valid.
+- **Result:** 561,014 utterances, 602 listeners.
+  - On 60 train listeners held aside, R² is 0.0017 / 0.0017 / 0.0015 (V / A / T). That is tiny but real: r ≈ 0.04 on about 56,000 utterances, about 10 standard errors.
+  - Words alone predict little of a listener's face change, as expected. Λ's job is to rank utterances, which F16 tests on the held-out people with a sealed prediction once they have downloaded.
+  - Peak memory 3.8 GB.
+- **Not loaded by the engine yet.** All three are refitted when the train side is complete (`Lambda` stays an untrained stub until then).
+
+To change: LAM, AFTER, BEFORE_S or MASK in engine/dyads/fit_lambda.py (the window and λ are the spec's).
