@@ -190,3 +190,64 @@ No design in this project has had a bound on the words route; P2 gives one by co
 6. **Seamless has no audio features**, so prosodic previews cannot be fitted offline.
 7. **Rumination through hearing its own words:** P reads own words heard; the fixed points of P → R → y → r → w* → P should be measured.
 8. **Forks on partial turns** cost calls, and need a fixed text the operator approves (Q36).
+
+---
+
+## Critiques and answer (recorded 2026-11-29T21:31:18Z)
+
+Two independent critics who did not write the design:
+- [critique-face-led-speech-novelty.md](critique-face-led-speech-novelty.md) (novelty, under readings A and B);
+- [critique-face-led-speech-failures.md](critique-face-led-speech-failures.md) (concrete failures; its numbers come from a scratch numpy check that runs the repository's ledger function unchanged on synthetic streams: algebra, not evidence).
+
+**Findings accepted.**
+
+1. **P2 is false as a bound, and not new.**
+   - The ledger limits only the toward-copy slope of each channel against his same channel. It is one-sided, attenuate-only and skipped below its floor. It does not limit the size of the partner-caused change, so it gives nothing that survives post-processing.
+   - Counter-cases:
+     - a display moving away from him passes untouched (slope −0.58, 0 frames changed);
+     - a route from his smile to the agent's inner brow keeps 82 % of its size;
+     - F reads the brow and switches the words completely.
+   - Quantisation in r is a step function.
+   - After the first divergent draft the factual and shadow transcripts differ, and the induction shows dependence, not a bound.
+   - The onset reads his face directly.
+   - Revision 1 of the build core already treated draft choice and snippets as post-processing of a sanitised release, with a privacy-style bound (Claim L, ε_L(2) = 0.116). So "no design has had a bound on the words route" was wrong.
+2. **The shadow P2 needs cannot be run.** After the first divergence its transcript pairs words never spoken with his real replies, so the ledger would police a fictional difference.
+3. **Principle 6 broken (P5 false).**
+   - His face writes the body (Q22), and Ĵ is fitted on that body with his reactions in its target. Readiness therefore favours acts his smiles reward: L18.
+   - The merge also dropped the sketch's cap on relief from hearing its own warm words.
+4. **An uncapped whole-display route** runs from his face through appraisal → the GRU latent → the weights → the plan display, at minutes to hours, beyond the 300-s scan.
+   - Weight concentration acts as a ×3.5 amplitude dial (L13).
+   - β is one scalar for every channel (Q18).
+5. **r carries the echo with its sign flipped** at the AU floor and under attenuation: slope −0.28, and −0.56 at the floor.
+6. **Mimicry carried by content in m_φ.** Residualisation is only linear at 0–3 s, so a route from his words to the agent's face exists with no cap like L_d's 0.45.
+7. **The capability does not need the bottleneck.** With the bypass, the face still previews and the words still follow Ĵ, which also shapes the weights: a content-rich common-cause engine, which already answers row 7.
+   - P4 and T2a were derived for a learned display that the merge removed.
+   - P7 names objects §2 does not define.
+8. **The selection principle exists.** Words chosen as an observer model's expected completion of the shown face is Fisac et al.'s t-predictability (2016/2018 §2). The leakage test mirrors Roger & Greenblatt 2023.
+9. **Q29.** The ±0.6 s onset shift, with its direction, is a hand-written turn-taking rule.
+10. **Not at the centre.** No place where emotion forms, the voice is innate rows, and living never changes the expressions. It is an interface layer between Claude and the face.
+11. **M is not ready.**
+    - Its scoring counts context twice.
+    - M1's window is mostly articulation.
+    - Distractors leak type, length and phase.
+    - Yes/no nods and shakes alone give 0.02–0.09 bits.
+    - The 1-Hz runtime reading cannot use the 10-Hz cues M scores.
+    - M3 is degenerate.
+    - It has no minimum effect size.
+    - A pass shows a human regularity, none of P1–P7.
+    - The required changes are listed in the failures critique §4.4.
+
+**Answer: dropped.**
+- The design's own contribution (P2) is false and not new.
+- The preview capability survives without the bottleneck, so the bottleneck has no reason to exist beyond the project's own lesson L11.
+- It reopens Principle 6.
+
+**What survives.**
+- The readiness display: the face previewing candidate acts (from the action-readiness sketch), a component for a future core.
+- M, corrected as the failures critique §4.4 says. Do a person's own face movements before speaking foretell what they say, beyond a strong text model, polarity cues and matched distractors? It is an open human question any face–words core depends on. It is not handed off now, because it belongs to no surviving candidate (see report 4).
+
+**Lessons (L21–L24).**
+- **L21.** The ledger is a one-sided copy-slope bound, not a bound on the size of the partner-caused part. No route bound can be inherited from it by post-processing. A bound on a non-face route needs a divergence-type (privacy-style) bound, as revision 1's Claim L had.
+- **L22.** The shadow run cannot be extended past the point where the agent's own words diverge: the counterfactual conversation is fictional. Any property that needs the shadow beyond that point is unsound.
+- **L23.** Any scorer fitted on a body that his face writes (Q22) carries his approval into selection. Scorers must be fitted on the shadow's body, or on a body sector his face cannot write.
+- **L24.** "Act so that an observer can predict the rest" is Fisac's t-predictability. Legibility-style selection is not a new principle.
