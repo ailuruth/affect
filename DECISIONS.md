@@ -895,3 +895,14 @@ To change: the resampling block and context in engine/boundary/asr/live.py.
 - **Report 23** is at the top of research/questions.md.
 
 To change: `sign_prior` (abs_rho_min, block_s) in engine/config/innate.py (then `make lock`).
+
+## D130. M5: the mouth moves when the agent speaks (visemes) (recorded 2026-11-29T19:24:09Z)
+- **`engine/output/visemes.py`**: Kokoro's phonemes with their times become a 52-blendshape track at 30 Hz.
+  - There is one mouth shape per phoneme class: open, mid and close vowels, rounded sounds, lip closures, lip-teeth sounds, post-alveolars, other. A word's phonemes are spread over its span and interpolated, and a pause over 0.1 s relaxes the mouth.
+  - Innate body: new INNATE `viseme_shapes`, the same articulation for every word. It reads no state.
+- **`engine/output/tts.py`** now also returns each word's phonemes with start and end times, after the WORLD re-timing and the inserted pauses.
+- **`engine/output/rig.py` `render_frame(..., viseme)`** takes the larger of the viseme and the rendered channels per blendshape (spec §1.7: "the inverse of P₀ plus visemes").
+- **Checked on a real af_bella reply** of 3.6 s: jaw opening averages 0.16 while speaking and 0.01 in pauses, and the lips close on b and m.
+- The full CI passed (426) before this change.
+
+To change: `viseme_shapes` in engine/config/innate.py (then `make lock`).

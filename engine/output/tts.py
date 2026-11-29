@@ -83,31 +83,32 @@ class Speech:
         self.scale = prosody.voice_scale(self._raw(CALIBRATION_TEXT)[0], FS)
 
     def _raw(self, text: str) -> tuple:
-        """Kokoro's audio for one sentence and its tokens [(text, start_s, end_s)]."""
+        """Kokoro's audio for one sentence and its tokens [(text, start_s, end_s, phonemes)]."""
         audio, toks, off = [], [], 0.0
         for r in self.pipe(text, voice=str(self.voice)):
             a = np.asarray(r.audio, dtype=np.float32)
-            toks += [(t.text, off + (t.start_ts or 0.0), off + (t.end_ts or 0.0)) for t in r.tokens]
+            toks += [(t.text, off + (t.start_ts or 0.0), off + (t.end_ts or 0.0), t.phonemes or "") for t in r.tokens]
             audio.append(a)
             off += len(a) / FS
         return (np.concatenate(audio) if audio else np.zeros(0, np.float32)), toks
 
     def speak(self, text: str, targets: dict | None = None) -> dict:
-        """{"audio", "fs", "words": [(word, t_end_s)], "templates"} for a reply; targets in channel units
+        """{"audio", "fs", "words": [(word, t_end_s)], "phones": [(phonemes, t_start_s, t_end_s)], "templates"} for
+        a reply (phones drive the viseme track, engine/output/visemes.py); targets in channel units
         (F0, FR, EN, RT, PAU; 0 = the voice's own habit)."""
         t = dict(targets or {})
         pause_factor = float(np.clip(1.0 + 2.0 * t.get("PAU", 0.0), 0.5, 1.5))
         text = limit_reply(strip_r11(text))
-        out, words, kinds, clock = [], [], [], 0.0
+        out, words, phones, kinds, clock = [], [], [], [], 0.0
         for sent in [s for s in _SENT.split(text) if s.strip()]:
             raw, toks = self._raw(sent)
             # cut at commas: Kokoro's own pauses go, the innate ones come back after rendering
-            cuts = [0] + [int(e * FS) for w, s, e in toks if w in (",", ";", ":")] + [len(raw)]
+            cuts = [0] + [int(e * FS) for w, s, e, _ in toks if w in (",", ";", ":")] + [len(raw)]
             pieces, piece_words = [], []
             for a, b in zip(cuts[:-1], cuts[1:]):
                 i0, i1 = _trim(raw[a:b])
                 pieces.append(raw[a + i0: a + i1])
-                piece_words.append([(w, e - (a + i0) / FS) for w, s, e in toks
+                piece_words.append([(w, s - (a + i0) / FS, e - (a + i0) / FS, ph) for w, s, e, ph in toks
                                     if a / FS <= e <= b / FS and re.search(r"\w", w)])
             kind = "question" if qform(sent) else "statement"
             kinds.append(kind)
@@ -119,7 +120,9 @@ class Speech:
                 n = int(round(len(p) * factor))
                 seg = y[pos: pos + n]
                 out.append(seg)
-                words += [(w, clock + min(te * factor, n / FS)) for w, te in piece_words[k]]
+                words += [(w, clock + min(te * factor, n / FS)) for w, _, te, _ in piece_words[k]]
+                phones += [(ph, clock + max(0.0, ts * factor), clock + min(te * factor, n / FS))
+                           for _, ts, te, ph in piece_words[k]]
                 clock += len(seg) / FS
                 pos += n
                 if k < len(pieces) - 1:
@@ -130,4 +133,4 @@ class Speech:
             out.append(gap)
             clock += len(gap) / FS
         audio = np.concatenate(out) if out else np.zeros(0, np.float32)
-        return {"audio": audio, "fs": FS, "words": words, "templates": kinds}
+        return {"audio": audio, "fs": FS, "words": words, "phones": phones, "templates": kinds}

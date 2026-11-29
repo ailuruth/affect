@@ -167,6 +167,17 @@ _TABLE = (
        "log F0 over phrase time", "spec §1.7", "body",
        "the two phrase contours as piecewise-linear log-F0 offsets over the phrase's voiced span: a gentle fall, and "
        "a fall then a final rise; chosen by the text's question form only"),
+    _C("viseme_shapes", {
+        "classes": {"open": "aɑæʌWI", "mid": "ɛeəɜAɚ", "close": "iɪ", "round": "oOɔuʊwY", "lips": "pbm",
+                    "lipteeth": "fv", "post": "ʃʒʧʤ"},
+        "shapes": {"open": {"jawOpen": 0.45}, "mid": {"jawOpen": 0.30}, "close": {"jawOpen": 0.12,
+                   "mouthStretchLeft": 0.2, "mouthStretchRight": 0.2}, "round": {"jawOpen": 0.2, "mouthPucker": 0.45,
+                   "mouthFunnel": 0.3}, "lips": {"mouthClose": 0.6}, "lipteeth": {"mouthRollLower": 0.35,
+                   "jawOpen": 0.05}, "post": {"mouthFunnel": 0.3, "jawOpen": 0.1}, "other": {"jawOpen": 0.12}},
+        "gap_s": 0.1},
+       "blendshape value", "spec §1.7 (visemes)", "body",
+       "the mouth's own articulation while the agent speaks: each phoneme class's mouth shape (innate motor pattern of "
+       "speech, the same for every word); silence longer than gap_s relaxes the mouth"),
     _C("voice_reply_limit", {"sentences": 2, "words": 60}, "-", "S50", "body",
        "a reply is spoken up to its second sentence end or 60 words"),
     _C("voice_render", {"spread_per_unit": 2.0, "trim_db": 35.0, "frame_ms": 5.0, "range_floor": 0.2},
