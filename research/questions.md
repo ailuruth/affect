@@ -2,12 +2,15 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Operator note of 2026-11-30: commit trailers (recorded 2026-11-29T16:52:09Z; an instruction)
+## Operator note of 2026-11-30: commit author and trailers (recorded 2026-11-29T16:53:05Z; an instruction; replaces the note of 16:52Z)
 
-- Every commit keeps the Claude Co-Authored-By line as it is, and adds the operator's own trailer: `Co-Authored-By: nobel2040ne <65430552+ailuruth@users.noreply.github.com>`.
-  - GitHub has no account named nobel2040ne, and the GitHub login on this Mac is ailuruth (ID 65430552). The operator chose that account's no-reply address when asked.
-- This repository's git user.email is set to that address (local to this repository).
-- Past commits are not rewritten.
+- **Author:** `ailuruth <65430552+ailuruth@users.noreply.github.com>`, the address on the latest commits authored by ailuruth on main. Never nobel2040ne, and never the gmail address. This repository's git user.name and user.email are set to it (local to this repository).
+- **Trailers:** every commit carries two:
+  - `Co-Authored-By: ailuruth <65430552+ailuruth@users.noreply.github.com>`;
+  - the Claude Co-Authored-By line.
+- **Past commits are not rewritten.** For the record, the commits of this Mac session before this note carry another author:
+  - fa55294, 83abb90, 81bb6ae, 0ed31e5, 6e914da, 6939499 and 696c59d: `nobel2040ne <65430552+ailuruth@users.noreply.github.com>`;
+  - e5d5819: `nobel2040ne` with the no-reply address.
 
 ## Operator note of 2026-11-30: the new-core search moves to its own session (recorded 2026-11-29T16:44:35Z; an instruction)
 
