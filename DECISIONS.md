@@ -875,3 +875,15 @@ To change: `DISCOUNT` and `MIN_COUNT` in engine/dyads/fit_text.py; the projectio
 - The step stood down in D124 is resumed with this different method. It is the third attempt; the first two are in the report.
 
 To change: `sigma_ref_innate_divisor` in engine/config/innate.py (then `make lock`); the E-trouble reading in eval/events.py `count_pair`.
+
+## D128. M2: his words as spoken, through Kyutai in the live session (recorded 2026-11-29T19:06:41Z)
+- **`engine/boundary/asr/kyutai.py` (`Kyutai`)**: the incremental recogniser now lives in the engine (it was in tools/week0). Every model file is checked against models.lock (A17), the hub is offline, the MLX cache is limited, and both handovers are kept (D112).
+  - `run` serves a whole recording (week-0 check 4); `session` serves a live stream.
+  - A session's `drain` returns what the encoder thread still owes.
+  - tools/week0/asr_common.py now wraps it; the 217-s reading still gives WER 0.0435, identical to before.
+- **`engine/boundary/asr/live.py` (`LiveWords`)**: the page's 16-kHz audio, resampled to 24 kHz in 80-ms blocks with 4 ms of context, through a Kyutai session on its own thread.
+  - Each word is reported once with the audio time of its last piece and its delivery time, so the M2 done-check ("words delivered within the week-0 p90") is measured on every word.
+- **The boundary session** runs it next to Whisper and reports the live words' delivery p50 and p90 at its end. Kyutai's words feed the slow loop at M4; the transcript stays Whisper's.
+- **Checked:** fake-feed framing and word timing; Kyutai on synthesised speech ("…stood very still in the shallow river"). A lag of the encoder at the end of a stream was found and fixed (`drain`).
+
+To change: the resampling block and context in engine/boundary/asr/live.py.

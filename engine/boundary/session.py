@@ -44,8 +44,13 @@ FACE_IDX = np.array([FM.INDEX[c] for c in FM.FACE_CHANNELS])
 
 
 class Recorder:
-    def __init__(self, writer, t0: float | None = None, recogniser=None):
+    def __init__(self, writer, t0: float | None = None, recogniser=None, live_feed=None):
         self.w = writer
+        # his words as spoken (Kyutai, engine/boundary/asr/live.py): measured here, consumed by the slow loop (M4)
+        self.live = None
+        if live_feed is not None:
+            from engine.boundary.asr.live import LiveWords
+            self.live = LiveWords(live_feed, clock=lambda: time.monotonic() - self.t0)
         self.wlock = threading.Lock()          # the writer is shared by the flush and the recogniser thread
         self.recogniser = recogniser
         self.utt_done_until = 0.0              # utterances ending at or before this time are queued already
@@ -82,6 +87,8 @@ class Recorder:
         with self.lock:
             self.ring = np.concatenate([self.ring, x])[-int(RING_S * RATE):]
             self.audio_t_end = t
+        if self.live is not None:
+            self.live.push(x, t)
 
     # ------------------------------------------------------------------------------------------------ output
     def _face_rows(self, times) -> np.ndarray:
@@ -186,11 +193,18 @@ class Recorder:
                 self.lines += 1
             self.asr_q.task_done()
 
-    def close_asr(self) -> None:
-        """Wait for queued utterances, then stop the recogniser thread."""
+    def close_asr(self) -> dict:
+        """Wait for queued utterances, stop the recogniser threads; the live words' delivery latency."""
         if self.recogniser is not None:
             self.asr_q.join()
             self.asr_q.put((None, 0.0))
+        if self.live is None:
+            return {}
+        self.live.close()
+        lat = sorted(td - ta for _, ta, td in self.live.words)
+        return {"live_words": len(lat),
+                "delivery_p50_s": round(lat[len(lat) // 2], 3) if lat else None,
+                "delivery_p90_s": round(lat[int(0.9 * (len(lat) - 1))], 3) if lat else None}
 
 
 async def _run(seconds: float, store_root: Path, port: int) -> dict:
@@ -199,8 +213,9 @@ async def _run(seconds: float, store_root: Path, port: int) -> dict:
     store = Store(store_root)
     sid = time.strftime("s%Y%m%dT%H%M%SZ", time.gmtime())
     writer = store.open_session(sid, "operator", time.time())
+    from engine.boundary.asr.kyutai import Kyutai
     from engine.boundary.asr.utterance import UtteranceRecogniser
-    rec = Recorder(writer, recogniser=UtteranceRecogniser())
+    rec = Recorder(writer, recogniser=UtteranceRecogniser(), live_feed=Kyutai().session(int(seconds / 0.08) + 100))
     t_end = time.monotonic() + seconds
     try:
         async with make_server(rec.on_frame, port, on_audio=rec.on_audio):
@@ -210,9 +225,9 @@ async def _run(seconds: float, store_root: Path, port: int) -> dict:
                 await asyncio.to_thread(rec.flush)
     finally:
         rec.flush()
-        rec.close_asr()
+        live = rec.close_asr()
         writer.close(time.time())
-    return {"session": sid, **rec.rows, "lines": rec.lines}
+    return {"session": sid, **rec.rows, "lines": rec.lines, **live}
 
 
 def main(argv=None) -> int:
