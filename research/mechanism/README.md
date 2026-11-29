@@ -14,7 +14,6 @@ Givens, not places to look for novelty: the per-expression gain bound and the sa
 
 Novelty test used here: a mechanism built from existing parts counts as new if it shows a capability the existing methods cannot, stated concretely; each candidate records its closest prior work, read in the original, and exactly which capability is new.
 
-Commits (operator, 2026-11-29; replaces the earlier trailer note): author ailuruth <65430552+ailuruth@users.noreply.github.com> (this repository's git user.name and user.email are set to it); never the operator's other name or personal email. Every commit message ends with exactly these two lines and no other attribution. Past commits are not rewritten.
+Commits (operator, 2026-11-30, recorded in research/questions.md; replaces every earlier note): author and committer ailuruth <65430552+ailuruth@users.noreply.github.com> (this repository's git user.name and user.email are set to it). Every commit message ends with exactly one trailer and no other attribution:
 
-    Co-Authored-By: ailuruth <65430552+ailuruth@users.noreply.github.com>
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
