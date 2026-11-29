@@ -13,3 +13,8 @@ Started 2026-11-29T16:43:54Z. A cloud session invents candidate core mechanisms;
 Givens, not places to look for novelty: the per-expression gain bound and the safety net (research/foundations/conjecture-five-passes.md). Binding: brief.md Principles and Long-term goal; research/questions.md operator answers (Q17 as relaxed by Q19, Q18, Q29 and its extension: no hand-coded behaviour rules anywhere, Claude's instructions included).
 
 Novelty test used here: a mechanism built from existing parts counts as new if it shows a capability the existing methods cannot, stated concretely; each candidate records its closest prior work, read in the original, and exactly which capability is new.
+
+Commit trailers (operator, 2026-11-29): every commit message ends with exactly these two lines and no other attribution:
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    Co-Authored-By: nobel2040ne <65430552+ailuruth@users.noreply.github.com>
