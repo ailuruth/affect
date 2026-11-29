@@ -832,3 +832,18 @@ To change: `pi_tilde0_ridge` in engine/config/innate.py (then `make lock`).
 - **Data check:** splits_v2 holds only 41 test-split people, below the 50 that F22 and F1 ask for. Per spec §3.1, those tests will use every test person with at least 1 h, and the shortfall is stated.
 
 To change: `calib_spread` back to the MAD form (`calib_mad_factor` 1.4826) or `sigma_ref_prior` in engine/config/innate.py (then `make lock`).
+
+## D125. M5: the laugh synthesizer (recorded 2026-11-29T18:34:33Z)
+- **`engine/output/laugh.py` (`LaughSynth`)**, innate body (S47). It is driven only by the rendered y_BU_L, y_RHY and y_BRE at 30-Hz control frames (A9).
+  - Glottal pulses at the agent's own voice median (af_bella, 209 Hz) with a 1 % jitter.
+  - Amplitude from y_BU_L, and 5-Hz modulation of depth y_RHY / y_BU_L (inside the innate 4–6 Hz band).
+  - Breath noise from y_BRE, under the same modulation.
+  - An open-vowel resonator filter.
+  - Exact silence when every input is below the floor θ_L = 0.04, and at y = 0 (the M5 done-check). There is no sob source.
+  - New INNATE body entry `laugh_synth_body`: modulation 5 Hz, formants, breath band, jitter, gain 0.25.
+- **Two faults found and fixed while building it:**
+  - The breath noise was normalised through the vowel filter it never passes, so it came out about 400× too loud and clipped.
+  - The spiky pulses clipped the full laugh at gain 0.5; the gain is now 0.25, with a soft limit.
+- **Listening examples** for the operator (the M5 Ask, at the top of questions.md): research/build/voices/laugh_*.wav (local).
+
+To change: `laugh_synth_body` in engine/config/innate.py (then `make lock`).

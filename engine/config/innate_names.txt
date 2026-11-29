@@ -103,6 +103,7 @@ initiative_horizon_s
 laugh_drive_gain
 laugh_pattern
 laugh_synth_am_hz
+laugh_synth_body
 laugh_synth_floor
 learn_progress_gain
 learn_progress_rise_tau_h

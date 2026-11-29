@@ -154,6 +154,11 @@ _TABLE = (
     _C("inhale_pattern", {"BRE": 0.15, "duration_s": 0.3}, "-", "spec §1.5.3", "body", "pre-speech inhale"),
     _C("laugh_synth_floor", 0.04, "nominal range", "spec §1.7; S47", "body", "theta_L, below it the synthesizer is silent"),
     _C("laugh_synth_am_hz", [4.0, 6.0], "Hz", "spec §1.7", "body", "amplitude modulation band of the source"),
+    _C("laugh_synth_body", {"am_hz": 5.0, "formants_hz": [700.0, 1220.0, 2600.0], "bandwidths_hz": [130.0, 70.0, 160.0],
+                            "breath_band_hz": [1000.0, 5000.0], "jitter": 0.01, "gain": 0.25},
+       "Hz, -", "spec §1.7; S47", "body",
+       "the synthesizer's own body: modulation at 5 Hz (inside the innate band), an open-vowel filter, breath noise "
+       "band, pitch jitter and output gain; its pitch is the agent's own voice median"),
     _C("voice_pause_s", {"comma": 0.20, "sentence_end": 0.40}, "s", "spec §1.7; r6 §6.6", "body", "pauses times the pause factor"),
     _C("voice_onset_after_deadline_s", 0.35, "s", "spec §1.5.6; S50", "body", "speech onset after the scoring deadline"),
     _C("voice_templates", ["statement", "question"], "-", "spec §1.7", "body", "the two innate phrase templates"),

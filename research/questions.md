@@ -2,6 +2,13 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Listening test: the agent's laugh (2026-11-29T18:34:33Z; spec M5 asks for it; nothing waits on it)
+
+The agent's laugh is a small built-in sound maker, not a recording of anyone, at the pitch of its af_bella voice. Three examples are in research/build/voices/: laugh_chuckle.wav, laugh_full.wav and laugh_breathy.wav, about 2 s each.
+- **Fine as it is:** it is used as it is, whenever the agent's own laugh channels rise above the floor.
+- **Too artificial, but keep a laugh:** tell me what sounds off (too buzzy, too regular, too loud), and I adjust its built-in body settings and send new examples.
+- **No laugh sound for now:** the agent's face still laughs, but no laugh sound plays until you say otherwise.
+
 ## Report 22: your answers are built in; voice, face and recorded conversations under way (2026-11-29T17:54:06Z)
 
 - **Your voice, af_bella, now speaks.**
