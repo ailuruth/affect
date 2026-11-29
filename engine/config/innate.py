@@ -157,6 +157,18 @@ _TABLE = (
     _C("voice_pause_s", {"comma": 0.20, "sentence_end": 0.40}, "s", "spec §1.7; r6 §6.6", "body", "pauses times the pause factor"),
     _C("voice_onset_after_deadline_s", 0.35, "s", "spec §1.5.6; S50", "body", "speech onset after the scoring deadline"),
     _C("voice_templates", ["statement", "question"], "-", "spec §1.7", "body", "the two innate phrase templates"),
+    _C("voice_template_shapes", {"statement": [[0.0, 0.04], [0.6, 0.0], [1.0, -0.10]],
+                                 "question": [[0.0, 0.0], [0.7, -0.04], [1.0, 0.16]]},
+       "log F0 over phrase time", "spec §1.7", "body",
+       "the two phrase contours as piecewise-linear log-F0 offsets over the phrase's voiced span: a gentle fall, and "
+       "a fall then a final rise; chosen by the text's question form only"),
+    _C("voice_reply_limit", {"sentences": 2, "words": 60}, "-", "S50", "body",
+       "a reply is spoken up to its second sentence end or 60 words"),
+    _C("voice_render", {"spread_per_unit": 2.0, "trim_db": 35.0, "frame_ms": 5.0, "range_floor": 0.2},
+       "-, dB, ms", "spec §1.7", "generic",
+       "WORLD resynthesis: a channel value of 1 is two of the voice's own spreads (as perception maps his voice); "
+       "TTS silence below 35 dB under the chunk's peak is trimmed; 5-ms frames; FR scales the template within "
+       "[0.2, 2]", "engineering"),
     # ------------------------------------------------------------------ reflexes
     _C("fast_gear_delay_s", 0.45, "s", "spec §1.4; S10, S43", "reflex", "echo lag capture to photon on every channel"),
     _C("fast_gear_onset_tau_s", 4.0, "s", "spec §1.4", "reflex", "E_k = x_d - lp4(x_d)"),

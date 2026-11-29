@@ -745,3 +745,23 @@ To change: `ALLOW_FIELDS` and `HEAD_AXES` in engine/dyads/loader.py.
 - **Trial:** 10 files in 6 s, 1.6 MB through and 0.17 MB kept per file, nothing raw left. Estimate: about 4 h, about 35 GB through, about 3.8 GB kept.
 
 To change: `AU_MAP` and the kept arrays in engine/dyads/reduce.py; `MIN_ROOM` in engine/dyads/transfer.py.
+
+## D119. M5: the agent's speech with af_bella; the transfer waits out network drops (recorded 2026-11-29T17:36:28Z)
+- **`engine/output/tts.py` (`Speech`)**: Kokoro with the operator's voice af_bella (Q1), each model file checked against models.lock (A17), hub offline.
+  - Claude's text is stripped of fillers and laughter words (R11) and cut at the second sentence end or 60 words (S50).
+  - Kokoro's own pauses are cut out at commas and sentence ends, and the innate ones are put back: 0.20 s and 0.40 s, times the pause factor.
+  - It returns the words played with their end times, for OwnHeard.
+- **`engine/output/prosody.py`**: WORLD re-rendering per sentence.
+  - Pitch is F0_agent · exp(level + range · template); loudness is set from EN; rate is re-timed from RT.
+  - The channel values are mapped to the voice's own scale: a value of 1 is two of its own spreads (`voice_render`). The voice's median pitch (209 Hz) and spread are measured from its own speech at start.
+  - New INNATE: `voice_template_shapes` (body), `voice_reply_limit` (body, S50), `voice_render` (generic).
+- **One deviation from spec §1.7:** the rendered contour keeps half of Kokoro's own pitch movement around the template, instead of the template alone, which would give every sentence the same flat line.
+- **Checked:**
+  - On the Mac, a two-sentence reply renders in 0.95 s for 3.45 s of speech.
+  - Whisper transcribes the re-rendered speech word for word, both neutral and with level and rate targets.
+  - On a constructed voice, the level target moves the median pitch by exactly exp(level), and EN and RT move loudness and duration as stated.
+  - The rendered examples are in research/build/voices/render_*.wav (local, git-ignored).
+- **pyproject:** kokoro and its English spaCy model move into the `engine` extra (Q1 answered). The samples-only extra is gone.
+- **Transfer:** network errors are now waited out with back-off (about 19 min in all) instead of failing the file. A dropped connection had failed 4,460 files in minutes. The run was restarted (resumable) and has had no failures since.
+
+To change: `voice_template_shapes`, `voice_render` and `voice_reply_limit` in engine/config/innate.py (then `make lock`); the 0.5 weight of Kokoro's own contour in engine/output/prosody.py; `RETRY_WAITS_S` in engine/dyads/transfer.py.

@@ -19,14 +19,11 @@ engine = [
     "setuptools<81",        # pyworld 0.3.5 imports pkg_resources, removed from setuptools 81 (D110)
     "websockets",
     "claude-agent-sdk",
-]
-# The Kokoro voice samples the operator listens to before answering Q1 (research/build/voices/, D114). This is not
-# the choice of a TTS: the engine's TTS package is added when the operator answers Q1.
-voice-samples = [
+    # the agent's speech (Q1 answered: Kokoro, voice af_bella; D116, D119)
     "kokoro==0.9.4",
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
 ]
-# macOS-only (Apple silicon). The TTS package is added when the operator answers Q1.
+# macOS-only (Apple silicon).
 mac = [
     "mlx; sys_platform == 'darwin'",
     "mlx-whisper; sys_platform == 'darwin'",

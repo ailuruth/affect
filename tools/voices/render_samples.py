@@ -3,7 +3,7 @@ research/build/voices/<voice>.wav (24 kHz) for the operator to listen to on his 
 git; research/build/voices/README.md lists them.
 
 Kokoro-82M (Apache-2.0) and its voices load from ~/affect-models/kokoro_82m only, each file checked against
-models.lock (A17), with the model hub offline. Run (after `uv sync --extra voice-samples` and
+models.lock (A17), with the model hub offline. Run (after `uv sync --extra engine` and
 `python -m tools.week0.download_models --voice-samples`):
     uv run python -m tools.voices.render_samples
 """

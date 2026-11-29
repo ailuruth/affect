@@ -27,6 +27,8 @@ dependencies = [
 [package.optional-dependencies]
 engine = [
     { name = "claude-agent-sdk" },
+    { name = "en-core-web-sm" },
+    { name = "kokoro" },
     { name = "pyworld" },
     { name = "sentence-transformers" },
     { name = "setuptools" },
@@ -38,16 +40,12 @@ mac = [
     { name = "mlx-whisper", marker = "sys_platform == 'darwin'" },
     { name = "moshi-mlx", marker = "sys_platform == 'darwin'" },
 ]
-voice-samples = [
-    { name = "en-core-web-sm" },
-    { name = "kokoro" },
-]
 
 [package.metadata]
 requires-dist = [
     { name = "claude-agent-sdk", marker = "extra == 'engine'" },
-    { name = "en-core-web-sm", marker = "extra == 'voice-samples'", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" },
-    { name = "kokoro", marker = "extra == 'voice-samples'", specifier = "==0.9.4" },
+    { name = "en-core-web-sm", marker = "extra == 'engine'", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" },
+    { name = "kokoro", marker = "extra == 'engine'", specifier = "==0.9.4" },
     { name = "mlx", marker = "sys_platform == 'darwin' and extra == 'mac'" },
     { name = "mlx-whisper", marker = "sys_platform == 'darwin' and extra == 'mac'" },
     { name = "moshi-mlx", marker = "sys_platform == 'darwin' and extra == 'mac'" },
@@ -60,7 +58,7 @@ requires-dist = [
     { name = "torch", marker = "extra == 'engine'" },
     { name = "websockets", marker = "extra == 'engine'" },
 ]
-provides-extras = ["engine", "voice-samples", "mac"]
+provides-extras = ["engine", "mac"]
 
 [[package]]
 name = "aiohappyeyeballs"

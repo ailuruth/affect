@@ -46,6 +46,26 @@ def plan() -> list:
     return out
 
 
+RETRY_WAITS_S = (5, 15, 30, 60, 120, 300, 300, 300)   # rides out a dropped connection (about 19 min in all)
+
+
+def fetch_with_retry(src: str, dst: Path, waits=RETRY_WAITS_S, sleep=time.sleep) -> None:
+    """A network error (no route, no name resolution, a reset) is waited out and retried; an HTTP error (a 403
+    for a stream this file does not have) is not. The first version counted every outage as failed files: a
+    dropped connection on the operator's Mac failed 4,460 files in a few minutes (D118)."""
+    import urllib.error
+    for i, w in enumerate((*waits, None)):
+        try:
+            urllib.request.urlretrieve(src, dst)
+            return
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, OSError, TimeoutError):
+            if w is None:
+                raise
+            sleep(w)
+
+
 def reduced_path(label: str, split: str, fid: str) -> Path:
     return OUT / label / split / f"{fid}.npz"
 
@@ -62,7 +82,7 @@ def one(label: str, split: str, fid: str, tmp_root: Path) -> int:
         nbytes = 0
         for f in FIELDS:
             p = tmp / (f.replace("/", "_") + "." + Ld.ALLOW_FIELDS[f])
-            urllib.request.urlretrieve(Ld.url(label, split, f, fid), p)
+            fetch_with_retry(Ld.url(label, split, f, fid), p)
             nbytes += p.stat().st_size
             got[f] = p
         arrs = reduce(Ld.load_npy(got["movement/FAUValue"]), Ld.load_npy(got["movement/is_valid"]),
