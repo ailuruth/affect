@@ -6,3 +6,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 |---|---|---|
 | 2026-11-29T16:45:16Z | setup | folder, README, index, candidates table, log, report; first reading round (4 readers) launched |
 | 2026-11-29T17:08:56Z | read (round 1 done) | 44 notes in four groups: LM coupling, body as a field, correspondence between bodies, cognitive maps; all indexed. Pause 16:55–17:08 at the operator's request; resumed after his history rewrite. Next: design, from the four syntheses |
+| 2026-11-29T17:29:23Z | design | candidate 1, dyadic map memory, drafted from reading round 1 (cognitive maps + correspondence + LM coupling); binding files unchanged since 67d120b except M3 data commits (D117, D118); no results. Next: independent critique |
