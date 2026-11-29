@@ -2,7 +2,25 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Operator note of 2026-11-30: the new-core search moves to its own session (recorded 2026-11-29T16:44:35Z; an instruction)
+
+- The search for a new core mechanism now runs in a separate cloud session, which writes only under research/mechanism/. This loop no longer runs a daily search pass.
+- Instead, whenever research/mechanism/to-test/ holds a candidate spec not yet run, this loop:
+  - implements it in the engine behind a switch;
+  - tests it on held-out Seamless data with the internal-state tests, against the current core, with each prediction sealed before its run;
+  - writes the results, and exactly where it failed, to research/mechanism/results/<candidate>.md.
+- No other file under research/mechanism/ is edited from here.
+- Before every push: git pull --rebase origin main (instead of --ff-only).
+
+## Your answers of 2026-11-30 (recorded 2026-11-29T16:36:24Z)
+
+- **Disk:** the 10 % floor is replaced by a fixed one. At least 26 GB always stays free on this Mac, and the engine's own files may use up to about 40 GB. Both are applied the stricter way: 26 GiB, as `df -h` counts, and 40 × 10⁹ bytes. Today that leaves 22.4 GB of room, enough for learning from the recorded conversations (M3). Q39 is answered by this. D116.
+- **Q1 (voice): af_bella.** Speech is now built with Kokoro's af_bella voice, through the engine's re-rendering step. D116.
+
 ## Q1 (voice): the Kokoro samples are ready to listen to (2026-11-30)
+
+**Answer (operator, 2026-11-30): af_bella.**
+
 
 Open the folder research/build/voices/ on your Mac. It holds 28 short files, each one voice saying the same four sentences, about 17 s each. Listen to as many as you like and tell me a name, for example "af_heart".
 - **Pick one voice:** speech is built with that voice and stays off until then. It goes through the engine's re-rendering step, which changes pitch, loudness and timing per phrase within limits, not who it sounds like.
@@ -50,6 +68,8 @@ One licence note: Kokoro is Apache-2.0, but its English pronunciation front end 
 - **Keep everything as it is:** M3 waits, and the agent learns nothing from recorded conversations until space is freed. M1, the browser page (M2) and the voice samples go ahead.
 
 **What it blocks:** only M3 (learning from recorded conversations) and the tests that use its held-out data.
+
+**Answer (operator, 2026-11-30):** replace the 10 % floor with a fixed one: always at least 26 GB free; the engine may use up to about 40 GB. D116.
 
 ## Report 20: M1 has started on your Mac (2026-11-29T14:27:08Z)
 

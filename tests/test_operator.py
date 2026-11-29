@@ -7,8 +7,6 @@ from engine.config import operator as op
 def test_unanswered_refuses():
     with pytest.raises(op.Unanswered, match="nightly_schedule"):
         op.require("nightly_schedule", "dyad_streams")
-    with pytest.raises(op.Unanswered, match="tts_engine"):
-        op.require("tts_engine")
 
 
 def test_answers_of_2026_11_28():
@@ -28,8 +26,14 @@ def test_answers_of_2026_11_28_second_set():
     assert sw["claude_text_approved"] == L.text_digest()
     assert sw["safety_net"] == "scaled_rev2_with_floor"
     assert sw["speak_first_limits"] is None and sw["usage_report"] == "weekly_operator_only"
-    with pytest.raises(op.Unanswered):
-        op.require("voice")
+
+
+def test_answers_of_2026_11_30():
+    """D116: Q1 answered af_bella (Kokoro); the disk limits are an operator entry."""
+    from engine.config.innate import ENTRIES
+    assert op.require("tts_engine", "voice") == {"tts_engine": "kokoro", "voice": "af_bella"}
+    e = ENTRIES["disk_budget"]
+    assert e.category == "operator" and e.value["floor_free_gib"] == 26.0 and e.value["engine_max_gb"] == 40.0
 
 
 def test_answers_of_2026_11_29():

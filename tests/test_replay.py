@@ -24,7 +24,7 @@ from engine.routes.learned_t import Learned
 from synth_store import CR, DAY, GAZE, LP, answered, write_session
 
 Disk = collections.namedtuple("Disk", "total used free")
-ROOMY = lambda p: Disk(100, 10, 90)                         # noqa: E731
+ROOMY = lambda p: Disk(500 * 10 ** 9, 100 * 10 ** 9, 400 * 10 ** 9)   # noqa: E731  (400 GB free)
 SMALL_RSS = lambda: 100 * 1024 ** 2                         # noqa: E731
 NIGHT = dict(idle_s=3600.0, local_hour=3.0)
 

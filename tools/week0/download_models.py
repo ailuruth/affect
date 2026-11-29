@@ -2,7 +2,8 @@
 engine/config/models.lock (A17).
 
 Refuses until `downloads_approved` (Q34 item 4) is answered with models approved. Each download is preceded by a
-free-space check: nothing is written if it would leave less than the operator's 10 % floor. After the download
+free-space check: nothing is written beyond the operator's disk limits (26 GiB always free, the engine's files at
+most about 40 GB; engine/config/disk.py). After the download
 every engine process runs offline (`hub_offline_after_download`, Q34 item 10). Run:
     uv run python -m tools.week0.download_models
 The model files go to $AFFECT_MODELS_DIR (default ~/affect-models), outside the repository.
@@ -18,6 +19,7 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
+from engine.config import disk
 from tools.week0 import common, thresholds
 
 MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-models"))
@@ -50,8 +52,7 @@ HUB_FILES = {
 
 
 def spare_gb(path: Path) -> float:
-    u = shutil.disk_usage(path if path.exists() else path.parent)
-    return (u.free - thresholds.TH["disk_floor_fraction"] * u.total) / 1e9
+    return disk.room_bytes(path) / 1e9
 
 
 def sha256(p: Path) -> str:
@@ -102,7 +103,7 @@ def main(argv=None) -> int:
     for name, kind, source, size in (VOICE_SAMPLE_MODELS if args.voice_samples else MODELS):
         left = spare_gb(MODELS_DIR)
         if left < size:
-            raise common.Refused(f"{name} needs about {size} GB; only {left:.2f} GB above the 10 % floor")
+            raise common.Refused(f"{name} needs about {size} GB; only {left:.2f} GB within the disk limits")
         if args.dry_run:
             print(f"would download {name} ({kind}: {source}), about {size} GB; {left:.2f} GB spare")
             continue
@@ -118,7 +119,7 @@ def main(argv=None) -> int:
                                        "note": "SHA-256 of every model file, written by tools/week0/download_models.py (A17)"},
                                       sort_keys=True, indent=1) + "\n")
     if args.voice_samples:
-        print(f"{len(files)} files hashed into {MODELS_LOCK.name}; {spare_gb(MODELS_DIR):.2f} GB above the floor")
+        print(f"{len(files)} files hashed into {MODELS_LOCK.name}; {spare_gb(MODELS_DIR):.2f} GB within the disk limits")
         return 0
     got = {name for name, *_ in MODELS if (MODELS_DIR / name).is_dir() and any((MODELS_DIR / name).rglob("*"))}
     v = thresholds.downloads(len(got), len(MODELS), spare_gb(MODELS_DIR))

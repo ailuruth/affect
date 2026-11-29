@@ -40,19 +40,21 @@ def _v(check, outcome, selects, **measured):
 
 # ------------------------------------------------------------------------------------------------ 0 environment
 def env(platform: str, python: tuple, uv: bool, xcode_tools: bool, free_bytes: int, total_bytes: int,
-        need: str = "core") -> Verdict:
+        need: str = "core", room_bytes: int | None = None) -> Verdict:
     """The Mac before M1 (no branch row in spec §6): macOS, Python >= 3.12 and < 3.14, uv, the Xcode command line
-    tools (pyworld), and free disk: what M1 needs (`need`: core 1 GB, models 4 GB more) above the operator's 10 %
-    floor (Q11). Any missing item is a fail naming it."""
+    tools (pyworld), and free disk: what M1 needs (`need`: core 1 GB, models 4 GB more) within the operator's disk
+    limits (engine/config/disk.py: 26 GiB always free, the engine's files at most about 40 GB; answer of
+    2026-11-30). `room_bytes` is disk.room_bytes(); without it only the floor is applied. Any missing item is a fail
+    naming it."""
+    from engine.config import disk
     lo, hi = (tuple(x) for x in TH["python"])
-    floor = TH["disk_floor_fraction"] * total_bytes
     needed = TH["disk_needed_gb"]["core"] + (TH["disk_needed_gb"]["models"] if need == "models" else 0.0)
-    spare_gb = (free_bytes - floor) / 1e9
+    spare_gb = ((free_bytes - disk.FLOOR_BYTES) if room_bytes is None else room_bytes) / 1e9
     m = dict(platform=platform, python=".".join(map(str, python[:3])), uv=uv, xcode_tools=xcode_tools,
              free_gb=round(free_bytes / 1e9, 2), spare_above_floor_gb=round(spare_gb, 2), need=need)
     missing = [name for name, ok in (("macOS", platform == "darwin"), ("Python 3.12 or 3.13", lo <= tuple(python[:2]) < hi),
                                      ("uv", uv), ("Xcode command line tools", xcode_tools),
-                                     (f"{needed:.0f} GB above the 10 % floor", spare_gb >= needed)) if not ok]
+                                     (f"{needed:.0f} GB within the disk limits", spare_gb >= needed)) if not ok]
     if missing:
         return _v("env_check", "fail", "missing: " + ", ".join(missing), **m)
     return _v("env_check", "pass", "ready for M1", **m)

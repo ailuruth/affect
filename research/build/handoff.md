@@ -33,7 +33,7 @@ the number picks a branch from a fixed table. Nothing is tuned by hand.
 
 ## 1. Check the Mac
 
-Open Terminal. Check that you have free space above your 10 % floor:
+Open Terminal. Check that you have free space within your disk limits (at least 26 GB always free; the engine uses at most about 40 GB):
 
 ```
 df -h .
@@ -111,7 +111,7 @@ M1 cannot start until you have answered:
 1. **Item 4, downloads to the Mac.** M1 needs the models: MediaPipe face-tracker assets (≈ 15 MB), Kyutai STT 1B
    (≈ 1–2 GB), Whisper-small (≈ 0.5 GB), all-MiniLM-L6-v2 (≈ 90 MB). The TTS voice comes later (M5), and the Seamless
    recordings at M3 (≈ 16.6 GB passes through, ≈ 1.5 GB kept). Free space is checked before each download, and nothing
-   writes below your 10 % floor. You can answer "models only".
+   goes past your disk limits. You can answer "models only".
 2. **Item 5, your conversation language.** The streaming recogniser covers English and French only. For any other
    language the check moves to the fallback row (another streaming model, or the slower utterance recogniser).
 3. **Item 10, offline after the first download.** The recommended answer is yes: after the download step, every engine
@@ -150,7 +150,7 @@ uv run python -m tools.week0.load_session          # 10 min; add --with-models a
 
 | # | Command (`uv run python -m tools.week0.…`) | Needs | What you do | What it measures | Pass (Plan A) | Branch | Fail (stop, report) |
 |---|---|---|---|---|---|---|---|
-| 0 | `env_check` | — | run it | macOS, chip, Python, uv, Xcode tools, free disk above the 10 % floor | all present, ≥ 1 GB spare | — | anything missing (named) |
+| 0 | `env_check` | — | run it | macOS, chip, Python, uv, Xcode tools, free disk within the disk limits | all present, ≥ 1 GB spare | — | anything missing (named) |
 | 0 | `download_models` | item 4 | run it | downloads MediaPipe tasks-vision 0.10.35 and the face landmarker, Kyutai STT 1B, Whisper-small, MiniLM to `~/affect-models`; checks free space before each; writes their SHA-256 into `engine/config/models.lock` | all hashed | — | incomplete or below the floor |
 | — | `load_session [--with-models]` | (models: items 4, 5, 10) | start it first | the scripted 10-min full load | — | — | — |
 | 1 | `tracker` (then `tracker --after-branch`) | items 4, 5, 10; page | sit in front of the camera, page open | face-tracker time per frame, p99 (9,000 frames) | ≤ 20 ms | 20–30 ms: own-face tracker to 5 Hz; above 30 ms: set it to 5 Hz and run `--after-branch` | > 30 ms after the branch |

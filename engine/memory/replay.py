@@ -36,7 +36,7 @@ from engine.memory.store import SCHEMAS, Store, StoreRefused, enforce_a12
 BUDGET = ENTRIES["replay_budget"].value
 WALL_S = float(BUDGET["wall_s"])
 MEM_BYTES = int(BUDGET["memory_gb"] * 1024 ** 3)
-DISK_FLOOR = float(ENTRIES["m1_thresholds"].value["disk_floor_fraction"])
+from engine.config import disk as DISK
 TICK_STREAMS = ("own_loads", "drivers", "xi_A", "cone_lateral", "z_T")
 
 
@@ -136,8 +136,7 @@ class Replay:
         inside = a <= h < b if a <= b else (h >= a or h < b)
         if not inside:
             return False, f"hour {h:.2f} outside the approved window {a:g}-{b:g}"
-        du = self.disk_usage(self.store.root)
-        if du.free < DISK_FLOOR * du.total:
+        if DISK.above_floor_bytes(self.store.root, self.disk_usage) <= 0:
             return False, "disk below the operator's free floor"
         return True, "ok"
 

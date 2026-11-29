@@ -67,8 +67,9 @@ SWITCHES = {
     "nightly_schedule": Switch({"start_hour": 2, "end_hour": 6, "idle_min_s": 1800.0}, "M8 Ask (nightly schedule)",
                                False, "no nightly replay"),
     "hub_offline_after_download": Switch(True, "Q34 item 10", True, "always on at runtime", True),
-    "tts_engine": Switch(None, "Q1", False, "speech off"),
-    "voice": Switch(None, "Q1", False, "speech off"),
+    # Q1 answered 2026-11-30 (D116): Kokoro, voice af_bella, through the WORLD re-rendering step.
+    "tts_engine": Switch("kokoro", "Q1", True, "speech off"),
+    "voice": Switch("af_bella", "Q1", True, "speech off"),
     "face_look": Switch("neutral_placeholder", "Q2", False, "placeholder", True),
 }
 

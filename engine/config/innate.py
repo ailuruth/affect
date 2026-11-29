@@ -272,7 +272,7 @@ _TABLE = (
         "fast_tick_p99_ms": 5.0, "slow_tick_p99_ms": [50.0, 200.0], "memory_gb": 6.0, "claude_runs": 20,
         "thinking_tokens_max": 0, "sandbox_connections_max": 0, "sandbox_minutes": 10.0,
         "first_sentence_p90_s": [1.5, 3.0], "tokens_per_call": 4500,
-        "python": [[3, 12], [3, 14]], "disk_floor_fraction": 0.10, "disk_needed_gb": {"core": 1.0, "models": 4.0}},
+        "python": [[3, 12], [3, 14]], "disk_needed_gb": {"core": 1.0, "models": 4.0}},
        "-", "spec §6 M1 table", "generic", "which fallback the hardware selects; measured, not fitted", "engineering"),
     _C("store_schemas", {
         "u": {"dims": 33, "hz": 30.0}, "f_der": {"dims": 5, "hz": 30.0}, "breath": {"dims": 2, "hz": 10.0},
@@ -357,6 +357,11 @@ _TABLE = (
        "-", "spec §1.2.6; design r8.3 §6.7 item 3", "generic",
        "one normaliser for live and Seamless text: lower case; bracketed events, laughter tokens ('haha') and the "
        "filler list removed; numbers as the recogniser emits them", "engineering"),
+    _C("disk_budget", {"floor_free_gib": 26.0, "engine_max_gb": 40.0,
+                       "engine_dirs": ["~/affect-models", "~/affect-store", "~/.affect-week0", "research/data"]},
+       "GiB, GB", "operator answer of 2026-11-30 (replaces Q11's 10 % floor)", "operator",
+       "always keep at least 26 GB free on this Mac (read as 26 GiB, the unit df -h shows: the stricter reading); "
+       "the engine's own files may use up to about 40 GB (read as 40e9 bytes, also the stricter reading)"),
     _C("breath_estimator", {"frame_s": 0.1, "band_hz": [150.0, 2000.0], "high_hz": [2000.0, 6000.0],
                             "rate_window_s": 30.0, "rate_min_s": 10.0, "rate_range_per_min": [5.0, 40.0],
                             "floor_window_s": 60.0, "floor_pct": 10.0, "hold_db": 3.0, "hold_min_s": 4.0,

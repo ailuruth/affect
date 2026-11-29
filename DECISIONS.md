@@ -710,3 +710,14 @@ To change: remove the `voice-samples` extra from pyproject.toml and the kokoro_8
 - **Not yet:** the recognisers writing his words to the transcript, the calibration of the phrase channels, and the own-face stream (the avatar is M5).
 
 To change: `am_depth_full` in engine/config/innate.py (then `make lock`); the store root with $AFFECT_STORE.
+
+## D116. Operator answers of 2026-11-30: a fixed disk floor, and the voice af_bella (recorded 2026-11-29T16:36:24Z)
+- **Disk.** The 10 % floor (Q11) is replaced: always at least 26 GB free on this Mac, and the engine may use up to about 40 GB.
+  - Both are read the stricter way: the floor as 26 GiB, the unit `df -h` shows, and the cap as 40 × 10⁹ bytes.
+  - New INNATE operator entry `disk_budget`, and `engine/config/disk.py` (`room_bytes`: the smaller of the room above the floor and the room under the cap).
+  - It is used by the week-0 environment check, `download_models`, nightly replay and research/harness/fetch.py.
+  - `m1_thresholds.disk_floor_fraction` is removed.
+  - At the answer: 47.0 GiB free, 22.4 GB of room, the engine's files 3.4 GB. Q39 is answered by this.
+- **Q1: af_bella.** Operator switches `tts_engine` = "kokoro" and `voice` = "af_bella", answered. Speech is built with this voice through the WORLD re-rendering step (M5).
+
+To change: `disk_budget` in engine/config/innate.py (then `make lock`); `tts_engine` and `voice` in engine/config/operator.py.
