@@ -72,9 +72,14 @@ def targets(speaker_tr, listener_read, listener_valid) -> list:
     return out
 
 
-def collect():
+def train_paths() -> tuple:
+    """(reduced train files present, number of train files planned with a V00 stream)."""
     train = set(json.loads(SPLITS.read_text())["files"]["train"])
     paths = [p for p in sorted((Ld.ROOT / "reduced").glob("*/*/*.npz")) if p.stem in train]
+    return paths, sum(1 for f in train if f.startswith("V00_"))
+
+
+def collect(paths):
     sc = scales(paths)
     by_pair = collections.defaultdict(list)
     for p in paths:
@@ -109,7 +114,8 @@ def r2(Y, P) -> list:
 
 def main() -> int:
     t_start = time.time()
-    rows = collect()
+    paths, planned = train_paths()
+    rows = collect(paths)
     model = EMB.load()
     texts = [t for _, t, _ in rows]
     E = np.concatenate([EMB.project(EMB.embed(model, texts[i:i + 512])) for i in range(0, len(texts), 512)])
@@ -122,8 +128,10 @@ def main() -> int:
     score = r2(Y[h], E[h] @ W + b)
     W, b = ridge(E, Y, np.ones(len(Y)), LAM)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(OUT, W=W, b=b)
-    print(json.dumps({"utterances": len(rows), "listeners": len(people), "held_listeners": len(held),
+    # how much of the train side this fit saw: F16 is scored only with a fit on all of it (the 86 released files
+    # that are empty never reduce, so "complete" is every planned file reduced or known empty)
+    np.savez(OUT, W=W, b=b, train_files=len(paths), train_planned=planned)
+    print(json.dumps({"train_files": len(paths), "train_planned": planned, "utterances": len(rows), "listeners": len(people), "held_listeners": len(held),
                       "target_sd": [round(float(x), 4) for x in Y.std(0)],
                       "held_r2_V_A_T": [round(x, 4) for x in score], "seconds": round(time.time() - t_start)}))
     return 0

@@ -962,3 +962,15 @@ To change: the chunk size (CHUNK) or the page's scheduling lead (0.05 s in web/s
 - **Not loaded by the engine yet.** All three are refitted when the train side is complete (`Lambda` stays an untrained stub until then).
 
 To change: LAM, AFTER, BEFORE_S or MASK in engine/dyads/fit_lambda.py (the window and λ are the spec's).
+
+## D135. F16 sealed before any held-out person is on this Mac (recorded 2026-11-29T20:36:53Z)
+- **`eval/f16_lambda.py`** runs F16 (spec §5.1) on the test people of splits_v2.
+  - **A wince:** the listener's masked V, by the E-trouble instrument of eval/events.py, averages ≥ 0.4 over 0.5–5 s after the utterance's end.
+  - **Readout:** mean Λ_V on winced utterances minus mean Λ_V on the rest, with a 95 % interval from 2,000 bootstrap resamples of listeners (seed 0).
+  - **Refusals:** it refuses to run before the test side has begun, or with a Λ that did not see every train file present. `fit_lambda` now writes how many train files it used.
+- **Sealed prediction `F16.lambda.v1`:** the interval's lower bound is above 0. Its failure is F16 firing.
+  - Registered at 2026-11-29T20:36:40Z, when 0 val or test files were on this Mac (counted in the same command).
+  - Stored in the committed registry research/eval/registry/ (eval/registry.py: hash-chained log, immutable predictions, refuses late or changed ones), so git's history timestamps it too.
+- **The registry and the run results are committed;** they hold no data, only the prediction, hashes and summary numbers.
+
+To change: a revised prediction is a new test id (F16.lambda.v2); the registered one cannot change.
