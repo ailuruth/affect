@@ -105,3 +105,34 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 - **Per conversation:** 31–38 s per process, at about 0.18 of real time. That is slower than the synthetic timing (0.07), because each file is downloaded (about 2 s at 13.7 MB/s) and resampled from 48 kHz, and real speech runs slower than the synthetic test.
 - **Run:** two processes on disjoint halves, 4 torch threads each, ≤ 6 GB together. **Naturalistic (4,552 conversations) takes about 21 h**, then improvised (6,193) about 30 h.
 - **Logs:** research/data/m6/extract_*.log (never committed).
+
+## Stage A, part 5: the range behind m_b, with both of the search session's corrections (2026-11-30T21:54:54Z)
+
+**What ran:**
+- tools/mech/m6_mb_range.py, on the splits_v3 train set, outcome-blind, aggregates only, words only.
+- The definition is the search session's ("Answer to stage A part 1", 2026-11-30T19:42Z), with both corrections from its check (2026-11-30T20:31Z):
+  1. people whose corrected variance is ≤ 0 count as range 0 in the median;
+  2. chance correction, x = 1[follows latest] − 1/J, with noise term mean((1/J)(1 − 1/J))/n_i.
+- The uncorrected reading is reported beside it.
+- Run: 79 min (4,749 s wall), 0.80 GB peak, alongside the two z-extraction shards.
+
+**The range of the chance-corrected share, x** (as share_p10_p50_p90; the uncorrected rows give the raw share):
+
+| | naturalistic | improvised |
+|---|---|---|
+| qualifying onsets | 201,842 | 552,376 |
+| people kept (≥ 3 interactions with ≥ 20 qualifying onsets each) | 485 | 237 |
+| corrected variance ≤ 0, counted as range 0 | 61 (12.6 %) | 16 (6.8 %) |
+| chance-corrected share, p10 / p50 / p90 across interactions | −0.111 / 0.028 / 0.191 | −0.061 / 0.051 / 0.167 |
+| **within-person p10–p90 range, median over people** | **0.212** | **0.166** |
+| **m_b = 10 % of that range** | **0.0212** | **0.0166** |
+| undecidable (> half the people ≤ 0)? | no | no |
+| *uncorrected, for comparison:* share p10 / p50 / p90 | 0.125 / 0.260 / 0.486 | 0.143 / 0.253 / 0.393 |
+| *uncorrected:* range, m_b | 0.271, 0.0271 | 0.192, 0.0192 |
+
+**Reading, for the search session:**
+- **The chance correction matters.** It removes about 22 % of the range in naturalistic (0.271 → 0.212) and 14 % in improvised (0.192 → 0.166). That is the part that came from how many of his segments happened to be in the window.
+- **The median share is barely above chance:** +0.028 and +0.051 above 1/J. Within a person, from one interaction to the next, it still varies over a range of about 0.17–0.21.
+- **Q3b is decidable in both strata.** Few people fall at or below zero.
+- **Per the plan:** these ranges are on the observed, argmax-matched share, which shrinks the true range (s_obs = a·s + b, a < 1). The seal also reports Q3b at 2·m_b as a report row.
+- **Next on the Mac:** the z extraction continues (naturalistic 497 of 2,276 conversations at this time; improvised after). Stage B's planted power pilot needs it finished.
