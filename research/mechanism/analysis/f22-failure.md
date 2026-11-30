@@ -83,3 +83,24 @@ The evidence test (governor.py, about lines 183–191) requires n_eff = Ē²/A�
    - **(a) is not recommended.** Its false-latch cost falls on the counted routes for the rest of the session.
 3. **(f), a weaker F22, is the operator's call only,** and is not a substitute for (e) and (d).
 4. **The given safety layer stays the given safety layer.** This recommendation adds a structural guard and a filter on uncounted routes. It does not redesign the counted routes' ceilings or the ledger. The operator's constraint that the per-expression gain bound is not the place for novelty is kept.
+
+## 5. What the diagnostic run showed (results/f22-diagnosis.md, 2026-11-30T17:41Z)
+
+- **The estimator latches late; the actuator is fine; the specification is not stricter than the net.**
+  - On the worst person (LD), the governor's first latch comes 55–60 min into a 97-min session. Before it, only the ledger acts: 4.69 c_k with the governor removed, against 4.65 sealed.
+  - Once latched, the governor attenuates fully: gain ≈ 0.02, and the copy's slope after the latch is 0.00 on both people.
+  - The counted routes alone sit at 0.17–0.19 c_k.
+- **Test realism (held invalid frames, join jumps removed) does not help.** It lowers n_eff and enlarges the pre-latch leak, so the clip-and-join hypothesis of §2 is wrong.
+- **The median person passes only because the governor latches within 7–16 min.**
+
+**So the failure is the detection span itself**, on some real people. That is exactly the limit design-scaled-safety-net.md §7.6 names: "no general fix inside a causal net that keeps the false-engagement margin".
+
+**The recommendation of §4 sharpens:**
+1. **Option (a), a faster latch,** stays rejected: its false-latch cost falls on the counted routes for the rest of a session.
+2. **The fix must not depend on detection:**
+   - **(e) a structural guard,** so that uncounted routes cannot exist;
+   - **(d) an always-on filter** that removes, from the output's uncounted part, its projection on his lagged window means at every frame from the session's start.
+3. **(3)'s test-realism change** stays as a sensitivity only.
+4. **Why this person's evidence comes late** (a per-minute trace of n_eff and his LD variance) is worth one more diagnostic only if (d) is not adopted.
+
+The concrete proposal is in analysis/f22-structural-fix.md, to be critiqued before any hand-off.
