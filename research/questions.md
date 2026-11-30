@@ -74,6 +74,12 @@ The search session writes its questions in its own report. They are copied here 
 
 **(d) Timing budget ε_T:** how much your raw voice may shape the agent's timing. Near 0, it answers about 0.6–0.75 s late (it waits for recognised words); larger, it can match human timing, but your voice shapes its timing more. The search session will show what each value costs before you choose. Nothing waits on this yet.
 
+
+**Answers (operator, 2026-12-01; recorded 2026-11-30T18:42:32Z):**
+- **(a) Typed routes as the first line of defence.** The safety net stays as the second line. F22's late engagement is recorded as a known limit of the net.
+- **(b) Yes.** M6 may run on this Mac in gaps of the face work, at ≤ 6 GB.
+- **(c) Store the embeddings.** Never commit or upload them.
+- **(d) Not now.** Show the costs of each ε_T value first.
 ## Q47. The face: please run one step on a GPU machine (2026-11-30T16:59:09Z; everything else waits only on the avatar file)
 
 Your new reference (REF.png, the six-view sheet) works. The frontal view is cropped as the input (assets/face-reference/front.png, never in git). Building the 3D face from it needs an NVIDIA GPU: LAM's code uses CUDA-only parts and Blender, and this Mac has neither. You said this step may run on a cloud GPU you set up.

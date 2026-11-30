@@ -1500,3 +1500,22 @@ It follows the six-view LAM rebuild asked the same day, after LAM's one-image av
 - Q50 tells the operator where FLAME and DINOv3 are needed.
 
 **To change:** a new operator decision. The fallback is CAP4D, or UIKA's own renderer, which would need a new browser renderer.
+
+## D168. Q48 answered: typed routes guard the face first; M6 runs with stored embeddings (recorded 2026-11-30T18:42:32Z)
+
+**Operator answers of 2026-12-01:**
+
+**(a) F22's slow copy.** Typed routes become the first line of defence: no route from his face to the agent's face may exist outside the listed ones. It is enforced by:
+- the existing type checks, extended;
+- a check that only the shadow run calls the output assembly;
+- a CI test that must fail when an unlisted route is planted.
+
+The governor and ledger stay as the second line. **F22's late engagement on some real people (results/f22-diagnosis.md) is recorded as a known limit of the net.** The live face's ceiling channels stay off (D162) until the typed-route guard is built and its CI test passes.
+
+**(b) M6** (research/mechanism/to-test/state-uptake.md) may run on this Mac in gaps of the face work, at ≤ 6 GB.
+
+**(c) The turn model's frame embeddings** of Seamless audio may be stored here (about 20 GB, within the 26-GB floor and 40-GB cap), never committed or uploaded.
+
+**(d) ε_T:** not now. The search session first shows the cost of each value.
+
+**To change:** a new operator decision.
