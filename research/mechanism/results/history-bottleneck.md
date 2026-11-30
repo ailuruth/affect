@@ -155,3 +155,24 @@ By §6's rule (the smallest θ at which at least half the pairs overlap by ≥ 2
 | improvised | 0.024 | 0.021 / 0.047 | 461.2 | 12,299 |
 
 **Decision by the rule (> 10 % → WT primary):** neither stratum falls back. **VAD with words is primary in both strata**, with WT reported beside it, and WT's bound variants become reports. tools/mechanism_crosstalk.py.
+
+## Units recounted with VAD as primary (2026-11-30T15:37:37Z; after-q41.md §2; the crosstalk count replaces transcript bleed; outcome-blind, splits_v3 train, aggregates only)
+
+**Unit** (the spec's unit, as in tools/mechanism_wt0_hist2.py, in §2's VAD form): the end e of each of his transcript segments, such that:
+- the listener has no VAD speech or word on [e − 0.5 s, e + 5.5 s);
+- at least 2 s of listening-only time lie in [start − 5 s, start), clear of her VAD and words widened by 0.5 s.
+
+**Type:** set by the next speech after e. His word within 1 s makes a continuation; her word or VAD onset first makes it turn-taking; otherwise it is pre-silence. All 21,490 train files, 153 s, 0.16 GB (tools/mechanism_vad_units.py).
+
+| Units | Naturalistic | Improvised |
+|---|---|---|
+| all | 49,014 | 54,782 |
+| — continuation / pre-silence / turn-taking | 32,989 / 14,728 / 1,297 | 40,486 / 13,601 / 695 |
+| **≥ 60 s elapsed (primary)** | **33,311** | 42,109 |
+| — continuation / pre-silence / turn-taking | 22,141 / 10,279 / 891 | 31,008 / 10,587 / 514 |
+
+**Against the WT count** (47,297 naturalistic on 18,415 files): about the same once scaled to the full train side.
+
+**For the seal:** the primary naturalistic set is still **under the ~40,000** at which P1's MDE80 stays ≤ m. The spec's inconclusive-by-design branch is likely to apply.
+
+**Not redone:** H4's e64 counts. They need the v3 projection.

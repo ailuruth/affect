@@ -96,3 +96,23 @@ Run by tools/mechanism_wt0b.py on the 17,848 splits_v3 train files present: 8,73
 | improvised | 0.024 | 0.021 / 0.047 | 461.2 | 12,299 |
 
 **Decision by the rule (> 10 % → WT primary):** neither stratum falls back. **VAD with words is primary in both strata**, with WT reported beside it, and WT's bound variants become reports. tools/mechanism_crosstalk.py.
+
+## Units recounted with VAD as primary (2026-11-30T15:37:37Z; after-q41.md §2; outcome-blind, splits_v3 train, aggregates only)
+
+**Definitions (tools/mechanism_vad_units.py):**
+- **Unit:** a turn-taking reply that is not a backchannel turn (wt0-lists.md §2).
+- **Onset:** its first word's start. It is moved back to the start of a VAD segment that covers that start, or that ends within the 0.5-s VAD margin before it.
+- **Silence:** ≥ 3.3 s before the onset with neither VAD speech nor a timed word of the person.
+- **Window:** [−3.0, −0.3) s, at least 80 % valid.
+- **Not applied:** the JawDrop timing check. Under WT it dropped 310 of 17,478 person-interactions.
+
+**Counts:** all 21,490 train files, 68 s, 0.16 GB.
+
+| Count | Naturalistic | Improvised |
+|---|---|---|
+| silent turn-taking replies | 50,388 | 138,035 |
+| units after window validity | 42,837 | 113,820 |
+
+**Projected test units** (scaled by files, 970 / 21,490): **7,071**, above the ~2,500 floor.
+
+**Why this exceeds the WT count** (84,227 on 17,848 files): WT's silence rule adds the word padding and g_off (about 0.75 s) to the 3.3 s, and its window ends at −g_on (0.635 s) rather than −0.3 s.
