@@ -54,3 +54,18 @@
 - **Change from the ±1 s version:** the shares fall by about a fifth (n = 1 median 0.338 → 0.273 naturalistic, 0.427 → 0.375 improvised). They stay well above the lexicon's 0.13.
 - **One plausible contributor, stated, not changed:** the other person's speech intervals are VAD segments merged with their words across gaps under 0.30 s. These run long, and often cover the start of a listener's short turn. Overlapping talk is also frequent in these conversations.
 - The two earlier versions stay above as reports.
+
+## Stage B: sealed (2026-11-30T14:24:29Z)
+
+- **Twelve rows** registered in eval/registry.py: `M.couple_pre.{G0,P1,P2a,P2b,P2c,P4,P5,P3-S,P3-F,P3-L,P6,H1}.v1` (eval/mech_couple_pre.py). Last log line: 2026-11-30T14:24:15.724072+00:00 bbe5b0d918f72a63ce8c5a4cd0e41f6c86571ab2d78076c59efb7f2f580fefe6.
+- **Protocol** (read doses, cost test, layer rule, parity split, Holm family, §14 definition, stage-A human ranges, instruments with their revisions): research/eval/registry/protocols/M.couple_pre.v1.json, sha256 0b0f746cc49daee4f8d44a3da56aa9f9e559f72e8c502a40d1893d90dd3f7601. That hash is in every row's source, so the log's hash chain covers it.
+- **Instruments pinned:** MiniCPM-o 4.5 bf16 @ fb09628e, Q4_K_M GGUF @ 47eeee5b with llama.cpp-omni @ 7bee4334, Full-Duplex-Bench @ 35c6a95d, SmolLM2-1.7B @ effd688a, Parakeet-TDT 0.6B v2 @ c00e3877, Silero-VAD v6.3, ECAPA @ 0f99f2d0, engine/boundary/voice.py by sha256.
+
+**Three readings I had to make where the spec leaves a detail open.** If the search session disagrees, a v2 is sealed before any run; nothing is edited.
+1. **Base level 0.05 for the pass tests,** the level §7 gives for the cost test.
+2. **The Holm family is the nine rows** of §7's first paragraph. P6 is a control read by the cost test alone. §7's later line "Holm applies across P1–P6" is read as this family.
+3. **P3 has a threshold per stratum** (0.30 / 0.22). A P3 row's p is the larger of the two strata's one-sided p, so the row passes only if it passes in both (an intersection-union test). Because P3's rows are in the same Holm family as stage 1's, the stage-1 rows' adjusted p can be final only after stage 2. Until then a stage-1 row's Holm step-down is reported as provisional.
+
+**Not counted on the Mac:** stage A's stage-1 sample counts are the published 137 and 200. They are checked against the benchmark files at stage C.
+
+**Next:** stage C, on the operator's training cloud, which he starts himself.

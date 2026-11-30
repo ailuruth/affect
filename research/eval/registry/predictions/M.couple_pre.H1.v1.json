@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.H1.v1",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.H1.v1",
+  "statement": "H1 (report, stage 2): B1's dose grid reaches both the 10th and 90th human speaking-share percentiles within cost, and T's reaches within-person F0. This is the cloud session's prediction",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "eq",
+     "readout": "H1.B1.reaches_speaking_share",
+     "value": 1
+    },
+    {
+     "op": "eq",
+     "readout": "H1.T.reaches_within_person_f0",
+     "value": 1
+    }
+   ]
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v1.json sha256 0b0f746cc49daee4f8d44a3da56aa9f9e559f72e8c502a40d1893d90dd3f7601",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:24:15.724072+00:00",
+ "content_sha256": "04d3db721bed14e0fc6366c74c77eda0add5688798a16c3765ed06b7e1df563a",
+ "sha256": "f9e3a4ed8cebf35f594e1c3ec48b47ab069cfd73d946f98343bf60fa52e8b70d"
+}

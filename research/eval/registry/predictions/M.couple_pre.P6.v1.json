@@ -1,0 +1,21 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.P6.v1",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.P6.v1",
+  "statement": "P6 (control): R, random directions of matched per-layer norm at f = 0.2, is within cost. Predicted: pass",
+  "criterion": {
+   "op": "eq",
+   "readout": "P6.within_cost",
+   "value": 1
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v1.json sha256 0b0f746cc49daee4f8d44a3da56aa9f9e559f72e8c502a40d1893d90dd3f7601",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:24:15.723707+00:00",
+ "content_sha256": "ee4b0f20ec8f932e374974fe6fcdd73442feb6838f9cab4d83c1891b56b85ab0",
+ "sha256": "b0fcdb9d456e50d683a4c0f609b32cd62ab6125bb05344718580fe5c5de0dcff"
+}

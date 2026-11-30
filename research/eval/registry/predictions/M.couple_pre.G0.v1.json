@@ -1,0 +1,21 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.G0.v1",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.G0.v1",
+  "statement": "G0 (known truth): teacher-forced biased P(<|speak|>) matches the exact value. Predicted: pass",
+  "criterion": {
+   "op": "lt",
+   "readout": "G0.max_abs_diff",
+   "value": 0.0001
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v1.json sha256 0b0f746cc49daee4f8d44a3da56aa9f9e559f72e8c502a40d1893d90dd3f7601",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:24:15.719400+00:00",
+ "content_sha256": "d950de82ed3f6091f0657ab63a2c3a7a6b042dfe24e7661c0d313367fca19fce",
+ "sha256": "2b30a6a011fad7668657f026190c6b17e408693691a2dd15adef0d4025c50d01"
+}
