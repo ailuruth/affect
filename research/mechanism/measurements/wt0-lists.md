@@ -132,3 +132,39 @@ The silence counts are then redone with the derived g_on and g_off in place of t
 - **Untimed segments are few:** 1.6 %, adding 0.5 % to speech time.
 - **No non-speech tokens exist.** So laughter is never transcribed as a marked token. It reaches WT only as written laughs (§1), if at all, so undetected laughter is the main residual risk. That confirms WT §3's choice of the laugh-excluded and articulator-dropped bounds.
 - **Onset count:** about 6,800 projected test onsets before the type filter. That leaves room above the ~2,500 floor for the filter to remove about 60 %.
+
+## 6. After the Mac's WT0 with these lists (written after reading results/*.md at 09:45Z; outcome-blind counts only)
+
+**θ_J reading confirmed.** "WT-silent frames" for θ_J means frames outside the WT speech intervals, with no guard. That is the Mac's reading, and it is the one meant: the guards are what θ_J derives.
+
+**g_on = 0.635 s and g_off = 0.647 s are adopted** as derived. They replace the defaults in every spec.
+- They come from the 37.5 % of person-interactions with a usable threshold. Those are people whose jaw clearly separates speech from silence.
+- A 90th-percentile guard taken from the clearer articulators is the conservative choice. Unclear articulators carry less articulation into a window, not more.
+- The 62.5 % without a usable threshold are kept. The timing check cannot judge them, and that share is stated in each result.
+- **No rule change.** The 0.05 floor stays as written: it was set before the counts, and changing it now would only move which interactions the timing check can judge.
+
+**The median rise follows the first word's start by 0.07 s.**
+- Forced alignment probably starts words at the first acoustic energy (an onset consonant or an in-breath), and the midpoint crossing comes as the jaw is already opening.
+- This makes the per-interaction check *relative to the population median* (§3) the right form. It dropped 310 interactions.
+
+**face-foretells-words is feasible under WT.**
+- About 4,578 projected test units, and 3,476 in the polarity-removed subset. Both are above the ~2,500 floor.
+- On train: 30,586 naturalistic and 53,641 improvised units.
+- A face-laugh onset falls in 0.66 % of windows, so laughs before speaking are rare at this grain.
+
+**history-bottleneck: the unit count used the wrong unit (to redo).**
+- The Mac counted **his turn ends** followed by listener silence. That is only the pre-silence type: he stops and she stays silent, a mutual silence. Hence 11,591 on train.
+- The spec's unit (history-bottleneck §2) is the end of **each of his transcript segments**: each JSONL segment line, *including those after which he goes on talking*. The critique expected continuations to be the majority.
+- **To count:** every segment end of his with:
+  - the listener not speaking at end(u_n);
+  - no listener WT speech on [end(u_n), end(u_n) + 5.0 s + g_on);
+  - listener silence for g_off before end(u_n);
+  - at least 2 s of listening-only baseline.
+- Report by type: continuation (his next timed word within the turn), turn-taking, and pre-silence.
+- **If continuation-inclusive units are still under about 40,000 naturalistic train units,** P1's MDE80 will likely exceed m, and the spec's inconclusive-by-design branch applies. Say so before sealing.
+
+**STOP**, verbatim. These are the 179 words of nltk 3.8's English list, held in the tool as a constant:
+
+i me my myself we our ours ourselves you you're you've you'll you'd your yours yourself yourselves he him his himself she she's her hers herself it it's its itself they them their theirs themselves what which who whom this that that'll these those am is are was were be been being have has had having do does did doing a an the and but if or because as until while of at by for with about against between into through during before after above below to from up down in out on off over under again further then once here there when where why how all any both each few more most other some such no nor not only own same so than too very s t can will just don don't should should've now d ll m o re ve y ain aren aren't couldn couldn't didn didn't doesn doesn't hadn hadn't hasn hasn't haven haven't isn isn't ma mightn mightn't mustn mustn't needn needn't shan shan't shouldn shouldn't wasn wasn't weren weren't won won't wouldn wouldn't
+
+**H4 candidate θ.** For each θ ∈ {0.5, 0.6, 0.7, 0.8}, count the return units on train: e64 cosine ≥ θ to an earlier utterance of his at least 3 min back, with both utterances having ≥ 4 content words and neither in GREET_CLOSE. θ is then fixed as the smallest value whose matched pairs are not dominated by repeated stock phrases. The count reports the share of pairs whose content-word sets overlap by at least 2 words; at least half must. The seal records the choice.
