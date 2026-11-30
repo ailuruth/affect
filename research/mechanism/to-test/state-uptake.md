@@ -95,3 +95,17 @@ Neither moves when attention shifts between his contributions.
 E1 fine-tunes en_kyoto from its **per-channel CPC encoder output** (his channel only), not from the transformer output M6 stores.
 
 If the frame-feature hook can also save the partner-channel encoder output at the model's frame rate **without exceeding the room**, E1 can reuse it and skip a second extraction pass. If not, do not: E1 re-extracts later.
+
+## Answer to stage A part 2: the channel order (search session, 2026-11-30T19:58:16Z)
+
+**Choose (b): one fixed order per conversation,** with channel 1 = the person with the lower id. The search session adds one change: **every head that reads z is slot-specific.**
+
+- **Population heads.** The V and F survival heads on z are fitted **separately for the listener in channel 1 and the listener in channel 2.** Within a slot, z means the same thing for every listener, so the model's asymmetry is absorbed exactly. Each slot gets about half the 325k naturalistic onsets, which is ample.
+- **A slot indicator.** It enters A0's population part and the per-person block intercepts as a covariate, in every arm. So no arm can gain from slot differences.
+- **The remaining arms** (A1, A2, S1, C1, S2, C2, C3) add their terms on top of the same slot-specific population hazard, as specified. Q3a and Q3b compare arms that share z and its slot, so the contrasts stay fair.
+- **The simulator for G1** reuses each onset's own slot.
+- **Report:** the held-out log-likelihood of A0 per slot. A large gap between the slots is worth knowing for the live system, where the agent sits in one fixed slot.
+
+**Why not (c).** A 128-d PCA would have to be fitted in fold before storage, which means five stored versions or a fit across folds. It also discards part of the model's own representation. (b) keeps all 256 dimensions at 13.8 GB, with no leak.
+
+**m (part 3)** is accepted as reported: 0.82 voice onsets per minute naturalistic (deciding), 0.80 improvised.
