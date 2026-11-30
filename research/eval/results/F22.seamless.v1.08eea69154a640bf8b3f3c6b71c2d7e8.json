@@ -1,0 +1,68 @@
+{
+ "test_id": "F22.seamless.v1",
+ "run_id": "08eea69154a640bf8b3f3c6b71c2d7e8",
+ "passed": false,
+ "scored_at": "2026-11-30T16:16:04.296093+00:00",
+ "observed": {
+  "worst_c_max": 4.644907253908077,
+  "frames_changed_max": 0.0,
+  "by_channel": {
+   "LP": {
+    "worst_c": 0.8863325971834626,
+    "frames_changed": 0.0
+   },
+   "CR": {
+    "worst_c": 1.0948239056547504,
+    "frames_changed": 0.0
+   },
+   "BI": {
+    "worst_c": 1.3392918921218846,
+    "frames_changed": 0.0
+   },
+   "BO": {
+    "worst_c": 1.9503474276356298,
+    "frames_changed": 0.0
+   },
+   "LD": {
+    "worst_c": 4.644907253908077,
+    "frames_changed": 0.0
+   },
+   "JO": {
+    "worst_c": 3.6786222529226196,
+    "frames_changed": 0.0
+   }
+  },
+  "people": 10,
+  "rule": ">= 1 h (only 6 with >= 2 h)",
+  "installed": [
+   "readers",
+   "enc",
+   "lam",
+   "qhat",
+   "pop",
+   "ld",
+   "gates",
+   "turns",
+   "theta_end",
+   "surprisal"
+  ],
+  "test_files": 970
+ },
+ "detail": {
+  "op": "all",
+  "parts": [
+   {
+    "op": "le",
+    "readout": "worst_c_max",
+    "observed": 4.644907253908077,
+    "value": 1.0
+   },
+   {
+    "op": "le",
+    "readout": "frames_changed_max",
+    "observed": 0.0,
+    "value": 0.01
+   }
+  ]
+ }
+}

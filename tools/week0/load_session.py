@@ -79,16 +79,37 @@ def asr_loop(kind: str, seconds: float) -> None:
         time.sleep(max(0.0, t0 + n * asr_common.FRAME_S - time.time()))
 
 
+TIMING_PY = Path.home() / "affect-models" / "runtime" / "timing" / ".venv" / "bin" / "python"
+
+
+def tts_loop(seconds: float) -> None:
+    """The voice (M5): Kokoro in the operator's chosen voice (engine/output/tts.py), one reply every 13 s, as the
+    scripted core's own reply rate."""
+    from engine.output.tts import CALIBRATION_TEXT, Speech
+    sp = Speech()
+    t_end = time.time() + seconds
+    while time.time() < t_end:
+        t0 = time.time()
+        sp.speak(CALIBRATION_TEXT)
+        time.sleep(max(0.0, 13.0 - (time.time() - t0)))
+
+
 def main(argv=None) -> int:
     p = common.parser(__doc__)
     p.add_argument("--seconds", type=float, default=600.0)
     p.add_argument("--with-models", action="store_true", help="also load the two recognisers (Q34 items 4, 5, 10)")
     p.add_argument("--with-pool", action="store_true",
                    help="also three idle warm Claude Code processes, as the pool keeps them (never sent a message)")
-    p.add_argument("--worker", choices=("core", "asr_stream", "asr_utterance"), help=argparse_hidden())
+    p.add_argument("--with-tts", action="store_true", help="also the voice: Kokoro, one reply every 13 s (M5)")
+    p.add_argument("--with-timing", action="store_true",
+                   help="also the timing model (D161): MaAI in its own environment, fed at real-time pace")
+    p.add_argument("--worker", choices=("core", "asr_stream", "asr_utterance", "tts"), help=argparse_hidden())
     args = p.parse_args(argv)
     if args.worker == "core":
         scripted_core(args.seconds)
+        return 0
+    if args.worker == "tts":
+        tts_loop(args.seconds)
         return 0
     if args.worker:
         asr_loop(args.worker, args.seconds)
@@ -100,6 +121,17 @@ def main(argv=None) -> int:
     env = dict(os.environ, HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
     procs = [subprocess.Popen([sys.executable, "-m", "tools.week0.load_session", "--worker", c,
                                "--seconds", str(args.seconds)], cwd=common.ROOT, env=env) for c in components]
+    if args.with_tts:
+        procs.append(subprocess.Popen([sys.executable, "-m", "tools.week0.load_session", "--worker", "tts",
+                                       "--seconds", str(args.seconds)], cwd=common.ROOT, env=env))
+        components.append("tts")
+    if args.with_timing:
+        if not TIMING_PY.exists():
+            raise common.Refused(f"no timing-model environment at {TIMING_PY} (research/build/timing-model.md)")
+        procs.append(subprocess.Popen([str(TIMING_PY), str(common.ROOT / "tools" / "timing_measure.py"), "--realtime",
+                                       "--seconds", str(args.seconds)], cwd=common.ROOT, env=env,
+                                      stdout=subprocess.DEVNULL))
+        components.append("timing_maai")
     if args.with_pool:
         procs += idle_pool(pool_size())
         components.append(f"claude_pool_idle_{pool_size()}")
@@ -128,7 +160,8 @@ def main(argv=None) -> int:
             common.HEARTBEAT.unlink()
         except OSError:
             pass
-    bad = [pr.returncode for pr in procs if pr.returncode not in (0, -signal.SIGTERM)]
+    # a stopped worker reports -15 (Python) or 143 = 128 + 15 (a CLI that handles SIGTERM itself, e.g. the pool)
+    bad = [pr.returncode for pr in procs if pr.returncode not in (0, -signal.SIGTERM, 128 + signal.SIGTERM)]
     print("load session ended" + (f" (a worker exited with {bad})" if bad else ""))
     return 1 if bad else 0
 

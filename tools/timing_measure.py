@@ -56,6 +56,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seconds", type=float, default=120.0)
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--channels", type=int, default=2, choices=(1, 2), help="2: user and system; 1: user only")
+    ap.add_argument("--realtime", action="store_true", help="feed frames at real-time pace (for the joint load run)")
     a = ap.parse_args(argv)
     os.environ.setdefault("HF_HOME", str(HOME / "hf"))
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
@@ -76,7 +77,10 @@ def main(argv=None) -> int:
     x1, x2 = synthetic(a.seconds)
     step = int(SR / a.frame_rate)
     times = []
-    for s in range(0, len(x1) - step + 1, step):
+    t_start = time.perf_counter()
+    for i, s in enumerate(range(0, len(x1) - step + 1, step)):
+        if a.realtime:
+            time.sleep(max(0.0, t_start + i * step / SR - time.perf_counter()))
         t = time.perf_counter()
         m.process(x1[s:s + step], x2[s:s + step])
         times.append(time.perf_counter() - t)

@@ -1,0 +1,9 @@
+{
+ "schema": "affect-eval-run/1",
+ "run_id": "53ede7be9bef4b48ae84fc1ce9fb0ede",
+ "test_id": "F15.gate.v1",
+ "prediction_sha256": "21fb9227b186edfb6fa0f386e3729993cc246a4b56b296099005e777f8a82009",
+ "written_at": "2026-11-30T11:12:53.995817+00:00",
+ "started_at": "2026-11-30T16:16:18.415617+00:00",
+ "synthetic": false
+}

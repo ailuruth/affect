@@ -88,3 +88,24 @@ Real-time factor, per-frame latency and peak memory beside the engine, for VAP a
 - It keeps up only with the context cut to 5 s. That is a departure from how it was trained, and its accuracy there is unmeasured.
 - **MaAI runs the same VAP architecture incrementally** (cached encoder and transformer state) at about 9 ms per 100-ms frame on CPU (above), about 30 times cheaper.
 - So for a live timing model on this Mac, **MaAI is the practical form of VAP**. Its English models differ in training data: `en` saw Seamless, `en_kyoto` did not.
+
+## Joint memory run: the engine with the timing model (2026-11-30T16:24:04Z)
+
+**Command:** `tools.week0.load_session --seconds 600 --with-models --with-pool --with-tts --with-timing`, sampled by tools/joint_memory.py. It uses check 9's sampler (physical footprint of every process in the session, summed once a second) but is not judged against check 9's 6-GB line.
+
+**Components running together:**
+- the engine core at 30 Hz;
+- Kyutai streaming STT and the Whisper utterance recogniser, on synthetic noise;
+- Kokoro af_bella, one reply every 13 s (new worker `tts`);
+- MaAI vap `en` noise-robust, CPC, 2-channel, 10 Hz, fed at real-time pace in its own environment (new worker `timing_maai`);
+- three idle warm Claude Code processes (the pool).
+
+| Samples | Median | **Peak** | Cap |
+|---|---|---|---|
+| 583 (10 min) | 6.58 GB | **7.50 GB** | 12 GB |
+
+**Reading:**
+- The whole conversation stack with the timing model peaks at **7.5 GB, 4.5 GB under the operator's 12-GB cap.**
+- The earlier summed estimate was 8.2–8.7 GB.
+- The M3 pipeline's F22 was also running, in its own process, outside this tree.
+- The session reported three workers "exited with 143". That is the SIGTERM exit (128 + 15) of the idle Claude pool processes when the session stopped them, not a failure. load_session.py now accepts it.
