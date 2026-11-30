@@ -535,3 +535,43 @@ tools/face/despeckle.py applies statistical outlier removal (Rusu et al. 2008) t
 **Next:**
 1. **The ARKit-to-FLAME mapping.** Derived from the LAM authors' published ARKit template, fitted at the Gaussians' own surface points: each ARKit target's deltas against UIKA's expression directions, with the jaw and eye targets as joint rotations. It is stated and listed in INNATE.lock.
 2. **The page renderer for this format.** The expression directions and skinning go into the GPU vertex stage, verified against the numpy reference.
+
+## The ARKit-to-FLAME mapping, first fit (2026-11-30T20:57:22Z)
+
+**Tool:** tools/face/arkit_to_flame.py fits each of the LAM authors' 51 ARKit targets to UIKA's own model:
+- **Where:** at the 133,541 Gaussians' surface points, using the export's exact binding.
+- **Fitted against:** UIKA's 100 per-Gaussian expression directions, plus jaw and eye rotations, linearised through UIKA's skinning weights.
+- **Method:** least squares, with a ridge prior on the expression coefficients.
+- **Output:** the mapping (52 × 109), stored beside the avatar outside git, because it derives from FLAME 2023.
+
+**Fit quality** (relative residual, the share of each target's displacement UIKA's model cannot reproduce):
+
+| group | median | range |
+|---|---|---|
+| jaw (open, forward, sideways, close) | 0.23 | 0.21–0.39 |
+| mouth (22 targets) | 0.39 | 0.27–0.54 |
+| cheek and nose | 0.47 | 0.34–0.64 |
+| blink, squint, wide | 0.57 | 0.55–0.61 |
+| brows | 0.57 | 0.54–0.70 |
+| eye look | 0.63 | 0.55–0.79 |
+
+jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
+
+**The prior is a free choice, and it matters:**
+
+| ridge (× mean diagonal) | median residual | max coefficient, median target / worst target | jawOpen expression L2 |
+|---|---|---|---|
+| 1e-6 | 0.478 | 2.61 / 14.4 | 47.5 |
+| 1e-4 | 0.537 | 1.39 / 10.0 | 32.5 |
+| 1e-3 | 0.653 | 0.64 / 4.6 | 15.4 |
+| 1e-2 | 0.798 | 0.26 / 1.9 | 4.9 |
+| 3e-2 | 0.851 | 0.14 / 1.0 | 2.4 |
+
+**Reading:** FLAME's 100 learned expressions cannot hold LAM's sculpted ARKit targets at full strength while staying in FLAME's usual range of coefficients (about ±3 standard deviations). The poorly held targets are the brows, eyelids and gaze, which are exactly the ones the own-face reader already found weak.
+
+**No strength is chosen here.** Choosing one by eye would be a hand-set rule.
+
+**First step next tick:** look for a published ARKit-to-FLAME mapping.
+- **Lead:** B2F (arXiv 2511.13988) converts ARKit to FLAME with "the ARKit-to-FLAME transformation matrix released in [LZB24]". This is probably EMAGE / BEAT2 (Liu, Zhu, Becherini et al., CVPR 2024), going by the authors' initials.
+- **If it is public and licensed for this use:** take it as published. It comes with its own expression range, from a published dataset.
+- **If not:** keep this fit, with the prior fixed by a stated rule: the strength at which the largest coefficient stays within FLAME's ±3 standard deviations. The rule goes into INNATE.lock, and both fits are compared by the own-face reader once the native renderer runs.
