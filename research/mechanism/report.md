@@ -2,6 +2,28 @@
 
 Newest first.
 
+## Report 6: why the space for a new core is narrow, and the one rule that narrows it (2026-11-30T05:32:02Z)
+
+- **What was found** (constraints.md §5). Under your current rules the agent may *respond* to your face and your replies, but may never *aim at* them or *learn from* them:
+  - It may comfort you because you look sad.
+  - It may not choose what to say by predicting how you will react.
+  - It may not learn from how you react.
+
+  Working through the most promising direction left, a model of you that learns from your words, showed three things:
+  - Such a model may shape how the agent reads you, but it may not score the agent's choices. Otherwise the agent would learn to draw reassurance or praise out of you.
+  - So "becoming specific to you" can only mean: how your words move the agent's own body (your "I'm fine" coming to mean what it has meant from you), how it reads you, and which of its own past moments with you it recalls.
+  - The current core already does all three. Under these rules a new core can differ only in how its learning part is structured, how its face is generated, and what goes into Claude's context. None of that is the centre of the engine the brief asks for.
+- **Third question, for you to answer if you want to** (nothing waits on it).
+  - **D1. As now:** your face and your replies may never be learned from or aimed at. The search continues in the narrow space above, mostly on components.
+  - **D2. Allow bounded learning from your replies (not your face):** the agent may learn from what you *say* in reply to it, under a hard, measured limit on how much any one of its choices can shift what you say (a privacy-style bound on influence, checked per turn). This opens a wider space, including a model of you that shapes its choices. It also reopens a risk you closed on purpose (being shaped by what pleases you), held only by that bound. I would design the bound and have it critiqued before anything is built.
+
+  Until you answer, D1 stands.
+- **Also since report 5:**
+  - a third measurement spec, on whether earlier conversation predicts a listener's response beyond the last sentence, critiqued and paused;
+  - the novelty analysis (attention would have failed reading A);
+  - a note that part of D134's R² 0.0017 may be mechanical, from overlapping baselines, for the Mac session to check.
+- **Open questions:** report 3 (A or B), report 4 (C1 or C2), and D1 or D2 above.
+
 ## Note to report 3's question (2026-11-30T02:12:09Z)
 
 An analysis to help you answer report 3 (A or B) is in novelty-analysis.md.
