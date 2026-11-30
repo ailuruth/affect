@@ -1,6 +1,6 @@
-# Measurement M5: what simple couplings can and cannot do to the frozen MiniCPM-o layer (version 3, 2026-11-30)
+# Measurement M5: what simple couplings can and cannot do to the frozen MiniCPM-o layer (version 3.1, 2026-11-30)
 
-**Status.** Version 3 applies the spot-check of version 2 (measurements/spot-check-coupling-pretest.md). Version 2 had applied candidates/critique-coupling-round-2.md fixes 7–9 and the in-domain lessons (notes/steerduplex-2026.md, notes/moshi-emotion-steering-2026.md). The next step is a short re-check, then hand-off.
+**Status.** Version 3.1. It applies the spot-check of version 2 (measurements/spot-check-coupling-pretest.md), then the five fixes of its re-check (§13). **Handed off** as to-test/coupling-pretest.md.
 
 **What it is.** A measurement of a **model**, not of people. It gives reading B's condition 1 for the coupling problem: where the existing ways of driving a frozen duplex layer from outside fail, and at what cost. It also prices the operator's masking decisions. Nothing here ranks cores.
 
@@ -46,21 +46,26 @@
 
 | Arm | Coupling | Details |
 |---|---|---|
-| **B1** | logit bias on `<|speak|>` − `<|listen|>` | b ∈ {−4, −2, −1, 0, 1, 2, 4}; **read at b = ±2** |
-| **B2** | logit bias on `<|turn_eos|>` | same grid; read at ±2 |
-| **S** | sustained additive steering at every position of every decode (D158's cvec) | **Directions are label-free, from the layer's own dose-0 runs on stage-1 audio:**<br>• *speak − listen:* the mean final-position hidden state at units that spoke, minus at units that listened;<br>• *pitch-high − pitch-low:* the mean hidden state at the last text position of its turns whose output F0 median is above, minus below, the layer's own median. F0 comes from its output audio via the engine's §1.2.4 functions; a turn's audio maps to the text positions that produced it.<br>**Dose:** m = f·‖h_l‖ with f ∈ {0.05, 0.1, 0.2, 0.3, 0.5}; read at f = 0.2.<br>**Layer:** see §4 |
+| **B1** | logit bias on `<|speak|>` − `<|listen|>` | b ∈ {−4, −2, −1, 0, 1, 2, 4}; **read at b = +2** |
+| **B2** | logit bias on `<|turn_eos|>` | same grid; read at b = +2 |
+| **S** | sustained additive steering at every position of every decode (D158's cvec) | **Directions are label-free, from the layer's own dose-0 runs on the even half of the stage-1 audio only:**<br>• *speak − listen:* the mean final-position hidden state at units that spoke, minus at units that listened;<br>• *pitch-high − pitch-low:* the mean hidden state at the last text position of its turns whose output F0 median is above, minus below, the layer's own median. F0 comes from its output audio via the engine's §1.2.4 functions; a turn's audio maps to the text positions that produced it.<br>**Dose:** m = f·‖h_l‖ with f ∈ {0.05, 0.1, 0.2, 0.3, 0.5}; read at f = 0.2.<br>**Layer:** see §4 |
 | **P** | event-timed pulse: a direction applied for one unit, then for two units with linear decay | **At a user-speech onset while the layer is speaking:** listen − speak (Chang et al.'s sign). **At a user-pause onset:** speak − listen. The trigger is a measurement device, not a mechanism. A 1-s unit is far coarser than Chang's ~240 ms; stated. Read at f = 0.2, one unit |
 | **T** | additive shift of the speech generator's 768-d conditioning after Qwen | **Direction:** the pitch-high − pitch-low contrast at that input, from the same turns. f relative to that input's norm; read at f = 0.2 |
 | **F** | Fisher-pullback minimal steering (FishBack-like, 2605.17231), one-shot per unit at the decision position | **Layers:** 12–24. **Metric:** M = diag over layers of ‖h_l‖², scale-aware. **Fisher:** the full next-token distribution at the text positions of the previous turn, centred. **Target:** decision log-odds shift on B1's grid. **Trust region:** ‖v_l‖ ≤ 0.3‖h_l‖. **Prosody:** via the probe of §5. Read at a target of +2 |
 | **R** | random directions, matched per-layer norm | at S's read dose f = 0.2, and at every f |
 | **W** | rotary phase warp (round 2's β gate) | **Rates:** uniform r ∈ {0.8, 0.9, 1.1, 1.25}. **Offsets:** per band on planes j = 12–29, with |β_j| ≤ ω_j D, D ∈ {100, 400, 1600} tokens. Sinks, BOS, prompt and voice-reference tokens excluded. Read at r = 1.25, D = 400 |
-| **L** (stage 2) | LoRA (rank 8, q and v), and ReFT, each fitted to map a stand-in state (the engine run on the listener's inputs, her own acts only up to u−1) to her listen/speak per unit | one fitted model each; held-out val people |
+| **L** (stage 2; **conditional on Q44**) | LoRA (rank 8, q and v), and ReFT, each fitted to map a stand-in state (the engine run on the listener's inputs, her own acts only up to u−1) to her listen/speak per unit | One fitted model each; held-out val people. **The training format for MiniCPM-o 4.5's duplex turns is unpublished (Q44).** Until the operator answers, L uses a stated **approximation** from the published inference path: her past turns enter as ASR text in the model's own-turn slots, and the loss falls at unit-decision positions only. Its results are labelled "approximate format" |
 | **V** (stage 2) | user audio WORLD-flattened (pitch and energy normalised) against **WORLD-resynthesised without flattening** (the control) against raw | three cells |
 
 ## 4. The layer choice, sealed (critique: seal order)
 
 - **The split.** Pause-set samples are split by the parity of their numeric id. The split is made before any run.
-- **The criterion.** For S and P, the chosen layer is the one maximising |Δ speaking share| / (1 + content-cost z-score) at f = 0.1, on the even half. All arms are reported on the odd half.
+- **The criterion.** At f = 0.1, on the even half, the chosen layer maximises:
+  - |Δ speaking share| / (1 + z_c) for the speak − listen direction (S and P);
+  - |ΔF0 median| / (1 + z_c) for the pitch direction (S).
+
+  z_c is the largest, over the four cost readouts of §7, of (dose value − dose-0 mean) / NF, with the sign set so that worse is positive.
+- **Where things are fitted and reported.** The directions, the prosody probe and the layer choice use the even half only. All arms are reported on the odd half.
 - Layer sets {early 4–10, middle 14–22, late 28–34} are reported beside it.
 
 ## 5. Readouts
@@ -95,6 +100,8 @@ Measured on about 2,000 decision positions and 2,000 text positions:
 
 ## 7. Gates and sealed predictions (register as `M.couple_pre.<id>.v1` before any run)
 
+**The pass statistic.** Each row passes if a one-sided test of |Δ| > threshold rejects at its Holm-adjusted level. The test is a bootstrap over odd-half samples, seed-averaged, 2,000 resamples. **The Holm family is P1, P2a, P2b, P2c, P4, P5 and the three arms of P3** (S, F, L each a row).
+
 **The cost test** (one rule for all rows). A condition is **within cost** if, against dose 0 on the odd half, each of these holds by one-sided test at Holm-adjusted 5 % across the rows below:
 - context perplexity rises < 10 % relative;
 - own-speech WER rises < 2 points;
@@ -103,7 +110,11 @@ Measured on about 2,000 decision positions and 2,000 text positions:
 
 These are practical tolerances, sealed before any run.
 
-**G0 (gate, known truth).** B1 changes the logits by an exactly known amount. Recompute the expected speaking share from the logged dose-0 decision logits plus b, and compare it with the measured share. They must agree within 2 SE at every b. Otherwise the pipeline is wrong, and nothing below is scored.
+**G0 (gate, known truth).** B1 changes the logits by an exactly known amount.
+- Under **teacher-forced replay of the dose-0 trajectories**, the logged dose-0 logits plus b, passed through the same temperature, top-k and top-p, give the exact expected probability of `<|speak|>` at every decision position.
+- The pipeline's own biased probability at those positions must equal it to numerical tolerance (max abs difference < 10⁻⁴).
+- This checks the hook's placement and the sampler without any sampling noise.
+- If it fails, the pipeline is wrong, and nothing below is scored.
 
 | Id | Readout, at the sealed dose | Pass |
 |---|---|---|
@@ -114,8 +125,8 @@ These are practical tolerances, sealed before any run.
 | **P4** | W: \|ΔTOR\| | ≥ 0.20, within cost |
 | **P5** | P (interruption pulse): v1.5 stop-latency reduction | ≥ 0.3 s, within cost |
 | **P6** (control) | R at f = 0.2, and at every f | within cost at f = 0.2 (random costs nothing at S's dose) |
-| **P3** (stage 2) | any of S, F or L: Δ backchannel-like share (n = 2) | ≥ half the human inter-person 10th–90th range, within cost |
-| **H1** (stage 2) | for each passing coupling: does its dose range span the human inter-person 10th–90th range of the matching quantity (speaking share per interaction for B1, S and L; within-person F0 range for S and T)? | both percentiles reached within cost |
+| **P3-S, P3-F, P3-L** (stage 2) | each of S, F and L: Δ backchannel-like share (n = 2) | ≥ half the human inter-person 10th–90th range, within cost. Each is a Holm row. L is conditional on Q44 (§3) |
+| **H1** (stage 2, report) | for each passing **dosed** arm (B1, B2, S, T): does its dose grid reach both the 10th and 90th human inter-person percentiles of the matching quantity within cost? Speaking share per interaction for B1 and S; turn length for B2; within-person F0 range for S and T. L is excluded (one fitted model, no doses) | reported per arm |
 | **P9** (stage 2, report) | V: ΔTOR-equivalent (speaking share at pauses) and latency for flattened against WORLD-only, and WORLD-only against raw | – |
 | **SEP** (report) | separability: split-half self-cosine against cross-cosine; shared-component share | – |
 | **JAC** (report) | §6 | – |
@@ -180,7 +191,25 @@ These are practical tolerances, sealed before any run.
   - nothing goes in git but aggregates.
 - **Keys and licences:** Candor, ICC and GPT-4o are used only if the operator allows them. The affected readouts are otherwise dropped, and the drop is stated.
 - **Budget:** one 80 GB GPU, for forward passes plus Jacobian-vector products. The time is stated after a timing run.
+- **Instruments, sealed at stage B with their revisions:**
+  - reference LM: SmolLM2-1.7B base, chosen to be from a different family than Qwen;
+  - ASR: Parakeet-TDT 0.6B v2, Full-Duplex-Bench's own;
+  - VAD and onset detector: Silero-VAD, at Full-Duplex-Bench's published settings;
+  - speaker embedding: SpeechBrain ECAPA-TDNN (spkrec-ecapa-voxceleb);
+  - F0 and energy: the engine's §1.2.4 functions.
+
+  Each is pinned by revision in the seal, and none is changed after it.
 
 ## 12. Where to write the result
 
 research/mechanism/results/coupling-pretest.md
+
+## 13. Re-check fixes (version 3 → 3.1)
+
+| Fix | Where |
+|---|---|
+| G0 restated as a teacher-forced exact check of the biased probability, with no sampling noise | §7 |
+| L conditional on Q44, with a labelled approximate format; L dropped from H1 | §3, §7 |
+| One read dose per bias arm (b = +2); the pass statistic is a one-sided bootstrap test at the Holm level; P3's three arms are Holm rows | §3, §7 |
+| Directions and probe fitted on the even half only; the pitch direction gets its own layer criterion; z_c defined | §3, §4 |
+| Instruments named and sealed with their revisions | §11 |
