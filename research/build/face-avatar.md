@@ -725,3 +725,25 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 - The rendering does not run in a WebGL error state. There is no functional defect to fix.
 - The 256 "READ-usage buffer" lines are performance warnings about the GPU sort's readback buffer, not errors.
 - Closed as no defect. `?glerr` stays as a diagnosis tool.
+
+## The long-hair GPU job, packaged (Q53 option b, by its default; 2026-11-30T22:26:34Z)
+
+**Method:** LHM++ (Qiu et al.; github.com/aigc3d/LHM-plusplus @ 906b5d9f, Apache-2.0).
+- **Model:** LHMPP-700M-PixelShuffle, the release's default. It is one of the two models whose Gaussians the release exports as a standard 3DGS .ply (scripts/inference/to_gs_ply.py). Weights: ModelScope Damo_XR_Lab/LHMPP-700M-PixelShuffle, 5.2 GB, Apache-2.0 (not yet on Hugging Face).
+- **Prior bundle:** Damo_XR_Lab/LHMPP-Prior, 7.7 GB. It redistributes MPI's SMPL-X, SMPL and FLAME, which keep their non-commercial research licences. It also holds a flame_arkit_bs.npy, worth a look for Q52.
+
+**Package:**
+- **Scripts:** training/face_lhm/ (README, setup.sh, run.sh); inputs packed by tools/face/pack_lhm_job.sh.
+- **Upload file:** assets/face_lhm_upload.tar.gz, 1.4 MB: REF's five cleaned full views and the scripts, nothing else.
+- **setup.sh:** the README's install, in its order, at the pinned commit; 35–50 min, 12.9 GB of weights.
+- **run.sh:** one command, about 2 min, run.log, ALL_DONE. It writes her canonical T-pose Gaussians (and a posed check) as her_lhm.tar.gz.
+
+**GPU:** one Ampere or Hopper GPU with ≥ 16 GB. The release states 8 GB for 8 views.
+
+**Not yet run anywhere.** The install lines follow the release's README, so the first run may need fixes, as LAM's did.
+
+**On the Mac afterwards** (next): tools/face/lhm_layer.py.
+1. Align LHM++'s head to UIKA's Gaussians: similarity fit on the head region.
+2. Keep what lies below UIKA's coverage: hair below the shoulders, shoulders, top of the T-shirt.
+3. Attach it to UIKA's root joint and add it to the avatar.
+4. Measure fps, memory, and the likeness, as published, for REF's views.
