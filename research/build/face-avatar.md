@@ -601,3 +601,31 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 **Reading:** two independent templates agree, so the limit is UIKA's FLAME 2023 expression space, not the mapping. It holds the jaw and mouth, but brows, eyelids and gaze only about half or less: FLAME's expression space barely models blinks.
 
 **Next:** the choice of path goes to the operator as Q52. Until then, by its stated default, the native renderer is built with the option (c) residual switchable.
+
+## The native path: the live renderer already has a FLAME mode (2026-11-30T21:16:57Z)
+
+**What the renderer offers.** gaussian-splat-renderer-for-lam 0.0.9-alpha.1, the page's renderer, has a second path besides ARKit:
+- **Switch:** `useFlame`.
+- **Loader:** `loadFlameModel` reads skin.glb (per-Gaussian expression blendshapes as morph targets), lbs_weight_20k.json (5 FLAME joint weights per Gaussian), bone_tree.json (joint positions) and flame_params.json (expr, rotation, neck_pose, jaw_pose, eyes_pose).
+- **GPU work:** the blendshapes are summed and the Gaussians skinned over the 5 FLAME joints. These are UIKA's own operations, with no closest-point search and no ARKit rig.
+
+**What blocks it, as released:**
+1. **The switch is unreachable:** it is a module-private `charactorConfig.useFlame`, hard-set to "false".
+2. **The blendshape texture is too small:** a fixed 4096 × 2048 texels. 133,541 Gaussians × (targets + 1) must fit, so at most 61 targets.
+3. **The joint-weight texture is too small:** a fixed 512 × 512 at 2 texels per Gaussian, so at most 131,072 Gaussians.
+4. **Joints and pivots stay at rest:** joints are fixed at bone_tree's rest positions and the bind inverses at rest, so UIKA's joint shift with expression (J_expr_dirs) is missing.
+5. **The smallest joint weight is dropped** (`> minWeight`). Measured against UIKA's test vectors: ≤ 2 µm, negligible. Kept as is.
+
+**Design:**
+- **Patched copy of the renderer (MIT),** under its own name. The diff and sha go into models.lock; the released file stays untouched. The patch sets:
+  - the FLAME switch from a renderer option;
+  - the blendshape texture height from the data (4096 × ⌈N·(k+1)/4096⌉);
+  - the joint-weight texture from N.
+- **Blendshapes:** 51, one per ARKit target, D_k = expr_dirs · M[k, :100]. This avoids 100 FLAME targets: 13.5 M texels, about 1 GB of load-time arrays in Chrome, against the 12 GB cap. Under Q52 (c), D_k also gets the template residual R_k. The same export, with a switch.
+- **Joint matrices** come from the page's own code, not the renderer's skeleton: a JS port of tools/face/uika_anim.rigid_transforms.
+  - **Inputs:** J = J_rest + J_expr_dirs · (M a); the jaw rotation Σ a_k M[k, 100:103]; the eyes, likewise, plus the engine's gaze; global and neck from the head pose, with the existing 0.2 / 0.3 / 0.5 split.
+  - **Output:** written into the renderer's bone texture each frame.
+  - This keeps the joint shift with expression and the exact FLAME pivots.
+- **Verification:** the JS joint matrices, plus the shader's sum written out in JS on the same textures, against testvectors.npz for 4,096 Gaussians, using a 100-target export of just those Gaussians (it fits the texture).
+
+**Next tick:** the exporter (tools/face/uika_to_flame_zip.py) and the patch.
