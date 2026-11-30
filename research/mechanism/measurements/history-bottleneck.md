@@ -1,79 +1,196 @@
-# Measurement spec: does conversation history beyond the last utterance predict a listener's response? (version 1, draft)
+# Measurement spec: does his earlier conversation predict a silent listener's response beyond what the core already reads? (version 2)
 
-Status: **draft, prepared, not handed off** (2026-11-30). To be critiqued; held until the operator answers report 4 (C1/C2).
+Status: **version 2, all 18 fixes of critique-history-bottleneck.md §7 applied** (2026-11-30). The critic asked for a spot-check against the checklist, not a second full critique (§9 maps each fix to where it is applied). Adjusted for splits_v3 (D139, D144). Hand-off follows the spot-check.
 
-## 1. Why it matters
+## 1. Why it matters, and what the core already reads
 
-- **The build core reads only the last utterance.** It reads his words through ridge readers on the last utterance only: the population reader, Λ, and L_d (design-cayley-ledger.md §2.1).
-- **D134 measured how little that carries.** Λ's words → listener response fit gives R² 0.0017 on held-aside train listeners: real (about 10 SE), but tiny.
-- **Candidate 3 rested on an unmeasured claim.** Concern attention (dropped) claimed that the last-utterance limit is a bottleneck. Its novelty critic found the claim asserted, not measured, and said the decisive measurement would put controls standing for existing methods against a history-based reader (candidates/critique-concern-attention-novelty.md, "What would let it pass under B").
-- **What depends on it.** The answer decides whether any core needs content-history machinery at all (constraints.md open item 3), under either reading of the novelty test.
+- **Candidate 3 rested on an unmeasured claim.** Concern attention (dropped) claimed that reading only the last utterance is a bottleneck. Its novelty critic found the claim asserted, not measured (L19). Under the operator's reading B, a measured bottleneck is the first condition for any content-history mechanism.
+- **What the core reads at an utterance end** (design-cayley-ledger.md §2.1, §2.8; r7 rule 12). This corrects version 1, which said the core reads only his last utterance:
 
-## 2. Units and target
+| Core reader | Word inputs |
+|---|---|
+| gate g | Λ_V of his last utterance, as delivered so far; Λ_V of the agent's **own** last utterance; 𝒟_p(N_L) |
+| L_d | the population reader's (V, A, T) of his last utterance; Λ of his words; time since his utterance ended and since the session started |
+| q̂ | his last two turns and the agent's last turn (disabled since F24 failed, D139) |
+| hurt latch | h ← max(h, v_w), τ 10 min: word-driven V carried over earlier utterances |
+| 𝓜 (planned, unbuilt) | every utterance's embedding, LRU moduli 1 s – 2 min; feeds draft scoring, not the face |
 
-**Units.** The end of each speaker utterance (turn-taking or continuation), with the listener's response window [0.5, 5.0) s after it. This is Λ's own window (D134), so the comparison with Λ is like for like.
+- **The question.** Does a reader that sees *his* earlier words in this interaction predict the listener's silent-listening response better than the core's own reading (last utterances, timers, the hurt latch) **plus the last few segments**?
+- **Horizon.** Interaction order within a session is not released, so "history" is at most one interaction: about 208 s naturalistic and 281 s improvised. Every conclusion below holds within one interaction of about 3.5–4.7 min. Longer horizons are unmeasured by this spec.
+- **What it decides.** Whether any core needs content-history machinery for the face within an interaction (constraints.md open item 3).
 
-**Target.** Λ's own target, the listener's masked (V, A, T) read on the agent's scale (D134), plus, as a second target, the 6 fixed channel groups of the partner-specificity spec. Each is minus the listener's listening-only baseline over the 5 s before the utterance began. Only listener-silent frames are used: VAD and words, with a 0.5-s margin.
+## 2. Units, history and target
 
-**Strata.** Naturalistic and improvised, reported separately.
+**Segmentation.** A unit is a transcript segment end. The step-A count states which segmentation the core's Λ is applied to at runtime (the recogniser's utterance or the turn so far). If it is the turn so far, every "last utterance" below means the turn so far, and earlier segments of the same turn are recent context, not history.
 
-## 3. Readers compared (all fitted on train people, person-disjoint; scored on held-out people)
+**Unit rule (unit exclusion).** The end of each segment u_n of the speaker (him) such that:
+- the listener is not speaking at end(u_n);
+- there is no listener VAD speech and no listener word on [end(u_n), end(u_n) + 5.5 s);
+- at least 2 s of listening-only frames lie in the baseline window (below).
 
-Every reader gets the same target and the same unit set. The readers differ only in what history they see.
+Units are reported by type: continuation (he goes on), turn-taking, pre-silence. The estimand is the **silent-listening** response; selection on her silence affects both arms equally, so it is not a leak, but it is named in every outcome row.
 
-| Reader | Input | Stands for |
+**Primary units:** at least 60 s of interaction elapsed (all units are a sensitivity).
+
+**Target.**
+- **Primary:** the listener's masked V on the agent's scale (Λ_V's own target, D134), averaged over listening-only frames in [end(u_n) + 0.5 s, end(u_n) + 5.0 s), minus the listener's listening-only mean over [start(u_n) − 5 s, start(u_n)).
+- **Reports:** masked A and T; L_d's channels BI, BO, LD, LP, CR, one ridge each; the smile group LP + CR. The six partner-spec groups are dropped.
+- **Shape.** Report the share of exactly-zero targets and the kurtosis. **Rank-normal sensitivity** (average ranks for ties): a gain that holds in R² but not in rank form is reported as "carried by rare large responses".
+- **Log-likelihood** is dropped. A variance head (does history predict how reactive she is now) is listed as a future question, not measured here.
+
+**Non-overlapping baseline (sensitivity).** The listener's listening-only median over the interaction so far, excluding the 10 s before start(u_n). If H1's pass status differs between the two baselines, H1 is reported as "baseline-sensitive".
+
+**History sets.** Only utterances whose last word ends before end(u_n):
+- **S**, his earlier utterances: primary for every H;
+- **O**, her own earlier utterances: the own-words route, a report;
+- **B**, both: the total, a report.
+
+**His in-window words.** Every reader, R0 included, gets the e64 of his words ended by end(u_n) + 2.5 s, causally, in a separate slot (per-frame form as a sensitivity). At runtime the core reads his words as delivered, so the words she hears during the window are the core's input, not history.
+
+**Strata.** Naturalistic decides; improvised is a replication. **Prompt-disjoint scoring:** primary held-out units are those whose prompt hash does not occur in the training fold. Prompt-shared units are a sensitivity.
+
+**Text.** e64 (D126) and the Λ / population-reader outputs only. Non-speech tokens in the transcripts (laughter marks and the like) are counted in step A and stripped before any embedding: a laughter token in her own history would be a face label by another name.
+
+## 3. Readers (all ridge or small fixed-architecture models; person-disjoint folds)
+
+**Baselines (the core and recent context).**
+
+| Reader | Inputs | Stands for |
 |---|---|---|
-| R0 | the speaker's last utterance e64 (= Λ) | the build core |
-| R0+ | R0 plus the speaker's face during the utterance and turn timing | listener models with a short window (known-failures row 5) |
-| R1 | R0 plus an exponential trace of e64 over the speaker's and the listener's earlier utterances, at 3 time constants (30 s, 2 min, 10 min) | multi-time-scale traces (the build core's slow-trace style) |
-| R2 | R0 plus attention over all earlier utterances of the interaction (keys and values e64, a small learned query, one layer) | a plain history encoder (LM-Listener / ECHO-style history) |
-| R3 | R2 restricted to utterances at least 3 min earlier | return to distant content |
-| C1 | R2 with the history taken from another interaction of the same listener, matched on position | in-context smoothing without this conversation's content |
-| C2 | R2 with the history order shuffled within the interaction | order and recency |
-| C3 | R1 with the trace inputs replaced by elapsed time and turn counts only | phase and tempo without content |
+| R0_D134 | e64 of his last utterance (+ in-window words) | D134's Λ; comparison only |
+| R0_core | e64 of his last utterance and of her own last utterance; L_d's turn-event timers; in-window words | the core's last-utterance reading |
+| R0_latch | R0_core + max over his earlier utterances of Λ_V(u_i)·e^(−Δt/10 min) | what the core already carries forward |
+| **R_rec** | R0_latch + Λ-projected and e64 inputs of every earlier segment ending within the 10 s before start(u_n), and the rest of the current turn | **recent context: the reference for every history gain** |
 
-The parameter count is matched across R1–R3 and C1–C3. Hyperparameters are tuned on validation people with the same number of trials per reader.
+**History readers.** Primary history input is the **Λ-projected** form of each earlier utterance: Λ's 3-d readout and the population reader's 3-d output. The e64-width form (values e64, projected to rank 8) is secondary and answers "does history carry content beyond Λ's projection".
 
-## 4. Readouts
+| Reader | Over R_rec, adds | Notes |
+|---|---|---|
+| R1_latch | per Λ output, max over earlier utterances of Λ(u_i)·e^(−Δt/τ), τ ∈ {20 s, 1 min, 3 min} | K5's form (the hurt latch's form) |
+| R1_mean | the time-weighted mean Σ w_i Λ(u_i) / Σ w_i at the same τ, plus the interaction-to-date mean | rate-free magnitude |
+| R1_sum | the summed exponential trace | reported only: an accumulator K5 forbids in T |
+| R_bag | the unweighted mean of history | nested in R2 at the zero query |
+| R2 | one-layer attention: query W_q e(u_n), rank 4, initialised at 0; keys e64; values Λ-projected; logits + a learned slope on log Δt + a speaker bit | content-addressed; nests R_bag |
+| R2′ | R1 (the better K5 form) + R2's attention | nested model for H3 |
+| R3 | R2 restricted to utterances at least 3 min earlier | for H4 only |
+| R_lru | a small LRU over (Λ-projected, speaker, timing), moduli 1 s – 2 min | the 𝓜 stand-in; report, not decision |
 
-- **History gain.** Held-out R² (and Gaussian log-likelihood) of R1, R2 and R3 minus R0, per target, per stratum, bootstrapped over people (2,000 resamples).
-- **Content-specific history gain.** R2 minus C1 and R2 minus C3: what this conversation's *content* adds, beyond phase, tempo and in-context smoothing.
-- **Order.** R2 minus C2.
-- **Distant return.** R3 minus R0, on units whose utterance has an embedding cosine ≥ 0.6 to an utterance at least 3 min earlier (expected to be rare; counted on train first).
+R0+ (his face during the segment) is dropped: it is F-typed and could never support a T-only design consequence.
 
-## 5. Sealed predictions (to be fixed and timestamped before the run)
+**Controls.**
+
+| Control | Definition | Removes |
+|---|---|---|
+| C1s (primary) | R2 with history from a same-session interaction of the same listener and partner, with a different prompt hash; history length and elapsed time matched by truncation (shorter donors give their longest prefix; counted) | this conversation's content; keeps person and partner style |
+| C1p (sensitivity) | as C1s, donor from another session with another partner | content and partner |
+| C2 | R2 with the **timestamps** permuted among the earlier utterances of the same set (set, content and count kept) | order and recency |
+| C3 | timing only, in two forms: ridge on rate-free timing features (speaker sequence, segment lengths, gaps, overlaps, time since each), and R2's architecture with keys and values replaced by those timing vectors. The better on inner folds is fixed before sealing | phase and tempo without content |
+| C_prompt | R_rec + the prompt embedding (mean e64 of that prompt's interactions in the training fold, other people only) | prompt identification |
+| C0 (null calibration) | each reader class with history from an unrelated interaction (another listener, partner and prompt), at matched length | estimates each class's overfitting bias |
+
+If a prompt recurs within a session, those donors leave C1s; the count is reported.
+
+**Fitting.**
+- Tuning: inner person-disjoint folds on train, the same number of trials per reader. Val is a check, not the tuner.
+- Attention and LRU: 5 seeds, early stopping on the inner fold, the median seed reported.
+- Report v (the overfitting cost) for each reader class from C0.
+- Attention is computed per interaction with a causal mask; histories are never materialised per unit.
+
+## 4. Where it is decided: a sealed train cross-fit
+
+On the test side the effect sought cannot be decided (critique Finding 14, at about 4,500–10,500 units; v3's 50 test people change this only slightly; step A recounts). So:
+- **The decider is a sealed 5-fold person-disjoint cross-fit on the splits_v3 train people**, naturalistic stratum. Each fold's readers are fitted on the other four, and held-out squared errors are pooled. This is partner-specificity version 3's design.
+- **The test side is read once, as a replication**, with its expected inconclusiveness and its SE sealed. This departs from "test decides"; **the operator may overrule**, in which case the test side decides and most rows below will read "inconclusive by design".
+- **Minimal effect.** m = 0.3 × R²(R_rec), on the naturalistic train cross-fit, computed before any history reader is fitted.
+- **Bootstrap.** 95 % percentile pigeonhole bootstrap over people (people appear as listener and speaker in the same conversations), 2,000 resamples, seed 0. Per-person sufficient statistics of the held-out squared errors, so a replicate is a reweighting, not a refit.
+
+## 5. Sealed predictions (register in eval/registry.py as `M.history.<id>.v1` before any history reader is fitted on any side)
+
+**Primary analysis:** naturalistic train cross-fit; target masked V; history set S; Λ-projected history; units with ≥ 60 s elapsed; prompt-disjoint held-out units; unit-exclusion silence by VAD and words; the overlapping baseline.
 
 | Id | Readout | Pass | Null / fail | Otherwise |
 |---|---|---|---|---|
-| **P0** (gate) | R0's held-out R² on the new unit set reproduces D134's 0.0017 within its CI | yes | the pipeline differs from D134; fix and re-seal | – |
-| **H1** | R2 − R0 (V target) | lower bound > 0 | upper bound < 0.0005 (a third of D134's R²) | inconclusive |
-| **H2** | R2 − C1 and R2 − C3, both | lower bounds > 0 | either upper bound < 0.0005 | inconclusive |
-| **H3** | R2 − R1 | lower bound > 0: attention adds beyond traces | upper bound < 0.0005: traces suffice | inconclusive |
-| **H4** | R3 − R0 on return units | lower bound > 0 | – | inconclusive (expected: too few units) |
+| **P0′** (gate) | R_rec's R² over a constant, and R0_core's | lower bound > 0 | the instrument cannot see words; nothing below is scored | – |
+| **G0** (gate) | C0's held-out gain over R_rec, per reader class | interval contains 0 and \|point\| < 1 SE | overfitting bias: refit with stronger shrinkage under a new id | – |
+| **P1** (gate) | planted effects (an S-history Λ_V term at lag 30–120 s; a return term) at 0, m/2, m, 2m, through the full procedure | bias within ±20 % at m; coverage ≥ 90 % at 0 and m; MDE80 written | that reader class is uncalibrated; its H rows are not scored | – |
+| **H0** (report) | R_rec − R0_core; R0_latch − R0_core | – | – | "recent context" and "latch" gains with intervals |
+| **H1** | best of (R1_latch, R1_mean, R2) − R_rec | lower bound > m/2 and point ≥ m | upper bound < m (negligible) | "real but small" if lower bound > 0 and upper bound < m; else inconclusive. A null is reported only where MDE80 ≤ m; otherwise "inconclusive by design" |
+| **H2** (if H1 is not null) | R2 − C1s and R2 − C3 | both lower bounds > 0 | either upper bound < m | inconclusive |
+| **H2p** (report) | R2 − C_prompt; prompt-shared against prompt-disjoint units | – | – | "prompt-identifiable" if more than half of H1's point lies in C_prompt |
+| **H3** (if H1 passes) | R2′ − R1 (the better K5 form) | lower bound > 0 | upper bound < m: traces suffice | inconclusive |
+| **H3o** (report) | R2 − C2 | – | – | order and recency |
+| **H4** (report, train) | (R3 − R_rec) on return units minus (R3 − R_rec) on matched units (an equally close earlier utterance under 3 min back, same elapsed time). Return: cosine ≥ θ in e64 between utterances with ≥ 4 content words, greetings and closings excluded by a fixed lexicon; θ fixed on outcome-blind train counts | – | – | reported with its MDE80; no decision |
+| **OWN** (report) | gains of history sets O and B over R_rec | – | – | the own-words route, beside S |
+| **LRU** (report) | R_lru − R_rec | – | – | the 𝓜 stand-in |
+| **R** (robustness, if H1 or H3 passes) | the point under: the non-overlapping baseline; e64-width history; all units; prompt-shared units; improvised; the rank-normal target; R1_sum in place of the K5 forms | all ≥ m | "pass, not robust", naming which | – |
+| **T** (test, once) | H1–H3 on the 50 test people | – | – | expected inconclusive, SE sealed |
 
-**Author's predicted values:**
-- H1 positive but small (≤ 0.002);
-- H2 mostly carried by phase and tempo (C3 close to R2);
-- H3 null (traces suffice);
-- H4 inconclusive.
+**The cloud session's predicted values** (separate from the thresholds; to be re-sealed as intervals after step A's counts):
+- H0: recent context positive, about the size of R0_core's own R² over R0_D134;
+- H1 over R_rec: in [−0.0002, 0.0006], so "null" or "real but small";
+- H2: what gain there is, carried mostly by prompt and style (C1s, C_prompt);
+- H3: null or inconclusive;
+- OWN > S.
 
-That is, the author expects no case for content-history machinery beyond slow traces.
+That is, the author expects no case for content-history machinery within one interaction beyond the core's latch.
 
 ## 6. What each outcome decides
 
 | Outcome | Meaning | Design consequence |
 |---|---|---|
-| H1 null | History beyond the last utterance adds nothing measurable to a listener's response | The last-utterance readers are not a bottleneck at this grain; no core needs history machinery for the face |
-| H1 passes, H2 fails | History helps only through phase, tempo or smoothing | Slow traces of time and turn structure suffice (with T1's tempo limits in mind) |
-| H2 passes, H3 null | This conversation's content helps, but slow traces capture it | The build core's slow-trace style, extended to content, is enough |
-| H3 passes | Attention over content adds beyond traces | A content-history mechanism has a measured bottleneck here (reading B's condition 1) |
-| H4 passes | Distant return carries information | Aboutness over minutes has a measured basis |
+| P0′, G0 or P1 fails | The instrument cannot see words, is biased, or is uncalibrated | Fix; new id; nothing concluded |
+| H0 positive, H1 null | What carries over is the last few segments | A two- or three-utterance reader extends Λ; no history machinery within an interaction |
+| H1 null, MDE80 ≤ m | No population-decodable gain from his earlier words within one recorded interaction, for a silent listener's masked V, at this grain, for one-layer population readers | The last-utterance readers are not a bottleneck within about 4 min. Longer horizons and LM-scale history encoders are unmeasured |
+| H1 real but small | Measurable, below what changes a design | As null, with the size recorded |
+| H1 passes, H2 fails | History helps through phase, tempo or style | Timing and person structure in K5-compliant form suffice; T1's tempo limits apply |
+| H2p prompt-identifiable | History helps by identifying a recurring prompt | No consequence for open conversation |
+| H2 passes, H3 null | This conversation's content helps, and latch or mean traces of Λ's few numbers capture it | Λ-output latches over earlier utterances (the hurt latch's form, extended to A and T) are enough |
+| Only R1_sum helps | History helps through a rate code | T forbids it (K5); recorded, no design |
+| H3 passes, robust | Content-addressed attention over his earlier words adds beyond traces, recent context and prompt, in naturalistic pairs | A content-history mechanism has a measured bottleneck within about 4 min (reading B's condition 1) |
+| e64-width ≫ Λ-projected | History carries content Λ's numbers discard | The bottleneck is the projection, not the horizon |
+| OWN ≫ S | Her own words predict her state more than his history does | Concerns rule 12's own-words route, not the reading of his words |
+| Baseline-sensitive | The gain depends on the overlapping baseline | Treated as the Finding 3 artefact; no design |
+| Improvised contradicts naturalistic | The scenario drives it | Naturalistic stands |
+| Test inconclusive (expected) or contradicting | – | Recorded; the train decision stands unless the operator overrules |
 
-## 7. Rules and budget
+## 7. What to build, in what order (the runner refuses each stage before the previous one is written)
 
-- **Labels.** Never read (A13). No sentiment or emotion model: e64 (D126) and MiniLM (A17) only.
-- **Outputs.** Aggregate numbers only, printed and committed; no transcript or per-unit rows.
-- **VAD.** Needs the same 23-MB transfer and A13 amendment as the other two specs; one amendment covers all three.
-- **Sealing.** Sealed before any readout; the test side is read once; 41 test people, with the shortfall stated.
-- **Q15.** A measurement of people, not a ranking of cores; no reader is loaded by the engine.
-- **Budget.** Small: ridge and one-layer attention fits on e64; under 2 GB of memory and under 2 h.
+- **(A) Amendment and counts, outcome-blind, on train.**
+  - The A13 amendment and the VAD transfer: one amendment for all three measurement specs, already requested by to-test/face-foretells-words.md step 1 (D95 is the data-use basis; the changes are research/build/spec.md row A13, `ALLOW_FIELDS` in engine/dyads/loader.py and A13's test).
+  - Counts: the runtime segmentation; unit yields by type; VAD crosstalk; prompt-disjoint shares; prompt recurrence within sessions; units after 60 s and after 180 s; units per person; non-speech tokens; return-unit counts at candidate θ; C1s donor availability; all on splits_v3.
+- **(B) Seal** m's definition, θ, the C3 form choice rule, the predictions and the predicted intervals, from the counts.
+- **(C) Gates** P0′, G0, P1 on the train cross-fit.
+- **(D) Train cross-fit readouts** H0–H4, OWN, LRU, R.
+- **(E) Test, once.**
+
+## 8. Rules and budget
+
+- **Labels.** No `emotion_*` field (A13, D70); no sentiment or emotion model; e64 and MiniLM only. Lexicons (greetings, closings, content words) are fixed lists, never a classifier.
+- **Data stays on the Mac.** Per-unit e64, histories and predictions live under ~/affect-models or the ignored research/data/, never in git. The runner prints only aggregates. No transcript text goes to the Claude route. Fitted readers stay local (as D134).
+- **Q15.** A measurement of people, not a ranking of cores. A history reader fitted to listeners' faces is a listener-face predictor, the pattern the brief rejects as a display generator; its result is a precondition for a design class, never a criterion, and no reader is loaded by the engine.
+- **Literature.** The result file states what LM-Listener (Ng 2023: speaker text history up to 480 tokens plus the listener's own motion) and ECHO report about history length, as read or not read. One-layer attention is far weaker than either: a null bounds this reader class only.
+- **Split discipline.** Sealed before any history reader is fitted on any side. The 50 test people are the ones F16, F22 and the other M3 tests read (D139–D143), and round 2 on v3 is already a replication; no choice here depends on those results. The seal states which of them have been scored.
+- **Budget.** Attention per interaction with a causal mask; memory within machine.md's 6 GB. About 15 readers × 5 folds × 5 seeds × tuning trials is hundreds to thousands of fits: the time is restated after a timing run on 20 train interactions.
+
+## 9. Spot-check map (critique §7 → where applied)
+
+| Fix | Applied in |
+|---|---|
+| 1 counts first | §7 (A), §5 predicted values re-sealed after counts |
+| 2 R0_core, R0_D134, R0_latch; §1 corrected | §1 table, §3 baselines |
+| 3 history sets S, O, B | §2, §5 OWN, §6 |
+| 4 R_rec; non-overlapping baseline; causal cut | §2, §3, §5 R, §6 baseline-sensitive |
+| 5 in-window words; segmentation; by type | §2 |
+| 6 R2 query and recency; C2 timestamps; R_bag | §3 |
+| 7 C1s, C1p; C3 both forms; C0 | §3 controls, §5 G0 |
+| 8 C_prompt; prompt-disjoint; naturalistic decides | §2, §3, §5 H2p |
+| 9 horizon; τ {20 s, 1 min, 3 min} + mean; ≥ 60 s | §1, §3, §2 |
+| 10 unit rule; baseline minimum; estimand; P0 replaced | §2, §5 P0′ |
+| 11 target; shape; rank-normal; groups and log-likelihood dropped | §2 |
+| 12 Λ-projected primary; low rank; inner folds; seeds; nested H3; v | §3, §5 H3 |
+| 13 R0+ dropped; R_lru; null bounded | §3, §6, §8 |
+| 14 H4 difference-in-differences, content-word filter | §5 H4 |
+| 15 train cross-fit; m; MDE80; pigeonhole bootstrap; test as replication | §4, §5 P1, T |
+| 16 gates and conditioned predictions; intervals | §5 |
+| 17 K5 forms R1_latch, R1_mean; outcome rows added | §3, §6 |
+| 18 rules additions; build section | §2 (non-speech), §7, §8 |
