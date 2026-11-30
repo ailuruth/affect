@@ -15,6 +15,15 @@ Decisions that are yours (visual identity, data leaving this Mac, new paid servi
 - **(b) Keep D170, live now.** UIKA's Gaussians are driven by the LAM authors' ARKit rig: full blinks and brows, but not UIKA's own expression model.
 - **(c) Both, recommended.** UIKA's own model, plus, for each ARKit movement, only the part UIKA's model cannot reproduce, taken from the published ARKit template. Exact to UIKA wherever UIKA's model reaches, and full blinks and brows. It costs one more set of per-point directions on the graphics chip.
 
+**Measured since** (2026-11-30T21:43:11Z; assets/screens/uika_paths_compare.png shows each path's smile, jaw, brows and blink side by side):
+- **The native renderer runs** UIKA's own animation in the live page, verified against UIKA's test vectors to under 10 µm.
+- **All three paths:** 60 fps, the same delay (about 18 ms typical), Chrome at most 2.3 GB.
+- **How strongly the engine reads its own face at full strength** (smile / jaw / inner brow / blink):
+  - **(a):** 0.15 / 0.57 / 0.23 / 0.16. Barely moves.
+  - **(c):** 0.54 / 0.63 / 0.61 / 0.60. Matches (b) except the jaw.
+  - **(b), D170:** 0.52 / 0.89 / 0.59 / 0.60.
+- **In (c) the mouth opens less than in (b).**
+
 **Default if you don't answer:** the native renderer is built anyway (it is needed for (a) and (c)), with (c) switchable off. D170 stays live until it is measured.
 
 ## Q51. May the Mac run Kyutai's speech-to-text on Seamless train audio, keeping only per-word lag numbers? (relayed from the search session's question E1-a; 2026-11-30T21:07:59Z)

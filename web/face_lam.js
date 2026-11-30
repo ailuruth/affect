@@ -95,10 +95,8 @@ export async function startLamFace(container, arkit) {
   const clampedHead = () => [lim(head[0], HEAD_LIMIT_DEG.pitch), lim(head[1], HEAD_LIMIT_DEG.yaw),
                              lim(head[2], HEAD_LIMIT_DEG.roll)];
 
-  function tick() {
+  function tick() {             // a frame's inputs are taken (the drawn-frame count is kept by the render wrapper)
     curRecv = latestRecv;
-    frameTimes.push(performance.now());
-    if (frameTimes.length > 240) frameTimes.shift();
   }
 
   function applyHead() {
@@ -168,6 +166,8 @@ export async function startLamFace(container, arkit) {
   if (!DEBUG.has("nocopy")) v.render = (...args) => {
     const out = draw(...args);
     const t0 = performance.now();
+    frameTimes.push(t0);         // drawn frames: the FLAME mode's update runs more than once per drawn frame
+    if (frameTimes.length > 240) frameTimes.shift();
     paintBackdrop(g2, copy.width, copy.height);
     g2.drawImage(gl, 0, 0, copy.width, copy.height);
     if (curRecv !== null && curRecv !== loggedRecv) {

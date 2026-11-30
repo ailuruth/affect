@@ -669,3 +669,28 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 4. **At the most extreme pose** (turn −0.4 with chin up), the area under the jaw smears.
 
 **Live default: D170 (her_uika_lam.zip)** until these are fixed and the native path is measured (read-back, delay) against it. avatar.txt reset; her_uika_flame.zip and her_uika_flame_c.zip stay installed.
+
+## Native path measured: (a), (c) and D170 side by side (2026-11-30T21:43:11Z)
+
+**Corrections to the previous entry:**
+- **The "hair patch" was not a defect.** The FLAME mode's neutral frame matches D170's: mean difference 1.4 of 255 in that region, over 8 repeated renders and in the face check's own frame. The greyish strands are the hair's own texture, present in D170 too. Shrinking to the 300-pixel sheet made them look like a patch.
+- **The WebGL errors are older than the patch.** The released renderer gives the same "too many errors" and 256 readback warnings in ARKit mode on D170, so they are the renderer's own and the same for every avatar. Not yet traced.
+- **Frame counter fixed.** It now counts drawn frames in both modes (web/face_lam.js).
+- **Loop check numbers re-measured.** tools/render_loop_check.py runs its own server, which reads the avatar at import. The numbers below were re-measured with AFFECT_AVATAR set in its own environment.
+
+| | (a) UIKA only | (c) UIKA + template residual | D170 (LAM rig on UIKA's Gaussians) |
+|---|---|---|---|
+| frame rate (drawn) | 60 | 60 | 60 |
+| engine → drawn, p50 / p95 / p99 ms | 18.0 / 25.8 / 28.3 | 18.3 / 26.1 / 27.8 | 17.4 / 26.1 / 27.7 |
+| Chrome process tree, peak | 1.89 GB | 1.93 GB | 2.33 GB |
+| read-back at 1.0: smile / jaw / inner brow / blink | 0.15 / 0.57 / 0.23 / 0.16 | 0.54 / 0.63 / 0.61 / 0.60 | 0.52 / 0.89 / 0.59 / 0.60 |
+| read-back at 1.0: brow down / pucker | 0.21 / 0.61 | 0.37 / 0.97 | 0.39 / 0.96 |
+| closed loop: LP 0.8 / JO 0.8 read | 0.13 / 0.48 | 0.51 / 0.59 | 0.49 / 0.78 |
+
+**Reading** (assets/screens/uika_paths_compare.png):
+- **(a)** is what UIKA's model can do on its own at FLAME's usual range: no visible blink, faint brows, little mouth opening.
+- **(c)** equals D170 on smile, brows, blink and pucker, through UIKA's own model.
+- **The jaw opens less in (c):** 0.63 against 0.89 read-back, and the mouth stays nearly closed at 0.4. Two known contributors:
+  - in ARKit mode the renderer applies the LAM authors' per-avatar motion config (jaw ×1.2, mouth targets ×1.3); the FLAME mode applies none;
+  - UIKA's jaw opening is a rotation of the jaw joint (20.6° per unit) with UIKA's own skinning weights, where LAM's is a sculpted shape.
+- **Live default stays D170** until Q52 is answered. The numbers are added to Q52.

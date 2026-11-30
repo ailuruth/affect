@@ -22,6 +22,7 @@ from websockets.asyncio.client import connect
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE = "http://127.0.0.1:8764/"
+REPEAT = False          # --repeat: keep every render (time-dependence checks)
 
 
 async def main(out: Path, yaws: list, pitch: float) -> int:
@@ -69,7 +70,7 @@ async def main(out: Path, yaws: list, pitch: float) -> int:
                 await asyncio.sleep(0.6)
                 shot = await call("Page.captureScreenshot", format="png",
                                   clip={"x": box[0], "y": box[1], "width": box[2], "height": box[3], "scale": 1})
-                (out / f"yaw{y:+.0f}_pitch{pitch:+.0f}.png").write_bytes(base64.b64decode(shot["result"]["data"]))
+                (out / f"yaw{y:+.0f}_pitch{pitch:+.0f}_{len(list(out.glob('*.png'))):02d}.png" if REPEAT else out / f"yaw{y:+.0f}_pitch{pitch:+.0f}.png").write_bytes(base64.b64decode(shot["result"]["data"]))
             print(json.dumps({"rendered": len(yaws), "out": str(out)}))
     finally:
         pr.terminate()
@@ -86,5 +87,7 @@ if __name__ == "__main__":
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--yaw", type=float, nargs="+", required=True, help="degrees, page convention (+ = to the viewer's right)")
     a.add_argument("--pitch", type=float, default=0.0)
+    a.add_argument("--repeat", action="store_true", help="number the files instead of overwriting (repeated poses)")
     x = a.parse_args()
+    REPEAT = x.repeat
     raise SystemExit(asyncio.run(main(x.out, x.yaw, x.pitch)))
