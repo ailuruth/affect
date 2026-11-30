@@ -191,3 +191,48 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
 ## Reply timing and the partner (for M3's latency readout, 2026-11-30)
 
 - [Dyadosyncrasy in turn-taking (Cavalcanti & Skantze 2025) and fast responses signal connection (Templeton et al. 2022)](notes/turn-timing-dyad-effects-2022-2025.md) — Fisher's pair-conversation term carries 0.415 of TFO variance, but one call per dyad confounds it with the telephone channel and within-call entrainment; Templeton's round-robin shows partner reply speed drives felt connection, with no SRM decomposition. M3's cross-interaction, directed readouts are not redundant; per-partner timing may be conditioned on, never optimised for connection.
+
+## Reading round 5: full-duplex models and conditioning a frozen model from outside (for the MiniCPM-o coupling, 2026-11-30)
+
+**The interaction layer and its peers**
+- [MiniCPM-o 4.5 report](notes/minicpm-o-4-5-2026-report.md) and [its code and cards](notes/minicpm-o-4-5-code-and-cards.md). `is_listen` is the LM head's `<|listen|>`/`<|speak|>` choice at the last audio position of each 1-s unit (64 visual + 10 audio tokens).
+  - Hooks: a per-layer residual vector (`llama_set_adapter_cvec`), soft tokens, logits, and the TTS input `emb_text + L2norm(projector_semantic(h))`.
+  - The developers say M1/M2/M3 cannot run real-time duplex.
+- [CosyVoice 2](notes/cosyvoice2-2024.md): style control by labels and text only; CAM++ speaker embedding is the only continuous vector.
+- [Moshi](notes/defossez-2024-moshi.md): fully learned timing; temperature moves overlap and gaps; an unused per-step "sum" conditioning path; not on M1.
+- [PersonaPlex](notes/personaplex-2026.md): a role and voice prompt forced once per session; data alone shifts its Full-Duplex-Bench timing.
+- [BayLing-Duplex](notes/bayling-duplex-2026.md) and [DuplexOmni](notes/duplexomni-2026.md): timing from data and state tokens; no external modulation.
+- [Full-duplex survey](notes/full-duplex-survey-2026.md): decision layers L0–L3. L3 (a shared latent decides) is empty. Emotion, face and personalisation are not on its open-problem list.
+- [Thinking Machines' interaction models](notes/thinking-machines-interaction-models.md): **the post itself was not read** (host blocked at the time; now allowed).
+
+**Benchmarks (protocols to run as published)**
+- [Full-Duplex-Bench v1–v3](notes/full-duplex-bench.md): TOR, backchannel frequency and JSD, latency; v1.5 overlap handling. MiniCPM-o 4.5 on v1: pause TOR 0.27/0.46, backchannel JSD 0.90, smooth-turn latency 1.22 s, interruption latency 1.41 s.
+- [FD-Bench (Peng et al. 2025)](notes/fd-bench.md): interruption success and delays; no MiniCPM-o numbers.
+- [Duplex-MPE](notes/duplex-mpe.md): multi-party; MiniCPM-o best of eight; it still fails 722 of 1,661 answering windows.
+- [MultiTalk](notes/multitalk.md): most likely 2609.36903 (content only; trained with emotion labels). MeiGen's "Let Them Talk" is offline speaker lip-sync.
+
+**Conditioning a frozen model from outside**
+- [Activation steering](notes/activation-steering-2023-2024.md) (ActAdd, CAA, RepE, CAST); [ReFT](notes/reft-2024.md); [prefix tuning and LLaMA-Adapter](notes/prefix-and-llama-adapter.md); [LoRA and hypernetwork LoRA](notes/lora-and-hyperlora.md); [gated cross-attention and ControlNet](notes/gated-cross-attention-and-controlnet.md); [FiLM](notes/film-2017.md).
+- [Side and ladder tuning](notes/side-and-ladder-tuning.md); [SSM side networks](notes/ssm-side-networks.md): MoMa's multiplicative, identity-preserving write beats plain addition in a frozen ViT.
+- [RMT and PPLM](notes/rmt-and-pplm.md); [VAP turn-taking](notes/vap-turn-taking.md): Prompt-Guided VAP; FiLM listener-style VAP fails to generalise to new listeners; backchannel rate varies twice as much across people as turn-onset rate.
+
+**Reader's synthesis.**
+- **No published system couples a time-varying learned state into a duplex model's timing or expression.**
+- **Already taken** (a new mechanism must differ from all of these):
+  - additive directions with any scalar;
+  - subspace overwrite;
+  - extra key/value memory;
+  - gated cross-attention to outside tokens;
+  - low-rank and hypernetwork weight deltas, including mixtures by the condition;
+  - trainable copies with zero-init links;
+  - feature-wise modulation (FiLM; MoMa's multiplicative SSM write);
+  - zero-init gating as the safety device.
+- **Open:**
+  - a state with its own dynamics changing the **attention operator itself** (its geometry, kernel or temperature);
+  - **structural guarantees** on sign, ceiling and attractors. Every existing gate is a learned constant or a hand-set dose;
+  - a continuous state in `is_listen`.
+- **Hard facts the design must meet:**
+  - decisions come at a 1-s grain, so sub-second timing and the face come from the engine's 30-Hz loop;
+  - adding tokens grows the KV cache, so writing into the residual or the attention is preferred;
+  - per-frame generated adapters cannot be merged and add latency at batch size 1;
+  - M1 real-time feasibility is in doubt.
