@@ -195,12 +195,15 @@ def write_ply(props: list, a: np.ndarray) -> bytes:
 
 
 # ------------------------------------------------------------------------------------------------ topology mode
-def convert_topology(template_zip: Path, avatar_npz: Path, out_zip: Path, name: str) -> dict:
+def convert_topology(template_zip: Path, avatar_npz: Path, out_zip: Path, name: str, targets=None,
+                     extra_files=None) -> dict:
     """A UIKA avatar exported with its surface binding (avatar.npz: xyz, offset, rotation, scaling, opacity, shs,
     pix_to_v_idx [N, 3] base-FLAME vertex indices, pix_bary [N, 3]). The template skin.glb's first 5,023 vertices are
     FLAME's own vertices in FLAME's order (the identity map; checked by geometry, residual reported), so each
     Gaussian takes the rig exactly at its own triangle and barycentric point: no closest-point search, and no
-    eyelid or lip ambiguity. The canonical frames differ by a translation, fitted by least squares and reported."""
+    eyelid or lip ambiguity. The canonical frames differ by a translation, fitted by least squares and reported.
+    targets: optional callable (stats -> [(name, [N, 3] delta)]) replacing the template's morph targets (the native
+    UIKA path, tools/face/uika_to_flame_zip.py); extra_files: optional {file name: bytes} added to the zip."""
     d = np.load(avatar_npz, allow_pickle=False)
     with zipfile.ZipFile(template_zip) as z:
         names = [n for n in z.namelist() if not n.startswith("__MACOSX/")]
@@ -231,6 +234,11 @@ def convert_topology(template_zip: Path, avatar_npz: Path, out_zip: Path, name: 
     j2, w2 = mix_skin(Jt, Wt, F1, np.arange(n), bary)
     deltas = [(bary[:, :, None] * tt[tri]).sum(1) for tt in T]
     jj = json.loads(json.dumps(j))
+    if targets is not None:
+        named = targets(stats)
+        deltas = [dd for _, dd in named]
+        jj["meshes"][0].setdefault("extras", {})["targetNames"] = [nm for nm, _ in named]
+        jj["meshes"][0].pop("weights", None)
     b = Builder(jj, bytearray(binary))
     idx = np.repeat(np.arange(n, dtype=np.uint32), 3)
     new = {"attributes": {"POSITION": b.accessor(q.astype(np.float32), 5126, "VEC3", 34962, minmax=True),
@@ -257,6 +265,8 @@ def convert_topology(template_zip: Path, avatar_npz: Path, out_zip: Path, name: 
         z.writestr(f"{name}/offset.ply", write_ply(props, a))
         z.writestr(f"{name}/animation.glb", anim)
         z.writestr(f"{name}/vertex_order.json", json.dumps(list(range(n))))
+        for fn, data in (extra_files(stats) if callable(extra_files) else (extra_files or {})).items():
+            z.writestr(f"{name}/{fn}", data)
     stats["zip_mb"] = round(out_zip.stat().st_size / 1e6, 2)
     return stats
 

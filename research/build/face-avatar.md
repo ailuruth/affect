@@ -629,3 +629,23 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 - **Verification:** the JS joint matrices, plus the shader's sum written out in JS on the same textures, against testvectors.npz for 4,096 Gaussians, using a 100-target export of just those Gaussians (it fits the texture).
 
 **Next tick:** the exporter (tools/face/uika_to_flame_zip.py) and the patch.
+
+## The native path: exporter, renderer patch, joint port verified (2026-11-30T21:29:19Z)
+
+**tools/face/patch_lam_renderer.py:** a patched copy of the released renderer (released sha 7eb00f12…, patched 425b86e1…). Three exact replacements, each required to match once:
+- the FLAME mode chosen by the caller;
+- the joint-weight texture sized to N;
+- the blendshape texture sized to N × (targets + 1).
+
+**tools/face/uika_to_flame_zip.py:** exports the avatar in the renderer's FLAME-mode format, plus a drive sidecar for the page.
+- **Blendshapes:** 51 ARKit-composed ones per Gaussian:
+  - path (a): D_k = expr_dirs · M[k];
+  - path (c), --residual: the template target, minus its linearised jaw and eye part.
+- **The prior, by the stated rule:** the smallest ridge keeping every expression coefficient within ±3 SD. Found by bisection: ridge 3.35e-3, fit residual median 0.73.
+- **Outputs:** her_uika_flame.zip (98.6 MB) and her_uika_flame_c.zip (100 MB), each with a .drive.json, under assets/uika_her/, outside git. Peak memory to build: 1.4 GB.
+
+**web/uika_joints.js:** the page's port of UIKA's joint transforms. tests/test_uika_joints.py checks it through node:
+- **Against the Python reference:** random poses, ≤ 1e-6.
+- **The full chain against UIKA's own test vectors:** the port's joint matrices, plus the renderer's FLAME-mode sum (shader formula, including its smallest-weight drop), give **< 10 µm** on 3 frames × 4,096 Gaussians.
+
+**Next:** the page's FLAME mode (server routes for the patched renderer and the drive sidecar, sidecar install), then fps, delay, memory, read-back and screenshots, for (a) and (c) against D170.
