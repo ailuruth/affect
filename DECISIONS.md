@@ -1111,3 +1111,13 @@ To change: the operator; then SPLITS in engine/dyads/loader.py.
 - θ_end stays at its default 0.5 until its val fit (§1.5.6), which needs the measured pipeline latency of §1.8.
 
 To change: SIL_MIN, FIRST, STEP, HORIZON, MAX_SAMPLES and the syntactic-completion definition in engine/dyads/fit_turns.py.
+
+## D146. A label-lint allowlist entry for a measurement's closing phrases; the lint had failed on main (recorded 2026-11-30T09:57:27Z)
+- **What happened:** `tools/mechanism_wt0_h4.py` (commit 1e6a7e3) holds the mechanism search's fixed GREET_CLOSE list (wt0-lists.md §2). It includes the closing phrase "take care", whose second word is in the label lint's stem table.
+  - I committed it without running the lint, so main failed `make ci`'s lint step from 1e6a7e3 until this fix.
+- **Fix:** `GREET_CLOSE` in tools/mechanism_wt0_h4.py is added to the lint's reviewed, path-scoped constant allowlist (`ALLOW_CONSTANTS` in tools/lint_labels.py), as `DENY_FIELDS` is.
+  - The phrase only excludes utterances from an offline count. It is not an affect label and never reaches the engine.
+  - I did not respell the word or move the list out of the scanned trees: that would only hide it from the lint.
+- **Lesson:** every commit runs the lint first, as the earlier ticks' commits did.
+
+To change: remove the entry from ALLOW_CONSTANTS (and drop the phrase from the count, which would then differ from the spec's list).

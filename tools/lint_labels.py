@@ -10,7 +10,7 @@ PascalCase at each lower-to-upper change, acronym ends and letter-digit boundari
 fullmatched against the stem table in tests/lint_stems.py.
 
 Allowlist (by path, reviewed): engine/omega/instruction.txt; the fork-line constants in engine/omega/lines.py;
-DENY_FIELDS in engine/dyads/loader.py; tests/lint_stems.py. Documentation .md files outside the scanned trees are
+DENY_FIELDS in engine/dyads/loader.py; GREET_CLOSE in tools/mechanism_wt0_h4.py (D146); tests/lint_stems.py. Documentation .md files outside the scanned trees are
 not scanned at all. Usage: python tools/lint_labels.py [root]  (exit 1 on any hit).
 """
 from __future__ import annotations
@@ -27,7 +27,10 @@ SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", ".venv", "node_modules"}
 BINARY_SUFFIXES = {".npy", ".npz", ".pyc", ".png", ".jpg", ".wasm", ".task", ".bin", ".onnx"}
 ALLOW_FILES = {"engine/omega/instruction.txt", "tests/lint_stems.py"}
 ALLOW_CONSTANTS = {"engine/omega/lines.py": {"LINE_WHAT_HE_SAID", "LINE_HOW_HE_SEEMS", "LINE_REMINDS"},
-                   "engine/dyads/loader.py": {"DENY_FIELDS"}}
+                   "engine/dyads/loader.py": {"DENY_FIELDS"},
+                   # the mechanism search's fixed greeting/closing phrases ("take ..."), used only to exclude
+                   # utterances from a count; an offline measurement tool, never the engine (D146)
+                   "tools/mechanism_wt0_h4.py": {"GREET_CLOSE"}}
 
 _CAMEL = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
 

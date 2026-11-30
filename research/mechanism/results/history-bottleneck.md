@@ -103,3 +103,40 @@ Run by tools/mechanism_wt0_h4.py on 17,994 splits_v3 train files. 546 s, 1.0 GB.
 
 - **Units:** 11,378 history units, of which 4,349 (38 %) are eligible.
 - **For the seal:** returns are rare. Only θ ≈ 0.5 leaves a few hundred train units with matches, so H4's MDE80 will be large at any θ. "His earlier words return" within one interaction is uncommon in this dataset, with turns ≥ 3 min apart.
+
+## WT0 redone with the spec's unit (2026-11-30T10:06:39Z; wt0-lists.md §6; outcome-blind, splits_v3 train, aggregates only)
+
+Run by tools/mechanism_wt0_hist2.py on 18,415 splits_v3 train files. 524 s, 1.0 GB. The two counts above used his turn ends, which is only the pre-silence type; they are superseded by this.
+
+**Unit:** the end of each of his transcript segments (every JSONL line), such that:
+- the listener is not speaking at the end;
+- there is no listener WT speech on [end, end + 5.0 s + g_on);
+- there is no listener speech within g_off before the end;
+- at least 2 s of listening-only frames lie in [start − 5 s, start). Listening-only means clear of her WT intervals widened by g_on before and g_off after.
+
+**Type,** by the next timed word after the end: his within the 1-s turn gap (continuation), hers (turn-taking), otherwise pre-silence.
+
+| Units | Naturalistic | Improvised |
+|---|---|---|
+| all | 47,297 | 43,857 |
+| — continuation | 31,796 | 31,751 |
+| — pre-silence | 14,242 | 11,457 |
+| — turn-taking | 1,259 | 649 |
+| **≥ 60 s elapsed (primary)** | **32,285** | 33,442 |
+| — continuation | 21,403 | 24,114 |
+| — pre-silence | 10,015 | 8,857 |
+| — turn-taking | 867 | 471 |
+| eligible for H4 (≥ 4 content words, not GREET_CLOSE) | 23,534 | 20,223 |
+
+**Before sealing, as §6 asks:** the primary set has **32,285 naturalistic train units, under the ~40,000** at which P1's MDE80 is expected to stay ≤ m. The spec's inconclusive-by-design branch is therefore likely to apply. The v3 transfer is about 60 % through its train side here, so the final count will be higher. It is recounted once the transfer is complete.
+
+**H4 on these units** (e64 from the splits_v2 projection; both strata pooled; overlap = the closest far pair's content-word sets share ≥ 2 words):
+
+| θ | return units | with a match | overlap ≥ 2 | overlap share |
+|---|---|---|---|---|
+| 0.5 | 1,519 | 1,129 | 360 | 0.237 |
+| 0.6 | 541 | 314 | 187 | 0.346 |
+| 0.7 | 120 | 40 | 62 | **0.517** |
+| 0.8 | 11 | 1 | 7 | 0.636 |
+
+By §6's rule (the smallest θ at which at least half the pairs overlap by ≥ 2 content words), **θ = 0.7**. That leaves 120 return units on this partial train side, 40 with a match, so H4 will be reported with a large MDE80.
