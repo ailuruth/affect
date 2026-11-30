@@ -1002,3 +1002,20 @@ To change: the s_lex mapping in `KneserNey.s_lex` (engine/dyads/fit_text.py); th
 - **Lost:** about 4.5 hours of transfer time. No data was lost and nothing was half-written: outputs are renamed into place only when complete.
 
 To change: SOCKET_TIMEOUT_S, RETRY_WAITS_S in engine/dyads/transfer.py.
+
+## D138. The M3 fits go into the engine only when complete; full-train refits; the M3 data check (recorded 2026-11-30T07:52:18Z)
+- **The train side is complete:** 20,270 files, which is the 20,356 planned minus the 86 empty releases (D118). The refits on all of it run in order: `fit_text` → `fit_lambda` → `fit_qhat` → `fit_signs`.
+  - **Text:** 871,310 utterances, 64-d projection 58.7 %, 28,961 words.
+  - **Λ:** 672,994 utterances, 696 listeners, held-aside R² 0.0018 / 0.0016 / 0.0017, peak 4.0 GB.
+  - q̂ and the signs follow.
+- **New `engine/learn/fitted.py` `install(L)`** fills a `Learned` from ~/affect-models/fitted/:
+  - the encoder (new `MiniLMEncoder`: MiniLM + the frozen projection, in place of the hashed placeholder);
+  - Λ's weights;
+  - q̂'s knots, coefficients and directions (input order checked against `qhat_form`);
+  - surprisal (`Surprisal` now holds the words model; the body passes his normalised words).
+- **Refusal:** a fit is installed only when it records that it saw at least the planned train files minus the 86 empty ones; otherwise `PartialFit`.
+  - `fit_text` now records this too. It is rerun once to add the record; on the same texts it gives the same result.
+- **New `eval/m3_data_check.py`** (spec §3.1) counts the test people on this Mac and their valid hours into research/build/m3-data-check.md.
+  - splits_v2 plans only 41 test people, so the spec's "≥ 50 people with ≥ 2 h" cannot be met. The check states the shortfall, and F22 uses all test people with ≥ 1 h, as the spec fixes.
+
+To change: EMPTY_RELEASED in engine/learn/fitted.py; the topic-slot rule in `MiniLMEncoder.topic` (a stand-in until the population reader's topics).

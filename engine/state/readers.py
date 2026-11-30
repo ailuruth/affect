@@ -51,6 +51,31 @@ def _word_code(w: str) -> np.ndarray:
     return np.random.default_rng(seed).standard_normal(E_DIM)
 
 
+class MiniLMEncoder:
+    """The utterance encoder of spec §1.2.6: MiniLM (384-d, unit norm) through the frozen 64-d projection fitted at
+    M3 (engine/boundary/embed.py). Zeros for no words. Topic slot: as the placeholder's rule, the largest
+    coordinate among the first 16 (here the leading principal components) until the population reader's topics."""
+    trained = True
+
+    def __init__(self, model=None):
+        from engine.boundary import embed as EMB
+        self._emb = EMB
+        self.model = model if model is not None else EMB.load()
+
+    def encode(self, words):
+        words = [words] if isinstance(words, str) else list(words)
+        tg = text_tags(words)
+        text = " ".join(str(w) for w in words).strip()
+        if not text:
+            return _carry(np.zeros(E_DIM), tg)
+        v = np.asarray(self._emb.project(self._emb.embed(self.model, [text]))[0], dtype=np.float64)
+        return _carry(v, tg)
+
+    def topic(self, words) -> int:
+        v = np.asarray(self.encode(words))
+        return int(np.argmax(np.abs(v[:TOPIC_DIM]))) if np.any(v) else 0
+
+
 class Encoder:
     """Placeholder utterance encoder -> e[64] (hashed bag of words, unit norm; zeros for no words)."""
     trained = False
@@ -132,11 +157,18 @@ class WordToV(_Linear):
 
 
 class Surprisal:
-    """Lexical surprisal s_lex in [0, 1] under the frozen population words model (M3). Untrained: 0."""
+    """Lexical surprisal s_lex in [0, 1] of his words under the frozen population words model (M3; the quantile of
+    the utterance's mean surprisal among train utterances, D136). Untrained: 0. `e` carries the provenance."""
     trained = False
 
-    def __call__(self, e):
-        return e[0] * 0.0
+    def __init__(self, model=None):
+        self.model = model
+        self.trained = model is not None
+
+    def __call__(self, e, text: str = ""):
+        if self.model is None or not str(text).strip():
+            return e[0] * 0.0
+        return e[0] * 0.0 + self.model.s_lex(str(text))
 
 
 class Progress:

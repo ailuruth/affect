@@ -172,11 +172,14 @@ def main(argv=None) -> int:
     model = EMB.load()
     proj = fit_projection(texts, model)
     EMB.PROJECTION.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(EMB.PROJECTION, mean=proj["mean"], W=proj["W"])
     kn = KneserNey(texts)
     # s_lex's scale: quantiles of the train utterances' mean surprisal (1,001 points)
     ms = np.array([kn.mean_surprisal(t) for t in texts])
-    np.savez(WORDS_MODEL, **kn.arrays(), s_lex_quantiles=np.percentile(ms, np.linspace(0, 100, 1001)))
+    from engine.dyads.fit_lambda import train_paths
+    paths, planned = train_paths()
+    np.savez(WORDS_MODEL, **kn.arrays(), s_lex_quantiles=np.percentile(ms, np.linspace(0, 100, 1001)),
+             train_files=len(paths), train_planned=planned)
+    np.savez(EMB.PROJECTION, mean=proj["mean"], W=proj["W"], train_files=len(paths), train_planned=planned)
     held = texts[-2000:]
     ppl = 2 ** np.mean([x for s in held for x in kn.surprisal(s.split())])
     print(json.dumps({"utterances": len(texts), "pca_explained_64": round(proj["explained"], 3), "vocab": kn.V,

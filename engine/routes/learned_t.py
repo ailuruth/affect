@@ -222,7 +222,7 @@ def randomise_for_trace(L: Learned, seed: int = 0, scale: float = 0.05) -> Learn
     L.pop.W1 = scale * r.standard_normal(L.pop.W1.shape)
     L.pop.W2 = scale * r.standard_normal(L.pop.W2.shape)
     L.pop.b2 = np.full(3, 0.3)
-    L.surprisal = lambda e: np.abs(e[0]) * 0.0 + 0.5 + 0.0 * e[1]
+    L.surprisal = lambda e, text="": np.abs(e[0]) * 0.0 + 0.5 + 0.0 * e[1]
     L.progress = lambda e: np.abs(e[1]) + 0.05
     for gm in (L.gates.g, L.gates.g_o, L.qhat):
         gm.beta = scale * r.standard_normal(gm.beta.shape)

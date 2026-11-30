@@ -226,7 +226,7 @@ class Body(TypedState):
         self.reader_his = r
         self.e_his_prev, self.e_his_last = self.e_his_last, e
         self.lam_his_prev, self.lam_his_last = self.lam_his_last, L.lam(e)
-        s_lex = L.surprisal(e)
+        s_lex = L.surprisal(e, u.text_norm)
         self.surprisal_last = s_lex
         self._set("A_L", "A", "lexical_rise", np.maximum(self.A_L, AL_GAIN * s_lex ** 2))
         self._set("h_word", "V", "h_word_latch", np.maximum(self.h_word, L.word_v(e, tc)))
