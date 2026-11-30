@@ -173,6 +173,47 @@ document.getElementById("selftest").onclick = async () => {
   window.__neutralPng = avatar.toDataURL("image/png");
 };
 
+// Own-face read-back (D164): each target set at several strengths (paint paused), read by the tracker on the canvas the
+// own-face loop reads; returns the mean read of the same targets, and yaw / pitch from the tracker's transform.
+window.__readback = async (targets, levels = [0.25, 0.5, 0.75, 1.0], heads = []) => {
+  window.__paintPaused = true;
+  await Promise.all([his.ready, own.ready]);
+  const one = () => new Promise((ok) => {
+    const prev = his.onmessage;
+    his.onmessage = (ev) => { his.onmessage = prev; prev(ev); ok(ev.data); };
+    track(his, "his", avatar, performance.now(), "readback", performance.now());
+  });
+  const rows = [];
+  for (const names of targets) {
+    for (const lv of levels) {
+      const bs = new Array(52).fill(0);
+      for (const n of names) bs[ARKIT.indexOf(n)] = lv;
+      show(bs);
+      await new Promise((ok) => setTimeout(ok, 200));
+      const reads = [];
+      for (let i = 0; i < 5; i++) reads.push(await one());
+      const m = names.reduce((s, n) => s + reads.reduce((a, r) => a + r.bs[ARKIT.indexOf(n)], 0) / reads.length, 0)
+        / names.length;
+      rows.push({ target: names.join("+"), level: lv, read: +m.toFixed(3), found: reads.filter((r) => r.present).length });
+    }
+  }
+  const poses = [];
+  for (const h of heads) {
+    show(new Array(52).fill(0), h);
+    await new Promise((ok) => setTimeout(ok, 200));
+    const r = await one();
+    let yaw = null, pitch = null;
+    if (r.M) {          // column-major 4x4: rotation part; yaw about y, pitch about x (radians)
+      const M = r.M;
+      yaw = Math.atan2(M[8], M[10]); pitch = Math.asin(-Math.max(-1, Math.min(1, M[9])));
+    }
+    poses.push({ cmd: h, yaw: yaw === null ? null : +yaw.toFixed(3), pitch: pitch === null ? null : +pitch.toFixed(3) });
+  }
+  show(new Array(52).fill(0));
+  window.__paintPaused = false;
+  return { rows, poses };
+};
+
 document.getElementById("mic").onclick = async () => {
   const audioWs = new WebSocket(`ws://127.0.0.1:${location.port}/audio`);
   audioWs.binaryType = "arraybuffer";

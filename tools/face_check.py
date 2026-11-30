@@ -23,6 +23,10 @@ from websockets.asyncio.client import connect
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE = "http://127.0.0.1:8764/"
 SCREENS = Path(__file__).resolve().parents[1] / "assets" / "screens"
+READBACK = [["mouthSmileLeft", "mouthSmileRight"], ["jawOpen"], ["browInnerUp"], ["eyeBlinkLeft", "eyeBlinkRight"],
+            ["mouthFrownLeft", "mouthFrownRight"], ["browDownLeft", "browDownRight"], ["mouthPucker"],
+            ["eyeWideLeft", "eyeWideRight"], ["cheekSquintLeft", "cheekSquintRight"]]
+HEADS = [[0, 0, 0], [0, 0.2, 0], [0, -0.2, 0], [0, 0.4, 0], [0.2, 0, 0], [-0.2, 0, 0]]
 POSES = [("neutral", {}, [0, 0, 0]),
          ("smile", {"mouthSmileLeft": 1, "mouthSmileRight": 1, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5}, [0, 0, 0]),
          ("jaw_open", {"jawOpen": 1}, [0, 0, 0]),
@@ -102,6 +106,12 @@ async def main(headed: bool, seconds: float) -> int:
                 q = SCREENS / f"pose_{name}.png"
                 q.write_bytes(base64.b64decode(shot["result"]["data"]))
             print("poses:", [n for n, _, _ in POSES])
+            print("debug:", await js("JSON.stringify(window.__lam.debug())"))
+            rb = await js("window.__readback(" + json.dumps(READBACK) + ", [0.25, 0.5, 0.75, 1.0], "
+                          + json.dumps(HEADS) + ").then((r) => JSON.stringify(r))")
+            out = SCREENS.parent / "readback.json"          # assets/ (never in git): the numbers go to the report
+            out.write_text(rb or "null")
+            print("readback:", rb)
     finally:
         pr.terminate()
         try:

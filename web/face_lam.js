@@ -12,6 +12,23 @@ import { GaussianSplatRenderer } from "/vendor/lam/renderer.mjs";
 
 export const HEAD_SPLIT = { neckLower: 0.2, neckUpper: 0.3, head: 0.5 };
 
+// Framing (presentation, not behaviour): the camera looks at the head bone from FRAME_DIST in front, so the head and
+// some hair fill the view; the avatar's own camera puts the whole bust in a corner of the frame.
+export const FRAME_DIST = 0.55;    // in the avatar's units (FLAME scale: metres)
+
+function frame(renderer) {
+  const v = renderer.viewer;
+  const skin = v && v.skinModel;
+  const head = skin && skin.skeleton && skin.skeleton.getBoneByName("head");
+  if (!head || !v.camera) return;
+  head.updateMatrixWorld(true);
+  const p = new head.position.constructor();
+  head.getWorldPosition(p);
+  v.camera.position.set(p.x, p.y + 0.02, p.z + FRAME_DIST);
+  v.camera.lookAt(p.x, p.y + 0.02, p.z);
+  if (v.controls) { v.controls.target.set(p.x, p.y + 0.02, p.z); v.controls.enabled = false; }
+}
+
 export async function startLamFace(container, arkit) {
   let weights = {};
   let head = [0, 0, 0];
@@ -19,13 +36,15 @@ export async function startLamFace(container, arkit) {
   let Q = null;               // three's Quaternion, taken from a bone (the renderer bundles three.js)
   let V = null;
   const frameTimes = [];
+  let lastError = null;
+  let R = null;               // the renderer, once getInstance has returned
 
   function setBones(renderer) {
-    const root = renderer.viewer && renderer.viewer.avatarMesh;
-    if (!root) return;
+    const skin = renderer.viewer && renderer.viewer.skinModel;        // the SkinnedMesh; its bones are not its children
+    if (!skin || !skin.skeleton) return;
     bones = [];
     for (const [name, w] of Object.entries(HEAD_SPLIT)) {
-      const b = root.getObjectByName(name);
+      const b = skin.skeleton.getBoneByName(name);
       if (b) bones.push({ bone: b, rest: b.quaternion.clone(), w });
     }
     if (bones.length) { Q = bones[0].bone.quaternion.constructor; V = bones[0].bone.position.constructor; }
@@ -52,8 +71,10 @@ export async function startLamFace(container, arkit) {
 
   const renderer = await GaussianSplatRenderer.getInstance(container, "/vendor/avatar.zip", {
     getExpressionData: () => {
-      if (!bones) setBones(renderer || GaussianSplatRenderer.instance);
-      applyHead();
+      try {
+        if (R && (!bones || !bones.length)) setBones(R);
+        applyHead();
+      } catch (e) { lastError = String(e); }
       const t = performance.now();
       frameTimes.push(t);
       if (frameTimes.length > 240) frameTimes.shift();
@@ -62,6 +83,8 @@ export async function startLamFace(container, arkit) {
     backgroundColor: "0x1a1714",
     alpha: 1,
   });
+  R = renderer;
+  frame(renderer);
   const gl = GaussianSplatRenderer._canvas;
   const copy = document.createElement("canvas");
   copy.width = gl.width; copy.height = gl.height;
@@ -88,6 +111,10 @@ export async function startLamFace(container, arkit) {
       for (let i = 0; i < arkit.length; i++) o[arkit[i]] = bs[i] || 0;
       weights = o;
       head = h || [0, 0, 0];
+    },
+    debug() {
+      return { bones: bones ? bones.map((b) => b.bone.name) : null, error: lastError,
+               headQuat: bones && bones.length ? bones[bones.length - 1].bone.quaternion.toArray() : null };
     },
     fps() {
       if (frameTimes.length < 2) return 0;

@@ -84,3 +84,14 @@ def test_render_hub_pushes_frames_to_connected_pages():
                 hub.push({"t_display": 1.0, "bs": [0.0] * 52, "head": [0, 0, 0]})
                 return json.loads(await asyncio.wait_for(ws.recv(), 2))
     assert asyncio.run(run())["t_display"] == 1.0
+
+
+def test_face_head_split_matches_innate():
+    """web/face_lam.js's HEAD_SPLIT is the innate constant face_head_split (D164): the page cannot drift from the lock."""
+    import re
+    from pathlib import Path
+    from engine.config.innate import ENTRIES
+    js = (Path(__file__).resolve().parents[1] / "web" / "face_lam.js").read_text()
+    m = re.search(r"HEAD_SPLIT = \{([^}]*)\}", js)
+    got = {k: float(v) for k, v in re.findall(r"(\w+):\s*([0-9.]+)", m.group(1))}
+    assert got == ENTRIES["face_head_split"].value and abs(sum(got.values()) - 1.0) < 1e-9

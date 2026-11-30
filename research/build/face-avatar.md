@@ -122,3 +122,33 @@ Local copy, outside git: ~/affect-models/runtime/face/webrender, at LAM_WebRende
 - **Where reconstruction runs:** LAM's reconstruction and ARKit export need CUDA (diff-gaussian-rasterization, nvdiffrast, simple-knn, xformers) and Blender with the FBX SDK. They run on a GPU machine the operator sets up.
 - **The job:** training/face_lam/ holds setup.sh (the release pinned at 33957364, with its weights, assets and export tools) and lam_export.py (the release's own UI-path calls, without the UI). It has not been run here, because the Mac has no CUDA. Q47 asks the operator to run it.
 - **After it comes back:** the zip is hashed into models.lock, and the page renders it (AFFECT_AVATAR).
+
+## Head pose, framing and the own-face read-back (2026-11-30T17:05:28Z; LAM's sample avatar)
+
+- **Head pose now reaches the Gaussians.** The bones are looked up through the skinned mesh's skeleton; viewer.avatarMesh is the mesh, and its bones are not its children. RenderFrame's pitch, yaw and roll are shared over neckLower, neckUpper and head by **face_head_split** (0.2 / 0.3 / 0.5). It is a new innate entry (category body) in INNATE.lock, and a test keeps web/face_lam.js equal to it. Signs match the placeholder: positive yaw turns the face to the viewer's right, positive pitch nods it down.
+- **Framing:** the camera looks at the head bone from 0.55 units in front, so the head fills the view. This is presentation, not behaviour.
+
+**Own-face read-back** (tools/face_check.py: the page's tracker on the canvas the own-face loop reads, 5 reads per setting; the face is found in every read):
+
+| Target(s) | 0.25 | 0.5 | 0.75 | 1.0 |
+|---|---|---|---|---|
+| eyeBlink L+R | 0.23 | 0.39 | 0.54 | 0.56 |
+| mouthPucker | 0.05 | 0.56 | 0.92 | 0.98 |
+| mouthSmile L+R | 0.01 | 0.02 | 0.08 | 0.20 |
+| browInnerUp | 0.05 | 0.05 | 0.06 | 0.07 |
+| jawOpen | 0.05 | 0.01 | 0.01 | 0.00 |
+| mouthFrown L+R | 0.02 | 0.05 | 0.01 | 0.00 |
+| browDown L+R, eyeWide L+R, cheekSquint L+R | ≤ 0.02 at every level | | | |
+
+| Head commanded (pitch, yaw) | Tracker's yaw | Tracker's pitch |
+|---|---|---|
+| (0, 0) | −0.01 | −0.04 |
+| (0, +0.2) / (0, −0.2) / (0, +0.4) | +0.19 / −0.21 / +0.37 | about −0.05 |
+| (+0.2, 0) / (−0.2, 0) | 0.00 / +0.03 | +0.17 / −0.13 |
+
+**Reading:**
+- Head pose tracks closely (yaw within 0.03 rad; pitch with a −0.04 offset).
+- Blink and pucker track. The smile is weak.
+- **Jaw opening, frown, brow lowering, eye widening and cheek squint barely show, or don't render.** At full strength the jaw breaks the mouth into a pale blob: LAM has no mouth interior.
+- This is the authors' sample avatar, through their ARKit template. Her avatar goes through the same template, so these limits are expected to carry over, and are re-measured on it.
+- If they hold, the engine's own-face reading (P3) would see only part of its face. That is a fact for the operator and the search session, not something to hand-tune here.

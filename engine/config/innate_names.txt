@@ -68,6 +68,7 @@ energy_decay_per_min
 envelope_shape_s
 event_amplitude_half
 face_channels
+face_head_split
 face_map_spans
 fast_gear_delay_s
 fast_gear_onset_tau_s

@@ -403,6 +403,10 @@ _TABLE = (
        "GiB, GB", "operator answer of 2026-11-30 (replaces Q11's 10 % floor)", "operator",
        "always keep at least 26 GB free on this Mac (read as 26 GiB, the unit df -h shows: the stricter reading); "
        "the engine's own files may use up to about 40 GB (read as 40e9 bytes, also the stricter reading)"),
+    _C("face_head_split", {"neckLower": 0.2, "neckUpper": 0.3, "head": 0.5}, "fraction of the head rotation",
+       "D164; web/face_lam.js HEAD_SPLIT", "body",
+       "how a RenderFrame head rotation is shared over the avatar's neck and head bones (the cervical spine shares a "
+       "head turn, the head itself taking the largest part); sums to 1"),
     _C("breath_estimator", {"frame_s": 0.1, "band_hz": [150.0, 2000.0], "high_hz": [2000.0, 6000.0],
                             "rate_window_s": 30.0, "rate_min_s": 10.0, "rate_range_per_min": [5.0, 40.0],
                             "floor_window_s": 60.0, "floor_pct": 10.0, "hold_db": 3.0, "hold_min_s": 4.0,
