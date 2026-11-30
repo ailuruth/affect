@@ -2,6 +2,15 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q45. VAP's published turn-taking test needs a paid corpus: buy it, or use a stated substitute? (2026-11-30T15:48:25Z; the speed and memory measurements do not wait)
+
+You asked for VAP's scores on its published evaluation, exactly as published. That evaluation runs on **Switchboard**: recorded English telephone calls sold under licence by the LDC (catalogue LDC97S62). They are not on this Mac. MaAI is the stronger newer model built on VAP. Its published turn-taking test uses Japanese recordings that were never released. Its English model was also trained partly on the Seamless conversations we use as test data, so those cannot test it fairly. (Details: research/build/timing-model.md.)
+
+- **Buy Switchboard access from the LDC:**
+  - VAP's published test runs exactly as published, and MaAI's English models are scored on the same test.
+  - It costs money (an LDC licence fee), and the recordings are raw audio of other people, kept on this Mac only for this test.
+- **No purchase:** I report speed, delay and memory for both models, plus their scores on a stated substitute that is not their published test: the Seamless test side for VAP and for MaAI's model that never saw Seamless (en_kyoto). Each file's audio is read once and only the model's numbers are kept, as for pitch and loudness now.
+
 ## Operator decision, 2026-12-01: MiniCPM-o withdrawn (recorded 2026-11-30T15:38:50Z; built as D161)
 
 1. **Reason:** OpenBMB's own documentation says M1, M2 and M3 chips cannot run real-time duplex streaming (minimum M4 Pro, 36 GB). The operator will not run the interaction layer on a cloud GPU and will not replace this Mac. Everything that runs during a conversation runs on this M1 Pro with 16 GB.
