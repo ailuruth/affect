@@ -2,6 +2,13 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q43. Your own recordings for training MiniCPM-o: should raw ones be made? (2026-11-30T12:24:25Z; the rest of the training package does not wait on it)
+
+The training package for MiniCPM-o (your point 6) needs raw sound and video to adapt how it listens and watches. This Mac keeps only number streams of your face and voice, never the raw recordings (Principle 7), so none of your raw recordings exist. The public dataset is no problem: the cloud job can download its raw files itself.
+
+- **Record raw sittings for upload:** I add a recorder that saves raw audio and video to a folder you choose, run through the other-person filter (any part showing or voicing someone else is removed), for you to upload yourself. These files are the one exception to "features only", made only when you start such a sitting.
+- **Public data only:** the adapters train on the public dataset alone; your own recordings stay number streams and serve only the engine's own learning.
+
 ## Q42. Should MiniCPM-o's video input see faces? (2026-11-30T12:22:53Z; nothing waits on it yet)
 
 You chose MiniCPM-o 4.5 as the listening, watching and speaking layer (decision of 2026-11-30, D155). It was trained on a great deal of video. It has very probably learned to read emotions from faces, in the way the engine is forbidden to (Principle 1: no emotion classifier).
