@@ -84,3 +84,24 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 **Next in stage A, not needing z:**
 - the six-group HMM and the face-onset counts;
 - m_b's range, by the search session's definition (e64 matching of her words to his last segments).
+
+## Stage A, part 4: z extraction started (2026-11-30T20:08:38Z)
+
+**Channel order:** the search session's answer (b). One fixed order per conversation, channel 1 = the person with the lower id. Every head on z is slot-specific, with a slot covariate in every arm.
+
+**tools/mech/m6_extract_z.py:**
+- per train conversation: both people's audio through loader.audio_once (temporary, deleted at once);
+- MaAI en_kyoto's own MaaiBatch, with the z hook;
+- output: research/data/m6/z/<stratum>/<conversation>.npz, with z as float16 [frames, 256], the slots and end_sample;
+- resumable, and it stops if the disk room falls below 6 GB.
+
+**Checked on 2 conversations:**
+- z has exactly one row per 100-ms frame of the conversation (1,840 and 2,940);
+- all values are finite;
+- no audio left behind;
+- peak 2.9 GB.
+
+**Cost:**
+- **Per conversation:** 31–38 s per process, at about 0.18 of real time. That is slower than the synthetic timing (0.07), because each file is downloaded (about 2 s at 13.7 MB/s) and resampled from 48 kHz, and real speech runs slower than the synthetic test.
+- **Run:** two processes on disjoint halves, 4 torch threads each, ≤ 6 GB together. **Naturalistic (4,552 conversations) takes about 21 h**, then improvised (6,193) about 30 h.
+- **Logs:** research/data/m6/extract_*.log (never committed).
