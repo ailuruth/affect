@@ -15,6 +15,8 @@ I first used the older one, as the plan's text says. On it, 2 people turned out 
 - **Keep the newer split (what I am doing):** learning and tests use it; the plan's text is read as meaning it.
 - **Go back to the older split:** I stop the download and keep the first round's results as the final ones, with the 2-person overlap stated.
 
+**Answer (operator, 2026-11-30; recorded 2026-11-30T08:51:25Z): keep the newer split.** splits_v3 stays the split for every M3 fit and held-out test (D139, D144).
+
 ## Report 24: the agent speaks in the page; first predictions sealed; a stalled download (2026-11-30T07:21:57Z)
 
 - **The agent's voice now plays in the browser page, and its mouth moves with it.**

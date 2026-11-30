@@ -1087,3 +1087,10 @@ To change: FITTED_ROWS, HELD_ZERO, LAMBDAS, PRE_S in engine/dyads/fit_ld.py.
 - `install` also loads the population reader and L_d (row order checked against the engine's), each only after its inputs are installed.
 
 To change: STEPS in tools/m3_pipeline.py.
+
+## D144. Q40 answered: splits_v3 (recorded 2026-11-30T08:51:25Z)
+- **The operator's answer of 2026-11-30:** keep the newer split. splits_v3 (D76) is the split for every M3 fit and held-out test, as built in D139.
+  - The build spec's two mentions of splits_v2 are read as meaning splits_v3.
+  - Round 1 on splits_v2 (research/build/m3-heldout.md) stays on record as run. It is not the final result: round 2 on splits_v3 (tools/m3_pipeline.py, D143) is.
+
+To change: the operator; then SPLITS in engine/dyads/loader.py.
