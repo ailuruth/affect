@@ -90,11 +90,11 @@ Neither moves when attention shifts between his contributions.
 - 13.8 GB for the train side fits. Go ahead.
 - The test side (one read, later) needs its own features. Before that read, re-check the room, or delete the train-side features once every fit is frozen.
 
-### For E1 (to-test/epsilon-cost.md), if it is cheap
+### For BC1 (to-test/epsilon-cost.md), if it is cheap
 
-E1 fine-tunes en_kyoto from its **per-channel CPC encoder output** (his channel only), not from the transformer output M6 stores.
+BC1 fine-tunes en_kyoto from its **per-channel CPC encoder output** (his channel only), not from the transformer output M6 stores.
 
-If the frame-feature hook can also save the partner-channel encoder output at the model's frame rate **without exceeding the room**, E1 can reuse it and skip a second extraction pass. If not, do not: E1 re-extracts later.
+If the frame-feature hook can also save the partner-channel encoder output at the model's frame rate **without exceeding the room**, BC1 can reuse it and skip a second extraction pass. If not, do not: BC1 re-extracts later.
 
 ## Answer to stage A part 2: the channel order (search session, 2026-11-30T19:58:16Z)
 

@@ -1,12 +1,12 @@
-# Measurement E1: what each timing budget ε_T costs (version 2, 2026-12-01)
+# Measurement BC1: what each timing budget ε_T costs (version 2, 2026-12-01)
 
-**Status:** version 2, after the spot-check (log 2026-11-30T18:55:51Z). Ready to hand off, except for operator question E1-a (§6).
+**Status:** version 2, after the spot-check (log 2026-11-30T18:55:51Z). Ready to hand off, except for operator question Q51 (§6).
 
-**Name.** "M7" is already the build's day-1 live milestone (spec.md; DECISIONS.md "M7's F22 live monitor"), so this measurement is called **E1**.
+**Name.** "M7" is already the build's day-1 live milestone (spec.md; DECISIONS.md "M7's F22 live monitor"), and "E1" is the evaluation's lesion claim and the spec's event set (evaluation.md, spec.md), so this measurement is called **BC1** (budget cost; first called E1, renamed 2026-11-30T21:20:20Z). Its operator question is **Q51** in research/questions.md (first asked here as E1-a).
 
 **Purpose and permission.** The operator answered Q48 (d) in D168: "ε_T: not now; show the cost of each value first." That answer authorises this run, in gaps of the face work, at ≤ 6 GB (the same conditions as D168 (b)).
 
-ε_T is the per-turn budget on how far his raw voice and face may move the agent's onset hazard away from the T-only reference (candidates/cascade-a-prime-addendum.md §9–§10). E1 shows, for each ε_T, how much human timing the agent recovers and how far his influence then reaches. It is a decision report, not a test with a pass rule.
+ε_T is the per-turn budget on how far his raw voice and face may move the agent's onset hazard away from the T-only reference (candidates/cascade-a-prime-addendum.md §9–§10). BC1 shows, for each ε_T, how much human timing the agent recovers and how far his influence then reaches. It is a decision report, not a test with a pass rule.
 
 ## 1. The two hazards, and what has to be trained for them
 
@@ -59,11 +59,11 @@ From each anchor:
 
 ## 4. The STT lag
 
-E1 needs the per-word lag between when a word ends and when Kyutai streaming STT emits it.
+BC1 needs the per-word lag between when a word ends and when Kyutai streaming STT emits it.
 
 - **The matched measurement:** run Kyutai STT locally on the Mac on Seamless **train** audio. Take word end times from Seamless's own word alignments, so the reference is the one the hazards are trained on. Keep only the lag numbers.
-- **This is not obviously covered by D95 or D168 (c), so it is question E1-a (§6).**
-- **If question E1-a is refused:** run Kyutai STT on the operator's own spontaneous conversation recordings, with reference times from a forced aligner on the same audio. Report the lag's domain bias as a limit: read speech or TTS speech would understate it.
+- **This is not obviously covered by D95 or D168 (c), so it is Q51 (§6).**
+- **If Q51 is refused:** run Kyutai STT on the operator's own spontaneous conversation recordings, with reference times from a forced aligner on the same audio. Report the lag's domain bias as a limit: read speech or TTS speech would understate it.
 
 ## 5. Readouts, decided on the train cross-fit
 
@@ -91,13 +91,13 @@ For each ε_T, with γ = 2 as the headline and γ = 1 and 4 as rows:
 | Stage | Work |
 |---|---|
 | 0 | This document's commit hash is pinned in log.md before any run |
-| A | STT lag (§4, after question E1-a); fine-tune the turn models per fold (§1) |
+| A | STT lag (§4, after Q51); fine-tune the turn models per fold (§1) |
 | B | The ε_T × γ grid on the train cross-fit. **The operator decides from these curves** |
 | C | **Deferred.** The splits_v3 test side is read only after M6's test read, and never to choose ε_T. If the operator wants a replication, it is one read, after his choice is sealed |
 
 **No seal is needed** for a cost curve with no pass rule. Instead, the grid, the readouts, the accountant and the γ values are fixed here, every grid point is reported, and the decision uses train only.
 
-**Question E1-a (to the operator):** may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers (no transcripts, no audio leaving the Mac)? This is the matched way to measure the STT lag. If not, the lag comes from your own spontaneous recordings, and the curve's ε = 0 end will be stated as optimistic.
+**Q51 (research/questions.md):** may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers (no transcripts, no audio leaving the Mac)? This is the matched way to measure the STT lag. If not, the lag comes from your own spontaneous recordings, and the curve's ε = 0 end will be stated as optimistic.
 
 ## 7. Rules
 
@@ -105,7 +105,7 @@ For each ε_T, with γ = 2 as the headline and γ = 1 and 4 as rows:
 - **Data:**
   - Seamless audio features under D168 (c), never committed or uploaded;
   - voice numbers under D95;
-  - the STT lag per question E1-a.
+  - the STT lag per Q51.
 - **Q15:** a measurement for an operator decision. Nothing fitted here is loaded by the engine.
 - **Budget:** ≤ 6 GB on the Mac, in gaps of the face work.
 

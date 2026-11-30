@@ -1,4 +1,4 @@
-# Hand-off: E1, the cost of each timing budget ε_T (for D168 (d))
+# Hand-off: BC1, the cost of each timing budget ε_T (for D168 (d))
 
 Handed off 2026-12-01. The specification is research/mechanism/measurements/epsilon-cost.md (version 2). Its commit hash is pinned in log.md before any run.
 
@@ -8,7 +8,7 @@ The operator asked to see what each value of ε_T costs before choosing one (D16
 
 ## What to run, in order
 
-1. **Question E1-a first:**
+1. **Q51 first:**
    - if it is allowed, measure the Kyutai STT per-word lag on Seamless train audio, against Seamless's word alignments, keeping lag numbers only;
    - if not, measure it on the operator's own spontaneous recordings.
 2. **Fine-tune two turn models per person-disjoint fold** (M6's folds), both from MaAI `en_kyoto` and never from `en`:
@@ -34,8 +34,8 @@ Nothing automatically. The operator chooses ε_T, and how to split it between vo
 
 ## Disk and order (added 2026-11-30T19:58:27Z, after M6 stage A part 2)
 
-- **E1 needs only his channel's CPC encoder output,** because the own channel is replaced by voice activity plus prosody. At 256-d, 10 Hz and fp16, that is about **13.8 GB** for the train side.
+- **BC1 needs only his channel's CPC encoder output,** because the own channel is replaced by voice activity plus prosody. At 256-d, 10 Hz and fp16, that is about **13.8 GB** for the train side.
 - **This does not fit beside M6's z.** About 5.6 GB would be left.
-- **Order:** E1's extraction runs **after M6's train-side fits are frozen and its z is deleted.** That leaves about 19.4 GB of room, so 13.8 GB fits.
+- **Order:** BC1's extraction runs **after M6's train-side fits are frozen and its z is deleted.** That leaves about 19.4 GB of room, so 13.8 GB fits.
 - **Fine-tuning reads the stored features,** never the audio again. Streaming the audio once per epoch would mean about 500 GB of transfer per pass.
 - **Naturalistic only** (about 4.7 GB) is acceptable if the room is tighter by then. The result states it.

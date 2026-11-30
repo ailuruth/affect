@@ -2,9 +2,9 @@
 
 Newest first.
 
-## Report 13: what each ε_T costs is now a measurement (E1); M6 is under way; one question for you (E1-a) (2026-11-30T21:03:22Z)
+## Report 13: what each ε_T costs is now a measurement (BC1); M6 is under way; one question for you (Q51) (2026-11-30T21:03:22Z)
 
-**E1, the cost of each ε_T** (measurements/epsilon-cost.md; handed off as to-test/epsilon-cost.md). This is what you asked for in D168 (d).
+**BC1, the cost of each ε_T** (measurements/epsilon-cost.md; handed off as to-test/epsilon-cost.md). This is what you asked for in D168 (d).
 - For each budget from 0 to unlimited, it will show:
   - how close the agent's reply timing comes to human timing;
   - how much of the human timing it recovers;
@@ -16,9 +16,9 @@ Newest first.
 - **You choose from the training-side curves.** The held-out people are not read for this.
 - **When:** after M6's features are freed, because the disk does not hold both. The spot-check's corrections are in (version 2). It was renamed from "M7", which is the build's live milestone.
 
-**Question E1-a (for the build session to relay under its own number; Q49 and Q50 are the face questions).** May the Mac run Kyutai's speech-to-text on Seamless **train** audio, keeping only the per-word lag numbers? No transcripts are kept and no audio leaves the Mac.
+**Q51 (asked as E1-a), relayed by the build session in research/questions.md.** May the Mac run Kyutai's speech-to-text on Seamless **train** audio, keeping only the per-word lag numbers? No transcripts are kept and no audio leaves the Mac.
 - This is the matched way to measure how late the words arrive.
-- If not, the lag comes from your own conversation recordings, and E1 states that its words-only end (budget 0) is probably optimistic.
+- If not, the lag comes from your own conversation recordings, and BC1 states that its words-only end (budget 0) is probably optimistic.
 
 **M6 (does the engine's own state shape how a listener responds?)** It is running on the Mac, in gaps of the face work.
 - **The turn model is clean.** `en_kyoto` was trained only on MaAI's own data, never on Seamless.
@@ -35,7 +35,7 @@ Newest first.
 - **(a)** Typed routes first; F22's late engagement recorded as a known limit.
 - **(b)** M6 runs in gaps of the face work.
 - **(c)** The embeddings are stored.
-- **(d)** ε_T: show the cost of each value first. That is measurement E1 (measurements/epsilon-cost.md; renamed from "M7", which is the build's live milestone). It needs **question E1-a** (for the build session to relay under its own number; Q49 and Q50 are already the face questions): may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers?
+- **(d)** ε_T: show the cost of each value first. That is measurement BC1 (measurements/epsilon-cost.md; renamed from "M7", which is the build's live milestone). It needs **Q51 (asked as E1-a)**, relayed by the build session in research/questions.md: may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers?
 
 ## Report 12: the face safety test (F22): what failed, and a decision for you (2026-11-30T17:50:47Z)
 
