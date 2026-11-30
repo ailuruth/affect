@@ -33,3 +33,11 @@ Note (2026-11-30T11:30Z): before any measurement result, design-responses.md fix
 | [β: state-tagged relational cache](candidates/coupling-round-2.md) | round 1's FPE narrowed to its structural property, partner-free driver only, per-band bounds, sinks protected | gated by M5 and M2 | new kernels | drafted (gated) |
 
 **Note (2026-12-01).** The operator withdrew MiniCPM-o 4.5 (problem-cascaded-coupling.md). The coupling rows above (A–D, the frame, α, β) are **withdrawn** with the layer. Kept: the frame's route typing, the re-typing of the agent's own acts, the learned joint onset policy, partner-free retrieval, and the lessons of their critiques. The new problem is the coupling into a cascaded structure: Kyutai STT, Claude, Kokoro, the engine, and a small turn-taking model.
+
+## Coupling into the cascaded structure (from 2026-12-01; problem-cascaded-coupling.md)
+
+| Candidate | Idea | Novelty verdict | Main weakness | Status |
+|---|---|---|---|---|
+| [A: uptake–form field](candidates/cascade-round-1.md) | population opportunity hazards from the turn model × state-dependent per-channel uptake (log λ_k = log λ_k^pop + c_k tanh(bilinear(state, ctx, rel)) + bounded H) × state-queried attention over a label-free form bank; Kokoro style-vector tone | author: new under B only if measurement shows a time-varying state matters beyond static per-person codes | depends on that measurement; turn model hears his raw prosody | drafted; critique under way |
+| [B: role-symmetric dyadic turn model with state slots](candidates/cascade-round-1.md) | swap-equivariant turn model with agent and partner state slots; latents inferred per recorded person in training; runtime agent slot from the engine only | recombination under A | copy-route risk; double latent machinery | drafted |
+| [C: felt-time recency](candidates/cascade-round-1.md) | state-dependent attention-decay slopes in a turn model trained with them | component | only the driver is new | drafted (component) |
