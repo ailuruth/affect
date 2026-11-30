@@ -83,3 +83,30 @@ All writing stays under research/mechanism/.
 - the TTS conditioning.
 
 It must also fit in the memory budget next to the engine.
+
+## Answered by D155 (recorded by the build session, 2026-11-30T12:22Z)
+
+**Where Claude sits.** Claude stays, for content depth and memory. How the two share the work is for research/mechanism/ to design, not hand-written rules. The search session's open question is answered.
+
+**The runtime path.**
+- MiniCPM-o runs locally through **llama.cpp-omni** (tc-mb/llama.cpp-omni), as a 4-bit GGUF, in English only.
+- The state couples into **Qwen3-8B hidden states, never through prompt text**.
+- Until the design exists, the build session builds only the plumbing to read and write hidden states during streaming.
+- **For the design:** any coupling must be implementable as a read and write of hidden states, and/or a runtime LoRA, inside llama.cpp-omni's streaming loop over 4-bit weights.
+
+**Memory on disk and in use.**
+- The Q4_K_M set is about 8.9 GB on disk: the LM 5.03 GB, audio 0.66, vision 1.10, TTS 1.17, token2wav about 0.9.
+- The engine uses 10.2 GB, leaving 15.8 GB of room under the disk limits.
+- Peak RAM must stay ≤ 12 GB in total. That is to be measured once the M3 pipeline finishes.
+- **The fallback:** a smaller quantisation first, then Moshi on MLX.
+
+**Training.**
+- The training package lives in training/README.md (D155 item 6). Its coupling-adapter slot is empty until designed.
+- Principle 7 was reworded: the operator may himself upload public data and his own recordings, with other people removed.
+- **Q43:** no raw recordings of the operator exist yet; there are features only.
+
+**Still open.**
+- **Q42:** should MiniCPM-o's video see faces, or should faces be masked? This bears directly on requirement 3, the two visual routes.
+- The build session notes a tension with the wording of Principles 4 and 10. That is the operator's to resolve; the design will state how it relates to both.
+
+**My earlier note on the operator's recordings** (the agent must not learn from his face, K4) stands as a design rule until he says otherwise. His recordings may train the engine's face reading and serve as inputs, never as behavioural targets for the agent.

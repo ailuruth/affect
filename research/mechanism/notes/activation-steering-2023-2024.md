@@ -1,7 +1,7 @@
 # Activation steering, 2023–2024: ActAdd, CAA, RepE, CAST
 
 - Turner, Thiergart, Leech, Udell, Vazquez, Mini & MacDiarmid. "Steering Language Models With Activation Engineering" (ActAdd). arXiv:2308.10248. https://arxiv.org/abs/2308.10248
-- Rimsky (Panickssery), Gabrieli, Schulz, Tong, Hubinger & Turner. "Steering Llama 2 via Contrastive Activation Addition" (CAA). ACL 2024. arXiv:2312.06681. https://arxiv.org/abs/2312.06681
+- Rimsky (Panickssery), Gabrieli, Schulz, Tong, Hubinger & Turner. "Steering Llama 2 via Contrastive Activation Addition" (CAA). ACL 2024 (venue from memory). arXiv:2312.06681. https://arxiv.org/abs/2312.06681
 - Zou, Phan, Chen, Campbell, Guo, Ren, Pan, Yin, Mazeika, Dombrowski, Goel, Li, Byun, Wang, Mallen, Basart, Koyejo, Song, Fredrikson, Kolter & Hendrycks. "Representation Engineering: A Top-Down Approach to AI Transparency" (RepE). arXiv:2310.01405. https://arxiv.org/abs/2310.01405
 - Lee, Padhi, Natesan Ramamurthy, Miehling, Dognin, Nagireddy & Dhurandhar. "Programming Refusal with Conditional Activation Steering" (CAST). ICLR 2025. arXiv:2409.05907. https://arxiv.org/abs/2409.05907
 

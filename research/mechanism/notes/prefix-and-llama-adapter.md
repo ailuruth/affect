@@ -1,6 +1,6 @@
 # Prefix-Tuning (Li & Liang 2021) and LLaMA-Adapter zero-init gated attention (Zhang et al. 2023)
 
-- Li, X. L. & Liang, P. "Prefix-Tuning: Optimizing Continuous Prompts for Generation." ACL 2021. arXiv:2101.00190. https://arxiv.org/abs/2101.00190
+- Li, X. L. & Liang, P. "Prefix-Tuning: Optimizing Continuous Prompts for Generation." ACL 2021 (venue from memory). arXiv:2101.00190. https://arxiv.org/abs/2101.00190
 - Zhang, R., Han, J., Liu, C., Gao, P., Zhou, A., Hu, X., Yan, S., Lu, P., Li, H. & Qiao, Y. "LLaMA-Adapter: Efficient Fine-tuning of Large Language Models with Zero-initialized Attention." ICLR 2024. arXiv:2303.16199. https://arxiv.org/abs/2303.16199
 
 **What I read (2026-11-30):** both arXiv HTML versions as extracted text with LaTeX alt-text. Prefix-Tuning: §3–4 (problem setup, the prefix equation, the MLP reparametrisation), §5 setup, §7 (prefix length, embedding-only ablation, infix vs prefix, initialisation), §8 (personalisation, batching across users). LLaMA-Adapter: §3.1–3.3 (adaption prompts, zero-initialised attention eqs. 1–8, multi-modal eqs. 9–10), training settings, ablations in §4.3, Appendix E.2 heading on hallucination. Also LoRA's (arXiv 2106.09685) §4/§5 remarks on prefix-tuning, read for the LoRA note.
