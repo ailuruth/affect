@@ -1132,3 +1132,12 @@ To change: remove the entry from ALLOW_CONSTANTS (and drop the phrase from the c
 - `install` sets `turns.theta_end` from a fit on the current split. `fit_turns` now builds its rows through one `row()`, which θ_end's fit shares. The M3 pipeline runs it after the turn model; it was restarted to pick this up and had only been waiting.
 
 To change: L_BUDGET and THETAS in engine/dyads/fit_theta_end.py; after M6, the measured latency in place of the budget.
+
+## D148. The gates' face readers are Π̃₀ at install; the plan for the gate fit (recorded 2026-11-30T10:24:08Z)
+- **`install`** now sets `reader_his` and `reader_own` to Π̃₀ (spec §1.3: innate from day 1) on exactly their channels: his face without LP, CR, BU_L, RHY, BRE, and the own face without LP and CR. It then refreezes the gates' copies (fix G, D101: "the readers they were fitted with (Pi-tilde_0 at M3)"). Until now both were zero stubs, so V_his, V_own and D_τ were 0 in every run. Nightly replay (M8) retrains only the live readers, never the gates' copies.
+- **The plan for g and g_o** (spec §1.5.4, §3.2), to run after the splits_v3 fits:
+  - On each recorded conversation, the listener plays the agent's part. **V_own** reads her *recorded* face, not an engine render, so `eval/drive.run` (which reads the agent's own rendered face) is not the tool.
+  - A recording runner drives `GateInputs` with his calibrated face and her recorded face, and the engine's body with his words as delivered and hers as OwnHeard. That gives 𝒟_p(N_L), Λ_V(delivered), Λ_V(own) and q_trace.
+  - It samples g's 18 inputs at each of his smile and laugh onsets, against her return ratio. The smile-onset definition comes from spec §3.2 or is stated there before fitting.
+
+To change: the reader initialisation in engine/learn/fitted.py `install`.

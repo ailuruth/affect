@@ -56,8 +56,17 @@ def install(L, fitted: Path = FITTED, encoder_model=None, log: Path = REGISTRY_L
     """Fill L's encoder, Λ, q̂ and surprisal from the fits present; returns the names installed ("qhat:disabled"
     when its F24 test fired)."""
     from engine.dyads.fit_text import KneserNey
+    from engine.routes.free_display import pi_tilde0
+    from engine.routes.learned_t import OWN_READ_IDX, READ_IDX
     from engine.state import readers as R
     done = []
+    # the face readers the gates see through (fix G, D101): Π̃₀ on each reader's channels, innate from day 1 (spec
+    # §1.3, §1.5.4), then frozen as the gates' copies; nightly replay (M8) retrains reader_his / reader_own only
+    L.reader_his.W, L.reader_his.b = pi_tilde0(READ_IDX), np.zeros(3)
+    L.reader_own.W, L.reader_own.b = pi_tilde0(OWN_READ_IDX), np.zeros(3)
+    L.reader_his.trained = L.reader_own.trained = True
+    L.freeze_gate_readers()
+    done.append("readers")
     lam_p, q_p, w_p = Path(fitted) / "lambda.npz", Path(fitted) / "qhat.npz", Path(fitted) / "words_trigram.npz"
     if EMB.PROJECTION.is_file() and lam_p.is_file():
         _complete(np.load(EMB.PROJECTION), "64-d projection")

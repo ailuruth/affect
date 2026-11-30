@@ -48,7 +48,7 @@ def test_install_complete_fits(tmp_path, monkeypatch):
     monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
     L = Learned()
     got = F.install(L, tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")
-    assert got == ["enc", "lam", "qhat", "pop", "ld", "turns", "surprisal"]
+    assert got == ["readers", "enc", "lam", "qhat", "pop", "ld", "turns", "surprisal"]
     assert np.allclose(L.pop(np.zeros(64), np.zeros(16)), 0.1) and L.ld.trained
     e = L.enc.encode("the cat sat")
     assert e.shape == (64,) and np.any(e) and not np.any(L.enc.encode(""))
@@ -95,3 +95,13 @@ def test_the_latest_f24_round_decides(tmp_path):
     ev = lambda tid, ok: json.dumps({"event": "score", "test_id": tid, "passed": ok})  # noqa: E731
     log.write_text(ev("F24.qhat.calibration.v1", False) + "\n" + ev("F24.qhat.calibration.v2", True) + "\n")
     assert F.f24_failed(log) == set()
+
+
+def test_gate_readers_are_pi_tilde0_on_their_channels(tmp_path):
+    from engine.routes.free_display import pi_tilde0
+    from engine.routes.learned_t import OWN_READ_IDX, READ_IDX
+    L = Learned()
+    F.install(L, tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")       # no fits: readers only
+    x = np.random.default_rng(0).random(len(READ_IDX))
+    assert np.allclose(L.gate_reader_his(x), np.clip(x @ pi_tilde0(READ_IDX), 0.0, 1.0))     # the reader clips, as read_vat
+    assert L.gate_reader_own.W.shape == (len(OWN_READ_IDX), 3) and L.gate_reader_his is not L.reader_his
