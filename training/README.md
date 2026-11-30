@@ -23,8 +23,9 @@ MiniCPM-o listens to audio and watches video, so its adapters need **raw media**
 | Seamless Interaction (public, CC BY-NC) | not on the Mac | the job downloads it from the public source itself, using a manifest of file ids (`prepare_manifest.py`): splits_v3 train files only, no labels, the A13 denylist enforced |
 | The operator's own recordings | **none exist** (only features are stored) | only if the operator records raw media for upload, filtered by `filter_other_people.py` first (research/questions.md Q43) |
 
-The engine's own Seamless feature streams can be exported for the coupling adapter. The export runs only when the
-operator runs it himself (`export_features.py`), into a folder he chooses.
+The engine's Seamless feature streams are **not** exported: the loop's data rule keeps them on this Mac. The cloud job
+recomputes the same features from the public raw files with the engine's own reduction (`engine/dyads/reduce.py`,
+`engine/dyads/calibrate.py`), so the coupling adapter sees what the engine sees, and nothing leaves the Mac.
 
 ## Expected hardware
 
@@ -41,9 +42,9 @@ until the operator answers Q44: wait for the official 4.5 recipe, text-only adap
 ## Status
 
 - [x] README and plan
-- [ ] `prepare_manifest.py`
+- [x] `prepare_manifest.py`
 - [ ] `filter_other_people.py`
-- [ ] `export_features.py`
+- [x] no feature export: the cloud recomputes features from public data (`engine/dyads/reduce.py`)
 - [ ] `train_lora.py` and `configs/`
 - [ ] the coupling adapter (waits for research/mechanism/)
 
