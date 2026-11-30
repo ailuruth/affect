@@ -1,6 +1,6 @@
-# Measurement M6: does the engine's own state predict how a listener's uptake varies within a session, and does need-conditioned attention add? (version 2, 2026-12-01)
+# Measurement M6: does the engine's own state predict how a listener's uptake varies within a session, and does need-conditioned attention add? (version 2.1, 2026-12-01)
 
-**Status.** Version 2 applies the spot-check of version 1 (§10). Version 1 had applied fixes 4 and 9–12 of candidates/critique-cascade-round-2.md. A short re-check comes next, then the hand-off.
+**Status.** Version 2.1 applies the re-check of version 2 (§11). Version 2 applied the spot-check of version 1 (§10), and version 1 applied fixes 4 and 9–12 of candidates/critique-cascade-round-2.md. **Handed off** as to-test/state-uptake.md.
 
 **Purpose.** The decisive measurement for cascade candidate A′ (candidates/cascade-round-2.md), and reading B's condition 1. It asks two things:
 - whether the **engine's** state predicts a within-person residual of a listener's move onsets, beyond her partner's content, his features, her own history and time in the session;
@@ -47,10 +47,10 @@
 | h_t | her own history: V and F onsets and marks over the last 60 s **and** a slow summary over the whole interaction so far (counts in 60–300 s and > 300 s) | own |
 | c_t | his content: e64 of his last 16 speech segments within 30 s, with their end times | T |
 | f_t | his features for the same segments: his voice numbers (F0, energy, D95) and his face-group excursion posteriors | F |
-| ℓ_t | the build core's word-derived quantities: L_d's inputs, and q̂ as its latest F24 round decides (D160: enabled). **Refitted in fold** | T (population-fitted) |
-| n_t | **the engine's state:** B_T and B_F, run causally on her factual inputs (his words from Seamless **transcripts** through the STT normaliser, his timing, her factual acts to u−1), with **his face inputs held at his neutral b_id**. Day-1 population maps (Λ, the gate, L_d, q̂ reader), **all refitted in fold**. **Centred per person:** her mean n is subtracted, so n_t carries within-person variation only. Any q̂-derived terms are removed from n_t (they are in ℓ_t) | engine |
+| ℓ_t | the build core's word-derived quantities: L_d's inputs, and q̂, **pinned in the seal to the F24.v2 fit's form** (D160). **Refitted in fold** | T (population-fitted) |
+| n_t | **the engine's state:** B_T and B_F, run causally on her factual inputs (his words from Seamless **transcripts** through the STT normaliser, his timing, her factual acts up to frame t−1), with **his face inputs held at his neutral b_id**. Day-1 population maps (Λ, the gate, L_d, q̂ reader), **all refitted in fold**. **Centred per person, without leakage:** for each scored block, her mean n is computed on her **other** blocks (as the intercept is) and subtracted. People with a single interaction are scored with the population intercept and the population mean of n, and reported separately. Any q̂-derived terms are removed from n_t (they are in ℓ_t) | engine |
 
-**Declared learning-bias constants, each with a sweep reported:**
+**Declared constants.** The ones that matter have a reported sweep; the rest are fixed and declared:
 
 | Constant | Primary | Sweep |
 |---|---|---|
@@ -58,6 +58,14 @@
 | window | 30 s | {15 s, 60 s} |
 | own-history window | 60 s | {30 s, 120 s} |
 | θ_F | 0.5 | {0.3, 0.7} |
+| C3 block length | 60 s | {30 s, 120 s} |
+| e64 PCA width | 64 (D126) | – |
+| listening-frame margin | 0.5 s | – |
+| mark window | 2 s | – |
+| voice-onset gap | 1 frame | – |
+| slow own-history bins | 60–300 s, > 300 s | – |
+| elapsed-time splines | 4 knots, at train-side quantiles of interaction time | – |
+| 1–4 Hz power | causal 2-s window | – |
 
 ## 3. Arms (nested; the parameters are matched where stated)
 
@@ -98,7 +106,8 @@
 
 **Minimal effects, from stage A, named in the seal.**
 - **m:** the shift in log-hazard that moves a person's **within-interaction** voice-onset rate by **10 % of the train-side within-person p10–p90 range** of interaction-level onset rates. Its nats-per-event value is computed by gate G1.
-- **m_b:** the same for a change in **which** of his segments is followed by an onset, at 10 % of the train-side within-person range.
+- **m_b:** the shift that moves **the share of her onsets that follow his most recent segment rather than an earlier one** by 10 % of its train-side within-person p10–p90 range across interactions.
+- **Both values are fixed before the seal.** They are converted to nats per event in the **stage-B pilot**, by planting into a 10 % train subset, and written into the seal. Gate G1 then checks recovery at those sealed values.
 
 **Gate G1 (known truth, planted into real trajectories).**
 - **Into a fitted A2 model's simulated onsets,** plant effects driven by the **real, centred n_t trajectories**, scaled to m (for Q3a) and m_b (for Q3b; an attention effect through a fixed query direction), and 0.
@@ -128,6 +137,7 @@
 | Outcome | Design action |
 |---|---|
 | G1 or G2 fails, or a row is undecidable | Fix, or record as undecidable; nothing concluded on that row |
+| Q3a or Q3b inconclusive (including Q3a's lower bound > m while its C3 or C2 condition fails) | Nothing concluded on that row. A failed C3 condition is reported as "time structure, not state"; a failed C2 condition as R1 |
 | Q3a null | The engine's day-1 state does not predict within-person uptake at this grain. A′ is not built. Timing is the population model plus per-person intercepts (not new; reported). The state reaches timing only through innate settings |
 | Q3a real but small | As null for A′ (no measured bottleneck worth a mechanism), with the size recorded. A per-process scalar uptake may be added as a component, if the operator wants it |
 | Q3a passes, Q3b null or real but small | A scalar per-process uptake from the state is a **component**. A′'s selection is not built |
@@ -173,3 +183,13 @@
 | 4. Day-1 maps, L_d and q̂ refitted in fold; held-out dyads excluded in both roles; en_kyoto provenance to be cited | §2, §5, §7 |
 | 5. m and m_b from stated within-person train ranges; G1 planted into real n_t with an attention plant; pilot power; Holm as interval levels; rows cover every case, including the prediction | §4, §5, §6 |
 | 6. The operator question, with the disk check: in report.md and §8 (the search session cannot edit questions.md) | §8 |
+
+## 11. Map of the re-check's fixes (version 2 → 2.1)
+
+| Fix | Where |
+|---|---|
+| m_b's quantity defined; m and m_b converted to nats in the stage-B pilot and sealed | §5 |
+| Centring mean of n on the person's non-scored blocks; a rule for people with a single interaction | §2 |
+| §6 row for inconclusive outcomes | §6 |
+| q̂ pinned to the F24.v2 fit's form; the remaining constants declared, with sweeps for the ones that matter | §2 |
+| "u−1" corrected to frame t−1 | §2 |
