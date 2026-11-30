@@ -1141,3 +1141,22 @@ To change: L_BUDGET and THETAS in engine/dyads/fit_theta_end.py; after M6, the m
   - It samples g's 18 inputs at each of his smile and laugh onsets, against her return ratio. The smile-onset definition comes from spec §3.2 or is stated there before fitting.
 
 To change: the reader initialisation in engine/learn/fitted.py `install`.
+
+## D149. The design of the gate fit's recording runner and its target (recorded 2026-11-30T10:33:03Z; to be built next)
+- **Smile onset** (spec §3.2's g target names "each speaker smile or laugh onset", but defines only the laugh onset): the laugh onset's rule without its jaw condition.
+  - An upward crossing of E⁺ on his (LP + CR)/2 (E⁺ = x minus its 4-s trace, as the fast gear) past the same level 0.25, at most one per second.
+  - Laugh onsets are those that also pass the 3–7 Hz jaw test.
+  - **Onset size:** his max E⁺ over the next 1 s.
+  - **Return:** her max E⁺ on (LP + CR)/2 over 0.3–1.5 s after the onset.
+  - **Target:** return / size, scaled by m_ref = the 90th percentile of that ratio over all laugh onsets (spec).
+- **Runner:** the engine's own functions on each recorded conversation, with the listener in the agent's place:
+  - `GateInputs.fast` at 30 Hz, on his calibrated face and *her recorded* face as the own face;
+  - the body's 2-Hz `tick`, fed his utterances, his words as delivered (word by word), her own words as OwnHeard, and V_F from his derived streams;
+  - at each onset, `g_vector` and `go_vector` exactly as `Run.fast_step` builds them.
+  - The cone, ledger, appraisal and free display are not run: the gates' inputs do not read them.
+- **Cost control:**
+  - each direction's delivered word prefixes are embedded in one batch and served from a cache;
+  - directions are subsampled at random (seed 0) to the number the run budget allows. The gate has about 130 weights, and the count is stated.
+- **Fit:** monotone additive, exp link, bounded least squares; directions from half the train people, then fixed (spec). g_o likewise, on its own target (spec §3.2: the listener's own (LP + CR)/2 over 3 s ÷ her median, clipped to [0, 1]).
+
+To change: the smile-onset rule; the subsample size.
