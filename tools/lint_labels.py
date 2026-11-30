@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCANNED = ("engine", "eval", "web", "tools", "tests", "training")
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", ".venv", "node_modules"}
+SKIP_FILES = {".DS_Store"}          # Finder's folder metadata (git-ignored), not repository content
 BINARY_SUFFIXES = {".npy", ".npz", ".pyc", ".png", ".jpg", ".wasm", ".task", ".bin", ".onnx"}
 ALLOW_FILES = {"engine/omega/instruction.txt", "tests/lint_stems.py"}
 ALLOW_CONSTANTS = {"engine/omega/lines.py": {"LINE_WHAT_HE_SAID", "LINE_HOW_HE_SEEMS", "LINE_REMINDS"},
@@ -108,7 +109,7 @@ def scan(root: Path = ROOT) -> list:
         if not base.exists():
             continue
         for p in sorted(base.rglob("*")):
-            if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+            if p.name in SKIP_FILES or any(part in SKIP_DIRS for part in p.relative_to(root).parts):
                 continue
             rel = p.relative_to(root).as_posix()
             if p.is_dir():

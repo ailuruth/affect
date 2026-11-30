@@ -42,3 +42,22 @@ The operator's link (t-stock.tistory.com/10) shows where the images come from: f
 3. Renderer in web/: replace the canvas placeholder with the WebGL Gaussian renderer, driven by RenderFrame.
 4. Measure fps, engine-to-display latency, memory in the joint load run, and own-face tracking (FaceLandmarker on the canvas against commanded blendshapes).
 5. Screenshots (neutral and a few expressions, outside git) for the operator.
+
+## Survey of the newer one-shot methods (2026-11-30T16:45:35Z)
+
+From each paper, its project page and its repository.
+
+| Method | Code / weights / licence | Representation | Drive | Render time | Quality vs LAM (the paper's own table) |
+|---|---|---|---|---|---|
+| **LAM** (2502.17796, SIGGRAPH 2025, Tongyi Lab) | **released**: code Apache-2.0, weights 3DAIGC/LAM-20K, **WebGL renderer MIT** (npm) | ~20K Gaussians on FLAME | FLAME; the authors' export makes it **ARKit-driven** | splatting only; 562.9 fps A100, 110+ fps on a phone (README) | — |
+| **OMG-Avatar** (2603.01506, CVPR 2026, Tongyi Lab) | code and checkpoint (Google Drive); **no licence**, academic-only disclaimer | multi-LOD Gaussians on FLAME, head and shoulders | FLAME (GAGAvatar tracker) | splatting **plus a UNet refiner at render time**; 86 fps A100, 126 fps RTX 4090 | VFHQ: PSNR 22.72 vs 22.65, LPIPS 0.091 vs 0.109 |
+| **MeshLAM** (2604.22865, CVPR 2026, Tongyi Lab) | **not released** (the page links LAM's repository, which has no MeshLAM code) | textured FLAME mesh, 1024² UV, hair and neck deformation | FLAME | mesh rasterisation; optional UNet | VFHQ: CSIM 0.948 vs 0.879; LPIPS 0.061 vs 0.077 |
+| **360° UV-Gaussian** (2601.12770, ECCV 2026, HKUST) | **not released** ("preparing the release", 2026-07-03) | ~78K Gaussians from UV maps, full head and hair | FLAME | splatting; 246 fps RTX 3090 | VFHQ: PSNR 23.24 vs 21.67 |
+
+**Choice, by what can be measured: LAM.**
+- It is the only one whose code, weights and real-time browser renderer are all released under licences that allow this use.
+- It is the only one with a published ARKit drive, matching the engine's RenderFrame without a mapping of our own.
+- OMG-Avatar cannot be used: it has no licence, and its render path needs a neural network in the loop, which a browser at 30 fps on this M1 is unlikely to carry.
+- MeshLAM and the 360° method are reported better than LAM in their own papers, but cannot be run.
+
+They are re-checked if their code is released.
