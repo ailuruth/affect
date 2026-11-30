@@ -1,138 +1,175 @@
-# Measurement M6: does the engine's own partner-free state predict how a listener's uptake varies within a session, and does need-conditioned attention add? (version 1, 2026-12-01)
+# Measurement M6: does the engine's own state predict how a listener's uptake varies within a session, and does need-conditioned attention add? (version 2, 2026-12-01)
 
-**Status.** Version 1. It applies fixes 4 and 9–12 of candidates/critique-cascade-round-2.md, which the critic made the conditions for this hand-off. It goes to a spot-check, then to hand-off.
+**Status.** Version 2 applies the spot-check of version 1 (§10). Version 1 had applied fixes 4 and 9–12 of candidates/critique-cascade-round-2.md. A short re-check comes next, then the hand-off.
 
-**Purpose.** The decisive measurement for cascade candidate A′ (candidates/cascade-round-2.md). It is reading B's condition 1: is there a measured, within-person, partner-free residual of a listener's move onsets that the **engine's** state predicts? It also gives the novelty test for A′: does a query formed from the engine's needs beat a learned constant query over the same partner tokens?
+**Purpose.** The decisive measurement for cascade candidate A′ (candidates/cascade-round-2.md), and reading B's condition 1. It asks two things:
+- whether the **engine's** state predicts a within-person residual of a listener's move onsets, beyond her partner's content, his features, her own history and time in the session;
+- whether a query formed from the engine's needs **selects** among the partner's contributions better than a learned constant query does, beyond scalar uptake. That is A′'s novelty.
 
 **What it tests, honestly stated.**
-- It tests the engine's **day-1** state. The build core's population maps are run causally on each recorded listener's **factual** inputs and acts. A recorded listener has no shadow, and her acts were influenced by her partner's face. The own-history baseline absorbs that, and the reading is stated.
+- **n_t is the engine's day-1 state,** run causally on each recorded listener's factual inputs and acts, with his face inputs held at his neutral (§2).
+- **It is not a K3 shadow.** A recorded listener has no shadow. Her acts were influenced by her partner's face, which the own-history baseline absorbs.
 - **No per-person learning** by the engine is involved.
 
-## 1. Units and outcomes
+## 1. Outcomes, units and the likelihood
 
-**Data.**
-- Seamless splits_v3, naturalistic and improvised, reported separately. Naturalistic decides.
-- Speech by VAD ∪ words (D154, after-q41.md).
+**Data and clock.**
+- Seamless splits_v3, naturalistic (deciding) and improvised (a replication).
+- Speech by VAD ∪ words (D154).
+- 100-ms frames.
 
-**Clock.** 100-ms frames on the turn model's grid.
+**Two onset processes, each its own binary discrete-time hazard.** V and F may start in the same frame.
 
-**Outcomes:** two per-modality onset processes (critique fix 1, applied at the outcome level).
-- **(V)** Onsets of her voice activity. The mark is the log duration of the segment, modelled as a conditional Gaussian. There is no class cutoff.
-- **(F)** Onsets of a face-channel excursion. These are defined by a learned changepoint model fitted on train listening frames: a two-state HMM per channel group on the rank-normal signal. The onset is the frame where the excursion state's posterior first exceeds 0.5. That constant is declared a learning-bias constant and swept in {0.3, 0.5, 0.7}.
-  - The mark is the group's peak excursion, modelled as a conditional Gaussian.
-  - The channel groups are the six of M3, with head and gaze as 1–4 Hz power (partner-specificity v4.2).
+**(V) Voice onsets.** The first frame of her VAD ∪ words speech after at least 1 frame without it.
+- **Mark:** log duration of the segment, by a conditional Gaussian.
 
-**At risk.** A modality is not at risk while it is in a segment or excursion. Each modality has its own risk set, so a face move and a vocal move can co-occur.
+**(F) Face onsets.** From a learned changepoint model, fully specified:
+- **The model:** per channel group, a two-state Gaussian HMM on that group's rank-normal signal. The six groups are those of M3: smile; brow; lids; head pitch and yaw as 1–4 Hz log power; gaze as the deviation norm.
+- **Fitting:** rank-normalised per person over her listening frames, which are frames with no VAD ∪ words speech of hers, with a 0.5-s margin. The HMM is fitted on train, in fold.
+- **The excursion state** is the state with the larger variance. That is the general learning bias declared for "excursion"; no state is hand-chosen by content.
+- **The posterior** is filtered, forward only, so it is causal.
+- **The onset** is the first frame where any group's excursion posterior crosses θ_F from below.
+- **The mark** is the peak excursion over the triggering group's next 2 s, with the group's identity as a categorical mark.
+- **θ_F:** the primary value is **0.5**, with {0.3, 0.7} reported.
+
+**At risk.** A process is not at risk while inside its own segment or excursion. Its at-risk state ends when the triggering group's posterior falls below θ_F.
+
+**Likelihood.** The sum of V's and F's Bernoulli hazard log-likelihoods over at-risk frames, plus the mark likelihoods.
+
+**Primary readout.** Held-out log-likelihood **per onset event** (nats per event), summed over V and F. V and F are also reported separately.
 
 ## 2. Inputs
 
 | Input | What | Type |
 |---|---|---|
-| z_t | frozen turn-model frame features, from MaAI `en_kyoto` (CPC, never saw Seamless) on the dyad's stereo audio, read once per file on the Mac. Only the features are stored, under research/data/ (**needs the operator, §7**) | population context (hears both people's raw audio) |
-| h_t | her own history: her voice and face onsets over the last 60 s | own |
-| c_t | his content: e64 of his last 16 utterance segments within 30 s, with their end times | T |
-| f_t | his features: his voice numbers (F0, energy, from D95's reduction) and his face-group excursions, for the same segments | F |
-| ℓ_t | the build core's word-derived quantities on his utterances: L_d's inputs and q̂ | T (population-fitted) |
-| n_t | **the engine's partner-free state:** B_T and the shadow-free parts of B_F, run causally on her factual inputs. Words from STT normalisation; her acts to u−1. Day-1 population maps; no per-person learning | engine |
+| z_{t−1} | frozen turn-model frame features, **lagged one frame** so no in-frame audio predicts the onset. From MaAI `en_kyoto` (CPC). "Never saw Seamless" is to be verified from its model card or paper and cited in the seal; its loader's "not updated from initial value" warnings (research/build/timing-model.md) are recorded. Stored on the Mac only (**operator decision, §8**) | population context; hears both people's raw audio, so it also carries his prosody |
+| τ_t | elapsed time in the interaction, and the interaction's position in the session if available, as cubic splines | time |
+| h_t | her own history: V and F onsets and marks over the last 60 s **and** a slow summary over the whole interaction so far (counts in 60–300 s and > 300 s) | own |
+| c_t | his content: e64 of his last 16 speech segments within 30 s, with their end times | T |
+| f_t | his features for the same segments: his voice numbers (F0, energy, D95) and his face-group excursion posteriors | F |
+| ℓ_t | the build core's word-derived quantities: L_d's inputs, and q̂ as its latest F24 round decides (D160: enabled). **Refitted in fold** | T (population-fitted) |
+| n_t | **the engine's state:** B_T and B_F, run causally on her factual inputs (his words from Seamless **transcripts** through the STT normaliser, his timing, her factual acts to u−1), with **his face inputs held at his neutral b_id**. Day-1 population maps (Λ, the gate, L_d, q̂ reader), **all refitted in fold**. **Centred per person:** her mean n is subtracted, so n_t carries within-person variation only. Any q̂-derived terms are removed from n_t (they are in ℓ_t) | engine |
 
-**What n_t does not contain.** n_t must not contain q̂ or other fitted laugh predictors. If B_T reads q̂, those terms are removed from n_t and appear only in ℓ_t, so they are not credited to the state (fix 10).
+**Declared learning-bias constants, each with a sweep reported:**
 
-## 3. Arms (discrete-time survival likelihood with a multinomial logit across "no onset / V / F" per frame, plus the mark likelihoods)
+| Constant | Primary | Sweep |
+|---|---|---|
+| segments | 16 | {8, 32} |
+| window | 30 s | {15 s, 60 s} |
+| own-history window | 60 s | {30 s, 120 s} |
+| θ_F | 0.5 | {0.3, 0.7} |
+
+## 3. Arms (nested; the parameters are matched where stated)
 
 **Every arm** has:
-- per-person intercepts, centred;
-- the population survival heads on z_t.
+- the population hazards on z_{t−1};
+- τ_t;
+- per-person intercepts, handled as in §5.
 
-| Arm | Adds | Role |
+| Arm | Contents | Role |
 |---|---|---|
-| **A0** | h_t (60 s) | population + own history |
-| **A1** | A0 + c_t (by attention with a learned constant query) + ℓ_t | **content-matched baseline** (fix 9) |
-| **A2** | A1 + f_t | + his face and voice features. The partner-driven split is A2 − A1 |
-| **S1** | A2 + n_t, as a per-modality linear term (scalar uptake) | the engine's state, scalar |
-| **S2** | A2 + attention over the c_t/f_t tokens with the query formed from n_t | **need-conditioned attention** |
-| **C1** | S2 with the query replaced by a learned constant, same parameter count | **constant-query attention: the novelty test** (fix 9) |
-| **C2** | A2 + a GRU of the same width as n_t, trained end to end on the same inputs the engine reads (his words and timing, her acts) | **capacity control:** if C2 ≥ S1, the claim "the engine's state" fails (fix 9) |
-| **C3** | S1 with n_t replaced by n_t′ from another time in the same session (a cyclic shift of ≥ 60 s) | **time-shuffled control** (fix 9) |
+| **A0** | population + τ_t + h_t | population, time, own history |
+| **A1** | A0 + c_t (by attention with a learned constant query) + ℓ_t | content-matched baseline |
+| **A2** | A1 + f_t | + his features. A2 − A1 is the partner-driven part beyond content, an underestimate because z also carries his prosody; stated |
+| **S1** | A2 + n_t, linear per process | **the engine's state, scalar uptake** |
+| **C1** | S1 + attention over his speech-segment tokens, with a **learned constant query** | the attention control |
+| **S2** | S1 + the same attention, with the query **formed from n_t**; values and key dimensions matched to C1 | **need-conditioned selection** |
+| **C2** | A2 + a GRU of n_t's width, trained end to end on the **same inputs the engine reads**: Seamless transcripts through the normaliser, his timing, her factual acts. It reads no z, no f and no face | capacity control for S1 |
+| **C3** | S1 with n_t replaced by a **block permutation** of n_t: blocks of 60 s permuted within the interaction, with no wrap-around and τ_t kept true | the time-structure control |
 
-**Hyperparameters:** tuned on inner folds, with equal trials per arm.
+**Tokens.** The tokens are his **speech segments** only. A face excursion of his with no speech segment creates no token. That is a declared data-type guard.
 
-**F-typed tokens.** The F features of his tokens enter only from A2 on.
+## 4. Contrasts and pass rules
 
-**F-created tokens and S2.** A face excursion of his that is not attached to a speech segment would create a token purely from F features. Such tokens are excluded from S2 and C1's token set, so the attention contrast is over his speech-segment tokens (fix 6, applied to the measurement).
+| Contrast | Question | Pass | Null | Otherwise |
+|---|---|---|---|---|
+| **Q3a = S1 − A2** | does the engine's state predict the within-person residual? | lower bound > m, **and** S1 − C3 lower bound > 0, **and** S1 − C2 lower bound > −m/2 (non-inferior to the capacity control) | upper bound < m | "real but small" if lower bound > 0 and upper bound < m; else inconclusive |
+| **Q3b = S2 − C1** | does a need-formed query select better than a constant query, beyond scalar uptake? | lower bound > m_b | upper bound < m_b | as Q3a |
+| **R1** (report) | S1 − C2 | – | – | "the engine's state is no better than a learned summary of its inputs" if the upper bound < 0 |
 
-## 4. Readouts
+## 5. Statistics, pre-registered
 
-- **Primary:** held-out log-likelihood per onset event (nats per event), on the sealed 5-fold **person-disjoint cross-fit on train** (D154's standing choice), for each contrast:
-  - **Q3a: S1 − A2.** Does the engine's state predict the within-person residual beyond content, his features and her own history?
-  - **Q3b: S2 − C1.** Does the need-query beat a constant query over the same tokens? **This decides A′'s novelty.**
-- **Controls, all required for Q3a's reading:**
-  - S1 − C3, the shuffle, must be positive;
-  - S1 ≥ C2, the capacity control, must hold. Otherwise Q3a is read as "a learned summary of the same inputs, not the engine's state".
-- **Secondary:**
-  - the mark likelihoods;
-  - per-person rate and timing distributions (Jensen–Shannon against held-out people);
-  - V and F separately;
-  - the improvised stratum.
-- **Test side,** read once: the same contrasts, as a replication.
+**Cross-fit and leakage.**
+- The decision is a sealed 5-fold person-disjoint cross-fit on splits_v3 train (D154).
+- **Every interaction of a held-out person is excluded from the training folds, in both roles.**
+- Every fitted part is refitted in fold: the population heads, the HMM, the e64 PCA, the day-1 maps, ℓ_t, the attention, and C2.
 
-## 5. Statistics, pre-registered (fix 11)
+**Per-person intercepts for held-out people.** Each held-out person's interactions are split into blocks. The intercept is estimated on her other blocks, and scored on the held-out block (leave-one-block-out within person, blocks of whole interactions). So "within-person" is enforced, and n_t's centring is consistent with it.
 
-**Minimal effect, defined behaviourally and then converted.**
-- m is the effect that shifts a person's voice-onset rate by **10 % of the human inter-person p10–p90 range**, from M5's stage-A ranges, which are kept.
-- It is converted into nats per event by planting it (gate G1) before any real arm is fitted.
+**Minimal effects, from stage A, named in the seal.**
+- **m:** the shift in log-hazard that moves a person's **within-interaction** voice-onset rate by **10 % of the train-side within-person p10–p90 range** of interaction-level onset rates. Its nats-per-event value is computed by gate G1.
+- **m_b:** the same for a change in **which** of his segments is followed by an onset, at 10 % of the train-side within-person range.
 
-**Gate G1 (known truth).**
-- A synthetic state signal with a known effect of size m, and of 0, is planted into simulated onsets from the fitted A2 model on train.
-- Each arm's procedure must:
-  - recover it with bias within ±20 %;
-  - give 95 % coverage in ≥ 90 % of 200 replicates.
-- The MDE80 is written.
-- **Q3a and Q3b are reported as null only where MDE80 ≤ m.** Otherwise they are "inconclusive by design".
+**Gate G1 (known truth, planted into real trajectories).**
+- **Into a fitted A2 model's simulated onsets,** plant effects driven by the **real, centred n_t trajectories**, scaled to m (for Q3a) and m_b (for Q3b; an attention effect through a fixed query direction), and 0.
+- The simulator reuses the real z, τ, h, c, f and n, so the inputs are consistent.
+- **Pass:** bias within ±20 %, and 95 % coverage in ≥ 90 % of 200 replicates. The MDE80 is written.
+- A null is reported only where MDE80 ≤ the minimal effect.
 
-**Gate G2 (pipeline).** A0's held-out log-likelihood must beat the population model without own history (lower bound > 0).
+**Gate G2 (pipeline).** A0 beats the population model without h_t on held-out log-likelihood (lower bound > 0).
 
-**Intervals.** A person-cluster bootstrap: 2,000 resamples, seed 0, 95 % percentile.
+**Pilot power, outcome-blind.** Before sealing, G1's MDE80 is estimated on a 10 % train subset with **planted effects only**, so no real arm is compared. That sets whether Q3a and Q3b are decidable. If either MDE80 exceeds its minimal effect, that row is declared "undecidable in these data" in the seal.
 
-**Multiplicity.**
-- Holm across Q3a and Q3b, the two primary rows, separately per stratum, naturalistic deciding.
-- Secondary rows are reports.
+**Intervals and multiplicity.**
+- A person-cluster bootstrap: 2,000 resamples, seed 0.
+- Holm across Q3a and Q3b, applied as **interval levels**: each row's one-sided interval is widened to its Holm-adjusted level.
+- Every other readout is a report.
 
-**Pass rules:**
-- **Q3a passes** if the lower bound > m, S1 − C3 has a lower bound > 0, and S1 ≥ C2 at the point estimate.
-- **Q3b passes** if the lower bound > m/2.
+**The cloud session's predicted values (pass, null or "real but small"):**
 
-**Predicted values (the cloud session's):** fixed with the seal. The current expectation:
-- Q3a: real but small, with a lower bound > 0 and below m;
-- Q3b: null or inconclusive.
+| Row | Prediction |
+|---|---|
+| Q3a | real but small |
+| Q3b | null, or undecidable by design |
+| R1 | the engine's state is not better than C2 |
 
-## 6. What each outcome decides
+## 6. What each outcome decides (every case covered)
 
 | Outcome | Design action |
 |---|---|
-| G1 or G2 fails | Fix; nothing concluded |
-| Q3a null (MDE80 ≤ m) | The engine's day-1 state does not predict within-person uptake at this grain. A′ is not built. The coupling is the population turn model plus per-person intercepts (not new; reported as such), and the state reaches timing only through innate settings |
-| Q3a passes, Q3b null | A per-modality scalar uptake from the state is a **component**. A′'s attention is not built |
-| Q3a and Q3b pass | A′ has its measured bottleneck. It is built with the critique's fixes 1–3 and 5–8, then tested against all arms here at matched parameters, with its own hand-off |
-| C2 ≥ S1 | Whatever predicts is a learned summary of the inputs, not the engine's state. The engine's state needs redesign before any coupling claim |
+| G1 or G2 fails, or a row is undecidable | Fix, or record as undecidable; nothing concluded on that row |
+| Q3a null | The engine's day-1 state does not predict within-person uptake at this grain. A′ is not built. Timing is the population model plus per-person intercepts (not new; reported). The state reaches timing only through innate settings |
+| Q3a real but small | As null for A′ (no measured bottleneck worth a mechanism), with the size recorded. A per-process scalar uptake may be added as a component, if the operator wants it |
+| Q3a passes, Q3b null or real but small | A scalar per-process uptake from the state is a **component**. A′'s selection is not built |
+| Q3a passes, Q3b passes | A′ has its measured bottleneck. It is built with the critique's fixes 1–3 and 5–8, then tested against these arms at matched parameters, with its own hand-off |
+| Q3b passes, Q3a not | Selection matters without a scalar effect. A′'s selection part is built alone and tested; reported as unexpected |
+| R1: S1 below C2 | The engine's state is a weaker summary of its inputs than a learned one. Reported to the operator as a finding about the build core's state, before any coupling is built on it |
 
-## 7. What to build, in what order; data; rules
+## 7. What to build, in what order (each stage refuses until the previous is written)
 
 | Stage | Work |
 |---|---|
-| A | Counts and outcome-blind set-up on train: event counts per modality and stratum; the HMM changepoint fit (onset definition only, outcome-blind to every arm); units per person; the timing run |
-| B | Seal: arms, contrasts, m's definition, gates, Holm, pass rules, constants and their sweeps |
-| C | G1 and G2 |
+| A | Outcome-blind set-up on train: event counts per process and stratum; the HMM fit; within-person rate ranges for m and m_b; the en_kyoto provenance; the disk check (§8); a timing run |
+| B | Pilot power by planting (outcome-blind); then the seal: arms, contrasts, m, m_b, gates, Holm, pass and null rows, constants and sweeps, predictions |
+| C | Gates G1 and G2 |
 | D | Train cross-fit readouts, committed |
 | E | Test, once |
 
-**Data, needing the operator.**
-- **Storing the turn model's frame features** of Seamless audio on the Mac (about 20 GB at fp16, under research/data/, never committed). These are CPC embeddings of other people's voices. That goes beyond D95's "voice numbers" (pitch, loudness, timing), so it needs his decision. **No cloud upload is needed:** M6 runs on the Mac. If he declines, z_t is replaced by voice-activity-only population heads (VAD ∪ words). The test is then weaker, and stated so.
-- **Her and his voice numbers** (F0, energy): D95, file by file.
+## 8. Data, needing the operator (put to him in report.md; the build session adds it to questions.md)
 
-**Rules.**
-- **Labels:** none. Onsets come from VAD ∪ words and a learned changepoint model, with no classes.
-- **Fold discipline:** every fitted part (the turn heads, the HMM, the e64 PCA, the attention, C2) is fitted in fold.
+- **Storing the turn model's frame features** (CPC embeddings) of Seamless audio on the Mac.
+  - **Size:** about 20 GB at fp16, under the ignored research/data/, never committed and never uploaded.
+  - **Disk check:** stage A checks that this fits D155's 40-GB engine cap with the 26-GB free floor kept. If not, features are stored at reduced width (a PCA fitted in fold) or for a subset, as stated.
+  - **Why it needs him:** these are embeddings of other people's voices, beyond D95's voice numbers.
+  - **If he declines:** z is replaced by population hazards on VAD ∪ words timing only. Stated as weaker.
+- **Voice numbers** (F0, energy) for both people: D95, file by file.
+- **No cloud upload is needed.** M6 runs on the Mac.
+
+## 9. Rules
+
+- **Labels:** none. Onsets come from VAD ∪ words and a learned changepoint model; marks are continuous or the group's identity; no classes.
 - **Q15:** a measurement of people. Nothing fitted here is loaded by the engine.
-- **Budget:** on the Mac, within machine.md. The time is stated after the timing run.
+- **Budget:** within machine.md. The time is stated after the timing run.
 
 **Where to write the result:** research/mechanism/results/state-uptake.md.
+
+## 10. Map of the spot-check's fixes (version 1 → 2)
+
+| Fix | Where |
+|---|---|
+| 1. Contrasts rebased: S1 = A2 + n; C1 = S1 + constant query; S2 = S1 + need query; elapsed-time splines; n centred per person; block-permuted C3 with no wrap; z lagged one frame; slow own-history summary | §2, §3, §4 |
+| 2. n_t defined (B_T and B_F with his face at neutral, factual acts, no shadow claim); C2 on Seamless transcripts | §2, §3, intro |
+| 3. Two binary hazards; the HMM fully specified; held-out intercepts by within-person blocks; primary constants declared with sweeps | §1, §2, §5 |
+| 4. Day-1 maps, L_d and q̂ refitted in fold; held-out dyads excluded in both roles; en_kyoto provenance to be cited | §2, §5, §7 |
+| 5. m and m_b from stated within-person train ranges; G1 planted into real n_t with an attention plant; pilot power; Holm as interval levels; rows cover every case, including the prediction | §4, §5, §6 |
+| 6. The operator question, with the disk check: in report.md and §8 (the search session cannot edit questions.md) | §8 |
