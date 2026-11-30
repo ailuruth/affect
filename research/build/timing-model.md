@@ -62,3 +62,29 @@ Real-time factor, per-frame latency and peak memory beside the engine, for VAP a
 - VAP as released (Ekstedt's repository and checkpoint), measured the same way;
 - the joint run with the engine;
 - the turn-taking scores, after Q45.
+
+## Speed and memory: VAP as released (2026-11-30T16:12:09Z)
+
+**Set-up:**
+- Repository github.com/ErikEkstedt/VoiceActivityProjection at f39a78b2, with its state dict example/VAP_3mmz3t0u_50Hz_ad20s_134-epoch9-val_2.56.pt and the same CPC checkpoint.
+- Own environment: ~/affect-models/runtime/vap, with torch 2.15 and the release's own requirements for `run.py`.
+- tools/vap_measure.py.
+- **Sanity:** the release's example audio gives its documented outputs (p_now, p_future, vad, probs, H).
+- **One change outside the model:** WAV files are read with soundfile, because torchaudio ≥ 2.9 needs TorchCodec to load audio.
+
+**How it can run:**
+- **Offline (the release's `run.py` chunking:** 20-s context, 5-s step, over 120 s): real-time factor **0.065** on CPU.
+- **Live:** the release has no incremental mode. Each new prediction reruns `probs()` over the last context window, which is what VAP-Realtime does.
+
+| Live, re-run per step | Compute per step (median) | RTF at 10 Hz | RTF at 20 Hz | Peak RSS |
+|---|---|---|---|---|
+| CPU, 20-s context (as trained) | 296 ms | **3.0** | 5.9 | 1.57 GB |
+| MPS (GPU), 20-s context | 180 ms | **1.8** | 3.6 | 0.68 GB |
+| CPU, 5-s context | 85 ms | 0.85 | 1.7 | 0.71 GB |
+| MPS, 5-s context | 51 ms | 0.51 | 1.0 | 0.71 GB |
+
+**Reading:**
+- **VAP as released cannot run live on this Mac at its trained 20-s context.** It is 1.8–3× slower than real time even at 10 predictions a second.
+- It keeps up only with the context cut to 5 s. That is a departure from how it was trained, and its accuracy there is unmeasured.
+- **MaAI runs the same VAP architecture incrementally** (cached encoder and transformer state) at about 9 ms per 100-ms frame on CPU (above), about 30 times cheaper.
+- So for a live timing model on this Mac, **MaAI is the practical form of VAP**. Its English models differ in training data: `en` saw Seamless, `en_kyoto` did not.
