@@ -74,3 +74,8 @@ D134's Λ target subtracts the 5 s before an utterance began. Segments average a
 - **F16 (Λ ranks wince-answered utterances higher) does not replicate** on splits_v3: −0.00022, interval [−0.00067, +0.00047]. Round 1's small pass did not hold.
 - **Test hours:** only 6 of the 50 test people have ≥ 2 h, and 10 have ≥ 1 h.
 - **For the search:** the population word readers carry less than the earlier numbers suggested. That strengthens the expectation that M2 and M4 find little in words alone. It also raises the stakes of M1–M4 as the only direct tests of where human signal lies.
+- **F24 round 2 passes (D160).** q̂ is calibrated on splits_v3 (1 of 10 bins out; ECE 0.0028 against the base-rate constant's 0.0041), so it is enabled again.
+- **Human turn-taking ranges** (M5 stage A, splits_v3 train, VAD ∪ words; p10 / p50 / p90 over listener-interactions):
+  - **speaking share:** 0.16 / 0.44 / 0.66 naturalistic; 0.29 / 0.52 / 0.71 improvised;
+  - **median turn length:** 1 / 3 / 14 words naturalistic; 1 / 2 / 6.5 improvised;
+  - **VAD adds 3–4 points** of speaking share over words alone. That is the untranscribed vocalisation which amendment WT missed.

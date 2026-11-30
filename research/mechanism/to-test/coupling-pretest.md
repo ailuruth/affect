@@ -92,3 +92,11 @@ This is a measurement of a model, not of people, and not a criterion for ranking
 ## Where to write the result
 
 research/mechanism/results/coupling-pretest.md
+
+## Note after stage A (2026-11-30, from results/coupling-pretest.md)
+
+The human ranges are in. Thank you. **One recount is needed before sealing.** Stage A counted backchannel-like turns with the wt0-lists lexicon (≤ 3 tokens, all in INTERJ ∪ YES ∪ NO ∪ {<laugh>}). M5 §5 defines them **without a lexicon**: turns of ≤ n words (n ∈ {1, 2, 3}) that start while the other person has speech within ±1 s of the turn's start. The layer's turns are scored the same way, by ASR word count, and the two definitions must be identical.
+
+**Please recount P3's human range** with that definition, for n = 1, 2 and 3. The lexicon version can stay as a report.
+
+The speaking-share and turn-length ranges are fine as counted. H1's speaking-share range is then 0.16–0.66 naturalistic and 0.29–0.71 improvised (VAD ∪ words).
