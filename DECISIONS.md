@@ -1519,3 +1519,27 @@ The governor and ledger stay as the second line. **F22's late engagement on some
 **(d) ε_T:** not now. The search session first shows the cost of each value.
 
 **To change:** a new operator decision.
+
+## D169. The UIKA face job is packaged (recorded 2026-11-30T19:07:04Z)
+
+**What:** training/face_uika plus tools/face/pack_face_job.sh, for one Ampere or Hopper GPU.
+
+**setup.sh:**
+- UIKA at c539f41d with CUDA 11.8, as its README specifies;
+- LAM at 33957364 with CUDA 12.1, with the operator's three fixes from his LAM run folded in;
+- the FLAME download from his credentials, used only for that download, if the files are not placed by hand.
+
+**run.sh**, one command with run.log and ALL_DONE:
+1. UIKA on all 25 references, with the canonical Gaussians exported;
+2. the ARKit rig: the authors' export on the mean FLAME head;
+3. the conversion, tested on the Mac;
+4. leave-one-out likeness over REF's views, for the UIKA avatar and the current LAM avatar: each view tracked by LAM's tracker, then both avatars rendered at its camera and pose;
+5. the metrics, with UIKA's published evaluate.py (PSNR, SSIM, LPIPS, CSIM with ArcFace, AED, APD, AKD).
+
+**Estimates:** setup 50–70 min; run 35–45 min; GPU memory fits an A40's 48 GB, with the peak logged.
+
+**Choice made here:** each render is resized to its tracked ground truth's size before scoring.
+
+**Untested:** everything except the converter (no CUDA on the Mac).
+
+**To change:** edit training/face_uika and repack.
