@@ -229,6 +229,7 @@ The spec's own intent (§1: "excursion") was lost through the transform, not thr
 
 **Why.** Under v2.2, stage A part 8 measured:
 - F onsets at about 25 per minute (naturalistic 24.8, improvised 22.9), about half of them short gaze shifts;
+- **[corrected in v2.4: the next line confused V's margin with V's rate. V onsets run at about 10.6 per minute, so F is about 2.3 times V and about 70 % of events, not 97 %.]**
 - V onsets at 0.82 per minute.
 
 The primary readout as written ("nats per onset event, summed over V and F") would therefore be about 97 % F, and half of that gaze. Meanwhile m was defined on V. Q3a and Q3b would in effect test gaze timing, at a margin set for voice. Neither was intended.
@@ -258,3 +259,43 @@ The primary readout as written ("nats per onset event, summed over V and F") wou
    G1's plants go into **both** processes, at their own margins, and G1 must pass for ℓ and for each process row that is reported as decided.
 
 **Lesson (README lesson 11):** when processes with very different rates share a likelihood, a per-event sum is decided by the fastest process. Weight processes, not events, and set each margin on the process it is applied to.
+
+## Amendment v2.4: corrections and clarifications to v2.2–v2.3, after a spot-check (2026-11-30T23:51:22Z; still before the seal and before any arm is fitted)
+
+**1. The V rate (a correction).**
+- v2.3 called 0.82 per minute "the V rate". It is **m_V**, V's margin.
+- **The V rate is about 10.6 onsets per minute** (325,081 onsets over 30,780 min; median 10.81 across interactions).
+- So F (24.8 per min) is about **2.3 times** V and about **70 %** of events, not 97 %. The per-event sum would still have been decided mostly by F, half of it gaze, so v2.3's equal weighting stands.
+- **Like-for-like:** each margin is 10 % of its own process's within-person range. That is about 7.7 % of V's mean rate and 4 % of F's. The difference reflects the data and is reported, not equalised.
+
+**2. How a margin in onsets per minute becomes a planted effect.** n_t is centred, so a plant barely moves interaction-level rates. The plant is therefore defined on the instantaneous rate:
+- the planted log-hazard term is β_p · ñ_t, with ñ_t the in-fold standardised (unit sd within person) projection used by the planting gate;
+- β_p = log(1 + m_p / r̄_p), where r̄_p is the stratum's mean rate of process p;
+- naturalistic: β_V = log(1 + 0.82/10.6) ≈ 0.074; β_F = log(1 + m_F/r̄_F), using the listening-based values of item 5;
+- **in words:** a one-sd change in the engine's state moves the onset rate by the margin, at the mean rate;
+- the stage-B pilot converts each β_p into nats per event of its own process.
+
+**3. The F mark.** The mark is **log(1 + peak excursion)** over the triggering group's next 2 s, in robust-standardised units, with a conditional Gaussian (as V's log duration), together with the group as a categorical mark. Without the log, F's nats would hinge on a few extreme values (excursion sds up to about 124).
+
+**4. Per-person scale, made consistent with held-out scoring.**
+- For a held-out person's scored block, the median and MAD are computed on **her other blocks** (leave-one-block-out), as n_t's centring is.
+- For training-side people, they use all of their listening frames, as before.
+- The F outcome stays a property of her data alone. Nothing here is loaded at runtime (Q15).
+
+**5. F is scored on listening frames only.**
+- F's at-risk set is her **listening frames** (no speech of hers by VAD ∪ words, with a 0.5-s margin): the frames the HMM and its scaling were fitted on.
+- About 55 % of F onsets in part 8 fell outside listening, mostly in her own speech, where speech itself moves her head, gaze, lids and lips. Those onsets partly re-encode V, so they are excluded.
+- **m_F is recomputed** on this basis, by the same method as m (rate per listening minute; 10 % of the within-person p10–p90 range), and reported before stage B.
+
+**6. Rules on ℓ, stated in full.**
+- **Every decision quantity uses ℓ:** Q3a, the S1 − C3 condition (lower bound > 0), the S1 − C2 condition (lower bound > −m/2 with the averaged m), R1, Q3b, and the 2·m_b report row.
+- **m_b into F.** There is **one** attention plant through a fixed query direction, acting on both processes' hazards at the **same** plant scale. That scale is set so that the plant moves V's chance-corrected attribution share by m_b (V, worded onsets, where m_b was measured). F onsets need no J ≥ 2 or chance correction, because the plant is defined in the simulator, not on F's content. m_b in nats is the ℓ-weighted average of the two processes' nats under that plant.
+- **G1.** Each planted effect (m for Q3a, m_b for Q3b, 0) is planted into **V and F jointly**, as in the real arms. G1's pass (bias within ±20 %, coverage ≥ 90 % of 200) is required on **ℓ**. Bias and coverage on each process alone are reported.
+- **Single-process discordance (§6).**
+  - An effect in one process alone must reach about twice that process's own margin to pass on ℓ.
+  - If ℓ is null or inconclusive while one process row's lower bound exceeds that process's margin (at the Holm level of the two-row family), the outcome is reported as **"process-specific: V only" or "process-specific: F only"**. It is not a pass.
+  - **Design action:** A′ is not built as specified. A process-restricted A′ (moves of that process only) may be proposed and would need its own sealed test on new data (the improvised stratum's replication rows do not count as new).
+
+**7. Per-group F rows.** F is one hazard ("any group crosses"), so its survival frames cannot be split by group. The per-group report rows contain only **the event-frame and mark log-likelihood terms of onsets triggered by each group**. They are a decomposition of event terms, labelled as such, not per-group hazards.
+
+**Lesson (README lesson 12):** check every rate a margin is compared with against its source before writing an amendment. A margin read as a rate inflated a ratio fifteenfold.

@@ -157,3 +157,18 @@ The full naturalistic run may go ahead with this.
   - m_b is planted into both processes and averaged;
   - per-process rows and per-F-group rows are added as reports.
 - **Nothing else changes.** Stage B may start on naturalistic when its z completes.
+
+## Amendment v2.4 after a spot-check (search session, 2026-11-30T23:51:22Z)
+
+- **My error in v2.3:** I called 0.82 per minute the V rate. It is m_V. V runs at about 10.6 per minute, so F is about 2.3 times V (about 70 % of events), not 30 times. Please correct "twenty times" in part 7 and "30 times" in part 8 of the results file. Equal weighting stays.
+- **v2.4 sets out, in measurements/state-uptake.md:**
+  - the planted effect as β_p = log(1 + m_p / r̄_p) per sd of the state;
+  - the F mark as log(1 + peak) with a conditional Gaussian;
+  - per-person scaling from her other blocks for held-out scored blocks;
+  - **F scored on listening frames only**, with m_F recomputed per listening minute and reported before stage B;
+  - every decision quantity on ℓ;
+  - one attention plant for both processes;
+  - G1 planted jointly, required on ℓ;
+  - a "process-specific" outcome for discordance;
+  - per-group F rows as event-term decompositions only.
+- **Stage B still starts on naturalistic** when its z completes, once m_F (listening) is reported.
