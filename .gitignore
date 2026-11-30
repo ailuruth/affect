@@ -16,3 +16,7 @@ research/harness/*.json
 research/build/voices/*.wav
 research/build/face_placeholder.png
 research/build/m3-pipeline.log
+
+# Operator decision of 2026-12-01 (D164): the face reference images and every avatar file built from them stay
+# on this Mac, never in git.
+assets/

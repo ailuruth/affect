@@ -1401,3 +1401,41 @@ The safety net changes no frame of the counted routes (0.0 %). **F22 is a falsif
 **Caveat:** 28 trouble laughs is a small set. The interval on clause 1 is narrow only because ordinary laughs dominate the mean.
 
 **To change:** the fallback order is the spec's (r7 §6.7). Changing it is the operator's decision.
+
+## D164. The Mac's first priority is the agent's 3D face; the held-out programme pauses (recorded 2026-11-30T16:41:05Z)
+
+**Operator decision of 2026-12-01.**
+
+**1. Priority.**
+- The agent's 3D face comes first.
+- The held-out test programme (the F15 fallback, F22 diagnosis runs, further M3 rounds) pauses until the core mechanism from research/mechanism/ is chosen, because the learned parts it tests will change.
+- What is recorded stays.
+- **Stopped at 16:39Z:**
+  - **F15.gate.v2:** sealed at 16:33:05Z, started at 16:33:25Z, stopped before any readout. Its run token stays in the registry, unscored, and is never scored.
+  - **The unscored F22 diagnostic.**
+
+  Neither is needed by a hand-off the mechanism session is waiting on.
+- **State left behind:** the installed gate file is the improvised refit. The failed all-strata fit is kept as gates_all_v3.npz.
+
+**2. Visual identity (Principle 8, Q2): approved.**
+- The look comes from two AI-generated reference images the operator saved at assets/face-reference/. They depict no real person.
+- **Taken:** the face, long platinum-blonde hair, light eyes, hoop earrings, and the dark, warm overall tone.
+- **Not taken:** the school uniform, tie, robe, house crest or any other franchise element. The background people in both images are not used.
+- **Required:** the avatar must clearly read as an adult woman.
+- assets/ is in .gitignore. The images and every avatar file built from them stay on this Mac.
+
+**3. Method.**
+- A published one-shot head-avatar method, used as released, starting with LAM (arXiv 2502.17796).
+- Newer methods of the same kind are surveyed and chosen by measurement.
+- Reconstruction may run on a cloud GPU the operator sets up. Rendering and animation run live on this Mac.
+
+**4. The live face must:**
+- render in the existing browser page at ≥ 30 fps, within the ≤ 60 ms engine-to-display budget;
+- be driven by the engine's RenderFrame (52 ARKit blendshapes, head pose, eyes, blink, visemes). Any ARKit-to-FLAME mapping is published, its source stated, and listed in INNATE.lock as innate boundary code;
+- still be readable by the own-face reading (FaceLandmarker on the canvas at 10 Hz), with tracking reported;
+- keep the whole stack at ≤ 12 GB peak;
+- keep the hair and neck believable at the engine's head poses.
+
+**5. Report:** the methods compared, the choice and why, fps, latency, memory, own-face tracking, and screenshots.
+
+**To change:** a new operator decision. The paused tests resume from their sealed ids (F15.gate.v2 would be re-sealed as v3, since v2's run token exists).
