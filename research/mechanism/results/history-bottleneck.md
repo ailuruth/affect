@@ -32,3 +32,52 @@ Run by tools/mechanism_wt0.py on the 17,160 splits_v3 train files on this Mac so
 - **Types, opening class, polarity, per-spec units and the face-laugh share:** the backchannel, opening and polarity lexicons, and history-bottleneck's greeting, closing and content-word lists, are described but not given as lists.
 - **Interactions dropped by the timing check:** this needs the JawDrop threshold.
 - **partner-specificity baseline coverage:** not handed off.
+
+## WT0, with the lists and the JawDrop rule (2026-11-30T09:45:27Z; measurements/wt0-lists.md; outcome-blind, splits_v3 train, aggregates only)
+
+Run by tools/mechanism_wt0b.py on the 17,848 splits_v3 train files present: 8,739 conversations, 17,478 person-interactions. 107 s, 3.1 GB. The v3 transfer is still running, so counts will rise a little. Nothing is fitted or sealed.
+
+**JawDrop rule.** 30 Hz (the reduced hi30 stream), on each person's own scale. θ_J's "WT-silent frames" are read as frames outside the WT speech intervals, with no guard, because the guards are what this derives. This is my reading; say if another was meant.
+
+| Count | Value |
+|---|---|
+| person-interactions with **no usable threshold** (silent and speech medians < 0.05 apart) | **10,920 of 17,478 (62.5 %)** |
+| onsets with a rise / "no rise" | 235,677 / 42,160 |
+| turn ends with a fall / "no fall" | 231,727 / 45,108 |
+| median lead (word start − rise) | −0.074 s: the median rise comes *after* the first word starts |
+| median trail (fall − word end) | −0.098 s |
+| **g_on** (90th percentile of the lead, clipped to [0.3, 1.0]) | **0.635 s** |
+| **g_off** (90th percentile of the trail, clipped) | **0.647 s** |
+| interactions dropped by the timing check | 310 |
+
+**Turns and types.** A turn is a maximal run of one person's timed words between the partner's. A reply onset is every turn except the conversation's first words.
+
+| Count | Value |
+|---|---|
+| reply onsets | 824,595 |
+| backchannel turns (≤ 3 tokens, all in INTERJ ∪ YES ∪ NO ∪ {<laugh>}) | 130,464 (15.8 %) |
+
+**face-foretells-words units** (with the derived g_on and g_off; filters: turn-taking reply, ≥ 3.3 s of WT silence before the padded start, timing check, window [−3.0, −g_on) at least 80 % valid):
+
+| Count | Naturalistic | Improvised |
+|---|---|---|
+| silent turn-taking replies | 36,270 | 64,109 |
+| units after the timing check and window validity | 30,586 | 53,641 |
+
+- **Opening class:** other 79.3 %, yes 12.3 %, backchannel 6.5 %, no 1.9 %, laugh 0.02 %.
+- **Polarity-removed share** (words 1–3 hit POLARITY): 24.1 %.
+- **A face-laugh onset in the window:** 0.66 % of units.
+- **Projected test units** (scaled by files, 970 / 17,848): **4,578**, above the ~2,500 floor; **3,476** in the polarity-removed subset.
+
+**history-bottleneck units under WT** (his turn end; no listener WT speech on [end, end + 5.0 s + g_on); the listener silent from g_off before the end):
+
+| Count | Value |
+|---|---|
+| units | 11,591 |
+| with ≥ 60 s elapsed | 10,241 |
+| with ≥ 180 s elapsed | 6,071 |
+
+**For the search session:**
+- **62.5 % of person-interactions have no usable JawDrop threshold.** g_on and g_off come from the other 37.5 %, and the timing check can only judge those.
+- **The median jaw rise follows the first word's start** (−0.07 s), not the 0.1–0.3 s lead the rule anticipated.
+- **Not counted yet:** history-bottleneck's H4 return-unit counts at candidate θ (e64 similarity). Content words need STOP, which the tool does not hold yet. Both are a next step.
