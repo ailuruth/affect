@@ -76,7 +76,7 @@ So the agent's own learning by living shapes what is conditioned on *his words a
 - The approved constant text is fixed; any new fixed text needs the operator (Q36).
 
 **K10. Data scale (L14; mac-m3-measured-dyad-facts.md).**
-- Offline: about 20,000 recorded interactions of about 3.5–4 minutes, about 61 utterances each, with 2–3 rare events each. They are grouped into sessions in which one pair does a median of 9 interactions (about 30 minutes), and naturalistic participants meet up to 10 partners, so relationship effects across interactions are estimable (corrected 2026-11-29; notes/mac-m3-measured-dyad-facts.md). Words predict a listener's face change with R² 0.0017 (D134).
+- Offline: about 20,000 recorded interactions of about 3.5–4 minutes, about 61 utterances each, with 2–3 rare events each. They are grouped into sessions in which one pair does a median of 9 interactions (about 30 minutes), so the same pair's consistency across interactions is estimable (corrected 2026-11-29; notes/mac-m3-measured-dyad-facts.md). **But after the person-disjoint split, the naturalistic partner graph is nearly separate pairs** (measured 2026-11-30: 502 train people, 91 with ≥ 2 partners, a 2-core of 15 people, 167 components). So a partner-specific effect cannot be separated from the listener's own consistency or her day in naturalistic data. Only the improvised graph (2-core 66 people, 156 dyads; largest component 187) can separate actor, partner and relationship. Words predict a listener's face change with R² 0.0017 (D134).
 - Minute-scale face coupling between partners exists only in the smile group.
 - The speaking face is mostly articulation.
 - No audio features; no interoception.

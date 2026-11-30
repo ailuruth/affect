@@ -198,3 +198,23 @@ Nothing is sealed before Q41 is answered.
 | UB_L order, and the reply/time split for censoring; instrument in the positive reading | §2d |
 | Improvised: label, null cap, §7 rows, G3 extended, test row, budget, runner | §3 |
 | Missing counts | §1 |
+
+## 7. After stage A, part 2 (written after reading results/partner-specificity-source.md, 10:56Z; counts only)
+
+**What the counts settle in advance.** These follow from the sealed rules; no outcome is involved.
+
+| Readout | Sample | Expected status |
+|---|---|---|
+| Naturalistic SRM (Q1a, Q1b, Q3, L) | 2-core of 15 people and 16 dyads (9 familiar, 0 stranger) | **undecidable.** Its MDE80 will exceed the floor, and stage C will declare it so. Nothing is lost, because the amendment no longer relies on it |
+| UB, familiar | 22,360 S pair-pairs, 554 listener-sessions, 277 sessions | decidable by the SRM form if G2u's MDE80 ≤ 0.005, as estimated |
+| UB, stranger | 4,654 S pair-pairs, 124 listener-sessions, 62 sessions | likely inconclusive by design (estimate 0.008) |
+| UB_L | about 310–350 latency units per listener-session; censored share about 1 % | the reply/time split stays, but the reply part will carry little. UB_L,time is the informative one |
+| Improvised SRM (Q1a, Q1b, Q3, L, SC) | 2-core of 66 people and 156 dyads; 3-core of 51 and 136; one giant component (187); 96 repeat pairs with a median of 4 sessions | **the partner question's decision**, labelled "improvised, scripted scenarios" |
+| Laugh-excluded condition (WT) | removes about 9.2 % of windows | affordable |
+| Test | near empty for every graph readout | replication rows stay as stated |
+
+**Bootstrap rule.** Naturalistic has 167 components, so component resampling is allowed there, as ≥ 30 exist. It is not used for UB: sessions are the clusters, and the pigeonhole scheme is the co-primary. Improvised has 14 components, below 30, so the pigeonhole and session schemes only.
+
+**Actors cannot be identified.** The label "improvised, scripted scenarios" stays. No actor-versus-lay analysis is possible from the metadata read.
+
+**Still left in stage A:** the timing run (estimators and one G2 replicate, at the real size) and the val units for the key projections. Then the seal waits only on Q41.

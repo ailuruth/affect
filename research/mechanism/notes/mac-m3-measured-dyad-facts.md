@@ -46,3 +46,24 @@ D134's Λ target subtracts the 5 s before an utterance began. Segments average a
 - **The pipeline moved to splits_v3** (D76): one person can carry several IDs, and under v2, 2 people sat on both sides. v3 has 50 test people (v2: 41, of whom only 9 had at least 1 h). Round 2 on v3 is a replication, not blind. The operator is asked to confirm in Q40.
 - **F22 on recorded partners** (does the safety net hold an injected delayed copy below each limit, on real held-out people) is sealed blind. It runs once the v3 test side and refits are in.
 - **For the measurement specs:** their critiques' counts assumed splits_v2. The test-side numbers (41 people, the partner-graph estimates) must be recounted on v3 before any sealing.
+
+## Partner graph and unit counts (Mac stage A for M3, 2026-11-30, splits_v3 train, WT timing; outcome-blind)
+
+- **Naturalistic graph, after the split:**
+  - 502 people, 340 dyads;
+  - 91 people with ≥ 2 partners, 45 with ≥ 3;
+  - a **2-core of 15 people and 16 dyads**, and no 3-core;
+  - 167 components, the largest 25 people.
+
+  "Naturalistic participants meet up to 10 partners" holds for a few people only. For partner-specific effects, the naturalistic data are nearly separate pairs.
+- **Improvised graph:**
+  - 218 people, 298 dyads;
+  - a 2-core of 66 people and 156 dyads, and a 3-core of 51 people and 136 dyads;
+  - 14 components, the largest 187 people;
+  - 96 repeat pairs (a median of 4 sessions and 177 units each).
+- **Within-session repeat material is plentiful:** 116,858 position-matched same-pair pair-pairs across interactions (22,360 decile-matched in familiar sessions, over 277 sessions).
+- **Faces near laughs:** a laugh onset of either person falls within ±2 s of 9.2 % of silent-listening windows. The listener's own is 1.3 %.
+- **Reply latency:** under 1.5 % of partner turn ends get no reply within 5 s.
+- **Units after thinning:** a median of 2 silent-listening units per listener-interaction. About 21–25 % of listener-interactions have only 1.
+- **Prompt:** the `I` part of the file id is the prompt hash, so prompts never recur within a session. 842 of 976 train prompts recur across sessions with different partners.
+- **Actors** are not identifiable from the metadata read.
