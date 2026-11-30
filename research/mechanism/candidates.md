@@ -19,3 +19,12 @@ One line per candidate: idea, novelty verdict, main weakness, status (drafted, c
 Note (2026-11-30T08:51:59Z): the operator chose reading B of the novelty test. Candidates 3 (concern attention) and 4 (face-led speech) were "new pending measurement" under B, but both were dropped on concrete safety and design failures, which B does not change. They stay dropped. Their bottleneck claims are being measured: face-foretells-words is handed off, and history-bottleneck is being revised.
 
 Note (2026-11-30T11:30Z): before any measurement result, design-responses.md fixes what the search will design for each outcome of M1–M3. Only two outcomes can start a core candidate: M1 S2 passing (a plan-conditioned pre-speech display) and M2 H3 passing robustly (content-addressed reading of his recent words). Both are predicted to fail. The rest yield components, parameters from data, or closed directions.
+
+## Coupling into MiniCPM-o 4.5 (from 2026-11-30; problem-minicpm-coupling.md)
+
+| Candidate | Idea | Novelty verdict | Main weakness | Status |
+|---|---|---|---|---|
+| [A: felt-phase positional encoding](candidates/coupling-round-1.md) | each token is stamped with a phase φ_j = ω_j ∫ r_j(x) du + β_j(x) per RoPE band; attention depends on felt elapsed time and felt displacement; exact identity at neutral; order-preserving | author: new under B pending measurement (recombination under A: YaRN per-band scaling + CoPE/TEM-t path positions) | expression form and per-channel ceilings only indirect; out-of-distribution phases | drafted; critique under way |
+| [B: two-clock hazard](candidates/coupling-round-1.md) | the layer's 1-Hz probability owns *whether*; an engine density owns *when* within the unit; the same density drives the face's readiness display | component | – | drafted |
+| [C: signed-ceiling channel gain](candidates/coupling-round-1.md) | h ← h + Σ_k s_k U_k V_kᵀ h with s_k = c_k tanh(⟨a_k(x), b_k(ctx, rel)⟩): Q18 by construction | form taken (multiplicative low-rank mixture) | not new | drafted (component) |
+| [D: shared self/other latent](candidates/coupling-round-1.md) | the felt state as the latent of a sequential VAE over recorded listeners; prior = engine dynamics; posterior = reading him in own coordinates | training design | needs the partners' audio and video on the training cloud | drafted (training design) |
