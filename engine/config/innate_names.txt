@@ -67,6 +67,7 @@ embedding_dims
 energy_decay_per_min
 envelope_shape_s
 event_amplitude_half
+face_arkit_to_flame
 face_channels
 face_head_split
 face_map_spans

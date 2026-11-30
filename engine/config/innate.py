@@ -407,6 +407,19 @@ _TABLE = (
        "D164; web/face_lam.js HEAD_SPLIT", "body",
        "how a RenderFrame head rotation is shared over the avatar's neck and head bones (the cervical spine shares a "
        "head turn, the head itself taking the largest part); sums to 1"),
+    _C("face_arkit_to_flame", {
+        "rig": "aigc3d/LAM @ 339573649dd93df4cba8093a964e85a80d1b61f3: assets/sample_oac/template_file.fbx, baked into "
+               "each avatar's skin.glb by tools/generateARKITGLBWithBlender.py (the authors' ARKit export)",
+        "renderer": "gaussian-splat-renderer-for-lam 0.0.9-alpha.1 (models.lock): motionConfig, offsets all 0",
+        "scale_not_1": {"jawOpen": 1.2, "mouthClose": 0.2, "mouthDimpleLeft": 1.3, "mouthDimpleRight": 1.3,
+                        "mouthFrownLeft": 1.3, "mouthFrownRight": 1.3, "mouthFunnel": 1.3, "mouthLeft": 1.3,
+                        "mouthLowerDownLeft": 0.7, "mouthLowerDownRight": 0.7, "mouthPressLeft": 1.3,
+                        "mouthPressRight": 1.3, "mouthRight": 1.3, "mouthRollLower": 1.3, "mouthRollUpper": 1.3,
+                        "mouthShrugLower": 1.3, "mouthShrugUpper": 0.1, "mouthStretchLeft": 1.3,
+                        "mouthStretchRight": 1.3, "mouthUpperUpLeft": 1.3, "mouthUpperUpRight": 1.3}},
+       "source, per-target scale", "D164; LAM (2502.17796) release and LAM_WebRender, used as released", "body",
+       "the ARKit-to-FLAME mapping of the agent's face: the authors' published rig template and their renderer's "
+       "per-target scale (value x scale + offset), every other target 1.0; adopted unchanged, not tuned here"),
     _C("breath_estimator", {"frame_s": 0.1, "band_hz": [150.0, 2000.0], "high_hz": [2000.0, 6000.0],
                             "rate_window_s": 30.0, "rate_min_s": 10.0, "rate_range_per_min": [5.0, 40.0],
                             "floor_window_s": 60.0, "floor_pct": 10.0, "hold_db": 3.0, "hold_min_s": 4.0,

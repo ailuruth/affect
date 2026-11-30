@@ -208,3 +208,11 @@ The display adds at most one refresh (16.7 ms at 60 Hz) to reach the screen, so 
 **What renders now:** every target renders cleanly (screenshots in assets/screens/, not in git). The jaw opens with a dark mouth opening, and the smile, frown and brow raise are visible.
 
 **What remains:** the tracker hardly registers frowns, lowered brows, widened eyes, cheek squint and smiles on this avatar. Its blendshapes for them are small. It is re-measured on her avatar.
+
+## The ARKit-to-FLAME mapping, listed (2026-11-30T17:33:36Z)
+
+The operator asked that the mapping be stated with its source and listed in INNATE.lock. With LAM it is entirely the authors' own, and is adopted unchanged. INNATE.lock entry **face_arkit_to_flame** (category body) records it:
+- **the rig:** aigc3d/LAM at 33957364, assets/sample_oac/template_file.fbx. The authors' export (tools/generateARKITGLBWithBlender.py) bakes it into each avatar's skin.glb as 51 ARKit morph targets: all but tongueOut.
+- **the renderer's per-target scale:** gaussian-splat-renderer-for-lam 0.0.9-alpha.1 (hash-locked in models.lock). jawOpen × 1.2; mouthClose × 0.2; mouthLowerDown L/R × 0.7; mouthShrugUpper × 0.1; 17 other mouth targets × 1.3; everything else × 1.0, with all offsets 0.
+
+The head-pose split over the neck bones (face_head_split) is the one mapping that is ours; it is listed too.
