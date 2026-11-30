@@ -119,6 +119,7 @@ def closest_on_triangles(P: np.ndarray, V: np.ndarray, F: np.ndarray, k: int = 1
     from scipy.spatial import cKDTree
     cent = V[F].mean(1)
     _, cand = cKDTree(cent).query(P, k=min(k, len(F)))
+    cand = np.asarray(cand).reshape(len(P), -1)          # k = 1 returns a 1-D array
     best_d = np.full(len(P), np.inf)
     best_f = np.zeros(len(P), np.int64)
     best_b = np.zeros((len(P), 3))
