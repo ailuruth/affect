@@ -216,3 +216,65 @@ The operator asked that the mapping be stated with its source and listed in INNA
 - **the renderer's per-target scale:** gaussian-splat-renderer-for-lam 0.0.9-alpha.1 (hash-locked in models.lock). jawOpen × 1.2; mouthClose × 0.2; mouthLowerDown L/R × 0.7; mouthShrugUpper × 0.1; 17 other mouth targets × 1.3; everything else × 1.0, with all offsets 0.
 
 The head-pose split over the neck bones (face_head_split) is the one mapping that is ours; it is listed too.
+
+## Her avatar, live (2026-11-30T18:08:43Z)
+
+**The export.** The operator ran training/face_lam on his GPU machine with the frontal crop of REF.png. It worked after three fixes, now folded into training/face_lam:
+- PYTHONPATH set to the LAM checkout;
+- the sample motion "GEM", because "nice" is absent at 33957364;
+- Blender's system libraries.
+
+**Installed** with tools/install_avatar.py:
+- ~/affect-models/avatars/front.zip, sha256 214f43c6… in models.lock;
+- engine/config/avatar.txt names it, so the page serves it by default.
+
+**Contents:**
+- her own Gaussians and vertex order (they differ from the sample's);
+- skin.glb from the authors' ARKit template;
+- the template's animation.glb (identical to the sample's, never played).
+
+| Measure | Her avatar | The sample |
+|---|---|---|
+| frame rate | 60 fps | 60 fps |
+| engine → drawn, p50 / p95 / p99 | 10.2 / 17.6 / 18.2 ms | 9.8 / 18.1 / 18.9 ms |
+| Chrome process tree (face and own-face tracker), peak | 1.35 GB | 1.34 GB |
+| whole stack with the face (joint run 7.50 GB + Chrome) | about 8.9 GB (cap 12) | — |
+| own-face tracker finds the face | 5 of 5 reads at every setting | same |
+
+**Own-face read-back on her avatar:**
+
+| Target(s) | 0.25 | 0.5 | 0.75 | 1.0 |
+|---|---|---|---|---|
+| jawOpen | 0.26 | 0.60 | 0.78 | 0.83 |
+| browInnerUp | 0.57 | 0.69 | 0.76 | 0.84 |
+| mouthPucker | 0.03 | 0.35 | 0.88 | 0.98 |
+| eyeBlink L+R | 0.17 | 0.33 | 0.48 | 0.44 |
+| mouthSmile L+R | 0.03 | 0.10 | 0.26 | 0.36 |
+| mouthFrown L+R | 0.00 | 0.00 | 0.02 | 0.04 |
+| browDown L+R, eyeWide L+R, cheekSquint L+R | ≤ 0.04 at every level | | | |
+
+| Head commanded (pitch, yaw) | Tracker's yaw | Tracker's pitch |
+|---|---|---|
+| (0, 0) | −0.03 | −0.02 |
+| (0, +0.2) / (0, −0.2) / (0, +0.4) | +0.18 / −0.21 / +0.32 | −0.04 to −0.05 |
+| (+0.2, 0) / (−0.2, 0) | 0.00 / +0.02 | +0.20 / −0.17 |
+
+**Closed loop through the engine's channels** (render_loop_check):
+
+| Phase | LP read | JO read |
+|---|---|---|
+| neutral | 0.007 | 0.005 |
+| LP 0.8 | **0.33** (sample 0.17) | 0.008 |
+| JO 0.8 | 0.000 | **0.80** |
+| no frames (watchdog to rest) | 0.006 | 0.005 |
+
+**What the screenshots show** (assets/screens/her_face_sheet.png, never in git):
+- **Expressions:** neutral, smile, jaw open, brows up, blink and frown all render cleanly.
+- **Hair:** it moves with the head on nods and turns.
+- **The strongest combined pose** (yaw −0.4, pitch −0.25, roll 0.1) distorts the lower face somewhat, and the hair below the shoulders shears against the static bust.
+- **The bust** fades out below the hair, with no shoulders, as LAM's output does.
+- **The reference's edges:** red and yellow halos left by its background removal show as a fringe along the hair. A cleaner cut-out of the reference would remove them.
+
+**Adult appearance:** she reads as a young woman. Whether she clearly reads as an adult, as D164 requires, is the operator's judgment on the screenshots.
+
+**Still weak in the own-face reading** (P3): frowns, brow lowering, eye widening and cheek squint barely register on her avatar too. The template's targets for them are small.

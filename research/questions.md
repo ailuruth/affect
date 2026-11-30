@@ -32,6 +32,8 @@ The steps are in training/face_lam/README.md (setup.sh, then one command; LAM it
 - **You run it on your GPU machine:** copy front.zip back into ~/affect-models/avatars/ and tell me; the page switches to her face and I measure frame rate, delay, memory and how well the engine reads its own face, with screenshots for you.
 - **Not now:** the page keeps LAM's sample face for measurements, and her face waits.
 
+
+**Done (2026-11-30T18:08:43Z):** the operator ran it; front.zip is installed and the page shows her face (research/build/face-avatar.md, 'Her avatar, live'; screenshots in assets/screens/her_face_sheet.png).
 ## Q46. The face references show a fan-made Harry Potter character who is a school student: I am holding the reconstruction from them (2026-11-30T16:41:59Z; the method work continues on LAM's own example faces)
 
 The link you sent (t-stock.tistory.com/10) says where the two pictures come from:

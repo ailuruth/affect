@@ -16,11 +16,17 @@ the Mac; the operator's own picture, never in git). Nothing of the engine, no re
 2. Copy `setup.sh`, `lam_export.py` and `front.png` into one folder there, then:
    ```bash
    bash setup.sh
-   cd LAM && python ../lam_export.py --image ../front.png --out ../export
+   cd LAM && PYTHONPATH=$PWD python ../lam_export.py --image ../front.png --out ../export
    ```
-3. Copy `export/front.zip` (and the previews, to look at) back to the Mac, into `~/affect-models/avatars/`.
-   Tell the loop; it hashes the zip into models.lock and switches the page to it (`AFFECT_AVATAR=front.zip`).
+3. Copy `export/front.zip` (and the previews, to look at) back to the Mac, and install it there with
+   `uv run python -m tools.install_avatar path/to/front.zip` (it checks the zip, locks its hash and makes it the page's avatar).
 4. Delete the machine, or at least `front.png` and `export/` on it.
 
 `lam_export.py` makes the release's own calls in the release's order (app_lam.py's UI path, without the UI).
-It has not been run here (no CUDA on the Mac): if a step fails, send the error text back.
+
+**Run by the operator on 2026-12-01 (it worked), with three fixes now folded in:**
+- the driver needs `PYTHONPATH` set to the LAM checkout;
+- the sample motion "nice" does not exist at commit 33957364, so "GEM" is the default (it only sets the preview's cameras);
+- Blender 4.0.2 needs `libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxfixes3 libxxf86vm1 libegl1` (setup.sh installs them).
+
+Install the result on the Mac with `uv run python -m tools.install_avatar ~/Downloads/front.zip`.

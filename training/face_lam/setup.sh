@@ -2,6 +2,8 @@
 # One-time set-up of LAM on a Linux GPU machine with CUDA 12.1 (the operator's cloud; D164). Follows the release's
 # README and tools/AVATAR_EXPORT_GUIDE.md, pinned to the commit read on 2026-12-01.
 set -euo pipefail
+# Blender 4.0.2's shared libraries (operator's GPU run of 2026-12-01, Ubuntu)
+sudo apt-get update && sudo apt-get install -y libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libxfixes3 libxxf86vm1 libegl1
 LAM_COMMIT=339573649dd93df4cba8093a964e85a80d1b61f3
 git clone https://github.com/aigc3d/LAM.git && cd LAM && git checkout "$LAM_COMMIT"
 sh ./scripts/install/install_cu121.sh
@@ -18,4 +20,4 @@ mkdir -p thirdparties && wget -q https://download.blender.org/release/Blender4.0
 tar -xf blender-4.0.2-linux-x64.tar.xz -C thirdparties && mv thirdparties/blender-4.0.2-linux-x64 thirdparties/blender
 wget https://virutalbuy-public.oss-cn-hangzhou.aliyuncs.com/share/aigc3d/data/LAM/sample_oac.tar
 tar -xf sample_oac.tar -C assets/
-echo "set-up done; next: python ../lam_export.py --image ../front.png --out ../export"
+echo "set-up done; next (inside LAM/): PYTHONPATH=\$PWD python ../lam_export.py --image ../front.png --out ../export"

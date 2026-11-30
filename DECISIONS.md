@@ -1439,3 +1439,27 @@ The safety net changes no frame of the counted routes (0.0 %). **F22 is a falsif
 **5. Report:** the methods compared, the choice and why, fps, latency, memory, own-face tracking, and screenshots.
 
 **To change:** a new operator decision. The paused tests resume from their sealed ids (F15.gate.v2 would be re-sealed as v3, since v2's run token exists).
+
+## D165. Her avatar is the agent's face in the page (recorded 2026-11-30T18:08:43Z)
+
+**What:**
+- **The avatar:** LAM's one-shot reconstruction of the operator's approved reference (REF.png, its frontal view), exported on his GPU machine with training/face_lam.
+- **On this Mac:** installed by tools/install_avatar.py at ~/affect-models/avatars/front.zip (sha256 214f43c6… in models.lock; never in git), and made the page's default through engine/config/avatar.txt.
+- **Rendering:** the released WebGL renderer, driven only by RenderFrame:
+  - the authors' ARKit-to-FLAME mapping (INNATE.lock face_arkit_to_flame);
+  - our neck split (face_head_split);
+  - no canned clips.
+
+**Measured** (research/build/face-avatar.md):
+- 60 fps;
+- engine → drawn 10.2 / 17.6 / 18.2 ms at p50 / p95 / p99;
+- Chrome 1.35 GB, about 8.9 GB with the whole stack;
+- the own-face tracker finds her every time.
+
+**Open:**
+- **Adult appearance:** the operator judges whether she clearly reads as an adult (D164).
+- **Edges:** the hair-edge colour fringe from the reference's cut-out.
+- **Weak own-face reading:** frowns, brow lowering, eye widening and cheek squint barely register (P3).
+- **Live use:** the copy-ceiling channels stay off live until Q48(a) is answered (D162).
+
+**To change:** run training/face_lam on a new reference and install its zip; or set AFFECT_AVATAR, or edit engine/config/avatar.txt, to switch back (lam_sample_p2-1.zip is the sample).

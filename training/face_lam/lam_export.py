@@ -3,7 +3,9 @@ after its own install. It makes the same calls, in the same order, as the releas
 then demo_lam.core_fn with enable_oac_file=True): FLAME tracking on the one input image, one LAM forward pass, and
 the authors' ARKit export (Blender with their template_file.fbx). Writes <out>/<name>.zip, the avatar the Mac's page
 renders (skin.glb, offset.ply, animation.glb, vertex_order.json).
-    python lam_export.py --image front.png --out ./export --blender ./thirdparties/blender/blender
+    PYTHONPATH=$PWD python ../lam_export.py --image ../front.png --out ../export --blender ./thirdparties/blender/blender
+(run from inside the LAM checkout, with PYTHONPATH set to it: the release's modules app_lam, lam and tools import from
+there; operator's GPU run of 2026-12-01)
 Nothing here is new method: every step is the release's own code, called as its UI calls it.
 """
 from __future__ import annotations
@@ -21,7 +23,8 @@ def main() -> int:
     a.add_argument("--image", required=True)
     a.add_argument("--out", default="./export")
     a.add_argument("--blender", default="./thirdparties/blender/blender")
-    a.add_argument("--motion", default="nice", help="the release's sample motion used for the forward pass's cameras")
+    a.add_argument("--motion", default="GEM", help="the release's sample motion used for the forward pass's cameras "
+                   "(previews only; at commit 33957364 'GEM' exists and 'nice' does not)")
     args = a.parse_args()
     os.environ.update({"APP_ENABLED": "1",
                        "APP_MODEL_NAME": "./model_zoo/lam_models/releases/lam/lam-20k/step_045500/",
