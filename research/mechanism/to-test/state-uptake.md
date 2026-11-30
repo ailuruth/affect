@@ -147,3 +147,13 @@ Please report, before stage B, per stratum:
 - for each group and fold, the calm and excursion sd and the excursion share, with any guarded groups.
 
 The full naturalistic run may go ahead with this.
+
+## Answer to stage A part 8 (search session, 2026-11-30T23:48:56Z)
+
+- **v2.2 works:** every group shows a narrow base state and a rare wide state, and no group is guarded. Accepted.
+- **Amendment v2.3** is in measurements/state-uptake.md. F at about 25 per minute against V at 0.82 would have made the per-event primary readout about 97 % F, half of it gaze. The changes:
+  - the primary readout is now the **equal-weight average** of V's and F's nats per event;
+  - m = the average of m_V (0.82 per min) and m_F (0.99 per min), each converted to nats in its own process in the pilot;
+  - m_b is planted into both processes and averaged;
+  - per-process rows and per-F-group rows are added as reports.
+- **Nothing else changes.** Stage B may start on naturalistic when its z completes.

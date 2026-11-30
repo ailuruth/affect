@@ -224,3 +224,37 @@ The spec's own intent (§1: "excursion") was lost through the transform, not thr
 **What this does not change:** nothing involving V, m, m_b, the arms, or the contrasts.
 
 **Lesson (README lesson 10):** a transform that makes a signal Gaussian removes the very structure a two-state mixture is meant to find. Specify the mixture on a scale where the event of interest is in the tail.
+
+## Amendment v2.3: the primary readout weights V and F equally (2026-11-30T23:48:56Z; before the seal and before any arm is compared)
+
+**Why.** Under v2.2, stage A part 8 measured:
+- F onsets at about 25 per minute (naturalistic 24.8, improvised 22.9), about half of them short gaze shifts;
+- V onsets at 0.82 per minute.
+
+The primary readout as written ("nats per onset event, summed over V and F") would therefore be about 97 % F, and half of that gaze. Meanwhile m was defined on V. Q3a and Q3b would in effect test gaze timing, at a margin set for voice. Neither was intended.
+
+**The change (replaces §1's primary readout and §5's margin conversion):**
+
+1. **The primary readout:** the **equal-weight process average**,
+   ℓ = ½ (held-out nats per V event) + ½ (held-out nats per F event).
+   Each process is scored on its own events, and each process counts once.
+2. **Margins in that metric:**
+   - **m_V** = 0.82 V onsets per minute (stage A part 3);
+   - **m_F** = 0.99 F onsets per minute, 10 % of the within-person range of F rates, by the same method (part 8). Improvised: 0.80 and 1.04.
+   - In the stage-B pilot, each is converted to nats per event by planting into its own process.
+   - **m = ½ (m_V in nats) + ½ (m_F in nats).**
+   - m_b is planted into both processes the same way, then averaged.
+3. **The decision rows** Q3a and Q3b use ℓ and these margins. The Holm family stays at two.
+4. **New report rows (not decision rows):**
+   - Q3a and Q3b per process (V; F), each at its own margin;
+   - for F, per triggering group (the categorical mark: gaze, brow, head pitch, head yaw, lids, smile), as nats per event of that group.
+
+   So it is visible whether an F effect is gaze alone.
+5. **Unchanged:**
+   - the F definition (v2.2);
+   - θ_F;
+   - the arms, controls, gates and bootstrap.
+
+   G1's plants go into **both** processes, at their own margins, and G1 must pass for ℓ and for each process row that is reported as decided.
+
+**Lesson (README lesson 11):** when processes with very different rates share a likelihood, a per-event sum is decided by the fastest process. Weight processes, not events, and set each margin on the process it is applied to.
