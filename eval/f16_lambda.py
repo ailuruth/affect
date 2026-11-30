@@ -51,6 +51,11 @@ PREDICTION = Prediction(
     {"op": "gt", "readout": "diff_lo95", "value": 0.0},
     "held_out", falsifier="F16", source="spec §5.1 F16; §3.2 Λ")
 
+PREDICTION_V2 = Prediction(
+    "F16.lambda.v2", PREDICTION.statement + " (Round 2, on splits_v3 with fits refitted on its train side; registered after about 600 of its 970 test files were already on this Mac and most of them scored in round 1 on splits_v2: a replication, not a blind test.)", PREDICTION.criterion, PREDICTION.harness,
+    falsifier=PREDICTION.falsifier, source=PREDICTION.source)
+ROUNDS = {1: PREDICTION, 2: PREDICTION_V2}
+
 
 def winced(listener_v, listener_valid, t_end: float):
     i0 = int((t_end + K.TROUBLE_WINDOW_S[0]) * 10)
@@ -109,7 +114,8 @@ def difference(pred, wince, who, boot: int = BOOT, seed: int = 0) -> dict:
             "n_winced": int(wince.sum()), "n_rest": int((~wince).sum()), "listeners": int(len(people))}
 
 
-def run() -> int:
+def run(round_: int = 2) -> int:
+    test_id = ROUNDS[round_].test_id
     reg = Registry(REGISTRY)
     sides = json.loads(SPLITS.read_text())["files"]
     reduced = sorted((Ld.ROOT / "reduced").glob("*/*/*.npz"))
@@ -120,7 +126,7 @@ def run() -> int:
         raise SystemExit("F16: no test-side file yet")
     if int(z["train_files"]) != n_train:
         raise SystemExit(f"F16: Λ was fitted on {int(z['train_files'])} train files, {n_train} are present: refit it")
-    tok = reg.start_run(TEST_ID)
+    tok = reg.start_run(test_id)
     rows = rows_of(test)
     model = EMB.load()
     texts = [t for _, t, _ in rows]
@@ -129,22 +135,23 @@ def run() -> int:
     obs = difference(pred, [w for _, _, w in rows], [p for p, _, _ in rows])
     obs.update(test_files=len(test), lambda_sha256=hashlib.sha256(FL.OUT.read_bytes()).hexdigest())
     sc = reg.score(tok, obs)
-    out = REGISTRY.parent / "results" / f"{TEST_ID}.{tok.run_id}.json"
+    out = REGISTRY.parent / "results" / f"{test_id}.{tok.run_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"test_id": TEST_ID, "run_id": tok.run_id, "passed": sc.passed, "scored_at": sc.scored_at,
+    out.write_text(json.dumps({"test_id": test_id, "run_id": tok.run_id, "passed": sc.passed, "scored_at": sc.scored_at,
                                "observed": sc.observed, "detail": sc.detail}, indent=1, default=str) + "\n")
     print(json.dumps({"passed": sc.passed, **obs}))
     return 0
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("action", choices=("register", "run"))
-    a = p.parse_args(argv)
-    if a.action == "register":
-        print(json.dumps(Registry(REGISTRY).register(PREDICTION)))
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    a.add_argument("action", choices=("register", "run"))
+    a.add_argument("--round", type=int, default=2, choices=(1, 2))
+    args = a.parse_args(argv)
+    if args.action == "register":
+        print(json.dumps(Registry(REGISTRY).register(ROUNDS[args.round])))
         return 0
-    return run()
+    return run(args.round)
 
 
 if __name__ == "__main__":

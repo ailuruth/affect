@@ -1074,3 +1074,16 @@ To change: the joining of interactions in `person_session` (for example with a g
 - **Runs after** the population reader is fitted on the complete splits_v3 train side. It refuses Λ or reader fits from another split or train side. Tests pass (2).
 
 To change: FITTED_ROWS, HELD_ZERO, LAMBDAS, PRE_S in engine/dyads/fit_ld.py.
+
+## D143. After the splits_v3 transfer, the M3 fits and held-out tests run on their own (recorded 2026-11-30T08:43:13Z)
+- **New `tools/m3_pipeline.py`**, started at 2026-11-30T08:43:13Z, waits for the transfer process to exit. It then checks that every planned file is reduced or a known-empty release, and runs in order:
+  1. text → Λ → population reader → q̂ → L_d → signs;
+  2. the M3 data check;
+  3. F16 and F24 **round 2** (registered just before their runs, under new ids);
+  4. F22 (sealed blind, D141).
+- It stops at the first failure. Everything goes to research/build/m3-pipeline.log (summary numbers only).
+- **Round 2 of F16 and F24** (`*.v2`) has the same criteria as round 1. Each prediction's own statement says it is a replication, not blind, because about 600 of the 970 v3 test files were on this Mac first.
+- `engine/learn/fitted.py` now uses each part's **most recent** scored F24 test, so round 2 on the refitted q̂ replaces round 1's verdict on the v2 fit.
+- `install` also loads the population reader and L_d (row order checked against the engine's), each only after its inputs are installed.
+
+To change: STEPS in tools/m3_pipeline.py.

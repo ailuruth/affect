@@ -1,5 +1,6 @@
 """Install the M3 fits into a `Learned` (engine/routes/learned_t.py): the utterance encoder (MiniLM + the 64-d
-projection), Λ, q̂ and the population words model (surprisal), from ~/affect-models/fitted/ (engine/dyads/fit_*.py).
+projection), Λ, q̂, the population word reader, the listener display L_d and the population words model
+(surprisal), from ~/affect-models/fitted/ (engine/dyads/fit_*.py).
 
 A part whose held-out F24 test fired is installed **disabled** (spec §3.2 "Any part failing F24 is disabled (set to
 its context-free constant or 0)"): `F24_TESTS` maps each sealed F24 test id to the part it governs, and the
@@ -21,19 +22,20 @@ from engine.boundary import embed as EMB
 FITTED = EMB.MODELS_DIR / "fitted"
 EMPTY_RELEASED = 86
 REGISTRY_LOG = Path(__file__).resolve().parents[2] / "research" / "eval" / "registry" / "log.jsonl"
-F24_TESTS = {"F24.qhat.calibration.v1": "qhat"}
+F24_TESTS = {"F24.qhat.calibration.v1": "qhat", "F24.qhat.calibration.v2": "qhat"}
 
 
 def f24_failed(log: Path = REGISTRY_LOG) -> set:
-    """The parts whose sealed F24 test was scored and failed (the registry log's "score" events)."""
+    """The parts whose most recently scored F24 test failed (the registry log's "score" events, in order): a later
+    round on refitted parts replaces an earlier one."""
     import json
-    out = set()
+    last = {}
     if Path(log).is_file():
         for line in Path(log).read_text().splitlines():
             rec = json.loads(line) if line.strip() else {}
-            if rec.get("event") == "score" and rec.get("test_id") in F24_TESTS and rec.get("passed") is False:
-                out.add(F24_TESTS[rec["test_id"]])
-    return out
+            if rec.get("event") == "score" and rec.get("test_id") in F24_TESTS:
+                last[F24_TESTS[rec["test_id"]]] = rec.get("passed")
+    return {part for part, passed in last.items() if passed is False}
 
 
 class PartialFit(RuntimeError):
@@ -77,6 +79,22 @@ def install(L, fitted: Path = FITTED, encoder_model=None, log: Path = REGISTRY_L
             done.append("qhat:disabled")
         else:
             done.append("qhat")
+    pop_p, ld_p = Path(fitted) / "popreader.npz", Path(fitted) / "listener_display.npz"
+    if pop_p.is_file() and "enc" in done:
+        z = np.load(pop_p)
+        _complete(z, "population reader")
+        for k in ("W1", "b1", "W2", "b2", "Wv", "bv"):
+            setattr(L.pop, k, np.asarray(z[k], float))
+        L.pop.trained = True
+        done.append("pop")
+    if ld_p.is_file() and "pop" in done:
+        z = np.load(ld_p)
+        _complete(z, "L_d")
+        from engine.config.channels import TABLE
+        assert [str(c) for c in z["rows"]] == [TABLE.codes[i] for i in L.ld.out], "L_d fit rows differ from the engine's"
+        L.ld.W = np.asarray(z["W"], float)
+        L.ld.trained = True
+        done.append("ld")
     if w_p.is_file():
         _complete(np.load(w_p), "words model")
         kn = KneserNey.load(w_p)

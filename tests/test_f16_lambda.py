@@ -27,3 +27,8 @@ def test_prediction_is_registered_and_sealed():
     rec = reg._read(F.TEST_ID)                       # refuses a file that does not match its own hash
     assert rec["content_sha256"] == F.registry_sha(F.PREDICTION) and not rec["synthetic"]
     assert any(x["event"] == "register" and x["test_id"] == F.TEST_ID for x in reg.verify_log())
+
+
+def test_round_two_is_a_new_id_with_the_same_criterion_and_says_it_is_not_blind():
+    assert F.PREDICTION_V2.test_id.endswith("v2") and F.PREDICTION_V2.criterion == F.PREDICTION.criterion
+    assert "not a blind test" in F.PREDICTION_V2.statement

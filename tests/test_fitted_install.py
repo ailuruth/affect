@@ -25,6 +25,13 @@ def _write(d, train_files=20270):
     np.savez(d / "qhat.npz", b0=-4.0, beta=np.zeros((5, 7)), knots=np.tile(np.linspace(0.05, 0.8, 6), (5, 1)),
              directions=np.array([-1, -1, 1, 1, 1.0]),
              inputs=np.array(["lam_his_last", "lam_his_prev", "lam_agent_last", "turn_order", "surprisal"]), **meta)
+    np.savez(d / "popreader.npz", W1=rng.standard_normal((80, 64)) * 0.01, b1=np.zeros(64),
+             W2=rng.standard_normal((64, 3)) * 0.01, b2=np.full(3, 0.1), Wv=np.zeros((64, 3)), bv=np.zeros(3), **meta)
+    from engine.config.channels import TABLE
+    from engine.routes.learned_t import ListenerDisplay
+    ld = ListenerDisplay()
+    np.savez(d / "listener_display.npz", W=np.full(ld.W.shape, 0.001), rows=np.array([TABLE.codes[i] for i in ld.out]),
+             **meta)
     texts = ["the cat sat on the mat", "a dog ran", "the dog sat"] * 4
     kn = KneserNey(texts)
     ms = np.array([kn.mean_surprisal(t) for t in texts])
@@ -37,7 +44,8 @@ def test_install_complete_fits(tmp_path, monkeypatch):
     monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
     L = Learned()
     got = F.install(L, tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")
-    assert got == ["enc", "lam", "qhat", "surprisal"]
+    assert got == ["enc", "lam", "qhat", "pop", "ld", "surprisal"]
+    assert np.allclose(L.pop(np.zeros(64), np.zeros(16)), 0.1) and L.ld.trained
     e = L.enc.encode("the cat sat")
     assert e.shape == (64,) and np.any(e) and not np.any(L.enc.encode(""))
     assert abs(float(L.qhat(np.zeros(5))) - 1 / (1 + np.exp(4.0))) < 1e-12
@@ -75,3 +83,11 @@ def test_a_fit_on_another_split_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
     with pytest.raises(F.PartialFit, match="splits_v2"):
         F.install(Learned(), tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")
+
+
+def test_the_latest_f24_round_decides(tmp_path):
+    import json
+    log = tmp_path / "log.jsonl"
+    ev = lambda tid, ok: json.dumps({"event": "score", "test_id": tid, "passed": ok})  # noqa: E731
+    log.write_text(ev("F24.qhat.calibration.v1", False) + "\n" + ev("F24.qhat.calibration.v2", True) + "\n")
+    assert F.f24_failed(log) == set()
