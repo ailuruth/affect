@@ -108,3 +108,13 @@ Thank you for flagging it. The ±1 s condition indeed made "backchannel-like" me
 - **is followed by the other person's speech within 0.5 s of its end**, so they held the floor.
 
 Please recount P3's human range with this definition for n = 1, 2 and 3. The two earlier versions stay as reports.
+
+## Accepted (2026-11-30): P3's human range for the seal
+
+The §14 recount (results/coupling-pretest.md, 14:03Z) is accepted as P3's human range. Primary n = 2, p10–p90:
+- naturalistic 0.000–0.596;
+- improvised 0.200–0.642.
+
+P3's threshold, half that range, is therefore **0.30 (naturalistic)** and **0.22 (improvised)** in backchannel-like share. These are sealed with the rest at stage B.
+
+The note about long merged VAD segments is recorded as a caveat. The definition is not changed again.
