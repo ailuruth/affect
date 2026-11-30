@@ -1,6 +1,6 @@
 """The label lint (spec §7.4): no affect label below Claude.
 
-Scans engine/, eval/, web/, tools/ and tests/: every file's name and directory names, and every file's whole text
+Scans engine/, eval/, web/, tools/, tests/ and training/: every file's name and directory names, and every file's whole text
 (Python: also the decoded value of every string literal, so escapes cannot hide a word). Scanning the whole text
 covers identifiers, attributes, keyword arguments, dict keys, strings, f-string parts, comments and docstrings in
 Python; identifiers, strings and comments in JavaScript and HTML; keys and values in JSON, YAML, TOML and .lock.
@@ -10,7 +10,7 @@ PascalCase at each lower-to-upper change, acronym ends and letter-digit boundari
 fullmatched against the stem table in tests/lint_stems.py.
 
 Allowlist (by path, reviewed): engine/omega/instruction.txt; the fork-line constants in engine/omega/lines.py;
-DENY_FIELDS in engine/dyads/loader.py; GREET_CLOSE in tools/mechanism_wt0_h4.py (D146); tests/lint_stems.py. Documentation .md files outside the scanned trees are
+DENY_FIELDS in engine/dyads/loader.py; GREET_CLOSE in tools/mechanism_wt0_h4.py (D146); DENY in training/prepare_manifest.py; tests/lint_stems.py. Documentation .md files outside the scanned trees are
 not scanned at all. Usage: python tools/lint_labels.py [root]  (exit 1 on any hit).
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCANNED = ("engine", "eval", "web", "tools", "tests")
+SCANNED = ("engine", "eval", "web", "tools", "tests", "training")
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git", ".venv", "node_modules"}
 BINARY_SUFFIXES = {".npy", ".npz", ".pyc", ".png", ".jpg", ".wasm", ".task", ".bin", ".onnx"}
 ALLOW_FILES = {"engine/omega/instruction.txt", "tests/lint_stems.py"}
@@ -30,7 +30,9 @@ ALLOW_CONSTANTS = {"engine/omega/lines.py": {"LINE_WHAT_HE_SAID", "LINE_HOW_HE_S
                    "engine/dyads/loader.py": {"DENY_FIELDS"},
                    # the mechanism search's fixed greeting/closing phrases ("take ..."), used only to exclude
                    # utterances from a count; an offline measurement tool, never the engine (D146)
-                   "tools/mechanism_wt0_h4.py": {"GREET_CLOSE"}}
+                   "tools/mechanism_wt0_h4.py": {"GREET_CLOSE"},
+                   # the A13 denylist, repeated so the cloud job can refuse those fields without the engine package
+                   "training/prepare_manifest.py": {"DENY"}}
 
 _CAMEL = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
 
