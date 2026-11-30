@@ -2,6 +2,31 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 25: first held-out results, a corrected split, and everything set to run by itself (2026-11-30T09:12:16Z)
+
+- **First tests on people the agent never learned from** (sealed before their data was on this Mac; full numbers in research/build/m3-heldout.md):
+  - **Passed:** the model of how a listener's face reacts to words rates utterances that made the listener wince higher than the rest. The effect is real but very small.
+  - **Failed:** the model of whether the listener laughs within 2 s. New listeners laughed less than the training ones, and it barely told laugh-likely utterances apart. As the plan fixes for this case, it is switched off: the agent's own laugh at your turns then comes only from Claude's words.
+- **A mistake corrected:** I had used an older division of the recorded people. On it, 2 people were on both sides, and only 9 test people had an hour or more of recording.
+  - You chose the newer division (Q40). Its remaining files are downloading: about 6,000 left, roughly 1.3 hours.
+  - The first results stay on record. The ones that count will be the second round on the newer division.
+- **Built since Report 24:**
+  - the agent's speech playing in the page, with the mouth moving to it;
+  - learning code for how a person's own face follows their words, how a listener's face moves in the 20 s after someone speaks, and when people take turns;
+  - a test that the agent cannot copy your face with a delay. Its prediction was sealed before it had ever been run on anything, so that one is a truly blind test.
+- **Runs by itself:** when the download finishes, every part is relearned on the newer division, then the tests run, without me needing to be around.
+- **Some rows the agent cannot learn from what is on this Mac** (so they stay at zero), with the reasons written down:
+  - up/down gaze: the dataset doesn't say which of its numbers is vertical;
+  - voice loudness and pitch range: no audio was downloaded, only movement and words;
+  - speaking rate: it needs a definition first.
+- **What failed and was fixed:**
+  - a long network outage stalled the download for hours; it now gives up on dead connections after 60 s;
+  - a test run crashed on exit.
+- **Tests:** all automatic checks pass (462).
+- **What needs you:**
+  - **Q41 (just below):** may the dataset's voice on/off timing files be opened? Two measurements from the mechanism search wait on it.
+  - When convenient: the laugh listening test, the sittings of Report 21 (camera, reading aloud, breathing; about 30 minutes, on mains power), and filming the echo rig.
+
 ## Q41. May the recorded conversations' voice-activity files be opened? (2026-11-30T09:04:35Z; two measurements wait on it, nothing else does)
 
 The mechanism-search session has handed over two measurements of people: whether a person's face before speaking hints at what they then say, and whether earlier conversation predicts a listener's face beyond what the engine already reads. Both start by marking exactly when each person starts and stops speaking. For that they ask for the dataset's voice-activity files: about 23 MB of on/off speech timing per file, no audio, no words, no labels.
