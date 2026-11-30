@@ -232,3 +232,57 @@ The form recommended for the Claude–layer division of labour. It is not claime
   - The decision to call is a function of the layer's hidden state, which hears his raw voice (R) and receives route H's biases. So **the call itself is counted under route H's per-unit bound.** It is a control token like the others: its logit gets no partner-caused bias, and the KL of its distribution is included in the chain-rule sum (F3′).
   - Claude never reads the engine's state (Principle 4).
 - **Open:** where the fragment-integration and delegation training data come from (F9). Claude-written fragments from Seamless transcripts would need the transcripts on the cloud, under the same amendment.
+
+## 9. The frame, version 3: the eleven fixes of critique-coupling-frame.md (2026-11-30)
+
+**Conditional on both masks.** The frame holds only if the operator approves masking his face in the layer's video (Q42) **and** flattening his voice for the layer's hearing (Q42's audio counterpart).
+- Without either mask, route R carries his face or voice, unbounded, into words, voice, timing, Claude's transcript and B_T. No design can bound that.
+- WORLD flattening removes pitch and energy only. Rate, rhythm, voice quality and his laughter stay in R, and remain unbounded unless also masked. That is stated for his decision.
+
+**F2″. Route H, with an accountant.**
+- **Where biases act.** Route H's biases act on the control tokens at every position where they can occur: the decision, and each text position for `<|turn_eos|>` and `<|chunk_eos|>`.
+- **The accountant.**
+  - A worst-case accountant computes each position's KL between the biased and unbiased control-versus-text categorical. Truncation runs over text tokens only.
+  - It clips the bias so that the sum over positions stays ≤ ε_u per unit and ≤ ε_T per turn.
+  - ε_u and ε_T are sealed numbers, chosen by the operator. M5's B1 dose–response gives the timing range each ε allows, which is stated beside it.
+- **Expected effects under the ceilings.** The expected effect of the biases on the voice-timing channels (speaking rate, pause length, turn length) is computed from the biased and unbiased distributions. It is held under those channels' per-expression ceilings (Q18), as a slope against his same channel at the ledger's lags, not as a size.
+- **The sampler.** The smooth sampler for control tokens is specified against llama.cpp-omni's C++ `sample_with_hidden_and_token`, including:
+  - the listen→`tts_bos` remap;
+  - the forced `chunk_eos`;
+  - the `turn_eos` length penalty.
+
+  It is named as plumbing for the build session. M5 and the Full-Duplex-Bench baselines are re-run on it, because it changes the base layer.
+
+**F2‴. Route H in the voice: through a surrogate.**
+- The TTS-conditioning shift is admitted only with a **learned output-prosody surrogate**: a map from (shift, TTS state) to the change in output F0, energy and rate. It is validated offline against real second synthesis passes on the training cloud, with its error stated.
+- The voice ledger applies the slope bound to the surrogate's partner-caused component, and attenuates the shift **before** synthesis.
+- The TTS cache term is bounded by evaluating the surrogate over the whole turn.
+- Until the surrogate is validated, route H's TTS shift is **off**.
+
+**F4′. π reads only partner-free inputs:** the decision probability computed **without** route H's bias (the logits are available before the bias is added), plus partner-free state. π is then route P.
+
+**F1′. The agent's own acts are re-typed.**
+- The layer is driven by route H, and by route R if unmasked. So its words, timing and prosody, and the engine's face, laughs and π offsets, are **H-influenced acts**.
+- They are excluded from B_T's learning targets and weights, and from route-P write inputs. **The shadow's acts are used in their place**: the engine's face and laugh shadows, and π's partner-free version. The layer has no shadow words, because a second layer pass is unaffordable.
+- So B_T's own-words inputs (L_d, q̂, g_o, Λ_V(own)) lose the agent's own words as a teaching signal. That would be a regression from the build core, where Claude's words were T.
+- **The alternative is the operator's:** a bounded K4 relaxation (L27). B_T may read the layer's words, because their partner-caused part is bounded by ε_T per turn.
+- **This is put to him as question D3, with this cost stated.**
+
+**F8′. Laughs.** The fixed no-overlap constraint is removed. Laugh and speech onsets are one learned joint onset policy over one vocal channel, fitted on Seamless onsets (both kinds), with no rule about which may follow which. A physical limit that the renderer cannot mix the two streams, if one exists, goes in the audit table as a rendering limit.
+
+**F3″. Claude.**
+- **Memory-snippet retrieval** is keyed on partner-free state only (K6).
+- **Regulation.** In the build core, Claude's reply closes g and g_o and supplies naming (P_name), and Claude no longer writes the words. A route that reaches Claude's words through the layer must be mapped onto the frame; that mapping is an open item.
+- **The residue** with Principles 4 and 10 is handed to the operator. The layer's KV cache is in effect a second latent that holds his raw input, and π, the delegate head and the TTS surrogate are new learned parts outside the core's J. Their only justification is the operator's decision (D155).
+
+**F10. Forbidden.**
+- the emotion tokens `<|emotion_start|>`/`<|emotion_end|>`;
+- CosyVoice2's label and instruction path;
+- any online adaptation reading anything but masked or partner-free signals.
+
+**F11. Costs of this frame, stated for the operator.** These follow from the requirements as they stand:
+1. **No face-conditioned content.** His face cannot change *what* the agent says, only (bounded) whether and when it speaks, and its tone through the surrogate. K4b allows conditioning (comforting him because he looks sad); this frame cannot do it.
+2. **Turn-taking cues lost.** Pitch fall, energy and gaze are masked from the layer, and return only as a small-ε bias. Full-Duplex-Bench timing may suffer, and M5's arm V prices it.
+3. **Backchannel latency.** Onset ≥ cue + U(0, 1 s) + L. To be checked against the Seamless onset distribution.
+4. **Fallback F5(ii)** (dropping vision) breaks requirement 3, and needs the operator's consent.
+5. **The body's drives have no trained voice in timing or tone.** No recorded input drives them, and no innate map from drives to the layer exists.
