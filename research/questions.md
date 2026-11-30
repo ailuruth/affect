@@ -2,6 +2,22 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Operator decision, 2026-12-01 (written by Claude in chat on the operator's instruction; answers Q50): the face is built with UIKA, and the avatar is ready
+
+The operator asked Claude (chat) to try every option, pick the best-looking face, carry on, and deliver the files to this Mac. Done on a RunPod A40 (Secure Cloud), now deleted.
+
+1. **Q50 is answered.** The operator registered at FLAME and downloaded flame2023.pkl and FLAME_masks.pkl himself (assets/flame/). DINOv3 is not needed for UIKA inference: the runner builds the model with skip_pretrained_weights=True and the checkpoint loaded with 0 missing keys. Nothing else is needed from him.
+2. **Method:** UIKA (Wu et al., CVPR 2026, github.com/ant-research/UIKA, MIT; weights huggingface.co/Yuukki/UIKA), used as released, set up with cu121 wheels of the release's torch 2.3.0 / xformers 0.0.26.post1 (scripts in assets/gpu-upload/: setup_uika.sh, export_uika.py, testvec_uika.py; dlib needed cmake first).
+3. **Which references:** six input sets were compared on orbit renders (assets/... in the zip: compare6.jpg, rows top to bottom): all 23 Gemini views; 10 Gemini neutral angles; Gemini front only; **REF.png's five cleaned views (clean/front, three_quarter_left/right, profile_left/right)**; the original front.png only; REF five plus the 10 Gemini angles. Chosen: **REF's five cleaned views** (row 4). It is the closest to REF and the cleanest at the side angles; single-image sets broke at the sides (hair streaks, earring blobs) and the Gemini sets averaged the face.
+4. **The avatar file:** her_uika.zip (85 MB) was downloaded by Chrome into ~/Downloads. Move it to ~/affect-models/avatars/her_uika/ and unzip; it is never committed. Contents of her/:
+   - avatar.npz: the model's canonical Gaussians (133,541; xyz, offset, rotation, scaling, opacity, shs with use_rgb=True so shs is RGB) and, per Gaussian, exactly what UIKA's UVFlameHead.forward uses to animate them: expr_dirs [N,3,100] (float16), lbs_weights [N,5], plus J_rest [5,3], J_expr_dirs [5,3,100], parents, and the UV binding (pix_to_v_idx, pix_bary). Shape is zero (UIKA uses cano_shape).
+   - Animation, as in UIKA: x = xyz + expr_dirs·expr; joints J = J_rest + J_expr_dirs·expr; FLAME LBS over joints (global rotation, neck, jaw, two eyes) with lbs_weights; add translation. Rotation, scale, opacity and colour stay fixed.
+   - testvectors.npz: for 3 frames of UIKA's sample motion, the FLAME parameters and UIKA's own animated positions of 4,096 fixed Gaussians (idx). A re-implementation must match these to float tolerance before it is used.
+   - canonical.ply, meta.json, preview_orbit/ (video and metadata), compare6.jpg.
+   - The arrays derive from FLAME 2023 (academic licence): keep them out of git.
+5. **Build next, first priority:** a renderer path in the page for this avatar (bary-bound, FLAME-driven Gaussians, not LAM's skin.glb format), driven by the existing RenderFrame through the ARKit-to-FLAME mapping; verify against testvectors.npz; then measure fps, delay, memory with the whole stack, and the own-face reader, and post screenshots of neutral and a few expressions. Keep LAM's front.zip as the fallback.
+6. **Known limits:** the hair stops at the shoulders (head-only method); stage 3 of the face instruction (long hair) stays open. The operator said the first UIKA result looked a little less pretty than the reference; judge the screenshots against REF and say plainly if it still looks off.
+
 ## Q50. UIKA needs two downloads only your accounts can make, on the GPU machine (2026-11-30T18:35:03Z)
 
 UIKA's release (install/prepare_assets.md) downloads its own weights, but not these. The job checks for them and stops with a message if they are missing.
