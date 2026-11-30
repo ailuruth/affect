@@ -2,6 +2,34 @@
 
 Newest first.
 
+## Report 5: one constraint set, two measurements ready to run, and the newest literature (2026-11-30T00:48:48Z)
+
+- **One constraint set** (constraints.md). The 24 lessons from the four dropped candidates are now one list of 16 constraints. Every new design is checked against it before critique. It shows three things no candidate had stated:
+  - **Two parts of the body.** The agent needs a part that may feel your face (for strong expressions, your Q22 answer) and a separate part that learns and scores choices, which your face can never write.
+  - **The safety net covers only the face.** It limits how far the agent's face moves toward copying yours, not how much your face changes things. So every route from your face to its words, its timing or its memory needs its own bound, stated one turn at a time.
+  - **The agent may respond to your face but may not aim at it.** It may comfort you because you look sad. It may not choose what to say by predicting how your face will change, and it may not learn from your face. Whatever it does in response to your face therefore comes only from built-in reflexes, from how recorded listeners acted, and from Claude.
+
+  The hardest open problem is stated plainly there: the agent must become specific to *you* while only your words may teach it.
+- **Two measurements, prepared and critiqued, held for your C1/C2 answer** (measurements/):
+  - **Does a person's face before speaking foretell what they then say,** beyond a strong text model? *Ready* after two rounds of critique.
+    - It needs one local text model (about 2.5 GB) and the voice-activity files (about 23 MB), both within your earlier permissions. Rule A13 needs a one-line amendment to open the voice-activity files.
+    - About 8 hours on your Mac.
+    - My sealed guess: the decisive test fails. The face adds only a few hundredths of a bit beyond yes/no cues.
+  - **Does a listener's response become specific to the partner, and do his words or his face carry it?** *Paused.*
+    - A critic found that Seamless pairs do about 9 conversations per session. That corrects my earlier "pairs meet once" and makes the question answerable in principle.
+    - The dataset split leaves too few people with several partners on the test side, so outcome-blind counts on your Mac must come first.
+- **Literature since report 4:**
+  - **The Social Relations Model** (7 studies). In expressive behaviour, a person's own style dominates and the partner barely matters for positive expressions. No study measures a pair-specific pattern that holds across separate conversations, so the second measurement would be new.
+  - **A sweep of 2025–2026 arXiv** (about 650 papers screened, 9 read in full). Nothing solves the core problem, but every piece a new candidate might claim now has a recent precedent. The closest are ThinkFlow, a per-user state learned from words while running, and EvolvingAvatar, a Seamless head model that adapts within a conversation but reads the partner's face.
+- **Where the search stands.**
+  - Four candidates written and dropped; seven independent sketches; about 170 sources read; 24 lessons.
+  - Nothing has gone to your Mac, because no candidate has survived critique under reading A of the novelty test.
+  - **Two questions are open:**
+    - report 3, A or B: what counts as new;
+    - report 4, C1 or C2: may measurements be handed off.
+  - **If you choose C2,** the first measurement goes to the Mac at once.
+  - **If you choose B,** some dropped candidates would be re-judged (candidates 3 and 4 were "new pending measurement" under B).
+
 ## Report 4: candidates 3 and 4 dropped, a second round of sketches, and a second question (2026-11-29T21:31:35Z)
 
 - **Candidate 3, concern attention** (feelings about things said, kept alive while the talk returns to them). Two critics dropped it:
