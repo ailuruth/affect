@@ -1,0 +1,33 @@
+# Hand-off: E1, the cost of each timing budget ε_T (for D168 (d))
+
+Handed off 2026-12-01. The specification is research/mechanism/measurements/epsilon-cost.md (version 2). Its commit hash is pinned in log.md before any run.
+
+## Why
+
+The operator asked to see what each value of ε_T costs before choosing one (D168 (d)). ε_T limits how far his raw voice and face may move the agent's onset timing, beyond what his words and their STT-delayed timing already do.
+
+## What to run, in order
+
+1. **Q49 first:**
+   - if it is allowed, measure the Kyutai STT per-word lag on Seamless train audio, against Seamless's word alignments, keeping lag numbers only;
+   - if not, measure it on the operator's own spontaneous recordings.
+2. **Fine-tune two turn models per person-disjoint fold** (M6's folds), both from MaAI `en_kyoto` and never from `en`:
+   - η^raw, with his raw audio;
+   - η^T, with his STT-delayed voice-activity track.
+
+   In both, the own channel is voice activity plus the prosody targets. Also fit the R̂ head (specification §1).
+3. **The grid:** ε_T × γ ∈ {1, 2, 4}, open-loop first passage from the factual history at each anchor (specification §2–§3), on the train cross-fit.
+4. **The readouts** of specification §5, including the time-stretch slope relative to ε = 0 and the V-only scope note.
+5. **Do not read the splits_v3 test side** (specification §6, stage C deferred).
+
+## Resources
+
+- ≤ 6 GB on the Mac, in gaps of the face work.
+- The CPC features are stored under D168 (c) and are never committed or uploaded.
+- Report the fine-tuning compute. If it would take longer than a night on the Mac, say so before moving it to a cloud GPU.
+
+## What it decides
+
+Nothing automatically. The operator chooses ε_T, and how to split it between voice and face, from the stage-B curves.
+
+**Result:** research/mechanism/results/epsilon-cost.md.
