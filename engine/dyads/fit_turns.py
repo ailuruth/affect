@@ -86,25 +86,28 @@ def eos_prob(kn: KneserNey, last_two) -> float:
     return float(kn.prob(a, b, EOS))
 
 
+def row(people, t0: float, e: float, syn: float, q: bool, qwho: int, p1: int) -> list:
+    """The 64 turn-model inputs at time t0 + e, p1 the agent's place (the layout of turn_model_inputs)."""
+    p0 = 1 - p1
+    i = int((t0 + e) * 10)
+    out = [e, syn, float(q), float(qwho == p1)]
+    for p in (p0, p1):
+        au, val = people[p][0], people[p][2]
+        out += list(au[i]) + [0.0] * 6 if i < len(val) and val[i] else [0.0] * 23
+    for p in (p0, p1):
+        head, val = people[p][1], people[p][2]
+        out += list(head[i]) if i < len(val) and val[i] else [0.0] * 3
+    return out + [0.0] * 8                                   # gaze VG, HG and voice F0, FR of both
+
+
 def conversation_samples(people, kn) -> tuple:
     """people: two of (au10 [T, 17], head10 [T, 3], valid10, words). -> (X, y_end, y_haz)."""
     X, ye, yh = [], [], []
     for t0, t1, last, nxt, last2, q, qwho in silences(people[0][3], people[1][3]):
         syn = eos_prob(kn, last2)
         for p1 in (0, 1):                                      # the agent's place, then the other's
-            p0 = 1 - p1
             for e in sample_times(t0, t1):
-                i = int((t0 + e) * 10)
-                row = [e, syn, float(q), float(qwho == p1)]
-                for p in (p0, p1):
-                    au, head, val = people[p][0], people[p][1], people[p][2]
-                    ok = i < len(val) and val[i]
-                    row += list(au[i]) + [0.0] * 6 if ok else [0.0] * 23
-                for p in (p0, p1):
-                    au, head, val = people[p][0], people[p][1], people[p][2]
-                    row += list(head[i]) if i < len(val) and val[i] else [0.0] * 3
-                row += [0.0] * 4 + [0.0] * 4                    # gaze VG, HG and voice F0, FR of both
-                X.append(row)
+                X.append(row(people, t0, e, syn, q, qwho, p1))
                 ye.append(float(nxt != last))
                 yh.append(float(nxt == p1 and t1 <= t0 + e + HORIZON))
     return (np.asarray(X, np.float32).reshape(-1, 64), np.asarray(ye, np.float32), np.asarray(yh, np.float32))

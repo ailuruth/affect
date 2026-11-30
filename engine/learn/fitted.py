@@ -103,6 +103,13 @@ def install(L, fitted: Path = FITTED, encoder_model=None, log: Path = REGISTRY_L
         L.turns.w_end, L.turns.w_haz = np.asarray(z["w_end"], float), np.asarray(z["w_haz"], float)
         L.turns.trained = True
         done.append("turns")
+        th_p = Path(fitted) / "theta_end.npz"
+        if th_p.is_file():
+            z = np.load(th_p)
+            from engine.dyads import loader as Ld
+            if str(z["split"]) == Ld.SPLITS.name:
+                L.turns.theta_end = float(z["theta_end"])   # provisional while its latency is the spec's budget (D147)
+                done.append("theta_end")
     if w_p.is_file():
         _complete(np.load(w_p), "words model")
         kn = KneserNey.load(w_p)

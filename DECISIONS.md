@@ -1121,3 +1121,14 @@ To change: SIL_MIN, FIRST, STEP, HORIZON, MAX_SAMPLES and the syntactic-completi
 - **Lesson:** every commit runs the lint first, as the earlier ticks' commits did.
 
 To change: remove the entry from ALLOW_CONSTANTS (and drop the phrase from the count, which would then differ from the spec's list).
+
+## D147. M3: θ_end's fit on val, with a provisional latency (recorded 2026-11-30T10:15:55Z)
+- **New `engine/dyads/fit_theta_end.py`** chooses θ_end (spec §1.5.6) on the val side, from the agent's place at each of his silences:
+  - **trigger:** the first turn-model sample with p̂_end ≥ θ, or the silence's end if none (frames after the end are not counterfactual);
+  - **would-be onset:** trigger + L;
+  - **objective:** the Wasserstein-1 distance between would-be onsets and recorded listeners' response onsets;
+  - **constraint:** a false-start rate (his resumption after the would-be onset) no higher than θ = 0.5's.
+- **L is provisional.** The full pipeline latency of §1.8 is measured live at M6. Week 0 kept only the warm-Claude p90 (3.38 s), not samples. So L is the spec's own budget, p50 2.2 s (r6 §6.5), stated as a budget, not a measurement. θ_end is also reported at the budget's p90 of 3.5 s, and it is refitted once M6 measures L.
+- `install` sets `turns.theta_end` from a fit on the current split. `fit_turns` now builds its rows through one `row()`, which θ_end's fit shares. The M3 pipeline runs it after the turn model; it was restarted to pick this up and had only been waiting.
+
+To change: L_BUDGET and THETAS in engine/dyads/fit_theta_end.py; after M6, the measured latency in place of the budget.
