@@ -80,7 +80,7 @@ def crop_box(alpha: np.ndarray, head_frac: float = 0.62) -> tuple:
     band = fg[ys[0]: ys[0] + H // 3]
     cx = int(np.mean(np.flatnonzero(band.any(0)))) if band.any() else W // 2
     x0 = int(np.clip(cx - side // 2, 0, max(0, W - side)))
-    return x0, top, x0 + min(side, W), top + side
+    return int(x0), int(top), int(x0 + min(side, W)), int(top + side)
 
 
 def main() -> int:
@@ -110,7 +110,7 @@ def main() -> int:
         head.save(OUT / f"{name}.png")
         Image.fromarray((alpha * 255).round().astype(np.uint8)).crop(bx).resize((512, 512), Image.LANCZOS) \
             .save(OUT / f"{name}_mask.png")
-        report[name] = {"panel": [x0, x1, y0, y1], "junk_px_before": before, "junk_px_after": junk(out8),
+        report[name] = {"panel": [int(x0), int(x1), int(y0), int(y1)], "junk_px_before": before, "junk_px_after": junk(out8),
                         "junk_px_after_head_crop": junk(np.asarray(head)), "head_crop": list(bx)}
     (OUT / "report.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report))

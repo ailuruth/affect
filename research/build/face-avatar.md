@@ -299,3 +299,34 @@ The operator's newest face instruction (2026-12-01): CAP4D with many reference i
 2. **CAP4D's own avatar, live:** a FLAME-driven Gaussian renderer in the browser plus a published ARKit-to-FLAME expression mapping. Both are new; speed and memory are unmeasured.
 
 **Reference cleaning:** tools/face/clean_reference.py is written but not yet run, because the run was stopped when the instruction changed. It splits REF.png, re-mattes with BiRefNet through rembg (MIT), recovers edge colours with pymatting (Germer et al. 2020), and composites on white. The fringe's cause is found: REF.png keeps saturated red and yellow under nearly transparent pixels (alpha 1–3), and the export's .convert('RGB') dropped the alpha.
+
+## REF.png cleaned into six views (2026-11-30T18:29:45Z)
+
+**How:** tools/face/clean_reference.py, in its own environment (~/affect-models/runtime/matting, 1.3 GB with BiRefNet); 2.8 min, 4.4 GB peak.
+
+**Output:** assets/face-reference/clean/ (never in git), with per view:
+- the head-and-shoulders crop, 512 × 512 on white;
+- its mask;
+- the full view and its alpha, for the long-hair stage.
+
+The contact sheet is assets/face-reference/clean_views_sheet.png.
+
+**The method, as released:**
+1. Composite over grey with REF's own alpha.
+2. Re-matte with BiRefNet (rembg 2.0.88 'birefnet-portrait', MIT).
+3. Recover edge colours with pymatting 1.1.16's estimate_foreground_ml (Germer et al. 2020).
+4. Composite on white.
+
+**Fringe** (saturated red or yellow pixels):
+
+| View (panel position) | REF as the export saw it (alpha dropped) | After cleaning, whole view | On the silhouette band (±6 px) |
+|---|---|---|---|
+| front | 2,329 | 84 | 0 |
+| three_quarter_right | 3,840 | 108 | 0 |
+| profile_right | 2,615 | 13 | 5 |
+| three_quarter_left | 3,858 | 91 | 0 |
+| profile_left | 4,481 | 10 | 4 |
+| look_back | 4,414 | 21 | 0 |
+
+- **What remains is the lips,** not fringe. Away from the silhouette, the pixels sit at mouth height. The few on the band are in the two profiles, where the lips are on the silhouette.
+- **Panel names are positions.** Both "profile" panels face the viewer's right: the set has one side profile, from two angles, and none of her other side.
