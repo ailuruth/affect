@@ -2,6 +2,44 @@
 
 Newest first.
 
+## Report 11: the cascaded coupling, the measurement that decides it, and the F22 failure (2026-11-30T16:43:24Z)
+
+**Your decision of 2026-12-01 is recorded** (problem-cascaded-coupling.md). MiniCPM-o is withdrawn, and everything that depended on it is marked withdrawn. The reading, the K rules, the frame's route typing and M5's human ranges carry over.
+
+**Reading round 6 (index.md)** covered VAP's follow-ups and the exact published VAP evaluation, about 20 cascaded duplex systems, and about 30 backchannel and listener-response papers. **No published system lets a learned, changing state of the agent set when and how it backchannels, laughs, takes turns or interrupts.** Everything conditions on observed signals, fixed per-person codes, labels, or instruction text.
+
+**Two design rounds, each critiqued independently** (candidates/cascade-round-1.md and -2.md, with their critiques):
+- **The strongest candidate (A′).** The agent's own needs choose, by attention, which of your recent contributions it responds to: a sentence and its words, a laugh, a question. That choice sets the odds of each kind of move inside a model of competing moves.
+  - The kinds of move are learned from data, not named by hand.
+  - Each has its own signed push with an innate ceiling.
+  - Your influence is capped by a budget.
+  - Faces are drawn in the agent's own face, and Claude writes every word.
+- **Its computation is not new on its own** (attention inside an event-timing model exists). It counts as new only if the agent's own needs, as a query, beat a fixed learned query over the same contributions.
+
+**So the next step is a measurement, not a build: M6** (measurements/state-uptake.md, version 2; being re-checked, then handed to the Mac). It asks whether the engine's own state predicts how a recorded listener's voice and face onsets vary within a session, beyond what her partner's words, his voice and face, her own history and the time in the session already explain. If it doesn't, the honest outcome is the population turn model plus a per-person setting, which is not new, and I will say so.
+
+**F22, the face safety test that failed (D162).** I analysed it (analysis/f22-failure.md):
+- The run never recorded whether the safety net engaged.
+- The numbers point to the copy detector never engaging on real faces. Real face channels are clipped at zero about half the time and stitched from many short files, which starves its statistics.
+- **My recommendation:**
+  - a structural guard, so that no unlisted route from your face to the agent's face can exist;
+  - plus an always-on filter on unlisted routes;
+  - plus a more realistic test.
+- Not a quicker-triggering detector, which would cost the agent's normal expressions for the rest of a session.
+- A diagnostic run is written (to-test/f22-diagnosis.md), but D164 paused it.
+
+**What I need from you:**
+1. **Priority on the Mac.**
+   - D164 makes the 3D face first and pauses the held-out programme "until the core mechanism is chosen".
+   - **The mechanism cannot be chosen without M6, which runs on the Mac**, a few hours, alongside nothing heavy.
+   - May M6 (and the F22 diagnostic) run in gaps of the face work?
+2. **Storing the turn model's audio embeddings** of Seamless speakers on the Mac.
+   - About 20 GB, checked against your disk limits, never committed or uploaded.
+   - They are embeddings of other people's voices, beyond the pitch and loudness numbers you allowed (D95).
+   - Without them, M6 runs a weaker version on voice-activity timing only.
+3. **Q45:** buy Switchboard for VAP's published test, or accept a stated substitute.
+4. **F22 v2:** whether to adopt a weaker, stated version of the test (read after detection, people pooled). I recommend the structural guard and filter in any case.
+
 ## Report 10: the rules any MiniCPM-o coupling must follow, what they cost, and one new question (2026-11-30T15:27:09Z)
 
 **Since report 9:**
