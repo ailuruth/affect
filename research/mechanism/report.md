@@ -2,6 +2,46 @@
 
 Newest first.
 
+## Report 9: the MiniCPM-o coupling, after one reading round and two design rounds (2026-11-30T12:56:34Z)
+
+**Where it stands:** no design yet passes. Your decision is recorded (problem-minicpm-coupling.md), and the full reading round is done (index.md, round 5).
+- **What the reading found:** no published system feeds a learned, changing state into a duplex model's timing or expression. Every known way of steering a frozen model from outside is taken (added directions, low-rank weight changes, cross-attention, feature scaling).
+- **What it left open:** a state that changes the attention operation itself, and structural guarantees on sign, ceiling and not converging on copying.
+
+**Two design rounds, each critiqued independently** (candidates/coupling-round-1.md, coupling-round-2.md, and the critique files beside them):
+1. **Round 1: a felt-phase positional encoding.** Tokens were stamped with the engine's state in the model's rotary positions.
+   - The critics found it is a new *use* of existing operators (Selective RoPE, MapFormer, camera-pose rotary encodings, DyPAM), not a new operator.
+   - Three of its claimed properties were wrong.
+   - Nothing yet shows the model's timing even responds to it.
+2. **Round 2: a minimum-norm, behaviour-targeted write.** The state sets bounded targets in terms of behaviour; the write is the smallest vector that reaches them without changing content.
+   - Also a recombination: FishBack, published on the same Qwen3-8B backbone, is the closest precedent, and the formula is classical robotics.
+   - Its safety bound fails in this deployment. A plain bias on the listen/speak choice does that job exactly.
+
+**By the rule for repeated failures, I have changed step.** Instead of a third operator invented in the abstract:
+- **(a)** I'm reading the two papers that steer full-duplex models directly (SteerDuplex; emotion steering in Moshi, which reports that only part of it can be steered);
+- **(b)** the next hand-off is the **measurement** that reading B needs first: what simple couplings can and cannot do to the frozen MiniCPM-o (M5, being fixed after its critique);
+- **(c)** the **frame** every coupling must satisfy is now clear and survives critique, with fixes:
+  - read only the build core's state, with no new hidden state;
+  - type the routes;
+  - let your influence reach the layer only through an exact, bounded shift of the listen/speak odds and of the voice's conditioning;
+  - laughs come from the engine;
+  - timing is scheduled after the layer's decision.
+
+**What I need from you** (none of it blocks reading or measurement design):
+1. **Q42, and its audio counterpart.**
+   - Should MiniCPM-o see your face? I recommend masking it.
+   - Should it hear your voice with pitch and loudness flattened? Unmasked, your face and voice reach its words, timing and tone through a route that cannot be bounded: a direct copy route the Q18 rule forbids.
+   - The cost: flattening removes some turn-taking cues. M5 will measure that cost before you decide.
+2. **Seamless raw audio (and video) on the training cloud.** Everything trained through MiniCPM-o needs the recorded partners' audio. The Mac's rules (D70, A13) reduce audio to numbers, so this needs your explicit amendment, with the label denylist enforced by the cloud loader too.
+3. **Hardware.** The developers say real-time duplex does not run on M1-class Macs (minimum M4 Pro 36 GB). The Mac's own measurement (M6) is the go/no-go before any training money. Fallbacks:
+   - the layer without its vision encoder (−1.1 GB, fewer tokens);
+   - a smaller quantisation;
+   - Moshi (also doubtful on M1);
+   - other hardware, which is your call.
+4. **Benchmarks.** Full-Duplex-Bench's Candor set is gated by a licence, and v2 needs OpenAI and Gemini keys. Duplex-MPE's code and data are not released yet. Which may be used?
+
+**An honest expectation.** A new operator "on the level of attention" for this problem may not exist in the form the requirements describe. The measured bottleneck (M5) is what can show whether one is needed, and where.
+
 ## Report 8: all three measurements handed off; they wait only on Q41, and run either way (2026-11-30T10:18:48Z)
 
 - **All three measurements are on the Mac** (research/mechanism/to-test/), each critiqued and independently checked:
