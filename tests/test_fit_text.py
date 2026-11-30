@@ -34,3 +34,17 @@ def test_pca_projection_on_constructed_embeddings(monkeypatch):
     monkeypatch.setattr(F.EMB, "embed", fake_embed)
     out = F.fit_projection([f"t{i}" for i in range(3000)], model=None, batch=256)
     assert out["W"].shape == (384, 64) and out["explained"] > 0.98 and out["n"] == 3000
+
+
+def test_words_model_reloads_exactly_and_s_lex_is_a_quantile(tmp_path):
+    import numpy as np
+    from engine.dyads.fit_text import KneserNey
+    texts = ["the cat sat on the mat", "the dog sat on the log", "a cat and a dog", "the cat ran"] * 3
+    kn = KneserNey(texts)
+    ms = np.array([kn.mean_surprisal(t) for t in texts])
+    p = tmp_path / "w.npz"
+    np.savez(p, **kn.arrays(), s_lex_quantiles=np.percentile(ms, np.linspace(0, 100, 1001)))
+    k2 = KneserNey.load(p)
+    for t in ("the cat sat", "a dog ran on the mat", "zebra"):
+        assert k2.surprisal(t.split()) == kn.surprisal(t.split())
+    assert k2.s_lex("the cat sat on the mat") < k2.s_lex("mat the on zebra") <= 1.0

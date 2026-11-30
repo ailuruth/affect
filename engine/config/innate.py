@@ -341,8 +341,11 @@ _TABLE = (
        "b_read moves fast (tau 1 session) in the first three sessions while the session word need stays below 0.05"),
     _C("gate_basis", {"knot_range": [0.05, 0.80], "count": 7}, "quantile", "spec §1.5.4; S13", "generic", "basis of the monotone additive form", "fit definition"),
     _C("gate_m_ref_percentile", 90.0, "percentile", "spec §3.2; S14", "generic", "scale of g over all laugh onsets", "fit definition"),
-    _C("qhat_target", {"level": 0.25, "jaw_band_hz": [3.0, 7.0], "window_s": [0.3, 2.0]}, "-", "spec §3.2", "generic",
-       "a listener laugh onset in movement", "fit definition"),
+    _C("qhat_target", {"level": 0.25, "jaw_band_hz": [3.0, 7.0], "window_s": [0.3, 2.0], "jaw_rms_min": 0.02,
+                        "refractory_s": 1.0, "trace_tau_s": 4.0},
+       "-", "spec §3.2", "generic",
+       "a listener laugh onset in movement: E+ of (LP + CR)/2 above its 4-s trace crosses level, with the 3-7 Hz "
+       "band of the jaw at RMS >= jaw_rms_min over the next 1 s, one onset per refractory_s", "fit definition"),
     _C("fit_windows_s", {"g": [0.3, 1.5], "g_o": 3.0, "lambda": [0.5, 5.0], "listener_bins": {"width": 2.0, "span": [0.0, 20.0]}},
        "s", "spec §3.2", "generic", "target extraction windows", "fit definition"),
     _C("sign_prior", {"abs_rho_min": 0.2, "block_s": 60.0}, "-", "spec §3.2", "generic", "which co-variations set a sign", "fit definition"),

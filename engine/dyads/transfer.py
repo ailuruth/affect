@@ -47,6 +47,8 @@ def plan() -> list:
 
 
 RETRY_WAITS_S = (5, 15, 30, 60, 120, 300, 300, 300)   # rides out a dropped connection (about 19 min in all)
+SOCKET_TIMEOUT_S = 60      # a read that stalls this long raises and is retried; with no timeout, a connection that
+                           # died mid-download left all eight workers blocked for hours (2026-11-30, D137)
 
 
 def fetch_with_retry(src: str, dst: Path, waits=RETRY_WAITS_S, sleep=time.sleep) -> None:
@@ -107,6 +109,8 @@ def main(argv=None) -> int:
     sw = op.require("downloads_approved", "dyad_fit_enabled")
     if not sw["downloads_approved"].get("seamless") or not sw["dyad_fit_enabled"]:
         raise SystemExit("the Seamless transfer is not approved (Q34 item 4)")
+    import socket
+    socket.setdefaulttimeout(SOCKET_TIMEOUT_S)
     todo = plan()[: args.limit]
     OUT.mkdir(parents=True, exist_ok=True)
     tmp_root = OUT / ".tmp"

@@ -80,16 +80,20 @@ def fit_projection(texts, model, batch: int = 512, k: int = 64) -> dict:
 class KneserNey:
     """Interpolated Kneser–Ney trigram."""
 
-    def __init__(self, sentences):
-        sentences = [s.split() for s in sentences]
-        freq = collections.Counter(w for s in sentences for w in s)
-        self.vocab = sorted({w for w, c in freq.items() if c >= MIN_COUNT} | {UNK, EOS})
-        keep = set(self.vocab)
-        tri, bi = collections.Counter(), collections.Counter()
-        for s in sentences:
-            ws = [BOS, BOS] + [w if w in keep else UNK for w in s] + [EOS]
-            for i in range(2, len(ws)):
-                tri[(ws[i - 2], ws[i - 1], ws[i])] += 1
+    def __init__(self, sentences=None, tri=None, vocab=None):
+        """From sentences (the fit), or from saved trigram counts and vocabulary (`load`)."""
+        if tri is None:
+            sentences = [s.split() for s in sentences]
+            freq = collections.Counter(w for s in sentences for w in s)
+            self.vocab = sorted({w for w, c in freq.items() if c >= MIN_COUNT} | {UNK, EOS})
+            keep = set(self.vocab)
+            tri = collections.Counter()
+            for s in sentences:
+                ws = [BOS, BOS] + [w if w in keep else UNK for w in s] + [EOS]
+                for i in range(2, len(ws)):
+                    tri[(ws[i - 2], ws[i - 1], ws[i])] += 1
+        else:
+            self.vocab = list(vocab)
         # continuation counts for the lower orders
         self.c3 = tri
         self.c3_ctx = collections.Counter()
@@ -140,6 +144,24 @@ class KneserNey:
         t = np.array([(idx[a], idx[b], idx[c], k) for (a, b, c), k in self.c3.items()], dtype=np.int64)
         return {"vocab": np.array([BOS] + self.vocab), "trigrams": t}
 
+    @classmethod
+    def load(cls, path=None):
+        z = np.load(path or WORDS_MODEL, allow_pickle=False)
+        names = [str(w) for w in z["vocab"]]
+        tri = collections.Counter({(names[a], names[b], names[c]): int(k) for a, b, c, k in z["trigrams"]})
+        kn = cls(tri=tri, vocab=names[1:])
+        kn.s_lex_q = z["s_lex_quantiles"] if "s_lex_quantiles" in z.files else None
+        return kn
+
+    def mean_surprisal(self, text: str) -> float:
+        """Mean bits per word of a normalised utterance (its end of sentence included)."""
+        ws = text.split()
+        return float(np.mean(self.surprisal(ws + [EOS])))
+
+    def s_lex(self, text: str) -> float:
+        """s_lex in [0, 1]: the utterance's mean surprisal as its quantile among the train utterances (D136)."""
+        return float(np.interp(self.mean_surprisal(text), self.s_lex_q, np.linspace(0.0, 1.0, len(self.s_lex_q))))
+
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -152,7 +174,9 @@ def main(argv=None) -> int:
     EMB.PROJECTION.parent.mkdir(parents=True, exist_ok=True)
     np.savez(EMB.PROJECTION, mean=proj["mean"], W=proj["W"])
     kn = KneserNey(texts)
-    np.savez(WORDS_MODEL, **kn.arrays())
+    # s_lex's scale: quantiles of the train utterances' mean surprisal (1,001 points)
+    ms = np.array([kn.mean_surprisal(t) for t in texts])
+    np.savez(WORDS_MODEL, **kn.arrays(), s_lex_quantiles=np.percentile(ms, np.linspace(0, 100, 1001)))
     held = texts[-2000:]
     ppl = 2 ** np.mean([x for s in held for x in kn.surprisal(s.split())])
     print(json.dumps({"utterances": len(texts), "pca_explained_64": round(proj["explained"], 3), "vocab": kn.V,

@@ -2,6 +2,29 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 24: the agent speaks in the page; first predictions sealed; a stalled download (2026-11-30T07:21:57Z)
+
+- **The agent's voice now plays in the browser page, and its mouth moves with it.**
+  - Each speech sound has its own built-in mouth shape.
+  - The page reports when sound actually started (about 0.09 s after sending) and how much was played. Only the words actually played count as what the agent "heard itself say"; a reply cut off after 0.8 s counts as "Hello there".
+  - Every phrase is checked: pitch, loudness and speed must land within 1 % of their targets, or the phrase is spoken plainly instead. 12 of 12 real phrases passed.
+- **Learning from the recorded conversations (on the part downloaded so far):**
+  - A model of how a listener's face changes after hearing words. It is real but very weak: words alone say little.
+  - A model of whether the listener laughs within 2 s. It is barely better than always guessing the average rate (1.4 %).
+  - These are refitted on the full set when the download completes.
+- **Two predictions sealed before any held-out person was on this Mac:**
+  - (1) The word-to-face model rates utterances that made the listener wince higher than the rest.
+  - (2) The laugh model is well calibrated on new people.
+  - They are timestamped and hashed and cannot be changed. Given (2)'s weak result on training people, it may fail; I will report it either way.
+- **What went wrong:**
+  - **A long network outage stalled the download for about 4.5 hours.** The download code waited forever on dead connections. It now gives up on a stalled connection after 60 s and retries. Restarted; nothing was lost.
+  - **A test-run crash at exit,** found and fixed earlier (D132).
+- **Tests:** all automatic checks pass (make ci, exit 0).
+- **What needs you** (none blocks the work):
+  - the laugh listening test (below);
+  - the sittings of Report 21 (camera, reading aloud, breathing; about 30 minutes, on mains power);
+  - filming the echo rig for the face's timing check, when convenient.
+
 ## Report 23: learning from the recorded conversations is under way (2026-11-29T19:13:16Z)
 
 - **The download** has reached about 10,600 of 22,600 recorded conversation files. Each is turned into numbers at once and the original deleted. 86 released files were empty and are skipped. About 21 GB of disk room is left.

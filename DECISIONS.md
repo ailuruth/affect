@@ -974,3 +974,31 @@ To change: LAM, AFTER, BEFORE_S or MASK in engine/dyads/fit_lambda.py (the windo
 - **The registry and the run results are committed;** they hold no data, only the prediction, hashes and summary numbers.
 
 To change: a revised prediction is a new test id (F16.lambda.v2); the registered one cannot change.
+
+## D136. M3: q̂'s fit, s_lex's scale, and one laugh-onset reading for fit and battery (recorded 2026-11-29T20:47:45Z)
+- **s_lex (lexical surprisal in [0, 1], spec §1.2 A_L, §1.5.5)** had no stated mapping from the words model's bits.
+  - It is now the utterance's mean surprisal per word (end of sentence included) as its quantile among the train utterances. `fit_text` stores 1,001 quantile points with the words model.
+  - This needs no free constant, and it is in the same quantile units as the gates' knots.
+  - The engine's `Surprisal` reader stays a stub until the full fit. Wiring it will need his words rather than e[64], which is what the stub takes.
+- **Laugh onsets moved into `engine/dyads/laughs.py`**, with their parameters in INNATE `qhat_target`: level 0.25, jaw band 3–7 Hz, jaw RMS ≥ 0.02, refractory 1 s, 4-s trace. q̂'s fit needs them, and the engine cannot import eval/.
+  - The battery's E-laugh instrument (eval/events.py) calls the same function with its own constants (spec §5.0). The values are equal.
+  - On 75 real files, all 349 onsets are identical to the old copy.
+- **New `engine/dyads/fit_qhat.py`** fits q̂ over the five `qhat_form` inputs, computed on the recording with the listener's own last turn in the agent's place (spec §1.5.5). The target is a listener laugh onset 0.3–2.0 s after the utterance.
+  - Form: monotone additive logistic, knots at each input's train quantiles.
+  - Directions are fixed from half the train listeners; then the fit with each input's coefficients on its direction's side (bounds).
+  - Sanity score on 10 % of listeners held aside: log loss and calibration error against the base rate.
+  - F24 (the held-out calibration test) gets a sealed prediction before the test side arrives.
+
+To change: the s_lex mapping in `KneserNey.s_lex` (engine/dyads/fit_text.py); the laugh parameters in `qhat_target` (engine/config/innate.py, then `make lock`).
+
+## D137. The transfer stalled for hours on dead connections; a socket timeout (recorded 2026-11-30T07:12:29Z)
+- **What happened:** the network on this Mac dropped for longer than the transfer's 19-minute retry window (around 2026-11-30 02:35Z).
+  - 123 files failed with DNS errors; their outputs do not exist, so a restart retries them.
+  - Worse, all eight workers then sat blocked from about 05:07Z until I found them at 07:11Z. `urllib.request.urlretrieve` has no timeout, so a connection that died mid-download never raised; it waited forever, and the retry wrapper never saw an error.
+  - The same outage made one `uv run` fail before starting (it re-checks a pinned package URL), so the trial q̂ fit did not run.
+- **Fix:** `SOCKET_TIMEOUT_S = 60` in engine/dyads/transfer.py. A read that stalls 60 s raises `socket.timeout`, an OSError, and goes through the existing retry with backoff.
+  - The transfer was restarted at about 07:15Z. It is resumable: finished files are skipped, and failed ones are tried again.
+  - Long runs now use `uv run --no-sync`, so a network blip cannot stop them from starting.
+- **Lost:** about 4.5 hours of transfer time. No data was lost and nothing was half-written: outputs are renamed into place only when complete.
+
+To change: SOCKET_TIMEOUT_S, RETRY_WAITS_S in engine/dyads/transfer.py.

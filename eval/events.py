@@ -22,10 +22,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import butter, lfilter, sosfiltfilt
 
 from engine.config.channels import TABLE
 from engine.dyads.calibrate import calibrate, person_of
+from engine.dyads.laughs import laugh_onsets as _onsets
 from engine.routes.free_display import pi_tilde0
 from eval import config as K
 
@@ -46,28 +46,10 @@ def v_series(u10_cal, cols) -> np.ndarray:
 
 
 def laugh_onsets(hi30_cal) -> list:
-    """Onset times (s) of E-laughs from the calibrated 30-Hz [LP, CR, JO]."""
-    x = (hi30_cal[:, 0] + hi30_cal[:, 1]) / 2
-    a = 1 - np.exp(-1 / (4.0 * FPS30))
-    e_pos = np.maximum(x - lfilter([a], [1, -(1 - a)], x), 0.0)
-    if len(x) < 3 * int(FPS30):
-        return []
-    sos = butter(2, K.LAUGH_JAW_HZ, btype="band", fs=FPS30, output="sos")
-    jaw = sosfiltfilt(sos, hi30_cal[:, 2])
-    out, last_below = [], 0
-    above = e_pos >= K.LAUGH_E_MIN
-    for i in range(1, len(x)):
-        if not above[i]:
-            last_below = i
-            continue
-        if above[i] and not above[i - 1] and (i - last_below) <= 1:
-            # a fresh crossing; refractory: the previous onset must be over
-            if out and i / FPS30 - out[-1] < K.LAUGH_REFRACTORY_S:
-                continue
-            seg = jaw[i: i + int(FPS30)]
-            if seg.size and float(np.sqrt(np.mean(seg ** 2))) >= K.LAUGH_JAW_MIN:
-                out.append(i / FPS30)
-    return out
+    """Onset times (s) of E-laughs from the calibrated 30-Hz [LP, CR, JO]: engine/dyads/laughs.py's reading with
+    this battery's own instrument constants (spec §5.0)."""
+    return _onsets(hi30_cal, level=K.LAUGH_E_MIN, band=K.LAUGH_JAW_HZ, jaw_min=K.LAUGH_JAW_MIN,
+                   refractory_s=K.LAUGH_REFRACTORY_S, trace_tau_s=4.0)
 
 
 def segments(tr) -> list:
