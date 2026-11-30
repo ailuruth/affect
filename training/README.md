@@ -31,6 +31,13 @@ operator runs it himself (`export_features.py`), into a folder he chooses.
 - **Full LoRA:** one 80 GB GPU (A100 or H100 80 GB), bf16.
 - **QLoRA:** one 24 GB GPU (4-bit base, LoRA in bf16).
 
+## The recipe gap (Q44)
+
+OpenBMB's published fine-tuning recipe (github.com/OpenBMB/MiniCPM-V, \`finetune/\`, Apache-2.0) covers image-and-text
+SFT of MiniCPM-o 2.6, MiniCPM-V 4.0 and earlier, with LoRA through \`peft\`. Its LoRA runs at about 13-15 GiB per A100 80 GB.
+It has nothing for MiniCPM-o 4.5's audio, speech or full-duplex behaviour. \`train_lora.py\` is therefore not written
+until the operator answers Q44: wait for the official 4.5 recipe, text-only adapters now, or our own duplex training.
+
 ## Status
 
 - [x] README and plan

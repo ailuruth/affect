@@ -2,6 +2,14 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q44. How should MiniCPM-o's training adapters be built, given no published recipe for its listening and speaking? (2026-11-30T13:02:37Z; the rest of the package continues)
+
+For your point 6, I looked for MiniCPM-o's official fine-tuning scripts. OpenBMB's published recipe covers fine-tuning on pictures and text for its *earlier* models (MiniCPM-o 2.6, MiniCPM-V 4.0). Nothing is published for training MiniCPM-o 4.5's listening, speaking and turn-taking, which is what the adapters are meant to change. I will not write a script that looks right but guesses the model's internal training format.
+
+- **Wait for the official recipe:** I build everything around it now (data, the other-person filter, the export, configs), and the training step uses OpenBMB's recipe when they publish one for 4.5.
+- **Text-only adapters now:** small adapters on its language model, trained on the recorded conversations' transcripts with their timing, using the published recipe's structure. This teaches wording and pacing in text, but not the listening and speaking parts.
+- **Build our own speech-and-turn-taking training:** a research project in its own right, on raw public audio in your cloud. Large, slower, and to be designed in research/mechanism/ before anything is written.
+
 ## Q43. Your own recordings for training MiniCPM-o: should raw ones be made? (2026-11-30T12:24:25Z; the rest of the training package does not wait on it)
 
 The training package for MiniCPM-o (your point 6) needs raw sound and video to adapt how it listens and watches. This Mac keeps only number streams of your face and voice, never the raw recordings (Principle 7), so none of your raw recordings exist. The public dataset is no problem: the cloud job can download its raw files itself.
