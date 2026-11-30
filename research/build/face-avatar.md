@@ -10,6 +10,17 @@ Started 2026-11-30T16:41:05Z. Operator decision of 2026-12-01: a photoreal, anim
 - **Excluded:** the uniform, tie, robe and crest, and the other people in both images. The face is cropped from the subject only.
 - **To be judged on the result:** both faces read young, and the school setting adds to that. A one-shot method reproduces the face it is given; it does not age it. Whether the avatar clearly reads as an adult woman (required) is judged on the rendered screenshots. If it does not, a reference that reads older is the operator's to supply.
 
+## Where the references come from (operator's link, 2026-11-30T16:41:59Z): held, Q46
+
+The operator's link (t-stock.tistory.com/10) shows where the images come from: frames from AI fan videos of "Draconia Malfoy", a gender-swapped Draco Malfoy, by a creator called Foyege. The post says the series is an unofficial fan work and the rights stay with that creator.
+
+**Held:** reconstruction from these images, for three reasons:
+- the character is a school student in the source story, while the avatar must read as an adult woman;
+- it is another creator's design and a franchise character;
+- a real actor's likeness cannot be ruled out.
+
+**Q46** asks the operator for an original adult reference or a licensed one. The pipeline is built and measured on LAM's own example faces meanwhile.
+
 ## LAM (first candidate), as released
 
 | Item | Fact |

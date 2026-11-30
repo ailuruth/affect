@@ -2,6 +2,23 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q46. The face references show a fan-made Harry Potter character who is a school student: I am holding the reconstruction from them (2026-11-30T16:41:59Z; the method work continues on LAM's own example faces)
+
+The link you sent (t-stock.tistory.com/10) says where the two pictures come from:
+- They show **"Draconia Malfoy"**, a gender-swapped Draco Malfoy, from AI videos by a creator called Foyege.
+- The post calls the series an unofficial fan work, and says all rights stay with that creator.
+
+I am not building the face from these two pictures, for three reasons:
+- **Age.** The character is a Hogwarts student, a schoolchild in the story. You asked for a face that clearly reads as an adult woman. A one-shot method copies the face it is given and cannot make it older. I will not build a photoreal, animatable copy of a character who is a school student.
+- **Someone else's work.** The face is another creator's character design, and that creator keeps the rights. It is also a recognisable franchise character, even without the uniform.
+- **A real person's likeness.** A gender-swapped film character may carry the face of the actor who played him. Your note said no real person is depicted; I cannot confirm that here.
+
+**Meanwhile:** I build and measure the whole pipeline (reconstruction, the browser renderer, fps, latency, memory, how well the engine reads its own face) on LAM's own example faces. When a reference is approved, only the input picture changes.
+
+- **A new original reference (recommended):** you generate a fresh AI image of an original adult woman who is not any existing character, with the traits you want (long platinum-blonde hair, light eyes, hoop earrings, a dark and warm tone), and a front or three-quarter face. I build the face from it.
+- **A licensed adult reference:** a stock or commissioned photo or image of an adult, with rights that allow this use. I build from that.
+- **No custom look yet:** the agent keeps a LAM example face, or the grey placeholder, until you choose.
+
 ## Report 26: learned parts on the corrected split, the first safety test failed, and a timing model in place of MiniCPM-o (2026-11-30T16:26:04Z)
 
 **Done:**
