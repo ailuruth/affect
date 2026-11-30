@@ -1,5 +1,5 @@
 """Install an avatar zip from LAM's export (training/face_lam/, D164) for the page: check it holds what the renderer
-loads, copy it to ~/affect-models/avatars/, add its sha256 to engine/config/models.lock (A17), and make it the page's
+loads, copy it (and its .drive.json sidecar, if any) to ~/affect-models/avatars/, add its sha256 to engine/config/models.lock (A17), and make it the page's
 default avatar (engine/config/avatar.txt; AFFECT_AVATAR still overrides). The zip never enters git.
     uv run python -m tools.install_avatar path/to/front.zip
 """
@@ -48,6 +48,12 @@ def main(argv=None) -> int:
     digest = hashlib.sha256(dest.read_bytes()).hexdigest()
     lock = json.loads(LOCK.read_text())
     lock["files"][f"avatars/{dest.name}"] = digest
+    side = src.with_suffix(".drive.json")             # the native UIKA path's drive data (tools/face/uika_to_flame_zip)
+    if side.exists():
+        sdest = dest.with_suffix(".drive.json")
+        if side.resolve() != sdest.resolve():
+            shutil.copy2(side, sdest)
+        lock["files"][f"avatars/{sdest.name}"] = hashlib.sha256(sdest.read_bytes()).hexdigest()
     lock["files"] = dict(sorted(lock["files"].items()))
     LOCK.write_text(json.dumps(lock, indent=1) + "\n")
     DEFAULT.write_text(dest.name + "\n")

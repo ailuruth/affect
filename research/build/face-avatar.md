@@ -649,3 +649,23 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 - **The full chain against UIKA's own test vectors:** the port's joint matrices, plus the renderer's FLAME-mode sum (shader formula, including its smallest-weight drop), give **< 10 µm** on 3 frames × 4,096 Gaussians.
 
 **Next:** the page's FLAME mode (server routes for the patched renderer and the drive sidecar, sidecar install), then fps, delay, memory, read-back and screenshots, for (a) and (c) against D170.
+
+## The native path runs in the page; three defects before it can go live (2026-11-30T21:32:32Z)
+
+**What is wired** (page FLAME mode):
+- The server serves the patched renderer and the avatar's drive sidecar, both in models.lock.
+- tools/install_avatar.py installs the sidecar with the zip.
+- web/face_lam.js loads the patched renderer when a sidecar exists. It then replaces the renderer's per-frame FLAME update (a replay of flame_params.json) with the engine's frame: blendshape weights by ARKit name, and joint matrices from web/uika_joints.js, using the head turn split FLAME_HEAD_SPLIT (HEAD_SPLIT regrouped: root 0.5, neck 0.5).
+
+**First run, path (a), her_uika_flame.zip** (assets/screens/uika_flame_a_sheet.png):
+- Her face, the head turns and nods, jaw opening and smile all render through UIKA's own model.
+- **As the fit predicted under the ±3 SD prior:** the blink and brow movements are barely visible, the jaw opening and smile muted.
+- Chrome process tree, peak: 1.83 GB.
+
+**Defects:**
+1. **A greyish patch in the hair on her right side,** in every frame including neutral. D170 renders the same Gaussians cleanly in ARKit mode, so the cause is in the FLAME mode.
+2. **WebGL errors:** "too many errors" in the patched renderer, plus 256 readback performance warnings. The errors themselves are not yet captured.
+3. **The page's frame counter reads about 100 fps:** the FLAME update runs twice per drawn frame, so the counter double-counts. The real rate is not yet measured.
+4. **At the most extreme pose** (turn −0.4 with chin up), the area under the jaw smears.
+
+**Live default: D170 (her_uika_lam.zip)** until these are fixed and the native path is measured (read-back, delay) against it. avatar.txt reset; her_uika_flame.zip and her_uika_flame_c.zip stay installed.

@@ -6,11 +6,18 @@
 //   world axes (x right, y up, z towards the camera) on top of each bone's rest pose. HEAD_SPLIT is innate boundary
 //   code (INNATE.lock): the cervical spine shares a head turn, the head itself taking the largest part.
 // - Gaze: the eyeLook* weights, as ARKit defines them, drive the avatar's own eye targets; the eye bones are not moved.
+// Native UIKA path (operator decision "the face is built with UIKA", item 5): when the avatar has a drive sidecar
+// (/vendor/avatar_drive.json, tools/face/uika_to_flame_zip.py), the renderer runs in its FLAME mode (patched copy,
+// tools/face/patch_lam_renderer.py): each ARKit weight scales one per-Gaussian blendshape built from UIKA's own
+// expression model, and UIKA's 5 joints (global, neck, jaw, eyes) are computed here each frame by web/uika_joints.js
+// (verified against UIKA's test vectors) and written into the renderer's joint texture. The head turn is shared by
+// FLAME's global and neck joints as FLAME_HEAD_SPLIT, which is HEAD_SPLIT regrouped (no new number).
 // The canvas the own-face tracker reads at 10 Hz (P3) is a 2D copy of each rendered frame, made right after the
 // renderer draws: WebGL clears its drawing buffer once a frame is shown, so the WebGL canvas itself reads blank.
-import { GaussianSplatRenderer } from "/vendor/lam/renderer.mjs";
+import { driveFrame } from "/uika_joints.js";
 
 export const HEAD_SPLIT = { neckLower: 0.2, neckUpper: 0.3, head: 0.5 };
+export const FLAME_HEAD_SPLIT = { root: HEAD_SPLIT.neckLower + HEAD_SPLIT.neckUpper, neck: HEAD_SPLIT.head };
 // The head-rotation limit: the most the rig can command (engine/output/rig.py: each head channel clipped to [-1, 1]
 // times the innate face_map_spans, kept equal by a test). The engine's measured range is far smaller (D170).
 export const HEAD_LIMIT_DEG = { pitch: 30.0, yaw: 45.0, roll: 30.0 };
@@ -51,7 +58,16 @@ function paintBackdrop(g, w, h) {
   g.fillRect(0, 0, w, h);
 }
 
+async function loadDrive() {
+  try {
+    const r = await fetch("/vendor/avatar_drive.json");
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+
 export async function startLamFace(container, arkit) {
+  const drive = await loadDrive();
+  const { GaussianSplatRenderer } = await import(drive ? "/vendor/lam/renderer_flame.mjs" : "/vendor/lam/renderer.mjs");
   container.style.background = "radial-gradient(circle at 50% 42%, " + BACKDROP.map(([o, c]) => `${c} ${Number(o) * 100}%`).join(", ") + ")";
   let weights = {};
   let head = [0, 0, 0];
@@ -75,11 +91,19 @@ export async function startLamFace(container, arkit) {
     if (bones.length) { Q = bones[0].bone.quaternion.constructor; V = bones[0].bone.position.constructor; }
   }
 
+  const lim = (x, d) => Math.max(-d * Math.PI / 180, Math.min(d * Math.PI / 180, x || 0));
+  const clampedHead = () => [lim(head[0], HEAD_LIMIT_DEG.pitch), lim(head[1], HEAD_LIMIT_DEG.yaw),
+                             lim(head[2], HEAD_LIMIT_DEG.roll)];
+
+  function tick() {
+    curRecv = latestRecv;
+    frameTimes.push(performance.now());
+    if (frameTimes.length > 240) frameTimes.shift();
+  }
+
   function applyHead() {
     if (!bones || !bones.length) return;
-    const lim = (x, d) => Math.max(-d * Math.PI / 180, Math.min(d * Math.PI / 180, x || 0));
-    const [pitch, yaw, roll] = [lim(head[0], HEAD_LIMIT_DEG.pitch), lim(head[1], HEAD_LIMIT_DEG.yaw),
-                                lim(head[2], HEAD_LIMIT_DEG.roll)];
+    const [pitch, yaw, roll] = clampedHead();
     const X = new V(1, 0, 0), Y = new V(0, 1, 0), Z = new V(0, 0, 1);
     for (const { bone, rest, w } of bones) {      // parents first (neckLower, neckUpper, head)
       bone.quaternion.copy(rest);
@@ -104,10 +128,7 @@ export async function startLamFace(container, arkit) {
           applyHead();
         }
       } catch (e) { lastError = String(e); }
-      curRecv = latestRecv;
-      const t = performance.now();
-      frameTimes.push(t);
-      if (frameTimes.length > 240) frameTimes.shift();
+      tick();
       // a fresh object every frame: the renderer applies its per-avatar motion config (value * scale + offset) in
       // place on what this returns, so returning the same object would compound the scaling frame after frame
       return Object.assign({}, weights);
@@ -115,15 +136,34 @@ export async function startLamFace(container, arkit) {
     ...(DEBUG.has("idle") ? { getChatState: () => "Idle" } : {}),     // diagnosis only: the release's canned clip
     backgroundColor: "0x1a1714",
     alpha: 0,                  // transparent: the page's backdrop (BACKDROP) shows behind her
+    useFlame: !!drive,         // the patched copy's option; the released renderer ignores it
   });
   R = renderer;
+  const v = renderer.viewer;
+  if (drive) {
+    // replaces the renderer's per-frame FLAME update (which replays flame_params.json) with the engine's frame
+    const names = drive.names;
+    v.updateFlameBones = function () {
+      try {
+        const a = names.map((n) => weights[n] || 0);
+        const dict = this.avatarMesh.morphTargetDictionary || {};
+        const bs = {};
+        for (const n of names) if (dict[n] !== undefined) bs[n] = weights[n] || 0;   // tongueOut has no target
+        this.splatMesh.bsWeight = bs;
+        this.splatMesh.bonesMatrix = driveFrame(drive, a, DEBUG.has("nohead") ? [0, 0, 0] : clampedHead(),
+                                                FLAME_HEAD_SPLIT);
+        this.splatMesh.bonesNum = 5;
+        this.splatMesh.bonesWeight = this.lbs_weight_80k;
+      } catch (e) { lastError = String(e); }
+      tick();
+    };
+  }
   if (!DEBUG.has("noframe")) frame(renderer);
   const gl = GaussianSplatRenderer._canvas;
   const copy = document.createElement("canvas");
   copy.width = gl.width; copy.height = gl.height;
   const g2 = copy.getContext("2d");
   const copyMs = [];
-  const v = renderer.viewer;
   const draw = v.render.bind(v);
   if (!DEBUG.has("nocopy")) v.render = (...args) => {
     const out = draw(...args);
@@ -154,7 +194,8 @@ export async function startLamFace(container, arkit) {
       head = h || [0, 0, 0];
     },
     debug() {
-      return { bones: bones ? bones.map((b) => b.bone.name) : null, error: lastError,
+      return { mode: drive ? "flame (" + drive.path + ")" : "arkit", bones: bones ? bones.map((b) => b.bone.name) : null,
+               error: lastError,
                headQuat: bones && bones.length ? bones[bones.length - 1].bone.quaternion.toArray() : null };
     },
     fps() {

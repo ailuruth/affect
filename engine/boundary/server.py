@@ -39,7 +39,8 @@ MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-mode
 LOCK = ROOT / "engine" / "config" / "models.lock"
 PORT = 8764
 WEEK0_PORT = 8765
-PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js", "face_lam.js", "speech.js")
+PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js", "face_lam.js", "uika_joints.js",
+              "speech.js")
 # The avatar the page shows (D164): AFFECT_AVATAR names a zip under avatars/ (models.lock); until the operator's own is
 # built (Q46) it is LAM's released sample, used only to build and measure the pipeline.
 _AVATAR_FILE = Path(__file__).resolve().parents[1] / "config" / "avatar.txt"     # set by tools/install_avatar.py
@@ -48,6 +49,10 @@ AVATAR = os.environ.get("AFFECT_AVATAR") or (_AVATAR_FILE.read_text().strip() if
 VENDOR = {"/vendor/tasks-vision/": "mediapipe_tasks_vision_0.10.35/package/",
           "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task",
           "/vendor/lam/renderer.mjs": "lam_webrender_0.0.9a1/gaussian-splat-renderer-for-lam.module.js",
+          # the native UIKA path (operator decision "the face is built with UIKA"): the renderer's FLAME mode, made
+          # reachable and sized by tools/face/patch_lam_renderer.py, and the avatar's drive sidecar (absent: ARKit mode)
+          "/vendor/lam/renderer_flame.mjs": "lam_webrender_0.0.9a1/gaussian-splat-renderer-for-lam.flame.module.js",
+          "/vendor/avatar_drive.json": f"avatars/{Path(AVATAR).stem}.drive.json",
           "/vendor/avatar.zip": f"avatars/{AVATAR}"}
 TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
          ".task": "application/octet-stream", ".json": "application/json", ".html": "text/html; charset=utf-8",
