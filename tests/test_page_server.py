@@ -95,3 +95,14 @@ def test_face_head_split_matches_innate():
     m = re.search(r"HEAD_SPLIT = \{([^}]*)\}", js)
     got = {k: float(v) for k, v in re.findall(r"(\w+):\s*([0-9.]+)", m.group(1))}
     assert got == ENTRIES["face_head_split"].value and abs(sum(got.values()) - 1.0) < 1e-9
+
+
+def test_face_head_limit_matches_rig_spans():
+    """web/face_lam.js clamps head rotation to what the rig can command: face_map_spans (D170)."""
+    import re
+    from pathlib import Path
+    from engine.config.innate import ENTRIES
+    js = (Path(__file__).resolve().parents[1] / "web" / "face_lam.js").read_text()
+    got = {k: float(v) for k, v in re.findall(r"(\w+):\s*([0-9.]+)", re.search(r"HEAD_LIMIT_DEG = \{([^}]*)\}", js).group(1))}
+    sp = ENTRIES["face_map_spans"].value
+    assert got == {"pitch": sp["pitch_deg"], "yaw": sp["yaw_deg"], "roll": sp["roll_deg"]}

@@ -11,10 +11,14 @@
 import { GaussianSplatRenderer } from "/vendor/lam/renderer.mjs";
 
 export const HEAD_SPLIT = { neckLower: 0.2, neckUpper: 0.3, head: 0.5 };
+// The head-rotation limit: the most the rig can command (engine/output/rig.py: each head channel clipped to [-1, 1]
+// times the innate face_map_spans, kept equal by a test). The engine's measured range is far smaller (D170).
+export const HEAD_LIMIT_DEG = { pitch: 30.0, yaw: 45.0, roll: 30.0 };
 
 // Framing (presentation, not behaviour): the camera looks at the head bone from FRAME_DIST in front, so the head and
 // some hair fill the view; the avatar's own camera puts the whole bust in a corner of the frame.
-export const FRAME_DIST = 0.55;    // in the avatar's units (FLAME scale: metres)
+export const FRAME_DIST = 0.45;    // the framing, as distance at the renderer's own field of view (FLAME units: metres)
+export const FRAME_FOV_DEG = 18;   // a portrait lens: the same framing from further back, so the face is not widened
 
 function frame(renderer) {
   const v = renderer.viewer;
@@ -24,14 +28,31 @@ function frame(renderer) {
   head.updateMatrixWorld(true);
   const p = new head.position.constructor();
   head.getWorldPosition(p);
-  v.camera.position.set(p.x, p.y + 0.02, p.z + FRAME_DIST);
+  // same framing with a narrower field of view: distance scales by tan(fov0 / 2) / tan(fov / 2)
+  const fov0 = v.camera.fov || 50;
+  const dist = FRAME_DIST * Math.tan((fov0 * Math.PI / 180) / 2) / Math.tan((FRAME_FOV_DEG * Math.PI / 180) / 2);
+  v.camera.fov = FRAME_FOV_DEG;
+  v.camera.updateProjectionMatrix();
+  v.camera.position.set(p.x, p.y + 0.02, p.z + dist);
   v.camera.lookAt(p.x, p.y + 0.02, p.z);
   if (v.controls) { v.controls.target.set(p.x, p.y + 0.02, p.z); v.controls.enabled = false; }
 }
 
 const DEBUG = new URLSearchParams(location.search);   // ?nohead, ?noframe: diagnosis only (D164)
 
+// The backdrop behind her (presentation): a soft, warm, dark studio gradient, drawn by CSS behind the transparent
+// WebGL canvas and painted the same way under each frame copied for the own-face tracker.
+export const BACKDROP = [["0", "#3a2f27"], ["0.55", "#221b16"], ["1", "#120e0b"]];
+
+function paintBackdrop(g, w, h) {
+  const r = g.createRadialGradient(w * 0.5, h * 0.42, h * 0.05, w * 0.5, h * 0.5, h * 0.75);
+  for (const [o, c] of BACKDROP) r.addColorStop(Number(o), c);
+  g.fillStyle = r;
+  g.fillRect(0, 0, w, h);
+}
+
 export async function startLamFace(container, arkit) {
+  container.style.background = "radial-gradient(circle at 50% 42%, " + BACKDROP.map(([o, c]) => `${c} ${Number(o) * 100}%`).join(", ") + ")";
   let weights = {};
   let head = [0, 0, 0];
   let bones = null;           // [{bone, rest, w}]
@@ -56,7 +77,9 @@ export async function startLamFace(container, arkit) {
 
   function applyHead() {
     if (!bones || !bones.length) return;
-    const [pitch, yaw, roll] = head;
+    const lim = (x, d) => Math.max(-d * Math.PI / 180, Math.min(d * Math.PI / 180, x || 0));
+    const [pitch, yaw, roll] = [lim(head[0], HEAD_LIMIT_DEG.pitch), lim(head[1], HEAD_LIMIT_DEG.yaw),
+                                lim(head[2], HEAD_LIMIT_DEG.roll)];
     const X = new V(1, 0, 0), Y = new V(0, 1, 0), Z = new V(0, 0, 1);
     for (const { bone, rest, w } of bones) {      // parents first (neckLower, neckUpper, head)
       bone.quaternion.copy(rest);
@@ -91,7 +114,7 @@ export async function startLamFace(container, arkit) {
     },
     ...(DEBUG.has("idle") ? { getChatState: () => "Idle" } : {}),     // diagnosis only: the release's canned clip
     backgroundColor: "0x1a1714",
-    alpha: 1,
+    alpha: 0,                  // transparent: the page's backdrop (BACKDROP) shows behind her
   });
   R = renderer;
   if (!DEBUG.has("noframe")) frame(renderer);
@@ -105,6 +128,7 @@ export async function startLamFace(container, arkit) {
   if (!DEBUG.has("nocopy")) v.render = (...args) => {
     const out = draw(...args);
     const t0 = performance.now();
+    paintBackdrop(g2, copy.width, copy.height);
     g2.drawImage(gl, 0, 0, copy.width, copy.height);
     if (curRecv !== null && curRecv !== loggedRecv) {
       drawMs.push(performance.now() - curRecv);

@@ -425,3 +425,25 @@ The renderer reads the Gaussian count from skin.glb's vertex count and skins and
 **Watch on the UIKA avatar:** a Gaussian between nearly touching lids or lips may take the other lid's rig. It would show as tearing at blinks or a closed mouth opening. The renders are checked for it.
 
 The test zip is removed and not locked. Tests: tests/test_uika_to_lam.py (the closest-point regions, the skin mix).
+
+## Renderer fixes, part 1: rotation limit, framing, backdrop (2026-11-30T19:18:53Z)
+
+**The head's rotation range.**
+- **What the rig can command:** each head channel clipped to [−1, 1] times the innate face_map_spans, so **pitch ±30°, yaw ±45°, roll ±30°**.
+- **What the engine actually produces today** (6 train conversations, 34,860 frames, about 19 min, all fitted parts installed): pitch −0.45° to +0.67°, **yaw 0°**, roll −0.14° to +0.08°.
+- **The limit:** web/face_lam.js clamps the head to the rig's range (HEAD_LIMIT_DEG; a test keeps it equal to face_map_spans), so a livelier engine later stays inside what the rig was built for.
+- **Shearing:** the hair shear seen at the strongest test pose (yaw −23°, pitch −14°) lies inside that range.
+
+**Framing:**
+- **A portrait lens:** field of view 18° from further back, at the same framing as 0.45 units at the renderer's own field of view. The close, wide-angle camera had widened her face, part of what the operator saw as wider and rounder.
+- **The head fills the view.**
+
+**Backdrop:**
+- a soft, warm, dark studio gradient behind a transparent canvas (renderer alpha 0);
+- the same gradient is painted under each frame copied for the own-face tracker.
+
+**Unchanged:** 60 fps; engine → drawn 10.2 / 18.1 / 19.4 ms at p50 / p95 / p99; closed loop LP 0.8 → 0.30, JO 0.8 → 0.75.
+
+**Still to do:**
+- remove the specks;
+- the expression strength, calibrated per avatar on her UIKA avatar once it is installed.
