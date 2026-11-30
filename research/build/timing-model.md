@@ -109,3 +109,22 @@ Real-time factor, per-frame latency and peak memory beside the engine, for VAP a
 - The earlier summed estimate was 8.2–8.7 GB.
 - The M3 pipeline's F22 was also running, in its own process, outside this tree.
 - The session reported three workers "exited with 143". That is the SIGTERM exit (128 + 15) of the idle Claude pool processes when the session stopped them, not a failure. load_session.py now accepts it.
+
+## Whole live stack with her UIKA face, measured together (2026-11-30T22:48:54Z)
+
+**Set-up:**
+- A 180-s load session with every live component: the core, streaming and utterance recognisers, Kokoro (af_bella), MaAI timing, and the idle Claude pool of 3.
+- Sampled once a second by tools.joint_memory.
+- At the same time, the page in headless Chrome with the live avatar her_uika_lam.zip (D170), its process tree sampled by tools.face_check over 100 s.
+- The two M6 extraction shards kept running (they are not part of the live stack).
+
+| part | peak | median |
+|---|---|---|
+| live stack (every process of the load session) | 6.68 GB | 6.05 GB |
+| Chrome process tree, page with her face | 2.22 GB | — |
+| **sum of the two peaks (upper bound)** | **8.90 GB** | cap 12 GB |
+
+**Reading:**
+- The 12 GB cap holds with 3.1 GB to spare. The earlier additive estimate (about 9.9 GB) was high.
+- **The Mac itself was tight.** It has 16 GB of RAM; during the run, system-wide free memory fell to 34 %, and swap stood at 7.2 GB used afterwards (cumulative, including the operator's other apps). Free memory was back at 77 % once the run ended.
+- **The two M6 shards are the largest other residents,** about 1.5 GB each. When the operator talks to her live, stopping them avoids swap pressure on the stack. They resume where they stopped: `pkill -f m6_extract_z`, then restart with the same command.
