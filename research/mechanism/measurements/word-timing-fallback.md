@@ -1,107 +1,172 @@
-# Amendment W: speech timing from the transcripts' word times, so the three measurements need no VAD files (version 1, 2026-11-30)
+# Amendment WT: speech timing from the transcripts' word times, so the three measurements need no VAD files (version 2, 2026-11-30)
+
+Version 1 was spot-checked by an independent reviewer: "ready after 8 fixes" (§8 maps them). Version 2 applies all eight. It is renamed from "W" to **WT**, because partner-specificity already uses "W" for its within-conversation pair group.
 
 ## Why
 
-The Mac stopped both hand-offs at their first step (results/face-foretells-words.md, results/history-bottleneck.md). Each asked for the dataset's VAD files to be opened. Spec row A13 says "VAD … never opened", and the loader refuses them. The hand-offs read D95 as permitting VAD, and asked the Mac to amend A13. A hand-off cannot loosen a safety assertion, so the Mac rightly put it to the operator as Q41.
+The Mac stopped both hand-offs at their first step (results/face-foretells-words.md, results/history-bottleneck.md):
+- Each asked for the dataset's VAD files.
+- Spec row A13 says "VAD … never opened", and the engine's loader refuses them.
+- The hand-offs read D95 as permitting VAD and asked the Mac to amend A13.
+- A hand-off cannot loosen a safety assertion, so the Mac rightly put the question to the operator as Q41.
 
-**Lesson L28:**
-- A hand-off may not presume a change to a build-spec safety row (A1–A…), an operator decision, or the loader's allow and deny lists.
-- If a measurement needs one, the hand-off says so as a question for the operator, and also gives a variant that runs without it.
-- Before any hand-off, check its inputs against spec.md §A rows, not only against the DECISIONS entries.
+**Lesson L28.** A hand-off may not presume a change to:
+- a build-spec safety row;
+- an operator decision;
+- the loader's allow or deny lists.
 
-**This amendment is that variant.** It defines every speech and silence interval from the transcripts, which the loader already reads. It applies to all three measurement specs:
-- face-foretells-words;
-- history-bottleneck;
-- partner-specificity-source.
+If a measurement needs such a change, the hand-off states it as a question for the operator and gives a variant that runs without it. Before any hand-off, its inputs are checked against spec.md's A rows and §3.1, not only against DECISIONS.
 
-Q41 then only decides which variant is primary:
+**This amendment is that variant.** Every speech and silence interval comes from the transcripts, which the engine's loader already reads. It applies to three specs: face-foretells-words, history-bottleneck and partner-specificity-source. Q41 only decides which variant is primary:
 
-| Q41 answer | Primary | Sensitivity |
+| Q41 answer | Primary | Reported beside it |
 |---|---|---|
-| **Keep A13** | this amendment (W) | the audio check of §4 |
-| **Allow VAD** | the specs as handed off (VAD *and* words) | W, reported beside it |
+| **Keep A13** | WT | WT's bound variants (§3); the audio check (§4) if it can be run |
+| **Allow VAD** | the specs as handed off (VAD *and* words) | WT |
 
-**Until Q41 is answered, the Mac may run W's outcome-blind counts (§5 step W0), which need nothing new.** Nothing is sealed or fitted until the answer.
+**Before Q41 is answered,** the Mac may run step WT0 (§5): outcome-blind train counts that need nothing new. Nothing is sealed or fitted before the answer.
 
-## 1. What the transcripts give
+## 1. Rules
 
-- Each line is a segment: `{"words": [{"word", "start", "end", "score"}, …], "start", "end", "transcript"}`, with times in seconds from the start of the interaction (research/seamless-interaction.md).
-- Word times come from a forced alignment of each participant's own channel.
-- **What they miss:**
-  - untranscribed vocalisations (laughter, breaths, some non-lexical backchannels such as a closed-mouth "mm");
-  - fillers the recogniser dropped;
-  - words left without times (numerals, for example).
+- **Path:** WT runs only through `engine/dyads/loader.py`, whose allow list has no VAD. research/harness/loader.py and research/harness/fetch.py allow-list `metadata/vad` and are not used.
+- **Nothing to git:** WT's per-person intervals, per-unit flags and any loudness arrays are per-unit data. They live under ~/affect-models or the ignored research/data/. Only aggregate counts and readouts are written or printed.
+- **No labels:**
+  - no `emotion_*` field and no classifier;
+  - lexicons are fixed lists;
+  - laugh onsets are the existing face instrument (engine/dyads/laughs.py `laugh_onsets`, D127).
 
-## 2. Definitions under W
+## 2. Definitions under WT
+
+**What the transcripts give.** Segments `{"words": [{"word", "start", "end", "score"}, …], "start", "end", "transcript"}`, with times in seconds from the start of the interaction. The word times come from a forced alignment of each participant's own channel. What they miss:
+- untranscribed vocalisations: laughter, breaths, closed-mouth "mm";
+- dropped fillers: a turn-initial "um" is often omitted;
+- **lexical backchannels said over the partner's speech** ("yeah", "right"), which recognisers often delete. That is exactly the listener-unit case;
+- untimed words (numerals, for example).
 
 **Speech intervals of a person.** The union of:
-- every timed word, padded by 0.10 s on each side;
-- for each segment with any untimed word, the whole segment [start, end] (conservative: the segment counts as speech);
-- gaps shorter than 0.30 s between these intervals are merged.
+- every timed word, including any timed non-speech token, padded by p_w on each side;
+- for each segment with any untimed word, the whole segment [start, end];
+- gaps shorter than 0.30 s merged.
 
-Low-score words count as speech. Speech is never dropped for low confidence, because dropping it would admit vocalising frames into silence.
+Low-score words count as speech. Every choice errs toward more speech.
 
-**Silence of a person.** The complement of their speech intervals. Every margin in the specs is kept, and widened as below.
+**Guard and margins**, derived in WT0 on train, outcome-blind (§5):
+- **g_on** (lead before speech): the 90th percentile, over turn-taking onsets on train, of how far the JawDrop rise leads the first timed word. The rise is the same fixed-threshold JawDrop rise the face spec's timing check uses. Clipped to [0.3, 1.0] s.
+- **g_off** (trail after speech): the 90th percentile of how far the JawDrop fall trails the last timed word of a turn. Clipped to [0.3, 1.0] s.
+- **p_w** = 0.10 s. It is reported, not tuned.
+- **Defaults** if WT0 has not run when the operator answers: g_on = 0.5 s, g_off = 0.8 s.
+- **Why these are outcome-blind:**
+  - they use the face's articulation timing over all onsets;
+  - none of the specs' readouts or reader comparisons enters;
+  - for face-foretells-words, the outcome is word content, which never enters.
 
-**Speaking onset** (face-foretells-words). The start of the first timed word of a turn-taking reply, after at least 3.3 s of the person's silence under W.
-- **Guard band:** the pre-onset window ends at −0.5 s, not −0.3 s, because an untranscribed filler or in-breath can precede the first timed word.
-- **Rule G (§5 of that spec)** becomes a test of −0.5 s against −0.8 s.
-- **The per-interaction timing check is kept.** It compares the median lag between word start and the JawDrop rise; |median| > 0.3 s drops the interaction. It now also guards W's alignment quality, per interaction, never per onset.
+**Silence of a person.** Outside their speech intervals, and at least g_on before the start and g_off after the end of any interval.
 
-**Listener silence** (history-bottleneck and partner-specificity units). The windows of each spec remain as stated, with "no VAD speech and no word" read as "no W speech". The spec's 0.5-s margin before any listener speech becomes **0.8 s**.
+**Per spec:**
 
-**Turns and continuation.** These are unchanged: they already come from word times (`voice_features.turn_gap_s`).
+| Spec | Under WT |
+|---|---|
+| face-foretells-words | **Onset:** the start of the first timed word of a turn-taking reply. **Silence:** at least 3.3 s of the person's WT silence before the *padded* start of that word. **Window:** ends at −g_on, not −0.3 s. **Rule G:** tests −g_on against −(g_on + 0.3 s): within 1 SE keeps −g_on; otherwise S1 and S2 use −(g_on + 0.3 s). **Near-in-time swap windows:** use WT silence too. **Per-interaction timing check:** kept as written; it now also guards alignment quality, per interaction, never per onset. |
+| history-bottleneck | **Unit rule:** no listener WT speech on [end(u_n), end(u_n) + 5.0 s + g_on), and the listener has not spoken within g_off before end(u_n). With the defaults this is [end, end + 5.5 s) plus the trailing guard. **Baseline listening-only frames:** exclude g_on before and g_off after any listener speech. |
+| partner-specificity-source | **Face unit:** at least 3.7 s of listener WT silence, with g_on before any listener onset and g_off after her last speech. **Baseline:** its ±0.5 s becomes −g_on / +g_off. **Latency units** now measure the gap to her **first transcribed word**, and are reported as such. |
 
-## 3. What W cannot remove, and how each spec bounds it
+**Turns and continuation:** unchanged; they already come from word times (`voice_features.turn_gap_s`).
 
-The risk is a "silent" listener or a "silent" pre-onset window that in fact holds an untranscribed vocalisation, mainly laughter and closed-mouth backchannels. Its effect on the face target is articulation-like movement (jaw, lips, cheeks), which history or face readers could then predict.
+## 3. What WT cannot remove: the bias per spec, and the bound for each
 
-- **The bias is the same across arms.** Both arms of every comparison use the same units, so a contaminated unit adds noise and a shared offset, not a difference between readers. The exception is any reader whose input predicts the vocalisation itself. For example, his joke predicts her laugh, which W fails to exclude. That reader then gains through her undetected laugh.
-- **Bound: an articulator-dropped target.** Each spec reports its primary readout with the articulators dropped. The jaw and lip AUs are dropped (JawDrop, LipsParts, LowerLipDepressor, LipStretcher, LipFunneler, LipPuckerer, LipTightener, LipPressor, LipSuck, ChinRaiser).
-  - face-foretells-words already has this variant in S2r;
-  - history-bottleneck adds it to its robustness row R. The masked V of Λ already excludes LP, CR and BU, the laugh channels;
-  - partner-specificity adds it as a robustness report.
-- **A result that holds only with the articulators** is reported as "possibly carried by untranscribed vocalisation under W".
-- **Laughter specifically:** units whose window overlaps the partner-laugh or own-laugh signal the pipeline already computes (f_laugh, from face) are **not** excluded. That would select on the outcome. Their share is reported.
+The risk is that a "silent" window holds an undetected vocalisation. It is **not** the same across arms in general (version 1 was wrong here). Per spec:
 
-## 4. The audio check (sensitivity, small, already permitted)
+**face-foretells-words: a filler leak favours the face arm.**
+- A dropped turn-initial "um" or in-breath can come more than g_on before the first timed word.
+- It signals hesitation, so it predicts content. Only the face arm sees it.
+- The near-in-time swap windows are listening windows, so they do not cancel it. Net gain is biased upward.
+- **Bound, part of the decision under WT:**
+  - S1 passes only if it also passes with the articulator set dropped. This is the set S2r already uses: JO, PUK, FUN, LS, LPR, LRO, CHR, from AU_MAP.
+  - S2's pass needs S2r, unchanged.
+- **Laughs:**
+  - Here the face is the input, not the outcome, so excluding onsets whose window holds the person's own laugh onset is legitimate. It is a sensitivity: a laugh before "haha, yes" is real information.
+  - It is reported, not required.
 
-A13 itself allows audio files reduced, file by file, to voice numbers and then deleted (D95: pitch, loudness and timing as numbers). So W's miss rate can be measured without the VAD files. On a fixed random set of 200 train interactions, the Mac:
-- fetches each participant's audio channel;
-- reduces it to 10-Hz RMS loudness in dB;
-- deletes the audio.
+**history-bottleneck: readers that predict her undetected vocalisation gain.**
+- His joke predicts her laugh, which WT may miss.
+- The primary masked V already excludes LP, CR and BU, the laugh channels. But laughter also moves LT and the head.
+- **Bounds:** two variants are added to robustness row R, which already requires all ≥ m. A history pass under WT needs both:
+  - **articulator-dropped V:** Π̃₀ with the articulator set masked the way LP, CR and BU are, refitted in fold;
+  - **laugh-excluded:** units within ±2 s of either person's laugh onset dropped.
 
-**Readout:** among frames W calls silent for a person, the share where that person's own-channel loudness is at least 6 dB above both:
-- their own median loudness in W-silent frames;
-- the partner's channel at the same frame, to rule out bleed.
+**partner-specificity-source: undetected laughs that differ by partner inflate the dyad component, and favour the F key over the T key.**
+- The articulator bound does nothing here: the six target groups and the F key already exclude the articulators.
+- **Bound:** its existing laugh-excluded sensitivity (windows within ±2 s of either person's laugh onset) becomes **required** for the F-versus-T readouts and for the dyad-component pass. A pass that does not hold laugh-excluded is reported as "possibly carried by undetected laughter under WT".
 
-Reported overall and inside the specs' unit windows.
+**General rule.** Under WT, each spec's bound variant is part of its pass condition, whether or not the audio check runs.
 
-- **If the share inside unit windows is ≤ 10 %:** W stands as primary.
-- **If it is > 10 %:** each spec's primary readout is also reported on the subset of units in those 200 interactions that the loudness check calls clean. Each spec states this as "W contaminated at x %".
+## 4. The audio check (optional; it estimates how much WT misses)
 
-**The check is optional** if the transfer is impractical:
-- audio is the largest stream;
-- 200 interactions is about 400 channel files;
-- the Mac states its size before fetching.
+**Run it only if all hold. Otherwise it is dropped, and §3's bound rule carries the decision alone.**
+- A per-file, per-participant audio URL exists in the S3 layout. Check by HEAD request, without download.
+- Fetching it is within A13's existing audio provision, by the Mac's own reading of A13. A13 foresees audio file names fixed after the pilot; the search session cannot decide this.
+- Audio is not only in HF tars. Those bundle other people's audio or video, which would break "file by file" and "video never read".
+
+**Reducer.** Only the spec's own §1.2.4 functions (spec.md §3.1): EN, and its energy flag, at 9 dB above a 10th-percentile floor over 30 s. The audio is deleted file by file. No new reducer.
+
+**Sample.**
+- 200 train interactions.
+- Seed 0, with the naturalistic share equal to that stratum's train share.
+- Both are sealed before any fetch.
+- The Mac states the transfer size first.
+
+**Bleed.**
+- Per interaction, estimate the leakage of his channel into hers. Regress her EN on his over frames where only he speaks under WT.
+- Her flag then uses the residual.
+- Frames where both channels are loud after leakage removal are counted as **unmeasured**, not as clean.
+
+**Readout, by unit.** A unit is flagged if her own-channel flag (after leakage) is on for at least 0.2 s contiguous inside the unit's silent window. Reported:
+- shares of flagged and of unmeasured units;
+- by spec, unit type and stratum.
+
+**Decision.** The subset is too small to re-estimate any readout, so the check does not re-score anything.
+- **Flagged share > 10 %** for a spec: that spec's result is labelled "WT contaminated at x %". The §3 bound variants become the reported headline, not only a condition.
+- **Otherwise:** the primary stands, with the bound as a condition.
 
 ## 5. Order of work
 
-- **W0 (now, outcome-blind, train only, no new data):** counts under W for each spec:
-  - onsets;
-  - silent-listener units by type;
-  - units per person;
-  - the share of segments with untimed words;
-  - the share of interactions dropped by the timing check.
+**WT0 (now; outcome-blind, train only, no new data).** For each spec:
+- onsets, units by type and stratum, units per person;
+- the share of segments with untimed words, and the extra speech time added by the whole-segment rule;
+- timed non-speech tokens: their types and counts;
+- the distributions giving g_on and g_off;
+- the share of units with a face-laugh onset in the window;
+- the share of interactions dropped by the timing check;
+- **transcript bleed:** her words that match his within 0.2 s at overlapping times. This replaces the "VAD crosstalk" count;
+- partner-specificity: baseline coverage (at least 5 s);
+- face-foretells-words: the projected test-onset count under WT, against the hand-off's ~2,500 floor. If it falls below, say so before sealing.
 
-  These replace the VAD-based counts each spec's step A asks for.
-- **W1 (after Q41):** the audio check of §4, if Q41 is "keep" or the operator wants it either way.
-- **Then each spec as handed off,** with W's definitions where Q41 says.
+**WT1 (after Q41):** the audio check of §4, if its conditions hold.
+
+**Then each spec as handed off,** with WT's definitions and bounds where Q41 says.
 
 ## 6. What changes in each hand-off
 
-| Hand-off | Changes under W |
+| Hand-off | Under WT |
 |---|---|
-| to-test/face-foretells-words.md | step 1: no VAD, no A13 amendment; silence, onset and the guard band per §2; rule G compares −0.5 s with −0.8 s; S2r's articulator-dropped arm is also reported for S1 |
-| to-test/history-bottleneck.md | stage A: no VAD; listener silence per §2 with a 0.8-s margin; the articulator-dropped target is added to row R; crosstalk counts are replaced by the share of segments with untimed words |
-| partner-specificity-source (not yet handed off) | face unit per §2; articulator-dropped report; its hand-off will be written with W from the start |
+| to-test/face-foretells-words.md | Step 1: no VAD and no A13 amendment. Onset, silence, window and swap windows per §2; rule G per §2; S1 needs its articulator-dropped arm (§3). WT0's test-onset projection is checked against the 2,500 floor before sealing. |
+| to-test/history-bottleneck.md | Stage A: no VAD. Units and baseline per §2; the crosstalk count becomes transcript bleed; row R gains the articulator-dropped V and the laugh-excluded variant (§3). |
+| partner-specificity-source (not yet handed off) | Face unit, baseline and latency per §2; laugh-excluded required (§3). Its hand-off will be written with WT from the start. |
+
+## 7. What a WT result can and cannot say
+
+- **A pass that survives its bound** is real at the population level. Its size may still be biased by what the bound does not catch: lexical backchannels the recogniser deleted, on channels the bound keeps.
+- **A null under WT** is a null for transcribed speech timing. Undetected vocalisation adds noise, which biases toward the null, so a WT null is weaker than a VAD null. It is labelled so.
+
+## 8. Spot-check map (version 1 → 2)
+
+| Fix | Where |
+|---|---|
+| 1 "same across arms" rewritten: filler leak (face-foretells-words), dyad/F-key bias (partner-specificity) | §3 |
+| 2 bound per spec: AU_MAP codes; laugh-excluded required for partner-specificity | §3 |
+| 3 margin after her speech ends; baseline margins settled | §2 (g_off; per-spec table) |
+| 4 guard and margins derived in WT0 | §2, §5 |
+| 5 audio check rebuilt: §1.2.4 reducer, leakage-calibrated bleed, unit shares, decision tied to bound variants, source verified first or dropped | §4 |
+| 6 nothing to git; engine-loader-only path | §1 |
+| 7 crosstalk count fixed; missing WT0 counts added | §5 |
+| 8 renamed W → WT | title |
