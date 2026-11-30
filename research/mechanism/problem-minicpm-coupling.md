@@ -110,3 +110,36 @@ It must also fit in the memory budget next to the engine.
 - The build session notes a tension with the wording of Principles 4 and 10. That is the operator's to resolve; the design will state how it relates to both.
 
 **My earlier note on the operator's recordings** (the agent must not learn from his face, K4) stands as a design rule until he says otherwise. His recordings may train the engine's face reading and serve as inputs, never as behavioural targets for the agent.
+
+## Feasibility findings from reading round 5 (the MiniCPM-o reader, 2026-11-30; notes/minicpm-o-4-5-*.md, notes/cosyvoice2-2024.md)
+
+**1. A likely blocker for the operator.**
+- The developers state that real-time full-duplex does **not** run on M1-class Macs. The model doc asks for an M4 Max with 24 GB. The CookBook gives a minimum of M4 Pro 36 GB and says "M1/M2/M3 chips lack the bandwidth and compute power needed for real-time duplex streaming".
+- The full omni set takes about 10 GB at runtime at Q4_K_M, which leaves about 2 GB of the 12 GB for the engine.
+- The only Apple timings are for an M4 Max:
+  - about 12 ms per LM token;
+  - about 10 ms per TTS token;
+  - Token2wav at about 450 ms per second of audio, on CPU.
+- D155's fallback, Moshi on MLX, is also said by Kyutai's FAQ not to run on an M1 at present (notes/defossez-2024-moshi.md).
+- **This must be measured on the Mac as D155 item 3 already plans. It is reported to the operator now.**
+- **For the design:** the coupling must add almost no compute per second, and must work at whatever quantisation and chunking the Mac can sustain.
+
+**2. The decision grain is 1 s.** MiniCPM-o decides listen or speak once per 1-s unit. That decision is the LM head's distribution over `<|listen|>` and `<|speak|>` at the unit's last audio position. Shorter chunks (0.2 s, 0.1 s) cost much content quality in the report's ablation. So turn-taking timing has a resolution of about 1 s.
+- **Consequence:** sub-second timing, such as the onset of a backchannel or laugh within the second, and all face dynamics, must come from the engine's own fast loop (30 Hz).
+- The coupling must make the two time scales agree; it cannot make MiniCPM-o faster.
+
+**3. Hooks that exist.**
+- **The backbone residual:** 37 layers × 4096. llama.cpp-omni has `llama_set_adapter_cvec`, a per-layer additive vector settable between decodes.
+- **Extra soft tokens per unit:** `feed` takes arbitrary [L, 4096] embeddings.
+- **The listen/speak logits.**
+- **The TTS input:** `emb_text(tok) + L2norm(projector_semantic(h_last))`, of shape [n+1, 768]. Prosody is decided there, per the report.
+- **The voice reference.**
+- **Not yet available:** reading per-chunk hidden states on the Mac needs C++ changes. That is the build session's plumbing task (D155).
+
+**4. No label-free expression control exists inside it.**
+- CosyVoice2's style and emotion control is by labels and text ([laughter] tags, emotion words). It is unusable under the no-label rule, and MiniCPM-o's duplex path does not use it anyway.
+- The only continuous voice vector is the CAM++ speaker embedding in the flow-matching stage.
+- There is no backchannel or laugh mechanism documented, and no face output.
+- No Full-Duplex-Bench, FD-Bench or Duplex-MPE numbers are published for MiniCPM-o 4.5. Its only duplex benchmark is LiveSports-3K-CC.
+
+**5. KV growth.** About 144 KiB per token in fp16 at about 80–100 positions per second fills an 8k context in about 1.5 min without the sliding window. Any coupling that adds soft tokens per unit makes this worse. That favours writing into the residual over adding tokens.
