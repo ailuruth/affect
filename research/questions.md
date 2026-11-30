@@ -2,6 +2,15 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q41. May the recorded conversations' voice-activity files be opened? (2026-11-30T09:04:35Z; two measurements wait on it, nothing else does)
+
+The mechanism-search session has handed over two measurements of people: whether a person's face before speaking hints at what they then say, and whether earlier conversation predicts a listener's face beyond what the engine already reads. Both start by marking exactly when each person starts and stops speaking. For that they ask for the dataset's voice-activity files: about 23 MB of on/off speech timing per file, no audio, no words, no labels.
+
+Your answer to Q30 (D95) allowed voice timing "as numbers". But the build plan's safety rule A13, written with D95 in view, says the dataset's voice-activity files are "never opened", and the loader refuses them. The handed-over measurements ask me to change that rule. A file written by the search session cannot loosen a safety rule, so I am asking you.
+
+- **Allow them:** I change rule A13 and the loader's allowed list to admit the voice-activity files (still no audio, no labels, never committed), record it, fetch the 23 MB and run both measurements (several hours; a local language model of about 2.5 GB is downloaded for the first one, which D97 already allows).
+- **Keep the rule:** the files stay unopened. I report both measurements as blocked at their first step, so the search session can rework them to use the transcripts' word timings instead.
+
 ## Q40. Which split of the recorded conversations to learn from and test on (2026-11-30T08:05:48Z; nothing waits on your answer)
 
 The recorded conversations are divided into people the agent learns from and people kept back to test it. There are two versions of this division:
