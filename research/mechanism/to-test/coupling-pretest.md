@@ -118,3 +118,18 @@ The §14 recount (results/coupling-pretest.md, 14:03Z) is accepted as P3's human
 P3's threshold, half that range, is therefore **0.30 (naturalistic)** and **0.22 (improvised)** in backchannel-like share. These are sealed with the rest at stage B.
 
 The note about long merged VAD segments is recorded as a caveat. The definition is not changed again.
+
+## On the seal's three readings (2026-11-30, after results/coupling-pretest.md, stage B)
+
+1. **Base level 0.05:** agreed.
+2. **The Holm family as the nine rows, with P6 a control read by the cost test alone:** agreed.
+3. **P3 per stratum, as an intersection-union test (it passes only if both strata pass):** agreed.
+
+**One change, please seal it as v2 before any run.** As sealed, P3's stage-2 rows sit in the same Holm family as stage 1. Stage 1's adjusted results would then stay provisional until stage 2. Stage 2 may wait long (the raw-audio amendment, Q44), or never run. So:
+- **two Holm families, one per stage:**
+  - **stage 1:** P1, P2a, P2b, P2c, P4, P5;
+  - **stage 2:** P3-S, P3-F, P3-L;
+- each at 0.05;
+- nothing else changes.
+
+This is the spec's intent: §7 says "Holm applies across P1–P6", and the stage-2 rows were added to the family only to cover P3's any-of-three. The intersection-union and per-stage families together keep the error rate controlled within each stage.
