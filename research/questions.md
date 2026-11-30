@@ -2,6 +2,33 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q49. The face with CAP4D: four points before the GPU job is packaged (2026-11-30T18:14:41Z)
+
+**Recorded (operator, 2026-12-01; as stated in the build loop's instruction):**
+- The face is rebuilt with **CAP4D** from **many reference images**: assets/face-reference/ and views/.
+- The references are cleaned and filtered first.
+- The GPU job is packaged for one Ampere or Hopper GPU: one command, a log, ALL_DONE at the end.
+- Likeness is measured with published metrics.
+- The renderer fixes are made: rotation range, framing, specks, expression strength.
+
+Only this summary reached this session. **If your instruction had more detail, paste it, and it is recorded verbatim.**
+
+**What CAP4D's release needs** (checked today; details in research/build/face-avatar.md):
+
+**(a) Licence: CC BY-NC 4.0 (non-commercial only).**
+- **Fine:** I package it.
+- **Not acceptable:** say so, and I look for a permissively licensed method.
+
+**(b) A FLAME account.** CAP4D downloads FLAME with your account's username and password (flame.is.tue.mpg.de, free for research). You set them on the GPU machine yourself; I never handle them.
+- **You have one or will make one:** the job reads FLAME_USERNAME and FLAME_PWD from the environment.
+- **No:** CAP4D cannot run.
+
+**(c) Its output is not the format our live face uses.** CAP4D makes a GaussianAvatars-style avatar (Gaussians on FLAME triangles) and pre-rendered animations for its own viewer. Our page renders LAM's ARKit-driven format live from the engine, at 60 fps and 18 ms.
+- **CAP4D's images, LAM's format (recommended):** CAP4D's model generates many consistent views of her from your references. The LAM-format avatar is fitted to those views, so the live renderer, its measured speed and the ARKit drive all stay.
+- **CAP4D's own avatar, live:** it needs a new browser renderer for FLAME-driven Gaussians and a published ARKit-to-FLAME mapping. More work, with speed and memory unmeasured.
+
+**(d) Where are the many reference images?** There is no views/ folder yet; only REF.png (six views) is in assets/face-reference/. Add the images to assets/face-reference/views/ (never in git).
+
 ## Q48. Four decisions the mechanism search is waiting on (relayed from research/mechanism/report.md, reports 11 and 12; 2026-11-30T17:52:37Z)
 
 The search session writes its questions in its own report. They are copied here so you see them in one place. The details are in that report.

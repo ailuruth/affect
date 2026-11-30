@@ -1463,3 +1463,24 @@ The safety net changes no frame of the counted routes (0.0 %). **F22 is a falsif
 - **Live use:** the copy-ceiling channels stay off live until Q48(a) is answered (D162).
 
 **To change:** run training/face_lam on a new reference and install its zip; or set AFFECT_AVATAR, or edit engine/config/avatar.txt, to switch back (lam_sample_p2-1.zip is the sample).
+
+## D166. The face is rebuilt with CAP4D from many references; first findings (recorded 2026-11-30T18:14:41Z)
+
+**Operator instruction of 2026-12-01, as the build loop states it:** CAP4D with many reference images (assets/face-reference/ and views/). It covers:
+- cleaning and filtering the references;
+- checking CAP4D's code, weights and licence;
+- a one-command GPU job (Ampere or Hopper, log, ALL_DONE);
+- published likeness metrics;
+- the renderer fixes.
+
+It follows the six-view LAM rebuild asked the same day, after LAM's one-image avatar did not look like REF.
+
+**Found:**
+- CAP4D is CC BY-NC 4.0 and needs a FLAME account.
+- It tracks custom images with Pixel3DMM.
+- Its MMDM is a 3.6 GB checkpoint, and generation takes hours on a GPU with more than 64 GB of RAM.
+- Its avatar format (GaussianAvatars) does not plug into the live LAM renderer.
+
+**Q49** asks the operator about the licence, the FLAME account, the route (CAP4D's views fit to LAM's format, recommended; or CAP4D's own avatar live), and where the many references are.
+
+**To change:** the operator's answers to Q49.

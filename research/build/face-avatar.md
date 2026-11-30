@@ -278,3 +278,24 @@ The head-pose split over the neck bones (face_head_split) is the one mapping tha
 **Adult appearance:** she reads as a young woman. Whether she clearly reads as an adult, as D164 requires, is the operator's judgment on the screenshots.
 
 **Still weak in the own-face reading** (P3): frowns, brow lowering, eye widening and cheek squint barely register on her avatar too. The template's targets for them are small.
+
+## CAP4D, checked (2026-11-30T18:14:41Z)
+
+The operator's newest face instruction (2026-12-01): CAP4D with many reference images. Q49 records it as far as this session has it.
+
+| Item | Fact |
+|---|---|
+| Paper | CAP4D: Creating Animatable 4D Portrait Avatars with Morphable Multi-View Diffusion Models (Taubner et al., CVPR 2025 oral; University of Toronto, Vector, LG) |
+| Code | github.com/felixtaubner/cap4d, HEAD 1f25e997 (2026-03-24); **licence CC BY-NC 4.0** |
+| Weights | Hugging Face ftaubner/cap4d @ 7b31efff: cap4d_mmdm_100k.ckpt, **3.6 GB** (licence "other") |
+| FLAME | **needs a FLAME account** (FLAME2023): scripts/download_flame.sh reads FLAME_USERNAME and FLAME_PWD |
+| Tracking of custom images | Pixel3DMM (separate install by script, "prone to errors"; no licence file found). FlowFace, which the MMDM was trained with, is "coming soon", and Pixel3DMM is stated to give slightly worse results |
+| Pipeline | track the references → the MMDM generates many views (ControlNet-based; "takes hours, ... ideally > 64 GB" RAM; uses all visible GPUs) → fit a GaussianAvatars avatar → animate from FLAME sequences |
+| Requirements | torch, pytorch3d (CUDA, from source), gsplat, xformers, triton, decord, pytorch-lightning |
+| Output | a GaussianAvatars-style avatar (Gaussians on FLAME triangles), and exported animation .ply files for the Brush web viewer: pre-rendered sequences, not live-driven |
+
+**The gap with the live face.** The page renders LAM's ARKit-driven zip live from RenderFrame (60 fps, 18 ms p99). A CAP4D avatar is FLAME-driven, with Gaussians bound to triangles, and no ARKit export. Two routes; Q49(c) asks the operator:
+1. **Recommended: CAP4D's generated views fit to LAM's format.** CAP4D's MMDM output (many consistent views and expressions of her, from all references) becomes the training set for the per-identity LAM fit planned on 2026-12-01: shared FLAME shape, then Gaussian offsets, colours and opacities with GaussianAvatars' losses, then the authors' ARKit export. The live renderer and its measurements stay.
+2. **CAP4D's own avatar, live:** a FLAME-driven Gaussian renderer in the browser plus a published ARKit-to-FLAME expression mapping. Both are new; speed and memory are unmeasured.
+
+**Reference cleaning:** tools/face/clean_reference.py is written but not yet run, because the run was stopped when the instruction changed. It splits REF.png, re-mattes with BiRefNet through rembg (MIT), recovers edge colours with pymatting (Germer et al. 2020), and composites on white. The fringe's cause is found: REF.png keeps saturated red and yellow under nearly transparent pixels (alpha 1–3), and the export's .convert('RGB') dropped the alpha.
