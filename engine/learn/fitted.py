@@ -1,5 +1,5 @@
 """Install the M3 fits into a `Learned` (engine/routes/learned_t.py): the utterance encoder (MiniLM + the 64-d
-projection), Λ, q̂, the population word reader, the listener display L_d and the population words model
+projection), Λ, q̂, the population word reader, the listener display L_d, the turn model and the population words model
 (surprisal), from ~/affect-models/fitted/ (engine/dyads/fit_*.py).
 
 A part whose held-out F24 test fired is installed **disabled** (spec §3.2 "Any part failing F24 is disabled (set to
@@ -95,6 +95,14 @@ def install(L, fitted: Path = FITTED, encoder_model=None, log: Path = REGISTRY_L
         L.ld.W = np.asarray(z["W"], float)
         L.ld.trained = True
         done.append("ld")
+    tm_p = Path(fitted) / "turns.npz"
+    if tm_p.is_file():
+        z = np.load(tm_p)
+        _complete(z, "turn model")
+        assert tuple(str(x) for x in z["inputs"]) == L.turns.inputs, "turn model fit inputs differ from the engine's"
+        L.turns.w_end, L.turns.w_haz = np.asarray(z["w_end"], float), np.asarray(z["w_haz"], float)
+        L.turns.trained = True
+        done.append("turns")
     if w_p.is_file():
         _complete(np.load(w_p), "words model")
         kn = KneserNey.load(w_p)

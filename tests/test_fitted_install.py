@@ -32,6 +32,10 @@ def _write(d, train_files=20270):
     ld = ListenerDisplay()
     np.savez(d / "listener_display.npz", W=np.full(ld.W.shape, 0.001), rows=np.array([TABLE.codes[i] for i in ld.out]),
              **meta)
+    from engine.routes.learned_t import TurnModel
+    tm = TurnModel()
+    np.savez(d / "turns.npz", w_end=np.zeros(tm.N_IN + 1), w_haz=np.full(tm.N_IN + 1, 0.01), inputs=np.array(tm.inputs),
+             **meta)
     texts = ["the cat sat on the mat", "a dog ran", "the dog sat"] * 4
     kn = KneserNey(texts)
     ms = np.array([kn.mean_surprisal(t) for t in texts])
@@ -44,7 +48,7 @@ def test_install_complete_fits(tmp_path, monkeypatch):
     monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
     L = Learned()
     got = F.install(L, tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")
-    assert got == ["enc", "lam", "qhat", "pop", "ld", "surprisal"]
+    assert got == ["enc", "lam", "qhat", "pop", "ld", "turns", "surprisal"]
     assert np.allclose(L.pop(np.zeros(64), np.zeros(16)), 0.1) and L.ld.trained
     e = L.enc.encode("the cat sat")
     assert e.shape == (64,) and np.any(e) and not np.any(L.enc.encode(""))

@@ -1094,3 +1094,20 @@ To change: STEPS in tools/m3_pipeline.py.
   - Round 1 on splits_v2 (research/build/m3-heldout.md) stays on record as run. It is not the final result: round 2 on splits_v3 (tools/m3_pipeline.py, D143) is.
 
 To change: the operator; then SPLITS in engine/dyads/loader.py.
+
+## D145. M3: the turn model's fit, and the definitions it fixes for the live turns module (recorded 2026-11-30T09:03:20Z)
+- **New `engine/dyads/fit_turns.py`** fits p̂_end and the silence hazard h(t) (spec §1.5.6, §3.2): logistic with a small ridge, on the 64 inputs of INNATE `turn_model_form`. The spec leaves several definitions open; this fit fixes them, and the live turns module (not yet built) must compute the same:
+  - **Silences:** gaps of ≥ 0.2 s in the union of both people's words. Each is read from both sides: p0 = him, p1 = the agent's place.
+  - **Samples:** at 0.2 s into the silence, then every 0.5 s while it lasts.
+  - **Syntactic completion:** the population words model's P(end of sentence | his last two words). It is learned from transcripts, with no rule, and computable live.
+  - **qform_last:** the last utterance before the silence ends in "?". **qform_whose:** it was p1's own.
+  - **AU columns:** the 17 action units Seamless carries, on each person's own scale; the other 6 of the innate 23 are 0.
+  - **Head:** HP, YAW, TILT of both people.
+  - **Gaze and voice:** 0, for the reasons of D142 (undocumented gaze axes, no audio).
+  - **Targets:** p̂_end = the next speaker is not the last one; hazard = p1 starts within the next 0.5 s.
+  - At most 2 M samples (conversations subsampled at random if more).
+- **Trial on 300 conversations** (writes nothing): 100,032 samples, 44 s, 3.2 GB (mostly the words model's tables). Held-aside log loss beats the base rate for both: p̂_end 0.537 against 0.576, hazard 0.465 against 0.591.
+- `install` loads the turn model (input names checked). The M3 pipeline now runs `fit_turns` after L_d. It was restarted to pick this up; it had only been waiting on the transfer.
+- θ_end stays at its default 0.5 until its val fit (§1.5.6), which needs the measured pipeline latency of §1.8.
+
+To change: SIL_MIN, FIRST, STEP, HORIZON, MAX_SAMPLES and the syntactic-completion definition in engine/dyads/fit_turns.py.
