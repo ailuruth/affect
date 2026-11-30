@@ -252,3 +252,20 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
   - **Gander's cost:** the fine-tune dropped WorldSense from 55.7 to 49.6.
   - **Venus's front end** over-delegates.
   - **Reader's synthesis:** a learned, cost-penalised delegate token (SALMONN-duo's form) fits "learned, not rules" and the ~450 calls/day budget, but needs a fine-tune first (F9). Whether Claude is called is itself state-dependent, so it must be kept out of route H or counted in its bound.
+
+## Reading round 6: the cascaded structure, turn-taking models and listener responses (for problem-cascaded-coupling.md, 2026-12-01)
+
+- [VAP follow-ups and small turn models](notes/vap-followups-and-turn-models.md): the exact published VAP evaluation protocol (L_vap; zero-shot Shift/Hold, shift-prediction, backchannel-prediction, Short/Long; wF1 then balanced accuracy; drifting splits). Eleven ways an outside input conditions a turn model, **none a learned time-varying agent state**. Stronger models: DualTurn (0.5B), Endpoint Anticipation (25M + Mimi; cut Unmute's latency from 1.2 s to 0.69 s), Hierarchical EOT (1.1M). MaAI's VAP, backchannel and nod models on Mimi at 12.5 Hz, the same grid as Kyutai STT. LPS-TC: instruction text alone moves the turn delay from 1,520 to 490 ms and backchannels from 0 to 5.2/min.
+- [Cascaded full-duplex systems](notes/cascaded-duplex-systems.md): seven decision families. Only streaming plug-in state predictors have end-to-end Full-Duplex-Bench scores (0.81–0.93, on GPUs). None runs on Apple hardware. No laughs. No coupling to a learned state; PersonaKit uses rule tables in the prompt. Voice-Light: a plain timing policy beat a learned end-of-turn model.
+- [Backchannel and listener response](notes/backchannel-and-listener-response.md): timing F1 23–34 % across languages; 16 % of partner laughs answered. Form is learned label-free from context (Qian & Skantze, 72 % against humans' 47 %). GLARE is a listener-reaction protocol on Seamless (rule detector: evaluation only). Listener-state conditioning is static per person or label-based, and does not transfer to new people.
+
+**Reader's synthesis.**
+- **No published system lets a learned, time-varying internal state of the agent set** when it takes a turn, backchannels, laughs, interrupts or overlaps, or the form of these, or its listening face, or its tone. Every existing conditioning is:
+  - an observed signal;
+  - a per-person or per-segment code;
+  - a label;
+  - an instruction text.
+- **What the evidence suggests:**
+  - Timing is partly the listener's own choice: humans differ, and random timing still scores 3.8/5.
+  - Text instructions alone can move a turn model's timing over the human range (LPS-TC). So a state *can* in principle steer it, but instructions are prompt text, which the operator forbids.
+  - The natural entry point is the **uptake** of opportunities the partner's speech cues, and their **form**, read off a per-frame turn model.
