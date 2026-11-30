@@ -53,3 +53,80 @@ Run by tools/mechanism_ps_a.py: 19,491 splits_v3 train files and 602 test files 
 - prompt recurrence (no prompt field in the metadata read so far: is there a source?);
 - the estimators' and one G2 replicate's timing run on synthetic data of the real size;
 - val units for the key projections.
+
+## Stage A, part 2 (2026-11-30T10:56:01Z; measurements/partner-specificity-after-stage-a.md §1; outcome-blind, splits_v3, aggregates only)
+
+Run by tools/mechanism_ps_a2.py: 21297 train files and 602 test files present. 2.3 min, 3.9 GB. Unit rules as in part 1.
+
+**Prompts:** the I<interaction> part of the file id is the prompt hash. So recurrence within a session, and a different prompt for every S pair-pair, hold by construction. interactions.csv is not opened.
+
+**Actors:** they are not identifiable from the metadata read (relationships.csv, the file ids), so "sessions with an actor on one side or both" is not counted.
+
+**Latency units:** every end of a partner turn, as in part 1. Censored = no word of hers within 5 s of his last word.
+
+| Count | Train | Test |
+|---|---|---|
+| naturalistic, both strata: people | 502 | 18 |
+| — dyads | 340 | 10 |
+| — people with ≥ 2 partners | 91 | 2 |
+| — people with ≥ 3 partners | 45 | 0 |
+| — **2-core as v4.1 defines it** (people, dyads) | [15, 16] | [0, 0] |
+| — 3-core | [0, 0] | [0, 0] |
+| — connected components | 167 | 8 |
+| — largest component (people) | 25 | 3 |
+| familiar 2-core | [9, 9] | [0, 0] |
+| familiar components | 173 | 5 |
+| familiar largest component (people) | 10 | 3 |
+| stranger 2-core | [0, 0] | [0, 0] |
+| stranger components | 32 | 3 |
+| stranger largest component (people) | 11 | 3 |
+| **improvised: people** | 218 | 13 |
+| — dyads | 298 | 8 |
+| — people with ≥ 2 partners | 70 | 2 |
+| — people with ≥ 3 partners | 57 | 1 |
+| — **2-core** (people, dyads) | [66, 156] | [0, 0] |
+| — **3-core** | [51, 136] | [0, 0] |
+| — connected components | 14 | 5 |
+| — largest component (people) | 187 | 4 |
+| people in both naturalistic and improvised sessions | 57 | 0 |
+| prompts (distinct I ids) | 976 | 157 |
+| prompt recurrence within a session | 0 by construction (I is both interaction and prompt id) | 0 by construction (I is both interaction and prompt id) |
+| prompts recurring across sessions with different partners | 842 | 45 |
+| S pair-pairs (±10 % position) | 116858 | 2330 |
+| S pair-pairs with a different prompt | 1.0 by construction | 1.0 by construction |
+| UB: decile-matched different-prompt S pair-pairs, familiar | 22360 | 478 |
+| UB: the same, stranger | 4654 | 213 |
+| UB: listener-sessions with ≥ 2 such interactions, familiar | 554 | 12 |
+| UB: the same, stranger | 124 | 8 |
+| UB: sessions (bootstrap clusters), familiar | 277 | 6 |
+| UB: the same, stranger | 62 | 4 |
+| UB: N pair-pairs (person-disjoint, same stratum, other session, same decile, other prompt), familiar | 12244013 | 4300 |
+| UB: the same, stranger | 539697 | 1204 |
+| units per listener-interaction before / after thinning (median), familiar: before | 5.0 | 4.0 |
+| — after | 2.0 | 2.0 |
+| share of listener-interactions with 1 unit, familiar | 0.235 | 0.291 |
+| the same, stranger: before | 4.0 | 3.0 |
+| — after | 2.0 | 1.0 |
+| share with 1 unit, stranger | 0.248 | 0.33 |
+| the same, improvised: before | 4.0 | 2.0 |
+| — after | 2.0 | 1.0 |
+| share with 1 unit, improvised | 0.212 | 0.269 |
+| units with a laugh onset of **either** person within ±2 s of the window | 0.0918 | 0.0844 |
+| latency censored share (no reply within 5 s), familiar | 0.014 | 0.012 |
+| — stranger | 0.011 | 0.009 |
+| — improvised | 0.002 | 0.002 |
+| latency units per listener-session (median), familiar | 310.0 | 377.0 |
+| — stranger | 354.0 | 389.5 |
+| — improvised | 637.0 | 716.5 |
+| improvised repeat pairs | 96 | 2 |
+| — units per repeat pair (median) | 176.5 | 113.0 |
+| — sessions per repeat pair (median) | 4.0 | 4.0 |
+
+**For the search session:**
+- **The improvised partner graph is where the partner question is decidable.** Its 2-core is 66 people and 156 dyads, its 3-core 51 people and 136 dyads, and its largest connected component holds 187 people.
+- **The naturalistic graph** over both strata is a 2-core of 15 people and 16 dyads, with no 3-core, spread over 167 components.
+- **UB's within-session sample is large in the familiar stratum:** 22,360 S pair-pairs, 277 sessions.
+- **Laughs of either person** fall near 9.2 % of windows, against 1.3 % for the listener's alone. The laugh-excluded condition therefore removes about a tenth of the units.
+- **Test** remains near empty for every graph-based readout.
+
+**Still left from §8 (A):** the estimators' and one G2 replicate's timing run on synthetic data of the real size, and the val units for the key projections.
