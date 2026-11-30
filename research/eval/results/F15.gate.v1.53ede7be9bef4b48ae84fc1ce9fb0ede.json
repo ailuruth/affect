@@ -1,0 +1,52 @@
+{
+ "test_id": "F15.gate.v1",
+ "run_id": "53ede7be9bef4b48ae84fc1ce9fb0ede",
+ "passed": false,
+ "scored_at": "2026-11-30T16:29:25.941999+00:00",
+ "observed": {
+  "trouble_to_ordinary": 0.9337287676980265,
+  "trouble_to_ordinary_95": [
+   0.8954467935572512,
+   0.9753777068580485
+  ],
+  "spearman": 0.03541702768920966,
+  "spearman_95": [
+   -0.018986044229246678,
+   0.08442426524258813
+  ],
+  "n_onsets": 5991,
+  "n_laughs": 1377,
+  "n_trouble_laughs": 28,
+  "listeners": 44,
+  "installed": [
+   "readers",
+   "enc",
+   "lam",
+   "qhat",
+   "pop",
+   "ld",
+   "gates",
+   "turns",
+   "theta_end",
+   "surprisal"
+  ],
+  "test_files": 970
+ },
+ "detail": {
+  "op": "all",
+  "parts": [
+   {
+    "op": "lt",
+    "readout": "trouble_to_ordinary",
+    "observed": 0.9337287676980265,
+    "value": 0.5
+   },
+   {
+    "op": "ge",
+    "readout": "spearman",
+    "observed": 0.03541702768920966,
+    "value": 0.2
+   }
+  ]
+ }
+}

@@ -69,5 +69,14 @@ Run 13:22–16:16Z (2.9 h), scored 16:16:04Z.
 
 What this means and what follows: D162.
 
-### F15.gate.v1
-Running in the pipeline (from 16:16Z); written here when scored.
+### F15.gate.v1: fails (the laugh-back gate does not separate trouble laughs)
+Scored 2026-11-30T16:29Z, on 44 listeners and 970 test files.
+- **Data:** 5,991 smile and laugh onsets of his, of which 1,377 are laughs; 28 are E-trouble laughs (within 3 s after an utterance she answered with a wince).
+- **Clause 1 fails:** mean g at E-trouble laughs ÷ mean g at ordinary laughs = **0.93** [0.90, 0.98] (criterion < 0.5). The gate barely lowers its return at trouble laughs.
+- **Clause 2 fails:** Spearman between g and the listeners' return ratio = **0.035** [−0.019, 0.084] (criterion ≥ 0.2). The gate does not rank onsets the way the listeners return them.
+
+**Consequence:** the spec's fallbacks were fixed before fitting (§3.2; r7 §6.7). For g they are:
+1. refit on V00 improvised alone and retest, under a newly sealed id;
+2. then keep only passing inputs, and put the context-free remainder to the operator.
+
+The fallback runs next (D163). The fitted gate that failed is not installed meanwhile.

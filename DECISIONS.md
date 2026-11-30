@@ -1385,3 +1385,19 @@ The safety net changes no frame of the counted routes (0.0 %). **F22 is a falsif
 **What runs:** an unscored diagnostic rerun (`eval/f22_recorded.py run --diagnose`, about 2.4 h). It writes the worst slope per window × delay and each person's worst to research/eval/results/F22.seamless.v1.diagnostic.json, so the failure can be located. The result goes to research/build/m3-heldout.md and to the search session, which owns the core's design (research/mechanism/).
 
 **To change:** the safety net's design (design-scaled-safety-net.md) is the place, by a new decision. A fix would be tested as F22 v2, sealed before its run.
+
+## D163. F15 fails on the corrected split; the gate's fixed fallback runs (recorded 2026-11-30T16:32:26Z)
+
+**Result:** F15.gate.v1, sealed blind before any readout, failed on the splits_v3 test side (44 listeners, 5,991 onsets, 28 E-trouble laughs):
+- the trouble-to-ordinary ratio of g is 0.93 [0.90, 0.98] (criterion < 0.5);
+- the Spearman correlation with the listeners' return ratio is 0.035 [−0.019, 0.084] (criterion ≥ 0.2).
+
+**What follows, by the spec's fallbacks fixed before fitting** (§3.2, r7 §6.7):
+1. g is refitted on V00 improvised alone and retested under a newly sealed id (F15.gate.v2), with the same criterion, sealed before that run.
+2. If that also fails, only passing inputs are kept, and the context-free remainder goes to the operator.
+
+**Until a gate passes,** the failed fit is not used. What the engine does with g in the meantime follows the spec's disable rule: its context-free constant.
+
+**Caveat:** 28 trouble laughs is a small set. The interval on clause 1 is narrow only because ordinary laughs dominate the mean.
+
+**To change:** the fallback order is the spec's (r7 §6.7). Changing it is the operator's decision.
