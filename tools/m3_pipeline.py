@@ -1,6 +1,7 @@
 """After the splits_v3 transfer: every M3 fit on its train side in dependency order, then the M3 data check and the
 held-out tests (D143). Each step is its own process (`uv run --no-sync python -m ...`, the model hub offline); the
-pipeline stops at the first step that fails, and every step's output goes to one log.
+pipeline stops at the first step that fails, and every step's output goes to one log. The log is not tracked by git (a git operation on an open log would detach
+the running pipeline's writes from the visible file, as happened once, D153); a summary is committed afterwards.
 
 Order: text (projection, words model) -> Λ -> population reader -> q̂ -> L_d -> turn model -> θ_end -> gates (collect, fit) -> signs -> data check -> F16 and F24
 round 2 (registered just before their runs; a replication, not blind) -> F22 (sealed blind, D141) -> F15 (sealed blind, D152).
@@ -55,6 +56,8 @@ def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--wait-pid", type=int, default=None)
     a.add_argument("--log", type=Path, default=ROOT / "research" / "build" / "m3-pipeline.log")
+    a.add_argument("--from", dest="start", default=None,
+                   help="resume at this step's module (the steps before it are complete on disk)")
     args = a.parse_args(argv)
     if args.wait_pid:
         while alive(args.wait_pid):
@@ -67,7 +70,12 @@ def main(argv=None) -> int:
         log.write("stopped: the transfer is not complete; rerun it first\n")
         return 3
     env = dict(os.environ, HF_HUB_OFFLINE="1", PYTHONWARNINGS="ignore")
-    for step in STEPS:
+    steps = list(STEPS)
+    if args.start:
+        first = next(i for i, s in enumerate(steps) if s[0] == args.start)
+        log.write(f"== resumed at {args.start} (earlier steps complete on disk)\n")
+        steps = steps[first:]
+    for step in steps:
         log.write(f"== {' '.join(step)} {now()}\n")
         log.flush()
         rc = subprocess.call(["uv", "run", "--no-sync", "python", "-m", *step], cwd=ROOT, stdout=log, stderr=log, env=env)

@@ -1203,3 +1203,16 @@ To change: --directions in tools/m3_pipeline.py; the fit's ridge and knot rule i
 - **If F15 fails:** the spec's fallback (refit g on V00 improvised alone, then keep only passing inputs) is not built yet.
 
 To change: a revised prediction is a new test id (F15.gate.v2).
+
+## D153. The pipeline's log was detached by a git stash; the pipeline resumed, and the log is no longer tracked (recorded 2026-11-30T11:42:57Z)
+- **What happened:** at the start of this tick I stashed the tracked, open pipeline log to pull, then popped it.
+  - Restoring rewrote the file under a new inode. The running pipeline and its child kept writing to the old, unlinked one (confirmed with lsof).
+  - Λ's summary line went there and is lost from view. The fits themselves were unaffected: text and Λ are complete on disk, splits_v3, 21,490 of 21,528 train files (the rest are empty releases).
+- **Fix:**
+  - The pipeline was stopped during the population reader's fit (a few minutes lost) and resumed with a new `--from` option at that step.
+  - The log is removed from git (`git rm --cached`, .gitignore), so no git operation touches it while it is open.
+  - A summary of every step is committed once the pipeline finishes.
+  - Λ's held-aside R² will be recomputed for that summary.
+- **Lesson:** never stash, check out or commit a file a running process writes to.
+
+To change: nothing to reverse; `--from` in tools/m3_pipeline.py.
