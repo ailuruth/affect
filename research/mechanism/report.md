@@ -2,6 +2,22 @@
 
 Newest first.
 
+## Report 7: your answers recorded, and the first hand-off (2026-11-30T08:51:59Z)
+
+- **Recorded:**
+  - **B:** what counts as new is judged against the methods used for this problem, with a measured bottleneck, a mechanism aimed at it, and a measured gain on held-out data.
+  - **C2:** measurements may go to the Mac after critique.
+  - **D1, for now:** the agent never learns from or aims at your face or your replies; to be revisited after the first measurements.
+- **Handed off to the Mac** (research/mechanism/to-test/face-foretells-words.md): does a person's face before they speak foretell what they then say, beyond a strong local text model?
+  - **Steps:** it needs the small voice-activity transfer and a matching amendment to rule A13, plus one local text model of about 2.5 GB. About 8 hours.
+  - **Split:** adjusted to the new split (splits_v3).
+  - **My sealed guess:** the decisive test fails (about 0.01–0.05 bits per utterance against the 0.10 needed).
+- **Next:** the two other measurements are revised with their critiques' fixes and recounted on the new split before they go:
+  - does a listener become specific to the partner;
+  - does earlier conversation matter beyond the last sentence.
+
+  The design work goes on under reading B, aimed at whatever bottleneck these measurements show.
+
 ## Report 6: why the space for a new core is narrow, and the one rule that narrows it (2026-11-30T05:32:02Z)
 
 - **What was found** (constraints.md §5). Under your current rules the agent may *respond* to your face and your replies, but may never *aim at* them or *learn from* them:
