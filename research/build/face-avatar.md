@@ -380,3 +380,24 @@ This keeps the renderer, the ARKit drive and the live measurements. It needs UIK
 - REF's profile_left (a duplicate of profile_right).
 
 Nothing is mirrored, so no fabricated view of her other side is added.
+
+## The UIKA → LAM-format converter: design from the two codebases (2026-11-30T18:38:36Z)
+
+**What LAM's renderer needs** (measured on the sample zip):
+- skin.glb: one triangle mesh of **20,018 vertices**, with JOINTS_0 and WEIGHTS_0 on the authors' skeleton, and **51 ARKit morph targets**;
+- offset.ply: one Gaussian per vertex. xyz is the Gaussian's **offset from its vertex** (save_ply with offset2xyz; up to 15 cm, the hair), colours are plain RGB in [0, 1] (rgb2sh off), plus opacity, log-scale and rotation;
+- vertex_order.json: a permutation from Gaussian to vertex.
+
+The renderer reads the Gaussian count from skin.glb's vertex count and skins and morphs Gaussian *i* with vertex *i*.
+
+**What UIKA gives** (c539f41d):
+- canonical Gaussians from 384 × 384 UV maps, with `xyz` and `offset` (restrict_offset);
+- **FLAME betas are 0 at inference** (runners/infer/motion.py), so the identity is carried by the offsets on the **mean** FLAME surface;
+- each Gaussian's base point on that surface is xyz − offset.
+
+**Conversion** (CPU, after UIKA inference on the GPU machine):
+1. **The rig:** run the authors' ARKit export (LAM's generateARKITGLBWithBlender with template_file.fbx) on the FLAME mesh with **betas = 0**. This gives the template's skin weights and 51 morph targets on the mean surface.
+2. **Per UIKA Gaussian:** find the closest point on that mesh to its base point, then barycentrically interpolate the joints and weights (top 4) and the 51 morph deltas.
+   - **Check:** the base points must lie on the mesh. The distances are reported, and the job stops if the median exceeds 1 mm, which would mean the canonical frames differ.
+3. **Write** a skin.glb with one vertex per Gaussian (triangle mode with degenerate triangles, so three.js still builds a SkinnedMesh; it is invisible in the renderer), the same skeleton, the interpolated weights and morph targets. Write offset.ply from UIKA's offset, RGB, opacity, scale and rotation, and an identity vertex_order.json.
+4. **Test before it reaches the GPU job:** on this Mac, by converting LAM's own sample through the same code path (Gaussians resampled onto the surface). The page must render it as it renders the original.
