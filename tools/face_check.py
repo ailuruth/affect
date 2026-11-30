@@ -1,0 +1,120 @@
+"""The face in a browser (D164): load the page in Chrome with a throwaway profile (no camera, no extension, nothing of
+the operator's profile), wait for the avatar, then report the renderer's frame rate and save page screenshots to
+assets/screens/ (git-ignored: avatar pictures never enter git). Needs the page server running
+(`uv run python -m engine.boundary.server`). --headed opens a visible window (the GPU path); headless Chrome may
+render WebGL in software.
+    uv run python -m tools.face_check [--headed] [--seconds 10]
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import base64
+import json
+import shutil
+import subprocess
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+from websockets.asyncio.client import connect
+
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+PAGE = "http://127.0.0.1:8764/"
+SCREENS = Path(__file__).resolve().parents[1] / "assets" / "screens"
+POSES = [("neutral", {}, [0, 0, 0]),
+         ("smile", {"mouthSmileLeft": 1, "mouthSmileRight": 1, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5}, [0, 0, 0]),
+         ("jaw_open", {"jawOpen": 1}, [0, 0, 0]),
+         ("brows_up", {"browInnerUp": 1, "browOuterUpLeft": 1, "browOuterUpRight": 1}, [0, 0, 0]),
+         ("blink", {"eyeBlinkLeft": 1, "eyeBlinkRight": 1}, [0, 0, 0]),
+         ("frown", {"mouthFrownLeft": 1, "mouthFrownRight": 1, "browDownLeft": 1, "browDownRight": 1}, [0, 0, 0]),
+         ("yaw_pos", {}, [0, 0.35, 0]),
+         ("pitch_pos", {}, [0.3, 0, 0])]
+
+
+async def main(headed: bool, seconds: float) -> int:
+    prof = tempfile.mkdtemp(prefix="affect-face-")
+    args = [CHROME, f"--user-data-dir={prof}", "--remote-debugging-port=9334", "--no-first-run",
+            "--no-default-browser-check", "--disable-sync", "--disable-extensions", "--window-size=900,900"]
+    if not headed:
+        args.insert(1, "--headless=new")
+    pr = subprocess.Popen(args + ["about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    SCREENS.mkdir(parents=True, exist_ok=True)
+    try:
+        for _ in range(50):
+            try:
+                tabs = json.loads(urllib.request.urlopen("http://127.0.0.1:9334/json", timeout=1).read())
+                break
+            except OSError:
+                time.sleep(0.2)
+        ws_url = next(t["webSocketDebuggerUrl"] for t in tabs if t.get("type") == "page")
+        async with connect(ws_url, max_size=None) as ws:
+            n = 0
+
+            async def call(method, **params):
+                nonlocal n
+                n += 1
+                await ws.send(json.dumps({"id": n, "method": method, "params": params}))
+                while True:
+                    m = json.loads(await ws.recv())
+                    if m.get("method") == "Runtime.consoleAPICalled":
+                        txt = " ".join(str(a.get("value", a.get("description"))) for a in m["params"]["args"])
+                        if "[affect]" in txt or "rror" in txt:
+                            print("console:", txt[:300])
+                    if m.get("method") == "Runtime.exceptionThrown":
+                        print("exception:", m["params"]["exceptionDetails"].get("exception", {}).get("description"))
+                    if m.get("id") == n:
+                        return m
+
+            async def js(expr):
+                r = await call("Runtime.evaluate", expression=expr, awaitPromise=True, returnByValue=True)
+                return r["result"]["result"].get("value")
+
+            await call("Runtime.enable")
+            await call("Page.enable")
+            await call("Page.navigate", url=PAGE)
+            for _ in range(60):
+                await asyncio.sleep(1)
+                if await js("!!window.__lam"):
+                    break
+            await asyncio.sleep(seconds)
+            info = await js("JSON.stringify({lam: !!window.__lam, fps: window.__lam ? window.__lam.fps() : 0, "
+                            "gl: (() => { const c = document.createElement('canvas').getContext('webgl2'); "
+                            "const d = c && c.getExtension('WEBGL_debug_renderer_info'); "
+                            "return d ? c.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'n/a'; })()})")
+            print("page:", info)
+            shot = await call("Page.captureScreenshot", format="png")
+            p = SCREENS / f"page_{'headed' if headed else 'headless'}.png"
+            p.write_bytes(base64.b64decode(shot["result"]["data"]))
+            print("screenshot:", p)
+            # poses: the engine's own channels set directly (paint paused), the avatar box captured
+            box = await js("(() => { const r = document.getElementById('avatarBox').getBoundingClientRect(); "
+                           "return [r.x, r.y, r.width, r.height]; })()")
+            for name, bs, head in POSES:
+                await js("window.__paintPaused = true; (async () => { const a = await (await fetch('/arkit.json')).json();"
+                         f" const bs = new Array(52).fill(0); const set = {json.dumps(bs)};"
+                         " for (const k in set) bs[a.indexOf(k)] = set[k];"
+                         f" window.__lam.update(bs, {json.dumps(head)}); return 1; }})()")
+                await asyncio.sleep(0.5)
+                shot = await call("Page.captureScreenshot", format="png",
+                                  clip={"x": box[0], "y": box[1], "width": box[2], "height": box[3], "scale": 1})
+                q = SCREENS / f"pose_{name}.png"
+                q.write_bytes(base64.b64decode(shot["result"]["data"]))
+            print("poses:", [n for n, _, _ in POSES])
+    finally:
+        pr.terminate()
+        try:
+            pr.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            pr.kill()
+        shutil.rmtree(prof, ignore_errors=True)
+    return 0
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    a.add_argument("--headed", action="store_true")
+    a.add_argument("--seconds", type=float, default=10.0)
+    x = a.parse_args()
+    raise SystemExit(asyncio.run(main(x.headed, x.seconds)))

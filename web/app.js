@@ -1,11 +1,14 @@
 // The boundary page (spec §1.2.1): camera capture, the partner tracker at the camera rate and the own-face tracker at
 // 10 Hz on the avatar canvas, FaceFrames to the engine over /face, and the week-0 samples (checks 1 and 3) posted to
-// the check on 127.0.0.1:8765. The avatar (M5) is not drawn yet: the canvas stays a flat neutral grey.
+// the check on 127.0.0.1:8765. The avatar: LAM's Gaussian face (web/face_lam.js, D164) when its renderer and avatar
+// load, else the grey placeholder (web/face.js); either is what the own-face tracker reads.
 import { drawFace } from "/face.js";
+import { startLamFace } from "/face_lam.js";
 import { startSpeech } from "/speech.js";
 const statusEl = document.getElementById("status");
 const video = document.getElementById("video");
-const avatar = document.getElementById("avatar");
+let avatar = document.getElementById("avatar");
+let lam = null;
 const week0 = document.getElementById("week0");
 const WEEK0_URL = "http://127.0.0.1:8765/week0";
 const OWN_HZ = 10;
@@ -58,9 +61,21 @@ function onVideoFrame(now, meta) {
 }
 
 let ARKIT = null;
-fetch("/arkit.json").then((r) => r.json()).then((a) => { ARKIT = a; drawNeutral(); });
+fetch("/arkit.json").then((r) => r.json()).then((a) => {
+  ARKIT = a;
+  drawNeutral();
+  startLamFace(document.getElementById("avatarBox"), ARKIT).then((f) => {
+    lam = f; window.__lam = f;
+    avatar.style.display = "none";
+    avatar = f.canvas;
+    console.log("[affect] avatar: LAM Gaussian face");
+  }).catch((e) => console.log("[affect] avatar: placeholder (" + e + ")"));
+});
+function show(bs, head = [0, 0, 0]) {
+  if (lam) lam.update(bs, head); else drawFace(avatar, bs, ARKIT, head);
+}
 function drawNeutral() {
-  if (ARKIT) drawFace(avatar, new Array(52).fill(0), ARKIT);
+  if (ARKIT) show(new Array(52).fill(0));
 }
 
 // RenderFrames from the engine (spec §1.7). Page-side watchdog: with no frame for 200 ms the face eases to the
@@ -78,7 +93,7 @@ function paint() {
       const k = Math.max(0, 1 - (quiet - 200) / 300);       // 1 -> 0 over 300 ms
       bs = bs.map((x) => x * k); head = head.map((x) => x * k);
     }
-    drawFace(avatar, bs, ARKIT, head);
+    show(bs, head);
     shown = bs;
   }
   requestAnimationFrame(paint);
@@ -144,7 +159,8 @@ document.getElementById("selftest").onclick = async () => {
   for (const [a1, a2] of probes) {
     const bs = new Array(52).fill(0);
     if (a1 !== "neutral") { bs[ARKIT.indexOf(a1)] = 1; if (a2) bs[ARKIT.indexOf(a2)] = 1; }
-    drawFace(avatar, bs, ARKIT);
+    show(bs);
+    if (lam) await new Promise((ok) => setTimeout(ok, 150));   // a few rendered frames before reading back
     const reads = [];
     for (let i = 0; i < 5; i++) reads.push((await one()).bs);
     const mean = (n) => reads.reduce((s, r) => s + r[ARKIT.indexOf(n)], 0) / reads.length;

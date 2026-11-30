@@ -39,16 +39,24 @@ MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-mode
 LOCK = ROOT / "engine" / "config" / "models.lock"
 PORT = 8764
 WEEK0_PORT = 8765
-PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js", "speech.js")
+PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js", "face_lam.js", "speech.js")
+# The avatar the page shows (D164): AFFECT_AVATAR names a zip under avatars/ (models.lock); until the operator's own is
+# built (Q46) it is LAM's released sample, used only to build and measure the pipeline.
+AVATAR = os.environ.get("AFFECT_AVATAR", "lam_sample_p2-1.zip")
 VENDOR = {"/vendor/tasks-vision/": "mediapipe_tasks_vision_0.10.35/package/",
-          "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task"}
+          "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task",
+          "/vendor/lam/renderer.mjs": "lam_webrender_0.0.9a1/gaussian-splat-renderer-for-lam.module.js",
+          "/vendor/avatar.zip": f"avatars/{AVATAR}"}
 TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
-         ".task": "application/octet-stream", ".json": "application/json", ".html": "text/html; charset=utf-8"}
+         ".task": "application/octet-stream", ".json": "application/json", ".html": "text/html; charset=utf-8",
+         ".zip": "application/zip"}
 
 
 def csp(port: int) -> str:
-    return ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; "
-            f"connect-src 'self' ws://127.0.0.1:{port} http://127.0.0.1:{WEEK0_PORT}; img-src 'self' blob: data:; "
+    # blob: for workers and fetches: the face renderer (D164) unpacks the avatar zip into blob: URLs it then loads, and
+    # starts its sorting worker from one; blob: URLs are minted only by this page from data it already holds
+    return ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; "
+            f"connect-src 'self' blob: ws://127.0.0.1:{port} http://127.0.0.1:{WEEK0_PORT}; img-src 'self' blob: data:; "
             "media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
             "base-uri 'none'; frame-ancestors 'none'")
 

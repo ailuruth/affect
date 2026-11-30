@@ -83,3 +83,34 @@ Local copy, outside git: ~/affect-models/runtime/face/webrender, at LAM_WebRende
 **Next:**
 - A page module that loads the renderer from the local runtime folder and an avatar zip from assets/ (both outside git), fed from RenderFrame;
 - then fps, latency, memory and own-face tracking on the sample avatar.
+
+## First live run in the page (2026-11-30T16:57:21Z; LAM's sample avatar, not the agent's)
+
+**Plumbing:**
+- The renderer module and the avatar zip are served from ~/affect-models (models.lock, A17: lam_webrender_0.0.9a1/, avatars/).
+- web/face_lam.js drives the renderer from RenderFrame; the page falls back to the grey placeholder if it fails.
+- The page's CSP gains `blob:` for connect and worker: the renderer unpacks the zip into blob: URLs and sorts in a blob: worker.
+- The own-face tracker reads a 2D copy of each rendered frame, because WebGL clears its buffer once a frame is shown.
+
+| Measure | Result |
+|---|---|
+| WebGL | ANGLE Metal on the M1 Pro (headless Chrome uses the GPU) |
+| Frame rate | **57–60 fps** (callback rate, display-capped) |
+| Own-face tracker on the rendered face | face found in **10 of 10** frames |
+| Tracker read-back, each target commanded at 1.0 | blink 0.65; smile 0.09; inner brow 0.02; jaw open 0.01; frown 0.00 |
+
+**What the screenshots show** (tools/face_check.py; images in assets/screens/, never in git):
+- the blink renders clearly;
+- the smile is faint, and the brows barely move;
+- **jaw open and frown at 1.0 break the mouth** into a pale blob, with stray Gaussians around the head;
+- **head pitch and yaw have no visible effect.** The bone rotations do not yet reach the Gaussians: the splat shader skins from a bone texture that is not updated after my rotations.
+
+**Reading:**
+- The weak read-back mostly matches what renders.
+- The sample avatar is small in its frame (about 100 px of face in 512). That also lowers the tracker's sensitivity.
+- Full-strength targets are beyond what the engine normally commands, but the mouth failure needs checking at engine-range values.
+
+**Next:**
+- make head pose reach the Gaussians (update the skeleton's bone texture after posing);
+- frame the face larger;
+- measure the read-back across a range of strengths, not only 1.0.

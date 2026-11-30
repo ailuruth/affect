@@ -38,7 +38,7 @@ def test_only_page_files_are_served_from_web():
 
 def test_csp_allows_only_this_server_and_the_week0_port():
     c = S.csp(8764)
-    assert "connect-src 'self' ws://127.0.0.1:8764 http://127.0.0.1:8765;" in c and "default-src 'self'" in c
+    assert "connect-src 'self' blob: ws://127.0.0.1:8764 http://127.0.0.1:8765;" in c and "default-src 'self'" in c
     assert "https:" not in c and "*" not in c
 
 

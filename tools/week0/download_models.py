@@ -38,6 +38,12 @@ VOICE_SAMPLE_MODELS = (("kokoro_82m", "hub", "hexgrad/Kokoro-82M", 0.37),)
 # published candidates (VAP first) are measured before one is chosen. MiniCPM-o 4.5 (D155-D156) was withdrawn by D161
 # and its files removed.
 INTERACTION_MODELS = ()
+# The agent's face (operator decision of 2026-12-01, D164): LAM's MIT WebGL renderer (npm gaussian-splat-renderer-for-lam
+# 0.0.9-alpha.1, the build module only) and avatar zips. The sample avatar comes from github.com/aigc3d/LAM_WebRender at
+# 12174e94 (asset/arkit/p2-1.zip) and only builds and measures the pipeline; the agent's own avatar is added when the
+# operator's reference is approved (Q46). Placed by hand (npm, git), checked by hash like every model.
+FACE_MODELS = (("lam_webrender_0.0.9a1", "npm", "gaussian-splat-renderer-for-lam@0.0.9-alpha.1", 0.004),
+               ("avatars", "git", "aigc3d/LAM_WebRender@12174e944957fc6445f235c5e0ff7e3e16ba209a", 0.008))
 # Hub repositories: the exact revision (the commit listed on 2026-11-29) and the files the runtimes load. Without the
 # file list, the MiniLM repository brings 0.98 GB of ONNX, OpenVINO, TensorFlow and Rust copies of a 91 MB model.
 HUB_FILES = {

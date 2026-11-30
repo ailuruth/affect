@@ -9,7 +9,8 @@
   body { margin: 16px; max-width: 720px; }
   button { margin: 0 8px 8px 0; }
   #status { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
-  #avatar { width: 320px; height: 320px; background: #888; display: block; margin: 8px 0; }
+  #avatarBox { width: 512px; height: 512px; background: #1a1714; margin: 8px 0; position: relative; }
+  #avatar { width: 320px; height: 320px; background: #888; display: block; }
   video { display: none; }
 </style>
 </head>
@@ -22,7 +23,7 @@ measured from it and never the sound.</p>
 <button id="mic">Start microphone</button>
 <button id="selftest">Self-test (no camera)</button>
 <label><input type="checkbox" id="week0"> send week-0 samples</label>
-<canvas id="avatar" width="320" height="320"></canvas>
+<div id="avatarBox"><canvas id="avatar" width="320" height="320"></canvas></div>
 <video id="video" playsinline muted></video>
 <div id="status">idle</div>
 <script type="module" src="/app.js"></script>
