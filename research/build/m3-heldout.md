@@ -1,0 +1,31 @@
+# M3 held-out tests (sealed predictions; counts and summary numbers only, no data)
+
+## Round 1: splits_v2 (run 2026-11-30 08:00–08:03Z; superseded by splits_v3, D139)
+
+Fits on the complete splits_v2 train side (20,270 files). Predictions registered at 2026-11-29T20:36:40Z (F16) and 20:48:22Z (F24), when no val or test file was on this Mac.
+
+Caveat found afterwards: splits_v2 keys people by raw ID. 2 people appear under different IDs on both its train and test sides (5 on train and val), which D76 had fixed as splits_v3. The leak is small, but these results are on the wrong split. They are kept as run, not rerun.
+
+### F16.lambda.v1: passed
+Λ_V on utterances the listener answered with a wince (masked V ≥ 0.4 over 0.5–5 s) minus Λ_V on the rest:
+- difference 0.00052; 95 % listener-bootstrap interval [0.00017, 0.00108] (criterion: lower end > 0)
+- 1,727 winced utterances, 30,295 others, 37 listeners, 874 test files
+- Λ file sha256 51d26a4f4e9db3a7…
+
+Λ ranks wince-answered utterances higher, as predicted, but the effect is very small. On train listeners it explains about 0.17 % of the listener's change.
+
+### F24.qhat.calibration.v1: fired (q̂ fails)
+- **Clause 1 fails:** 6 of 10 equal-count bins have an observed listener-laugh rate outside their 95 % binomial interval (criterion: at most 1).
+- **Clause 2 passes:** q̂'s expected calibration error is 0.0046, below the train base-rate constant's 0.0054.
+- **Laugh rates:** test listeners laughed after 1.04 % of utterances, train listeners after 1.43 %, so q̂ over-predicts throughout.
+- **Ranking:** observed rates barely rise with q̂ (0.73 % in the lowest bin, 1.2 % in the highest, not monotone).
+- **Bins** (mean q̂, observed, n): (0.0119, 0.0073, 3568), (0.0120, 0.0135, 3568), (0.0127, 0.0073, 3568), (0.0133, 0.0081, 3567), (0.0139, 0.0101, 3567), (0.0158, 0.0132, 3567), (0.0158, 0.0154, 3567), (0.0168, 0.0087, 3567), (0.0175, 0.0087, 3567), (0.0177, 0.0121, 3567)
+- n = 35,673 utterances.
+
+**Consequence (spec §3.2, fixed before fitting):** "Any part failing F24 is disabled (set to its context-free constant or 0)". engine/learn/fitted.py installs q̂ disabled: q̂ = 0, so the own-laugh drive 0.40 q̂ g_o and the play relief by q̂ are 0. Their behaviour then has only Claude's words as its source.
+
+### M3 data check on splits_v2
+41 test people (all with files); 7 with ≥ 2 h, 9 with ≥ 1 h; 51.9 valid hours in all, median 0.75 h. That is far below the spec's 50 people with 2 h each. splits_v3 has 50 test people; its check follows its download.
+
+## Round 2: splits_v3 (D139)
+Transfer of the 10,592 splits_v3 files not on this Mac started at 2026-11-30T08:05:39Z; refits and re-tests follow. **Round 2 cannot be blind:** about 600 of the 970 splits_v3 test files were on this Mac (most of them in splits_v2's test side, scored above) before its predictions can be registered. Its predictions will be the same as round 1's, registered under new ids, and reported as a replication on the corrected split, not as sealed blind tests.

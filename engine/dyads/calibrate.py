@@ -8,6 +8,8 @@ tracker's never meet, and the agent's scale is its own.
 """
 from __future__ import annotations
 
+import re
+
 from pathlib import Path
 
 import numpy as np
@@ -29,9 +31,10 @@ def sigma_ref_innate(cols) -> np.ndarray:
 
 
 def person_of(file_id: str) -> str:
-    """(vendor, participant) key: V00_S..._I..._P0049A -> V00_P0049A."""
+    """Person key of splits_v3 (harness S4): the numeric participant ID, its letter suffix dropped, because one person
+    can carry several IDs: V00_S..._I..._P0049A -> V00_P0049."""
     parts = file_id.split("_")
-    return parts[0] + "_" + parts[-1]
+    return parts[0] + "_P" + re.search(r"P(\d+)", parts[-1]).group(1)
 
 
 def person_scale(arrays) -> tuple:

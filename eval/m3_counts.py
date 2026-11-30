@@ -18,7 +18,7 @@ from eval import events as E
 
 ROOT = Path(__file__).resolve().parents[1]
 REDUCED = Ld.ROOT / "reduced"
-SPLITS = ROOT / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 REPORT = ROOT / "research" / "build" / "m3-events.md"
 
 
@@ -65,7 +65,7 @@ def main() -> int:
         t = totals[(side, label)]
         lines.append(f"| {side} | {label} | {pairs_done[(side, label)]} | " + " | ".join(str(t[k]) for k in keys) + " |")
     lines += ["", "## Data check (spec §3.1): test-split people", "",
-              f"- Test-split people in splits_v2: {len(test_people)}; with reduced files so far: {len(test_hours)}.",
+              f"- Test-split people in splits_v3: {len(test_people)}; with reduced files so far: {len(test_hours)}.",
               f"- With at least 2 h of valid face: {sum(h >= 2.0 for h in test_hours)}; with at least 1 h: "
               f"{sum(h >= 1.0 for h in test_hours)}; total valid hours: {sum(test_hours):.1f}.",
               "- F22 and F1 need at least 50 test people with at least 2 h each; if fewer, they use every test person "

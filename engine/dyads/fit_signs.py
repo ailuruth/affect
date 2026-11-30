@@ -1,5 +1,5 @@
 """The dyad sign prior (spec §3.2 "sign mask, cross-entry sign prior"; INNATE sign_prior, face_channels): the sign of
-the 1-min block co-variation of a listener's channel k with the speaker's channel j, over the train side of splits_v2,
+the 1-min block co-variation of a listener's channel k with the speaker's channel j, over the train side of splits_v3,
 kept where |ρ| ≥ 0.2, on face pairs only (both channels facial action units). It is what the held cone's learned
 cross entries on face pairs may take (engine/routes/cone.py `pair_sign`); everything else stays the agent's own
 synergy sign.
@@ -22,7 +22,7 @@ from engine.config.channels import TABLE
 from engine.config.innate import ENTRIES
 from engine.dyads import loader as Ld
 
-SPLITS = Path(__file__).resolve().parents[2] / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 OUT = EMB.MODELS_DIR / "fitted" / "dyad_sign_prior.npz"
 _P = ENTRIES["sign_prior"].value
 FACE = list(ENTRIES["face_channels"].value)

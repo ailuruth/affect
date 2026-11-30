@@ -1019,3 +1019,18 @@ To change: SOCKET_TIMEOUT_S, RETRY_WAITS_S in engine/dyads/transfer.py.
   - splits_v2 plans only 41 test people, so the spec's "≥ 50 people with ≥ 2 h" cannot be met. The check states the shortfall, and F22 uses all test people with ≥ 1 h, as the spec fixes.
 
 To change: EMPTY_RELEASED in engine/learn/fitted.py; the topic-slot rule in `MiniLMEncoder.topic` (a stand-in until the population reader's topics).
+
+## D139. Held-out round 1 on splits_v2 (F16 passed, F24 fired: q̂ disabled); the M3 pipeline moves to splits_v3 (recorded 2026-11-30T08:05:39Z)
+- **Round 1, on splits_v2** (research/build/m3-heldout.md):
+  - **F16.lambda.v1 passed:** wince-answered utterances get a higher Λ_V. Difference 0.00052, interval [0.00017, 0.00108].
+  - **F24.qhat.calibration.v1 fired:** 6 of 10 reliability bins are outside their intervals; test listeners laugh less than train ones (1.04 % against 1.43 %), and q̂ barely ranks.
+  - As the spec fixes, q̂ is installed **disabled** (= 0). `engine/learn/fitted.py` reads the pass/fail from the committed registry log, so it cannot be skipped. The scored runs now also write their observed numbers to research/eval/results/.
+- **The split was wrong.** D76 (2026-11-25, before any scoring) fixed **splits_v3** as the harness split: people keyed by numeric ID, because one person can carry several IDs. The build spec's text still names splits_v2, and I followed the spec. On v2, 2 people are on both the train and test sides.
+  - **Now:** one definition, `engine/dyads/loader.py SPLITS = splits_v3.json`, read by the transfer, every fit, the held-out tests and the counts. `person_of` keys people by numeric ID (P0049A → P0049).
+  - Fits record their split, and `install` refuses a fit from another split. So the v2 fits on disk are no longer used.
+  - The v3 transfer of the 10,592 missing files started at about 2026-11-30T08:05:39Z. v3 also has 50 test people against v2's 41; v2 had only 9 with at least 1 h.
+- **Round 2 (v3) cannot be blind.** About 600 of v3's 970 test files were on this Mac first, most of them scored in round 1. Its predictions repeat round 1's under new test ids and will be reported as a replication.
+  - Until round 2 is scored, q̂ stays disabled by round 1's F24.
+- **The operator is asked to confirm** (research/questions.md): either splits_v3 per D76, or splits_v2 per the spec text.
+
+To change: SPLITS in engine/dyads/loader.py (and `person_of` in engine/dyads/calibrate.py); F24_TESTS in engine/learn/fitted.py.

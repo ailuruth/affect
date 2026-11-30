@@ -1,5 +1,5 @@
 """F16 (spec §5.1): "Λ's predicted response to utterances answered with a wince (masked V ≥ 0.4) not above its
-prediction for the rest", on the held-out (test) people of splits_v2.
+prediction for the rest", on the held-out (test) people of splits_v3.
 
 - A wince: the listener's own masked face (calibrated to the agent's scale, Π̃₀ with LP, CR masked; the E-trouble
   instrument of eval/events.py) reads a mean V ≥ 0.4 over 0.5-5 s after the utterance's end, over valid frames.
@@ -39,7 +39,7 @@ def registry_sha(pred: Prediction) -> str:
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "research" / "eval" / "registry"
-SPLITS = ROOT / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 TEST_ID = "F16.lambda.v1"
 BOOT = 2000
 
@@ -129,6 +129,10 @@ def run() -> int:
     obs = difference(pred, [w for _, _, w in rows], [p for p, _, _ in rows])
     obs.update(test_files=len(test), lambda_sha256=hashlib.sha256(FL.OUT.read_bytes()).hexdigest())
     sc = reg.score(tok, obs)
+    out = REGISTRY.parent / "results" / f"{TEST_ID}.{tok.run_id}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"test_id": TEST_ID, "run_id": tok.run_id, "passed": sc.passed, "scored_at": sc.scored_at,
+                               "observed": sc.observed, "detail": sc.detail}, indent=1, default=str) + "\n")
     print(json.dumps({"passed": sc.passed, **obs}))
     return 0
 

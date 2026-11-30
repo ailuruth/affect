@@ -29,4 +29,4 @@ def test_partner_session(tmp_path):
     assert not ps.U[:, TABLE.index("HP")].any()                       # head held at baseline
     assert not ps.U[30:60, TABLE.index("LP")].any()                    # invalid frames
     assert ps.U[:, TABLE.index("LP")].max() > 0 and ps.U.min() >= -1 and ps.U.max() <= 1
-    assert ps.utterances == ((3.2, "i went to the river"),) and ps.pid == "V00_P0001A"
+    assert ps.utterances == ((3.2, "i went to the river"),) and ps.pid == "V00_P0001"

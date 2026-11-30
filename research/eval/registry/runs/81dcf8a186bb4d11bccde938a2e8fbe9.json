@@ -1,0 +1,9 @@
+{
+ "schema": "affect-eval-run/1",
+ "run_id": "81dcf8a186bb4d11bccde938a2e8fbe9",
+ "test_id": "F24.qhat.calibration.v1",
+ "prediction_sha256": "ec8d58a974eb9ee62ed7df3c486929ce0454b97df615d2e817c2b4929ba54642",
+ "written_at": "2026-11-29T20:48:22.660353+00:00",
+ "started_at": "2026-11-30T08:01:07.091036+00:00",
+ "synthetic": false
+}

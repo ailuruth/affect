@@ -27,6 +27,10 @@ from engine.config import disk
 
 BASE = "https://dl.fbaipublicfiles.com/seamless_interaction"
 ROOT = Path(__file__).resolve().parents[2] / "research" / "data" / "seamless"
+# The person-disjoint dyad split (spec §3.1): splits_v3, the harness's fixed split since D76 (people keyed by their
+# numeric ID, because one person can carry several IDs; splits_v2 let such people straddle sides). The build spec's
+# text still names splits_v2; the M3 pipeline first ran on it and was moved here by D139.
+SPLITS = Path(__file__).resolve().parents[2] / "research" / "harness" / "splits_v3.json"
 DENY_FIELDS = ("emotion_scores", "emotion_valence", "emotion_arousal", "EmotionValenceToken", "EmotionArousalToken")
 ALLOW_FIELDS = {"movement/FAUValue": "npy", "movement/is_valid": "npy", "metadata/transcript": "jsonl",
                 "movement/alignment_head_rotation": "npy", "movement/gaze_encodings": "npy"}

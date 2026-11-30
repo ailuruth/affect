@@ -5,7 +5,7 @@ from engine.dyads import calibrate as C
 
 
 def test_person_key_keeps_the_suffix():
-    assert C.person_of("V00_S0032_I00000135_P0049A") == "V00_P0049A"
+    assert C.person_of("V00_S0032_I00000135_P0049A") == "V00_P0049"
 
 
 def test_two_people_with_different_scales_land_on_one_scale():

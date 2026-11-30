@@ -366,7 +366,7 @@ _TABLE = (
        "confidence c = 1 - (reader predictive variance / population variance of the target), per coordinate, fitted "
        "with the population word reader; lowers N_L by c (N_L - r)+", "fit definition"),
     _C("turn_silence_min_s", 0.2, "s", "spec §3.2", "generic", "which gaps are turn opportunities", "fit definition"),
-    _C("dyad_split", [0.70, 0.15, 0.15], "fraction", "spec §3.1; harness splits_v2", "generic", "person-disjoint train, val, test", "fit definition"),
+    _C("dyad_split", [0.70, 0.15, 0.15], "fraction", "spec §3.1; harness splits_v3 (D76, D139)", "generic", "person-disjoint train, val, test", "fit definition"),
     _C("face_map_spans", {"pitch_deg": 30.0, "yaw_deg": 45.0, "roll_deg": 30.0, "gaze": 1.0}, "deg, -",
        "spec §1.2.2 (P0, body/perception)", "body",
        "head angles (from the tracker's transform) and the eye-look difference at which the signed head-gaze channels "

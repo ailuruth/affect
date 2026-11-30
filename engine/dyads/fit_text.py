@@ -1,4 +1,4 @@
-"""Two text fits of spec §3.2, on the train side of splits_v2 only, through the same ASR normaliser as live text:
+"""Two text fits of spec §3.2, on the train side of splits_v3 only, through the same ASR normaliser as live text:
 
 - **64-d projection:** PCA of the MiniLM embeddings (384-d, unit norm) of every train utterance, accumulated as a
   384 × 384 covariance (memory stays under 50 MB however many utterances). Written to the path
@@ -24,7 +24,7 @@ from engine.boundary import embed as EMB
 from engine.boundary.asr.normaliser import normalise
 from engine.dyads import loader as Ld
 
-SPLITS = Path(__file__).resolve().parents[2] / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 WORDS_MODEL = EMB.MODELS_DIR / "fitted" / "words_trigram.npz"
 DISCOUNT = 0.75
 MIN_COUNT = 2
@@ -178,8 +178,10 @@ def main(argv=None) -> int:
     from engine.dyads.fit_lambda import train_paths
     paths, planned = train_paths()
     np.savez(WORDS_MODEL, **kn.arrays(), s_lex_quantiles=np.percentile(ms, np.linspace(0, 100, 1001)),
-             train_files=len(paths), train_planned=planned)
-    np.savez(EMB.PROJECTION, mean=proj["mean"], W=proj["W"], train_files=len(paths), train_planned=planned)
+             train_files=len(paths), train_planned=planned,
+             split=Ld.SPLITS.name)
+    np.savez(EMB.PROJECTION, mean=proj["mean"], W=proj["W"], train_files=len(paths), train_planned=planned,
+             split=Ld.SPLITS.name)
     held = texts[-2000:]
     ppl = 2 ** np.mean([x for s in held for x in kn.surprisal(s.split())])
     print(json.dumps({"utterances": len(texts), "pca_explained_64": round(proj["explained"], 3), "vocab": kn.V,

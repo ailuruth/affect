@@ -1,6 +1,6 @@
 """Λ (spec §3.2; engine/state/readers.py `Lambda`): e[64] of a speaker's utterance -> the listener's response, the
 listener's masked face loads (V, A, T) 0.5-5 s after the utterance's end minus the 5 s before it began. Ridge λ 5
-(192 weights + intercept), on the train side of splits_v2 only.
+(192 weights + intercept), on the train side of splits_v3 only.
 
 - The listener is read through the agent's own functions (P3): calibrated to the agent's scale (D127) and read by
   Π̃₀ with LP, CR and BU masked (the E-trouble instrument of spec §5.0; the engine cannot import eval/, so the read
@@ -29,7 +29,7 @@ from engine.dyads.calibrate import calibrate, person_of, scales
 from engine.learn.objectives import ridge
 from engine.routes.free_display import pi_tilde0
 
-SPLITS = Path(__file__).resolve().parents[2] / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 OUT = EMB.MODELS_DIR / "fitted" / "lambda.npz"
 LAM = 5.0
 MASK = ("LP", "CR", "BU_L", "BU_S")
@@ -130,7 +130,8 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     # how much of the train side this fit saw: F16 is scored only with a fit on all of it (the 86 released files
     # that are empty never reduce, so "complete" is every planned file reduced or known empty)
-    np.savez(OUT, W=W, b=b, train_files=len(paths), train_planned=planned)
+    np.savez(OUT, W=W, b=b, train_files=len(paths), train_planned=planned,
+             split=Ld.SPLITS.name)
     print(json.dumps({"train_files": len(paths), "train_planned": planned, "utterances": len(rows), "listeners": len(people), "held_listeners": len(held),
                       "target_sd": [round(float(x), 4) for x in Y.std(0)],
                       "held_r2_V_A_T": [round(x, 4) for x in score], "seconds": round(time.time() - t_start)}))

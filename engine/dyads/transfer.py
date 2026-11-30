@@ -1,5 +1,5 @@
 """The M3 Seamless transfer (spec §3.1, §6 M3; Q34 item 4 approved the transfer): every V00 file of the people in
-splits_v2 (train, val and test sides), streamed file by file, reduced on arrival (engine/dyads/reduce.py) and the
+splits_v3 (train, val and test sides), streamed file by file, reduced on arrival (engine/dyads/reduce.py) and the
 raw files deleted at once. Resumable: a file whose reduced form exists is skipped. Eight downloads in parallel.
 
 Before every file the operator's disk limits are checked (engine/config/disk.py); the run stops cleanly at the
@@ -26,7 +26,7 @@ from engine.config import disk
 from engine.dyads import loader as Ld
 from engine.dyads.reduce import reduce
 
-SPLITS = Path(__file__).resolve().parents[2] / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 OUT = Ld.ROOT / "reduced"
 FIELDS = ("movement/FAUValue", "movement/is_valid", "movement/alignment_head_rotation", "movement/gaze_encodings",
           "metadata/transcript")
@@ -34,7 +34,7 @@ MIN_ROOM = 2_000_000_000          # stop with 2 GB still in hand under the opera
 
 
 def plan() -> list:
-    """[(person side, label, seamless split, file_id)] for every V00 file of splits_v2, in a fixed order."""
+    """[(person side, label, seamless split, file_id)] for every V00 file of splits_v3, in a fixed order."""
     with open(Ld.ROOT / "filelist.csv") as f:
         loc = {r["file_id"]: (r["label"], r["split"]) for r in csv.DictReader(f)}
     sides = json.loads(SPLITS.read_text())["files"]

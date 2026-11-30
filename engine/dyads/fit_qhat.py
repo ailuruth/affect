@@ -1,6 +1,6 @@
 """q̂, the listener-laugh reader (spec §1.5.5, §3.2; engine/routes/learned_t.py `QHat`): monotone additive
 logistic over the five inputs of INNATE qhat_form, evaluated at each of his utterance ends; target a listener laugh
-onset (engine/dyads/laughs.py) within 0.3-2.0 s of the utterance end. Train side of splits_v2 only.
+onset (engine/dyads/laughs.py) within 0.3-2.0 s of the utterance end. Train side of splits_v3 only.
 
 The inputs on a recording, through the agent's own functions (P3): for listener L at speaker S's utterance u,
   lam_his_last    Λ_V(u)                         lam_his_prev    Λ_V of S's utterance before u (0 if none)
@@ -26,6 +26,7 @@ from engine.boundary import embed as EMB
 from engine.boundary.asr.normaliser import normalise
 from engine.config.innate import ENTRIES
 from engine.dyads import fit_lambda as FL
+from engine.dyads import loader as Ld
 from engine.dyads.calibrate import calibrate, person_of, scales
 from engine.dyads.fit_text import KneserNey
 from engine.dyads.laughs import laugh_onsets
@@ -156,7 +157,8 @@ def main() -> int:
     w = fit_logistic(Phi, y, bounds)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     np.savez(OUT, b0=w[0], beta=w[1:].reshape(n_in, nb), knots=knots, directions=directions,
-             inputs=np.array(INPUTS), train_files=len(paths), train_planned=planned)
+             inputs=np.array(INPUTS), train_files=len(paths), train_planned=planned,
+             split=Ld.SPLITS.name)
     print(json.dumps({"train_files": len(paths), "utterances": len(rows), "listeners": int(len(people)),
                       "laugh_rate": round(float(y.mean()), 4), "directions": dict(zip(INPUTS, directions.tolist())),
                       **score, "seconds": round(time.time() - t0)}))

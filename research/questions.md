@@ -2,6 +2,19 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q40. Which split of the recorded conversations to learn from and test on (2026-11-30T08:05:48Z; nothing waits on your answer)
+
+The recorded conversations are divided into people the agent learns from and people kept back to test it. There are two versions of this division:
+- **The older one** is what the build plan's text names.
+- **The newer one** was made on 2026-11-25 (D76), because the dataset warns that one person can appear under two different IDs. It keeps each such person on one side only.
+
+I first used the older one, as the plan's text says. On it, 2 people turned out to be on both sides, which slightly spoils the tests. The newer one also has 50 test people instead of 41; only 9 of those 41 have an hour or more.
+
+**I have switched to the newer one** and am downloading the rest of it (about 10,600 files, 2–3 hours). The first round of results stays written down (research/build/m3-heldout.md). The second round cannot be a blind test, because most of the newer test people were already in the first round's tests. It will be reported as a repeat.
+
+- **Keep the newer split (what I am doing):** learning and tests use it; the plan's text is read as meaning it.
+- **Go back to the older split:** I stop the download and keep the first round's results as the final ones, with the 2-person overlap stated.
+
 ## Report 24: the agent speaks in the page; first predictions sealed; a stalled download (2026-11-30T07:21:57Z)
 
 - **The agent's voice now plays in the browser page, and its mouth moves with it.**

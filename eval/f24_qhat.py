@@ -1,4 +1,4 @@
-"""F24 for q̂ (spec §5.1 F24, absorbing F13), its calibration clauses, on the held-out (test) people of splits_v2:
+"""F24 for q̂ (spec §5.1 F24, absorbing F13), its calibration clauses, on the held-out (test) people of splits_v3:
 q̂ fires F24 if its reliability curve (10 equal-count bins) has observed listener-laugh rates outside the bins'
 95 % intervals in more than 1 bin, or its expected calibration error is not below the base-rate constant's.
 
@@ -30,7 +30,7 @@ from eval.registry import Prediction, Registry
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "research" / "eval" / "registry"
-SPLITS = ROOT / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 TEST_ID = "F24.qhat.calibration.v1"
 
 PREDICTION = Prediction(
@@ -75,6 +75,10 @@ def run() -> int:
     obs["ece_base_rate"] = reliability(np.full(len(y), base), y)["ece"]
     obs.update(n=int(len(y)), laugh_rate=float(y.mean()), base_rate=base, test_files=len(test))
     sc = reg.score(tok, obs)
+    out = REGISTRY.parent / "results" / f"{TEST_ID}.{tok.run_id}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"test_id": TEST_ID, "run_id": tok.run_id, "passed": sc.passed, "scored_at": sc.scored_at,
+                               "observed": sc.observed, "detail": sc.detail}, indent=1, default=str) + "\n")
     print(json.dumps({"passed": sc.passed, **obs}))
     return 0
 

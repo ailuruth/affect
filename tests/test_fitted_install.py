@@ -17,7 +17,7 @@ class FakeST:
 
 
 def _write(d, train_files=20270):
-    meta = dict(train_files=train_files, train_planned=20356)
+    meta = dict(train_files=train_files, train_planned=20356, split="splits_v3.json")
     rng = np.random.default_rng(0)
     np.savez(d / "embed_projection_64.npz", mean=np.zeros(384, np.float32),
              W=rng.standard_normal((384, 64)).astype(np.float32), **meta)
@@ -36,7 +36,7 @@ def test_install_complete_fits(tmp_path, monkeypatch):
     _write(tmp_path)
     monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
     L = Learned()
-    got = F.install(L, tmp_path, encoder_model=FakeST())
+    got = F.install(L, tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")
     assert got == ["enc", "lam", "qhat", "surprisal"]
     e = L.enc.encode("the cat sat")
     assert e.shape == (64,) and np.any(e) and not np.any(L.enc.encode(""))
@@ -50,3 +50,28 @@ def test_partial_fit_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
     with pytest.raises(F.PartialFit):
         F.install(Learned(), tmp_path, encoder_model=FakeST())
+
+
+def test_a_failed_f24_installs_qhat_disabled(tmp_path, monkeypatch):
+    import json
+    _write(tmp_path)
+    monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
+    log = tmp_path / "log.jsonl"
+    log.write_text(json.dumps({"event": "score", "test_id": "F24.qhat.calibration.v1", "passed": False}) + "\n")
+    L = Learned()
+    assert "qhat:disabled" in F.install(L, tmp_path, encoder_model=FakeST(), log=log)
+    assert L.qhat.disabled and float(L.qhat(np.ones(5))) == 0.0
+
+
+def test_the_committed_registry_disables_qhat():
+    assert F.f24_failed() == {"qhat"}
+
+
+def test_a_fit_on_another_split_is_refused(tmp_path, monkeypatch):
+    _write(tmp_path)
+    z = dict(np.load(tmp_path / "lambda.npz"))
+    z["split"] = np.array("splits_v2.json")
+    np.savez(tmp_path / "lambda.npz", **z)
+    monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
+    with pytest.raises(F.PartialFit, match="splits_v2"):
+        F.install(Learned(), tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")

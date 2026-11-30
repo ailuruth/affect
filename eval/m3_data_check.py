@@ -1,5 +1,5 @@
 """The M3 data check (spec §3.1): before F22 and F1 rely on "≥ 50 test people with ≥ 2 h each", count the test-split
-people of splits_v2 on the downloaded subset and their total valid FAUValue hours; if fewer, F22 uses all test people
+people of splits_v3 on the downloaded subset and their total valid FAUValue hours; if fewer, F22 uses all test people
 with ≥ 1 h and the shortfall is stated. Writes research/build/m3-data-check.md (counts only, no data). Run:
     uv run python -m eval.m3_data_check
 """
@@ -16,7 +16,7 @@ from engine.dyads import loader as Ld
 from engine.dyads.calibrate import person_of
 
 ROOT = Path(__file__).resolve().parents[1]
-SPLITS = ROOT / "research" / "harness" / "splits_v2.json"
+SPLITS = Ld.SPLITS
 OUT = ROOT / "research" / "build" / "m3-data-check.md"
 
 
@@ -44,7 +44,7 @@ def main() -> int:
     s["test_files"] = len(paths)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lines = [f"# M3 data check (spec §3.1), {now}", "",
-             "Counts only (no data): test-split people of splits_v2 on this Mac and their valid FAUValue hours.", ""]
+             "Counts only (no data): test-split people of splits_v3 on this Mac and their valid FAUValue hours.", ""]
     lines += [f"- {k}: {v}" for k, v in s.items()]
     if not s["meets_50_people_2h"]:
         lines += ["", f"**Shortfall:** {s['people_ge_2h']} test people have ≥ 2 h, not 50. As the spec fixes, F22 "
