@@ -1,3 +1,5 @@
+**WITHDRAWN in part, 2026-12-01** (analysis/critique-f22-structural-fix.md): the projection filter is withdrawn. This engine has no exact counted/uncounted split; the filter would act on the saturation residual and is not attenuate-only; and adding a net stage is a safety-layer change outside this search. The route guard is re-cast as an extension of the type trace and A5, with a mutation test, and put to the operator as a change of the safety argument.
+
 # A detection-free fix for uncounted copy routes: a structural route guard plus an always-on projection filter (proposal, 2026-12-01)
 
 **Context.** F22 fired, and the diagnostic run (results/f22-diagnosis.md) shows why:
