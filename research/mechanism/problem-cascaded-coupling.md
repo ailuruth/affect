@@ -75,3 +75,9 @@ This file records the operator's decision of 2026-12-01 as given. It supersedes 
 | Coupling rounds 1 and 2 (felt-phase encoding, OMC) | **withdrawn** with the layer. Their critiques' lessons stay:<br>• new uses of existing operators are not new operators;<br>• measure the bottleneck first;<br>• a logit bias is exact |
 | M1–M4 (people measurements) | **unaffected**; they still bear on design |
 | Q42 and its audio counterpart; the raw-audio amendment; Q44 | **withdrawn or moot** for the conversation-time structure. The raw-audio amendment may still matter for training a turn-taking model on Seamless audio |
+
+## Evaluation facts from the build session's timing-model survey (research/build/timing-model.md; Q45; 2026-11-30T15:48Z)
+
+- **VAP's published turn-taking evaluation runs on Switchboard** (LDC97S62), a paid corpus that is not on the Mac. **Q45** asks the operator whether to buy it, or to accept a stated substitute: the Seamless test side, scored by reading each file's audio once and keeping only the model's numbers.
+- **MaAI's English model (`en`) was trained partly on Seamless Interaction.** So Seamless is not held out for it, our splits_v3 test side included. **Any coupling built on a turn model must use one that never saw Seamless test people:** VAP as released, MaAI's `en_kyoto`, or a turn model retrained here on splits_v3 train only. Otherwise every held-out Seamless test of the coupling is contaminated.
+- **Real-time factor, latency and peak memory** of VAP and MaAI beside the engine are being measured now, on synthetic audio.
