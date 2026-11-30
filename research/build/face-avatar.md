@@ -760,3 +760,24 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 **What stands:** the fit residuals themselves. FLAME 2023's expression space holds that template's jaw and mouth, but blinks, brows and gaze only about halfway or less.
 
 Q52 carries the correction.
+
+## The Mac half of the long-hair path, ready before the GPU result (2026-11-30T22:57:13Z)
+
+**tools/face/lhm_layer.py** takes LHM++'s canonical T-pose 3DGS .ply and the live avatar zip, and:
+1. **Aligns:** a coarse start from LHM++'s top region, then a trimmed similarity ICP (Umeyama) onto the avatar's Gaussians.
+2. **Keeps** only what the avatar lacks: LHM++'s Gaussians farther than 10 mm from every avatar Gaussian, and below the avatar's eye line, so never a second face.
+3. **Appends** them to the zip on their own vertices: no expression motion, skinned like the nearest avatar Gaussian, colours converted from spherical-harmonic coefficients to the renderer's RGB.
+
+**Tests:** tests/test_lhm_layer.py checks that Umeyama recovers a known similarity exactly, and that on synthetic clouds the alignment lands within 1 cm and keeps more than 80 % of the extra part and under 5 % of the duplicates.
+
+**End to end on her real avatar, with a synthetic LHM++ result** (her own Gaussians plus a 15-cm hair curtain made from her lowest side hair, in a frame scaled by 1/0.9 and shifted by 1.2 m):
+- **Alignment:** 1.42 mm trimmed residual, 0.6° rotation, scale 0.884 against the true 0.9. That is 2 % short, most likely because the curtain sits inside the fitted region.
+- **Kept:** 63,759 of the curtain's 74,355; the rest lay within 10 mm of her hair.
+- **Render:** the layer renders and turns with her.
+
+**Not a likeness result:** the curtain is a test pattern. The real hair comes from the GPU job.
+
+**To check when the real result arrives:**
+- the scale against REF's measured proportions;
+- the camera framing (FRAME_DIST): framed on her head, long hair falls mostly out of view;
+- the seam where her UIKA hair ends.
