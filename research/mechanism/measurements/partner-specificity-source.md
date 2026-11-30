@@ -1,6 +1,6 @@
-# Measurement spec: is a listener's silent-listening response specific to the partner, and do his words and turn times or his face carry it? (version 4.1)
+# Measurement spec: is a listener's silent-listening response specific to the partner, and do his words and turn times or his face carry it? (version 4.2)
 
-Status: **version 4.1 (2026-11-30).** Version 4 was spot-checked (spot-check-partner-specificity-source.md): ready after fixes; all applied here (§11b). **Handed off** as to-test/partner-specificity-source.md.
+Status: **version 4.2 (2026-11-30):** 4.1 plus the head/gaze transform correction (§4) and the amendment partner-specificity-after-stage-a.md (version 2), which is binding where it differs. **Version 4.1 (2026-11-30).** Version 4 was spot-checked (spot-check-partner-specificity-source.md): ready after fixes; all applied here (§11b). **Handed off** as to-test/partner-specificity-source.md.
 
 Version 4: It applies all 17 fixes of the second critique (critique-2-partner-specificity-source.md §8; map in §11 here). It is written for splits_v3 (D139, D144), for amendment WT (word-timing-fallback.md, version 2), for the fixed lists (wt0-lists.md) and for the fold-refit lesson (measurements README, lesson 6).
 - Version 1: first critique, not ready, 17 findings. Version 2 applied it. Version 3 folded in the SRM addendum. Version 3 then had its second critique: ready after 17 fixes, with a spot-check against its §8 enough. This version goes to that spot-check, then to hand-off.
@@ -109,7 +109,7 @@ Yields are reported by stratum.
 
 ## 4. Target
 
-**Order of operations.** AU groups: each channel's frames are rank-normal transformed per listener-interaction (ties take average ranks), then the window mean minus the baseline mean is taken and averaged over the group's members. Head and gaze: the summary below is computed from the session-scaled signal, then the per-unit summaries are rank-normal transformed per listener-interaction. **Baseline power on non-contiguous frames:** log 1–4 Hz power is computed on each contiguous listening-only piece of ≥ 1.0 s and averaged weighted by length; pieces under 1.0 s are dropped.
+**Order of operations.** AU groups: each channel's frames are rank-normal transformed per listener-interaction (ties take average ranks), then the window mean minus the baseline mean is taken and averaged over the group's members. Head and gaze: the summary below is computed from the session-scaled signal, then the per-unit summaries are rank-normal transformed **per stratum** over all units (corrected in 4.2: a per-listener-interaction transform of per-unit summaries forces each interaction's mean to 0 and erases dyad, actor and day components for these three groups, which would bias every Rel and G1 toward 0). **Baseline power on non-contiguous frames:** log 1–4 Hz power is computed on each contiguous listening-only piece of ≥ 1.0 s and averaged weighted by length; pieces under 1.0 s are dropped.
 
 **What this measures, and its costs:**
 - every listener-interaction gets the same marginal distribution, and the baseline removes persistent levels. So Rel measures the **dyad-specific mean response change** relative to her spread in that interaction, not levels;
