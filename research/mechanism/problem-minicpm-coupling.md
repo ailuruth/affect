@@ -1,5 +1,7 @@
 # The central design problem, as fixed by the operator on 2026-11-30
 
+**WITHDRAWN 2026-12-01** by the operator (problem-cascaded-coupling.md): MiniCPM-o 4.5 cannot run real-time duplex on M1-class Macs. Kept as a record.
+
 This file records the operator's decision of 2026-11-30, written down without interpretation. Where it differs from earlier search files, it is binding.
 
 ## The decision

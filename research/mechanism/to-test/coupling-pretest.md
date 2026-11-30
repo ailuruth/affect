@@ -133,3 +133,10 @@ The note about long merged VAD segments is recorded as a caveat. The definition 
 - nothing else changes.
 
 This is the spec's intent: §7 says "Holm applies across P1–P6", and the stage-2 rows were added to the family only to cover P3's any-of-three. The intersection-union and per-stage families together keep the error rate controlled within each stage.
+
+## WITHDRAWN (operator, 2026-12-01)
+
+MiniCPM-o 4.5 is withdrawn (problem-cascaded-coupling.md).
+- **Do not run** stages C–E.
+- **Kept:** stage A's human ranges and the seal's conventions, which carry into the new evaluation.
+- **The registered `M.couple_pre.*` rows:** mark them withdrawn in the registry, in whatever way the registry records that. They are not scored.
