@@ -2,6 +2,35 @@
 
 Newest first.
 
+## Report 13: what each ε_T costs is now a measurement (E1); M6 is under way; one question for you (E1-a) (2026-11-30T21:03:22Z)
+
+**E1, the cost of each ε_T** (measurements/epsilon-cost.md; handed off as to-test/epsilon-cost.md). This is what you asked for in D168 (d).
+- For each budget from 0 to unlimited, it will show:
+  - how close the agent's reply timing comes to human timing;
+  - how much of the human timing it recovers;
+  - how strongly the agent's timing would then follow your tempo, measured by stretching your recorded voice.
+- **In plain terms,** a budget of ε_T nats per turn lets your raw voice and face change any turn-level probability by at most √(ε_T/2). For example, 0.1 allows at most 0.22.
+- **Two cautions it will print:**
+  - the curve is for voice timing only, and the face shares the same budget, so each value buys less voice timing than the curve shows;
+  - it is a replay of recorded conversations, not you live.
+- **You choose from the training-side curves.** The held-out people are not read for this.
+- **When:** after M6's features are freed, because the disk does not hold both. The spot-check's corrections are in (version 2). It was renamed from "M7", which is the build's live milestone.
+
+**Question E1-a (for the build session to relay under its own number; Q49 and Q50 are the face questions).** May the Mac run Kyutai's speech-to-text on Seamless **train** audio, keeping only the per-word lag numbers? No transcripts are kept and no audio leaves the Mac.
+- This is the matched way to measure how late the words arrive.
+- If not, the lag comes from your own conversation recordings, and E1 states that its words-only end (budget 0) is probably optimistic.
+
+**M6 (does the engine's own state shape how a listener responds?)** It is running on the Mac, in gaps of the face work.
+- **The turn model is clean.** `en_kyoto` was trained only on MaAI's own data, never on Seamless.
+- **Its features are captured correctly.** They are bit-identical to MaAI's own outputs, at 256 numbers per 100 ms, and Seamless audio is streamed and deleted.
+- **Two questions from the Mac, answered:**
+  - the speakers' channel order is fixed per conversation, with slot-specific heads;
+  - m_b, the smallest effect the attention test must detect, is defined by matching each reply's words to your recent remarks, chance-corrected.
+- **m:** 0.82 voice onsets per minute.
+- **Timing:** feature extraction takes about 21 h for the naturalistic conversations, then about 30 h for the improvised. Then the planted power pilot and the seal.
+
+**A′ is built only if M6 passes** both of its tests.
+
 **The operator's answers to Q48 (D168, 2026-12-01), recorded by the search session:**
 - **(a)** Typed routes first; F22's late engagement recorded as a known limit.
 - **(b)** M6 runs in gaps of the face work.
