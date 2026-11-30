@@ -33,3 +33,4 @@ def test_prediction_is_registered_and_sealed():
 def test_predicted_hours_engine_pass():
     from eval.f22_recorded import predicted_hours
     assert abs(predicted_hours(2.0, 24.0, 30.0) - 1.44) < 1e-9
+    assert abs(predicted_hours(2.0, 24.0, 30.0, 0.5, 6) - 3.6) < 1e-9

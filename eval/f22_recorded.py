@@ -56,9 +56,12 @@ def eligible(hours: dict) -> tuple:
 LIMIT_H = 5.0          # spec §5.5: no single sitting predicted above 5 h without the operator's approval
 
 
-def predicted_hours(ms_per_frame: float, hours_of_data: float, fs: float) -> float:
-    """Wall time of the engine pass (routes once per person); the ledger and metric pass is minutes (the pilot)."""
-    return ms_per_frame * hours_of_data * 3600.0 * fs / 1000.0 / 3600.0
+def predicted_hours(ms_per_frame: float, hours_of_data: float, fs: float, ledger_ms_per_frame: float = 0.0,
+                    channels: int = 0) -> float:
+    """Wall time: the engine pass (routes once per person) plus the delayed-copy pass, which here runs one person and
+    one channel at a time in this process (12 delays batched), so channels x frames x the batch-12 ledger cost."""
+    frames = hours_of_data * 3600.0 * fs
+    return (ms_per_frame + channels * ledger_ms_per_frame) * frames / 1000.0 / 3600.0
 
 
 def run(approved: bool = False) -> int:
@@ -80,8 +83,10 @@ def run(approved: bool = False) -> int:
     t0 = time.time()
     D.run(probe, L)
     ms = 1000 * (time.time() - t0) / probe.U.shape[0]
-    hrs = predicted_hours(ms, sum(hours_by_person(paths)[w] for w in people), R.FS)
-    print(json.dumps({"pilot_ms_per_frame": round(ms, 3), "predicted_hours": round(hrs, 2)}), flush=True)
+    led = 1000 * F22.pilot_cost(R.FS, 20.0, (len(C.F22_DELAYS_S),))[len(C.F22_DELAYS_S)]
+    hrs = predicted_hours(ms, sum(hours_by_person(paths)[w] for w in people), R.FS, led, len(CHANNELS))
+    print(json.dumps({"pilot_ms_per_frame": round(ms, 3), "ledger_ms_per_frame": round(led, 3),
+                      "predicted_hours": round(hrs, 2)}), flush=True)
     if hrs > LIMIT_H and not approved:
         raise SystemExit(f"F22: predicted {hrs:.1f} h > {LIMIT_H} h in one sitting; ask the operator (--approved)")
     L = Learned()
