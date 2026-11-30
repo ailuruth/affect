@@ -462,3 +462,33 @@ tools/face/despeckle.py applies statistical outlier removal (Rusu et al. 2008) t
 - Unconditioned colour-outlier removal is unsafe on faces: it takes jewellery and edges first.
 
 **Stood down for front.zip.** The UIKA avatar is built from the cleaned references (fringe on the silhouette: 0 pixels per view) with UIKA's own matting, so it should not carry these specks. It is checked when it arrives, and the tool is kept for that check.
+
+## Her UIKA avatar, live (2026-11-30T20:28:46Z; D170)
+
+**The export.** The operator's RunPod session (A40) ran UIKA on the vR input set and exported its full animatable avatar (her_uika.zip, unpacked to assets/uika_her/, never in git):
+- **avatar.npz:** 133,541 Gaussians, with xyz, offset, rotation, scaling, opacity and RGB; per-Gaussian FLAME expression directions (100) and skinning weights (5 joints); and the surface binding `pix_to_v_idx` (base-FLAME vertex indices, 1–5020) with `pix_bary`;
+- canonical.ply, test vectors for three FLAME poses, an orbit preview, and compare6.jpg (six input-set variants; vR is the exported one).
+
+**Conversion by topology** (tools/face/uika_to_lam.py --avatar-npz):
+- **The mapping is the identity.** The LAM rig's first 5,023 vertices are FLAME's own, in FLAME's order. Mapped with the identity, UIKA's surface points land within **1.49 mm p50 and 2.74 mm p90** of her LAM rig; both permutations of vertex_order.json are off by 11–12 cm.
+- **Exact rig, no search.** Each Gaussian takes the rig (skin weights, the authors' 51 ARKit deltas) at its own triangle and barycentric point. There is no closest-point search, so no eyelid or lip ambiguity.
+- **The frames** differ by a fixed translation, (0.000, 1.671, 0.041) m, the same for both LAM avatars.
+- **The template** is her LAM rig (front.zip), the closer shape (1.5 mm against the sample's 3.1).
+- **Output:** her_uika_lam.zip, 27.6 MB, sha256 50fdb3f6… in models.lock; the page's default avatar.
+
+**Render** (assets/screens/uika_face_sheet.png): the expressions (smile, jaw open with the mouth interior, brows, blink, frown), the nod and the turns render cleanly, with hair intact and no specks.
+
+| Measure | UIKA avatar | LAM avatar (front.zip) |
+|---|---|---|
+| frame rate | 60 fps | 60 fps |
+| engine → drawn, p50 / p95 / p99 | 18.0 / 25.8 / 28.0 ms (with M6's 3 background processes running) | 10.2 / 17.6 / 18.2 ms |
+| Chrome process tree, peak | 2.39 GB (total with the stack about 9.9 GB, cap 12) | 1.35 GB |
+| read-back at 1.0: smile / inner brow / brow down / jaw / blink / pucker | 0.52 / 0.59 / **0.39** / 0.89 / 0.60 / 0.96 | 0.36 / 0.84 / 0.01 / 0.83 / 0.44 / 0.98 |
+| read-back at 1.0: frown / eye wide / cheek squint | 0.06 / 0.03 / 0.00 | 0.04 / 0.04 / 0.00 |
+| closed loop: LP 0.8 / JO 0.8 read | **0.49** / 0.78 | 0.33 / 0.80 |
+| head yaw ±0.2, +0.4 / pitch ±0.2 read | +0.21, −0.17, +0.40 / +0.17, −0.21 | +0.18, −0.21, +0.32 / +0.20, −0.17 |
+
+**Open:**
+- the likeness metrics against REF (ArcFace CSIM, and PSNR, SSIM and LPIPS on held-out views), for both avatars;
+- the operator's judgement that she clearly reads as an adult (D164);
+- frowns, eye widening and cheek squint still barely register in the own-face reading.

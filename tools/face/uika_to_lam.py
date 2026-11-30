@@ -194,6 +194,73 @@ def write_ply(props: list, a: np.ndarray) -> bytes:
     return h.encode() + a.astype("<f4").tobytes()
 
 
+# ------------------------------------------------------------------------------------------------ topology mode
+def convert_topology(template_zip: Path, avatar_npz: Path, out_zip: Path, name: str) -> dict:
+    """A UIKA avatar exported with its surface binding (avatar.npz: xyz, offset, rotation, scaling, opacity, shs,
+    pix_to_v_idx [N, 3] base-FLAME vertex indices, pix_bary [N, 3]). The template skin.glb's first 5,023 vertices are
+    FLAME's own vertices in FLAME's order (the identity map; checked by geometry, residual reported), so each
+    Gaussian takes the rig exactly at its own triangle and barycentric point: no closest-point search, and no
+    eyelid or lip ambiguity. The canonical frames differ by a translation, fitted by least squares and reported."""
+    d = np.load(avatar_npz, allow_pickle=False)
+    with zipfile.ZipFile(template_zip) as z:
+        names = [n for n in z.namelist() if not n.startswith("__MACOSX/")]
+        skin_name = next(n for n in names if n.endswith("/skin.glb"))
+        anim = z.read(next(n for n in names if n.endswith("/animation.glb")))
+        j, binary = read_glb(z.read(skin_name))
+    prim = j["meshes"][0]["primitives"][0]
+    V = accessor(j, binary, prim["attributes"]["POSITION"]).astype(np.float64)
+    J = accessor(j, binary, prim["attributes"]["JOINTS_0"])
+    W = accessor(j, binary, prim["attributes"]["WEIGHTS_0"]).astype(np.float64)
+    T = [accessor(j, binary, t["POSITION"]).astype(np.float64) for t in prim["targets"]]
+    tri = d["pix_to_v_idx"].astype(np.int64)
+    bary = d["pix_bary"].astype(np.float64)
+    bary = bary / bary.sum(1, keepdims=True)
+    base = (d["xyz"] - d["offset"]).astype(np.float64)
+    P = (bary[:, :, None] * V[tri]).sum(1)
+    t = (P - base).mean(0)
+    resid = np.linalg.norm(base + t - P, axis=1)
+    stats = {"gaussians": int(len(base)), "frame_translation_m": np.round(t, 4).tolist(),
+             "template_residual_mm_p50_p90": [round(float(np.median(resid)) * 1000, 2),
+                                              round(float(np.percentile(resid, 90)) * 1000, 2)]}
+    if np.median(resid) * 1000 > 5.0:
+        raise SystemExit(f"the template does not share FLAME's vertex order: {stats}")
+    q = base + t                                       # UIKA's own surface point, in the template's frame
+    n = len(q)
+    F1 = np.arange(n * 3).reshape(n, 3)                # one pseudo-triangle per Gaussian over its three vertices
+    Jt, Wt = J[tri].reshape(n * 3, 4), W[tri].reshape(n * 3, 4)
+    j2, w2 = mix_skin(Jt, Wt, F1, np.arange(n), bary)
+    deltas = [(bary[:, :, None] * tt[tri]).sum(1) for tt in T]
+    jj = json.loads(json.dumps(j))
+    b = Builder(jj, bytearray(binary))
+    idx = np.repeat(np.arange(n, dtype=np.uint32), 3)
+    new = {"attributes": {"POSITION": b.accessor(q.astype(np.float32), 5126, "VEC3", 34962, minmax=True),
+                          "JOINTS_0": b.accessor(j2, {np.uint8: 5121, np.uint16: 5123}[j2.dtype.type], "VEC4", 34962),
+                          "WEIGHTS_0": b.accessor(w2, 5126, "VEC4", 34962)},
+           "indices": b.accessor(idx if n > 65535 else idx.astype(np.uint16), 5125 if n > 65535 else 5123,
+                                 "SCALAR", 34963),
+           "targets": [{"POSITION": b.sparse_vec3(dd.astype(np.float32))} for dd in deltas]}
+    if "material" in prim:
+        new["material"] = prim["material"]
+    jj["meshes"][0]["primitives"] = [new]
+    jj["buffers"][0]["byteLength"] = len(b.bin)
+    skin = write_glb(jj, b.bin)
+    shs = d["shs"].reshape(n, -1)[:, :3].astype(np.float32)
+    opacity = d["opacity"].reshape(n, 1).astype(np.float64)
+    a = np.concatenate([d["offset"].astype(np.float32), np.zeros((n, 3), np.float32), shs,
+                        np.log(np.clip(opacity, 1e-3, 1 - 1e-3) / (1 - np.clip(opacity, 1e-3, 1 - 1e-3))).astype(np.float32),
+                        np.log(d["scaling"]).astype(np.float32), d["rotation"].astype(np.float32)], 1)
+    props = ["x", "y", "z", "nx", "ny", "nz", "f_dc_0", "f_dc_1", "f_dc_2", "opacity",
+             "scale_0", "scale_1", "scale_2", "rot_0", "rot_1", "rot_2", "rot_3"]
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(f"{name}/", b"")
+        z.writestr(f"{name}/skin.glb", skin)
+        z.writestr(f"{name}/offset.ply", write_ply(props, a))
+        z.writestr(f"{name}/animation.glb", anim)
+        z.writestr(f"{name}/vertex_order.json", json.dumps(list(range(n))))
+    stats["zip_mb"] = round(out_zip.stat().st_size / 1e6, 2)
+    return stats
+
+
 # ------------------------------------------------------------------------------------------------ main
 def convert(template_zip: Path, xyz_ply: Path, offset_ply: Path, out_zip: Path, name: str) -> dict:
     with zipfile.ZipFile(template_zip) as z:
@@ -253,12 +320,16 @@ def convert(template_zip: Path, xyz_ply: Path, offset_ply: Path, out_zip: Path, 
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--template", type=Path, required=True)
-    a.add_argument("--xyz", type=Path, required=True)
-    a.add_argument("--offset", type=Path, required=True)
+    a.add_argument("--xyz", type=Path, default=None)
+    a.add_argument("--offset", type=Path, default=None)
+    a.add_argument("--avatar-npz", type=Path, default=None, help="topology mode: UIKA's export with its surface binding")
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--name", default=None)
     x = a.parse_args(argv)
-    print(json.dumps(convert(x.template, x.xyz, x.offset, x.out, x.name or x.out.stem)))
+    if x.avatar_npz:
+        print(json.dumps(convert_topology(x.template, x.avatar_npz, x.out, x.name or x.out.stem)))
+    else:
+        print(json.dumps(convert(x.template, x.xyz, x.offset, x.out, x.name or x.out.stem)))
     return 0
 
 

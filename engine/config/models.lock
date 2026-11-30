@@ -11,6 +11,7 @@
   "all_minilm_l6_v2/tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
   "all_minilm_l6_v2/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
   "avatars/front.zip": "214f43c62272edfa4e302325fca4e9bbe08b454b7877bb3026c5633d27239d5f",
+  "avatars/her_uika_lam.zip": "50fdb3f637b892ee81275d6c119d1b6cc310fd9c4d93580f249ab0ccb368b356",
   "avatars/lam_sample_p2-1.zip": "1f3fae0f9e3b137a065957f52e4761bda7f25f6531908b1bf1216e8a091097be",
   "face_landmarker/face_landmarker.task": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
   "kokoro_82m/config.json": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",

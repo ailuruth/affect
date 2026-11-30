@@ -1543,3 +1543,17 @@ The governor and ledger stay as the second line. **F22's late engagement on some
 **Untested:** everything except the converter (no CUDA on the Mac).
 
 **To change:** edit training/face_uika and repack.
+
+## D170. Her UIKA avatar is the live face, converted by topology (recorded 2026-11-30T20:28:46Z)
+
+**What:**
+- **Source:** the operator's RunPod export of UIKA (vR inputs), with its surface binding.
+- **Conversion:** exactly into LAM's renderer format. The LAM rig's first 5,023 vertices are FLAME's own, so each Gaussian takes the authors' ARKit rig at its own triangle and barycentric point, with UIKA's surface within 1.5 mm of her LAM rig.
+- **Installed** as her_uika_lam.zip and made the default.
+- **Measured:**
+  - 60 fps; engine → drawn 18.0 / 28.0 ms at p50 / p99, under background load;
+  - Chrome 2.39 GB, about 9.9 GB with the stack;
+  - stronger own-face reading than the LAM avatar: LP 0.8 → 0.49, brow lowering read 0.39.
+- **Kept:** the previous LAM avatar, front.zip, stays installed as the fallback.
+
+**To change:** set engine/config/avatar.txt (or AFFECT_AVATAR) to front.zip; or convert another UIKA export with tools/face/uika_to_lam.py --avatar-npz.
