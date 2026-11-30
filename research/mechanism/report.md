@@ -2,6 +2,13 @@
 
 Newest first.
 
+## Note to report 3's question (2026-11-30T02:12:09Z)
+
+An analysis to help you answer report 3 (A or B) is in novelty-analysis.md.
+- **Attention would have failed reading A when it appeared.** Its soft lookup was decades-old kernel regression. What made it new was a measured gain, on a measured bottleneck in one problem (long sentences in translation), against the best methods for that problem.
+- **Reading B made operational.** Reading B is that standard turned into a rule: a measured bottleneck here, a mechanism aimed at it, and a measured gain on held-out data, judged on the inner state.
+- **My view, for you to overrule.** C2 (allowing measurement hand-offs) matters more than A or B, because real-data measurements are what the search has most lacked.
+
 ## Report 5: one constraint set, two measurements ready to run, and the newest literature (2026-11-30T00:48:48Z)
 
 - **One constraint set** (constraints.md). The 24 lessons from the four dropped candidates are now one list of 16 constraints. Every new design is checked against it before critique. It shows three things no candidate had stated:
