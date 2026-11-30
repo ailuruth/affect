@@ -11,9 +11,10 @@ UIKA's release (install/prepare_assets.md) downloads its own weights, but not th
    - **Option B:** set `FLAME_USERNAME` and `FLAME_PWD` in the shell before running the job, and its fetch step downloads them.
 
    This is the only place the credentials are used. They are never written to a file or log.
-2. **DINOv3 ViT-B/16 and ViT-L/16** (Meta; gated on Hugging Face: `facebook/dinov3-vitb16-pretrain-lvd1689m` and `facebook/dinov3-vitl16-pretrain-lvd1689m`).
-   - Accept Meta's licence on those two pages with your Hugging Face account.
-   - Set `HF_TOKEN` in the shell before running the job; it downloads them.
+2. **DINOv3 ViT-B/16 and ViT-L/16, Meta's original checkpoints.** *(Corrected: the Hugging Face copies are a converted format that UIKA's code does not load.)*
+   - Request access with Meta's form at ai.meta.com/resources/models-and-libraries/dinov3-downloads/. Meta emails a list of download links.
+   - Download the two files `dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth` and `dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth` into `UIKA/model_zoo/feature_extractor/` on the GPU machine.
+   - Or set `DINOV3_VITB16_URL` and `DINOV3_VITL16_URL` to the two links from the email before running the job, and its fetch step downloads them.
 
 ## Q49. The face with CAP4D: four points before the GPU job is packaged (2026-11-30T18:14:41Z)
 
