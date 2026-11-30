@@ -81,3 +81,25 @@ Run by tools/mechanism_wt0b.py on the 17,848 splits_v3 train files present: 8,73
 - **62.5 % of person-interactions have no usable JawDrop threshold.** g_on and g_off come from the other 37.5 %, and the timing check can only judge those.
 - **The median jaw rise follows the first word's start** (−0.07 s), not the 0.1–0.3 s lead the rule anticipated.
 - **Not counted yet:** history-bottleneck's H4 return-unit counts at candidate θ (e64 similarity). Content words need STOP, which the tool does not hold yet. Both are a next step.
+
+## WT0: H4 return-unit counts at candidate θ (2026-11-30T09:55:57Z; outcome-blind, splits_v3 train, aggregates only)
+
+Run by tools/mechanism_wt0_h4.py on 17,994 splits_v3 train files. 546 s, 1.0 GB.
+
+**Definitions used:**
+- History units as in the WT0 above, with g_on 0.635 s and g_off 0.647 s. A unit's utterance is his turn: a maximal run of his timed words.
+- **Eligible:** at least 4 content words (STOP = the NLTK 3.8 list, held verbatim, 179 words) and not GREET_CLOSE.
+- **Return at θ:** an earlier eligible turn of his in the same interaction, ending at least 180 s before, with e64 cosine ≥ θ.
+- **Has a match:** also an earlier eligible turn under 180 s back with cosine ≥ θ.
+- **e64:** the projection now on this Mac, fitted on splits_v2 (D134). The splits_v3 projection comes with the M3 pipeline, and these counts can be redone with it.
+
+| θ | return units | of them with a match |
+|---|---|---|
+| 0.5 | 343 | 229 |
+| 0.6 | 107 | 53 |
+| 0.7 | 30 | 7 |
+| 0.8 | 4 | 0 |
+| 0.9 | 0 | 0 |
+
+- **Units:** 11,378 history units, of which 4,349 (38 %) are eligible.
+- **For the seal:** returns are rare. Only θ ≈ 0.5 leaves a few hundred train units with matches, so H4's MDE80 will be large at any θ. "His earlier words return" within one interaction is uncommon in this dataset, with turns ≥ 3 min apart.
