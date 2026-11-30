@@ -180,3 +180,31 @@ The display adds at most one refresh (16.7 ms at 60 Hz) to reach the screen, so 
 
 - **JO reads back well through the channel path:** the rig drives several ARKit targets for JO, not jawOpen alone.
 - **LP (lip-corner pull) reads at about a fifth** of what is commanded, consistent with the weak smile above.
+
+## Correction (2026-11-30T17:32:35Z): the broken mouth was my bug, not LAM's
+
+**The bug.** The renderer applies its per-avatar motion config in place, every frame, on the object the expression callback returns: `value × scale + offset`, with jawOpen × 1.2, frowns × 1.3 and mouthShrugUpper × 0.1. web/face_lam.js returned the same object until the next RenderFrame. The scaling therefore compounded frame after frame:
+- jawOpen and the frowns grew without bound and blew the lower face apart, at any non-zero value;
+- blink and pucker (× 1.0) were untouched, which is why they looked right.
+
+**Found by comparison.** The release's own demo (vite, unmodified, same Chrome and GPU) rendered the same avatar and expression data cleanly. Removing my head posing, my framing, my canvas copy and the canned clip one at a time did not help. The WebGL errors ("too many errors" from the GPU sort's transform feedback) appear in the release's demo too, and are not the cause.
+
+**The fix:** a fresh object every frame. **Superseded:** the earlier lines in this file saying the jaw breaks the mouth because LAM has no mouth interior.
+
+**Own-face read-back after the fix** (same procedure as above):
+
+| Target(s) | 0.25 | 0.5 | 0.75 | 1.0 |
+|---|---|---|---|---|
+| jawOpen | 0.21 | 0.54 | 0.72 | 0.65 |
+| eyeBlink L+R | 0.23 | 0.39 | 0.54 | 0.56 |
+| mouthPucker | 0.04 | 0.56 | 0.92 | 0.98 |
+| mouthSmile L+R | 0.01 | 0.02 | 0.08 | 0.20 |
+| browInnerUp | 0.04 | 0.05 | 0.06 | 0.07 |
+| mouthFrown L+R, browDown L+R, eyeWide L+R, cheekSquint L+R | ≤ 0.02 at every level | | | |
+
+- **Head pose:** unchanged; it tracks.
+- **Closed loop through the channels:** unchanged. JO 0.8 reads 0.71, LP 0.8 reads 0.17. Engine → drawn is 9.8 / 18.1 / 18.9 ms.
+
+**What renders now:** every target renders cleanly (screenshots in assets/screens/, not in git). The jaw opens with a dark mouth opening, and the smile, frown and brow raise are visible.
+
+**What remains:** the tracker hardly registers frowns, lowered brows, widened eyes, cheek squint and smiles on this avatar. Its blendshapes for them are small. It is re-measured on her avatar.

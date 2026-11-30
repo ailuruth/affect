@@ -25,6 +25,7 @@ from tools.week0.memory import tree_footprint_kb
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE = "http://127.0.0.1:8764/"
 SCREENS = Path(__file__).resolve().parents[1] / "assets" / "screens"
+CHROME_LOG = False          # --chrome-log: Chrome's own stderr (GPU-process errors) to assets/chrome_stderr.log
 READBACK = [["mouthSmileLeft", "mouthSmileRight"], ["jawOpen"], ["browInnerUp"], ["eyeBlinkLeft", "eyeBlinkRight"],
             ["mouthFrownLeft", "mouthFrownRight"], ["browDownLeft", "browDownRight"], ["mouthPucker"],
             ["eyeWideLeft", "eyeWideRight"], ["cheekSquintLeft", "cheekSquintRight"]]
@@ -35,6 +36,13 @@ POSES = [("neutral", {}, [0, 0, 0]),
          ("brows_up", {"browInnerUp": 1, "browOuterUpLeft": 1, "browOuterUpRight": 1}, [0, 0, 0]),
          ("blink", {"eyeBlinkLeft": 1, "eyeBlinkRight": 1}, [0, 0, 0]),
          ("frown", {"mouthFrownLeft": 1, "mouthFrownRight": 1, "browDownLeft": 1, "browDownRight": 1}, [0, 0, 0]),
+         ("jaw_0.1", {"jawOpen": 0.1}, [0, 0, 0]),
+         ("jaw_0.2", {"jawOpen": 0.2}, [0, 0, 0]),
+         ("jaw_0.3", {"jawOpen": 0.3}, [0, 0, 0]),
+         ("jaw_0.4", {"jawOpen": 0.4}, [0, 0, 0]),
+         ("jaw_0.8", {"jawOpen": 0.8}, [0, 0, 0]),
+         ("smile_0.8", {"mouthSmileLeft": 0.8, "mouthSmileRight": 0.8}, [0, 0, 0]),
+         ("yaw_neg_pitch_neg", {}, [-0.25, -0.4, 0.1]),
          ("yaw_pos", {}, [0, 0.35, 0]),
          ("pitch_pos", {}, [0.3, 0, 0])]
 
@@ -45,7 +53,9 @@ async def main(headed: bool, seconds: float) -> int:
             "--no-default-browser-check", "--disable-sync", "--disable-extensions", "--window-size=900,900"]
     if not headed:
         args.insert(1, "--headless=new")
-    pr = subprocess.Popen(args + ["about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    log = open(SCREENS.parent / "chrome_stderr.log", "w") if CHROME_LOG else subprocess.DEVNULL
+    pr = subprocess.Popen(args + (["--enable-logging=stderr", "--v=0"] if CHROME_LOG else []) + ["about:blank"],
+                          stdout=subprocess.DEVNULL, stderr=log)
     SCREENS.mkdir(parents=True, exist_ok=True)
     try:
         for _ in range(50):
@@ -66,8 +76,12 @@ async def main(headed: bool, seconds: float) -> int:
                     m = json.loads(await ws.recv())
                     if m.get("method") == "Runtime.consoleAPICalled":
                         txt = " ".join(str(a.get("value", a.get("description"))) for a in m["params"]["args"])
-                        if "[affect]" in txt or "rror" in txt:
+                        if "[affect]" in txt or "rror" in txt or "WebGL" in txt or "GL_" in txt:
                             print("console:", txt[:300])
+                    if m.get("method") == "Log.entryAdded":
+                        e = m["params"]["entry"]
+                        if e.get("level") in ("error", "warning") or e.get("source") == "rendering":
+                            print("log:", e.get("source"), e.get("text", "")[:300], e.get("url", ""))
                     if m.get("method") == "Runtime.exceptionThrown":
                         print("exception:", m["params"]["exceptionDetails"].get("exception", {}).get("description"))
                     if m.get("id") == n:
@@ -78,8 +92,9 @@ async def main(headed: bool, seconds: float) -> int:
                 return r["result"]["result"].get("value")
 
             await call("Runtime.enable")
+            await call("Log.enable")
             await call("Page.enable")
-            await call("Page.navigate", url=PAGE)
+            await call("Page.navigate", url=globals()["PAGE"])
             for _ in range(60):
                 await asyncio.sleep(1)
                 if await js("!!window.__lam"):
@@ -113,6 +128,21 @@ async def main(headed: bool, seconds: float) -> int:
                 q = SCREENS / f"pose_{name}.png"
                 q.write_bytes(base64.b64decode(shot["result"]["data"]))
             print("poses:", [n for n, _, _ in POSES])
+            # the release's own expression data (LAM_WebRender asset/test_expression_1s.json), frames as its demo plays
+            demo = json.loads((Path.home() / "affect-models" / "runtime" / "face" / "webrender" / "asset" /
+                               "test_expression_1s.json").read_text())
+            ji = demo["names"].index("jawOpen")
+            order = sorted(range(len(demo["frames"])), key=lambda k: demo["frames"][k]["weights"][ji])
+            for tag, k in (("demo_jaw_median", order[len(order) // 2]), ("demo_jaw_max", order[-1])):
+                w = dict(zip(demo["names"], demo["frames"][k]["weights"]))
+                await js("window.__paintPaused = true; (async () => { const a = await (await fetch('/arkit.json')).json();"
+                         f" const set = {json.dumps(w)}; const bs = a.map((n) => set[n] || 0);"
+                         " window.__lam.update(bs, [0, 0, 0]); return 1; })()")
+                await asyncio.sleep(0.5)
+                shot = await call("Page.captureScreenshot", format="png",
+                                  clip={"x": box[0], "y": box[1], "width": box[2], "height": box[3], "scale": 1})
+                (SCREENS / f"pose_{tag}.png").write_bytes(base64.b64decode(shot["result"]["data"]))
+                print(tag, "jawOpen", round(w["jawOpen"], 3))
             print("debug:", await js("JSON.stringify(window.__lam.debug())"))
             rb = await js("window.__readback(" + json.dumps(READBACK) + ", [0.25, 0.5, 0.75, 1.0], "
                           + json.dumps(HEADS) + ").then((r) => JSON.stringify(r))")
@@ -133,5 +163,10 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--headed", action="store_true")
     a.add_argument("--seconds", type=float, default=10.0)
+    a.add_argument("--query", default="", help="page query string, e.g. nohead&noframe (diagnosis)")
+    a.add_argument("--chrome-log", action="store_true")
     x = a.parse_args()
+    CHROME_LOG = x.chrome_log
+    if x.query:
+        PAGE = PAGE + "?" + x.query
     raise SystemExit(asyncio.run(main(x.headed, x.seconds)))

@@ -29,6 +29,8 @@ function frame(renderer) {
   if (v.controls) { v.controls.target.set(p.x, p.y + 0.02, p.z); v.controls.enabled = false; }
 }
 
+const DEBUG = new URLSearchParams(location.search);   // ?nohead, ?noframe: diagnosis only (D164)
+
 export async function startLamFace(container, arkit) {
   let weights = {};
   let head = [0, 0, 0];
@@ -74,20 +76,25 @@ export async function startLamFace(container, arkit) {
   const renderer = await GaussianSplatRenderer.getInstance(container, "/vendor/avatar.zip", {
     getExpressionData: () => {
       try {
-        if (R && (!bones || !bones.length)) setBones(R);
-        applyHead();
+        if (!DEBUG.has("nohead")) {
+          if (R && (!bones || !bones.length)) setBones(R);
+          applyHead();
+        }
       } catch (e) { lastError = String(e); }
       curRecv = latestRecv;
       const t = performance.now();
       frameTimes.push(t);
       if (frameTimes.length > 240) frameTimes.shift();
-      return weights;
+      // a fresh object every frame: the renderer applies its per-avatar motion config (value * scale + offset) in
+      // place on what this returns, so returning the same object would compound the scaling frame after frame
+      return Object.assign({}, weights);
     },
+    ...(DEBUG.has("idle") ? { getChatState: () => "Idle" } : {}),     // diagnosis only: the release's canned clip
     backgroundColor: "0x1a1714",
     alpha: 1,
   });
   R = renderer;
-  frame(renderer);
+  if (!DEBUG.has("noframe")) frame(renderer);
   const gl = GaussianSplatRenderer._canvas;
   const copy = document.createElement("canvas");
   copy.width = gl.width; copy.height = gl.height;
@@ -95,7 +102,7 @@ export async function startLamFace(container, arkit) {
   const copyMs = [];
   const v = renderer.viewer;
   const draw = v.render.bind(v);
-  v.render = (...args) => {
+  if (!DEBUG.has("nocopy")) v.render = (...args) => {
     const out = draw(...args);
     const t0 = performance.now();
     g2.drawImage(gl, 0, 0, copy.width, copy.height);
