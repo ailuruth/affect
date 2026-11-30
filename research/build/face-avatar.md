@@ -353,3 +353,30 @@ The contact sheet is assets/face-reference/clean_views_sheet.png.
 4. Write offset.ply and vertex_order.json to match.
 
 This keeps the renderer, the ARKit drive and the live measurements. It needs UIKA's UV-to-surface mapping, which UVFlameHead holds; that is the next step. The fallback is CAP4D.
+
+## The references screened by identity, and selected (2026-11-30T18:37:20Z)
+
+**Method:** tools/face/arcface_screen.py. InsightFace buffalo_l as released (RetinaFace detection and alignment, ArcFace R50 on WebFace600K; models for non-commercial research, acceptable here, Q49 a). Cosine similarity to views/front_neutral; the detector's yaw estimate is reported beside it. **All 29 images** (23 views and REF's 6 cleaned views) have a face.
+
+| Group | ArcFace cosine to front_neutral |
+|---|---|
+| REF front (cleaned) | **0.844** (the new views and REF are one identity) |
+| frontal expressions (ah, bigsmile, ee, frown, laugh, oo, sad, smile, surprise), up15, down15 | 0.549–0.723 |
+| about −26° to −46° (left15/30/45/60, left30_smile, REF three-quarters and look-back) | 0.505–0.654 |
+| about +38° to +51° (right15/30/45/60) | 0.437–0.587 |
+| about +74° profiles (left90, right90, REF profiles) | 0.333–0.398 |
+
+**Identity outliers:** none. The statistical rule (below median − 3 MAD, 0.393) flags only 74° profiles. Their lower cosine is the drop ArcFace shows for any face in profile, so they are kept, one per side.
+
+**Measured yaw against the names:**
+- left90 and right90 are both +73.7°, the same side; both REF profiles are +74° and +76° as well.
+- right15, right30 and right45 measure 38°, 42° and 43°.
+- left15 is −32°.
+- No view shows her other side beyond −46° (left60).
+
+**Selection** (assets/face-reference/selection.json and selected/, never in git): **25 images**, from −46° to +76° plus 9 frontal expressions. Dropped:
+- left90 (same side as right90);
+- right15 and right45 (near-duplicates of right30, which scores higher);
+- REF's profile_left (a duplicate of profile_right).
+
+Nothing is mirrored, so no fabricated view of her other side is added.
