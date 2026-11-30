@@ -79,3 +79,5 @@ D134's Λ target subtracts the 5 s before an utterance began. Segments average a
   - **speaking share:** 0.16 / 0.44 / 0.66 naturalistic; 0.29 / 0.52 / 0.71 improvised;
   - **median turn length:** 1 / 3 / 14 words naturalistic; 1 / 2 / 6.5 improvised;
   - **VAD adds 3–4 points** of speaking share over words alone. That is the untranscribed vocalisation which amendment WT missed.
+- **F15 fails on splits_v3 (D163).** The gate g's trouble-to-ordinary ratio is 0.93 [0.90, 0.98] (criterion < 0.5). Its correlation with listeners' return ratio is 0.035 (criterion ≥ 0.2). The engine runs g's context-free constant.
+- **D164.** The Mac's first priority is now the agent's 3D face. The held-out programme pauses "until the core mechanism from research/mechanism/ is chosen". **The mechanism choice is now on the critical path.**
