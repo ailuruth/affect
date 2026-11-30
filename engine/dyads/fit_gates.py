@@ -70,7 +70,7 @@ def own_heard(segs) -> list:
 
 def run_direction(L: Learned, his, her, rng) -> tuple:
     """his, her: dicts with U [T, 33], hi (calibrated LP, CR, JO at 30 Hz), raw_smile (raw (LP + CR)/2), segs.
-    -> (g rows [(x_g, size, ret, laugh)], g_o rows [(x_go, target)])."""
+    -> (g rows [(x_g, size, ret, laugh, onset time s)], g_o rows [(x_go, target)])."""
     T = min(len(his["U"]), len(her["U"]))
     U, Uo = his["U"][:T], her["U"][:T]
     b_id = np.concatenate([U.mean(0), np.zeros(3)])
@@ -120,7 +120,7 @@ def run_direction(L: Learned, his, her, rng) -> tuple:
                 size = float(e_his[n:n + int(SIZE_S * FS)].max())
                 b = run.body
                 x = np.asarray(g_vector(run.gi, b.Dp_word, b.lam_delivered, b.lam_own, b.q_trace), float)
-                g_rows.append((x, size, float(e_her[i0:i1].max()), bool(ons[n][1])))
+                g_rows.append((x, size, float(e_her[i0:i1].max()), bool(ons[n][1]), float(ons[n][0])))
     return g_rows, go_rows
 
 
@@ -153,7 +153,7 @@ def collect(L: Learned, paths, n_directions: int, seed: int = 0) -> dict:
         GO += [(*r, her["who"]) for r in go_rows]
     return {"Xg": np.array([r[0] for r in G]), "size": np.array([r[1] for r in G]),
             "ret": np.array([r[2] for r in G]), "laugh": np.array([r[3] for r in G]),
-            "who_g": np.array([r[4] for r in G]), "Xgo": np.array([r[0] for r in GO]),
+            "who_g": np.array([r[5] for r in G]), "Xgo": np.array([r[0] for r in GO]),
             "ygo": np.array([r[1] for r in GO]), "who_go": np.array([r[2] for r in GO]), "directions": len(pick),
             "directions_available": len(dirs)}
 

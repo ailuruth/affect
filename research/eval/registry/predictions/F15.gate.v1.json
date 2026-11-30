@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "F15.gate.v1",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "F15.gate.v1",
+  "statement": "On held-out (test) people, the fitted echo gate g predicts at E-trouble laughs (his laugh within 3 s after an utterance she answered with a wince) less than 0.5 of what it predicts at his ordinary laughs, and its Spearman rank correlation with the listeners' return ratio over all his smile and laugh onsets is at least 0.2.",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "trouble_to_ordinary",
+     "value": 0.5
+    },
+    {
+     "op": "ge",
+     "readout": "spearman",
+     "value": 0.2
+    }
+   ]
+  },
+  "harness": "held_out",
+  "falsifier": "F15",
+  "source": "spec \u00a75.1 F15 (held-out part); r7 \u00a76.7",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T11:12:53.995817+00:00",
+ "content_sha256": "f93dae1451a05da4ad3e29ec49de9ba61e351c36c133c93ee54d017dc6423367",
+ "sha256": "21fb9227b186edfb6fa0f386e3729993cc246a4b56b296099005e777f8a82009"
+}

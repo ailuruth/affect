@@ -25,7 +25,8 @@ def test_run_direction_finds_the_onset_and_her_return():
     his, her = _person(T, smile_at=8.0), _person(T, smile_at=8.6, amp=0.4)
     g, go = F.run_direction(Learned(), his, her, np.random.default_rng(0))
     assert len(g) == 1
-    x, size, ret, laugh = g[0]
+    x, size, ret, laugh, t_on = g[0]
+    assert abs(t_on - 8.0) < 0.1
     assert x.shape == (18,) and abs(size - F.e_plus(his["hi"])[240:270].max()) < 1e-12
     assert ret > 0.2 and not laugh                              # she smiles 0.6 s later; no jaw: a smile, not a laugh
     assert len(go) > 5 and go[0][0].shape == (5,) and all(0.0 <= y <= 1.0 for _, y in go)

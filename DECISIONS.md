@@ -1189,3 +1189,17 @@ To change: --directions; GO_EVERY, RETURN_WIN, SIZE_S in engine/dyads/fit_gates.
 - **Not here:** the spec's fallback for g if F15 fails (refit on V00 improvised alone, then only passing inputs). F15 needs a sealed held-out prediction first.
 
 To change: --directions in tools/m3_pipeline.py; the fit's ridge and knot rule in engine/dyads/fit_gates.py.
+
+## D152. F15's held-out part, sealed blind (recorded 2026-11-30T11:13:25Z)
+- **New `eval/f15_gate.py`** runs F15's held-out part (spec §5.1; r7 §6.7) on the test people. g is evaluated at each of his smile and laugh onsets, from the engine's own gate inputs on the recording, with every splits_v3 fit installed and the fitted gate applied.
+  - **E-trouble laughs:** the battery's E-misfortune laughs, i.e. his laugh within 3 s after an utterance of his that she answered with a wince (her masked V ≥ 0.4 over 0.5–5 s).
+  - **Readouts**, each with a 95 % listener-bootstrap interval:
+    - mean g at E-trouble laughs ÷ mean g at ordinary laughs;
+    - Spearman(g, the listeners' return ratio) over all onsets.
+- **Sealed prediction `F15.gate.v1`:** ratio < 0.5 and Spearman ≥ 0.2, the spec's criterion on point estimates.
+  - Registered at 2026-11-30T11:12:54Z, before any F15 readout had ever been computed: blind.
+  - On test, E-trouble laughs will be few (about 2 % of utterances are troubles), so the ratio's interval will be wide. That is reported with it.
+- **Pipeline:** F15 runs after F22. The gate runner's rows now carry each onset's time, which F15 needs to tell trouble laughs from ordinary ones. The pipeline was restarted to pick this up; it is still waiting on the transfer (10,310 of 10,592).
+- **If F15 fails:** the spec's fallback (refit g on V00 improvised alone, then keep only passing inputs) is not built yet.
+
+To change: a revised prediction is a new test id (F15.gate.v2).

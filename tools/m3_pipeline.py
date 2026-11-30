@@ -3,7 +3,7 @@ held-out tests (D143). Each step is its own process (`uv run --no-sync python -m
 pipeline stops at the first step that fails, and every step's output goes to one log.
 
 Order: text (projection, words model) -> Λ -> population reader -> q̂ -> L_d -> turn model -> θ_end -> gates (collect, fit) -> signs -> data check -> F16 and F24
-round 2 (registered just before their runs; a replication, not blind) -> F22 (sealed blind, D141).
+round 2 (registered just before their runs; a replication, not blind) -> F22 (sealed blind, D141) -> F15 (sealed blind, D152).
     uv run python -m tools.m3_pipeline [--wait-pid PID] [--log FILE]
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ STEPS = (
     ["engine.dyads.fit_gates", "fit"], ["engine.dyads.fit_signs"], ["eval.m3_data_check"],
     ["eval.f16_lambda", "register", "--round", "2"], ["eval.f16_lambda", "run", "--round", "2"],
     ["eval.f24_qhat", "register", "--round", "2"], ["eval.f24_qhat", "run", "--round", "2"],
-    ["eval.f22_recorded", "run"],
+    ["eval.f22_recorded", "run"], ["eval.f15_gate", "run"],
 )
 
 
