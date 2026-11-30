@@ -1322,3 +1322,15 @@ To change: the frame format (both ends); the hook sites in the patch.
 - **The pipeline resumed** at F16 with `--from`. F24 round 2, F22 and F15 follow.
 
 To change: the .DS_Store exclusion in engine/boundary/embed.py and engine/boundary/asr/utterance.py.
+
+## D160. F24 round 2 passes, so q̂ is enabled again; F22's first run crashed before any readout (recorded 2026-11-30T13:23:49Z)
+- **F24 round 2 (`F24.qhat.calibration.v2`, a replication on splits_v3 with the refitted q̂): passed.**
+  - 1 of 10 reliability bins outside its interval (at most 1 allowed). Expected calibration error 0.0028, below the train base-rate constant's 0.0041.
+  - 34,900 test utterances; laugh rate 1.34 % against train's 1.52 %.
+  - The engine uses each part's most recent F24 round (D143), so the refitted q̂ is **enabled**. Round 1's verdict was on the splits_v2 fit.
+- **F22's first run crashed before computing anything.** `eval/drive.run` deep-copies the learned parts, and the new `MiniLMEncoder` holds a module reference, which cannot be copied.
+  - Its sealed start record (13:14:10Z) exists, but no readout was computed or seen. The rerun (13:22:29Z) is the only scored run, so F22 stays blind.
+- **Fix:** `MiniLMEncoder` and the words-model `Surprisal` are frozen and read-only, so copies of the learned parts now share them (`__deepcopy__` returns the object). That also avoids copying the sentence model and 2.6 M trigrams per run. Tested.
+- The install test that asserted q̂ disabled now asserts what the latest round decides.
+
+To change: the latest-round rule in engine/learn/fitted.py (`f24_failed`).

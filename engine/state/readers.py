@@ -63,6 +63,11 @@ class MiniLMEncoder:
         self.model = model if model is not None else EMB.load()
         self._cache = {}
 
+    def __deepcopy__(self, memo):
+        """Frozen and read-only (its cache only memoises): a copy of the learned parts shares it (eval/drive.py
+        copies the learned parts for every run; the encoder holds the model and the embed module)."""
+        return self
+
     def prime(self, texts) -> None:
         """Embed many texts in one batch into the cache (the same vectors encode() would give, a batch at a time)."""
         new = sorted({t.strip() for t in texts if t.strip()} - set(self._cache))
@@ -176,6 +181,10 @@ class Surprisal:
     def __init__(self, model=None):
         self.model = model
         self.trained = model is not None
+
+    def __deepcopy__(self, memo):
+        """The frozen population words model is shared by copies (2.6 M trigrams; never written)."""
+        return self
 
     def __call__(self, e, text: str = ""):
         if self.model is None or not str(text).strip():

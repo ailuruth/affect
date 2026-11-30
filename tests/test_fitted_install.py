@@ -75,8 +75,9 @@ def test_a_failed_f24_installs_qhat_disabled(tmp_path, monkeypatch):
     assert L.qhat.disabled and float(L.qhat(np.ones(5))) == 0.0
 
 
-def test_the_committed_registry_disables_qhat():
-    assert F.f24_failed() == {"qhat"}
+def test_the_committed_registry_decides_qhat_by_its_latest_f24_round():
+    # round 1 (splits_v2) fired; round 2 (splits_v3, the refitted q̂) passed on 2026-11-30: q̂ is enabled again
+    assert F.f24_failed() == set()
 
 
 def test_a_fit_on_another_split_is_refused(tmp_path, monkeypatch):
@@ -105,3 +106,13 @@ def test_gate_readers_are_pi_tilde0_on_their_channels(tmp_path):
     x = np.random.default_rng(0).random(len(READ_IDX))
     assert np.allclose(L.gate_reader_his(x), np.clip(x @ pi_tilde0(READ_IDX), 0.0, 1.0))     # the reader clips, as read_vat
     assert L.gate_reader_own.W.shape == (len(OWN_READ_IDX), 3) and L.gate_reader_his is not L.reader_his
+
+
+def test_installed_parts_survive_the_battery_copy(tmp_path, monkeypatch):
+    import copy
+    _write(tmp_path)
+    monkeypatch.setattr(EMB, "PROJECTION", tmp_path / "embed_projection_64.npz")
+    L = Learned()
+    F.install(L, tmp_path, encoder_model=FakeST(), log=tmp_path / "none.jsonl")
+    L2 = copy.deepcopy(L)                                    # eval/drive.py copies the learned parts per run
+    assert L2.enc is L.enc and L2.surprisal is L.surprisal and L2.lam is not L.lam
