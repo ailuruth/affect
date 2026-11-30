@@ -11,10 +11,9 @@ UIKA's release (install/prepare_assets.md) downloads its own weights, but not th
    - **Option B:** set `FLAME_USERNAME` and `FLAME_PWD` in the shell before running the job, and its fetch step downloads them.
 
    This is the only place the credentials are used. They are never written to a file or log.
-2. **DINOv3 ViT-B/16 and ViT-L/16, Meta's original checkpoints.** *(Corrected: the Hugging Face copies are a converted format that UIKA's code does not load.)*
-   - Request access with Meta's form at ai.meta.com/resources/models-and-libraries/dinov3-downloads/. Meta emails a list of download links.
-   - Download the two files `dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth` and `dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth` into `UIKA/model_zoo/feature_extractor/` on the GPU machine.
-   - Or set `DINOV3_VITB16_URL` and `DINOV3_VITL16_URL` to the two links from the email before running the job, and its fetch step downloads them.
+2. ~~DINOv3~~ **Not needed for inference** *(operator correction, 2026-12-01)*. UIKA's install/prepare_assets.md lists DINOv3 only for `--training` and `--fuvt-training`, and `infer.uika` builds the model with `skip_pretrained_weights=True`. My two earlier DINOv3 instructions here were wrong.
+
+**Status:** the operator is already running UIKA on a RunPod A40 (Ampere) with FLAME in place; its outputs come to the Mac for conversion.
 
 ## Q49. The face with CAP4D: four points before the GPU job is packaged (2026-11-30T18:14:41Z)
 
