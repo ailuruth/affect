@@ -19,6 +19,21 @@ I am not building the face from these two pictures, for three reasons:
 - **A licensed adult reference:** a stock or commissioned photo or image of an adult, with rights that allow this use. I build from that.
 - **No custom look yet:** the agent keeps a LAM example face, or the grey placeholder, until you choose.
 
+
+**Update (2026-11-30T16:46:13Z): the two new images, and "ignore the age rule".**
+- **1.jpeg** shows the same character again: a student in Hogwarts uniform.
+- **2.jpg** is a branded "MVERSE Exclusive" thumbnail titled "There's more to Draco", naming "Elara Veycroft":
+  - its centre panel is the schoolgirl version of the character, in a sexualised pose;
+  - its two side panels show an adult woman presented as a specific, named person.
+
+**I am not building the face from these either.**
+- **The age requirement.** brief.md has no age rule; the adult requirement is from your decision of today (D164). I keep it as my own limit regardless. I will not make a photoreal, animated face of a character shown as a school student.
+- **The adult panels** show a named person from someone else's channel, real or that channel's persona. Making the agent's face her likeness would copy a specific person's face.
+
+**What works:** an **original** image of a woman who is clearly adult and is not any character or named person, with the look you want. Any image generator can make one from a prompt like this:
+> Photoreal portrait of an original adult woman in her late twenties, not based on any existing character or real person; long straight platinum-blonde hair, light grey-blue eyes, small gold hoop earrings, calm expression, plain dark sweater, soft warm low-key lighting, dark background, head and shoulders, facing the camera at a slight three-quarter angle, sharp focus.
+
+Save it in assets/face-reference/ (never committed), and I build from it the same day.
 ## Report 26: learned parts on the corrected split, the first safety test failed, and a timing model in place of MiniCPM-o (2026-11-30T16:26:04Z)
 
 **Done:**
