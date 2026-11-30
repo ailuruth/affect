@@ -42,6 +42,14 @@ Binding sources: brief.md (Principles 1–10, Long-term goal); research/question
 
 Every dropped candidate broke this somewhere. Any new core must have it explicitly.
 
+
+**K4b. Conditioning is allowed; optimising and learning are not** (a clarification of K4, written 2026-11-30 from Report 2, L5, L18 and L23). The agent's choices (drafts, initiative, displays) may be **conditioned on** his face as an input: it may comfort him because he looks sad. They must not be **scored by** anything that predicts how his face, his engagement or his time will change after the choice (Report 2 withdrew that). Nothing his face writes may be a learning target. Where then does a face-conditioned policy come from?
+- (i) **Innate reflexes**, under the ceilings.
+- (ii) **Imitation of recorded people's choices** given the speaker's face (Q26 source 2): how recorded listeners acted when the speaker looked like this. Here his face is an input to a population prior, never a teacher of this agent.
+- (iii) **Claude**, which reads only the transcript.
+
+So the agent's own learning by living shapes what is conditioned on *his words and its own body*. What it does in response to *his face* is fixed by reflexes and the population prior. That is the structural answer the constraints give to "how can it care without being trained by his face". Whether that is enough is open problem 2.
+
 **K5. Tempo (T1; L6, L17).**
 - No quantity computed from T may count events or integrate rates.
 - Refresh, re-entry and "lasts while the topic returns" must take max-of-decaying-latch forms, or be counted as tempo routes.
