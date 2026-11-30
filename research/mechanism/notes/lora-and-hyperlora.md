@@ -2,7 +2,7 @@
 
 - Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L. & Chen, W. "LoRA: Low-Rank Adaptation of Large Language Models." ICLR 2022. arXiv:2106.09685. https://arxiv.org/abs/2106.09685
 - Charakorn, R., Cetin, E., Tang, Y. & Lange, R. T. "Text-to-LoRA: Instant Transformer Adaption." ICML 2025. arXiv:2506.06105. https://arxiv.org/abs/2506.06105 (the hypernetwork-generated LoRA paper chosen here)
-- Li, M., Wang, Z. et al. "HyperLoRA: Parameter-Efficient Adaptive Generation for Portrait Synthesis." CVPR 2025. arXiv:2503.16944. https://arxiv.org/abs/2503.16944 (second example: the generated LoRA is a coefficient-weighted sum of a learned LoRA basis; author list abbreviated, check the abs page)
+- Li, M., Chen, J., Feng, W., Li, B., Dai, F., Zhao, S. & He, Q. "HyperLoRA: Parameter-Efficient Adaptive Generation for Portrait Synthesis." CVPR 2025. arXiv:2503.16944. https://arxiv.org/abs/2503.16944 (second example: the generated LoRA is a coefficient-weighted sum of a learned LoRA basis)
 
 **What I read (2026-11-30):** arXiv HTML as extracted text. LoRA: §4.1–4.2 (method, init, scaling, inference merging), §4 practical benefits and limitations, §7 (subspace analysis, amplification factor), App. B (adapter latency). Text-to-LoRA: §2–3 (LoRA and hypernetwork preliminaries, eqs. for ΔW = h_θ(φ), the L/M/S output heads, reconstruction vs SFT training), §4 setup, §5.1 results summaries, related work (Hyperdecoders, HyperTuning, HINT), §7 discussion and limitations. HyperLoRA: §3.1–3.3 (linear LoRA space, ID/Base decomposition, perceiver resampler), training settings, ablations, limitations. Hyperdecoders (Ivison & Peters 2022), HyperTuning (Phang et al. 2023) and HINT are known to me only through T2L's related-work paragraph.
 
