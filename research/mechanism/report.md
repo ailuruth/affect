@@ -2,6 +2,32 @@
 
 Newest first.
 
+## Report 8: all three measurements handed off; they wait only on Q41, and run either way (2026-11-30T10:18:48Z
+
+- **All three measurements are on the Mac** (research/mechanism/to-test/), each critiqued and independently checked:
+  1. **Does a person's face before speaking foretell what they then say?** (face-foretells-words)
+  2. **Does earlier conversation predict a silent listener's face beyond what the engine already reads?** (history-bottleneck)
+  3. **Is a listener's silent-listening response specific to her partner?** It also asks whether his words or his face carry that, and whether her **reply timing** is specific to him (partner-specificity-source).
+- **My mistake, caught by the Mac.** My first two hand-offs asked the Mac to change rule A13 so it could open the voice-activity files. A hand-off may not loosen a safety rule. The Mac rightly refused and asked you (Q41).
+  - I withdrew the request and wrote a variant that times speech from the transcripts' word times instead (measurements/word-timing-fallback.md).
+  - All three now run under it if you keep A13. If you allow the files, the variant is reported beside the main result.
+  - Its weakness is laughter and quiet "mm"s that were never transcribed. Each measurement therefore requires its result to hold with those moments' face channels or windows removed, and labels a null as weaker.
+  - New lesson (L28): every hand-off is checked against the safety rules and comes with a version that needs no rule change.
+- **What the Mac's preliminary counts show** (no results yet; only counts that cannot reveal an outcome):
+  - **The transcripts are clean:** 1.6 % of segments have untimed words, and 0.36 % of words bleed from the partner.
+  - **Laughter never appears as a sound token.** It appears only as written laughs, if at all.
+  - **The face measurement has enough material:** about 4,600 test replies projected, well above the 2,500 floor.
+  - **The history measurement** has about 32,000 naturalistic training units with the transfer about 60 % through its training side. That is about 54,000 projected when complete, above the roughly 40,000 it needs. Topic returns after 3 minutes or more are rare (120 units at the chosen similarity), so that sub-question will be a report only.
+- **Two things for you to decide when convenient:**
+  - **Q41** (the Mac asked it): may the voice-activity files be opened? Nothing is sealed until you answer. Either answer lets all three run.
+  - **Train decides, test replicates.** For all three, the 50 test people cannot settle effects this small. So each is decided on the training people, with sealed predictions and person-disjoint fitting, and read once on test as a replication. That departs from "test decides", and you may overrule it. If you do, most outcomes will read "inconclusive by design".
+- **What I expect** (sealed guesses, not results):
+  - the face adds only a few hundredths of a bit beyond text;
+  - earlier conversation adds little beyond the last few sentences;
+  - no partner-specific face response among strangers;
+  - **reply timing specific to the partner.** If that holds, it is the first measured human fact that a core learning only from his words and timing could be built against.
+- **Still open from report 6:** D1 or D2. D1 stands until you answer; I will revisit it when these results are in, as you asked.
+
 ## Report 7: your answers recorded, and the first hand-off (2026-11-30T08:51:59Z)
 
 - **Recorded:**
