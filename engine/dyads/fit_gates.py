@@ -11,8 +11,16 @@ Per direction (him speaking, her listening), at the frame clock:
 - every 4th tick (2 s): the g_o vector and its target, her raw (LP + CR)/2 over the next 3 s over her median raw
   (LP + CR)/2 in the interaction, clipped to [0, 1] (spec §3.2).
 The cone, ledger, appraisal outputs and free display are not run: the gates' inputs do not read them. Samples are
-written under ~/affect-models (per-onset rows are data: never committed). Run on the split's train side:
+written under ~/affect-models (per-onset rows are data: never committed).
+
+The fit (`fit`): the monotone additive form of engine/routes/gates.py with the exp link, per gate: knots at each
+input's train quantiles over the innate knot range; directions from an unconstrained fit on half the train listeners,
+then fixed; bounded least squares of exp(z) to the target (every coefficient of an input on its direction's side).
+g's target is her return / his onset size, and m_ref = the 90th percentile of that ratio over laugh onsets (spec
+§3.2), so g = clip(exp(z) / m_ref, 0, 1); g_o's target is already in [0, 1] (m_ref 1). A sanity score on 10 % of
+listeners held aside (MSE against the constant). Run on the split's train side:
     uv run python -m engine.dyads.fit_gates collect [--directions N]
+    uv run python -m engine.dyads.fit_gates fit
 """
 from __future__ import annotations
 
@@ -38,6 +46,7 @@ from engine.state.body import Session, SlowInputs
 from engine.state.types import Utterance, heard_at_playback
 
 SAMPLES = EMB.MODELS_DIR / "fitted" / "gate_samples.npz"
+OUT = EMB.MODELS_DIR / "fitted" / "gates.npz"
 FS, SLOW_DT = REC.FS, 0.5
 RETURN_WIN, SIZE_S, GO_S, GO_EVERY = (0.3, 1.5), 1.0, 3.0, 4
 
@@ -149,14 +158,83 @@ def collect(L: Learned, paths, n_directions: int, seed: int = 0) -> dict:
             "directions_available": len(dirs)}
 
 
+def fit_exp(X, y, knots, bounds=None, ridge: float = 1e-4) -> np.ndarray:
+    """[b0, beta...] minimising mean (exp(b0 + phi(X) beta) - y)^2 + ridge |beta|^2 (L-BFGS-B, optional bounds)."""
+    from scipy.optimize import minimize
+
+    from engine.routes.gates import basis
+    Phi = basis(X, knots).reshape(len(X), -1)
+    n = len(y)
+
+    def f(w):
+        z = np.clip(w[0] + Phi @ w[1:], -30, 30)
+        r = np.exp(z) - y
+        return float(np.mean(r ** 2) + ridge * w[1:] @ w[1:]), np.concatenate(
+            [[np.mean(2 * r * np.exp(z))], Phi.T @ (2 * r * np.exp(z)) / n + 2 * ridge * w[1:]])
+    w0 = np.zeros(Phi.shape[1] + 1)
+    w0[0] = np.log(max(float(np.mean(y)), 1e-6))
+    return minimize(f, w0, jac=True, method="L-BFGS-B", bounds=bounds, options={"maxiter": 3000}).x
+
+
+def fit_gate(X, y, who, seed: int = 0) -> dict:
+    """Knots, directions from half the listeners, the bounded fit on the rest of the train listeners (90 %), a held-
+    aside score, then the bounded fit on all."""
+    from engine.config.innate import ENTRIES
+    from engine.routes.gates import basis
+    nb = ENTRIES["gate_basis"].value["count"]
+    kr = ENTRIES["gate_basis"].value["knot_range"]
+    q = np.linspace(kr[0], kr[1], nb - 1)
+    knots = np.stack([np.quantile(X[:, i], q) for i in range(X.shape[1])])
+    people = np.unique(who)
+    rng = np.random.default_rng(seed)
+    held = np.isin(who, rng.choice(people, size=max(1, len(people) // 10), replace=False))
+    rest = people[~np.isin(people, who[held])]
+    half = np.isin(who, rng.choice(rest, size=max(1, len(rest) // 2), replace=False))
+    w = fit_exp(X[half], y[half], knots)
+    beta = w[1:].reshape(X.shape[1], nb)
+    lo, hi = np.quantile(X, 0.05, axis=0), np.quantile(X, 0.95, axis=0)
+    span = basis(hi[None], knots)[0] - basis(lo[None], knots)[0]
+    directions = np.sign((beta * span).sum(1))
+    bounds = [(None, None)] + [((0, None) if d > 0 else (None, 0) if d < 0 else (None, None))
+                               for d in directions for _ in range(nb)]
+    w = fit_exp(X[~held], y[~held], knots, bounds)
+    Phi = basis(X[held], knots).reshape(int(held.sum()), -1)
+    pred = np.exp(np.clip(w[0] + Phi @ w[1:], -30, 30))
+    score = {"held_mse": float(np.mean((pred - y[held]) ** 2)),
+             "held_mse_constant": float(np.mean((y[~held].mean() - y[held]) ** 2))}
+    w = fit_exp(X, y, knots, bounds)
+    return {"b0": w[0], "beta": w[1:].reshape(X.shape[1], nb), "knots": knots, "directions": directions, **score}
+
+
+def fit_all(s) -> dict:
+    ok = s["size"] > 0
+    ratio = s["ret"][ok] / s["size"][ok]
+    m_ref = float(np.percentile(ratio[s["laugh"][ok]], 90)) if s["laugh"][ok].any() else float(np.percentile(ratio, 90))
+    g = fit_gate(s["Xg"][ok], ratio, s["who_g"][ok])
+    go = fit_gate(s["Xgo"], s["ygo"], s["who_go"])
+    return {"g": g, "go": go, "m_ref": m_ref, "n_g": int(ok.sum()), "n_go": int(len(s["ygo"]))}
+
+
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    a.add_argument("action", choices=("collect",))
+    a.add_argument("action", choices=("collect", "fit"))
     a.add_argument("--directions", type=int, default=3000)
     a.add_argument("--trial", action="store_true", help="untrained parts, nothing written: timing and plumbing")
     args = a.parse_args(argv)
     from engine.learn.fitted import install
     t0 = time.time()
+    if args.action == "fit":
+        z = dict(np.load(SAMPLES, allow_pickle=False))
+        if str(z["split"]) != Ld.SPLITS.name:
+            raise SystemExit("the gate samples were not collected on the current split; collect again")
+        r = fit_all(z)
+        np.savez(OUT, m_ref=r["m_ref"], train_files=int(z["train_files"]), train_planned=FL.train_paths()[1],
+                 split=Ld.SPLITS.name, **{f"{k}_{f}": r[k][f] for k in ("g", "go")
+                                          for f in ("b0", "beta", "knots", "directions")})
+        print(json.dumps({"n_g": r["n_g"], "n_go": r["n_go"], "m_ref": round(r["m_ref"], 4),
+                          **{f"{k}_{m}": round(r[k][m], 5) for k in ("g", "go") for m in ("held_mse", "held_mse_constant")},
+                          "seconds": round(time.time() - t0)}))
+        return 0
     L = Learned()
     installed = [] if args.trial else install(L)
     paths, planned = FL.train_paths()

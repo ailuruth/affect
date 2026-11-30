@@ -34,3 +34,15 @@ def test_run_direction_finds_the_onset_and_her_return():
 def test_own_heard_turns():
     oh = F.own_heard([(1.0, 2.0, "is it late", [("Is", 1.3), ("it", 1.6), ("late?", 2.0)], "Is it late?")])
     assert oh[0][0] == 2.0 and oh[0][1].template == "question" and oh[0][1].words == ("is", "it", "late")
+
+
+def test_fit_gate_recovers_a_monotone_exp_relation():
+    rng = np.random.default_rng(0)
+    n = 4000
+    X = rng.random((n, 2))
+    y = np.exp(-1.0 + 1.5 * X[:, 0]) + 0.05 * rng.standard_normal(n)
+    who = np.repeat(np.arange(80), n // 80)
+    r = F.fit_gate(X, y, who)
+    assert r["directions"][0] == 1.0 and r["held_mse"] < 0.5 * r["held_mse_constant"]
+    d = r["directions"][:, None]
+    assert np.all((d == 0) | (r["beta"] * d >= -1e-12))

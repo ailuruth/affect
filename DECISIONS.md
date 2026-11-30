@@ -1174,3 +1174,18 @@ To change: the smile-onset rule; the subsample size.
 - **Planned run:** 3,000 directions (of about 20,500) once the splits_v3 fits exist, about 1–2 h. The gate fit itself (monotone additive, exp link, bounded least squares, m_ref) follows.
 
 To change: --directions; GO_EVERY, RETURN_WIN, SIZE_S in engine/dyads/fit_gates.py.
+
+## D151. The gate fit itself, and the gates in the M3 pipeline (recorded 2026-11-30T11:03:05Z)
+- **`engine/dyads/fit_gates.py fit`** fits g and g_o in the engine's monotone additive form with the exp link (spec §1.5.4, §3.2):
+  - knots at each input's train quantiles over the innate knot range;
+  - directions from an unconstrained fit on half the train listeners, then fixed;
+  - bounded least squares of exp(z) to the target, every coefficient of an input on its direction's side;
+  - a sanity score on 10 % of listeners held aside (MSE against the constant).
+- **Targets:**
+  - **g:** her return over his onset size (D149), with m_ref = the 90th percentile of that ratio over laugh onsets, as spec §3.2 states. So g = clip(exp(z) / m_ref, 0, 1).
+  - **g_o:** already in [0, 1] (m_ref 1).
+- `install` loads both: knots, coefficients, directions, b0 and m_ref, with shapes checked against the engine's.
+- **The M3 pipeline** now runs `fit_gates collect --directions 3000` and `fit_gates fit` after θ_end, so that collection runs with every splits_v3 fit installed. It was restarted to pick this up; it had only been waiting on the transfer.
+- **Not here:** the spec's fallback for g if F15 fails (refit on V00 improvised alone, then only passing inputs). F15 needs a sealed held-out prediction first.
+
+To change: --directions in tools/m3_pipeline.py; the fit's ridge and knot rule in engine/dyads/fit_gates.py.

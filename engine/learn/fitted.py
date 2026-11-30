@@ -104,6 +104,17 @@ def install(L, fitted: Path = FITTED, encoder_model=None, log: Path = REGISTRY_L
         L.ld.W = np.asarray(z["W"], float)
         L.ld.trained = True
         done.append("ld")
+    gp = Path(fitted) / "gates.npz"
+    if gp.is_file() and "readers" in done:
+        z = np.load(gp)
+        _complete(z, "gates")
+        for name, gm in (("g", L.gates.g), ("go", L.gates.g_o)):
+            assert z[f"{name}_beta"].shape == gm.beta.shape, f"{name} fit shape differs from the engine's"
+            gm.knots, gm.beta = np.asarray(z[f"{name}_knots"], float), np.asarray(z[f"{name}_beta"], float)
+            gm.b0, gm.directions = float(z[f"{name}_b0"]), np.asarray(z[f"{name}_directions"], float)
+            gm.m_ref = float(z["m_ref"]) if name == "g" else 1.0
+            gm.trained = True
+        done.append("gates")
     tm_p = Path(fitted) / "turns.npz"
     if tm_p.is_file():
         z = np.load(tm_p)
