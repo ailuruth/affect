@@ -144,3 +144,40 @@ The per-frame exact KL(p ‖ p⁰) is clipped by bisection against the per-turn 
 - **The data-type guard per event:** an event voiced with no transcript goes to the vocal synthesiser; one with words goes to Claude's text. A cluster's renderer is not used; each event's type is.
 - **Nearest-segment attachment** is replaced by attaching each of his F features to **every** token, weighted by a learned temporal kernel.
 - **The closed-loop check** sweeps the simulated speaker's accommodation gain up to the train-side per-person p90. Its standard, "no faster than the population pair", is stated as a choice.
+
+## 10. Version 2.1: the spot-check of version 2 (2026-12-01)
+
+The spot-check gave four items. With them applied it judges the addendum "sound for a build hand-off once M6 passes".
+
+**10.1. A single-step reference, anchored to the factual history (item 1, the main defect).**
+- **Why version 2's reference failed.** Its third pass swapped in the shadow's own onset history. After the shadow's onsets diverge, that reference reads his factual reaction beside a shadow agent he never heard (K3-fictional). So the chain rule's sum no longer bounded the turn's divergence.
+- **The reference now, per frame t.**
+  - p⁰_t = the onset categorical computed on the **factual** history h_t (the factual onsets, his factual words and timing), **with three changes only:**
+    - (i) his raw-prosody contribution removed: κ_R = 0, using η^{pop,T} on the STT-lag-matched word times;
+    - (ii) his token F features at neutral;
+    - (iii) the agent's own channel **re-rendered with the factual onsets but with the H-dependent own prosody** (the part of y_C and y_A that his face moves) **at his neutral**.
+  - **One own-channel representation in both passes.** Both p_t and p⁰_t read the agent's own channel as **voice-activity plus prosody targets** (F0, EN, RT, PAU), not TTS audio. The turn model's own-channel input is retrained on Seamless train in that same representation, built from the listener's VAD and voice numbers. So the format is the same in both passes and in training.
+- **What then holds.**
+  - KL(p_t ‖ p⁰_t) is single-step on the shared history.
+  - The chain-rule sum over the turn bounds the divergence between the factual onset sequence and the one that would follow if, at every step, his raw prosody, face features and face-driven own prosody were neutral (K3: per-step, composed).
+  - The per-turn budget ε_T then bounds his whole influence on onsets, in that per-step sense.
+- **Compute:** three passes, as before (raw; T-only; T-only with neutral own prosody), about 27 ms per 100-ms frame.
+
+**10.2. The accountant, declared as a safety-layer constant (item 2).**
+- **The rule.** The frame allowance is min(remaining budget, γ · remaining budget / R̂), with **γ = 2 declared** and swept over {1, 2, 4}.
+- **R̂, the expected remaining frames of the turn,** comes from the **partner-free** hazard p⁰'s implied turn-end distribution, so the allocation does not depend on his influence.
+- **A check at his turn ends,** reported: the share of the fast-timing KL (around his turn ends) that the cap removes, at each γ and ε_T.
+
+**10.3. The vocal codebook, typed by data type (item 3).** There are two vocal codebooks:
+- **V_w (worded events):** the renderer is Claude's text, i.e. a turn start with the main draft, or a short reply when K > 0;
+- **V_n (wordless events):** the renderer is the vocal synthesiser.
+
+Each fired code has exactly one renderer. There is no majority rule.
+
+**10.4. The remaining items (item 4).**
+- **The laugh's vocal branch.** A small conditional model, trained on Seamless train wordless vocal events (V_n), maps (V_n code, partner-free state, context) to the laugh synthesiser's own parameters. Its training targets are those parameters, fitted to each event's voice numbers by the synthesiser's own analysis step (the build core's laugh synthesiser, A9). This needs the D95 voice numbers of the listeners' wordless events.
+- **c_R's source:** the per-channel timing-copy ceilings are the per-expression ceilings of the corresponding voice-timing channels (RT, PAU) in the build core's TABLE. No new constant is added.
+- **Constants:** the stretch range is {0.8, 0.9, 1.1, 1.25} and the decoder's context is 2 s, both declared and swept ({1, 2, 4} s). The fillers and laughs the STT drops are stated as a further cost charged to the budget.
+- **K = 0** stays until the short-reply scorer has a defined training target; a uniform choice is not a learned capability.
+
+**Status.** Sound for a build hand-off once M6 passes Q3a and Q3b, per the spot-check's conditional verdict. Nothing is built before then.
