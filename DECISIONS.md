@@ -1058,3 +1058,19 @@ To change: WINDOW_S, epochs or the stopping rule in engine/dyads/fit_popreader.p
 - The other 14 capped channels need the operator's own M2 recordings (an Ask) and are not part of this test.
 
 To change: the joining of interactions in `person_session` (for example with a gap between them); the people rule in `eligible`.
+
+## D142. M3: L_d's fit, and the four rows it cannot fit from what this Mac holds (recorded 2026-11-30T08:33:40Z)
+- **New `engine/dyads/fit_ld.py`** fits the listener display L_d (spec §1.5.5, §3.2) by ridge, on exactly the features the engine computes live:
+  - **Features:** onehot of the 2-s bin since "his utterance ended" and since "session started", (x) (1, the population reader's V, A, T of his last utterance, Λ(his words)).
+  - **Target:** the listener's channel on his own scale minus his 20-s pre-utterance mean, in 2-s bins over 0–20 s.
+  - "Since his utterance" resets at his next utterance end, as live.
+  - **λ** is chosen on the val side from {0.1, 1, 10, 100, 1000}.
+  - **Memory:** normal equations are accumulated per conversation, so the up to ~5 M samples never sit in memory.
+- **Fitted rows:** BI, BO, LD, LP, CR (FAUValue) and HP, TILT (head pose).
+- **Held at 0, each a row the approved streams unlock but this Mac cannot fit:**
+  - **VG:** the released gaze encodings' axes are not documented, so which column is vertical is unknown, and I will not guess.
+  - **FR, EN:** voice features need the audio, which the transfer did not download (features only).
+  - **RT:** "from the listener's next-turn word timing" needs a definition (which turn, which rate, at which bins) before it can be a target.
+- **Runs after** the population reader is fitted on the complete splits_v3 train side. It refuses Λ or reader fits from another split or train side. Tests pass (2).
+
+To change: FITTED_ROWS, HELD_ZERO, LAMBDAS, PRE_S in engine/dyads/fit_ld.py.
