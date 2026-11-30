@@ -213,3 +213,22 @@ Narrowed as the novelty critique asked:
 - The fragment data source is open. Candidates:
   - dialogue datasets with an assistant's notes;
   - synthetic fragments made by Claude from Seamless transcripts. That needs the transcripts on the cloud, under the same amendment.
+
+## 8. Frame item F3, informed by the fast–slow reading (2026-11-30; notes/fast-slow-dialogue-agents.md)
+
+The form recommended for the Claude–layer division of labour. It is not claimed as new, and is to be critiqued with the next design round.
+
+- **Trigger: a learned delegate token in the layer, trained SALMONN-duo-style.**
+  - Its labels come from the layer's own failure on content: over several rollouts, does its unaided answer fall short of the answer with Claude's fragment?
+  - Training is RL with a per-call cost sized to the ~450 calls/day budget.
+  - It is a fine-tune of the layer, so it comes before every other fit (F9).
+  - The alternative, if the Mac cannot afford a second pass, is Jarvis's routing-only LoRA gate.
+- **What Claude receives:** text only.
+  - the ASR transcript of both people up to the moment of the call;
+  - the build core's memory snippets (≤ 3 verbatim, K9);
+  - **no private task text from the layer.** A task description written by the layer would be an uncounted text stream from a model that hears his raw voice (route R).
+- **What comes back:** text fragments, entering the layer as context at unit boundaries. The layer voices them in its own words, and covers the delay with a lead trained on Claude's measured latency distribution, which M6 or a timing run must measure.
+- **Typing.**
+  - The decision to call is a function of the layer's hidden state, which hears his raw voice (R) and receives route H's biases. So **the call itself is counted under route H's per-unit bound.** It is a control token like the others: its logit gets no partner-caused bias, and the KL of its distribution is included in the chain-rule sum (F3′).
+  - Claude never reads the engine's state (Principle 4).
+- **Open:** where the fragment-integration and delegation training data come from (F9). Claude-written fragments from Seamless transcripts would need the transcripts on the cloud, under the same amendment.

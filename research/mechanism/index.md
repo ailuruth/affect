@@ -243,3 +243,12 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
   - **Moshi emotion steering.** Label-derived vectors at three layers work only for sad, which overshoots. High-arousal emotions share a 61–64 % component that cannot be projected away. Word error rises 8–47 points, while random vectors of the same norm cost nothing. Speech gets 17–81 % longer.
   - **Chang et al.** A label-free listen–speak difference vector, pulsed for 3 frames at an interruption, improves answer correctness (0.22 → 0.34). Sustained steering hurts.
   - **The prediction for M5:** sustained additive steering will cost content. Short event-timed pulses may be cheap.
+
+**Fast–slow dialogue agents** (for frame F3, the Claude–layer division of labour; read 2026-11-30)
+- [Fast–slow dialogue agents](notes/fast-slow-dialogue-agents.md):
+  - **The six papers:** SALMONN-duo (a DELEGATE token trained from its own correctness, plus RL with a per-call cost), MoshiRAG, RelayS2S (a verifier that keeps the fast opening), Gander and Realtime-Venus (both on MiniCPM-o 4.5), and Jarvis (a routing-only LoRA gate trained by RL).
+  - **The slow side always sees text only.**
+  - **Delays** are hidden behind a lead from the fast model.
+  - **Gander's cost:** the fine-tune dropped WorldSense from 55.7 to 49.6.
+  - **Venus's front end** over-delegates.
+  - **Reader's synthesis:** a learned, cost-penalised delegate token (SALMONN-duo's form) fits "learned, not rules" and the ~450 calls/day budget, but needs a fine-tune first (F9). Whether Claude is called is itself state-dependent, so it must be kept out of route H or counted in its bound.
