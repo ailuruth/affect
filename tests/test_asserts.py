@@ -112,7 +112,7 @@ def test_a17_model_hash(tmp_path):
 
 def test_models_lock_lists_only_the_approved_models():
     """Filled at M1 by tools/week0/download_models.py (D110): every entry lies under one of the approved model folders
-    (the week-0 models, the Kokoro voice, and the operator's interaction layer, D155) and is a SHA-256 digest; nothing
+    (the week-0 models, the Kokoro voice, and the real-time timing model once one is locked, D161) and is a SHA-256 digest; nothing
     else may load (A17)."""
     import re
     from engine.config import innate

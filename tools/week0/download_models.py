@@ -34,9 +34,10 @@ MODELS = (
 )
 # The Kokoro voice samples for Q1 (M5; D114): the operator listens before choosing; not the engine's TTS choice.
 VOICE_SAMPLE_MODELS = (("kokoro_82m", "hub", "hexgrad/Kokoro-82M", 0.37),)
-# The full-duplex interaction layer the operator adopted on 2026-11-30 (D155): MiniCPM-o 4.5, 4-bit GGUF set for
-# llama.cpp-omni; downloaded and locked at D156.
-INTERACTION_MODELS = (("minicpm_o_4_5_gguf", "hub", "openbmb/MiniCPM-o-4_5-gguf", 8.9),)
+# The real-time timing model beside the conversation (operator decision of 2026-12-01, D161): none locked yet; the
+# published candidates (VAP first) are measured before one is chosen. MiniCPM-o 4.5 (D155-D156) was withdrawn by D161
+# and its files removed.
+INTERACTION_MODELS = ()
 # Hub repositories: the exact revision (the commit listed on 2026-11-29) and the files the runtimes load. Without the
 # file list, the MiniLM repository brings 0.98 GB of ONNX, OpenVINO, TensorFlow and Rust copies of a 91 MB model.
 HUB_FILES = {
@@ -46,9 +47,6 @@ HUB_FILES = {
     "mlx-community/whisper-small-mlx": ("45f3915923c7a79a5a5b5a7d909d39aeb0e5630e", ["config.json", "weights.npz"]),
     "hexgrad/Kokoro-82M": ("f3ff3571791e39611d31c381e3a41a3af07b4987",
                            ["config.json", "kokoro-v1_0.pth", "voices/a*.pt", "voices/b*.pt"]),
-    "openbmb/MiniCPM-o-4_5-gguf": ("47eeee5b877167846601d816a192f9a2ee62fc25",
-                                   ["MiniCPM-o-4_5-Q4_K_M.gguf", "audio/*.gguf", "vision/*.gguf", "tts/*.gguf",
-                                    "token2wav-gguf/*.gguf"]),
     "sentence-transformers/all-MiniLM-L6-v2": ("1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
                                                ["config.json", "config_sentence_transformers.json", "modules.json",
                                                 "sentence_bert_config.json", "1_Pooling/config.json", "model.safetensors",

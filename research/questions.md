@@ -2,7 +2,28 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Q44. How should MiniCPM-o's training adapters be built, given no published recipe for its listening and speaking? (2026-11-30T13:02:37Z; the rest of the package continues)
+## Operator decision, 2026-12-01: MiniCPM-o withdrawn (recorded 2026-11-30T15:38:50Z; built as D161)
+
+1. **Reason:** OpenBMB's own documentation says M1, M2 and M3 chips cannot run real-time duplex streaming (minimum M4 Pro, 36 GB). The operator will not run the interaction layer on a cloud GPU and will not replace this Mac. Everything that runs during a conversation runs on this M1 Pro with 16 GB.
+2. **D155's interaction-layer part is reversed.** All MiniCPM-o work stops: the measurement, the hidden-state plumbing, the reference-voice setup and the MiniCPM-o parts of the training package. The MiniCPM-o GGUF files and the llama.cpp-omni build are removed from disk. The reversal is a new decision; the old records stay as history.
+3. **Principle 7's clarification from D155 stays.** The operator may upload public data and his own recordings to a training cloud of his choosing. Any segment showing or voicing another person is removed before upload. Nothing leaves the Mac automatically.
+4. **Closed as moot,** since all of them assumed MiniCPM-o: Q42, Q43, Q44, D3, and the note on Principles 4 and 10.
+5. **The conversation structure stays:**
+   - Kyutai streaming STT;
+   - Claude for content and memory;
+   - Kokoro (af_bella) for the voice;
+   - the engine for the face and internal state.
+
+   Full-duplex behaviour (backchannels, turn-taking, interruptions, overlap) comes from a small learned timing model that runs in real time on this Mac beside that structure, not from hand-written rules. How the engine's internal state drives it is for research/mechanism/.
+6. **First, measure a published small turn-taking model on this Mac,** starting with VAP (Voice Activity Projection, Ekstedt and Skantze), as released. Report:
+   - its real-time factor and latency;
+   - its peak memory together with the engine (total at or under 12 GB);
+   - its scores on its published turn-taking evaluation, used exactly as published.
+
+   If a stronger published model of similar size exists, measure it the same way and report both.
+7. **The training package** stays only where it serves the timing model and the engine: Seamless data preparation and the other-person filter. The rest is dropped.
+
+## Q44. How should MiniCPM-o's training adapters be built, given no published recipe for its listening and speaking? (2026-11-30T13:02:37Z; the rest of the package continues) — **closed as moot (operator, 2026-12-01; D161: MiniCPM-o withdrawn)**
 
 For your point 6, I looked for MiniCPM-o's official fine-tuning scripts. OpenBMB's published recipe covers fine-tuning on pictures and text for its *earlier* models (MiniCPM-o 2.6, MiniCPM-V 4.0). Nothing is published for training MiniCPM-o 4.5's listening, speaking and turn-taking, which is what the adapters are meant to change. I will not write a script that looks right but guesses the model's internal training format.
 
@@ -10,21 +31,21 @@ For your point 6, I looked for MiniCPM-o's official fine-tuning scripts. OpenBMB
 - **Text-only adapters now:** small adapters on its language model, trained on the recorded conversations' transcripts with their timing, using the published recipe's structure. This teaches wording and pacing in text, but not the listening and speaking parts.
 - **Build our own speech-and-turn-taking training:** a research project in its own right, on raw public audio in your cloud. Large, slower, and to be designed in research/mechanism/ before anything is written.
 
-## Q43. Your own recordings for training MiniCPM-o: should raw ones be made? (2026-11-30T12:24:25Z; the rest of the training package does not wait on it)
+## Q43. Your own recordings for training MiniCPM-o: should raw ones be made? (2026-11-30T12:24:25Z; the rest of the training package does not wait on it) — **closed as moot (operator, 2026-12-01; D161: MiniCPM-o withdrawn)**
 
 The training package for MiniCPM-o (your point 6) needs raw sound and video to adapt how it listens and watches. This Mac keeps only number streams of your face and voice, never the raw recordings (Principle 7), so none of your raw recordings exist. The public dataset is no problem: the cloud job can download its raw files itself.
 
 - **Record raw sittings for upload:** I add a recorder that saves raw audio and video to a folder you choose, run through the other-person filter (any part showing or voicing someone else is removed), for you to upload yourself. These files are the one exception to "features only", made only when you start such a sitting.
 - **Public data only:** the adapters train on the public dataset alone; your own recordings stay number streams and serve only the engine's own learning.
 
-## Q42. Should MiniCPM-o's video input see faces? (2026-11-30T12:22:53Z; nothing waits on it yet)
+## Q42. Should MiniCPM-o's video input see faces? (2026-11-30T12:22:53Z; nothing waits on it yet) — **closed as moot (operator, 2026-12-01; D161: MiniCPM-o withdrawn)**
 
 You chose MiniCPM-o 4.5 as the listening, watching and speaking layer (decision of 2026-11-30, D155). It was trained on a great deal of video. It has very probably learned to read emotions from faces, in the way the engine is forbidden to (Principle 1: no emotion classifier).
 
 - **Let it see faces:** it understands the scene fully, including your face. Part of the reading of your emotions then happens inside MiniCPM-o, outside the engine's own body-based reading.
 - **Mask the face region:** MiniCPM-o sees the room, your hands and posture, but not your face. Your expressions reach the agent only through the engine's own face reading and body (Principles 1 and 3). It may then miss some cues that need the face, such as where you are looking.
 
-## Note for the operator: two Principles your interaction-layer decision touches (2026-11-30T12:22:53Z; I am not deciding these)
+## Note for the operator: two Principles your interaction-layer decision touches (2026-11-30T12:22:53Z; I am not deciding these) — **closed as moot (operator, 2026-12-01; D161: MiniCPM-o withdrawn)**
 
 - **Principle 4** says Claude "writes the words". With MiniCPM-o speaking (backchannels, turn-taking, interruptions), some spoken words will come from MiniCPM-o, not Claude. Your decision keeps Claude "for content depth and memory", and sends how they share the work to research/mechanism/. If Principle 4's wording should change, that is yours to say.
 - **Principle 10** says "one formal core": no component the core does not produce. MiniCPM-o is a large pretrained module. Your decision says the coupling is designed in research/mechanism/; whether that design must derive MiniCPM-o's role from the core is for you and that session.

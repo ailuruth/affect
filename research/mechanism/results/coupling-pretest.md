@@ -81,3 +81,15 @@
 - **Protocol:** research/eval/registry/protocols/M.couple_pre.v2.json, sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9. It names v1 as superseded before any run.
 - **v1 is kept:** its rows and protocol stay in the registry as a record, and are not scored.
 - **The provisional note under v1's reading 3 no longer applies:** stage 1's adjusted results are final when stage 1 ends.
+
+## Withdrawn (2026-11-30T15:38:50Z; operator decision of 2026-12-01, D161)
+
+The operator withdrew MiniCPM-o 4.5 as the interaction layer. OpenBMB's own documentation says M1, M2 and M3 chips cannot run its real-time duplex streaming, and he will not run the layer on a cloud GPU.
+
+**This measurement will not run.** Stages C to E are cancelled. The model files and the llama.cpp-omni build are removed from this Mac.
+
+**What stays, as a record:**
+- the sealed rows `M.couple_pre.*.v1` and `.v2` and their protocol files, unscored;
+- stage A's human ranges above, which do not depend on MiniCPM-o.
+
+The stage-A ranges (speaking share, turn length, backchannel-like share) may still serve the small timing model that replaces the layer (D161 point 5).

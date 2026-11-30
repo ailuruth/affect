@@ -1334,3 +1334,38 @@ To change: the .DS_Store exclusion in engine/boundary/embed.py and engine/bounda
 - The install test that asserted q̂ disabled now asserts what the latest round decides.
 
 To change: the latest-round rule in engine/learn/fitted.py (`f24_failed`).
+
+## D161. MiniCPM-o withdrawn; a small real-time timing model beside the conversation instead (recorded 2026-11-30T15:38:50Z)
+
+**Operator decision of 2026-12-01.** It reverses D155's interaction-layer part, and with it D156–D158 and the coupling pretest's stages C–E.
+
+- **Why:** OpenBMB's own documentation says M1, M2 and M3 chips cannot run real-time duplex streaming (minimum M4 Pro, 36 GB). The operator will not run the layer on a cloud GPU and will not replace this Mac. Everything that runs during a conversation runs on this M1 Pro with 16 GB.
+- **Removed from disk:**
+  - ~/affect-models/minicpm_o_4_5_gguf (8.3 GB);
+  - ~/affect-models/runtime/llama.cpp-omni (321 MB);
+  - the Kokoro test stimuli in ~/affect-models/runtime/omni_inputs (2.3 MB).
+
+  Free disk went from 38 to 48 GB.
+- **Removed from the code** (git history keeps them):
+  - engine/interaction/ (the hidden-state bridge and its llama.cpp patch);
+  - tools/omni_measure.py and tools/omni_inputs.py, and their tests;
+  - the 10 MiniCPM-o entries in engine/config/models.lock and its download pin.
+
+  INTERACTION_MODELS is now empty until a timing model is locked.
+- **Kept as history:**
+  - D155–D158;
+  - the coupling pretest's sealed rows (M.couple_pre.*.v1, .v2) and protocol files, unscored;
+  - its stage-A human ranges.
+- **Stays:** Principle 7's clarification from D155 (the operator may upload public data and his own recordings to a cloud he chooses, with other people removed first; nothing leaves automatically). brief.md is unchanged.
+- **Closed as moot:** Q42, Q43, Q44, the search session's D3 (research/mechanism/report.md, which this loop does not edit), and the note on Principles 4 and 10.
+- **Conversation structure:** Kyutai streaming STT, Claude for content and memory, Kokoro (af_bella) for the voice, and the engine for the face and internal state. Full-duplex behaviour (backchannels, turn-taking, interruptions, overlap) comes from a small learned timing model that runs in real time on this Mac, not from hand-written rules. How the engine's state drives it is for research/mechanism/.
+- **Next:** measure VAP (Voice Activity Projection, Ekstedt and Skantze), as released, on this Mac:
+  - real-time factor;
+  - latency;
+  - peak memory with the engine (≤ 12 GB in total);
+  - its published turn-taking evaluation, exactly as published.
+
+  Then measure any stronger published model of similar size the same way.
+- **Training package:** cut to the Seamless data preparation and the other-person filter (training/README.md).
+
+**To change:** a new operator decision. Re-adopting MiniCPM-o would mean re-downloading its GGUF set at the pinned revision and restoring the removed code from git history (commit before this one).
