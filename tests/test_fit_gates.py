@@ -47,3 +47,15 @@ def test_fit_gate_recovers_a_monotone_exp_relation():
     assert r["directions"][0] == 1.0 and r["held_mse"] < 0.5 * r["held_mse_constant"]
     d = r["directions"][:, None]
     assert np.all((d == 0) | (r["beta"] * d >= -1e-12))
+
+
+def test_fit_all_on_one_stratum():
+    rng = np.random.default_rng(1)
+    n = 3000
+    Xg = rng.random((n, 18))
+    s = {"Xg": Xg, "size": np.full(n, 0.5), "ret": 0.5 * np.exp(-1 + Xg[:, 0]), "laugh": rng.random(n) < 0.3,
+         "who_g": np.repeat(np.arange(60), n // 60), "stratum_g": np.where(np.arange(n) < 2000, "improvised", "naturalistic"),
+         "Xgo": rng.random((n, 5)), "ygo": rng.random(n), "who_go": np.repeat(np.arange(60), n // 60),
+         "stratum_go": np.where(np.arange(n) < 1000, "improvised", "naturalistic")}
+    r = F.fit_all(s, "improvised")
+    assert r["n_g"] == 2000 and r["n_go"] == 1000 and r["g"]["directions"][0] == 1.0

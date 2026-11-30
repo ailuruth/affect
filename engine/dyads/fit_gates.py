@@ -149,12 +149,14 @@ def collect(L: Learned, paths, n_directions: int, seed: int = 0) -> dict:
         ps = sorted(by[k])
         his, her = person(ps[h], sc), person(ps[1 - h], sc)
         g_rows, go_rows = run_direction(L, his, her, rng)
-        G += [(*r, her["who"]) for r in g_rows]
-        GO += [(*r, her["who"]) for r in go_rows]
+        stratum = ps[0].parent.parent.name
+        G += [(*r, her["who"], stratum) for r in g_rows]
+        GO += [(*r, her["who"], stratum) for r in go_rows]
     return {"Xg": np.array([r[0] for r in G]), "size": np.array([r[1] for r in G]),
             "ret": np.array([r[2] for r in G]), "laugh": np.array([r[3] for r in G]),
-            "who_g": np.array([r[5] for r in G]), "Xgo": np.array([r[0] for r in GO]),
-            "ygo": np.array([r[1] for r in GO]), "who_go": np.array([r[2] for r in GO]), "directions": len(pick),
+            "who_g": np.array([r[5] for r in G]), "stratum_g": np.array([r[6] for r in G]),
+            "Xgo": np.array([r[0] for r in GO]), "ygo": np.array([r[1] for r in GO]),
+            "who_go": np.array([r[2] for r in GO]), "stratum_go": np.array([r[3] for r in GO]), "directions": len(pick),
             "directions_available": len(dirs)}
 
 
@@ -206,7 +208,13 @@ def fit_gate(X, y, who, seed: int = 0) -> dict:
     return {"b0": w[0], "beta": w[1:].reshape(X.shape[1], nb), "knots": knots, "directions": directions, **score}
 
 
-def fit_all(s) -> dict:
+def fit_all(s, stratum: str | None = None) -> dict:
+    """Both gates; with `stratum` (the spec's F15 fallback: "refit on V00 improvised alone"), only that stratum's
+    samples, for g and g_o alike."""
+    if stratum is not None:
+        keep_g, keep_go = s["stratum_g"] == stratum, s["stratum_go"] == stratum
+        s = dict(s, **{k: s[k][keep_g] for k in ("Xg", "size", "ret", "laugh", "who_g", "stratum_g")},
+                 **{k: s[k][keep_go] for k in ("Xgo", "ygo", "who_go", "stratum_go")})
     ok = s["size"] > 0
     ratio = s["ret"][ok] / s["size"][ok]
     m_ref = float(np.percentile(ratio[s["laugh"][ok]], 90)) if s["laugh"][ok].any() else float(np.percentile(ratio, 90))
@@ -220,6 +228,8 @@ def main(argv=None) -> int:
     a.add_argument("action", choices=("collect", "fit"))
     a.add_argument("--directions", type=int, default=3000)
     a.add_argument("--trial", action="store_true", help="untrained parts, nothing written: timing and plumbing")
+    a.add_argument("--stratum", choices=("improvised", "naturalistic"), default=None,
+                   help="fit on one stratum's samples only (the spec's F15 fallback: improvised)")
     args = a.parse_args(argv)
     from engine.learn.fitted import install
     t0 = time.time()
@@ -227,11 +237,12 @@ def main(argv=None) -> int:
         z = dict(np.load(SAMPLES, allow_pickle=False))
         if str(z["split"]) != Ld.SPLITS.name:
             raise SystemExit("the gate samples were not collected on the current split; collect again")
-        r = fit_all(z)
-        np.savez(OUT, m_ref=r["m_ref"], train_files=int(z["train_files"]), train_planned=FL.train_paths()[1],
+        r = fit_all(z, args.stratum)
+        np.savez(OUT, m_ref=r["m_ref"], stratum=str(args.stratum or "all"), train_files=int(z["train_files"]), train_planned=FL.train_paths()[1],
                  split=Ld.SPLITS.name, **{f"{k}_{f}": r[k][f] for k in ("g", "go")
                                           for f in ("b0", "beta", "knots", "directions")})
-        print(json.dumps({"n_g": r["n_g"], "n_go": r["n_go"], "m_ref": round(r["m_ref"], 4),
+        print(json.dumps({"stratum": args.stratum or "all", "n_g": r["n_g"], "n_go": r["n_go"],
+                          "m_ref": round(r["m_ref"], 4),
                           **{f"{k}_{m}": round(r[k][m], 5) for k in ("g", "go") for m in ("held_mse", "held_mse_constant")},
                           "seconds": round(time.time() - t0)}))
         return 0
