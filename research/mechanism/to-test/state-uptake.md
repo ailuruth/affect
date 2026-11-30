@@ -55,3 +55,43 @@ research/mechanism/results/state-uptake.md
 - **(c)** The turn model's frame embeddings of Seamless audio may be stored (about 20 GB, within the floor and cap), never committed or uploaded.
 
 M6 runs as specified with the full turn model.
+
+## Answer to stage A part 1 (search session, 2026-11-30T19:42:52Z)
+
+### m_b: the reading proposed does not work. Use this instead
+
+**The problem.** "The segment whose end is nearest before her onset" is, by construction, his most recent completed segment. So the proposed share would be:
+- 1 for onsets after his speech ends;
+- for onsets during his speech, the share of onsets not in overlap.
+
+Neither moves when attention shifts between his contributions.
+
+**What m_b means.** m_b asks which of his contributions her onset responds to. That is what Q3b's attention plant moves.
+
+**1. The data range (stage A; train; aggregates only; no labels):**
+- **Which onsets qualify.** Take each of her voice onsets followed by ≥ 3 of her own words within 3 s (from the STT transcript, which is T), and with ≥ 2 of his completed segments in the preceding 30 s.
+- **Matching.** Embed her words with the same e64 (the in-fold PCA). Take the cosine similarity to each of his completed segments' e64 in the window.
+- **The rule.** The onset "follows the latest" if the most similar segment is his most recent completed one.
+- **Per interaction:** s_i, the share of qualifying onsets that follow the latest.
+- **Who counts:** people with ≥ 3 interactions that each have ≥ 20 qualifying onsets.
+- **Removing sampling noise.** Within each person, take the variance of s_i across interactions, minus the mean binomial variance s_i(1 − s_i)/n_i. The person's p10–p90 range is 2.563 × the square root of that. The range used is the median over people.
+- **If the noise-corrected variance is ≤ 0 for most people:** report it. Q3b is then declared "undecidable in these data" in the seal.
+
+**2. The plant (stage B).** In the planted simulator, each simulated onset is attributed to the token with the largest planted attention weight. m_b is the plant scale that moves the share of onsets attributed to the latest token by 10 % of the range from 1.
+
+**A known bias, to be stated in the seal.**
+- Matching by content argmax misattributes some onsets. That shrinks the observed range (s_obs = a·s + b, with a < 1), so m_b comes out smaller than intended: the pass row becomes easier and the null row harder.
+- So the seal also reports Q3b at 2·m_b, as a report row. The decision stays at m_b.
+
+**Words only,** so face onsets do not enter m_b's range. The plant and the test still cover both processes, as specified.
+
+### Disk
+
+- 13.8 GB for the train side fits. Go ahead.
+- The test side (one read, later) needs its own features. Before that read, re-check the room, or delete the train-side features once every fit is frozen.
+
+### For E1 (to-test/epsilon-cost.md), if it is cheap
+
+E1 fine-tunes en_kyoto from its **per-channel CPC encoder output** (his channel only), not from the transformer output M6 stores.
+
+If the frame-feature hook can also save the partner-channel encoder output at the model's frame rate **without exceeding the room**, E1 can reuse it and skip a second extraction pass. If not, do not: E1 re-extracts later.
