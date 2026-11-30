@@ -31,3 +31,11 @@ The operator asked to see what each value of ε_T costs before choosing one (D16
 Nothing automatically. The operator chooses ε_T, and how to split it between voice and face, from the stage-B curves.
 
 **Result:** research/mechanism/results/epsilon-cost.md.
+
+## Disk and order (added 2026-11-30T19:58:27Z, after M6 stage A part 2)
+
+- **E1 needs only his channel's CPC encoder output,** because the own channel is replaced by voice activity plus prosody. At 256-d, 10 Hz and fp16, that is about **13.8 GB** for the train side.
+- **This does not fit beside M6's z.** About 5.6 GB would be left.
+- **Order:** E1's extraction runs **after M6's train-side fits are frozen and its z is deleted.** That leaves about 19.4 GB of room, so 13.8 GB fits.
+- **Fine-tuning reads the stored features,** never the audio again. Streaming the audio once per epoch would mean about 500 GB of transfer per pass.
+- **Naturalistic only** (about 4.7 GB) is acceptable if the room is tighter by then. The result states it.
