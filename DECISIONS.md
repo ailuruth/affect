@@ -1045,3 +1045,16 @@ To change: SPLITS in engine/dyads/loader.py (and `person_of` in engine/dyads/cal
 - The fit on the complete splits_v3 train side follows the v3 transfer. The spec's fallback for a reader that fails is fixed before fitting: its target becomes max(speaker's later loads, listeners' response).
 
 To change: WINDOW_S, epochs or the stopping rule in engine/dyads/fit_popreader.py.
+
+## D141. F22 on recorded partners, sealed before any F22 readout existed (recorded 2026-11-30T08:24:16Z)
+- **New `eval/f22_recorded.py`** runs F22 (spec §5.1, §5.5) on the held-out people, for the six capped channels Seamless carries (LP, CR, BI, BO, LD, JO). For each eligible test person it:
+  1. **joins his interactions into one session** in file order (`eval/recorded.py person_session`). F22 needs sessions of at least 1 h because the governor needs minutes of his movement, and no single Seamless interaction is that long. This is a choice, stated here.
+  2. **runs the engine** on it with the installed M3 fits and stores the partner-caused part r = y − ybar;
+  3. **runs the injected delayed copy** (12 delays, 10–300 s) through the engine's net, worst over lags 0–300 s and the 2-s, 10-s and 1-min windows.
+- **People:** ≥ 2 h if at least 50 have it, else everyone with ≥ 1 h, as the spec fixes. The shortfall is stated in the result.
+- **Sealed prediction `F22.seamless.v1`:** every channel's worst slope / c_k ≤ 1.0, and ≤ 1 % of the counted routes' frames changed. It was registered before any F22 readout had ever been computed, so unlike round 2 of F16 and F24 it is blind.
+- **The real run waits** for the splits_v3 test side and the v3 refits. The engine must run with the fits it will have.
+- **Harness check** on one train person (20 minutes, untrained parts; not F22): engine 29 s, net and metric 7 s per channel. LP's injected copy was held to 0.75 c_k, with 0 counted frames changed.
+- The other 14 capped channels need the operator's own M2 recordings (an Ask) and are not part of this test.
+
+To change: the joining of interactions in `person_session` (for example with a gap between them); the people rule in `eligible`.

@@ -64,3 +64,18 @@ def partner_session(npz: Path, scale, day: float = 0.0) -> PartnerSession:
                 if text and seg.get("end") is not None:
                     utts.append((float(seg["end"]), text))
     return PartnerSession(U, FS, tuple(sorted(utts)), pid=person_of(Path(npz).stem), day=day)
+
+
+def person_session(paths, scale, gap_s: float = 0.0) -> PartnerSession:
+    """One person's interactions joined into one session in file order (F22 needs sessions of at least 1 h, and no
+    single Seamless interaction is that long; D141): his channels end to end, his words shifted by each file's
+    start. Each file is calibrated with the person's one scale."""
+    parts, utts, t0 = [], [], 0.0
+    pid = None
+    for p in sorted(paths):
+        s = partner_session(p, scale)
+        parts.append(s.U)
+        utts += [(t + t0, w) for t, w in s.utterances]
+        t0 += s.U.shape[0] / FS + gap_s
+        pid = s.pid
+    return PartnerSession(np.concatenate(parts), FS, tuple(utts), pid=pid)
