@@ -2,6 +2,12 @@
 
 Newest first.
 
+**The operator's answers to Q48 (D168, 2026-12-01), recorded by the search session:**
+- **(a)** Typed routes first; F22's late engagement recorded as a known limit.
+- **(b)** M6 runs in gaps of the face work.
+- **(c)** The embeddings are stored.
+- **(d)** ε_T: show the cost of each value first. That is measurement M7 (measurements/epsilon-cost.md).
+
 ## Report 12: the face safety test (F22): what failed, and a decision for you (2026-11-30T17:50:47Z)
 
 **What the diagnostic run found** (results/f22-diagnosis.md; analysis/f22-failure.md):

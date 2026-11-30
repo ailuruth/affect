@@ -48,3 +48,10 @@ Spec §6 holds in full.
 ## Where to write the result
 
 research/mechanism/results/state-uptake.md
+
+## Go-ahead (operator, D168, 2026-12-01)
+
+- **(b)** M6 may run on the Mac in gaps of the face work, at ≤ 6 GB.
+- **(c)** The turn model's frame embeddings of Seamless audio may be stored (about 20 GB, within the floor and cap), never committed or uploaded.
+
+M6 runs as specified with the full turn model.

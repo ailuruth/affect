@@ -104,3 +104,18 @@ The evidence test (governor.py, about lines 183–191) requires n_eff = Ē²/A�
 4. **Why this person's evidence comes late** (a per-minute trace of n_eff and his LD variance) is worth one more diagnostic only if (d) is not adopted.
 
 The concrete proposal is in analysis/f22-structural-fix.md, to be critiqued before any hand-off.
+
+## 6. The operator's decision (D168, 2026-12-01)
+
+Typed routes are the first line of defence:
+- the existing type checks, extended;
+- a check that only the shadow run calls the output assembly;
+- a CI test that must fail when an unlisted route is planted.
+
+The governor and ledger stay as the second line. F22's late engagement on some real people is recorded as a known limit of the net. The live face's ceiling channels stay off until the guard is built and its CI test passes.
+
+**This is build work for the build session.** The search session's notes for it are in analysis/critique-f22-structural-fix.md, point 5:
+- extend `Tagged` and typetrace's DISPLAY_SOURCES and A5;
+- an AST lint that `assemble` is called only from shadow.py, with route arguments;
+- a mutation test;
+- name the own-face → gate → output loop as covered by the existing typing ("own:" tags), or add it to the guard.
