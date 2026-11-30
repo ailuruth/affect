@@ -102,8 +102,11 @@ class RenderHub:
         self.clients = set()
 
     def push(self, frame: dict) -> None:
+        """t_sent (wall-clock seconds, this Mac's clock, which the page shares) lets the page measure engine-to-display
+        latency (D164); the page ignores it otherwise."""
+        import time
         from websockets.asyncio.server import broadcast
-        broadcast(self.clients, json.dumps(frame))
+        broadcast(self.clients, json.dumps(dict(frame, t_sent=time.time())))
 
 
 class SpeechHub:

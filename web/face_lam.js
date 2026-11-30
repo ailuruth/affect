@@ -38,6 +38,8 @@ export async function startLamFace(container, arkit) {
   const frameTimes = [];
   let lastError = null;
   let R = null;               // the renderer, once getInstance has returned
+  let latestRecv = null, curRecv = null, loggedRecv = null;
+  const drawMs = [];          // a RenderFrame's arrival on the page -> the end of the first draw that uses it
 
   function setBones(renderer) {
     const skin = renderer.viewer && renderer.viewer.skinModel;        // the SkinnedMesh; its bones are not its children
@@ -75,6 +77,7 @@ export async function startLamFace(container, arkit) {
         if (R && (!bones || !bones.length)) setBones(R);
         applyHead();
       } catch (e) { lastError = String(e); }
+      curRecv = latestRecv;
       const t = performance.now();
       frameTimes.push(t);
       if (frameTimes.length > 240) frameTimes.shift();
@@ -96,6 +99,11 @@ export async function startLamFace(container, arkit) {
     const out = draw(...args);
     const t0 = performance.now();
     g2.drawImage(gl, 0, 0, copy.width, copy.height);
+    if (curRecv !== null && curRecv !== loggedRecv) {
+      drawMs.push(performance.now() - curRecv);
+      if (drawMs.length > 600) drawMs.shift();
+      loggedRecv = curRecv;
+    }
     copyMs.push(performance.now() - t0);
     if (copyMs.length > 240) copyMs.shift();
     return out;
@@ -106,7 +114,9 @@ export async function startLamFace(container, arkit) {
     copyMs: () => copyMs.slice(),
     renderer,
     // bs: the RenderFrame's 52 weights in `arkit` order; h: [pitch, yaw, roll]
-    update(bs, h) {
+    drawLatency: () => drawMs.slice(),
+    update(bs, h, recv = null) {
+      if (recv !== null) latestRecv = recv;
       const o = {};
       for (let i = 0; i < arkit.length; i++) o[arkit[i]] = bs[i] || 0;
       weights = o;

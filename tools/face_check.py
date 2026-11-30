@@ -20,6 +20,8 @@ from pathlib import Path
 
 from websockets.asyncio.client import connect
 
+from tools.week0.memory import tree_footprint_kb
+
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PAGE = "http://127.0.0.1:8764/"
 SCREENS = Path(__file__).resolve().parents[1] / "assets" / "screens"
@@ -82,7 +84,12 @@ async def main(headed: bool, seconds: float) -> int:
                 await asyncio.sleep(1)
                 if await js("!!window.__lam"):
                     break
-            await asyncio.sleep(seconds)
+            peak = 0
+            t_end = time.time() + seconds
+            while time.time() < t_end:                          # Chrome's whole process tree (GPU process included)
+                peak = max(peak, tree_footprint_kb([pr.pid]))
+                await asyncio.sleep(0.5)
+            print(json.dumps({"chrome_tree_peak_gb": round(peak / 1e6, 3)}))
             info = await js("JSON.stringify({lam: !!window.__lam, fps: window.__lam ? window.__lam.fps() : 0, "
                             "gl: (() => { const c = document.createElement('canvas').getContext('webgl2'); "
                             "const d = c && c.getExtension('WEBGL_debug_renderer_info'); "

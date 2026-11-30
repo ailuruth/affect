@@ -152,3 +152,31 @@ Local copy, outside git: ~/affect-models/runtime/face/webrender, at LAM_WebRende
 - **Jaw opening, frown, brow lowering, eye widening and cheek squint barely show, or don't render.** At full strength the jaw breaks the mouth into a pale blob: LAM has no mouth interior.
 - This is the authors' sample avatar, through their ARKit template. Her avatar goes through the same template, so these limits are expected to carry over, and are re-measured on it.
 - If they hold, the engine's own-face reading (P3) would see only part of its face. That is a fact for the operator and the search session, not something to hand-tune here.
+
+## Latency, frame rate, memory, and the closed loop (2026-11-30T17:14:52Z; LAM's sample avatar)
+
+**Latency.** RenderHub stamps each frame with t_sent (this Mac's one clock); the page records arrival and the end of the first draw that uses the frame. Measured with tools/render_loop_check.py: the engine pushing RenderFrames at 30 Hz to the page in headless Chrome on the Metal GPU.
+
+| Measure | p50 / p95 / p99 |
+|---|---|
+| engine → page (WebSocket) | 0.3 / 1.4 / 1.7 ms |
+| page → frame drawn | 9.8 / 16.5 / 17.0 ms |
+| **engine → frame drawn** | **10.0 / 17.9 / 18.5 ms** |
+
+The display adds at most one refresh (16.7 ms at 60 Hz) to reach the screen, so the worst case is about 35 ms, **inside the ≤ 60 ms budget**.
+
+**Frame rate:** 60 fps, display-capped.
+
+**Memory:** Chrome's whole process tree (renderer, GPU process, the face, the 10-Hz own-face tracker) peaks at **1.34 GB**. With the joint stack's 7.50 GB peak (timing-model.md: engine, both recognisers, Kokoro, MaAI and the Claude pool), the total is **about 8.8 GB, under the 12-GB cap**.
+
+**Closed loop through the engine's channels** (render_loop_check: channel → rig → face → tracker → P₀), mean own reading after the first 0.5 s:
+
+| Phase | LP read | JO read |
+|---|---|---|
+| neutral | 0.001 | 0.011 |
+| LP 0.8 | **0.172** | 0.007 |
+| JO 0.8 | 0.000 | **0.71** |
+| no frames (watchdog to rest) | 0.001 | 0.011 |
+
+- **JO reads back well through the channel path:** the rig drives several ARKit targets for JO, not jawOpen alone.
+- **LP (lip-corner pull) reads at about a fifth** of what is commanded, consistent with the weak smile above.

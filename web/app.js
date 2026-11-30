@@ -71,8 +71,8 @@ fetch("/arkit.json").then((r) => r.json()).then((a) => {
     console.log("[affect] avatar: LAM Gaussian face");
   }).catch((e) => console.log("[affect] avatar: placeholder (" + e + ")"));
 });
-function show(bs, head = [0, 0, 0]) {
-  if (lam) lam.update(bs, head); else drawFace(avatar, bs, ARKIT, head);
+function show(bs, head = [0, 0, 0], recv = null) {
+  if (lam) lam.update(bs, head, recv); else drawFace(avatar, bs, ARKIT, head);
 }
 function drawNeutral() {
   if (ARKIT) show(new Array(52).fill(0));
@@ -82,7 +82,16 @@ function drawNeutral() {
 // neutral rest pose over 300 ms, until frames resume.
 let lastFrame = null, lastAt = -1e9, shown = null;
 const renderWs = new WebSocket(`ws://127.0.0.1:${location.port}/render`);
-renderWs.onmessage = (ev) => { lastFrame = JSON.parse(ev.data); lastAt = performance.now(); stats.render = (stats.render || 0) + 1; };
+const transitMs = [];
+renderWs.onmessage = (ev) => {
+  lastFrame = JSON.parse(ev.data); lastAt = performance.now(); stats.render = (stats.render || 0) + 1;
+  lastFrame.__recv = lastAt;
+  if (typeof lastFrame.t_sent === "number") {    // engine -> page on this Mac's one clock (D164 latency)
+    transitMs.push((performance.timeOrigin + lastAt) - lastFrame.t_sent * 1000);
+    if (transitMs.length > 600) transitMs.shift();
+  }
+};
+window.__latency = () => ({ transit_ms: transitMs.slice(), draw_ms: lam ? lam.drawLatency() : [] });
 function paint() {
   if (ARKIT && !window.__paintPaused) {
     const now = performance.now();
@@ -93,7 +102,7 @@ function paint() {
       const k = Math.max(0, 1 - (quiet - 200) / 300);       // 1 -> 0 over 300 ms
       bs = bs.map((x) => x * k); head = head.map((x) => x * k);
     }
-    show(bs, head);
+    show(bs, head, lastFrame && quiet <= 200 ? lastFrame.__recv : null);
     shown = bs;
   }
   requestAnimationFrame(paint);
