@@ -40,6 +40,14 @@ Newest first.
 3. **Q45:** buy Switchboard for VAP's published test, or accept a stated substitute.
 4. **F22 v2:** whether to adopt a weaker, stated version of the test (read after detection, people pooled). I recommend the structural guard and filter in any case.
 
+**Added to report 11 (2026-12-01, after the A′ addendum's critique): a tension only you can settle.**
+- **Fast, human-like turn-taking needs your raw voice.** The turn model must hear your pauses and pitch at once. Speech recognition delivers words only about 0.6–0.75 s after they are spoken.
+- **Under the current rules (K2), your raw voice counts as your influence on the agent.** So it must be capped by a divergence budget per turn (ε_T).
+- **So ε_T decides how human-fast the agent's timing is.**
+  - With ε_T near 0, the agent waits for the recognised words and comes in about 0.6–0.75 s late.
+  - With ε_T large, it can match human timing, but your voice then shapes its timing more.
+- M6 and M5's human ranges will show what each ε_T costs. **The value, or a different rule for timing, is yours to choose.**
+
 ## Report 10: the rules any MiniCPM-o coupling must follow, what they cost, and one new question (2026-11-30T15:27:09Z)
 
 **Since report 9:**
