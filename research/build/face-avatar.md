@@ -447,3 +447,18 @@ The test zip is removed and not locked. Tests: tests/test_uika_to_lam.py (the cl
 **Still to do:**
 - remove the specks;
 - the expression strength, calibrated per avatar on her UIKA avatar once it is installed.
+
+## Speck removal on the current avatar: stood down after two failed attempts (2026-11-30T19:28:40Z)
+
+tools/face/despeckle.py applies statistical outlier removal (Rusu et al. 2008) to colour (CIELAB distance to the median of the k = 16 nearest Gaussians, flagged above mean + n σ), and hides flagged Gaussians (opacity logit −20).
+
+| Attempt | Flagged | Effect (rendered neutral, against the original) |
+|---|---|---|
+| whole head, 3 σ, restricted to chroma above the 99th percentile | 58 | **no visible change** (0 pixels): those Gaussians are nearly transparent (opacity about 0.1), not the visible specks |
+| hair-edge region only (\|x\| > 7 cm or offset > 5 cm), 2 σ | 368 | **removed her earring** (dark metal is a colour outlier among blonde hair) and **left the red specks** at the top-left and down the right hair edge |
+
+**Learned:**
+- The visible red and yellow specks are not separable from real fine features (the earring, lash and lip edges) by local colour statistics on this avatar.
+- Unconditioned colour-outlier removal is unsafe on faces: it takes jewellery and edges first.
+
+**Stood down for front.zip.** The UIKA avatar is built from the cleaned references (fringe on the silhouette: 0 pixels per view) with UIKA's own matting, so it should not carry these specks. It is checked when it arrives, and the tool is kept for that check.
