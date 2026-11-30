@@ -492,3 +492,30 @@ tools/face/despeckle.py applies statistical outlier removal (Rusu et al. 2008) t
 - the likeness metrics against REF (ArcFace CSIM, and PSNR, SSIM and LPIPS on held-out views), for both avatars;
 - the operator's judgement that she clearly reads as an adult (D164);
 - frowns, eye widening and cheek squint still barely register in the own-face reading.
+
+## Likeness: identity similarity (CSIM) of both avatars to the references (2026-11-30T20:36:52Z)
+
+**Method:**
+- **Metric:** ArcFace cosine between a render and a reference, the CSIM of the avatar literature, with InsightFace buffalo_l as released.
+- **Renders:** tools/face/render_views.py, the live page, neutral expression, yaws −45° to +45° (the rig's limit).
+- **Scoring:** tools/face/likeness_csim.py. For each reference, the render whose own detected yaw is closest is used, so the sign convention is settled by measurement.
+
+| REF view (its measured yaw) | LAM avatar (front.zip, one image) | UIKA avatar (her_uika_lam.zip, 25 images) |
+|---|---|---|
+| front (−1°) | **0.528** | 0.424 |
+| three-quarter (−26°) | 0.310 | **0.473** |
+| three-quarter (−34°) | 0.358 | **0.446** |
+| look-back (−38°) | 0.234 | **0.323** |
+| profile (+74°)* | 0.036 | **0.309** |
+| profile (+76°)* | −0.100 | **0.253** |
+| **mean, REF's 6 views** | 0.228 | **0.371** |
+| **mean, the 25 selected references** | 0.284 | **0.348** |
+
+\* Rendered at the rig's limit (detected 44–51°), about 25° short of the reference.
+
+**Reading:**
+- The LAM avatar matches only the front view, its own single input, and loses identity away from it.
+- The UIKA avatar holds identity across angles.
+- For scale: REF's front against views/front_neutral, two photos of the same person, scores 0.844 (the reference screening). A rendered avatar against photos scores lower for both avatars.
+
+**Not done on the Mac:** PSNR, SSIM and LPIPS on held-out views. They need renders matched to each view's camera and expression (FLAME tracking on a GPU: training/face_uika run.sh, step 4).
