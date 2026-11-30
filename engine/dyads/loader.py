@@ -9,7 +9,9 @@ Only these streams are ever requested or opened, on the operator's Mac only:
   gaze direction; its axes are not yet confirmed). `movement/head_encodings` (documented as a neural encoding of
   head position and rotation) stays a pilot-only field;
 - the audio, read only to compute pitch, loudness and timing numbers, file by file (D95). It is never kept.
-  The audio fetch is not built yet.
+  The audio fetch is not built yet;
+- `metadata/vad`, voice-activity segments as timing numbers only (operator, Q41, D154): `load_vad` refuses any row
+  with a key other than `start` and `end`, or a value that is not a number.
 
 `DENY_FIELDS` are refused by name before any URL is built or any file is opened (A13). Every `.npy` is loaded
 with allow_pickle=False (one released `is_occluded` file was a pickled object array). Every download first asks
@@ -33,7 +35,9 @@ ROOT = Path(__file__).resolve().parents[2] / "research" / "data" / "seamless"
 SPLITS = Path(__file__).resolve().parents[2] / "research" / "harness" / "splits_v3.json"
 DENY_FIELDS = ("emotion_scores", "emotion_valence", "emotion_arousal", "EmotionValenceToken", "EmotionArousalToken")
 ALLOW_FIELDS = {"movement/FAUValue": "npy", "movement/is_valid": "npy", "metadata/transcript": "jsonl",
-                "movement/alignment_head_rotation": "npy", "movement/gaze_encodings": "npy"}
+                "movement/alignment_head_rotation": "npy", "movement/gaze_encodings": "npy",
+                "metadata/vad": "jsonl"}
+VAD_KEYS = frozenset({"start", "end"})
 PILOT_FIELDS = {"movement/head_encodings": "npy"}
 HEAD_AXES = ("HP", "YAW", "TILT")          # columns of movement/alignment_head_rotation (pilot, D117)
 
@@ -48,6 +52,22 @@ def check_a13(name: str) -> None:
     for d in DENY_FIELDS:
         if d.lower() in low:
             raise Refused(f"A13: {name!r} names a refused field ({d})")
+
+
+def load_vad(text: str) -> list:
+    """[(start, end)] in seconds from a released VAD .jsonl; refuses any other key or a non-numeric value (D154)."""
+    import json
+    out = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if not isinstance(row, dict) or set(row) - VAD_KEYS:
+            raise Refused(f"VAD row with fields other than start and end: {sorted(set(row) - VAD_KEYS)}")
+        if not all(isinstance(row.get(k), (int, float)) and not isinstance(row.get(k), bool) for k in VAD_KEYS):
+            raise Refused("VAD row with a non-numeric start or end")
+        out.append((float(row["start"]), float(row["end"])))
+    return out
 
 
 def _ext(field: str, pilot: bool) -> str:

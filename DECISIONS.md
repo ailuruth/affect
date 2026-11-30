@@ -1216,3 +1216,19 @@ To change: a revised prediction is a new test id (F15.gate.v2).
 - **Lesson:** never stash, check out or commit a file a running process writes to.
 
 To change: nothing to reverse; `--from` in tools/m3_pipeline.py.
+
+## D154. Q41 answered: the voice-activity files are opened, as timing numbers only; "train decides, test replicates" accepted (recorded 2026-11-30T12:11:47Z)
+- **The operator's answers of 2026-11-30:**
+  - Allow the voice-activity files (timing numbers only, no audio, no labels, never committed); change rule A13 and the loader's allowed list accordingly.
+  - For the mechanism measurements, accept "train decides, test replicates", with predictions sealed before any run.
+- **Built:**
+  - **Spec row A13** now reads: "VAD (`metadata/vad`) opened as timing numbers only, every row holding only `start` and `end` (operator, Q41, D154); the denylist names never opened". The denylist is unchanged.
+  - **`engine/dyads/loader.py`:** `metadata/vad` is on `ALLOW_FIELDS`. A new `load_vad` refuses any row with a key other than start and end, or a non-numeric value. So "timing numbers only" is enforced on every file, not assumed. Its test covers both refusals and the denylist.
+  - A sample file was inspected first: two rows, keys {start, end}, floats only.
+  - **New `engine/dyads/fetch_vad.py`** fetches every planned file's VAD, validates it, and stores it as compact JSON next to its reduced features under the git-ignored research/data/. It is resumable, with retries, a 60-s socket timeout and disk checks. Started at 2026-11-30T12:11:47Z, about 23 MB.
+- **For the mechanism measurements:**
+  - Under amendment WT's table, "allow VAD" makes **VAD with words the primary speech timing**, with WT reported beside it.
+  - "Train decides, test replicates" is now the operator's standing choice for all four hand-offs.
+  - Each still seals its predictions before any run on real targets.
+
+To change: the operator; then ALLOW_FIELDS and spec row A13.

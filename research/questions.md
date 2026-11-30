@@ -36,6 +36,8 @@ Your answer to Q30 (D95) allowed voice timing "as numbers". But the build plan's
 - **Allow them:** I change rule A13 and the loader's allowed list to admit the voice-activity files (still no audio, no labels, never committed), record it, fetch the 23 MB and run both measurements (several hours; a local language model of about 2.5 GB is downloaded for the first one, which D97 already allows).
 - **Keep the rule:** the files stay unopened. I report both measurements as blocked at their first step, so the search session can rework them to use the transcripts' word timings instead.
 
+**Answer (operator, 2026-11-30; recorded 2026-11-30T12:11:12Z): allow the voice-activity files** (timing numbers only, no audio, no labels, never committed); change rule A13 and the loader's allowed list accordingly and record it. **And for the mechanism measurements: accept "train decides, test replicates", with predictions sealed before any run.** Built as D154.
+
 ## Q40. Which split of the recorded conversations to learn from and test on (2026-11-30T08:05:48Z; nothing waits on your answer)
 
 The recorded conversations are divided into people the agent learns from and people kept back to test it. There are two versions of this division:

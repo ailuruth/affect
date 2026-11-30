@@ -81,3 +81,7 @@ Run by tools/mechanism_wt0b.py on the 17,848 splits_v3 train files present: 8,73
 - **62.5 % of person-interactions have no usable JawDrop threshold.** g_on and g_off come from the other 37.5 %, and the timing check can only judge those.
 - **The median jaw rise follows the first word's start** (−0.07 s), not the 0.1–0.3 s lead the rule anticipated.
 - **Not counted yet:** history-bottleneck's H4 return-unit counts at candidate θ (e64 similarity). Content words need STOP, which the tool does not hold yet. Both are a next step.
+
+**Operator, 2026-11-30 (Q41, D154):**
+- VAD files allowed, as timing numbers only (A13 amended; the loader validates every row as start and end numbers). The VAD transfer started at 2026-11-30T12:11:47Z. Under amendment WT, **VAD with words is now primary**, with WT reported beside it.
+- "Train decides, test replicates" is accepted for the mechanism measurements, with predictions sealed before any run.

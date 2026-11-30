@@ -130,3 +130,7 @@ Run by tools/mechanism_ps_a2.py: 21297 train files and 602 test files present. 2
 - **Test** remains near empty for every graph-based readout.
 
 **Still left from §8 (A):** the estimators' and one G2 replicate's timing run on synthetic data of the real size, and the val units for the key projections.
+
+**Operator, 2026-11-30 (Q41, D154):**
+- VAD files allowed, as timing numbers only (A13 amended; the loader validates every row as start and end numbers). The VAD transfer started at 2026-11-30T12:11:47Z. Under amendment WT, **VAD with words is now primary**, with WT reported beside it.
+- "Train decides, test replicates" is accepted for the mechanism measurements, with predictions sealed before any run.

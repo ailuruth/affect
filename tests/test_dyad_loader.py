@@ -31,3 +31,17 @@ def test_pickles_refused(tmp_path):
     np.save(p, np.array([{"x": 1}], dtype=object), allow_pickle=True)
     with pytest.raises(ValueError):
         Ld.load_npy(p)
+
+
+def test_vad_is_allowed_as_timing_numbers_only():
+    import pytest
+
+    from engine.dyads import loader as Ld
+    assert Ld.url("improvised", "dev", "metadata/vad", "V00_S0644_I00000129_P0799").endswith(".jsonl")
+    assert Ld.load_vad('{"start": 0.5, "end": 1.25}\n\n{"start": 2, "end": 3}\n') == [(0.5, 1.25), (2.0, 3.0)]
+    with pytest.raises(Ld.Refused):
+        Ld.load_vad('{"start": 0.5, "end": 1.0, "speaker_label": "x"}\n')
+    with pytest.raises(Ld.Refused):
+        Ld.load_vad('{"start": "0.5", "end": 1.0}\n')
+    with pytest.raises(Ld.Refused):
+        Ld.url("improvised", "dev", "metadata/" + Ld.DENY_FIELDS[1], "V00_S0644_I00000129_P0799")

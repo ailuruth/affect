@@ -140,3 +140,7 @@ Run by tools/mechanism_wt0_hist2.py on 18,415 splits_v3 train files. 524 s, 1.0 
 | 0.8 | 11 | 1 | 7 | 0.636 |
 
 By §6's rule (the smallest θ at which at least half the pairs overlap by ≥ 2 content words), **θ = 0.7**. That leaves 120 return units on this partial train side, 40 with a match, so H4 will be reported with a large MDE80.
+
+**Operator, 2026-11-30 (Q41, D154):**
+- VAD files allowed, as timing numbers only (A13 amended; the loader validates every row as start and end numbers). The VAD transfer started at 2026-11-30T12:11:47Z. Under amendment WT, **VAD with words is now primary**, with WT reported beside it.
+- "Train decides, test replicates" is accepted for the mechanism measurements, with predictions sealed before any run.
