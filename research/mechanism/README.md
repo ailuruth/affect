@@ -9,6 +9,7 @@ Started 2026-11-29T16:43:54Z. A cloud session invents candidate core mechanisms;
 - **results/**: written by the Mac. Each new file is read at the next tick and the candidate revised or dropped.
 - **report.md**: short plain-language reports, newest at the top.
 - **constraints.md**: the constraint set K1–K16 consolidated from lessons L1–L24 and the binding rules; every candidate is checked against it before critique.
+- **problem-minicpm-coupling.md**: the operator's decision of 2026-11-30 fixing the central design problem (couple the engine's learned state into MiniCPM-o 4.5); binding.
 - **design-responses.md**: what the search will design for each measurement outcome, fixed before any result.
 - **novelty-analysis.md**: why every candidate has failed reading A of the novelty test, and what a workable test could be (for the operator's answer to report 3).
 - **log.md**: one line per tick (time, step, what changed), so the search can be resumed after the container is reclaimed.
