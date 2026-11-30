@@ -45,7 +45,31 @@ function frame(renderer) {
   if (v.controls) { v.controls.target.set(p.x, p.y + 0.02, p.z); v.controls.enabled = false; }
 }
 
-const DEBUG = new URLSearchParams(location.search);   // ?nohead, ?noframe, ?nojawrot: diagnosis only (D164)
+const DEBUG = new URLSearchParams(location.search);   // ?nohead, ?noframe, ?nojawrot, ?glerr: diagnosis only (D164)
+
+// ?glerr (diagnosis only): after every WebGL2 call, check getError and log the first errors with the call that raised
+// them, so the renderer's "too many errors" can be traced to its source
+if (DEBUG.has("glerr")) {
+  const P = WebGL2RenderingContext.prototype;
+  const getError = P.getError;
+  let n = 0;
+  for (const name of Object.getOwnPropertyNames(P)) {
+    const d = Object.getOwnPropertyDescriptor(P, name);
+    if (!d || typeof d.value !== "function" || name === "getError") continue;
+    const f = d.value;
+    P[name] = function (...args) {
+      const out = f.apply(this, args);
+      const e = getError.call(this);
+      if (e !== 0 && n < 12) {
+        n++;
+        const brief = args.map((a) => (typeof a === "number" ? a : (a && a.constructor ? a.constructor.name : String(a)))).slice(0, 6);
+        (window.__glerr = window.__glerr || []).push(["0x" + e.toString(16), name, brief,
+          (new Error().stack || "").split("\n").slice(2, 5).map((l) => l.trim().slice(0, 160))]);
+      }
+      return out;
+    };
+  }
+}
 
 // The backdrop behind her (presentation): a soft, warm, dark studio gradient, drawn by CSS behind the transparent
 // WebGL canvas and painted the same way under each frame copied for the own-face tracker.

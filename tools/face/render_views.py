@@ -74,6 +74,10 @@ async def main(out: Path, yaws: list, pitch: float, bs: dict | None = None, quer
                                   clip={"x": box[0], "y": box[1], "width": box[2], "height": box[3], "scale": 1})
                 (out / f"yaw{y:+.0f}_pitch{pitch:+.0f}_{len(list(out.glob('*.png'))):02d}.png" if REPEAT else out / f"yaw{y:+.0f}_pitch{pitch:+.0f}.png").write_bytes(base64.b64decode(shot["result"]["data"]))
             print(json.dumps({"rendered": len(yaws), "out": str(out)}))
+            errs = await js("JSON.stringify(window.__glerr || null)")      # ?glerr diagnosis (web/face_lam.js)
+            if errs and errs != "null":
+                for e in json.loads(errs):
+                    print("glerr:", json.dumps(e))
     finally:
         pr.terminate()
         try:

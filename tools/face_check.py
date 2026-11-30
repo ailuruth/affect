@@ -128,6 +128,8 @@ async def main(headed: bool, seconds: float) -> int:
                 q = SCREENS / f"pose_{name}.png"
                 q.write_bytes(base64.b64decode(shot["result"]["data"]))
             print("poses:", [n for n, _, _ in POSES])
+            errs = await js("JSON.stringify(window.__glerr || null)")      # ?glerr diagnosis (web/face_lam.js)
+            print("glerr:", errs if errs else "null")
             # the release's own expression data (LAM_WebRender asset/test_expression_1s.json), frames as its demo plays
             demo = json.loads((Path.home() / "affect-models" / "runtime" / "face" / "webrender" / "asset" /
                                "test_expression_1s.json").read_text())

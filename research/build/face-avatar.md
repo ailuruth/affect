@@ -713,3 +713,15 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 **Q52 corrected:** the real choice is (a), UIKA's own expression model, or (b), the template (D170). Recommendation now (b).
 
 **Renderer patch 4** (getBoneMatrix samples at texel centres) is kept as a sampling correction. It was not shown to change any image.
+
+## The renderer's "too many errors" traced: no WebGL error is ever raised (2026-11-30T22:07:00Z)
+
+**Method:** a diagnosis-only wrapper (web/face_lam.js, `?glerr`) calls getError after every WebGL2 call the page makes and records the first errors, with the call and its stack. It is read back by tools/face_check.py and tools/face/render_views.py.
+
+**Result:** over a full face check (load, 3 s live, every pose, the read-back), on the live avatar D170, **getError returned no error after any call.** Chrome still printed its "too many errors" line, attributed to a call made through the wrapper.
+
+**Reading:**
+- That line is Chrome's cap on WebGL console messages. The cap counts warnings, which never set an error state.
+- The rendering does not run in a WebGL error state. There is no functional defect to fix.
+- The 256 "READ-usage buffer" lines are performance warnings about the GPU sort's readback buffer, not errors.
+- Closed as no defect. `?glerr` stays as a diagnosis tool.
