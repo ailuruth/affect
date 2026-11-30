@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Report 8: all three measurements handed off; they wait only on Q41, and run either way (2026-11-30T10:18:48Z
+## Report 8: all three measurements handed off; they wait only on Q41, and run either way (2026-11-30T10:18:48Z)
 
 - **All three measurements are on the Mac** (research/mechanism/to-test/), each critiqued and independently checked:
   1. **Does a person's face before speaking foretell what they then say?** (face-foretells-words)
