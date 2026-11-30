@@ -1,2 +1,4 @@
 == pipeline 2026-11-30T11:16:56Z: transfer complete True (58 planned files not reduced)
 == engine.dyads.fit_text 2026-11-30T11:16:56Z
+{"utterances": 936734, "pca_explained_64": 0.587, "vocab": 30403, "trigrams": 2604217, "perplexity_on_last_2000_seen": 36.7, "seconds": 583}
+== engine.dyads.fit_lambda 2026-11-30T11:26:40Z
