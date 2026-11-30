@@ -1,0 +1,36 @@
+"""Gate runner: onsets found from his face; her return read 0.3-1.5 s after; g and g_o vectors of the engine's shape."""
+import numpy as np
+
+from engine.config.channels import TABLE
+from engine.dyads import fit_gates as F
+from engine.routes.learned_t import Learned
+
+
+def _person(T, smile_at=None, amp=0.6):
+    U = np.zeros((T, len(TABLE.codes)))
+    hi = np.zeros((T, 3))
+    if smile_at is not None:
+        i = int(smile_at * 30)
+        hi[i:i + 60, 0] = amp
+        hi[i:i + 60, 1] = amp
+        U[i:i + 60, TABLE.index("LP")] = amp
+    raw = (hi[:, 0] + hi[:, 1]) / 2 + 0.1
+    return {"U": U, "hi": hi, "raw_smile": raw, "segs": [(1.0, 2.0, "the bus was late", [("the", 1.2), ("bus", 1.5),
+                                                                                       ("was", 1.7), ("late", 2.0)],
+                                                          "The bus was late.")], "who": "x"}
+
+
+def test_run_direction_finds_the_onset_and_her_return():
+    T = 30 * 20
+    his, her = _person(T, smile_at=8.0), _person(T, smile_at=8.6, amp=0.4)
+    g, go = F.run_direction(Learned(), his, her, np.random.default_rng(0))
+    assert len(g) == 1
+    x, size, ret, laugh = g[0]
+    assert x.shape == (18,) and abs(size - F.e_plus(his["hi"])[240:270].max()) < 1e-12
+    assert ret > 0.2 and not laugh                              # she smiles 0.6 s later; no jaw: a smile, not a laugh
+    assert len(go) > 5 and go[0][0].shape == (5,) and all(0.0 <= y <= 1.0 for _, y in go)
+
+
+def test_own_heard_turns():
+    oh = F.own_heard([(1.0, 2.0, "is it late", [("Is", 1.3), ("it", 1.6), ("late?", 2.0)], "Is it late?")])
+    assert oh[0][0] == 2.0 and oh[0][1].template == "question" and oh[0][1].words == ("is", "it", "late")

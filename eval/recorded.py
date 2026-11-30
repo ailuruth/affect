@@ -11,20 +11,15 @@ Test-split people serve only the falsifiers (spec §3.1); nothing here fits anyt
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import numpy as np
 
-from engine.boundary.asr.normaliser import normalise
-from engine.config.channels import TABLE
-from engine.dyads.calibrate import calibrate, person_of, person_scale
+from engine.dyads.calibrate import person_of, person_scale
+from engine.dyads import recording as REC
 from eval.drive import PartnerSession
 
-FS = 30.0
-N = len(TABLE.codes)
-ONE_SIDED = np.array([s == "one_sided" for s in TABLE.signs]) | np.array([s == "none" for s in TABLE.signs])
-HELD = {"HP", "YAW", "TILT", "VG", "HG"}                  # head and gaze: baseline for recorded partners (spec §5)
+FS = REC.FS
 
 
 def scale_of(paths) -> tuple:
@@ -36,33 +31,8 @@ def scale_of(paths) -> tuple:
 
 
 def partner_session(npz: Path, scale, day: float = 0.0) -> PartnerSession:
-    z = np.load(npz, allow_pickle=False)
-    cols = [str(c) for c in z["cols"]]
-    b, s = scale
-    cal10 = calibrate(z["u10"].astype(float), b, s, cols)
-    v10 = np.asarray(z["valid10"], bool)
-    T30 = len(z["hi30"])
-    t30 = np.arange(T30) / FS
-    t10 = (np.arange(len(cal10)) + 0.5) / 10.0
-    U = np.zeros((T30, N))
-    for j, c in enumerate(cols):
-        if c in TABLE.codes and c not in HELD:
-            U[:, TABLE.index(c)] = np.interp(t30, t10, np.where(v10, cal10[:, j], 0.0))
-    hi_idx = [cols.index(x) for x in ("LP", "CR", "JO")]
-    hi = calibrate(z["hi30"].astype(float), b[hi_idx], s[hi_idx], ["LP", "CR", "JO"])
-    v30 = np.asarray(z["valid30"], bool)[:T30]
-    for k, c in enumerate(("LP", "CR", "JO")):
-        U[:, TABLE.index(c)] = np.where(v30, hi[:, k], 0.0)
-    U = np.where(ONE_SIDED, np.clip(U, 0.0, 1.0), np.clip(U, -1.0, 1.0))
-    tr_path = Path(npz).with_suffix(".jsonl")
-    utts = []
-    if tr_path.exists():
-        for line in tr_path.read_text().splitlines():
-            if line.strip():
-                seg = json.loads(line)
-                text = normalise(seg.get("transcript", ""))
-                if text and seg.get("end") is not None:
-                    utts.append((float(seg["end"]), text))
+    U = REC.channels(npz, scale)
+    utts = [(e, text) for _, e, text, _, _ in REC.segments(npz)]
     return PartnerSession(U, FS, tuple(sorted(utts)), pid=person_of(Path(npz).stem), day=day)
 
 

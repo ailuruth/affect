@@ -61,6 +61,17 @@ class MiniLMEncoder:
         from engine.boundary import embed as EMB
         self._emb = EMB
         self.model = model if model is not None else EMB.load()
+        self._cache = {}
+
+    def prime(self, texts) -> None:
+        """Embed many texts in one batch into the cache (the same vectors encode() would give, a batch at a time)."""
+        new = sorted({t.strip() for t in texts if t.strip()} - set(self._cache))
+        if new:
+            E = np.asarray(self._emb.project(self._emb.embed(self.model, new)), dtype=np.float64)
+            self._cache.update(zip(new, E))
+
+    def clear(self) -> None:
+        self._cache.clear()
 
     def encode(self, words):
         words = [words] if isinstance(words, str) else list(words)
@@ -68,8 +79,9 @@ class MiniLMEncoder:
         text = " ".join(str(w) for w in words).strip()
         if not text:
             return _carry(np.zeros(E_DIM), tg)
-        v = np.asarray(self._emb.project(self._emb.embed(self.model, [text]))[0], dtype=np.float64)
-        return _carry(v, tg)
+        if text not in self._cache:
+            self._cache[text] = np.asarray(self._emb.project(self._emb.embed(self.model, [text]))[0], dtype=np.float64)
+        return _carry(self._cache[text].copy(), tg)
 
     def topic(self, words) -> int:
         v = np.asarray(self.encode(words))

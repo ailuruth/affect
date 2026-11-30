@@ -1160,3 +1160,17 @@ To change: the reader initialisation in engine/learn/fitted.py `install`.
 - **Fit:** monotone additive, exp link, bounded least squares; directions from half the train people, then fixed (spec). g_o likewise, on its own target (spec §3.2: the listener's own (LP + CR)/2 over 3 s ÷ her median, clipped to [0, 1]).
 
 To change: the smile-onset rule; the subsample size.
+
+## D150. The gate fit's recording runner, built (recorded 2026-11-30T10:46:22Z)
+- **New `engine/dyads/fit_gates.py collect`**, as designed in D149. It drives the engine's own `Run` with `GateInputs.fast` at 30 Hz (his read channels, her recorded own-read channels) and `Run.slow_tick` at 2 Hz (his utterances, his words as delivered, her turns as OwnHeard, V_F). It samples:
+  - **g:** at each of his smile onsets, g_vector, his onset size and her return;
+  - **g_o:** every 2 s, go_vector and its target.
+- Samples go to ~/affect-models/fitted/gate_samples.npz: per-onset data, never committed.
+- **Supporting changes:**
+  - **New `engine/dyads/recording.py`:** a recorded person's 33 channels and transcript, moved out of eval/recorded.py so the engine can use it; eval imports it.
+  - **`laughs.onsets`:** every E⁺ crossing with its jaw-test flag (D149). `laugh_onsets`, the battery's E-laugh instrument, is unchanged.
+  - **`MiniLMEncoder`:** a text cache and a `prime(texts)` batch call, so a direction's delivered prefixes are embedded once.
+- **Trial** with untrained parts, nothing written: 18 directions in 45 s, mostly computing all people's scales, and about 0.25 s per direction. Peak memory 4.0 GB. 116 onsets, 26 laughs, about 6.5 onsets per direction.
+- **Planned run:** 3,000 directions (of about 20,500) once the splits_v3 fits exist, about 1–2 h. The gate fit itself (monotone additive, exp link, bounded least squares, m_ref) follows.
+
+To change: --directions; GO_EVERY, RETURN_WIN, SIZE_S in engine/dyads/fit_gates.py.
