@@ -1290,3 +1290,20 @@ To change: the reference clip (its text, or another af_bella rendering).
   - With MiniCPM-o now the turn-taking layer (D155), this fit may be superseded. That is for research/mechanism/.
 
 To change: the clone commit or build flags; θ_end after M6 measures L.
+
+## D158. Hidden-state plumbing for MiniCPM-o: read after each decode, write a control vector before the next (recorded 2026-11-30T12:44:03Z)
+- **Operator point 2 (D155):** until a coupling design arrives, build the plumbing only.
+- **Engine side: `engine/interaction/omni_bridge.py`.**
+  - A Unix-domain socket the engine listens on: local only, mode 0600.
+  - `latest()` returns the last hidden state and its position. `write(il_start, il_end, vectors)` sends a per-layer control vector; None clears it.
+  - Framed little-endian binary; float vectors only, never text (D155: "never through prompt text").
+  - Tested against a stand-in runtime (2 tests).
+- **Runtime side: `engine/interaction/omni_bridge.patch`** against llama.cpp-omni 7bee4334, applied to the clone and built.
+  - New `tools/omni/affect_bridge.{h,cpp}`, inert unless the environment variable AFFECT_BRIDGE names the socket.
+  - **Publish:** after each language-model decode that reads hidden states (`prefill_emb_with_hidden`, `eval_tokens_with_hidden`), the last token's hidden vector (n_embd floats) goes to the engine.
+  - **Apply:** before each of the five language-model decode sites, any whole control-vector frame is read without blocking and applied with llama.cpp's `llama_set_adapter_cvec`, which adds per-layer vectors to the residual stream. The last frame wins.
+  - The speech model's decode (`ctx_tts_llama`) is untouched: the coupling targets Qwen3-8B (D155).
+- **Not yet tested end to end with the real model.** Loading it needs about 9 GB, which waits until the M3 pipeline finishes.
+- **No coupling content:** what to write, at which layers and when, is the research/mechanism/ design.
+
+To change: the frame format (both ends); the hook sites in the patch.
