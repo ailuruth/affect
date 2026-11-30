@@ -29,3 +29,25 @@ Caveat found afterwards: splits_v2 keys people by raw ID. 2 people appear under 
 
 ## Round 2: splits_v3 (D139)
 Transfer of the 10,592 splits_v3 files not on this Mac started at 2026-11-30T08:05:39Z; refits and re-tests follow. **Round 2 cannot be blind:** about 600 of the 970 splits_v3 test files were on this Mac (most of them in splits_v2's test side, scored above) before its predictions can be registered. Its predictions will be the same as round 1's, registered under new ids, and reported as a replication on the corrected split, not as sealed blind tests.
+
+**Fits:** all on the complete splits_v3 train side (research/build/m3-fits-v3.md follows with the pipeline's summary). Test side: 970 files, 50 people. Results JSON: research/eval/results/.
+
+### F16.lambda.v2: fails (the round-1 pass does not replicate)
+Λ_V on utterances the listener answered with a wince, minus Λ_V on the rest:
+- difference −0.00022; 95 % listener-bootstrap interval [−0.00067, 0.00047] (criterion: lower end > 0);
+- 1,423 winced utterances, 29,477 others, 45 listeners, 970 test files;
+- Λ file sha256 4983722c77367230….
+
+**Reading:** round 1's small positive difference (0.00052) was within what this interval allows. On the corrected split, Λ does not rank wince-answered utterances higher. Spec §3.2's rule for a failed part was fixed before fitting; Λ's consequence is written in D159.
+
+### F24.qhat.calibration.v2: passes (q̂ enabled again)
+- **Clause 1 passes:** 1 of 10 equal-count bins outside its 95 % binomial interval (criterion: at most 1).
+- **Clause 2 passes:** expected calibration error 0.0028, below the train base-rate constant's 0.0041.
+- **Laugh rates:** test 1.34 %, train base rate 1.52 %, so q̂ still over-predicts slightly.
+- **Ranking:** weak. Observed rates run from 1.03 % in the lowest bin to 1.58 % in the highest, not monotone.
+- **n:** 34,900 utterances.
+
+**Consequence:** under engine/learn/fitted.py's latest-round rule, q̂ is installed enabled again (D160). Round 1's failure was on the leaky split.
+
+### F22.seamless.v1 and F15.gate.v1
+Running in the pipeline; written here when scored.
