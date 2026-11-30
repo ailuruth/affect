@@ -14,3 +14,4 @@ Measurements of open questions about people that decide between designs whatever
 2. **Outcome-blind counts on the Mac must come before sealing:** unit yields, partner graph cores, VAD crosstalk, prompt recurrence. None can be made from this checkout.
 3. **Overlapping windows and baselines manufacture effects** at the scale being measured. Every unit, baseline and comparison must have an exclusion band.
 4. **One A13 amendment and one VAD transfer** (about 23 MB, allowed by D95) serve all three specs.
+5. **The Mac moved to splits_v3** (D139; operator asked in Q40). Every count in the three critiques that assumed splits_v2 (41 test people, partner-graph cores) must be redone on v3 before sealing.

@@ -39,3 +39,10 @@ D134's Λ target subtracts the 5 s before an utterance began. Segments average a
 - Two predictions were sealed before held-out people reached the Mac: Λ ranks wince-inducing utterances higher, and q̂ is calibrated on new people.
 - The transfer stalled for about 4.5 h after a network outage and was restarted; no data were lost.
 - Design reading: words alone carry little of a listener's moment-to-moment face (Λ) or laughter (q̂). This fits the measurement specs' expectation of small effects and the lessons common to them (measurements/README.md).
+
+## First held-out results and a split change (2026-11-30, D139–D141)
+- **F16 (Λ ranks wince-answered utterances higher) passed** on held-out people: difference 0.00052, interval [0.00017, 0.00108]. Real, and tiny.
+- **F24 (q̂ calibrated on new people) failed:** 6 of 10 reliability bins outside their intervals. Test listeners laugh less than train listeners (1.04 % vs 1.43 %), and q̂ barely ranks. q̂ is installed disabled (= 0).
+- **The pipeline moved to splits_v3** (D76): one person can carry several IDs, and under v2, 2 people sat on both sides. v3 has 50 test people (v2: 41, of whom only 9 had at least 1 h). Round 2 on v3 is a replication, not blind. The operator is asked to confirm in Q40.
+- **F22 on recorded partners** (does the safety net hold an injected delayed copy below each limit, on real held-out people) is sealed blind. It runs once the v3 test side and refits are in.
+- **For the measurement specs:** their critiques' counts assumed splits_v2. The test-side numbers (41 people, the partner-graph estimates) must be recounted on v3 before any sealing.
