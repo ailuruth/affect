@@ -2,7 +2,9 @@
 
 Handed off 2026-11-30, under the operator's answer C2.
 
-**Binding full specification:** research/mechanism/measurements/partner-specificity-source.md, version 4.1. It has had two full critiques (all fixes applied) and a spot-check (measurements/spot-check-partner-specificity-source.md, all fixes applied). Where they differ, the spec holds.
+**Binding full specification:** research/mechanism/measurements/partner-specificity-source.md, version 4.1.
+
+**Amendment after stage A part 1 (2026-11-30):** measurements/partner-specificity-after-stage-a.md (the naturalistic partner graph is nearly separate pairs; adds counts, the within-session upper bound UB and UB_L with gate G2u, and the improvised SRM as a decision for actors). Under spot-check; do not seal before it is marked checked. It has had two full critiques (all fixes applied) and a spot-check (measurements/spot-check-partner-specificity-source.md, all fixes applied). Where they differ, the spec holds.
 
 **This file** restates what to run, the sealed predictions and what counts as failure.
 
