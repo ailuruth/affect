@@ -40,3 +40,17 @@
 - That includes short replies such as "yes, exactly" or "on Tuesday", not only listener tokens over the partner's speech.
 - If the definition was meant to catch speech *over* the partner's (an overlap at the turn's start), "the partner is speaking at the turn's start" would be the stricter reading.
 - I have not changed the definition; this is reported for the seal.
+
+## Stage A recount 2: P3's backchannel range, spec §14 definition (2026-11-30T14:03:08Z; the hand-off's second note)
+
+**Definition (§14):** a turn of ≤ n words that **starts while the other person is speaking** (VAD ∪ words, merged across gaps < 0.30 s, covering the turn's start) and is **followed by the other person's speech within 0.5 s of its end**. Values are the share of a listener-interaction's turns, p10 / p50 / p90.
+
+| n | Naturalistic (n 8,953) | Improvised (n 12,299) |
+|---|---|---|
+| 1 | 0.000 / 0.273 / 0.487 | 0.152 / 0.375 / 0.517 |
+| 2 | 0.000 / 0.351 / 0.596 | 0.200 / 0.478 / 0.642 |
+| 3 | 0.000 / 0.385 / 0.636 | 0.222 / 0.522 / 0.690 |
+
+- **Change from the ±1 s version:** the shares fall by about a fifth (n = 1 median 0.338 → 0.273 naturalistic, 0.427 → 0.375 improvised). They stay well above the lexicon's 0.13.
+- **One plausible contributor, stated, not changed:** the other person's speech intervals are VAD segments merged with their words across gaps under 0.30 s. These run long, and often cover the start of a listener's short turn. Overlapping talk is also frequent in these conversations.
+- The two earlier versions stay above as reports.

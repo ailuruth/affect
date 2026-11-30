@@ -91,9 +91,15 @@ def main() -> int:
                 rows[(stratum, "words")]["backchannel_share_lexicon"].append(float(np.mean(bc)))
                 other = speech[1 - k]
                 near = [any(a <= s0 + 1.0 and b >= s0 - 1.0 for a, b in other) for s0, _, _, _ in ts]
+                # spec §14 (second note): starts while the other is speaking, and the other speaks again within
+                # 0.5 s of its end (they held the floor)
+                over = [any(a <= s0 < b for a, b in other) for s0, _, _, _ in ts]
+                held = [any(a <= e0 + 0.5 and b > e0 for a, b in other) for _, e0, _, _ in ts]
                 for n in (1, 2, 3):
                     bcn = [len(w) <= n and nr for (_, _, w, _), nr in zip(ts, near)]
                     rows[(stratum, "vad_words")][f"backchannel_share_le{n}w_overlap1s"].append(float(np.mean(bcn)))
+                    bcs = [len(w) <= n and o and h for (_, _, w, _), o, h in zip(ts, over, held)]
+                    rows[(stratum, "vad_words")][f"backchannel_share_le{n}w_spec14"].append(float(np.mean(bcs)))
     out = {f"{s}/{m}": {k: {"n": len(v), "p10_p50_p90": q(v)} for k, v in d.items()} for (s, m), d in rows.items()}
     print(json.dumps({"train_files": len(paths), "files_without_vad": no_vad, **out}))
     return 0
