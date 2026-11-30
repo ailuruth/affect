@@ -42,7 +42,9 @@ WEEK0_PORT = 8765
 PAGE_FILES = ("index.html", "app.js", "worker_track.js", "worklet_audio.js", "face.js", "face_lam.js", "speech.js")
 # The avatar the page shows (D164): AFFECT_AVATAR names a zip under avatars/ (models.lock); until the operator's own is
 # built (Q46) it is LAM's released sample, used only to build and measure the pipeline.
-AVATAR = os.environ.get("AFFECT_AVATAR", "lam_sample_p2-1.zip")
+_AVATAR_FILE = Path(__file__).resolve().parents[1] / "config" / "avatar.txt"     # set by tools/install_avatar.py
+AVATAR = os.environ.get("AFFECT_AVATAR") or (_AVATAR_FILE.read_text().strip() if _AVATAR_FILE.exists()
+                                             else "lam_sample_p2-1.zip")
 VENDOR = {"/vendor/tasks-vision/": "mediapipe_tasks_vision_0.10.35/package/",
           "/vendor/face_landmarker.task": "face_landmarker/face_landmarker.task",
           "/vendor/lam/renderer.mjs": "lam_webrender_0.0.9a1/gaussian-splat-renderer-for-lam.module.js",
