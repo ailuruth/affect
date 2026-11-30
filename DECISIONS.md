@@ -1034,3 +1034,14 @@ To change: EMPTY_RELEASED in engine/learn/fitted.py; the topic-slot rule in `Min
 - **The operator is asked to confirm** (research/questions.md): either splits_v3 per D76, or splits_v2 per the spec text.
 
 To change: SPLITS in engine/dyads/loader.py (and `person_of` in engine/dyads/calibrate.py); F24_TESTS in engine/learn/fitted.py.
+
+## D140. M3: the population word reader's fit (recorded 2026-11-30T08:15:37Z)
+- **New `engine/dyads/fit_popreader.py`** fits `PopReader` (spec §3.2): (e[64], topic one-hot[16]) → 64 tanh → (V, A, T), MSE.
+  - **Target:** the speaker's own masked (V, A, T) read, meaned over the 20 s after his utterance's end (the E-need instrument's read). The window needs half its frames valid.
+  - **Training:** Adam, minibatches of 4,096. Early stopping on 10 % of train speakers held aside; the best held-aside epoch's weights are kept.
+  - **Confidence head** (INNATE `reader_confidence_form`): log(var_pred / var_pop), fitted afterwards by Gaussian likelihood with the mean held fixed. The spec names MSE for the reader and a likelihood for its confidence; doing them in two stages keeps the mean exactly the MSE fit.
+  - **Topic slot:** the encoder's rule.
+- **Trial on 300 pairs** (writes nothing): 11,867 utterances, 34 s, 2.5 GB. Held-aside R² is slightly negative with only 4 held speakers, because each speaker's own level dominates.
+- The fit on the complete splits_v3 train side follows the v3 transfer. The spec's fallback for a reader that fails is fixed before fitting: its target becomes max(speaker's later loads, listeners' response).
+
+To change: WINDOW_S, epochs or the stopping rule in engine/dyads/fit_popreader.py.
