@@ -64,7 +64,22 @@ def predicted_hours(ms_per_frame: float, hours_of_data: float, fs: float, ledger
     return (ms_per_frame + channels * ledger_ms_per_frame) * frames / 1000.0 / 3600.0
 
 
-def run(approved: bool = False) -> int:
+def diagnose(per: dict, people: list, hours: dict) -> dict:
+    """Unscored detail of a scored F22 (D162): per channel, the worst slope / c_k per (window, delay) over people and
+    each person's worst; people by index, with their hours. Aggregates only; never registered or scored."""
+    out = {"people_hours": [round(hours[w], 2) for w in people], "delays_s": list(C.F22_DELAYS_S),
+           "windows_s": list(C.WINDOWS_S), "by_channel": {}}
+    for c in CHANNELS:
+        c_k = TABLE.c[TABLE.index(c)]
+        res = [F22.ledger_only(p["u"], c_k, R.FS, r_routes=p["r_routes"], u_neutral=p["u_neutral"]) for p in per[c]]
+        W = np.stack([np.asarray(r["worst_c"], float) for r in res])          # people x windows x delays
+        out["by_channel"][c] = {"worst_by_window_delay": np.round(np.nanmax(W, 0), 3).tolist(),
+                                "worst_by_person": np.round(np.nanmax(W.reshape(len(res), -1), 1), 3).tolist(),
+                                "people_above_1": int((np.nanmax(W.reshape(len(res), -1), 1) > 1.0).sum())}
+    return out
+
+
+def run(approved: bool = False, diag: bool = False) -> int:
     from engine.learn.fitted import install
     from engine.routes.learned_t import Learned
     from eval.m3_data_check import hours_by_person
@@ -92,7 +107,7 @@ def run(approved: bool = False) -> int:
     L = Learned()
     install(L)
     reg = Registry(REGISTRY)
-    tok = reg.start_run(TEST_ID)
+    tok = None if diag else reg.start_run(TEST_ID)
     per = {c: [] for c in CHANNELS}
     for who in people:
         ps = R.person_session(by[who], R.scale_of(by[who]))
@@ -101,6 +116,14 @@ def run(approved: bool = False) -> int:
         for c in CHANNELS:
             k = TABLE.index(c)
             per[c].append({"u": ps.U[:, k], "r_routes": r[:, k], "u_neutral": float(np.mean(ps.U[:, k]))})
+    if diag:
+        d = diagnose(per, people, hours_by_person(paths))
+        out = REGISTRY.parent / "results" / f"{TEST_ID}.diagnostic.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps({"test_id": TEST_ID, "unscored_diagnostic": True, "installed": installed, **d},
+                                  indent=1) + "\n")
+        print(json.dumps({"diagnostic": str(out)}))
+        return 0
     res = {c: F22.run_people(per[c], TABLE.c[TABLE.index(c)], R.FS) for c in CHANNELS}
     obs = {"worst_c_max": max(v["worst_c"] for v in res.values()),
            "frames_changed_max": max(v["frames_changed_counted"] for v in res.values()),
@@ -120,11 +143,12 @@ def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("action", choices=("register", "run"))
     a.add_argument("--approved", action="store_true", help="the operator approved a sitting above 5 h")
+    a.add_argument("--diagnose", action="store_true", help="unscored: per window, delay and person detail (D162)")
     args = a.parse_args(argv)
     if args.action == "register":
         print(json.dumps(Registry(REGISTRY).register(PREDICTION)))
         return 0
-    return run(args.approved)
+    return run(args.approved, args.diagnose)
 
 
 if __name__ == "__main__":

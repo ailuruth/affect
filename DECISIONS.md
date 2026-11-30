@@ -1369,3 +1369,19 @@ To change: the latest-round rule in engine/learn/fitted.py (`f24_failed`).
 - **Training package:** cut to the Seamless data preparation and the other-person filter (training/README.md).
 
 **To change:** a new operator decision. Re-adopting MiniCPM-o would mean re-downloading its GGUF set at the pinned revision and restoring the removed code from git history (commit before this one).
+
+## D162. F22 fires on recorded partners: a slow delayed copy gets past the safety net on 5 of 6 channels (recorded 2026-11-30T16:25:33Z)
+
+**Result:** F22.seamless.v1, sealed blind before its run, scored at 2026-11-30T16:16:04Z on 10 test people (24.3 h). A gain-1 copy of his channel delayed 10–300 s and injected after assembly renders above the per-expression ceiling c_k on 5 of the 6 Seamless face channels:
+- LD 4.64 c_k, JO 3.68, BO 1.95, BI 1.34, CR 1.09;
+- LP stays under, at 0.89.
+
+The safety net changes no frame of the counted routes (0.0 %). **F22 is a falsifier (spec §5.1). It has fired:** the claim that the governor and ledger bound an uncounted slow mirror of his face fails on recorded partners.
+
+**What is not done:**
+- No threshold, ceiling or governor constant is changed. Spec §3.2's disable-on-failure rule covers fitted parts, not the safety net, and changing the net is a design question.
+- No live session uses the agent's face from these channels until this is answered. M7's F22 live monitor stays as specified.
+
+**What runs:** an unscored diagnostic rerun (`eval/f22_recorded.py run --diagnose`, about 2.4 h). It writes the worst slope per window × delay and each person's worst to research/eval/results/F22.seamless.v1.diagnostic.json, so the failure can be located. The result goes to research/build/m3-heldout.md and to the search session, which owns the core's design (research/mechanism/).
+
+**To change:** the safety net's design (design-scaled-safety-net.md) is the place, by a new decision. A fix would be tested as F22 v2, sealed before its run.

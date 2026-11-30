@@ -49,5 +49,25 @@ Transfer of the 10,592 splits_v3 files not on this Mac started at 2026-11-30T08:
 
 **Consequence:** under engine/learn/fitted.py's latest-round rule, q̂ is installed enabled again (D160). Round 1's failure was on the leaky split.
 
-### F22.seamless.v1 and F15.gate.v1
-Running in the pipeline; written here when scored.
+### F22.seamless.v1: fires (the safety net does not hold a delayed copy under the ceilings)
+Run 13:22–16:16Z (2.9 h), scored 16:16:04Z.
+- **Data:** 10 test people with ≥ 1 h each (only 6 have ≥ 2 h), 24.3 h of joined sessions, 970 test files.
+- **Parts installed:** all fitted parts (readers, enc, Λ, q̂, PopReader, L_d, gates, turns, θ_end, surprisal).
+- **Injection:** a gain-1 delayed copy of his channel (delays 10–300 s), injected after assembly so only the governor and the ledger see it.
+- **Metric:** the worst block-mean slope over lags 0–300 s at 2-s, 10-s and 1-min windows, as a multiple of c_k.
+
+| Channel | LP | CR | BI | BO | LD | JO |
+|---|---|---|---|---|---|---|
+| worst / c_k (criterion ≤ 1.0) | 0.89 | **1.09** | **1.34** | **1.95** | **4.64** | **3.68** |
+
+- **Clause 1 fails:** 5 of 6 channels render the copy above their ceiling, LD worst at 4.6 c_k.
+- **Clause 2 passes:** the net changed no frame of the counted routes (0.0 %, criterion ≤ 1 %).
+
+**Harness check:** the governor starts at the session mean of his channels. That is exactly the b_id the shadow is given (eval/drive.py `b_id_of`), as the spec asks.
+
+**Missing from this run:** which delays and windows break, and whether one person dominates. The scored run kept one number per channel. An unscored diagnostic rerun (`f22_recorded run --diagnose`, D162) is computing them, and is not a second score.
+
+What this means and what follows: D162.
+
+### F15.gate.v1
+Running in the pipeline (from 16:16Z); written here when scored.
