@@ -1,3 +1,4 @@
+from pathlib import Path
 """A13 and the allow-list of the Seamless loader (engine/dyads/loader.py): refused fields never reach a URL or a
 file open; only allow-listed (or, for the pilot, pilot) fields; arrays load without pickles."""
 import numpy as np
@@ -45,3 +46,23 @@ def test_vad_is_allowed_as_timing_numbers_only():
         Ld.load_vad('{"start": "0.5", "end": 1.0}\n')
     with pytest.raises(Ld.Refused):
         Ld.url("improvised", "dev", "metadata/" + Ld.DENY_FIELDS[1], "V00_S0644_I00000129_P0799")
+
+
+def test_audio_once_deletes_the_file_even_on_error(tmp_path, monkeypatch):
+    monkeypatch.setattr(Ld.disk, "room_bytes", lambda *a, **k: 10**12)
+    seen = {}
+
+    def opener(url, dst):
+        seen["url"] = url
+        Path(dst).write_bytes(b"RIFF")
+    with Ld.audio_once("naturalistic", "train", "V00_S0001_I00000001_P0001", root=tmp_path, opener=opener) as p:
+        assert p.exists()
+        kept = p
+    assert not kept.exists() and seen["url"].endswith("/naturalistic/train/audio/V00_S0001_I00000001_P0001.wav")
+    with pytest.raises(RuntimeError):
+        with Ld.audio_once("naturalistic", "train", "x", root=tmp_path, opener=opener) as p:
+            kept = p
+            raise RuntimeError("boom")
+    assert not kept.exists()
+    with pytest.raises(Ld.Refused):                 # the general path still refuses audio
+        Ld.url("naturalistic", "train", "audio", "x")

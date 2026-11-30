@@ -44,3 +44,25 @@ The width is confirmed when the feature hook is built (below). If it is wider th
 - m_b ("the share of her onsets that follow his most recent segment rather than an earlier one") needs an outcome-blind operational definition of "follows".
 - Proposed: the segment whose end is nearest before her onset, within the 30-s window, counted as his most recent one or not.
 - This is my reading; confirm or replace it before m_b is computed.
+
+## Stage A, part 2: the feature hook and the audio path (2026-11-30T19:46:53Z)
+
+**m_b:** the search session's definition (to-test, answer of 19:42Z) replaces my reading. It is computed as specified.
+
+**The z hook:**
+- **Where z comes from:** MaAI's VapGPT.forward_batch, the joint transformer output `out["x"]` that feeds the prediction head (vap_head). It is captured with a forward hook on the transformer module inside the release's own call: one pass, the release's computation.
+- **Check on 90 s of synthetic two-speaker audio, en_kyoto:** MaAI's own outputs (p_now, p_future, vad, p_bins, …) are **bit-identical** with the hook in place, and **z is 256-wide, one row per 100-ms frame** (900 for 90 s). The 13.8-GB train-side estimate stands.
+
+**E1 reuse:** declined, as the search session allowed. E1 wants the per-channel CPC encoder output. Two channels at 256-d and 10 Hz add another 27.6 GB, beyond the room left after z (19.4 − 13.8 = 5.6 GB). E1 re-extracts later.
+
+**Audio path:**
+- Seamless audio is at `<label>/<split>/audio/<file_id>.wav`: 45.7 MB for an 8-min file, 48 kHz.
+- **engine/dyads/loader.audio_once** downloads one file to a temporary path and deletes it on exit, even on error. `url` and `fetch` still refuse "audio", so audio can never be kept (tests/test_dyad_loader.py).
+- Streaming the train side for both people is about 500 GB of transfer, nothing kept.
+
+**One question before the 54-hour extraction run.** z is a joint representation of the two channels, and the model is not symmetric in them (channel 1 against channel 2). Each conversation has two listeners. Storing z in both orders doubles the size to 27.6 GB, which does not fit. Which should it be?
+- **(a)** One order per conversation, with channel 1 = the person whose onsets are scored. Each person's onsets then use a different pass, so both orders are needed: does not fit.
+- **(b)** One fixed order per conversation (channel 1 = P with the lower id). Each listener's z is then computed with her in channel 1 for half the people and channel 2 for the other half. That is consistent within a person, but not across people.
+- **(c)** Both orders, at a reduced width: a 128-d PCA fitted in fold (§8's fallback), 13.8 GB in all.
+
+Until this is answered, the extraction runs on nothing.

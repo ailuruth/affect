@@ -8,8 +8,9 @@ Only these streams are ever requested or opened, on the operator's Mac only:
   words; signs not yet confirmed; units radian-like) and `movement/gaze_encodings` [2] (documented as an encoding of
   gaze direction; its axes are not yet confirmed). `movement/head_encodings` (documented as a neural encoding of
   head position and rotation) stays a pilot-only field;
-- the audio, read only to compute pitch, loudness and timing numbers, file by file (D95). It is never kept.
-  The audio fetch is not built yet;
+- the audio, read only to compute numbers from it, file by file (D95: pitch, loudness, timing; D168 (c): the turn
+  model's frame features for M6), through `audio_once` only: one file to a temporary path, deleted as soon as the
+  numbers are taken, even on error. `url` and `fetch` still refuse "audio", so audio can never be kept;
 - `metadata/vad`, voice-activity segments as timing numbers only (operator, Q41, D154): `load_vad` refuses any row
   with a key other than `start` and `end`, or a value that is not a number.
 
@@ -19,7 +20,9 @@ engine/config/disk.py for room within the operator's limits.
 """
 from __future__ import annotations
 
+import contextlib
 import os
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -108,3 +111,30 @@ def load_npy(p: Path) -> np.ndarray:
     check_a13(p.name)
     check_a13(str(p.parent))
     return np.load(p, allow_pickle=False)
+
+
+AUDIO_EXT = "wav"
+
+
+@contextlib.contextmanager
+def audio_once(label: str, split: str, file_id: str, root: Path = ROOT, opener=urllib.request.urlretrieve):
+    """Yield the path of one Seamless audio file, downloaded to a temporary file that is deleted on exit, even on
+    error (D95, D168 c): its numbers are taken inside the block and the audio is never kept. Refuses below the
+    operator's disk limits (room for the file and a margin)."""
+    for part in (label, split, file_id):
+        check_a13(part)
+    if disk.room_bytes(root if Path(root).exists() else Path(root).parent) < 500_000_000:
+        raise Refused("no room within the operator's disk limits")
+    u = f"{BASE}/{label}/{split}/audio/{file_id}.{AUDIO_EXT}"
+    tmpdir = Path(root) / "tmp_audio"
+    tmpdir.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(suffix=".wav", dir=tmpdir)
+    os.close(fd)
+    try:
+        opener(u, tmp)
+        yield Path(tmp)
+    finally:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
