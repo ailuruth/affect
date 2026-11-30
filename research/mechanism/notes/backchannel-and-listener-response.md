@@ -26,8 +26,8 @@ What I read (2026-12-01), all from arXiv HTML (converted to text) unless stated:
 - **Abstract only:** Window Likelihood (2610.35581); "Does Listening Matter?" AI clone (2608.19527); TANDE (2607.13357); MFR-Net (2308.16635); DiTaiListener (2504.04010); Amer et al. 2023 (2306.01656); Inoue et al. 2025 laughable contexts (2501.16635); Pan et al. 2026 back-channel scheduling (2611.24086).
 - **Not reachable (ACL Anthology, ISCA, ACM, Semantic Scholar and OpenAlex were all blocked or rate-limited), so not read:**
   - Jang et al. 2021, BPM_MT (EMNLP). It is described below only as other papers describe it;
-  - Park et al. 2024, EACL Findings;
-  - Adiba et al. 2021, ICASSP;
+  - Park et al. 2024 ("Improving backchannel prediction with LMs"; venue not checked);
+  - Adiba et al. 2021 (venue not checked);
   - Fukunaga et al. 2025, Interspeech;
   - Ishii et al. 2021, IVA.
 - **Already in the repo, not re-read today; cited from those notes:**
@@ -105,7 +105,7 @@ What I read (2026-12-01), all from arXiv HTML (converted to text) unless stated:
 
 **BPM_MT (Jang et al., EMNLP 2021): not read.** As CAMA-BC and Qian & Skantze describe it, it is a text + audio predictor (BERT-family text) with sentiment classification as an auxiliary task. Its four classes, NoBC / Continuer / Understanding / Empathy, were reused by CAMA-BC on Korean counselling data. In CAMA-BC's re-run it scores macro-F1 47.97 on KC-Dialog.
 
-**Park et al. 2024 (EACL Findings), Adiba et al. 2021 and Fukunaga et al. 2025: not read.**
+**Park et al. 2024, Adiba et al. 2021 and Fukunaga et al. 2025: not read.**
 - Hafsati & Loughzali's related work (vap note) describes Park et al. as using "conversation-pattern features" and Fukunaga et al. as conditioning on age, gender and relationship.
 - Qian & Skantze list Fukunaga et al. as "using general speaker and listener information".
 
@@ -523,5 +523,5 @@ Kong 2025 (weights as an implicit person-level latent) and Hafsati's amortised s
 - Jain, Leekha, Shah, Shukla. Exploring Semi-Supervised Learning for Predicting Listener Backchannels. https://arxiv.org/abs/2101.01899 (dataset, personality analysis, agent)
 - Gedeus, Good, Wagener, Taylor. TANDE: Disentangling Verbal and Nonverbal Backchannels in Emotional AI-Avatar Conversations with Young Adults. https://arxiv.org/abs/2607.13357 (abstract)
 - Pan, Landreth, Singh. Constructing Dynamic Conversations with Neural Back-channel Generation and Voice-line Scheduling. https://arxiv.org/abs/2611.24086 (abstract)
-- Not read (unreachable hosts): Jang et al. 2021, BPM_MT (EMNLP 2021); Park et al. 2024 (EACL Findings); Adiba et al. 2021 (ICASSP); Fukunaga et al. 2025 (Interspeech); Ishii et al. 2021 (IVA). Described only as cited by the papers above.
+- Not read (unreachable hosts): Jang et al. 2021, BPM_MT (EMNLP 2021); Park et al. 2024; Adiba et al. 2021; Fukunaga et al. 2025 (Interspeech); Ishii et al. 2021 (IVA). Described only as cited by the papers above.
 - Repo notes relied on, not re-read today: notes/vap-turn-taking.md; notes/full-duplex-bench.md; notes/zhang-wang-song-2026-ifrga-intentional-facial-reaction-agent.md; research/ward-tsukahara-2000-backchannel-low-pitch.md; research/ng-2022-learning-to-listen.md; research/ng-2023-lm-listener.md; research/jung-2025-difflistener.md; research/react-challenge-baselines.md; research/song-2026-react2026-challenge.md; research/react-followups-reactface-reactdiff-perfrdiff.md.
