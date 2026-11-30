@@ -1277,3 +1277,16 @@ To change: the operator.
 - **Download started** at 2026-11-30T12:23:28Z: openbmb/MiniCPM-o-4_5-gguf at revision 47eeee5b, the Q4_K_M set (about 8.9 GB) into ~/affect-models/minicpm_o_4_5_gguf. Its files go into models.lock (A17) when it completes.
 
 To change: the reference clip (its text, or another af_bella rendering).
+
+## D157. llama.cpp-omni built for the MiniCPM-o measurement; θ_end fitted (recorded 2026-11-30T12:34:57Z)
+- **cmake 4.5.1** installed with Homebrew; Xcode command-line tools and Apple clang 21 were already present.
+- **llama.cpp-omni** (tc-mb, MIT) cloned at commit 7bee4334 into ~/affect-models/runtime/llama.cpp-omni. That is inside the engine's disk cap and outside git.
+  - The CMake files were read first for configure- and build-time downloads: llguidance (off by default), KleidiAI (off by default), and the web-UI asset script (switched off).
+  - Configured `-DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_CURL=OFF`, Metal on (the macOS default). Built `llama-omni-server` and `llama-omni-cli` only: 85 s, 0.46 GB, 96 MB.
+  - The CLI runs. No model has been loaded yet: that takes about 9 GB, and waits for the M3 pipeline to finish so the operator's memory limits hold.
+- **θ_end (D147),** on 37,496 val silences: 0.5 at both the provisional L = 2.2 s and 3.5 s.
+  - Lower thresholds would bring replies earlier but exceed θ = 0.5's false-start rate (0.36 % at 2.2 s), so the constraint binds.
+  - The would-be replies are still about 2.1 s later than recorded listeners' (Wasserstein-1 2.08 s). That is mostly the latency itself, which M6 measures for real.
+  - With MiniCPM-o now the turn-taking layer (D155), this fit may be superseded. That is for research/mechanism/.
+
+To change: the clone commit or build flags; θ_end after M6 measures L.
