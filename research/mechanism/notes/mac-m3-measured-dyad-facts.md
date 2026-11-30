@@ -67,3 +67,10 @@ D134's Λ target subtracts the 5 s before an utterance began. Segments average a
 - **Units after thinning:** a median of 2 silent-listening units per listener-interaction. About 21–25 % of listener-interactions have only 1.
 - **Prompt:** the `I` part of the file id is the prompt hash, so prompts never recur within a session. 842 of 976 train prompts recur across sessions with different partners.
 - **Actors** are not identifiable from the metadata read.
+
+## M3 on splits_v3 (D159, 2026-11-30)
+
+- **The build core's gate g does not beat a constant** on held-aside listeners (MSE 0.1685 against 0.1678). g_o barely does.
+- **F16 (Λ ranks wince-answered utterances higher) does not replicate** on splits_v3: −0.00022, interval [−0.00067, +0.00047]. Round 1's small pass did not hold.
+- **Test hours:** only 6 of the 50 test people have ≥ 2 h, and 10 have ≥ 1 h.
+- **For the search:** the population word readers carry less than the earlier numbers suggested. That strengthens the expectation that M2 and M4 find little in words alone. It also raises the stakes of M1–M4 as the only direct tests of where human signal lies.
