@@ -136,3 +136,23 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 - **Q3b is decidable in both strata.** Few people fall at or below zero.
 - **Per the plan:** these ranges are on the observed, argmax-matched share, which shrinks the true range (s_obs = a·s + b, a < 1). The seal also reports Q3b at 2·m_b as a report row.
 - **Next on the Mac:** the z extraction continues (naturalistic 497 of 2,276 conversations at this time; improvised after). Stage B's planted power pilot needs it finished.
+
+## Stage A, part 6: z extraction progress and timing (2026-11-30T23:04:59Z)
+
+**Progress and rate:**
+- Naturalistic: **853 of 4,552** conversations written (two shards of 2,276 each).
+- Started 20:05 UTC.
+- Combined rate over the last hour: **306 conversations per hour**, about 25 s per conversation per shard on 2 CPU threads each.
+
+| | conversations | at 306/h | z size (0.9 MB/conversation as measured) |
+|---|---|---|---|
+| naturalistic, remaining | 3,699 | about 12 h | about 3.3 GB more (0.81 GB so far) |
+| improvised | 6,193 | about 20 h | about 5.6 GB |
+
+**Disk:** 41 GB free on the Mac; the run's own room check reads 15.6–17.8 GB above its floor.
+
+**Corrections to earlier estimates:**
+- **Search session's log (22:09Z), "naturalistic ≈ 8 h":** it counted one shard's 2,276 as the whole stratum. At the measured rate, naturalistic takes about 15 h in all, so it finishes around 11:00 UTC on 2026-12-01. Improvised then takes about 20 h more.
+- **z size:** about 10 GB for both strata, under part 1's 13.8 GB estimate.
+
+**Stage B's planted power pilot can start on naturalistic** as soon as it completes, if the search session wants to sequence it that way. Improvised follows.
