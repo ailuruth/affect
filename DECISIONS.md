@@ -1307,3 +1307,18 @@ To change: the clone commit or build flags; θ_end after M6 measures L.
 - **No coupling content:** what to write, at which layers and when, is the research/mechanism/ design.
 
 To change: the frame format (both ends); the hook sites in the patch.
+
+## D159. The M3 pipeline's fits on splits_v3; F16 does not replicate; a Finder file stopped the pipeline (recorded 2026-11-30T13:12:03Z)
+- **Fits on the full splits_v3 train side** (21,490 files), all in research/build/m3-fits-v3.md once the pipeline finishes:
+  - **gates:** 3,000 directions, 22,704 onsets. g does **not** beat a constant on held-aside listeners (MSE 0.1685 against 0.1678). g_o barely does (0.1076 against 0.1077). m_ref 0.759.
+  - **signs:** the same 4 positive smile-channel pairs.
+  - **data check:** all 50 test people present, but only 6 with ≥ 2 h and 10 with ≥ 1 h (51.1 valid hours, median 0.77 h). The spec's 50-with-2-h is not met on splits_v3 either. F22 uses the 10 with ≥ 1 h, as the spec fixes.
+- **F16 round 2 (`F16.lambda.v2`, a replication, registered before its run): fails.**
+  - Difference −0.00022, interval [−0.00067, +0.00047], on 1,423 winced and 29,477 other utterances from 45 listeners.
+  - Round 1's small pass on splits_v2 (+0.00052, [0.00017, 0.00108]) does not replicate on the corrected split with refitted parts. Λ does not rank wince-answered utterances higher on new people.
+- **The stop:** a `.DS_Store` file, which macOS Finder writes when a folder is opened, appeared in the MiniLM folder. `embed.load` checks every file in that folder against models.lock (A17) and refused it.
+  - A17 worked as designed, but the file is folder metadata the encoder never loads. `embed.load` and the Whisper loader now skip files named exactly `.DS_Store`; every file a model can load is still checked. The existing ones were deleted.
+  - F16's first round-2 run had read the test faces (the wince flags) but computed no Λ prediction and scored nothing before it stopped. The rerun is the only scored run.
+- **The pipeline resumed** at F16 with `--from`. F24 round 2, F22 and F15 follow.
+
+To change: the .DS_Store exclusion in engine/boundary/embed.py and engine/boundary/asr/utterance.py.

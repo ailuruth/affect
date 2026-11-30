@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "F24.qhat.calibration.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "F24.qhat.calibration.v2",
+  "statement": "On held-out (test) people, q\u0302's reliability curve (10 equal-count bins) has observed listener-laugh rates outside the bins' 95 % binomial intervals in at most 1 bin, and q\u0302's expected calibration error is below that of the train base-rate constant. (Round 2, on splits_v3 with fits refitted on its train side; registered after about 600 of its 970 test files were already on this Mac and most of them scored in round 1 on splits_v2: a replication, not a blind test.)",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "le",
+     "readout": "bins_outside",
+     "value": 1.0
+    },
+    {
+     "op": "lt_readout",
+     "readout": "ece",
+     "other": "ece_base_rate"
+    }
+   ]
+  },
+  "harness": "held_out",
+  "falsifier": "F24",
+  "source": "spec \u00a75.1 F24 (q\u0302 clauses 1-2; absorbs F13)",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T13:11:37.252694+00:00",
+ "content_sha256": "7798977dc55c7bdb267161d1219764878940addfbed77f02b2ff2237bdb618ae",
+ "sha256": "157d64e33d70811e7391e6ba5b54b36d161c55c099be04c1891ea84152ccc1e1"
+}

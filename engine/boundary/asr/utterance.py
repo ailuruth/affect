@@ -20,7 +20,7 @@ class UtteranceRecogniser:
         os.environ["HF_HUB_OFFLINE"] = "1"
         os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
         for p in Path(model_dir).rglob("*"):
-            if p.is_file() and ".cache" not in p.parts:
+            if p.is_file() and ".cache" not in p.parts and p.name != ".DS_Store":   # Finder metadata, never loaded
                 check_a17_model(p)
         import mlx.core as mx
         import mlx_whisper

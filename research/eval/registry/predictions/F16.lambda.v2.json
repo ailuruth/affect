@@ -1,0 +1,21 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "F16.lambda.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "F16.lambda.v2",
+  "statement": "On held-out (test) people, \u039b's predicted V response to utterances answered with a wince (the listener's masked V >= 0.4 over 0.5-5 s after the utterance end) is above its prediction for the other utterances: the lower end of the 95 % listener-bootstrap interval of the difference in mean \u039b_V is above 0. (Round 2, on splits_v3 with fits refitted on its train side; registered after about 600 of its 970 test files were already on this Mac and most of them scored in round 1 on splits_v2: a replication, not a blind test.)",
+  "criterion": {
+   "op": "gt",
+   "readout": "diff_lo95",
+   "value": 0.0
+  },
+  "harness": "held_out",
+  "falsifier": "F16",
+  "source": "spec \u00a75.1 F16; \u00a73.2 \u039b",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T13:09:49.951380+00:00",
+ "content_sha256": "81add94a7e8342b139dd19d7911e1d198a0f0717af004a71e70accd97b8783ca",
+ "sha256": "998b5cf6d004c661e904ff3bf79141b5f43df5f83e651dbf1ab3ee0c3e4383bb"
+}

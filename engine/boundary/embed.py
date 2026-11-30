@@ -27,7 +27,9 @@ def load(model_dir: Path = MODEL_DIR):
     """The sentence encoder, from local files that all match models.lock."""
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-    files = [p for p in Path(model_dir).rglob("*") if p.is_file() and ".cache" not in p.parts]
+    # every file the encoder could load is checked; macOS Finder's .DS_Store (folder metadata, never loaded) is not
+    files = [p for p in Path(model_dir).rglob("*")
+             if p.is_file() and ".cache" not in p.parts and p.name != ".DS_Store"]
     if not files:
         raise FileNotFoundError(f"{model_dir}: no model files (run tools.week0.download_models)")
     for p in files:
