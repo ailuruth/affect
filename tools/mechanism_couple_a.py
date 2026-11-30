@@ -2,7 +2,9 @@
 the human ranges, outcome-blind, on the splits_v3 train side, aggregates only. Per listener-interaction: speaking share
 (the person's speech time over the interaction's span), turn length (s and words; a turn is a maximal run of one
 person's words between the partner's), and the backchannel-like share of turns (wt0-lists.md: <= 3 tokens, all in
-INTERJ ∪ YES ∪ NO ∪ {<laugh>}). Speech by VAD ∪ words (primary since Q41, D154) and by words only (WT), per stratum;
+INTERJ ∪ YES ∪ NO ∪ {<laugh>}), kept as a report; and, as the spec defines it (M5 §5; the note of 2026-11-30 in the
+hand-off), without a lexicon: a turn of <= n words (n = 1, 2, 3) that starts while the other person has speech (VAD ∪
+words) within ±1 s of the turn's start. Speech by VAD ∪ words (primary since Q41, D154) and by words only (WT), per stratum;
 quantiles p10, p50, p90 over listener-interactions.
     uv run python -m tools.mechanism_couple_a
 """
@@ -66,6 +68,12 @@ def main() -> int:
         if span_end <= 0:
             continue
         tt = turns(people)
+        speech = {}
+        for k, p in enumerate(ps):
+            wt0, _, _ = intervals(people[k])
+            vp0 = vad_path(p.parent.parent.name, p.parent.name, p.stem)
+            vad0 = [tuple(x) for x in json.loads(vp0.read_text())] if vp0.exists() else []
+            speech[k] = merge(list(wt0) + vad0)
         for k, p in enumerate(ps):
             wt, _, _ = intervals(people[k])
             vp = vad_path(p.parent.parent.name, p.parent.name, p.stem)
@@ -80,7 +88,12 @@ def main() -> int:
                 rows[(stratum, "words")]["turn_s_median"].append(float(np.median([e - s for s, e, _, _ in ts])))
                 rows[(stratum, "words")]["turn_words_median"].append(float(np.median([len(w) for _, _, w, _ in ts])))
                 bc = [len(t := norm_tokens(w)) <= 3 and all(x in BC for x in t) for _, _, w, _ in ts]
-                rows[(stratum, "words")]["backchannel_share"].append(float(np.mean(bc)))
+                rows[(stratum, "words")]["backchannel_share_lexicon"].append(float(np.mean(bc)))
+                other = speech[1 - k]
+                near = [any(a <= s0 + 1.0 and b >= s0 - 1.0 for a, b in other) for s0, _, _, _ in ts]
+                for n in (1, 2, 3):
+                    bcn = [len(w) <= n and nr for (_, _, w, _), nr in zip(ts, near)]
+                    rows[(stratum, "vad_words")][f"backchannel_share_le{n}w_overlap1s"].append(float(np.mean(bcn)))
     out = {f"{s}/{m}": {k: {"n": len(v), "p10_p50_p90": q(v)} for k, v in d.items()} for (s, m), d in rows.items()}
     print(json.dumps({"train_files": len(paths), "files_without_vad": no_vad, **out}))
     return 0

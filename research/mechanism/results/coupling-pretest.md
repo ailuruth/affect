@@ -24,3 +24,19 @@
 - VAD adds 3–4 points of speaking share over words alone, from the untranscribed vocalisations WT misses.
 - Improvised turns are shorter and more evenly shared than naturalistic ones.
 - H1's "human speaking-share range" is about 0.16–0.66 naturalistic and 0.29–0.71 improvised (p10–p90).
+
+## Stage A recount: P3's backchannel range with the spec's definition (2026-11-30T13:43:10Z; the hand-off's note after stage A)
+
+**Definition (M5 §5):** a turn of ≤ n words that starts while the other person has speech (VAD ∪ words) within ±1 s of its start. Turns are as above: maximal runs of one person's timed words between the partner's. Values are the share of a listener-interaction's turns, p10 / p50 / p90.
+
+| n | Naturalistic (n 8,953) | Improvised (n 12,299) |
+|---|---|---|
+| 1 | 0.000 / 0.338 / 0.543 | 0.212 / 0.427 / 0.561 |
+| 2 | 0.000 / 0.455 / 0.667 | 0.297 / 0.558 / 0.701 |
+| 3 | 0.000 / 0.500 / 0.732 | 0.349 / 0.618 / 0.762 |
+| lexicon (report, as above) | 0.000 / 0.125 / 0.357 | 0.026 / 0.135 / 0.322 |
+
+**For the search session, before sealing:** the ±1 s condition barely filters. Turns are runs between the partner's words, and normal gaps between turns are under a second, so most turns start within 1 s of the partner's speech. These shares are therefore close to "the share of turns of ≤ n words".
+- That includes short replies such as "yes, exactly" or "on Tuesday", not only listener tokens over the partner's speech.
+- If the definition was meant to catch speech *over* the partner's (an overlap at the turn's start), "the partner is speaking at the turn's start" would be the stricter reading.
+- I have not changed the definition; this is reported for the seal.
