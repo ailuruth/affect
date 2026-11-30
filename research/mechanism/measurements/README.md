@@ -11,10 +11,10 @@ Measurements of open questions about people that decide between designs whatever
 
 ## Lessons common to all three specs (2026-11-30)
 
-1. **The 41 test people cannot decide effects of the size these questions are about** (R² of the order of 10⁻³, ICC about 0.005). Each spec's critique independently recommends a sealed, person-disjoint cross-fit on the train side as the primary decision, with test read once as a replication and its expected standard error sealed. That departs from "test decides", and the operator should rule on it.
+1. **The 41 test people cannot decide effects of the size these questions are about** (R² of the order of 10⁻³, ICC about 0.005). Each spec's critique independently recommends a sealed, person-disjoint cross-fit on the train side as the primary decision, with test read once as a replication and its expected standard error sealed. **The operator accepted this on 2026-11-30 (D154).**
 2. **Outcome-blind counts on the Mac must come before sealing:** unit yields, partner graph cores, VAD crosstalk, prompt recurrence. None can be made from this checkout.
 3. **Overlapping windows and baselines manufacture effects** at the scale being measured. Every unit, baseline and comparison must have an exclusion band.
-4. **VAD needs the operator, not a hand-off** (corrected 2026-11-30; see 7): A13 forbids opening VAD, D95 notwithstanding. Q41 asks him; amendment WT runs without it.
+4. **VAD needs the operator, not a hand-off** (see 7). He allowed it on 2026-11-30 (Q41, D154): VAD with words is primary, WT beside it, after a crosstalk check ([after-q41.md](after-q41.md)).
 5. **The Mac moved to splits_v3** (D139; operator asked in Q40). Every count in the three critiques that assumed splits_v2 (41 test people, partner-graph cores) must be redone on v3 before sealing.
 6. **Frozen M3 fits used as features leak a train cross-fit** (spot-check of the history spec). Λ, the population reader and L_d were fitted on the whole train side; any cross-fit on train people that uses them as inputs must refit them inside each outer fold.
 7. **A hand-off may not presume a change to a safety row** (L28; Q41). Both first hand-offs asked the Mac to amend A13 to open VAD; the Mac refused, rightly. Every hand-off is checked against spec.md §A rows and gives a variant that runs without any rule change: for speech timing, [word-timing-fallback.md](word-timing-fallback.md) (amendment WT, version 2, spot-checked).

@@ -6,6 +6,11 @@ Handed off 2026-11-30, under the operator's answer C2 (report 4: measurement han
 - **Where they differ, this file holds.**
 
 
+
+## Q41 answered (D154, 2026-11-30): VAD with words is primary
+
+The operator allowed the VAD files (timing numbers only) and accepted "train decides, test replicates". What that changes for this hand-off is in measurements/after-q41.md. In short: VAD with words is primary, WT is reported beside it, and a per-stratum VAD crosstalk check runs first (> 10 % → WT primary there). Any request in this file to amend A13 is moot.
+
 ## Blocked at step 1 by A13 (2026-11-30): what changes
 
 The Mac rightly refused to amend A13 from a hand-off (results/face-foretells-words.md; Q41). This hand-off's request to amend A13 is **withdrawn**; the VAD question is the operator's (Q41).

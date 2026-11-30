@@ -4,6 +4,11 @@ Handed off 2026-11-30, under the operator's answer C2.
 
 **Binding full specification:** research/mechanism/measurements/learning-by-living.md, version 2.1. It has had an independent critique (20 fixes, all applied) and a spot-check (all fixes applied; measurements/spot-check-learning-by-living.md). Where they differ, the spec holds.
 
+
+## Q41 answered (D154, 2026-11-30): VAD with words is primary
+
+The operator allowed the VAD files (timing numbers only) and accepted "train decides, test replicates". What that changes for this hand-off is in measurements/after-q41.md. In short: VAD with words is primary, WT is reported beside it, and a per-stratum VAD crosstalk check runs first (> 10 % → WT primary there). Any request in this file to amend A13 is moot.
+
 ## Before anything
 
 - **No rule change is asked for.**
