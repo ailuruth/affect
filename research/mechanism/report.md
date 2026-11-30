@@ -2,6 +2,37 @@
 
 Newest first.
 
+## Report 12: the face safety test (F22): what failed, and a decision for you (2026-11-30T17:50:47Z)
+
+**What the diagnostic run found** (results/f22-diagnosis.md; analysis/f22-failure.md):
+- **The safety net works once it engages:** a slow copy of your face disappears completely after the copy detector engages.
+- **On some real people, the detector engages very late:** 55–60 minutes into a 97-minute session for the worst person. Until then only the ledger acts, and it leaks in proportion to the copy.
+- **The agent's own legitimate expressions are well under the limit** (0.17–0.19 of the ceiling).
+- **So the failure is the detector's waiting time.** The net's own design notes say that cannot be fixed inside a causal net without false triggers.
+
+**What I tried, and withdrew.** An always-on filter on anything outside the listed expression routes. A critic showed it cannot work in this engine:
+- the engine cannot tell exactly which part of the output came from which route once the output is clipped;
+- the filter would then act on ordinary conversations, and could even add face-tracking content;
+- adding a stage to the net is a change to the safety layer, which your rule puts outside this search.
+
+**What remains, for you to choose (they can be combined):**
+1. **Typed routes as the first line of defence (recommended).** No route from your face to the agent's face may exist outside the listed ones. That is enforced by:
+   - the existing type checks, extended;
+   - a check that only the shadow run calls the output assembly;
+   - a test in CI that must fail if anyone plants an unlisted route.
+
+   The net becomes the second line, and F22's failure is recorded as a known limit of the net on some real people. **This changes the safety argument, so it needs your decision.**
+2. **Commission a redesign of the safety net itself** in research/foundations, outside this search.
+3. **Accept a weaker F22,** stated as weaker. If you choose this, the fair version is:
+   - inject the copy before the output's clipping;
+   - read from the start of the session;
+   - report the effect on ordinary conversations;
+   - test more copy shapes.
+
+Until you decide, the Mac keeps the agent's face from using these channels live (D162).
+
+**Still waiting from report 11:** M6's run on the Mac (D164), storing the turn model's audio embeddings, the timing budget ε_T, and Q45.
+
 ## Report 11: the cascaded coupling, the measurement that decides it, and the F22 failure (2026-11-30T16:43:24Z)
 
 **Your decision of 2026-12-01 is recorded** (problem-cascaded-coupling.md). MiniCPM-o is withdrawn, and everything that depended on it is marked withdrawn. The reading, the K rules, the frame's route typing and M5's human ranges carry over.
