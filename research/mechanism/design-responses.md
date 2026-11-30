@@ -53,3 +53,13 @@ A row below can lead to a **core candidate** only if it supplies condition 1 wit
   - **(b) The shadow's scope (K3):** how soon the agent's own words diverge between the real and the shadow run in practice. That decides how much any single-step bound costs. An engine measurement, not a people measurement.
   - **(c) Claude's composition:** how much the selected snippets and drafts carry the state into Claude's words (K9's ≤ log K nats). Measurable only with the live route, after the operator's approvals.
 - **D1/D2.** The operator asked that D1 be revisited after the first measurements. The rows marked "report" above are the evidence for that revisit. A measured cost of K4 (M3 Q3: F more) would be the strongest. Without one, the search will recommend keeping D1.
+
+## M4, learning-by-living (appended 2026-11-30, before any result; the spec is not yet handed off)
+
+| Outcome | Search action | Kind |
+|---|---|---|
+| D3 passes with a structure gain ≥ m (one fifth of POP's gain), across partners | Design a **B_T representation with shared bases and per-person coefficients**, learned from his words and timing. It is aimed at the measured structure and tested against per-person caches and offsets (the standard methods for this problem). It informs knowing only, never scores choices (L25) | **core-candidate direction** (learning sector) |
+| D1 or D2 pass, D3 null | **A per-person offset in B_T** (tempo, vocabulary cache), with its shrinkage prior from the measured τ² | component (parameter from data) |
+| D4 passes with the partner's adapter ≈ his | **A per-session state in B_T**, not a per-person model | component |
+| D5 passes | Recorded. A model of his responses to the agent's acts may shape knowing only. Its use in scoring is forbidden (K4b, L25, Templeton) | report + constraint |
+| All null | Per-person learning at the scale of hours is closed as a source of richness. K14 must be met by structure over topics, episodes and time | close |
