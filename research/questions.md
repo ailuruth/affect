@@ -2,6 +2,36 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Report 26: learned parts on the corrected split, the first safety test failed, and a timing model in place of MiniCPM-o (2026-11-30T16:26:04Z)
+
+**Done:**
+- **The learned parts were refitted on the corrected split** (splits_v3, your answer to Q40). Most learn little that holds beyond their training people. Λ, the part that reads tension in your words, explains almost none of the listener's change.
+- **MiniCPM-o was set up, then removed on your decision (D161).** Its files (8.6 GB) and code are gone; the records stay.
+- **The timing model.** VAP and its newer real-time form MaAI were installed in their own folders and measured beside the engine (research/build/timing-model.md).
+- **Mechanism measurements:** the voice-activity check passed (crosstalk about 2 %), and every unit count was redone with voice activity. The MiniCPM-o coupling measurement was sealed and is now withdrawn.
+
+**Held-out tests on the corrected split** (each prediction sealed before its run):
+
+| Test | Result | What it means |
+|---|---|---|
+| F16, tension in your words | **fails** | the small pass on the old split does not repeat |
+| F24, laugh prediction | passes | q̂ is switched on again |
+| F22, delayed copy of your face | **fails** | a copy of your face delayed by minutes gets past the safety net on 5 of 6 face channels, at up to 4.6 times the allowed amount (D162); a run to find exactly where is going |
+| F15, the laugh-back gate | running | — |
+
+**Timing model:**
+- **MaAI's English models:** about 9 ms of work per 100 ms of audio on the processor, and 0.4 GB.
+- **VAP as released:** cannot keep up live at its trained 20-s window; it is 2–3 times too slow, because it recomputes everything at each step.
+- **Memory:** the whole conversation stack, with MaAI running live, peaked at **7.5 GB** in a 10-minute run, under your 12-GB cap.
+
+**Failed or stopped:**
+- F16 and F22, above.
+- The F22 run took 2.9 h, past my estimate. Its time check now counts both of its passes.
+
+**Needs you:**
+- **Q45 (below):** buy the paid Switchboard recordings for VAP's published test, or accept a stated substitute.
+- **D162:** what to do about the safety net is a design question. It goes to the search session. Nothing is changed meanwhile.
+
 ## Q45. VAP's published turn-taking test needs a paid corpus: buy it, or use a stated substitute? (2026-11-30T15:48:25Z; the speed and memory measurements do not wait)
 
 You asked for VAP's scores on its published evaluation, exactly as published. That evaluation runs on **Switchboard**: recorded English telephone calls sold under licence by the LDC (catalogue LDC97S62). They are not on this Mac. MaAI is the stronger newer model built on VAP. Its published turn-taking test uses Japanese recordings that were never released. Its English model was also trained partly on the Seamless conversations we use as test data, so those cannot test it fairly. (Details: research/build/timing-model.md.)
