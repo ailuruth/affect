@@ -170,3 +170,46 @@ Narrowed as the novelty critique asked:
 | Training | the Jacobian models and the target maps need forward passes of the frozen layer in bf16 on Seamless audio (an operator amendment for raw audio on the cloud), not backprop through the layer. That is much cheaper than round 1 |
 | ≤ 12 GB, real time | α adds a small CPU solve per decode; the layer itself is the risk (F5) |
 | Published benchmarks | Full-Duplex-Bench v1/v1.5 and FD-Bench as regression checks (engine-on against engine-off; state fresh per sample, learning frozen, no face). Duplex-MPE when released. The coupling's own held-out tests in M5 |
+
+## 7. The frame, corrected after the critique (2026-11-30; candidates/critique-coupling-round-2.md fixes 1, 2 and 6)
+
+**F2′. Route H is exact and writes nothing into the residual stream.** His influence, the partner-caused part B_F − B_F^Σ, reaches the layer only as:
+- **(a) A logit bias on the control tokens.** This covers `<|speak|>`/`<|listen|>`, `<|turn_eos|>`, `<|tts_bos|>` and `<|chunk_eos|>`, applied at the decision and turn-end positions only.
+  - The bias vector b_H has a per-token bound, and the KL is computed on the **post-sampler** distribution.
+  - For control tokens the sampler is made smooth: they are kept out of the top-k/top-p truncation and listen_top_k's early return, so their support never changes. The KL is then finite and exactly computable.
+  - Because a logit bias changes nothing in the KV cache, the per-step conditional KL given the shared history *is* this per-position KL. The K2/K3 chain rule composes it over steps without an unaccounted cache term.
+- **(b) An additive shift on the speech generator's conditioning after Qwen** (the 768-d input). It is bounded per channel by the per-expression ceilings, with the ledger at the voice output.
+  - The partner-free comparison voice is the same shift with B_F^Σ instead of B_F. It is computed engine-side with no second layer pass, because the shift is additive and post-Qwen.
+  - **Plumbing:** a TTS-side hook. This is a small change outside D158's envelope, named for the build session.
+
+**Route P (partner-free) may use any operator,** including the residual write, if M5 shows one is needed.
+
+**Every residual-stream write is route P only.** No quantity derived from his face, or from anything his face writes, enters the residual.
+
+**F3′. What reaches Claude, by the chain rule.**
+- Route H's only effect on the layer's words is through (a): the decision and turn-end tokens condition the text that follows. A residual-free logit bias changes the text distribution only through those control tokens, so the KL between the H-on and H-off word streams of a turn is bounded by the sum of the control-token KLs in that turn. The chain rule applies with no cache term.
+- Route (b) never touches the text.
+- **Route R** (the layer's own hearing and sight of him) is not bounded by anything. It remains for the operator's masking decision (F6).
+- **K8 loops** (his face → the agent's timing → his replies → T) are counted at the bound's composed value per turn. That is what the ledger's loop accounting already does for timing.
+
+**F7. The write schedule** (critique fix 6):
+- **Frames are tagged** with (decode site, unit index, position range), and a stale frame is discarded rather than applied.
+- **Route P residual writes** (if any) are set at unit boundaries and cleared after the unit.
+- **Route H biases** apply at the decision and turn-end positions only.
+- **Costs:**
+  - bias vectors: a few floats;
+  - the TTS shift: 768 floats per unit;
+  - a residual frame: up to 36 × 4096 floats (about 590 KB) per unit.
+
+  A residual frame every second is acceptable on the local socket, but its socket and CPU cost must be measured in M6.
+
+**F8. Laughs and arbitration.**
+- The engine's laugh synthesiser and the layer's speech never overlap: the engine schedules a laugh only in a unit where the layer's decision is `<|listen|>`, or after its turn ends.
+- The laugh's timbre is matched to the cloned voice by the synthesiser's own voice parameters, fitted to the reference clip.
+- That is a fit, not a rule. The scheduling itself is learned (π, F4).
+
+**F9. Training order** (critique: the Claude fine-tune changes the Jacobians).
+- If the layer is fine-tuned to take Claude's fragments, that fine-tune comes **first**, and every Jacobian and dose–response in M5 is re-measured on it.
+- The fragment data source is open. Candidates:
+  - dialogue datasets with an assistant's notes;
+  - synthetic fragments made by Claude from Seamless transcripts. That needs the transcripts on the cloud, under the same amendment.
