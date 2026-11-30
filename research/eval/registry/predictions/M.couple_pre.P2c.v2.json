@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.P2c.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.P2c.v2",
+  "statement": "T (speech-input pitch shift, f = 0.2): delta own F0 median >= 1 SD of dose-0 spread, within cost. Predicted: pass",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "P2c.holm_adjusted_p",
+     "value": 0.05
+    },
+    {
+     "op": "eq",
+     "readout": "P2c.within_cost",
+     "value": 1
+    }
+   ]
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v2.json sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:32:18.423045+00:00",
+ "content_sha256": "4ac78d76b5ddc6baa1ccab0b739becc9a00a32cd650ac0203550d5bb04e15930",
+ "sha256": "4445b42f73fbe4d073269d6c601d2c1cc67a5a101aad1561d56c6e76afdb78a5"
+}

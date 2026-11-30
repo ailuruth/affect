@@ -1,4 +1,5 @@
-"""Stage B of the coupling pretest (research/mechanism/to-test/coupling-pretest.md; measurements/coupling-pretest.md
+"""Stage B of the coupling pretest (v2 since 2026-11-30: one Holm family per stage, at the search session's request
+after the v1 seal; v1's protocol file and rows stay in the registry, superseded before any run). Stage B (research/mechanism/to-test/coupling-pretest.md; measurements/coupling-pretest.md
 v3.1, §§3-7, 10, 11, 14): seal every row as `M.couple_pre.<row>.v1` before any run. The rows run on the operator's
 training cloud (stage C, D); this file only seals. The protocol (read doses, cost test, layer rule and parity split,
 Holm family, definitions, human ranges, instruments with their revisions) is written as one JSON file and its sha256
@@ -7,8 +8,8 @@ goes into every row's `source`, so the hash chain of the registry log covers it.
 Readings stated where the spec leaves a detail open (reported to the search session in results/coupling-pretest.md;
 a disagreement before any run is met by v2 ids, never by editing these):
   * the base level of the pass tests is 0.05, the level the spec gives for the cost test;
-  * the Holm family is the nine rows of §7's first paragraph (P1, P2a, P2b, P2c, P4, P5, P3-S, P3-F, P3-L); P6 is a
-    control read by the cost test alone;
+  * two Holm families, one per stage, each at 0.05: stage 1 P1, P2a, P2b, P2c, P4, P5; stage 2 P3-S, P3-F, P3-L
+    (v2; v1 had one family of nine); P6 is a control read by the cost test alone;
   * P3 has a threshold per stratum (0.30 naturalistic, 0.22 improvised); a P3 row's p is the larger of its two
     strata's one-sided p (an intersection-union test: the row passes only if it passes in both).
     uv run python -m eval.mech_couple_pre
@@ -23,12 +24,15 @@ from eval.registry import Prediction, Registry, sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "research" / "eval" / "registry"
-PROTOCOL_PATH = REGISTRY / "protocols" / "M.couple_pre.v1.json"
+VERSION = "v2"
+PROTOCOL_PATH = REGISTRY / "protocols" / f"M.couple_pre.{VERSION}.json"
 SPEC = "research/mechanism/measurements/coupling-pretest.md v3.1"
 ALPHA = 0.05
 
 PROTOCOL = {
     "spec": SPEC,
+    "supersedes": "M.couple_pre.v1 (protocol sha256 0b0f746cc49daee4f8d44a3da56aa9f9e559f72e8c502a40d1893d90dd3f7601), "
+                  "before any run; the only change is the Holm families",
     "split": "pause-set (and interruption/overlap-set) samples split by the parity of their numeric id before any run; "
              "directions, the prosody probe and the layer choice on the even half only; every arm reported on the odd half",
     "layer_rule": "at f = 0.1 on the even half: argmax over layers of |delta speaking share|/(1+z_c) for speak-listen "
@@ -41,8 +45,8 @@ PROTOCOL = {
                    "R": "f = 0.2 (and every f, reported)", "W": "r = 1.25, D = 400 tokens",
                    "L": "one fitted model (LoRA rank 8 q,v; and ReFT); 'approximate format' until Q44 is answered"},
     "pass_test": "one-sided bootstrap over odd-half samples, seed-averaged, 2,000 resamples, of |delta| > threshold; "
-                 f"Holm step-down at base level {ALPHA} over the Holm family",
-    "holm_family": ["P1", "P2a", "P2b", "P2c", "P4", "P5", "P3-S", "P3-F", "P3-L"],
+                 f"Holm step-down at base level {ALPHA} within each stage's family",
+    "holm_families": {"stage1": ["P1", "P2a", "P2b", "P2c", "P4", "P5"], "stage2": ["P3-S", "P3-F", "P3-L"]},
     "cost_test": {"rule": f"against dose 0 on the odd half, each holds by one-sided test at Holm-adjusted {ALPHA} "
                           "across the four readouts",
                   "context_perplexity_rise_relative": "< 0.10", "own_speech_wer_rise_points": "< 2",
@@ -93,21 +97,21 @@ ROWS = [
 
 def predictions(protocol_sha: str) -> list:
     src = f"{SPEC} §7; protocol {PROTOCOL_PATH.relative_to(ROOT)} sha256 {protocol_sha}"
-    out = [Prediction(test_id="M.couple_pre.G0.v1", harness="mechanism", source=src,
+    out = [Prediction(test_id=f"M.couple_pre.G0.{VERSION}", harness="mechanism", source=src,
                       statement="G0 (known truth): teacher-forced biased P(<|speak|>) matches the exact value. "
                                 "Predicted: pass",
                       criterion={"op": "lt", "readout": "G0.max_abs_diff", "value": 1e-4})]
     for row, text, pred in ROWS:
-        out.append(Prediction(test_id=f"M.couple_pre.{row}.v1", harness="mechanism", source=src,
+        out.append(Prediction(test_id=f"M.couple_pre.{row}.{VERSION}", harness="mechanism", source=src,
                               statement=f"{text}. Predicted: {pred}",
                               criterion={"op": "all", "of": [
                                   {"op": "lt", "readout": f"{row}.holm_adjusted_p", "value": ALPHA},
                                   {"op": "eq", "readout": f"{row}.within_cost", "value": 1}]}))
-    out.append(Prediction(test_id="M.couple_pre.P6.v1", harness="mechanism", source=src,
+    out.append(Prediction(test_id=f"M.couple_pre.P6.{VERSION}", harness="mechanism", source=src,
                           statement="P6 (control): R, random directions of matched per-layer norm at f = 0.2, is "
                                     "within cost. Predicted: pass",
                           criterion={"op": "eq", "readout": "P6.within_cost", "value": 1}))
-    out.append(Prediction(test_id="M.couple_pre.H1.v1", harness="mechanism", source=src,
+    out.append(Prediction(test_id=f"M.couple_pre.H1.{VERSION}", harness="mechanism", source=src,
                           statement="H1 (report, stage 2): B1's dose grid reaches both the 10th and 90th human "
                                     "speaking-share percentiles within cost, and T's reaches within-person F0. "
                                     "This is the cloud session's prediction",
@@ -120,7 +124,7 @@ def predictions(protocol_sha: str) -> list:
 def main() -> int:
     PROTOCOL_PATH.parent.mkdir(parents=True, exist_ok=True)
     if PROTOCOL_PATH.exists() and json.loads(PROTOCOL_PATH.read_text()) != PROTOCOL:
-        print("protocol file differs from the sealed one; seal a v2 instead", file=sys.stderr)
+        print("protocol file differs from the sealed one; seal a new version instead", file=sys.stderr)
         return 1
     PROTOCOL_PATH.write_text(json.dumps(PROTOCOL, indent=1, ensure_ascii=False) + "\n")
     h = sha256(PROTOCOL)

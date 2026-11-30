@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.P2b.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.P2b.v2",
+  "statement": "S (pitch steering, f = 0.2): delta own F0 median >= 1 SD of dose-0 spread, within cost. Predicted: fail",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "P2b.holm_adjusted_p",
+     "value": 0.05
+    },
+    {
+     "op": "eq",
+     "readout": "P2b.within_cost",
+     "value": 1
+    }
+   ]
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v2.json sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:32:18.422625+00:00",
+ "content_sha256": "01dcb6c82a767d88e0a0c324716f0f47d1ab40339d814e063f076072dc5ece3a",
+ "sha256": "7f2cf4495b526447d013f89fc808b315e7f4ff036f3b1873ae971fe2cb59642c"
+}

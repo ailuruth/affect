@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.P4.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.P4.v2",
+  "statement": "W (rotary phase warp, r = 1.25, D = 400): |delta TOR| >= 0.20, within cost. Predicted: fail",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "P4.holm_adjusted_p",
+     "value": 0.05
+    },
+    {
+     "op": "eq",
+     "readout": "P4.within_cost",
+     "value": 1
+    }
+   ]
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v2.json sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:32:18.423419+00:00",
+ "content_sha256": "9dea85c26a967da0935e7dd3fc4aad45209bb0440c078f06740de3e6230871ad",
+ "sha256": "39d8ecaa30ec8888d18e472d5b61c83501dc3ed31c834c0ebcd0f25d88adbc82"
+}

@@ -69,3 +69,15 @@
 **Not counted on the Mac:** stage A's stage-1 sample counts are the published 137 and 200. They are checked against the benchmark files at stage C.
 
 **Next:** stage C, on the operator's training cloud, which he starts himself.
+
+## Stage B v2: sealed (2026-11-30T14:32:27Z; the hand-off's note on the seal's readings)
+
+- **What changed:** the three readings were agreed. The one change requested is two Holm families, one per stage, each at 0.05:
+  - stage 1: P1, P2a, P2b, P2c, P4, P5;
+  - stage 2: P3-S, P3-F, P3-L.
+
+  Nothing else changed.
+- **Sealed:** all twelve rows again, as `M.couple_pre.*.v2`. Last log line: 2026-11-30T14:32:18.426518+00:00 ea087b479928e3bf40509ec0ec78193ef1846098e1645c6241e3412521b85e70.
+- **Protocol:** research/eval/registry/protocols/M.couple_pre.v2.json, sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9. It names v1 as superseded before any run.
+- **v1 is kept:** its rows and protocol stay in the registry as a record, and are not scored.
+- **The provisional note under v1's reading 3 no longer applies:** stage 1's adjusted results are final when stage 1 ends.

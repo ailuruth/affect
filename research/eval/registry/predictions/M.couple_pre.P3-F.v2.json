@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.P3-F.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.P3-F.v2",
+  "statement": "F: delta backchannel-like share (n = 2) >= 0.30 naturalistic and 0.22 improvised, within cost (stage 2). Predicted: fail",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "P3-F.holm_adjusted_p",
+     "value": 0.05
+    },
+    {
+     "op": "eq",
+     "readout": "P3-F.within_cost",
+     "value": 1
+    }
+   ]
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v2.json sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:32:18.425150+00:00",
+ "content_sha256": "d1887c7b8ad36870aababce4c38adb0a6c07e54c82ce2e3588d4b00ba7b54f11",
+ "sha256": "845863408256f863f86fe138e0732230c67cba6287cbfc4cbcfdb73af6a5c4e8"
+}

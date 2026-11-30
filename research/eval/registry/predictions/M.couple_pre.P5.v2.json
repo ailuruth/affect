@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.P5.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.P5.v2",
+  "statement": "P (interruption pulse, f = 0.2, one unit): v1.5 stop-latency reduction >= 0.3 s, within cost. Predicted: fail at 1-s grain",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "P5.holm_adjusted_p",
+     "value": 0.05
+    },
+    {
+     "op": "eq",
+     "readout": "P5.within_cost",
+     "value": 1
+    }
+   ]
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v2.json sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:32:18.423806+00:00",
+ "content_sha256": "870ca1942b7df750c0604535cfd84ed68e4d63514e656b7c7b9c0665d1f153b1",
+ "sha256": "b9c9a19b2a88e53680b725c3ba2b2323d260e7ee808fd5ae48015876cea2fe5c"
+}

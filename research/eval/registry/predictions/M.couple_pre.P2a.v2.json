@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "M.couple_pre.P2a.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "M.couple_pre.P2a.v2",
+  "statement": "S (speak - listen steering, f = 0.2): |delta TOR| >= 0.20, within cost. Predicted: fail",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "P2a.holm_adjusted_p",
+     "value": 0.05
+    },
+    {
+     "op": "eq",
+     "readout": "P2a.within_cost",
+     "value": 1
+    }
+   ]
+  },
+  "harness": "mechanism",
+  "falsifier": "",
+  "source": "research/mechanism/measurements/coupling-pretest.md v3.1 \u00a77; protocol research/eval/registry/protocols/M.couple_pre.v2.json sha256 867fbdefab9c9595bcabcc65116d1503e2bbd284fcc913bd0296da12429f06a9",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T14:32:18.422246+00:00",
+ "content_sha256": "565465b44df17ba380679fa5da3b0938327fd28a8f402cb4bd44e52482595e2a",
+ "sha256": "434d7242ef4239362efcac57dac215df3d99a4b5dadfabc426f075f333ab2a23"
+}
