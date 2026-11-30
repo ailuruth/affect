@@ -2,6 +2,31 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q52. Her UIKA face: UIKA's own expression model cannot fully blink or move the brows. Which path? (2026-11-30T21:07:59Z)
+
+**What I found.** The engine drives the face with 52 ARKit weights. UIKA animates with FLAME 2023's 100 learned expressions plus jaw and eye rotations. I translated the first into the second in two ways:
+- **My fit** from two independent published ARKit templates: the LAM authors', and the EMAGE/BEAT2 authors' (Apache-2.0).
+- **BEAT2's published ARKit-to-FLAME matrix, as released.** It was made for a different FLAME expression basis, very likely FLAME 2020: its shapes point the wrong way in UIKA's basis (cosine 0.18), so it cannot be used as is.
+
+**Result:** UIKA's model reproduces about three-quarters of the jaw movements and about 60 % of the mouth, but only about 40 % of brow movements and blinks, and less of the gaze. This is a known limit of FLAME's expression space, which barely models eyelid closure.
+
+**Options:**
+- **(a) UIKA's own model only, as your decision asked.** It is exact to UIKA's own animation (verified to 2.7 µm). Blinks stay partial and brow movements are weaker.
+- **(b) Keep D170, live now.** UIKA's Gaussians are driven by the LAM authors' ARKit rig: full blinks and brows, but not UIKA's own expression model.
+- **(c) Both, recommended.** UIKA's own model, plus, for each ARKit movement, only the part UIKA's model cannot reproduce, taken from the published ARKit template. Exact to UIKA wherever UIKA's model reaches, and full blinks and brows. It costs one more set of per-point directions on the graphics chip.
+
+**Default if you don't answer:** the native renderer is built anyway (it is needed for (a) and (c)), with (c) switchable off. D170 stays live until it is measured.
+
+## Q51. May the Mac run Kyutai's speech-to-text on Seamless train audio, keeping only per-word lag numbers? (relayed from the search session's question E1-a; 2026-11-30T21:07:59Z)
+
+**The purpose:** E1 shows what each ε_T budget costs (D168 d). It needs to know how late the words arrive in live speech recognition.
+- **The matched way:** run the live recogniser (Kyutai STT) over Seamless **train** audio and keep only each word's lag, in milliseconds.
+  - No transcripts are kept.
+  - The audio is streamed and deleted, as for M6.
+  - Nothing leaves the Mac.
+- **(a) Yes:** run it after M6's extraction frees the CPU.
+- **(b) No:** the lag comes from your own conversation recordings instead, and E1 states that its words-only end (budget 0) is probably optimistic.
+
 ## Operator decision, 2026-12-01 (written by Claude in chat on the operator's instruction; answers Q50): the face is built with UIKA, and the avatar is ready
 
 The operator asked Claude (chat) to try every option, pick the best-looking face, carry on, and deliver the files to this Mac. Done on a RunPod A40 (Secure Cloud), now deleted.

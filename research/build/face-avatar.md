@@ -575,3 +575,29 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 - **Lead:** B2F (arXiv 2511.13988) converts ARKit to FLAME with "the ARKit-to-FLAME transformation matrix released in [LZB24]". This is probably EMAGE / BEAT2 (Liu, Zhu, Becherini et al., CVPR 2024), going by the authors' initials.
 - **If it is public and licensed for this use:** take it as published. It comes with its own expression range, from a published dataset.
 - **If not:** keep this fit, with the prior fixed by a stated rule: the strength at which the largest coefficient stays within FLAME's ±3 standard deviations. The rule goes into INNATE.lock, and both fits are compared by the own-face reader once the native renderer runs.
+
+## A published ARKit-to-FLAME mapping, checked (2026-11-30T21:07:59Z)
+
+**What is published:**
+- **Source:** EMAGE / BEAT2's "ARKit2FLAME" (PantoMatrix; huggingface.co/datasets/haiyangliu0/BEAT2_Tools; Apache-2.0, ungated). This is the "[LZB24]" that B2F cites.
+- **mat_final.npy** (sha256 f055de09…): 51 ARKit weights → 100 FLAME expressions + 3 jaw-pose values.
+- **ARkit_FLAME.zip** (sha256 28e79b50…): their 51 ARKit shapes on FLAME's 5,023-vertex mesh (OBJ only, no code).
+- **Stored in** ~/affect-models/third_party/beat2_arkit_flame/, outside git.
+
+**The matrix as released does not fit UIKA's basis:**
+- **Test:** each row pushed through UIKA's own animation, against its ARKit shape (rows matched to shapes by the best one-to-one assignment, at 8,000 Gaussians).
+- **Result:** median relative residual 1.31, worse than no movement.
+- **Why:** the length is right (ratio 1.01) but the direction is wrong (cosine 0.18 median). The matrix's coefficients refer to another FLAME expression basis, very likely FLAME 2020 (BEAT2 is from December 2023). UIKA uses FLAME 2023.
+
+**Their shapes as a second template.** tools/face/arkit_to_flame.py now reads either template. Fitted residuals, median over each group:
+
+| template, ridge | all | jaw | mouth | brows | blink | gaze | max coefficient (worst target) |
+|---|---|---|---|---|---|---|---|
+| LAM, 1e-6 | 0.48 | 0.23 | 0.39 | 0.57 | 0.57 | 0.63 | 14.4 |
+| BEAT2, 1e-6 | 0.44 | 0.24 | 0.36 | 0.57 | 0.57 | 0.75 | 9.8 |
+| LAM, 1e-3 | 0.65 | 0.35 | 0.61 | 0.72 | 0.82 | 0.76 | 4.6 |
+| BEAT2, 1e-3 | 0.64 | 0.36 | 0.55 | 0.72 | 0.82 | 0.88 | 3.5 |
+
+**Reading:** two independent templates agree, so the limit is UIKA's FLAME 2023 expression space, not the mapping. It holds the jaw and mouth, but brows, eyelids and gaze only about half or less: FLAME's expression space barely models blinks.
+
+**Next:** the choice of path goes to the operator as Q52. Until then, by its stated default, the native renderer is built with the option (c) residual switchable.

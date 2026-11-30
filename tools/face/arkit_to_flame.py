@@ -29,14 +29,28 @@ from tools.face import uika_to_lam as U
 JAW, LEYE, REYE = 2, 3, 4
 
 
-def fit(avatar: Path, template: Path, ridge: float = 1e-6) -> tuple:
-    d = np.load(avatar / "avatar.npz", allow_pickle=False)
+def _obj_vertices(p: Path) -> np.ndarray:
+    return np.array([ln.split()[1:4] for ln in p.read_text().splitlines() if ln.startswith("v ")], np.float64)
+
+
+def template_targets(template: Path) -> dict:
+    """ARKit target deltas on FLAME's vertex order, from either published template:
+    - an exported LAM avatar zip (skin.glb; the LAM authors' template_file.fbx), or
+    - a folder holding BEAT2's ARkit_FLAME shapes (bs/Basis.obj, bs/exp/<name>.obj; EMAGE authors, Apache-2.0)."""
+    if template.is_dir():
+        base = _obj_vertices(template / "bs" / "Basis.obj")
+        return {p.stem: _obj_vertices(p) - base for p in sorted((template / "bs" / "exp").glob("*.obj"))}
     with zipfile.ZipFile(template) as z:
         skin = next(n for n in z.namelist() if n.endswith("/skin.glb"))
         j, b = U.read_glb(z.read(skin))
     prim = j["meshes"][0]["primitives"][0]
     names = j["meshes"][0]["extras"]["targetNames"]
-    T = {n: U.accessor(j, b, t["POSITION"]).astype(np.float64) for n, t in zip(names, prim["targets"])}
+    return {n: U.accessor(j, b, t["POSITION"]).astype(np.float64) for n, t in zip(names, prim["targets"])}
+
+
+def fit(avatar: Path, template: Path, ridge: float = 1e-6) -> tuple:
+    d = np.load(avatar / "avatar.npz", allow_pickle=False)
+    T = template_targets(template)
     tri, bary = d["pix_to_v_idx"].astype(np.int64), d["pix_bary"].astype(np.float64)
     bary = bary / bary.sum(1, keepdims=True)
     x = d["xyz"].astype(np.float64)
