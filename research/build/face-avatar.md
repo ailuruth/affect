@@ -747,3 +747,16 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
 2. Keep what lies below UIKA's coverage: hair below the shoulders, shoulders, top of the T-shirt.
 3. Attach it to UIKA's root joint and add it to the avatar.
 4. Measure fps, memory, and the likeness, as published, for REF's views.
+
+## Correction: the published ARKit templates are one template (2026-11-30T22:35:20Z)
+
+**What was checked:** LHM++'s prior bundle holds human_model_files/flame_assets/flame_arkit_bs.npy (ModelScope Damo_XR_Lab/LHMPP-Prior, sha256 33f4b588…, stored in ~/affect-models/third_party/, outside git). It is 52 ARKit vertex-delta shapes on FLAME's 5,023 vertices.
+- **Against the LAM template (front.zip's first 5,023 rig vertices):** matched cosine median 1.000, the same ARKit order, length ratio 1.00.
+- **Against BEAT2's ARkit_FLAME OBJ shapes:** matched cosine median 1.000.
+- The minimum per-target cosines (0.33 and 0.13) are a few targets that differ, not the bulk.
+
+**Correction:** the entry "A published ARKit-to-FLAME mapping, checked" called the LAM and BEAT2 templates "two independent templates" whose agreement located the limit in UIKA's model. They are the same set of shapes, so their agreement adds nothing.
+
+**What stands:** the fit residuals themselves. FLAME 2023's expression space holds that template's jaw and mouth, but blinks, brows and gaze only about halfway or less.
+
+Q52 carries the correction.

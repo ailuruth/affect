@@ -58,6 +58,11 @@ Decisions that are yours (visual identity, data leaving this Mac, new paid servi
 
   My recommendation is now **(b)**.
 
+**Correction (2026-11-30T22:35:20Z): the "two independent templates" are one template.**
+- The LAM authors' ARKit set, BEAT2's ARKit shapes and LHM++'s flame_arkit_bs.npy are the same 52 shapes on FLAME's mesh: median cosine 1.000, same order, same scale.
+- So their agreement was not an independent confirmation.
+- The finding about UIKA's own model rests on the fit itself: FLAME 2023's 100 expressions hold that template's blinks and brows only about halfway. It stands.
+
 **Default if you don't answer:** the native renderer is built anyway (it is needed for (a) and (c)), with (c) switchable off. D170 stays live until it is measured.
 
 ## Q51. May the Mac run Kyutai's speech-to-text on Seamless train audio, keeping only per-word lag numbers? (relayed from the search session's question E1-a; 2026-11-30T21:07:59Z)
