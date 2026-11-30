@@ -97,3 +97,50 @@ All are small beside the turn model's 9 ms. The T-only turn input doubles the tu
 - whether the laugh synthesiser has a non-laugh mode (§2);
 - whether K = 4 Claude short replies per turn fit the ~450 calls/day budget. **They do if returned in the same call as the main draft**, which needs the operator's approval of the fork-line text (Q36);
 - ε_T's value, which is the operator's (as before).
+
+## 9. Version 2: the critique's six fixes (candidates/critique-cascade-a-prime-addendum.md)
+
+**9.1. One divergence bound for H and R together (fixes 1–2).** The reference distribution p⁰, per process and frame, is now the **fully partner-free hazard**, which has three parts:
+- η^{pop,T}, computed with κ_R = 0;
+- the agent's **own channel synthesised from the shadow's own acts**: a third turn-model pass in which the agent's TTS audio is replaced by the shadow's voice-activity and prosody targets;
+- tokens with his F features at neutral and no F-created token.
+
+The per-frame exact KL(p ‖ p⁰) is clipped by bisection against the per-turn budget, so **his whole influence** (H through the tokens, R through his raw prosody, and his effect on the agent's own prosody re-entering the turn model) is bounded by ε_T per turn.
+- The slope ceiling c_R stays as an **extra** guard, not the bound.
+- The y_C → own-prosody → turn-model route is counted inside the KL.
+- The K8 loop (H-caused onsets → his replies → T → B_T) is bounded per turn by the same ε_T, composed over turns.
+
+**Budget allocation, named:**
+- V and F share ε_T;
+- the accountant gives each frame at most twice its share of the remaining budget over the turn's expected remaining frames.
+
+**Stated cost.** In long turns, responsiveness to his face and voice fades as the budget runs out. That is the price of a per-turn divergence bound.
+
+**Compute.** Three turn-model passes per frame, about 27 ms of the 100-ms frame on the M1, measured at 9 ms per pass.
+
+**9.2. STT lag in the T-only hazard (fix 3).**
+- η^{pop,T} is trained on Seamless word times **delayed by the measured Kyutai STT lag**: the latency distribution, measured on the Mac, sampled per word. So train and runtime match.
+- **The stated cost.** The partner-free hazard lags real voice activity by the STT delay, about 0.6–0.75 s, so the fully partner-free agent would be slow. The difference κ_R(η^raw − η^T) carries that timing information, and it is **inside the KL bound** now. So the agent's fast timing is bounded his-influence, not free.
+- This is the design's main tension, and it is stated plainly: **fast turn-taking needs his raw audio, and his raw audio is his influence.** ε_T sets how much of the human-fast timing the agent gets. M6 and the M5 human ranges inform its choice; it is the operator's.
+
+**9.3. Claude's short replies (fix 4).**
+- The short replies come **only in the main-draft call** at his turn end.
+- **No worded backchannel is produced during his turn.** During his turn, only wordless vocal moves and face moves are rendered.
+- **The replies need new fixed text in the fork lines,** which requires the operator's approval (Q36), and it is put to him. Until then, K = 0: no short replies, and worded moves are only turn starts with the main draft.
+- **The scorer's training target:** none exists in Seamless. Until one is designed, the choice among the K replies is uniform, not learned. That is stated as open.
+
+**9.4. The face decoder (fix 5).**
+- **Context** = the move code + the partner-free state n_t + the last 2 s of the agent's own face channels.
+- **The shadow** uses **common random numbers** (the same VAE noise draw) for the factual and shadow decodes, so the ledger's Δy is the partner-caused part, not sampling noise.
+- **The K1 sum per channel:** the decoder's output joins L_d, y_C and y_o on the same face channels. The ledger bounds the **sum's** toward-copy slope per channel at c_k, as it does for every route. The decoder does not get its own ceiling outside that sum.
+- **Q18 per channel.** The per-move read-out is replaced by per-move, **per-channel** gains, each signed and capped. Route H's λ is a single attenuate-only factor, named as such under Q18: it can only reduce his influence, never run a channel toward copy.
+
+**9.5. Laugh voice.** The laugh synthesiser's parameters come from the same code-conditioned decoder's vocal branch, not from a centroid.
+
+**9.6. Constants and guards (fix 6).**
+- **Declared, with sweeps:** K ∈ {0, 2, 4}; M_V, M_F ∈ {12, 24, 48}; J ∈ {8, 16, 32}; the window ∈ {15, 30, 60} s; the autoencoder width ∈ {16, 32}; the stretch range; ±25 % in the closed-loop check.
+- **ε_T is the operator's.**
+- **The voice codebook's feature scaling** is learned the same way as the face codebook's: a small autoencoder on the vocal event features, with the VQ on its latent.
+- **The data-type guard per event:** an event voiced with no transcript goes to the vocal synthesiser; one with words goes to Claude's text. A cluster's renderer is not used; each event's type is.
+- **Nearest-segment attachment** is replaced by attaching each of his F features to **every** token, weighted by a learned temporal kernel.
+- **The closed-loop check** sweeps the simulated speaker's accommodation gain up to the train-side per-person p90. Its standard, "no faster than the population pair", is stated as a choice.
