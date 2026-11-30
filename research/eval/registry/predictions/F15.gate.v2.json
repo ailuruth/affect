@@ -1,0 +1,31 @@
+{
+ "schema": "affect-eval-prediction/1",
+ "test_id": "F15.gate.v2",
+ "synthetic": false,
+ "prediction": {
+  "test_id": "F15.gate.v2",
+  "statement": "As F15.gate.v1, for the echo gate g refitted on V00 improvised samples alone (the spec's first F15 fallback): on held-out (test) people its prediction at E-trouble laughs is less than 0.5 of its prediction at ordinary laughs, and its Spearman rank correlation with the listeners' return ratio is at least 0.2.",
+  "criterion": {
+   "op": "all",
+   "of": [
+    {
+     "op": "lt",
+     "readout": "trouble_to_ordinary",
+     "value": 0.5
+    },
+    {
+     "op": "ge",
+     "readout": "spearman",
+     "value": 0.2
+    }
+   ]
+  },
+  "harness": "held_out",
+  "falsifier": "F15",
+  "source": "spec \u00a75.1 F15; \u00a73.2 fallback (r7 \u00a76.7); D163",
+  "synthetic": false
+ },
+ "written_at": "2026-11-30T16:33:05.023178+00:00",
+ "content_sha256": "f3199669732184516a8f0bb4136f8ddc021be3bcc4513c8349cfb19664c61388",
+ "sha256": "54d2cb5e4712e425f53a4b60195f21a77914ae88f9731a5c90d1bf500310a875"
+}

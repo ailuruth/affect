@@ -44,6 +44,18 @@ PREDICTION = Prediction(
                          {"op": "ge", "readout": "spearman", "value": 0.2}]},
     "held_out", falsifier="F15", source="spec §5.1 F15 (held-out part); r7 §6.7")
 
+# The spec's first fallback after v1 failed (D163; §3.2, r7 §6.7: "refit on V00 improvised alone"): the same criterion
+# on the gate refitted on the improvised stratum only (every file on this Mac is V00). Registered before that refit's
+# first readout.
+PREDICTION_V2 = Prediction(
+    "F15.gate.v2",
+    "As F15.gate.v1, for the echo gate g refitted on V00 improvised samples alone (the spec's first F15 fallback): "
+    "on held-out (test) people its prediction at E-trouble laughs is less than 0.5 of its prediction at ordinary "
+    "laughs, and its Spearman rank correlation with the listeners' return ratio is at least 0.2.",
+    PREDICTION.criterion, "held_out", falsifier="F15", source="spec §5.1 F15; §3.2 fallback (r7 §6.7); D163")
+PREDICTIONS = {"v1": PREDICTION, "v2": PREDICTION_V2}
+STRATUM_OF = {"v1": "all", "v2": "improvised"}
+
 
 def trouble_ends(his_segs, her_v, her_valid) -> list:
     out = []
@@ -74,7 +86,8 @@ def readouts(g, ratio, laugh, trouble, who, boot: int = 2000, seed: int = 0) -> 
             "n_trouble_laughs": int((laugh & trouble).sum()), "listeners": int(len(people))}
 
 
-def run() -> int:
+def run(version: str = "v1") -> int:
+    TEST_ID = PREDICTIONS[version].test_id
     from engine.learn.fitted import install
     from engine.routes.learned_t import Learned
     sides = json.loads(Ld.SPLITS.read_text())["files"]
@@ -87,6 +100,9 @@ def run() -> int:
     if "gates" not in installed:
         raise SystemExit("F15: the gates are not fitted on the current split")
     reg = Registry(REGISTRY)
+    gz = np.load(FG.OUT, allow_pickle=False)
+    if str(gz["stratum"]) != STRATUM_OF[version]:
+        raise SystemExit(f"F15 {version} needs the gate fitted on {STRATUM_OF[version]!r}; installed: {str(gz['stratum'])!r}")
     tok = reg.start_run(TEST_ID)
     sc = scales(test)
     by = collections.defaultdict(list)
@@ -129,10 +145,12 @@ def run() -> int:
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("action", choices=("register", "run"))
-    if a.parse_args(argv).action == "register":
-        print(json.dumps(Registry(REGISTRY).register(PREDICTION)))
+    a.add_argument("--version", choices=tuple(PREDICTIONS), default="v1")
+    args = a.parse_args(argv)
+    if args.action == "register":
+        print(json.dumps(Registry(REGISTRY).register(PREDICTIONS[args.version])))
         return 0
-    return run()
+    return run(args.version)
 
 
 if __name__ == "__main__":
