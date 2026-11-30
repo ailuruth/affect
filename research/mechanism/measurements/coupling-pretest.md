@@ -74,3 +74,19 @@
 ## 5. Where to write the result
 
 research/mechanism/results/coupling-pretest.md
+
+## Note added after reading the in-domain work (2026-11-30; notes/steerduplex-2026.md, notes/moshi-emotion-steering-2026.md)
+
+To be folded into version 2 together with the round-2 critique's fixes 7–9:
+- **Controls:** random vectors of matched norm. In Moshi these cost nothing, while emotion vectors cost 8–47 WER points.
+- **A separability check before generation:** each direction must agree with itself more than with the others. In Moshi a shared arousal component made directions collapse together.
+- **Ceilings:** pass real speech through MiniCPM-o's own speech path, to get its achievable prosody range.
+- **Further readouts:**
+  - completeness (empty or truncated turns);
+  - continuing after the partner's backchannel;
+  - turn length as a side effect.
+- **Event-timed pulses (Chang et al.)** as a coupling arm beside sustained steering: a vector applied for a few frames at an event, then decayed.
+- **Predicted values revised:**
+  - sustained steering fails P2 for prosody and costs content;
+  - pulses may pass for the decision;
+  - P3 fails.

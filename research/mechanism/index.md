@@ -236,3 +236,10 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
   - adding tokens grows the KV cache, so writing into the residual or the attention is preferred;
   - per-frame generated adapters cannot be merged and add latency at batch size 1;
   - M1 real-time feasibility is in doubt.
+
+**In-domain steering (read 2026-11-30, after coupling round 2's critique)**
+- [SteerDuplex (2609.12623)](notes/steerduplex-2026.md): instruction-following steerability by full retraining (SFT + two RL stages), not activation steering. RL improves Full-Duplex-Bench timing but cuts off more. Speed and length are the hardest attributes (32 % all-pass).
+- [Emotion steering in frozen Moshi (2610.08887), with Chang et al. 2026 (2606.11386)](notes/moshi-emotion-steering-2026.md):
+  - **Moshi emotion steering.** Label-derived vectors at three layers work only for sad, which overshoots. High-arousal emotions share a 61–64 % component that cannot be projected away. Word error rises 8–47 points, while random vectors of the same norm cost nothing. Speech gets 17–81 % longer.
+  - **Chang et al.** A label-free listen–speak difference vector, pulsed for 3 frames at an interruption, improves answer correctness (0.22 → 0.34). Sustained steering hurts.
+  - **The prediction for M5:** sustained additive steering will cost content. Short event-timed pulses may be cheap.
