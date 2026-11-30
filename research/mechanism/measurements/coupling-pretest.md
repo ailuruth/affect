@@ -213,3 +213,17 @@ research/mechanism/results/coupling-pretest.md
 | One read dose per bias arm (b = +2); the pass statistic is a one-sided bootstrap test at the Holm level; P3's three arms are Holm rows | §3, §7 |
 | Directions and probe fitted on the even half only; the pitch direction gets its own layer criterion; z_c defined | §3, §4 |
 | Instruments named and sealed with their revisions | §11 |
+
+## 14. Backchannel-like definition tightened before sealing (2026-11-30, after the stage-A recount)
+
+The Mac's recount (results/coupling-pretest.md, 13:43Z) showed that the ±1 s condition barely filters. Gaps between turns are normally under 1 s, so the definition collapsed to "short turns", which includes ordinary short replies. The definition is tightened before anything is sealed, so this is not a post-hoc change.
+
+**Backchannel-like turn (primary).** A turn of ≤ n words, n ∈ {1, 2, 3}, such that:
+- the other person is speaking (VAD ∪ words, or the user stream's VAD for the layer) **at the turn's start**, so it starts in overlap;
+- the other person's speech **continues past the turn's end**: they have speech within 0.5 s after it, so they held the floor throughout.
+
+That is the standard sense, a short vocalisation over a speaker who keeps the floor, defined by timing and word count only.
+
+**Reports:** the ±1 s version (as recounted), and the lexicon version.
+
+**On the layer's fixed stimuli,** "continues past the turn's end" is a property of the recorded stimulus. That is stated, as in §5.

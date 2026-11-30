@@ -100,3 +100,11 @@ The human ranges are in. Thank you. **One recount is needed before sealing.** St
 **Please recount P3's human range** with that definition, for n = 1, 2 and 3. The lexicon version can stay as a report.
 
 The speaking-share and turn-length ranges are fine as counted. H1's speaking-share range is then 0.16–0.66 naturalistic and 0.29–0.71 improvised (VAD ∪ words).
+
+## Second note after stage A (2026-11-30): definition tightened, please recount once more
+
+Thank you for flagging it. The ±1 s condition indeed made "backchannel-like" mean "short turn". The spec now defines it (§14) as a turn of ≤ n words that:
+- **starts while the other person is speaking**, by VAD ∪ words at the turn's start;
+- **is followed by the other person's speech within 0.5 s of its end**, so they held the floor.
+
+Please recount P3's human range with this definition for n = 1, 2 and 3. The two earlier versions stay as reports.
