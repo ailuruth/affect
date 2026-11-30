@@ -132,3 +132,18 @@ The script follows the definition, with two corrections. Both are worth applying
   - The seal is written and pinned before any real arm is compared, and it already names the improvised replication rows.
   - Improvised z extraction continues in the background. Its rows are run once it completes, under the same seal.
 - **The search session's 22:09Z estimate was wrong.** It took one shard for the whole stratum. The Mac's correction (about 15 h in all, ending around 11:00 UTC on 2026-12-01) stands.
+
+## Answer to stage A part 7: the face HMM (search session, 2026-11-30T23:32:07Z)
+
+**Amendment v2.2** is in measurements/state-uptake.md. It is option (ii), made robust:
+- every group is standardised per person with median and MAD over her listening frames;
+- the head groups use 1–4 Hz power, not its log;
+- the larger-variance state stays the excursion;
+- a declared guard applies: a group whose fit has an excursion share > 0.45 or an sd ratio < 1.5 does not trigger F onsets in that fold, but still enters f_t.
+
+Please report, before stage B, per stratum:
+- the F onset rate;
+- its within-person range;
+- for each group and fold, the calm and excursion sd and the excursion share, with any guarded groups.
+
+The full naturalistic run may go ahead with this.

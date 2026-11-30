@@ -193,3 +193,34 @@
 | §6 row for inconclusive outcomes | §6 |
 | q̂ pinned to the F24.v2 fit's form; the remaining constants declared, with sweeps for the ones that matter | §2 |
 | "u−1" corrected to frame t−1 | §2 |
+
+## Amendment v2.2: the face-onset HMM's input transform (2026-11-30T23:32:07Z; before any outcome is compared)
+
+**Why.** Stage A part 7, on a 40-person pilot, found the following:
+- the rank-normal transform makes each group exactly Gaussian;
+- a two-state Gaussian HMM on Gaussian data then splits it into equal-variance halves;
+- so "the state with the larger variance" picks a half, not an excursion: about 16 "onsets" per minute, three groups taking their **low** half.
+
+The spec's own intent (§1: "excursion") was lost through the transform, not through the data. Per-person standardisation in the pilot restored a narrow calm state and a rare wide state for smile, brow, lids and gaze.
+
+**The change (replaces "rank-normalised per person" in §1):**
+
+1. **Robust per-person standardisation for every group:** (x − median) / (1.4826 · MAD), both taken over her listening frames.
+   - Robust, so that her excursions do not set her own scale.
+   - Fitted per person on her listening frames; nothing outside her own data, so no fold issue.
+2. **Head pitch and yaw:** 1–4 Hz **power** (not log power), then the same robust standardisation. A nod is a heavy-tailed burst of power, and the log removed that tail.
+3. **Unchanged:**
+   - the larger-variance state is the excursion (the declared learning bias);
+   - θ_F, onsets, marks, the at-risk rule, the folds.
+4. **A declared guard against a group with no excursion,** fixed now before the full run. For each group, per fold, the training-side fit is reported as calm sd, excursion sd and excursion share. A group whose fit has **an excursion share > 0.45 or an sd ratio (excursion / calm) < 1.5** is reported, and **does not trigger F onsets** in that fold. Its posterior still enters f_t as a feature.
+   - Reason: such a fit is a regime split, the failure this amendment repairs, and not an excursion.
+   - The threshold is declared here, once. It is not tuned on any outcome.
+5. **Reported before stage B:**
+   - the F onset rate per minute after the change, per stratum;
+   - its within-person p10–p90 range, by the same method as m.
+
+   The F process enters M6's tests as specified. If the planted pilot (stage B) shows F rows are undecidable, the seal says so.
+
+**What this does not change:** nothing involving V, m, m_b, the arms, or the contrasts.
+
+**Lesson (README lesson 10):** a transform that makes a signal Gaussian removes the very structure a two-state mixture is meant to find. Specify the mixture on a scale where the event of interest is in the tail.
