@@ -1232,3 +1232,37 @@ To change: nothing to reverse; `--from` in tools/m3_pipeline.py.
   - Each still seals its predictions before any run on real targets.
 
 To change: the operator; then ALLOW_FIELDS and spec row A13.
+
+## D155. Operator decision: MiniCPM-o 4.5 as the full-duplex interaction layer; Principle 7 reworded; a training package (recorded 2026-11-30T12:22:53Z)
+**The operator's decision of 2026-11-30, in seven points, recorded verbatim in substance:**
+1. **MiniCPM-o 4.5** (openbmb, Apache-2.0; SigLip2 + Whisper-medium + CosyVoice2 + Qwen3-8B) is the engine's full-duplex interaction layer: listen, watch and speak at once, covering turn-taking, backchannels, interruptions and the scene.
+   - It runs locally through llama.cpp-omni (tc-mb/llama.cpp-omni) at 4-bit GGUF, English only.
+   - Claude stays for content depth and memory. How the two share the work is for research/mechanism/, not hand-written rules.
+2. **The engine's own face reading stays** and feeds the internal state. The state couples into MiniCPM-o's internals (Qwen3-8B hidden states), never through prompt text. The design comes from research/mechanism/.
+   - **Until then:** plumbing only, to read and write hidden states during streaming.
+3. **Measure first** whether it runs with the engine on this Mac:
+   - **Limits:** total peak memory ≤ 12 GB (engine + MiniCPM-o); disk within the 40 GB cap and the 26 GB floor.
+   - **What to report:** first-response latency, turn-taking latency, backchannel behaviour, CPU/GPU load, and a sustained run on battery and on mains.
+   - **If it does not fit:** a smaller quantisation; then Moshi (MLX), reporting both.
+   - **Benchmark:** turn-taking and interruption with Full-Duplex-Bench or FD-Bench, exactly as published.
+4. **Voice:** MiniCPM-o speaks through CosyVoice2, and the target is af_bella. Check whether it takes a reference voice; if not, list the options in questions.md, undecided.
+5. **Principle 7** now reads (brief.md): webcam and microphone data never leave this Mac *automatically*; the operator may himself upload public data and his own recordings to a training cloud, with any segment that shows or voices another person removed first.
+6. **A self-contained training package** in the repo, for a GPU cloud the operator sets up himself:
+   - data preparation from Seamless features and his recordings, with the other-person filter;
+   - the adapter/LoRA script for MiniCPM-o 4.5, including the coupling adapter once designed;
+   - configs, expected hardware (one 80 GB GPU, or QLoRA on 24 GB), and run instructions;
+   - no data, recordings or weights in git.
+7. **Open question (Q42):** should its video see faces, or should faces be masked? Undecided.
+
+**Checked before planning:**
+- **Model and GGUF repos:** openbmb/MiniCPM-o-4_5 and openbmb/MiniCPM-o-4_5-gguf exist (Apache-2.0, updated 2026-11-09).
+  - The 4-bit set: Q4_K_M 5.03 GB, plus audio 0.66, vision 1.10, TTS 1.17 and token2wav about 0.9, so about 8.9 GB on disk.
+  - Room under the limits: 15.8 GB (engine use 10.2 GB).
+- **tc-mb/llama.cpp-omni** exists (MIT, pushed 2026-11-30).
+
+**Order:**
+- The download can proceed now (I/O only).
+- The build and every memory, latency and benchmark measurement wait until the M3 pipeline finishes, since its fits use about 4 GB and the 16-GB Mac cannot host both.
+- **Noted for the operator, not decided:** the decision sits in tension with the wording of Principles 4 and 10 (research/questions.md).
+
+To change: the operator.

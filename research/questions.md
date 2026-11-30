@@ -2,6 +2,18 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q42. Should MiniCPM-o's video input see faces? (2026-11-30T12:22:53Z; nothing waits on it yet)
+
+You chose MiniCPM-o 4.5 as the listening, watching and speaking layer (decision of 2026-11-30, D155). It was trained on a great deal of video. It has very probably learned to read emotions from faces, in the way the engine is forbidden to (Principle 1: no emotion classifier).
+
+- **Let it see faces:** it understands the scene fully, including your face. Part of the reading of your emotions then happens inside MiniCPM-o, outside the engine's own body-based reading.
+- **Mask the face region:** MiniCPM-o sees the room, your hands and posture, but not your face. Your expressions reach the agent only through the engine's own face reading and body (Principles 1 and 3). It may then miss some cues that need the face, such as where you are looking.
+
+## Note for the operator: two Principles your interaction-layer decision touches (2026-11-30T12:22:53Z; I am not deciding these)
+
+- **Principle 4** says Claude "writes the words". With MiniCPM-o speaking (backchannels, turn-taking, interruptions), some spoken words will come from MiniCPM-o, not Claude. Your decision keeps Claude "for content depth and memory", and sends how they share the work to research/mechanism/. If Principle 4's wording should change, that is yours to say.
+- **Principle 10** says "one formal core": no component the core does not produce. MiniCPM-o is a large pretrained module. Your decision says the coupling is designed in research/mechanism/; whether that design must derive MiniCPM-o's role from the core is for you and that session.
+
 ## Report 25: first held-out results, a corrected split, and everything set to run by itself (2026-11-30T09:12:16Z)
 
 - **First tests on people the agent never learned from** (sealed before their data was on this Mac; full numbers in research/build/m3-heldout.md):
