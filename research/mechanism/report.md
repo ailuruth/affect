@@ -2,6 +2,41 @@
 
 Newest first.
 
+## Report 10: the rules any MiniCPM-o coupling must follow, what they cost, and one new question (2026-11-30T15:27:09Z)
+
+**Since report 9:**
+- **The bottleneck measurement, M5, has been handed off and sealed** (to-test/coupling-pretest.md). Its human ranges are counted. It waits for your training cloud.
+- **The Claude–MiniCPM-o split** follows the best of six 2026 papers:
+  - a learned "delegate" token in MiniCPM-o, with a cost per call sized to your ~450 calls a day;
+  - Claude receives the transcript and at most 3 memory snippets;
+  - Claude never reads the state.
+- **The whole frame was critiqued and corrected** (candidates/coupling-round-2.md §9; candidates/critique-coupling-frame.md).
+
+**The frame is sound only if you approve both masks.** Without them, your face and voice reach MiniCPM-o's words, tone, timing and Claude's transcript through a route nothing can bound, and the copy safeguards (Q18, K1) fail.
+1. **Q42:** mask your face in MiniCPM-o's video.
+2. **Its audio counterpart:** let MiniCPM-o hear your voice with pitch and loudness flattened. Flattening leaves your rate, rhythm, voice quality and laughter audible to it. Those would stay unbounded unless also handled. M5 measures what flattening costs turn-taking.
+
+**What the frame costs**, as the rules stand. These are not hidden:
+- **Your face cannot change *what* the agent says.** It changes only (bounded) whether and when the agent speaks, and its tone. Comforting you *because you look sad* is allowed by K4b, but this frame cannot do it.
+- **MiniCPM-o loses your main turn-taking cues** (pitch fall, gaze). They come back only as a small bounded nudge, so timing may feel less natural.
+- **The agent's spoken backchannels come at least the response latency after your cue, plus up to 1 s,** because MiniCPM-o decides once a second.
+- **The body's drives have no trained say in timing or tone**, because no recorded data drives them.
+- **Dropping the vision encoder to save memory** would break your two-visual-routes requirement, so it needs your consent.
+
+**New question D3 (only you can decide).**
+- **The problem.** In the build core the agent's own words came from Claude, which reads only the transcript, so its learning part could learn from them. Now MiniCPM-o writes the words, and it is nudged (boundedly) by your face. Under K4, the learning part must then stop learning from the agent's own words. That is a step back from the build core.
+- **D3a: keep K4 strict.** The learning part ignores the agent's own words. It learns from yours, from its timing (where partner-free) and from time.
+- **D3b: a bounded relaxation (the L27 lever).** It may learn from the agent's own words, because your influence on them is capped by a sealed bound per turn.
+
+  Until you answer, D3a holds.
+
+**Still open from before:**
+- the raw Seamless audio amendment for the training cloud;
+- Q44 (no published MiniCPM-o duplex training recipe);
+- hardware (M1 likely too slow, by the developers' statement);
+- benchmark licences and keys;
+- the Thinking Machines post: a direct download was refused by this session's permission check, so I need your permission or its text.
+
 ## Report 9: the MiniCPM-o coupling, after one reading round and two design rounds (2026-11-30T12:56:34Z)
 
 **Where it stands:** no design yet passes. Your decision is recorded (problem-minicpm-coupling.md), and the full reading round is done (index.md, round 5).
