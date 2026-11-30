@@ -1266,3 +1266,14 @@ To change: the operator; then ALLOW_FIELDS and spec row A13.
 - **Noted for the operator, not decided:** the decision sits in tension with the wording of Principles 4 and 10 (research/questions.md).
 
 To change: the operator.
+
+## D156. The af_bella voice through MiniCPM-o: CosyVoice2 takes a reference voice (recorded 2026-11-30T12:23:28Z)
+- **The check (operator point 4, D155):** llama.cpp-omni's README says initialisation "configures simplex/duplex mode along with reference audio (for voice cloning)" and offers `--ref-audio <path>`. The reference audio becomes the audio system prompt.
+- **So no options are needed in questions.md.** Plan:
+  - render a reference clip in af_bella with the engine's own Kokoro pipeline (engine/output/tts.py, D116);
+  - pass it as MiniCPM-o's reference voice;
+  - write an Ask for the operator to listen to MiniCPM-o's af_bella beside Kokoro's own, since the clone is an approximation.
+- **Also from the README:** in duplex mode the model decides whether to speak at 1 Hz. The turn-taking measurement reports this as a property of the layer.
+- **Download started** at 2026-11-30T12:23:28Z: openbmb/MiniCPM-o-4_5-gguf at revision 47eeee5b, the Q4_K_M set (about 8.9 GB) into ~/affect-models/minicpm_o_4_5_gguf. Its files go into models.lock (A17) when it completes.
+
+To change: the reference clip (its text, or another af_bella rendering).
