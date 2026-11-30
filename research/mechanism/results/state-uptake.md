@@ -66,3 +66,21 @@ The width is confirmed when the feature hook is built (below). If it is wider th
 - **(c)** Both orders, at a reduced width: a 128-d PCA fitted in fold (§8's fallback), 13.8 GB in all.
 
 Until this is answered, the extraction runs on nothing.
+
+## Stage A, part 3: voice-onset counts and the range behind m (2026-11-30T19:55:51Z)
+
+**Method:** tools/mech/m6_stage_a.py, splits_v3 train, interactions ≥ 60 s, 41 s, 0.1 GB.
+- **V onset:** the first 100-ms frame of her VAD ∪ timed-word speech after at least one frame without it (§1).
+- **Rate:** V onsets per minute of interaction.
+- **The range:** each person's p10–p90 of those rates across her interactions, for people with ≥ 3 interactions (all of them here). The median over people sets m.
+
+| Stratum | V onsets | Interactions | People | Rate per min, p10 / p50 / p90 | Within-person p10–p90, median | **m: 10 % of it** |
+|---|---|---|---|---|---|---|
+| naturalistic (deciding) | 325,081 | 9,016 | 522 | 4.83 / 10.81 / 16.05 | 8.19 per min | **0.82 onsets per min** |
+| improvised (replication) | 727,085 | 12,368 | 239 | 7.21 / 12.35 / 16.87 | 7.95 per min | 0.80 per min |
+
+m is converted to nats per event in the stage-B pilot, by planting (§5).
+
+**Next in stage A, not needing z:**
+- the six-group HMM and the face-onset counts;
+- m_b's range, by the search session's definition (e64 matching of her words to his last segments).
