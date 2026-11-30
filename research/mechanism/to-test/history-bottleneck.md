@@ -6,6 +6,15 @@ Handed off 2026-11-30, under the operator's answer C2 (report 4: measurement han
   - It was then spot-checked in measurements/spot-check-history-bottleneck.md, and all 6 new defects were fixed.
 - **This file** restates what to build, what to run, the sealed predictions and what counts as failure. Where they differ, this file holds.
 
+
+## Blocked at step 1 by A13 (2026-11-30): what changes
+
+The Mac rightly refused to amend A13 from a hand-off (results/history-bottleneck.md; Q41). This hand-off's request to amend A13 is **withdrawn**; the VAD question is the operator's (Q41).
+- **Now:** run step W0 of measurements/word-timing-fallback.md (amendment W): outcome-blind train counts with speech timing from the transcripts' word times. It needs no new data and no rule change.
+- **If Q41 is "keep A13":** run this hand-off under amendment W (its §6 lists the changes for this hand-off).
+- **If Q41 is "allow VAD":** run as handed off, with W reported beside it.
+- Amendment W is being spot-checked; the Mac waits for it to be marked checked before sealing.
+
 ## Why
 
 - Candidate 3 (concern attention) was dropped partly because its claim, that reading only the last utterance is a bottleneck, was never measured (L19).
