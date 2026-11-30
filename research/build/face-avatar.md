@@ -694,3 +694,22 @@ jawOpen comes out as a 20.6° jaw rotation, stable across every prior strength.
   - in ARKit mode the renderer applies the LAM authors' per-avatar motion config (jaw ×1.2, mouth targets ×1.3); the FLAME mode applies none;
   - UIKA's jaw opening is a rotation of the jaw joint (20.6° per unit) with UIKA's own skinning weights, where LAM's is a sculpted shape.
 - **Live default stays D170** until Q52 is answered. The numbers are added to Q52.
+
+## Path (c) reduces to path (b); the mouth band explained (2026-11-30T21:53:22Z)
+
+**Clean experiment** (tools/face/render_views.py now takes --bs and --query, and captures in the same session that sets the frame), jawOpen 0.8:
+- **(c) with the jaw rotation zeroed** (?nojawrot, diagnosis only): the mouth closes smoothly. That is the template minus its rotation part, as built.
+- **Full (c):** the jaw rotates and the chin drops, but a pale band smears across the open mouth.
+- **D170:** a clean, dark mouth interior.
+
+**Retraction:** the previous run's "full (c) looks the same as with the rotation zeroed" came from a stale screenshot. That face check had timed out, and its pose file was from an earlier run.
+
+**Why (c) is (b):** by construction, the template residual makes each target's total linear motion equal to the template's, whatever UIKA's expression model carries. The difference left is the jaw and eye rotation, applied through UIKA's skinning weights.
+
+**CPU emulation of the FLAME shader on the installed (c) zip**, against D170 at jawOpen 0.8:
+- where the template moves the mouth (16,283 Gaussians): within 2.6 mm at the median;
+- elsewhere, up to 54 mm, at Gaussians UIKA weights to the jaw but the template keeps still. The rotated residual cancels only to first order there, and those Gaussians smear across the mouth.
+
+**Q52 corrected:** the real choice is (a), UIKA's own expression model, or (b), the template (D170). Recommendation now (b).
+
+**Renderer patch 4** (getBoneMatrix samples at texel centres) is kept as a sampling correction. It was not shown to change any image.

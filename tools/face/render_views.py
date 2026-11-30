@@ -1,4 +1,4 @@
-"""Render the installed avatar at given head poses, neutral expression, for likeness scoring (D166 item 4; D170).
+"""Render the installed avatar at given head poses (neutral expression unless --bs), for likeness scoring (D166 item 4; D170).
 Starts nothing: needs the page server running with the avatar to render (AFFECT_AVATAR or engine/config/avatar.txt).
 Headless Chrome with a throwaway profile; paint paused; each pose set through the page's own face update (the head is
 clamped to the rig's range, pitch and roll 30 degrees, yaw 45). Writes <out>/yaw<deg>_pitch<deg>.png (the avatar box).
@@ -25,7 +25,7 @@ PAGE = "http://127.0.0.1:8764/"
 REPEAT = False          # --repeat: keep every render (time-dependence checks)
 
 
-async def main(out: Path, yaws: list, pitch: float) -> int:
+async def main(out: Path, yaws: list, pitch: float, bs: dict | None = None, query: str = "") -> int:
     prof = tempfile.mkdtemp(prefix="affect-views-")
     pr = subprocess.Popen([CHROME, "--headless=new", f"--user-data-dir={prof}", "--remote-debugging-port=9337",
                            "--no-first-run", "--disable-extensions", "--window-size=900,900", "about:blank"],
@@ -55,7 +55,7 @@ async def main(out: Path, yaws: list, pitch: float) -> int:
                 r = await call("Runtime.evaluate", expression=expr, awaitPromise=True, returnByValue=True)
                 return r["result"]["result"].get("value")
             await call("Page.enable")
-            await call("Page.navigate", url=PAGE)
+            await call("Page.navigate", url=PAGE + (("?" + query) if query else ""))
             for _ in range(90):
                 await asyncio.sleep(1)
                 if await js("!!window.__lam"):
@@ -65,8 +65,10 @@ async def main(out: Path, yaws: list, pitch: float) -> int:
                            "return [r.x, r.y, r.width, r.height]; })()")
             for y in yaws:
                 head = [math.radians(pitch), math.radians(y), 0.0]
-                await js("window.__paintPaused = true; window.__lam.update(new Array(52).fill(0), "
-                         f"{json.dumps(head)}); 1")
+                await js("window.__paintPaused = true; (async () => { const a = await (await fetch('/arkit.json')).json();"
+                         f" const w = new Array(52).fill(0); const set = {json.dumps(bs or {})};"
+                         " for (const k in set) w[a.indexOf(k)] = set[k];"
+                         f" window.__lam.update(w, {json.dumps(head)}); return 1; }})()")
                 await asyncio.sleep(0.6)
                 shot = await call("Page.captureScreenshot", format="png",
                                   clip={"x": box[0], "y": box[1], "width": box[2], "height": box[3], "scale": 1})
@@ -88,6 +90,9 @@ if __name__ == "__main__":
     a.add_argument("--yaw", type=float, nargs="+", required=True, help="degrees, page convention (+ = to the viewer's right)")
     a.add_argument("--pitch", type=float, default=0.0)
     a.add_argument("--repeat", action="store_true", help="number the files instead of overwriting (repeated poses)")
+    a.add_argument("--bs", nargs="*", default=[], help="ARKit weights as name=value (default: neutral)")
+    a.add_argument("--query", default="", help="page query string (diagnosis flags)")
     x = a.parse_args()
     REPEAT = x.repeat
-    raise SystemExit(asyncio.run(main(x.out, x.yaw, x.pitch)))
+    bs = {k: float(v) for k, v in (t.split("=") for t in x.bs)}
+    raise SystemExit(asyncio.run(main(x.out, x.yaw, x.pitch, bs, x.query)))

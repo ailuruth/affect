@@ -3,7 +3,10 @@ native UIKA path (operator decision "the face is built with UIKA", item 5; resea
 replacements, each required to match exactly once; the released file is never changed:
   1. the FLAME mode can be chosen by the caller (options.useFlame); as released it is fixed off by a module constant;
   2. the joint-weight texture is sized to the avatar (2 texels per Gaussian; as released 512 x 512, <= 131,072);
-  3. the blendshape texture is sized to the avatar (Gaussians x (targets + 1) texels; as released 4096 x 2048).
+  3. the blendshape texture is sized to the avatar (Gaussians x (targets + 1) texels; as released 4096 x 2048);
+  4. the FLAME-mode joint matrices are read at texel centres: as released, getBoneMatrix samples each matrix's row at
+     its lower edge (row / height), where nearest sampling can return the row below (a joint reading its
+     predecessor's matrix); the 4 texels of a row are likewise sampled at their centres.
 Writes gaussian-splat-renderer-for-lam.flame.module.js beside the release and prints both hashes for models.lock.
     uv run python -m tools.face.patch_lam_renderer
 """
@@ -45,6 +48,15 @@ PATCHES = [
         const flameModelTexSize = new Vector2(4096, Math.max(2048, Math.ceil(pointNum * (bsLength + 1) / 4096)));   // affect patch 3
 """),
 ]
+
+
+PATCHES.append((
+    """            samplerUV.y = float(floor(d)) / boneTextureSize.y;//5
+            samplerUV.x = fract(d);
+""",
+    """            samplerUV.y = (float(floor(d)) + 0.5) / boneTextureSize.y;   // affect patch 4: texel centres
+            samplerUV.x = fract(d) + 0.5 / boneTextureSize.x;
+"""))
 
 
 def patch(src: str) -> str:

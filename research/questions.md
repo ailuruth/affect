@@ -24,6 +24,15 @@ Decisions that are yours (visual identity, data leaving this Mac, new paid servi
   - **(b), D170:** 0.52 / 0.89 / 0.59 / 0.60.
 - **In (c) the mouth opens less than in (b).**
 
+**Correction (2026-11-30T21:53:22Z): option (c) is in substance option (b).**
+- **Why:** the "residual" was defined so that each ARKit target's total motion equals the published template's. Whatever part UIKA's model carries, the sum is the template, so (c) moves every point as (b) does. The only difference is that in (c) the jaw and eyes move by rotation of UIKA's joints, where (b) moves them along the template's straight-line shapes.
+- **Cost:** where UIKA's skinning and the template disagree (the inner lips), the rotation leaves Gaussians behind as the mouth opens. That makes a smeared band across the open mouth (assets/screens/uika_paths_compare.png and the mouth close-ups in research/build/face-avatar.md); (b) shows a clean, dark mouth interior.
+- **So the real choice is:**
+  - **(a) UIKA's own expression model:** weak blinks and brows within FLAME's usual range.
+  - **(b) The published ARKit template on her UIKA Gaussians:** D170, live now.
+
+  My recommendation is now **(b)**.
+
 **Default if you don't answer:** the native renderer is built anyway (it is needed for (a) and (c)), with (c) switchable off. D170 stays live until it is measured.
 
 ## Q51. May the Mac run Kyutai's speech-to-text on Seamless train audio, keeping only per-word lag numbers? (relayed from the search session's question E1-a; 2026-11-30T21:07:59Z)

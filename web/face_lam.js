@@ -45,7 +45,7 @@ function frame(renderer) {
   if (v.controls) { v.controls.target.set(p.x, p.y + 0.02, p.z); v.controls.enabled = false; }
 }
 
-const DEBUG = new URLSearchParams(location.search);   // ?nohead, ?noframe: diagnosis only (D164)
+const DEBUG = new URLSearchParams(location.search);   // ?nohead, ?noframe, ?nojawrot: diagnosis only (D164)
 
 // The backdrop behind her (presentation): a soft, warm, dark studio gradient, drawn by CSS behind the transparent
 // WebGL canvas and painted the same way under each frame copied for the own-face tracker.
@@ -121,7 +121,7 @@ export async function startLamFace(container, arkit) {
   const renderer = await GaussianSplatRenderer.getInstance(container, "/vendor/avatar.zip", {
     getExpressionData: () => {
       try {
-        if (!DEBUG.has("nohead")) {
+        if (!DEBUG.has("nohead") && !drive) {          // FLAME mode: the head turn goes through UIKA's joints only
           if (R && (!bones || !bones.length)) setBones(R);
           applyHead();
         }
@@ -141,6 +141,7 @@ export async function startLamFace(container, arkit) {
   if (drive) {
     // replaces the renderer's per-frame FLAME update (which replays flame_params.json) with the engine's frame
     const names = drive.names;
+    if (DEBUG.has("nojawrot")) drive.jaw_eyes = drive.jaw_eyes.map(() => new Array(9).fill(0));   // diagnosis only
     v.updateFlameBones = function () {
       try {
         const a = names.map((n) => weights[n] || 0);
