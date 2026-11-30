@@ -1,6 +1,6 @@
 # Measurement E1: what each timing budget ε_T costs (version 2, 2026-12-01)
 
-**Status:** version 2, after the spot-check (log 2026-11-30T18:55:51Z). Ready to hand off, except for operator question Q49 (§6).
+**Status:** version 2, after the spot-check (log 2026-11-30T18:55:51Z). Ready to hand off, except for operator question E1-a (§6).
 
 **Name.** "M7" is already the build's day-1 live milestone (spec.md; DECISIONS.md "M7's F22 live monitor"), so this measurement is called **E1**.
 
@@ -62,8 +62,8 @@ From each anchor:
 E1 needs the per-word lag between when a word ends and when Kyutai streaming STT emits it.
 
 - **The matched measurement:** run Kyutai STT locally on the Mac on Seamless **train** audio. Take word end times from Seamless's own word alignments, so the reference is the one the hazards are trained on. Keep only the lag numbers.
-- **This is not obviously covered by D95 or D168 (c), so it is question Q49 (§6).**
-- **If Q49 is refused:** run Kyutai STT on the operator's own spontaneous conversation recordings, with reference times from a forced aligner on the same audio. Report the lag's domain bias as a limit: read speech or TTS speech would understate it.
+- **This is not obviously covered by D95 or D168 (c), so it is question E1-a (§6).**
+- **If question E1-a is refused:** run Kyutai STT on the operator's own spontaneous conversation recordings, with reference times from a forced aligner on the same audio. Report the lag's domain bias as a limit: read speech or TTS speech would understate it.
 
 ## 5. Readouts, decided on the train cross-fit
 
@@ -91,13 +91,13 @@ For each ε_T, with γ = 2 as the headline and γ = 1 and 4 as rows:
 | Stage | Work |
 |---|---|
 | 0 | This document's commit hash is pinned in log.md before any run |
-| A | STT lag (§4, after Q49); fine-tune the turn models per fold (§1) |
+| A | STT lag (§4, after question E1-a); fine-tune the turn models per fold (§1) |
 | B | The ε_T × γ grid on the train cross-fit. **The operator decides from these curves** |
 | C | **Deferred.** The splits_v3 test side is read only after M6's test read, and never to choose ε_T. If the operator wants a replication, it is one read, after his choice is sealed |
 
 **No seal is needed** for a cost curve with no pass rule. Instead, the grid, the readouts, the accountant and the γ values are fixed here, every grid point is reported, and the decision uses train only.
 
-**Q49 (to the operator):** may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers (no transcripts, no audio leaving the Mac)? This is the matched way to measure the STT lag. If not, the lag comes from your own spontaneous recordings, and the curve's ε = 0 end will be stated as optimistic.
+**Question E1-a (to the operator):** may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers (no transcripts, no audio leaving the Mac)? This is the matched way to measure the STT lag. If not, the lag comes from your own spontaneous recordings, and the curve's ε = 0 end will be stated as optimistic.
 
 ## 7. Rules
 
@@ -105,7 +105,7 @@ For each ε_T, with γ = 2 as the headline and γ = 1 and 4 as rows:
 - **Data:**
   - Seamless audio features under D168 (c), never committed or uploaded;
   - voice numbers under D95;
-  - the STT lag per Q49.
+  - the STT lag per question E1-a.
 - **Q15:** a measurement for an operator decision. Nothing fitted here is loaded by the engine.
 - **Budget:** ≤ 6 GB on the Mac, in gaps of the face work.
 

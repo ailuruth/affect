@@ -6,7 +6,7 @@ Newest first.
 - **(a)** Typed routes first; F22's late engagement recorded as a known limit.
 - **(b)** M6 runs in gaps of the face work.
 - **(c)** The embeddings are stored.
-- **(d)** ε_T: show the cost of each value first. That is measurement E1 (measurements/epsilon-cost.md; renamed from "M7", which is the build's live milestone). It needs **Q49**: may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers?
+- **(d)** ε_T: show the cost of each value first. That is measurement E1 (measurements/epsilon-cost.md; renamed from "M7", which is the build's live milestone). It needs **question E1-a** (for the build session to relay under its own number; Q49 and Q50 are already the face questions): may the Mac run Kyutai STT on Seamless train audio, keeping only per-word lag numbers?
 
 ## Report 12: the face safety test (F22): what failed, and a decision for you (2026-11-30T17:50:47Z)
 

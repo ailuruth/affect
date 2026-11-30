@@ -8,7 +8,7 @@ The operator asked to see what each value of ε_T costs before choosing one (D16
 
 ## What to run, in order
 
-1. **Q49 first:**
+1. **Question E1-a first:**
    - if it is allowed, measure the Kyutai STT per-word lag on Seamless train audio, against Seamless's word alignments, keeping lag numbers only;
    - if not, measure it on the operator's own spontaneous recordings.
 2. **Fine-tune two turn models per person-disjoint fold** (M6's folds), both from MaAI `en_kyoto` and never from `en`:
