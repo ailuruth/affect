@@ -519,3 +519,19 @@ tools/face/despeckle.py applies statistical outlier removal (Rusu et al. 2008) t
 - For scale: REF's front against views/front_neutral, two photos of the same person, scores 0.844 (the reference screening). A rendered avatar against photos scores lower for both avatars.
 
 **Not done on the Mac:** PSNR, SSIM and LPIPS on held-out views. They need renders matched to each view's camera and expression (FLAME tracking on a GPU: training/face_uika run.sh, step 4).
+
+## The operator's decision of 2026-12-01 "the face is built with UIKA": a UIKA-native renderer path (2026-11-30T20:45:58Z)
+
+**The decision** (top of research/questions.md):
+- Q50 is answered.
+- The chosen input set is **REF's five cleaned views** (compare6 row 4).
+- The avatar is moved to ~/affect-models/avatars/her_uika/ (done).
+- **Build next:** a renderer path in the page for this avatar that is **bary-bound and FLAME-driven, not LAM's skin.glb format**, driven by RenderFrame through an ARKit-to-FLAME mapping. Verify it against testvectors.npz, then measure and post screenshots. Keep front.zip as the fallback.
+
+**How this relates to D170.** D170, the previous tick, converted this same export into LAM's skin.glb format, animated by the LAM authors' ARKit rig. It is live and measured. It is not what this decision specifies (UIKA's own expression model), so it stays only as an interim alternative.
+
+**Step 1, done.** tools/face/uika_anim.py re-implements UIKA's animation in numpy: x = xyz + expr_dirs·expr; J = J_rest + J_expr_dirs·expr; FLAME LBS over global, neck, jaw and the two eyes; + translation. **It matches UIKA's own animated positions in testvectors.npz to ≤ 2.7 µm** (p99 ≤ 1.1 µm, over 3 frames and 4,096 Gaussians each): float tolerance, given the float16 expression directions. tests/test_uika_anim.py checks it wherever the export is present.
+
+**Next:**
+1. **The ARKit-to-FLAME mapping.** Derived from the LAM authors' published ARKit template, fitted at the Gaussians' own surface points: each ARKit target's deltas against UIKA's expression directions, with the jaw and eye targets as joint rotations. It is stated and listed in INNATE.lock.
+2. **The page renderer for this format.** The expression directions and skinning go into the GPU vertex stage, verified against the numpy reference.
