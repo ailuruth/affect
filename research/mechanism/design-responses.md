@@ -63,3 +63,12 @@ A row below can lead to a **core candidate** only if it supplies condition 1 wit
 | D4 passes with the partner's adapter ≈ his | **A per-session state in B_T**, not a per-person model | component |
 | D5 passes | Recorded. A model of his responses to the agent's acts may shape knowing only. Its use in scoring is forbidden (K4b, L25, Templeton) | report + constraint |
 | All null | Per-person learning at the scale of hours is closed as a source of richness. K14 must be met by structure over topics, episodes and time | close |
+
+## M5, coupling pre-test (appended 2026-11-30, before any result; the spec is not yet handed off)
+
+| Outcome | Search action | Kind |
+|---|---|---|
+| The logit bias and steering move timing and prosody across the human range at no measurable content or voice cost | No new timing mechanism. The coupling is bias + steering under the round-2 frame. Novelty search moves to expression form and to state-congruent retrieval | close (timing) |
+| Steering moves timing or prosody only with content or voice degradation | Build **OMC** (round 2 α) against this bottleneck; test against bias/steering at matched norms | **core-candidate direction** |
+| Nothing moves timing within the 1-s grain without degradation | Timing control stays in the engine's scheduling (frame F4) | component |
+| Warped phases change behaviour without degradation, and M2 shows content history matters | Build the state-tagged relational cache (round 2 β) | core-candidate direction |
