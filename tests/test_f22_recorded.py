@@ -28,3 +28,8 @@ def test_person_session_joins_files(tmp_path):
 def test_prediction_is_registered_and_sealed():
     rec = F.Registry(F.REGISTRY)._read(F.TEST_ID)
     assert rec["content_sha256"] == sha256(F.PREDICTION.body()) and not rec["synthetic"]
+
+
+def test_predicted_hours_engine_pass():
+    from eval.f22_recorded import predicted_hours
+    assert abs(predicted_hours(2.0, 24.0, 30.0) - 1.44) < 1e-9

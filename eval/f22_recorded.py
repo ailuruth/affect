@@ -53,7 +53,15 @@ def eligible(hours: dict) -> tuple:
     return sorted(p for p, h in hours.items() if h >= 1.0), f">= 1 h (only {len(two)} with >= 2 h)"
 
 
-def run() -> int:
+LIMIT_H = 5.0          # spec §5.5: no single sitting predicted above 5 h without the operator's approval
+
+
+def predicted_hours(ms_per_frame: float, hours_of_data: float, fs: float) -> float:
+    """Wall time of the engine pass (routes once per person); the ledger and metric pass is minutes (the pilot)."""
+    return ms_per_frame * hours_of_data * 3600.0 * fs / 1000.0 / 3600.0
+
+
+def run(approved: bool = False) -> int:
     from engine.learn.fitted import install
     from engine.routes.learned_t import Learned
     from eval.m3_data_check import hours_by_person
@@ -67,6 +75,17 @@ def run() -> int:
     people, rule = eligible(hours_by_person(paths))
     L = Learned()
     installed = install(L)
+    import time
+    probe = R.person_session(by[people[0]][:1], R.scale_of(by[people[0]]))
+    t0 = time.time()
+    D.run(probe, L)
+    ms = 1000 * (time.time() - t0) / probe.U.shape[0]
+    hrs = predicted_hours(ms, sum(hours_by_person(paths)[w] for w in people), R.FS)
+    print(json.dumps({"pilot_ms_per_frame": round(ms, 3), "predicted_hours": round(hrs, 2)}), flush=True)
+    if hrs > LIMIT_H and not approved:
+        raise SystemExit(f"F22: predicted {hrs:.1f} h > {LIMIT_H} h in one sitting; ask the operator (--approved)")
+    L = Learned()
+    install(L)
     reg = Registry(REGISTRY)
     tok = reg.start_run(TEST_ID)
     per = {c: [] for c in CHANNELS}
@@ -95,10 +114,12 @@ def run() -> int:
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("action", choices=("register", "run"))
-    if a.parse_args(argv).action == "register":
+    a.add_argument("--approved", action="store_true", help="the operator approved a sitting above 5 h")
+    args = a.parse_args(argv)
+    if args.action == "register":
         print(json.dumps(Registry(REGISTRY).register(PREDICTION)))
         return 0
-    return run()
+    return run(args.approved)
 
 
 if __name__ == "__main__":
