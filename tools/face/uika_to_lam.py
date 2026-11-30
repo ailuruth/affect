@@ -147,16 +147,17 @@ def _closest_bary(p, a, b, c):
     v, w = vb / den, vc / den
     out[:] = np.stack([1 - v - w, v, w], 1)                                   # inside the face
     with np.errstate(divide="ignore", invalid="ignore"):
-        # vertex and edge regions, in Ericson's order (later rules override earlier only where they apply)
-        m = (vc <= 0) & (d2 - d6 >= 0) & (d5 - d6 <= 0) & ~((d1 <= 0) & (d2 <= 0))
+        # edge regions (Ericson 5.1.5): AB needs vc <= 0, AC needs vb <= 0, BC needs va <= 0
+        m = (vc <= 0) & (d1 >= 0) & (d3 <= 0)
+        t = np.clip(d1 / (d1 - d3), 0, 1)
+        out[m] = np.stack([1 - t[m], t[m], np.zeros(m.sum())], 1)              # edge ab
+        m = (vb <= 0) & (d2 >= 0) & (d6 <= 0)
         t = np.clip(d2 / (d2 - d6), 0, 1)
         out[m] = np.stack([1 - t[m], np.zeros(m.sum()), t[m]], 1)              # edge ac
-        m2 = (vb <= 0) & (d1 >= 0) & (d3 <= 0)
-        t = np.clip(d1 / (d1 - d3), 0, 1)
-        out[m2] = np.stack([1 - t[m2], t[m2], np.zeros(m2.sum())], 1)          # edge ab
-        m3 = (va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0)
+        m = (va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0)
         t = np.clip((d4 - d3) / ((d4 - d3) + (d5 - d6)), 0, 1)
-        out[m3] = np.stack([np.zeros(m3.sum()), 1 - t[m3], t[m3]], 1)          # edge bc
+        out[m] = np.stack([np.zeros(m.sum()), 1 - t[m], t[m]], 1)              # edge bc
+    # vertex regions last: they take precedence where they apply
     out[(d1 <= 0) & (d2 <= 0)] = [1, 0, 0]
     out[(d3 >= 0) & (d4 <= d3)] = [0, 1, 0]
     out[(d6 >= 0) & (d5 <= d6)] = [0, 0, 1]
