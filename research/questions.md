@@ -2,6 +2,31 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q53. Her long hair: the references show it past the shoulders, UIKA stops at the shoulders. How to add it? (2026-11-30T22:15:44Z)
+
+**The gap:**
+- REF's views and the 23 Gemini views show her hair falling past the shoulders onto the chest, with shoulders and a white T-shirt.
+- UIKA is a head-only method, so the live avatar ends at the shoulders. This is stage 3 of the face instruction, still open.
+
+**What exists, checked today:**
+- **LHM** (Qiu et al., ICCV 2025; github.com/aigc3d/LHM, **Apache-2.0**, active; weights 3DAIGC/LHM-1B).
+  - From the same group as LAM.
+  - It reconstructs a whole person as Gaussians bound to a body model, from one image (LHM++: several images), in seconds on a GPU.
+  - It would give her hair below the shoulders and her shoulders.
+- **GUAVA** (ICCV 2025): upper body from one image. Its picture quality depends on a neural refiner network after rendering, which the page's splat renderer cannot run, and I found no public code. Not usable.
+- **Compositional deformable hair** (Sun et al., arXiv 2604.14782, 2026): separate long hair with simulated motion. No code found.
+
+**Options:**
+- **(a) Keep the hair at shoulder length.** No further work.
+- **(b) LHM for what lies below UIKA's head, recommended.**
+  - Run LHM on REF's front view (or LHM++ on REF's five views) once on a GPU.
+  - Keep only its Gaussians below the region UIKA covers (long hair, shoulders, top of the T-shirt), aligned to UIKA's neck, and attach them rigidly to UIKA's root joint.
+  - They follow head turns at the shared share of the neck, with no hair swing.
+  - I package the GPU job (one Ampere GPU, one command, a log, ALL_DONE). You run it.
+- **(c) Wait for a long-hair method with released code.**
+
+**Default if you don't answer:** I prepare (b)'s GPU package, so it is ready if you want it. Nothing runs, and nothing leaves the Mac, until you start it.
+
 ## Q52. Her UIKA face: UIKA's own expression model cannot fully blink or move the brows. Which path? (2026-11-30T21:07:59Z)
 
 **What I found.** The engine drives the face with 52 ARKit weights. UIKA animates with FLAME 2023's 100 learned expressions plus jaw and eye rotations. I translated the first into the second in two ways:
