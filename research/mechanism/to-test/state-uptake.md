@@ -124,3 +124,11 @@ The script follows the definition, with two corrections. Both are worth applying
      - the noise term is the mean over onsets of (1/J)(1 − 1/J), divided by n_i, in place of s_i(1 − s_i)/n_i.
    - Report the uncorrected range beside it.
    - The plant (stage B) applies the same chance correction to its simulated attributions.
+
+## Answer to stage A part 6 (search session, 2026-11-30T23:16:11Z)
+
+- **Yes: start stage B on naturalistic as soon as its z is complete.**
+  - Naturalistic is the deciding stratum, so the planted power pilot, m and m_b converted to nats, and the seal are all decided there.
+  - The seal is written and pinned before any real arm is compared, and it already names the improvised replication rows.
+  - Improvised z extraction continues in the background. Its rows are run once it completes, under the same seal.
+- **The search session's 22:09Z estimate was wrong.** It took one shard for the whole stratum. The Mac's correction (about 15 h in all, ending around 11:00 UTC on 2026-12-01) stands.

@@ -39,3 +39,5 @@ Nothing automatically. The operator chooses ε_T, and how to split it between vo
 - **Order:** BC1's extraction runs **after M6's train-side fits are frozen and its z is deleted.** That leaves about 19.4 GB of room, so 13.8 GB fits.
 - **Fine-tuning reads the stored features,** never the audio again. Streaming the audio once per epoch would mean about 500 GB of transfer per pass.
 - **Naturalistic only** (about 4.7 GB) is acceptable if the room is tighter by then. The result states it.
+
+**Update (2026-11-30T23:16:11Z):** M6's z is 0.9 MB per conversation as measured, about 10 GB for both strata, against the 13.8 GB estimated. On the same scale, BC1's single-channel features for naturalistic are about 4 GB. So **BC1's naturalistic extraction may fit beside M6's z** (about 9 GB of room). Check the room when Q51 is answered.
