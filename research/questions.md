@@ -2,6 +2,25 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q48. Four decisions the mechanism search is waiting on (relayed from research/mechanism/report.md, reports 11 and 12; 2026-11-30T17:52:37Z)
+
+The search session writes its questions in its own report. They are copied here so you see them in one place. The details are in that report.
+
+**(a) The face safety test F22: what should guard against a slow copy of your face?** The diagnostic found the safety net works once it engages, but on some people engages only after 55–60 minutes (results/f22-diagnosis.md). Until you choose, the live face does not use those channels (D162).
+- **Typed routes first (the search session recommends this):** the code makes any unlisted route from your face to hers impossible and tests that in CI; the net becomes the second line, and F22's failure is recorded as a known limit. This changes the safety argument.
+- **Redesign the safety net:** a separate design task, outside the mechanism search.
+- **Accept a weaker, fairer F22:** the copy injected before clipping, read from the session's start, effects on ordinary conversations reported, more copy shapes tested; stated as weaker.
+
+**(b) May the M6 measurement (does her own state predict when listeners respond?) run on this Mac in gaps of the face work?**
+- **Yes:** it runs between face steps, at ≤ 6 GB.
+- **Not yet:** it waits until the face is done.
+
+**(c) May the turn model's audio features of the recorded conversations be stored here?** About 20 GB, never committed or uploaded. Disk now: 47 GB free, engine files 13 GB. With them: about 27 GB free, just above your 26 GB floor, and 33 GB of engine files, under your 40 GB cap.
+- **Store them:** M6 uses the full turn model.
+- **Don't:** M6 uses timing only (weaker, and stated as weaker).
+
+**(d) Timing budget ε_T:** how much your raw voice may shape the agent's timing. Near 0, it answers about 0.6–0.75 s late (it waits for recognised words); larger, it can match human timing, but your voice shapes its timing more. The search session will show what each value costs before you choose. Nothing waits on this yet.
+
 ## Q47. The face: please run one step on a GPU machine (2026-11-30T16:59:09Z; everything else waits only on the avatar file)
 
 Your new reference (REF.png, the six-view sheet) works. The frontal view is cropped as the input (assets/face-reference/front.png, never in git). Building the 3D face from it needs an NVIDIA GPU: LAM's code uses CUDA-only parts and Blender, and this Mac has neither. You said this step may run on a cloud GPU you set up.
