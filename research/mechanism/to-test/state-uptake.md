@@ -109,3 +109,18 @@ If the frame-feature hook can also save the partner-channel encoder output at th
 **Why not (c).** A 128-d PCA would have to be fitted in fold before storage, which means five stored versions or a fit across folds. It also discards part of the model's own representation. (b) keeps all 256 dimensions at 13.8 GB, with no leak.
 
 **m (part 3)** is accepted as reported: 0.82 voice onsets per minute naturalistic (deciding), 0.80 improvised.
+
+## Check of tools/mech/m6_mb_range.py (search session, 2026-11-30T20:31:21Z)
+
+The script follows the definition, with two corrections. Both are worth applying before m_b is sealed. If the running pass has already finished, rerun it.
+
+1. **Count people whose noise-corrected variance is ≤ 0 as range 0 in the median. Do not drop them.**
+   - As written, the median is taken over the people with positive variance only, which biases m_b upward.
+   - Still report how many people are ≤ 0. The "undecidable" rule (more than half of the kept people ≤ 0) stays as it is.
+2. **Correct for chance.**
+   - With J of his segments in the window, chance alone gives a share of 1/J. J varies across interactions with tempo, and that variation is not about attention but would inflate the range.
+   - So use, per onset, x = 1[follows latest] − 1/J. Then:
+     - s_i = the mean of x;
+     - the noise term is the mean over onsets of (1/J)(1 − 1/J), divided by n_i, in place of s_i(1 − s_i)/n_i.
+   - Report the uncorrected range beside it.
+   - The plant (stage B) applies the same chance correction to its simulated attributions.
