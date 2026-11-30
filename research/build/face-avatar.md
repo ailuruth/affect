@@ -401,3 +401,27 @@ The renderer reads the Gaussian count from skin.glb's vertex count and skins and
    - **Check:** the base points must lie on the mesh. The distances are reported, and the job stops if the median exceeds 1 mm, which would mean the canonical frames differ.
 3. **Write** a skin.glb with one vertex per Gaussian (triangle mode with degenerate triangles, so three.js still builds a SkinnedMesh; it is invisible in the renderer), the same skeleton, the interpolated weights and morph targets. Write offset.ply from UIKA's offset, RGB, opacity, scale and rotation, and an identity vertex_order.json.
 4. **Test before it reaches the GPU job:** on this Mac, by converting LAM's own sample through the same code path (Gaussians resampled onto the surface). The page must render it as it renders the original.
+
+## The converter, built and tested (2026-11-30T18:52:01Z)
+
+**tools/face/uika_to_lam.py:**
+- reads the template's skin.glb, including its sparse morph targets;
+- finds each Gaussian's closest point on the template's triangles (Ericson's closest-point regions);
+- interpolates the joints and weights (top 4) and the 51 ARKit deltas;
+- writes a skin.glb with one vertex per Gaussian: degenerate triangles, the same skeleton, sparse targets, 32-bit indices above 65,535 vertices;
+- writes offset.ply relative to the new vertices, an identity vertex_order.json, and the template's animation.glb.
+
+**The renderer pairs Gaussian *i* with vertex *i*.** In the ARKit path it never reads vertex_order.json (replaceIndexes is false), so the identity order is correct.
+
+**Exact round-trip test** on her installed avatar: absolute positions rebuilt as vertex + offset, then converted with her own skin.glb as the template.
+
+| Check | Result |
+|---|---|
+| alignment (base point to template surface) | 0.0 mm median and p99 |
+| vertex positions | within 0.06 mm |
+| morph deltas off by > 0.1 mm | **3 of 20,018** Gaussians, all at eye height (left blink / look-out / jawOpen), where upper and lower lid vertices nearly touch and the closest-point search can take the other lid |
+| rendered poses (17, incl. jaw, smile, blink, head turns), converted vs original | **pixel-identical**: PSNR 65–107 dB, max difference 1–2 of 255 |
+
+**Watch on the UIKA avatar:** a Gaussian between nearly touching lids or lips may take the other lid's rig. It would show as tearing at blinks or a closed mouth opening. The renders are checked for it.
+
+The test zip is removed and not locked. Tests: tests/test_uika_to_lam.py (the closest-point regions, the skin mix).
