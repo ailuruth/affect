@@ -61,3 +61,25 @@ From each paper, its project page and its repository.
 - MeshLAM and the 360° method are reported better than LAM in their own papers, but cannot be run.
 
 They are re-checked if their code is released.
+
+## The released WebGL renderer, read (2026-11-30T16:47:26Z)
+
+Local copy, outside git: ~/affect-models/runtime/face/webrender, at LAM_WebRender 12174e94, with npm `gaussian-splat-renderer-for-lam` 0.0.9-alpha.1 (MIT).
+
+**How it is driven:**
+- Per animation frame, the renderer calls `getExpressionData()` and expects `{ARKit name: weight}`.
+- The weights go to the Gaussian avatar (`splatMesh.bsWeight`) and to the skinned mesh's morph targets.
+
+**The avatar zip** (the authors' sample p2-1, used only to build and measure the pipeline):
+- `skin.glb`: a skinned mesh with 262 joints (head, neckUpper, neckLower, lEye, rEye, the jaw and lids) and **51 morph targets: all 52 ARKit names except tongueOut**;
+- `offset.ply`: the Gaussians;
+- `vertex_order.json`;
+- `animation.glb`: canned clips (hello, idle, speak 1–4, think).
+
+**Two things the engine replaces (Q29: no hand-written behaviour anywhere):**
+- **The canned animation manager.** By chat state (Idle, Listening, Thinking, Responding), it plays the authors' clips through a mixer and rescales expressions by a per-avatar motion config. It stays off. Every motion comes from the engine's RenderFrame.
+- **Head pose and gaze.** The renderer takes neither as a parameter; the bones do. RenderFrame's head pose goes to `neckLower`, `neckUpper` and `head`, and the eyes to `lEye` and `rEye`. How the pose is split across the three neck and head bones is innate boundary code, stated and listed in INNATE.lock when written.
+
+**Next:**
+- A page module that loads the renderer from the local runtime folder and an avatar zip from assets/ (both outside git), fed from RenderFrame;
+- then fps, latency, memory and own-face tracking on the sample avatar.
