@@ -2,6 +2,17 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q47. The face: please run one step on a GPU machine (2026-11-30T16:59:09Z; everything else waits only on the avatar file)
+
+Your new reference (REF.png, the six-view sheet) works. The frontal view is cropped as the input (assets/face-reference/front.png, never in git). Building the 3D face from it needs an NVIDIA GPU: LAM's code uses CUDA-only parts and Blender, and this Mac has neither. You said this step may run on a cloud GPU you set up.
+
+**What goes up:** only front.png. **What comes back:** one avatar file (front.zip) and two preview pictures. Rendering and animation then run on the Mac.
+
+The steps are in training/face_lam/README.md (setup.sh, then one command; LAM itself takes seconds, the install about half an hour).
+
+- **You run it on your GPU machine:** copy front.zip back into ~/affect-models/avatars/ and tell me; the page switches to her face and I measure frame rate, delay, memory and how well the engine reads its own face, with screenshots for you.
+- **Not now:** the page keeps LAM's sample face for measurements, and her face waits.
+
 ## Q46. The face references show a fan-made Harry Potter character who is a school student: I am holding the reconstruction from them (2026-11-30T16:41:59Z; the method work continues on LAM's own example faces)
 
 The link you sent (t-stock.tistory.com/10) says where the two pictures come from:
@@ -34,6 +45,8 @@ I am not building the face from these two pictures, for three reasons:
 > Photoreal portrait of an original adult woman in her late twenties, not based on any existing character or real person; long straight platinum-blonde hair, light grey-blue eyes, small gold hoop earrings, calm expression, plain dark sweater, soft warm low-key lighting, dark background, head and shoulders, facing the camera at a slight three-quarter angle, sharp focus.
 
 Save it in assets/face-reference/ (never committed), and I build from it the same day.
+
+**Resolved (2026-11-30T16:59:09Z):** the operator's new reference REF.png (a six-view sheet of an original-looking young woman in a plain white top; the operator says it is free to use) is accepted. The adult requirement is judged on the rendered avatar. Reconstruction: Q47.
 ## Report 26: learned parts on the corrected split, the first safety test failed, and a timing model in place of MiniCPM-o (2026-11-30T16:26:04Z)
 
 **Done:**

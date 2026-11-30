@@ -114,3 +114,11 @@ Local copy, outside git: ~/affect-models/runtime/face/webrender, at LAM_WebRende
 - make head pose reach the Gaussians (update the skeleton's bone texture after posing);
 - frame the face larger;
 - measure the read-back across a range of strengths, not only 1.0.
+
+## The approved reference and the reconstruction step (2026-11-30T16:59:09Z)
+
+- **Accepted reference:** REF.png, saved by the operator (assets/face-reference/, never in git). It is a six-view sheet of an original-looking young woman in a plain white top, with long blonde hair and a fringe, light eyes and oval hoop earrings. There is no franchise element and no other person. The operator says it is free to use.
+- **Input:** the frontal panel, cropped as front.png.
+- **Where reconstruction runs:** LAM's reconstruction and ARKit export need CUDA (diff-gaussian-rasterization, nvdiffrast, simple-knn, xformers) and Blender with the FBX SDK. They run on a GPU machine the operator sets up.
+- **The job:** training/face_lam/ holds setup.sh (the release pinned at 33957364, with its weights, assets and export tools) and lam_export.py (the release's own UI-path calls, without the UI). It has not been run here, because the Mac has no CUDA. Q47 asks the operator to run it.
+- **After it comes back:** the zip is hashed into models.lock, and the page renders it (AFFECT_AVATAR).

@@ -30,3 +30,4 @@ recomputes the same features from the public raw files with the engine's own red
 - [x] `prepare_manifest.py`
 - [x] no feature export: the cloud recomputes features from public data (`engine/dyads/reduce.py`)
 - [ ] `filter_other_people.py`
+- [x] `face_lam/`: the face reconstruction on a GPU (D164), the one step that cannot run on the Mac
