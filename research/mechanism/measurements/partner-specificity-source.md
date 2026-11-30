@@ -1,205 +1,347 @@
-# Measurement spec: is a listener's response specific to the partner, and do his words and turn times or his face carry it? (version 3)
+# Measurement spec: is a listener's silent-listening response specific to the partner, and do his words and turn times or his face carry it? (version 4)
 
-Status: **version 3, prepared, not handed off** (2026-11-29). Version 3 folds in the addendum after the SRM reading (end of file): an SRM random-effects estimator as primary, symmetric matching, a minimum of 3 partners, reciprocity readouts, a crossed bootstrap and revised predictions.
-- Version 1 was critiqued in [critique-partner-specificity-source.md](critique-partner-specificity-source.md): not ready; 17 findings. Version 2 applies the critique's whole checklist (§7 there) and adopts its estimand, statistics, sealed predictions and outcome table.
-- Because the fixes change the unit, the control, the statistic and the deciding sample, version 2 goes to a **second critique** before any hand-off.
-- Held until the operator answers report 4 (C1/C2).
+Status: **version 4 (2026-11-30).** It applies all 17 fixes of the second critique (critique-2-partner-specificity-source.md §8; map in §11 here). It is written for splits_v3 (D139, D144), for amendment WT (word-timing-fallback.md, version 2), for the fixed lists (wt0-lists.md) and for the fold-refit lesson (measurements README, lesson 6).
+- Version 1: first critique, not ready, 17 findings. Version 2 applied it. Version 3 folded in the SRM addendum. Version 3 then had its second critique: ready after 17 fixes, with a spot-check against its §8 enough. This version goes to that spot-check, then to hand-off.
 
-## 1. Why it matters
+## 1. Why it matters, and what exactly is measured
 
 constraints.md K4 forces the agent's learning sector to be taught only by his words, his turn times, the agent's own acts and time, never by his face. Open problem 2 asks how the agent can then become specific to *him*. This measures, in people as an agent's sensors would see them:
-- (a) how much of a listener's response is specific to the partner, beyond what the listener shows to anyone and what the partner draws from anyone;
-- (b) whether that specificity is a per-partner **offset** or a partner-specific **response function** (contingent on what he does);
-- (c) for the contingent part, whether T-typed inputs (his words and turn times) or F-typed inputs (his face, head and gaze) carry more of it.
+- **(a)** how much of a listener's **silent-listening** response is specific to the partner, beyond what she shows to anyone and what he draws from anyone;
+- **(b)** whether that specificity is a **dyad-specific mean response change** or a partner-specific **response function** (contingent on what he does);
+- **(c)** for the contingent part, whether T-typed inputs (his words and turn times) or F-typed inputs (his face, head and gaze) carry more of it;
+- **(d)** whether **turn timing** (her reply latency) carries dyad-specific structure. Timing is T-typed and available to the learning sector.
 
-**How to read the outcome.**
-- *T carries more:* an **upper** bound on T's share, because voice prosody is F-typed and unmeasured in these data.
-- *F carries more:* conclusive.
-- *Either way:* what is measured is what is available to a learner with sensors like the agent's (a 17-AU tracker at 10 Hz), not what people perceive.
-
-**Data structure** (corrected from version 1; notes/mac-m3-measured-dyad-facts.md).
-- A Seamless V00 session is one pair doing a median of 9 interactions on different prompts, about 30 minutes together.
-- Naturalistic participants meet up to 10 partners across sessions.
-- Sessions are labelled familiar or stranger (relationships.csv, session metadata, not an emotion label).
+**What a result can and cannot say.**
+- **Conditional reading.** Every face readout is about moments when she listens silently while he goes on. Moments with her backchannels and vocal laughs are excluded (§4, selection).
+- **Session.** In naturalistic Seamless, dyad = session. A positive Rel_S therefore includes her state that day (mood, seat, light, tracker fit). It is labelled **"dyad-session specificity"** unless SC says otherwise (§6). That confound only inflates Rel_S, so **a null is conclusive** (it bounds both) and a positive is ambiguous. This is why nulls are the decisive outcomes here.
+- **T against F.**
+  - "T carries more" is an **upper** bound on T's share. Voice prosody is F-typed and was not transferred. D95 permits voice features, so this is a transfer choice, not a property of the data.
+  - "F carries more" is conclusive relative to T *as the engine represents it*: e64 (D126, keeping 59 % of MiniLM's variance, D134) plus four timing numbers. That is the right comparison for K4.
+- **Horizon.** A Seamless V00 session is one pair doing a median of 9 interactions on different prompts, about 30 minutes together. Naturalistic participants meet up to 10 partners across sessions. Sessions are labelled familiar or stranger (`relationship` in relationships.csv: session metadata, not an emotion label).
 
 ## 2. Estimand: the relationship component (Social Relations Model)
 
-**Residuals.** Every response unit's target is residualised on **P0\***, fitted on train people with 5-fold person-disjoint cross-fitting (always out of fold). P0\* contains:
-- his words (e64) and his turn timing (utterance duration, words per second, the preceding gap, overlap);
-- his face during the utterance (non-articulator channels, head, gaze);
-- laugh-onset indicators for both people (the D127 instrument);
-- relative position in the interaction;
-- nonlinear echo terms (binned his-smile × window-lag on the D129 smile group).
+**Residuals.** Every face unit's target is residualised on **P0\***. P0\* is fitted in a 5-fold person-disjoint cross-fit nested inside each outer fold of the decision cross-fit (§5), so it is always out of fold. P0\* contains:
+- **his words:** e64 over the same span as the T key, from his segment start to the window end;
+- **his turn timing:** segment duration, words per second, the preceding gap, overlap;
+- **his face:** non-articulator channels, head and gaze, over two stated spans, his segment and the window, each as a mean;
+- **laugh-onset indicators** for both people (engine/dyads/laughs.py `laugh_onsets`, the D127 instrument; any parameter it fitted on train is refitted in fold);
+- **relative position** in the interaction;
+- **nonlinear echo terms:** binned his-smile × window-lag on the D129 smile group.
 
-**Primary estimator (SRM standard).** Per channel group, a cross-classified random-effects model of the standardised residuals with random actor (listener), partner (speaker), dyad, dyad × interaction and residual terms, fitted by REML (Bayes as a sensitivity). Rel_S(1) is the dyad variance as a share of the total. The pair-pair moment estimator below and gate G2 are cross-checks.
+The share of target variance P0\* removes is reported. e64 is an unsupervised projection (D126); it is used as is, and its splits_v3 refit is used when the M3 pipeline provides it.
 
-**Pair-pairs.** Two response units of the same listener, in five groups:
+**Primary estimator: the SRM**, per channel group, fitted by REML (Bayes as a sensitivity). The model:
+- **Person effects.** Actor (listener) a_i and partner (speaker) p_i, bivariate per person with a **generalized-reciprocity** covariance.
+- **Relationship effects.** Directed r_ij (listener i toward speaker j). The pair (r_ij, r_ji) is bivariate, with one variance σ²_dyad and a **dyadic-reciprocity** covariance (the Nestler form).
+- **Dyad × session,** wherever a dyad meets in more than one session (improvised repeat pairs). In naturalistic V00, dyad and session coincide, so σ²_dyad there is dyad-session by construction.
+- **Directed dyad × interaction,** plus a residual.
+- **Actor × familiarity variance**, in one naturalistic SRM with common actor and partner effects and stratum-specific σ²_dyad. It is identified on the train people with both familiar and stranger sessions. Decision quantities stay stratum-specific, and nothing is pooled for a decision.
+- **Scale.** Residuals are standardised per stratum × channel group over all units, never per listener. The "total" is the residual variance after P0\*. The decision quantity is the mean over the 6 groups of the per-group share σ²_dyad / total.
+- **Within-interaction dependence.**
+  - Primary: units thinned to ≥ 24 s spacing within an interaction by a sealed greedy rule (earliest first).
+  - Sensitivity: all units, with an exponential lag correlation of the residual within the interaction.
+- **Implementation.** Named in stage A after a timing run on synthetic data. Candidates on the Mac: a Python crossed-REML fitter, or a moment/REML hybrid. The choice is sealed with B, the number of bootstrap resamples.
 
-| Group | Pair-pair | Removes |
+**The pair-pair moment estimator** (cross-check for Q1a; decider for Q1b, Q3 and Q1w). Two response units of the same focal listener, in five groups:
+
+| Group | Pair-pair | Prompt status |
 |---|---|---|
-| **S** (primary) | same listener, same partner, a *different interaction* of the same session, matched on relative position ±10 % | topic (a different prompt), phase, momentary state (minutes apart) |
-| **W** | same listener, same interaction, \|Δt\| ≥ 30 s, no overlap of windows or baselines | – (the within-conversation case) |
-| **O** | same listener, another partner (another session, same stratum), matched position, same prompt status as N | gives the listener (actor) component |
-| **X** | another listener, same speaker, another session, matched position | gives the speaker (partner) component |
-| **N** | another listener, another speaker, same prompt status as O, matched position | gives the topic and phase component shared by everyone |
+| **S** (primary) | same listener, same partner, a different interaction of the same session, matched on relative position ±10 % | different prompt (by construction; within-session prompt recurrences leave S) |
+| **W** | same listener, same interaction, \|Δt\| ≥ 30 s, no overlap of windows or baselines | same prompt |
+| **O** | same listener, another partner in another session, matched position | **matched to the target group:** different prompt for Rel_S; same prompt where available for Rel_W |
+| **X** | another listener, same speaker, another session, matched position | as for O |
+| **N** | another listener, another speaker, matched position | as for O |
 
-**Symmetry rule.** S, O, X and N are matched identically on relative position (±10 %); O and N have the same prompt status (both same-prompt where available, else both unmatched). Otherwise the subtraction carries σ_position² and topic biases. **Minimum partners:** in the deciding sample every listener and every speaker has at least 3 distinct partners; others are excluded and counted.
+- **Symmetry:** S, O, X and N are matched identically on relative position (±10 %).
+- **Rel_W and the topic term.** Where same-prompt O is unavailable for Rel_W, Q1w's surplus also contains the listener × topic variance. This is said in the readout.
+- **Averaging.** C_g = mean product of standardised residuals over the group's pair-pairs, each **focal listener** (the listener of the first unit) averaged first.
 
-**Components** (C_g = mean product of standardised residuals over the group's pair-pairs, each listener averaged first):
-- **Offset relationship component** Rel_g(1) = C_g − C_O − C_X + C_N, for g ∈ {S, W}.
-- **Contingent relationship component** CRel_g(K) = Rel_g(K) − Rel_g(1), where Rel_g(K) uses only pair-pairs whose key K marks them similar: the extra covariance among similar pairs, beyond the dyad's offset.
-- **Within-conversation surplus** Rel_W − Rel_S: topic, momentary state and local exchange. It is reported and not counted as partner specificity.
+**Components.**
+- **Dyad-specific mean response change** Rel_g(1) = C_g − C_O − C_X + C_N, for g ∈ {S, W}. It is named so, not "offset", because the target removes levels (§4).
+- **Contingent relationship component** CRel_g(K) = Rel_g(K) − Rel_g(1). Rel_g(K) restricts **every group** (S or W, and O, X and N) to pair-pairs that key K marks similar, at the **same global threshold**. So the population's nonlinear response and her own response function cancel.
+- **Within-conversation surplus** Rel_W − Rel_S: topic, momentary state and local exchange. It is reported, and not counted as partner specificity.
+- **SRM analogue of CRel** (sensitivity): dyad-specific random slopes on the 4-d projected T and F keys. The slope variance is a partner-specific response function in the model's own terms.
 
 **Keys** (equal strength):
-- **T key:** e64 of his words from the utterance start to the window end, plus the four timing numbers. Words alone is a sensitivity.
-- **F key:** his non-articulator AUs (JO, PUK, FUN, LS, LPR, LRO and CHR dropped), head and gaze, as the utterance mean plus the mean of its last 2 s.
-- **Projection:** each key is projected on train to its own rank-4 reduced-rank regression onto the target. A pair-pair is "similar" by a key if it is in the top 20 % of that key's similarity among same-dyad pair-pairs. The threshold is fixed on train and applied to every group. The whitened full-key version is a sensitivity.
-- **Source contrast:** cross the two similarity indicators into a 2 × 2 table (T only, F only, both, neither). D = CRel_S(T only) − CRel_S(F only) decides Q3. The rank correlation of the two similarities and the cell shares are reported. **Q3 is undefined** if either off-diagonal cell holds < 10 % of S pair-pairs.
+- **T key:** e64 of his words from his segment start to the window end, plus the four timing numbers. Words alone is a sensitivity.
+- **F key:** his non-articulator AUs (JO, PUK, FUN, LS, LPR, LRO and CHR dropped), head and gaze, as the segment mean plus the mean of its last 2 s.
+- **Projection:** each key gets its own rank-4 reduced-rank regression onto the **raw** target (not the residual), fitted **in fold** on the four training folds.
+- **Similarity:** a pair-pair is "similar" by a key if its similarity exceeds **one global threshold**: the 80th percentile of that key's similarity among same-dyad pair-pairs in the training folds. The threshold is applied to every group. The whitened full-key version is a sensitivity.
+- **Source contrast:** cross the two similarity indicators into a 2 × 2 table (T only, F only, both, neither).
+  - D = CRel_S(T only) − CRel_S(F only) decides Q3.
+  - The rank correlation of the two similarities and the cell shares are reported.
+  - **Q3 is undefined** if either off-diagonal cell holds < 10 % of S pair-pairs.
 
-## 3. Units, targets and strata
+## 3. Units and speech timing
 
-**Face unit.** The end of any partner segment followed by at least 3.7 s of listener silence by VAD *and* words, with a 0.5-s margin before any listener onset. The partner may go on speaking; his words up to the window end are in the T key, and his concurrent face is in P0\*.
+**Speech timing** follows Q41 and amendment WT (word-timing-fallback.md):
+- If the operator keeps A13, WT is primary: speech intervals come from the transcripts' word times, with g_on = 0.635 s and g_off = 0.647 s (wt0-lists.md §6).
+- If he allows VAD, "speech" means VAD or words, and WT is reported beside it.
+
+Below, "speech" means whichever is primary.
+
+**Face unit.** The end of any partner segment (each transcript segment line, including those after which he goes on) such that:
+- the listener is not speaking at the segment end, and has not spoken within g_off before it;
+- there is no listener speech and no listener word on [segment end, segment end + 4.0 s + g_on). Under VAD the margin is 0.5 s: [end, end + 4.5 s).
 - **Window:** [0.3, 4.0) s after the segment end.
-- **Baseline:** the listener's listening-only frames (no VAD speech, no words, ±0.5 s margin) in the 20 s before, with at least 5 s of them, or the unit is dropped.
+- **Baseline (primary):** the listener's listening-only frames in [his segment start − 20 s, his segment start). Frames within g_on before or g_off after any listener speech are excluded. At least 5 s of them, or the unit is dropped.
+- **Baseline sensitivities:** the version-3 reading (the 20 s before the segment end), and a causal whole-interaction listening baseline (her listening-only median over the interaction so far).
 - **Exclusion band:** no two compared units share a window or a baseline (|Δt| ≥ 24 s; W uses ≥ 30 s).
 
-**Latency unit**, a separate set. Every end of a partner turn. Target = the listener's signed gap (negative for overlap), rank-transformed per listener. No reply within 5 s is recorded as censored, not dropped.
+**Latency unit,** a separate set: every end of a partner turn.
+- **Target:** the listener's signed gap to her first **transcribed word** under WT (to her first speech under VAD), negative for overlap.
+- **Censoring:** no reply within 5 s takes the top rank, tied.
+- **Transform:** rank-transformed per listener. This removes the actor component by construction, so G1 does not apply to L.
+- **Residualisation:** onto P0\*'s inputs without his concurrent face (the face of the window).
 
-**Target, per face unit.** A rank-based normal-score transform per listener-interaction and channel, then the baseline is subtracted. The target is then reduced to **6 fixed channel groups**, each the mean of its standardised members over the window:
-- smile: LP, CR, DIM;
-- brow: BI, BO, BL;
-- lids: UL, LT;
-- head pitch;
-- head yaw;
-- gaze.
+**Selection** (the unit selects on her own behaviour). Two selection outcomes are reported per listener-interaction:
+- the **unit yield** (the silent-through rate per partner segment);
+- her **vocalisation rate** during his turns, from speech intervals.
 
-Sensitivities:
+The same SRM is fitted to each, giving a Rel_S of the selection itself. Selection sensitivities, with the result read as **"selection-sensitive"** if Rel_S moves by more than its SE under either:
+- Q1a with the listener-interaction's yield added to P0\*;
+- Q1a on a relaxed unit, window [0.3, 2.3) with the same margins (silence to 2.3 s + g_on).
+
+Yields are reported by stratum.
+
+## 4. Target
+
+**Per face unit and channel:** a rank-based normal-score transform per listener-interaction (ties take average ranks), then the baseline is subtracted. What this measures, and its costs:
+- every listener-interaction gets the same marginal distribution, and the baseline removes persistent levels. So Rel measures the **dyad-specific mean response change** relative to her spread in that interaction, not levels;
+- scaling each interaction separately compresses an interaction in which she reacts strongly. That is the price of removing session gain.
+
+**Six fixed channel groups:**
+
+| Group | Members, and the summary used |
+|---|---|
+| smile | LP, CR, DIM: window mean of the standardised members |
+| brow | BI, BO, BL: window mean |
+| lids | UL, LT: window mean |
+| head pitch | **log 1–4 Hz power** in the window minus that in the baseline (nods; D117) |
+| head yaw | **log 1–4 Hz power**, window minus baseline (shakes; D117) |
+| gaze | the **norm of the deviation** of the two gaze columns from their baseline mean (sign-free, because D117 leaves the axes open) |
+
+**Sensitivities** (readout R):
+- the head window means ("posture");
+- per-listener normalisation instead of per listener-interaction. It keeps amplitude and also session gain, so it is read with SC;
 - two half-windows, [0.3, 2.15) and [2.15, 4.0);
 - the unresidualised target;
-- windows within ±2 s of either person's laugh onset excluded;
-- the smile group alone.
+- the smile group alone, **including CRel_F on it**.
+
+**Laugh exclusion** (windows within ±2 s of either person's laugh onset dropped) is **required** under WT for Q1a's pass, for Q1b's pass and for Q3 (word-timing-fallback.md §3): undetected laughs that differ by partner would inflate the dyad component and favour the F key. Under VAD it is a sensitivity.
+
+## 5. Statistics, the deciding sample and power
+
+**Primary decision: a sealed 5-fold person-disjoint cross-fit on the splits_v3 train people.**
+- Every threshold, window, group, rank, K and minimal effect is fixed beforehand.
+- It is sealed in eval/registry.py under `M.partner_spec.<id>.v1` before any readout of this kind is computed on any side. D129 and D134 computed population coupling and the words → face fit, not these readouts.
+- **The test side is read once, as a replication,** only after the train readouts are written and committed. A runner refusal enforces this, as D135 does. This departs from "test decides": it is stated here, and the operator may overrule it. No test person's data enters any other step.
+
+**Deciding sample: the 2-core** of each naturalistic stratum's partner graph. Every listener and every speaker keeps at least 2 distinct partners within the stratum, applied iteratively.
+- The 3-core is a sensitivity in R.
+- **Why ≥ 2 suffices:**
+  - the moment estimator is unbiased with ≥ 2 partners when the same listener set enters S, O, X and N;
+  - REML is consistent in unbalanced designs;
+  - Nestler's warning concerns person-effect estimates, not variance components.
+- **The familiar reading.** Rel_S(familiar) means "this partner beyond friends in general" only to the extent that people with ≥ 2 familiar partners support it. Their count is reported. The actor × familiarity variance (§2) absorbs "responding to a friend".
 
 **Strata, never pooled for a decision:**
 - **naturalistic stranger** decides formation within a session;
-- **naturalistic familiar** decides established partner specificity;
-- **improvised** (scenario-driven actors) is a replication only.
+- **naturalistic familiar** decides established specificity;
+- **improvised** (scenario-driven actors) is a replication only, and also gives SC (§6).
 
-**Session check.** On the improvised repeat actor pairs, Rel for the same dyad across sessions over Rel in the same session (readout SC).
+**Bootstrap.**
+- 95 % percentile, seed 0.
+- Co-primary schemes:
+  - the **pigeonhole bootstrap**, which resamples listeners and speakers independently (Owen 2007; general knowledge, not read);
+  - the **session bootstrap**.
+- Connected components are used only if a stratum has ≥ 30 of them.
+- A bound counts only if it holds under both schemes.
+- **Resamples:**
+  - pair-pair: 2,000 resamples from **binned sufficient statistics** (residual sums per listener × speaker × interaction × position decile × prompt status), so each resample is a reweighting;
+  - SRM: B resamples, B set from the stage-A timing run (for example 500).
+- **SRM boundary.** The REML lower bound comes from the crossed-bootstrap percentile. It cannot exceed 0 when the truth is 0, so it is conservative. The null's upper bound is the same interval's upper limit.
 
-## 4. Statistics and the deciding sample
+**Disagreement rule** (sealed). If the pair-pair 95 % interval for Rel_S(1) excludes the SRM point estimate in a stratum, Q1a there is reported as **"estimators disagree"**, not as a pass or a null.
 
-- **Primary decision: a sealed 5-fold person-disjoint cross-fit on train people.** Every threshold (similarity rank, the 30-s lag, windows, groups, the minimal effect) is fixed beforehand. It is sealed in eval/registry.py before any readout of this kind is computed on any side. D129 and D134 computed population coupling and the words → face fit, not these readouts.
-- **The test side is read once, as a replication.** Its expected inconclusiveness for strangers is stated in the sealed entry: about 5 stranger groups; SE of Rel_S(1) about 0.012.
-- **This departs from "test decides".** It is stated here, and the operator may overrule it. The justification: this is a measurement of people, not a ranking of cores, so nothing is tuned on its readouts.
-- **Bootstrap:** 95 % percentile, 2,000 resamples, seed 0. Two co-primary resampling schemes: the session (one dyad), and a person-level crossed bootstrap (or connected components of the partner graph). A bound counts only if it holds under both.
-- **Units:** ICC-type covariance of standardised residuals, averaged over the 6 channel groups.
-- **Minimal effect:** ICC 0.005. That is below the population words → face R² of 0.0017 × 3 groups and about the smallest partner offset that would change a design. Sealed with this reason.
-- **Count on train first,** and seal from the counts:
-  - face units and latency units per listener-conversation (expected about 4 face units);
-  - interactions per session;
-  - distinct partners per listener;
-  - same-prompt recurrence per listener with different partners;
-  - stranger and familiar sessions per side;
-  - the dyad graph's connected components on test.
+**Minimal effect m = 0.005** (ICC, the mean over the 6 groups). It is about three times what the population words model explains of a listener's face change on a comparable target (D134: R² 0.0017 for V, A and T read 0.5–5 s after an utterance through Π̃₀), extrapolated. That is about the smallest partner effect that would change a design. Sealed with this reason.
 
-**Expected power** (estimates from the critique, Finding 12):
+**Estimator map:**
 
-| Sample | SE of Rel_S(1) | SE of D |
+| Readout | Decided by | Cross-check, sensitivity |
 |---|---|---|
-| Train, familiar | ~0.001 | ~0.0045 |
-| Train, stranger | ~0.002 | ~0.009 |
-| Test, familiar | ~0.005 | ~0.02 |
+| G1 | SRM σ²_actor, and pair-pair C_O − C_N, per stratum | both must pass |
+| G2a, G2b | the full decision procedure on planted data | – |
+| G3 | pair-pair under relabelled partners | – |
+| Q1a | SRM σ²_dyad share | pair-pair Rel_S(1); disagreement rule |
+| Q1b, Q3, Q3s | pair-pair CRel_S | SRM random-slope variance |
+| Q1w | pair-pair Rel_W − Rel_S | SRM σ²_dyad×interaction at lags ≥ 30 s |
+| Q2 (report) | pair-pair, full Rel_W | – |
+| SC | SRM σ²_dyad and σ²_dyad×session, improvised repeat pairs | – |
+| FS | SRM, Rel_S(familiar) − Rel_S(stranger) | – |
+| L | SRM on latency units | – |
+| RC | SRM covariances (dyadic, generalized) | correlations only where both variances' lower bounds > 0.005 |
+| AG | two-indicator (odd/even windows) SRM on interaction aggregates of **listening-frame levels**, normalised per listener across her interactions in the stratum | – |
 
-## 5. Sealed predictions
+**Expected power** (estimates from critique 2, Finding 8, splits_v2 counts; to be replaced by stage A's counts on splits_v3):
 
-Each is registered under `M.partner_spec.<id>.v1`. A change to a threshold, window, rank, K or group definition is a new id. Gates are scored first.
+| Groups G | SE Rel_S(1), SRM | SE Rel_S(1), pair-pair | SE CRel(T) or CRel(F) | Power of a planted 0.005, T alone |
+|---|---|---|---|---|
+| ~300 (familiar 2-core, est.) | 0.0017 | 0.0038 | 0.0076 | ~0.10 |
+| ~80 (stranger 2-core, est.) | 0.0032 | 0.0074 | 0.015 | ~0.05 |
+| ~30 (any 3-core) | 0.0053 | 0.012 | 0.024 | ~0.04 |
+
+**Which nulls are reachable** (to be confirmed by G2's MDE80 grid):
+- **Q1a null:** reachable by the SRM in the familiar 2-core; marginal in the stranger 2-core; never in any 3-core.
+- **Q1b null:** unreachable everywhere.
+- **Q3:** reached only if CRel exceeds about 0.015–0.03.
+
+So Q1b and Q3 are expected to be **inconclusive by design**, stated in advance.
+
+**Undecidable floor** (sealed). If a stratum's MDE80 for Q1a (G2a) exceeds 0.01, that stratum is declared **undecidable in these data** in the sealed entry, before any readout.
+
+**Option, with its cost.** Adding the train ↔ val straddling interactions (no test person, ever) would raise the retained partners. That needs a further transfer and the operator's go-ahead. It is not requested unless the 2-core counts fall below the floor.
+
+## 6. Sealed predictions
+
+Gates are scored first. The runner writes the gate results, then **refuses** to compute any Q readout until they are written. Any change to a threshold, window, rank, K or group is a new id.
+
+**Primary:** the naturalistic train cross-fit, per stratum, on the 2-core and on thinned units. Under WT, Q1a and Q1b also require the laugh-excluded pass (§4).
 
 | Id | Readout | Pass | Null / fail | Otherwise |
 |---|---|---|---|---|
-| **G1** (gate) | actor component C_O(1) − C_N(1) | lower bound > 0 | instrument broken; nothing below is scored | – |
-| **G2** (gate) | recovery of a planted ICC 0.005 contingent component (T and F separately), 200 replicates | lower bound > 0 in ≥ 80 %, bias within ±20 % | instrument insensitive; a Q1 null is not reported as a null | – |
-| **G3** (gate) | Rel with another partner's session substituted as S | interval contains 0, \|point\| < 0.002 | bootstrap or matching miscalibrated; fix and re-seal | – |
-| **Q1a** | Rel_S(1), offset, per stratum | lower bound > 0 | upper bound < 0.005: no partner offset | inconclusive |
-| **Q1b** | CRel_S(T ∨ F), contingent, per stratum | lower bound > 0 | upper bound < 0.005 | inconclusive |
-| **Q1w** (report) | Rel_W − Rel_S at \|Δt\| ≥ 30 s | – | – | not counted as partner specificity |
-| **Q2** | growth G (below), naturalistic | lower bound > 0 | both bounds within ±0.005: no growth; upper bound < 0: declines | inconclusive |
+| **G1** (gate, per stratum) | actor component on change: SRM σ²_actor and pair-pair C_O − C_N | both lower bounds > 0 | instrument broken in that stratum; nothing below is scored there | – |
+| **G2a** (gate, per stratum) | planted σ²_dyad on a grid (0, 0.0025, 0.005, 0.01, 0.02), through the full Q1a procedure (SRM and pair-pair, both bootstraps) | at 0.01: bias within ±20 %; at 0 and 0.01: 95 % coverage in ≥ 90 % of replicates. MDE80 written | Q1a is not scored in that stratum | – |
+| **G2b** (gate, per stratum, T and F separately) | planted contingent component (below) on the same grid, through the Q1b procedure | as G2a. MDE80 written | Q1b and Q3 are not scored in that stratum | – |
+| **G3** (gate) | G3 = C_{S\*} − C_O, where S\* takes the same listener with another partner's session relabelled as S, with all groups recomputed under the relabelling | interval contains 0, and \|point\| < 1 SE of the same estimator | bootstrap or matching miscalibrated; fix under a new id (free of Q outcomes, by the refusal) | – |
+| **Q1a** | Rel_S(1): SRM σ²_dyad share, per stratum | lower bound > 0, and the disagreement rule not triggered | upper bound < 0.005, **only where MDE80 ≤ 0.005** | inconclusive; "inconclusive by design" where MDE80 > 0.005; "estimators disagree" |
+| **Q1b** | CRel_S(T ∨ F), per stratum | lower bound > 0 | upper bound < 0.005, only where MDE80 ≤ 0.005 | as Q1a |
 | **Q3** (if Q1b passes) | D = CRel_S(T only) − CRel_S(F only) | lower bound > 0: T carries more | upper bound < 0: F carries more | inconclusive; **undefined** if either off-diagonal cell < 10 % |
-| **Q3s** (report) | the share CRel(T) / CRel(T ∨ F), Fieller interval | only if CRel_S(T ∨ F)'s lower bound > 0.005 | – | – |
-| **SC** (report) | repeat actor pairs: Rel across sessions / Rel within a session | ≥ 0.5: Rel_S read as "partner" | < 0.5: Rel_S read as "dyad × session" | – |
-| **L** (report) | Rel_S(1) on the latency units | – | – | – |
-| **RC** (report) | dyadic reciprocity (i's relationship effect toward j against j's toward i) and generalized reciprocity | – | – | – |
-| **AG** (report) | interaction-aggregate SRM decomposition with odd/even-window indicators, comparable with Hubbard 2023 and Wood 2022 (published shares are of aggregates, not of single windows) | – | – | – |
-| **R** (report) | Q1–Q3 with each sensitivity of §3, words-only T, whitened full keys, and the two test IDs with a twin in train (P0844, P1024A under splits_v2) dropped | – | – | – |
+| **Q3s** (report) | CRel(T) / CRel(T ∨ F), Fieller interval | only if CRel_S(T ∨ F)'s lower bound > 0.005 | – | – |
+| **Q1w** (report) | Rel_W − Rel_S at \|Δt\| ≥ 30 s | – | – | not partner specificity |
+| **Q2** (report) | **growth of within-conversation dyadic covariance:** full Rel_W in the second half minus the first, at lags 30–90 s, interactions ≥ 180 s long, each of O, X and N's late-minus-early differences subtracted. Expected SE sealed (about 0.013 familiar, 0.026 stranger, est.) | – | – | no decision |
+| **SC** (report) | σ²_dyad / (σ²_dyad + σ²_dyad×session) on improvised repeat pairs, crossed-bootstrap interval | interpreted only if the denominator's lower bound > 0.005 | – | – |
+| **FS** (report) | Rel_S(familiar) − Rel_S(stranger), with interval | – | – | read with the actor × familiarity and selection caveats |
+| **L** | Rel_S(1) on latency units, per stratum | lower bound > 0 | upper bound < 0.005 | inconclusive |
+| **SEL** (report) | Rel_S of unit yield and of vocalisation rate; the two selection sensitivities | – | – | "selection-sensitive" if Rel_S moves by > 1 SE |
+| **RC** (report) | dyadic and generalized reciprocity covariances | – | – | correlations only where both variances' lower bounds > 0.005 |
+| **AG** (report) | aggregate decomposition (estimator map) | – | – | comparable with Hubbard 2023 and Wood 2022 |
+| **R** (report) | Q1–Q3 under every sensitivity of §3 and §4; the 3-core; all units with lag correlation; words-only T; whitened full keys; the per-listener normalisation; the head means | – | – | – |
+| **T** (test, once) | Q1a, L on the 50 splits_v3 test people, familiar 2-core | – | – | expected near empty; stated |
 
-**Growth G** (Q2): within an interaction, the W-group component at matched lag for pair-pairs in the second half minus that in the first half, minus the same difference in the O group (which removes position effects common to all partners). Growth *across* interactions cannot be measured, because their order within a session is not released; this is stated.
+**Planting model (G2).** Planted on the real residuals, with the real units and the real sample:
+- **Offset:** add r_ij·1 to every unit of directed dyad ij, with r_ij ~ N(0, σ²), (r_ij, r_ji) independent.
+- **Contingent:** add b_ij·z_K(u), with z_K the in-fold projected key (T or F) and b_ij ~ N(0, τ²). τ² is chosen analytically on the train key distribution, so that the expected CRel_S(K) at the sealed threshold equals the planted value.
+- **Replicates:** 200 per grid point, or fewer if the timing run demands it, stated.
 
-**Author's predicted values**, separate from the thresholds (revised after the SRM reading):
-- Rel_S(1): 10⁻³–10⁻² in familiar pairs, lower in strangers; Q1a null among strangers is the most likely outcome;
-- CRel_S (contingent): ≈ 0 (partner-driven moment-to-moment tracking is ≈ 0 in Pillinger 2023);
-- Q3: most likely inconclusive or undefined;
-- L clearly positive (turn behaviour carries partner and relationship variance, Kluger & Malloy 2019);
-- G1 passes easily; C_X ≈ 0 on the smile group is expected (partner effects on positive expression are near zero, Wood 2022, Hubbard 2023) and is not an instrument fault.
+**The cloud session's predicted values** (separate from the thresholds; intervals to be re-sealed after stage A):
+- Q1a: 0.001–0.01 in the familiar 2-core, lower in strangers. A **null among strangers** is the single most likely decisive outcome, if the stranger stratum is decidable at all.
+- CRel_S: ≈ 0. Pillinger 2023 finds partner-driven moment-to-moment tracking ≈ 0. Her cross-lags are only partly analogous to key similarity.
+- Q3: inconclusive or undefined.
+- L: positive. This is support by analogy only: Kluger & Malloy 2019 is about question asking, with a dyad × occasion term.
+- G1: passes. Actor variance in response change is likely, though the published actor shares are of levels.
+- C_X ≈ 0 on the smile group. Partner effects on positive expression are near zero (Wood 2022, Hubbard 2023), and that is not an instrument fault.
+- SEL: the yield shows dyad variance. Engaged pairs backchannel more.
 
-## 6. Outcomes and what each decides
+## 7. Outcomes and what each decides (every row per stratum)
 
 | Outcome | Meaning | Design consequence |
 |---|---|---|
-| G1, G2 or G3 fails | Instrument broken or insensitive | Fix; new id; nothing concluded |
-| Q1a and Q1b null (strangers), gates pass | Below ICC 0.005 of partner-specific response within a ~30-min session among strangers, in these recordings | Open problem 2 gets no human target for within-session formation from these data; the lab literature (pass 13) and living tests (S6) decide |
-| Q1a passes, Q1b null | A partner-specific offset, not a partner-specific response function | A per-partner offset suffices at this scale. It is learnable from anything identifying him, so the source question does not arise |
-| Q1w positive, Q1a and Q1b null | Within-conversation "specificity" is topic, momentary state or local exchange | Not a partner mechanism |
-| Q1b passes, Q3: T more | Partner-specific contingency is mostly available from his words and turn times (an upper bound) | The words-and-times learning sector is not shown to lose what these sensors carry; a candidate for open problem 2 can be fitted on this structure |
-| Q1b passes, Q3: F more | Partner-specific contingency is mostly in his face, as an agent's sensors see it (conclusive) | The words-only constraint removes something available; reported to the operator plainly as a cost of Principle 6 and K4 |
-| Q3 inconclusive or undefined | Keys inseparable here, or effect too small | No source claim; the overlap numbers are reported |
-| Familiar ≫ stranger | Specificity is mostly a property of established relationships | The agent's specificity is a long-run quantity; weight design toward slow accumulation over sessions |
-| Q2 passes (strangers) | Specificity grows within a conversation | Within-minutes accumulation is human-like |
-| Q2 no growth, Q1 passing | Specificity present early, or a session property | Fast first impressions, or the session confound; SC decides |
-| SC < 0.5 | Rel_S is mostly session (day, setup, tracker) | Q1 is read as an upper bound on partner specificity |
+| G1 fails in a stratum | Instrument broken there | Nothing concluded in that stratum; fix under a new id |
+| G2a or G2b calibration fails | The estimator is biased or its intervals miscovered | G2a blocks Q1a; G2b blocks Q1b and Q3, in that stratum |
+| G3 fails | Bootstrap or matching miscalibrated | Fix under a new id; nothing concluded |
+| Stratum undecidable (MDE80 > 0.01) | These data cannot answer for that stratum | Recorded before the readout; no conclusion |
+| Q1a null, strangers (MDE80 ≤ 0.005) | Below ICC 0.005 of dyad-specific silent-listening response change within a ~30-min session among strangers | Open problem 2 gets no human target for within-session formation from these data; the lab literature and living tests decide |
+| Q1a null, familiar | No established dyad-specific response at this grain, even including day state | Per-partner face response is not a design target |
+| Q1a passes, labelled "dyad-session" (SC unavailable or < 0.5) | A dyad-session effect: partner, her day state, or both | An upper bound on partner specificity; no per-partner design claim |
+| Q1a passes, SC lower bound ≥ 0.5 | Partner specificity that persists across sessions (actor caveat) | A per-partner mean response change is a human target; learnable from anything identifying him |
+| Estimators disagree | SRM and pair-pair differ beyond their intervals | No claim; both reported |
+| Selection-sensitive | The result depends on which moments are silent | Read as selection, not response |
+| Q1b inconclusive by design (expected) | Contingent specificity is below what these data resolve | No source claim; Q3 not reached |
+| Q1b passes, Q3: T more | Partner-specific contingency is mostly available from his words and turn times (an upper bound) | The words-and-times learning sector is not shown to lose what these sensors carry |
+| Q1b passes, Q3: F more | Partner-specific contingency is mostly in his face as e64-level sensors see it | Reported to the operator plainly as a cost of Principle 6 and K4 |
+| Q3 inconclusive or undefined | Keys inseparable, or effect too small | Overlap numbers reported |
+| L passes | Her reply timing carries dyad-specific structure | **T-typed and available to the learning sector**: a measured basis for per-partner timing in B_T |
+| L null | No dyad-specific timing at this grain | Per-partner timing is not a design target |
+| FS lower bound > 0 | Specificity is mostly a property of established relationships (with the actor × familiarity and selection caveats) | Weight design toward slow accumulation over sessions |
+| Improvised contradicts naturalistic | Scenarios drive it | Naturalistic stands |
+| Test replication empty or contradicting (expected empty) | – | Recorded; train stands unless the operator overrules |
+| Under WT, a pass fails laugh-excluded | Possibly carried by undetected laughter | Not a pass |
 
-## 7. Rules
+## 8. What to build, in what order (the runner refuses each stage before the previous one is written)
+
+- **(A) Counts and timing, outcome-blind, on splits_v3 train.**
+  - Speech timing per §3: WT now. VAD only if Q41 allows it, and then with its crosstalk count. If VAD crosstalk exceeds about 10 %, WT is used instead, decided before sealing.
+  - Face units and latency units per listener-interaction: the distribution, the share of interactions with ≥ 2 units, unit spacing, and the yield after ≥ 24-s thinning.
+  - Matched-S yield at ±10 % position.
+  - Interactions per session. Prompt recurrence within sessions, and across sessions with different partners.
+  - Per naturalistic stratum: partner-graph 2-core and 3-core sizes (people, dyads, units); familiar partners per familiar person; the people with ≥ 2 familiar partners; the people with both strata; connected components on train.
+  - Improvised repeat pairs on train.
+  - The same counts on the test side (counts only).
+  - Baseline coverage (≥ 5 s); yields by stratum; the share of units with a face-laugh onset within ±2 s.
+  - Transcript bleed (WT).
+  - A timing run of both estimators on synthetic data of the real size. Name the SRM implementation and set B.
+- **(B) Seal,** from the counts: the predictions of §6, the predicted intervals, B, the replicate count of G2, and which nulls are reachable.
+- **(C) Gates** G1, G2a, G2b and G3 on train. MDE80s are written.
+- **(D) Q readouts and reports on train**, committed.
+- **(E) Test, once.**
+
+## 9. Rules
 
 - **Labels.**
-  - The A13 loader and denylist are in force; `emotion_*` is never opened. No sentiment or emotion model runs on the text; MiniLM (A17) and e64 (D126) are the only text models.
-  - relationships.csv (familiar or stranger) is session metadata already used by splits_v2, not an emotion label.
+  - The A13 loader and denylist are in force, and `emotion_*` is never opened.
+  - No sentiment or emotion model. MiniLM (A17) and e64 (D126) are the only text models; lexicons are the fixed lists of wt0-lists.md.
+  - relationships.csv: the `relationship` field only, never `relationship_detail`.
   - participants.csv (BFI-2) is never read.
-- **VAD.** The face unit needs it (about 23 MB). spec.md row A13 says "VAD ... never opened", so the transfer needs A13's allowlist amended. This is named for the operator together with C1/C2.
-- **Data stays on the Mac.** Only summary numbers and registry entries go to git. The Mac session is itself a Claude Code session, so the scripts print and write only aggregates: no transcript text, utterance, embedding row or per-unit row in their output.
-- **Q15.** This measures a human regularity. It is not a criterion for ranking cores, and no fitted kernel or P0\* is loaded by the engine. Its result must not become a "human-like specificity" score for the agent's face.
-- **Q15, literature first.** Done as far as this network allows (addendum below; notes in research/mechanism/index.md, "The Social Relations Model …"). No study read estimates a nonverbal relationship component stable across occasions, at single-window grain, or its formation among strangers, so the measurement is not redundant. Kenny 1994 and Kenny, Kashy & Cook 2006 remain unread (hosts outside the network).
+- **VAD.** Not opened unless the operator allows it (Q41). A13 is not amended by this spec (L28). Amendment WT is the variant that runs without it.
+- **Data stays on the Mac.**
+  - Per-unit files (residuals, keys, units, speech intervals) live under ~/affect-models or the ignored research/data/, never in git.
+  - The runner prints and writes only aggregates and registry entries.
+  - No transcript text, utterance, embedding row or per-unit row appears in any output, and no text goes to the Claude route.
+- **Fold discipline** (lesson 6). P0\*, the RRR key projections, the similarity thresholds and any fitted part of the laugh instrument are fitted inside each outer fold. No frozen M3 fit (Λ, the population reader, L_d) is used as an input.
+- **Q15.**
+  - This measures a human regularity, not a criterion for ranking cores.
+  - No fitted kernel, projection or P0\* is loaded by the engine.
+  - Its result must never become a "human-like specificity" score for the agent's face.
+- **Literature first.** Done as far as this network allows (§10). Kenny's primaries remain unread.
 - **Split discipline.**
-  - Every choice is made on train or val, or fixed a priori; test is read once.
-  - 41 test people is below D124's 50; the shortfall is stated.
-  - The engine uses splits_v2 while the harness uses v3 (D76). The two test IDs with a twin in train are dropped in readout R.
-- **Budget** (estimates; research/machine.md):
-  - peak memory under 2 GB;
-  - disk: VAD 23 MB, features under 0.5 GB;
-  - run time about 1–2 h including the cross-fit of P0\*.
+  - splits_v3 throughout.
+  - Every choice is made on train or val, or fixed a priori. Test is read once, after the train readouts are committed.
+  - The 50 test people are the ones the M3 tests read (D139–D143). No choice here depends on those results.
+- **Budget.** Memory within machine.md's 6 GB. Run time is restated after stage A's timing run.
 
----
+## 10. Literature (from the SRM reading, 2026-11-29; notes in research/mechanism/index.md)
 
-## Addendum after the SRM reading (2026-11-29; notes listed in research/mechanism/index.md, "The Social Relations Model …")
+**Sources.**
+- **Read:** Nestler et al. 2020 and Pillinger et al. 2023 (the SRM); Wood et al. 2022, Hubbard et al. 2023, Kluger & Malloy 2019 and Berrios et al. 2015 (behavioural SRM studies).
+- **Unreachable, so not cited as read:** Kenny 1994; Kenny & La Voie 1984; Back & Kenny 2010; Kenny, Kashy & Cook 2006; Kenny & Malloy 1988.
 
-The literature-first step is done as far as this network allows. Kenny's own primaries (Kenny 1994; Kenny & La Voie 1984; Back & Kenny 2010; Kenny, Kashy & Cook 2006; Kenny & Malloy 1988) were unreachable and are not cited. The SRM is read in Nestler et al. 2020 and Pillinger et al. 2023. Behavioural SRM studies: Wood et al. 2022, Hubbard et al. 2023, Kluger & Malloy 2019, Berrios et al. 2015.
+**What the literature leaves open.** No study read estimates any of these:
+- a nonverbal relationship component stable across occasions;
+- one at the grain of single response windows;
+- its formation among strangers within a session.
 
-**What the literature leaves open, so the measurement is not redundant (Q15).**
-- No study read estimates a nonverbal relationship component that is stable across occasions.
-- None estimates one at the grain of single response windows.
-- None measures its formation among strangers within a session.
+Published "relationship" shares (30–62 %) are dyad × occasion on interaction-level aggregates of levels. They are not comparable with this spec's per-window change ICC, except through readout AG.
 
-Published "relationship" shares (30–62 %) are dyad × occasion on interaction-level aggregates, and are not comparable with this spec's per-window ICC.
+## 11. Map of critique 2's fixes (§8 there) to this version
 
-**Changes to version 2, to be folded into version 3 before the second critique.**
-1. **Estimator.** A cross-classified random-effects SRM per channel group is the primary estimate of Rel_S(1): random actor, partner, dyad, dyad × interaction and residual, fitted by REML or Bayes. The pair-pair moment estimator and gate G2 are cross-checks.
-2. **Symmetric matching.** S, O, X and N are matched identically on relative position. O and N have the same prompt status (both same-prompt where available, else both unmatched). Otherwise the subtraction carries σ_position² and (1 − w)·σ_topic² biases.
-3. **Minimum partners.** At least 3 distinct partners per listener and per speaker in the deciding sample. O is defined within the same stratum (stranger or familiar).
-4. **Standard readouts added:**
-   - dyadic reciprocity (i's relationship effect toward j against j's toward i);
-   - generalized reciprocity;
-   - an interaction-aggregate decomposition with odd/even-window indicators, comparable with Hubbard and Wood.
-5. **Bootstrap.** A person-level crossed (or connected-component) bootstrap is co-primary with the session bootstrap.
-6. **Expected gate behaviour, sealed:** G1 should pass easily; C_X ≈ 0 on the smile group is expected (partner effects on positive expression are near zero) and is not an instrument fault.
-7. **Predicted values revised.**
-   - Rel_S(1): 10⁻³–10⁻² (familiar), lower for strangers.
-   - Q1b (contingent): ≈ 0, since partner-driven moment-to-moment tracking is ≈ 0 in Pillinger.
-   - L clearly positive.
-   - Q1 null among strangers is the most likely outcome, and an informative one.
+| Fix | Applied in |
+|---|---|
+| 1 estimator table; SRM random-slope analogue; disagreement rule and row | §5 estimator map; §2; §5; §7 |
+| 2 SRM stated (directed effects, reciprocity covariances, dyad × session, dyad × interaction, dependence, scale, boundary) | §2; §5 bootstrap |
+| 3 prompt status matched to the target group; X stated; recurrence counted | §2 table; §8 (A) |
+| 4 key-matched subtraction; RRR on the raw target, in fold; spans; focal-listener averaging; global threshold | §2 |
+| 5 G3 as C_{S\*} − C_O with relabelling; tolerance 1 SE; runner refusal | §6 |
+| 6 renamed; AG on levels; per-listener normalisation sensitivity; ties; head as 1–4 Hz power; gaze norm; baseline before segment start | §2, §4, §5 map, §3 |
+| 7 2-core decides, 3-core sensitivity; one naturalistic SRM with actor × familiarity; familiar reading; counts; undecidable floor; test restated | §5, §2, §8, §6 T |
+| 8 power table replaced; reachable nulls stated | §5 |
+| 9 build section; binned statistics; named SRM and timing run; pigeonhole bootstrap; budget | §8, §5, §9 |
+| 10 face unit's silence interval; yield, spacing, matched-S, crosstalk counts | §3, §8 |
+| 11 selection SRMs; yield covariate and relaxed unit; conditional reading | §3, §1, §6 SEL, §7 |
+| 12 SC with interval and denominator rule; "dyad-session" default; null asymmetry | §6, §7, §1 |
+| 13 G2a and G2b per stratum; generative planting; calibration gate; MDE80 grid; gate rows | §6, §7 |
+| 14 Q2 demoted, renamed, full Rel_W, 30–90 s band, ≥ 180 s | §6 |
+| 15 FS; rows for L, disagreement, per-stratum gates, replication, dyad-session, selection, undecidable; RC and AG as covariances; L's residualisation and censoring | §6, §7, §3 |
+| 16 minimal-effect reason; Pillinger and Kluger caveats; G1 on change; small sensitivities; Q3 relative to e64; status lines | §5, §6, §3, §4, §1 |
+| 17 `relationship` only; VAD now via Q41/WT (A13 not amended, L28); prosody a transfer choice; per-unit files and no Claude route; test after train committed | §9, §1, §5 |
