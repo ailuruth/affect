@@ -43,9 +43,9 @@ def test_band_power_is_causal_and_sees_1_to_4_hz():
     t = np.arange(400) / 10
     slow, nod = np.sin(2 * np.pi * 0.2 * t), np.sin(2 * np.pi * 2.0 * t)
     # a 2-s window leaks some of a 5-s drift into the band (spec: causal 2-s window, constant detrend as Welch); a
-    # nod still carries over ten times the power
-    assert np.nanmean(H.band_logpower(nod)) > np.nanmean(H.band_logpower(slow)) + 2.3
-    a, b = H.band_logpower(slow), H.band_logpower(np.r_[slow[:200], nod[200:]])
+    # nod still carries several times the power (8.7x for these two)
+    assert np.nanmean(H.band_power(nod)) > 5 * np.nanmean(H.band_power(slow))
+    a, b = H.band_power(slow), H.band_power(np.r_[slow[:200], nod[200:]])
     assert np.allclose(a[:200], b[:200], equal_nan=True)
 
 
@@ -53,3 +53,18 @@ def test_folds_are_stable_and_cover_five():
     people = [f"V00_P{i:04d}" for i in range(500)]
     f = [fold_of(p) for p in people]
     assert set(f) == set(range(N_FOLDS)) and f == [fold_of(p) for p in people]
+
+
+def test_guard_flags_a_regime_split_and_passes_an_excursion():
+    split = {"excursion": 1, "A": [[0.98, 0.02], [0.02, 0.98]], "var": [0.37, 0.40]}
+    exc = {"excursion": 1, "A": [[0.98, 0.02], [0.05, 0.95]], "var": [0.1, 1.0]}
+    assert not H.guard(split)["triggers_onsets"] and H.guard(exc)["triggers_onsets"]
+
+
+def test_robust_standardise_ignores_her_own_excursions():
+    rng = np.random.default_rng(2)
+    base = rng.normal(0, 1, 9000)
+    ref = np.r_[base, rng.normal(0, 10, 1000)]
+    z = H.robust_standardise(base, ref)
+    plain = (base - ref.mean()) / ref.std()        # her excursions would set her scale: about 0.3 here
+    assert 0.85 < np.std(z) < 1.15 and np.std(z) > 2.5 * np.std(plain)

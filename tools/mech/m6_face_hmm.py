@@ -4,16 +4,19 @@ Per listener file (her side of an interaction), at 10 Hz:
 - listening frames: valid face frames with no VAD-union-words speech of hers, with a 0.5-s margin (5 frames);
 - six channel groups, those of M3 (partner-specificity-source.md, "Six fixed channel groups"):
     smile = mean of LP, CR, DIM; brow = BI, BO, BL; lids = UL, LT (members standardised per person over her listening
-    frames); head pitch, head yaw = log 1-4 Hz power of HP, YAW in a causal 2-s window; gaze = norm of the deviation of
-    (gaze0, gaze1) from her listening-frame mean;
-- each group rank-normalised per person over her listening frames (other frames mapped through the same transform).
+    frames); head pitch, head yaw = 1-4 Hz power of HP, YAW in a causal 2-s window (amendment v2.2: power, not its
+    log); gaze = norm of the deviation of (gaze0, gaze1) from her listening-frame mean;
+- each group robustly standardised per person over her listening frames: (x - median) / (1.4826 MAD) (amendment v2.2,
+  2026-11-30T23:32Z, replacing the rank-normal transform, which made the HMM split equal halves; part 7).
 Per fold (5, person-disjoint; tools/mech/m6_folds.py), per group: a two-state Gaussian HMM fitted by EM on the
 listening runs of the training side (every interaction touching a held-out person excluded, in both roles), on a
 seeded subsample of at most FIT_FRAMES frames (declared). The excursion state is the one with the larger variance.
 Then, for every file, with its listener's held-out-fold model: the filtered (forward-only) excursion posterior per
 group, and F onsets (first frame any group's posterior crosses theta_F from below; not at risk again until that group's
-posterior falls below theta_F) at theta_F = 0.5 (primary), 0.3 and 0.7. Reported: the fitted parameters per fold and
-group, and onset counts and rates (per minute of interaction and per minute of listening). Aggregates only.
+posterior falls below theta_F) at theta_F = 0.5 (primary), 0.3 and 0.7. The v2.2 guard: a group whose fold fit has an
+excursion share > 0.45 or an sd ratio (excursion / base) < 1.5 does not trigger F onsets in that fold (its posterior
+still enters f_t). Reported: per fold and group the base and excursion sd, the excursion share and the guard; onset
+counts and rates; the within-person p10-p90 range of interaction-level F rates (as for m). Aggregates only.
 Group signals are kept for stages B-D as research/data/m6/face_groups/<stratum>/<file_id>.npz (float16; never
 committed or uploaded).
     uv run python -m tools.mech.m6_face_hmm --stratum naturalistic
@@ -28,7 +31,6 @@ from pathlib import Path
 
 import numpy as np
 from numba import njit
-from scipy.special import ndtri
 
 from engine.dyads import fit_lambda as FL
 from engine.dyads.calibrate import person_of
@@ -49,15 +51,16 @@ EM_ITERS = 60
 
 
 # ------------------------------------------------------------------------------------------------ signals
-def band_logpower(x: np.ndarray) -> np.ndarray:
-    """log power in 1-4 Hz over a causal 2-s window at 10 Hz (bins 1.0, 1.5, ..., 4.0 Hz of a 20-point FFT)."""
+def band_power(x: np.ndarray) -> np.ndarray:
+    """Power in 1-4 Hz over a causal 2-s window at 10 Hz (bins 1.0, 1.5, ..., 4.0 Hz of a 20-point FFT; constant
+    detrend, as Welch). Amendment v2.2: power, not its log, so a nod stays a heavy-tailed burst."""
     out = np.full(len(x), np.nan)
     if len(x) < WIN:
         return out
     w = np.lib.stride_tricks.sliding_window_view(x, WIN)
     w = w - w.mean(1, keepdims=True)
     p = np.abs(np.fft.rfft(w, axis=1)) ** 2
-    out[WIN - 1:] = np.log(p[:, 2:9].sum(1) + 1e-12)
+    out[WIN - 1:] = p[:, 2:9].sum(1)
     return out
 
 
@@ -71,16 +74,14 @@ def listening(path: Path, n: int, valid: np.ndarray) -> np.ndarray:
     return valid & ~near
 
 
-def rank_normal(v: np.ndarray, ref: np.ndarray) -> np.ndarray:
-    """Map v through the rank-normal transform of ref (her listening values): Phi^-1 of the mid-rank CDF."""
-    r = np.sort(ref[np.isfinite(ref)])
-    out = np.full(len(v), np.nan)
+def robust_standardise(v: np.ndarray, ref: np.ndarray) -> np.ndarray:
+    """(v - median) / (1.4826 MAD), both over ref (her listening values); amendment v2.2."""
+    r = ref[np.isfinite(ref)]
     if len(r) < 20:
-        return out
-    ok = np.isfinite(v)
-    cdf = (np.searchsorted(r, v[ok], side="left") + np.searchsorted(r, v[ok], side="right")) / 2
-    out[ok] = ndtri(np.clip((cdf + 0.5) / (len(r) + 1), 1e-6, 1 - 1e-6))
-    return out
+        return np.full(len(v), np.nan)
+    med = np.median(r)
+    mad = 1.4826 * np.median(np.abs(r - med))
+    return (v - med) / max(mad, 1e-9)
 
 
 def person_signals(paths: list) -> dict:
@@ -105,8 +106,8 @@ def person_signals(paths: list) -> dict:
         g = np.empty((len(u), 6))
         for j, name in enumerate(GROUPS[:3]):
             g[:, j] = zc[:, [ci[m] for m in MEMBERS[name]]].mean(1)
-        g[:, 3] = band_logpower(np.nan_to_num(u[:, ci["HP"]], nan=np.nanmean(u[:, ci["HP"]])))
-        g[:, 4] = band_logpower(np.nan_to_num(u[:, ci["YAW"]], nan=np.nanmean(u[:, ci["YAW"]])))
+        g[:, 3] = band_power(np.nan_to_num(u[:, ci["HP"]], nan=np.nanmean(u[:, ci["HP"]])))
+        g[:, 4] = band_power(np.nan_to_num(u[:, ci["YAW"]], nan=np.nanmean(u[:, ci["YAW"]])))
         g[:, 5] = np.linalg.norm(u[:, [ci["gaze0"], ci["gaze1"]]] - gaze_mu, axis=1)
         inval = ~np.isfinite(u).all(1)
         if inval.any():                                           # a window touching an invalid frame is invalid
@@ -118,7 +119,7 @@ def person_signals(paths: list) -> dict:
     for j in range(6):
         ref = np.concatenate([sig[k][lis[k], j] for k in sig])
         for k in sig:
-            sig[k][:, j] = rank_normal(sig[k][:, j], ref)
+            sig[k][:, j] = robust_standardise(sig[k][:, j], ref)
     for k in sig:
         out[k] = (sig[k].astype(np.float32), lis[k])
     return out
@@ -227,6 +228,32 @@ def onsets(P, theta):
     return np.array(fr, dtype=np.int64), np.array(gr, dtype=np.int64)
 
 
+SHARE_MAX, RATIO_MIN = 0.45, 1.5     # the v2.2 guard, declared before the full run
+
+
+def guard(fit: dict) -> dict:
+    """Base (the narrower state) and excursion sd, the stationary excursion share, and whether the group triggers F onsets (v2.2)."""
+    e = fit["excursion"]
+    A = np.array(fit["A"])
+    leave_base, leave_exc = 1 - A[1 - e, 1 - e], 1 - A[e, e]
+    share = leave_base / (leave_base + leave_exc)
+    sd_b, sd_e = np.sqrt(fit["var"][1 - e]), np.sqrt(fit["var"][e])
+    ok = bool(share <= SHARE_MAX and sd_e / sd_b >= RATIO_MIN)
+    return {"base_sd": round(float(sd_b), 3), "excursion_sd": round(float(sd_e), 3),
+            "excursion_share": round(float(share), 3), "triggers_onsets": ok}
+
+
+def within_person_range(rates: dict) -> dict:
+    """As for m (tools/mech/m6_stage_a.py): per person with >= 3 interactions, the p10-p90 range of her
+    interaction-level rates; the median over people."""
+    by = collections.defaultdict(list)
+    for k, r in rates.items():
+        by[person_of(k)].append(r)
+    ranges = [np.percentile(v, 90) - np.percentile(v, 10) for v in by.values() if len(v) >= 3]
+    return {"people": len(ranges), "median_range_per_min": round(float(np.median(ranges)), 3) if ranges else None,
+            "ten_percent": round(0.1 * float(np.median(ranges)), 4) if ranges else None}
+
+
 # ------------------------------------------------------------------------------------------------ run
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -275,17 +302,23 @@ def main(argv=None) -> int:
                     break
             xs = np.concatenate(take)
             starts = np.r_[0, np.cumsum([len(r) for r in take])].astype(np.int64)
-            fits[f][gname] = fit_hmm(xs, starts) | {"frames": int(len(xs)), "runs": len(take)}
+            fit = fit_hmm(xs, starts) | {"frames": int(len(xs)), "runs": len(take)}
+            fits[f][gname] = fit | guard(fit)
         print(json.dumps({"fold": f, "fitted": True, "min": round((time.time() - t0) / 60, 1)}), flush=True)
     counts = {th: collections.Counter() for th in THETAS}
+    rate_of = {}
     minutes, listen_min = 0.0, 0.0
     for k, (g, lis) in sig.items():
         f = fold_of(person_of(k))
         P = np.stack([filtered_posterior(g[:, j].astype(np.float64), *[np.array(fits[f][gn][q]) for q in
                                          ("pi", "A", "mu", "var")], fits[f][gn]["excursion"])
                       for j, gn in enumerate(GROUPS)], 1)
+        live = np.array([fits[f][gn]["triggers_onsets"] for gn in GROUPS])
+        Pon = np.where(live[None, :], P, 0.0)                     # guarded groups trigger no onsets (v2.2)
         for th in THETAS:
-            fr, gr = onsets(P, th)
+            fr, gr = onsets(Pon, th)
+            if th == THETAS[0]:
+                rate_of[k] = len(fr) / max(len(g) * STEP / 60, 1e-9)
             counts[th]["all"] += len(fr)
             for q in gr:
                 counts[th][GROUPS[q]] += 1
@@ -299,6 +332,8 @@ def main(argv=None) -> int:
                                                    "per_listening_min": round(counts[th]["during_listening"]
                                                                               / max(listen_min, 1e-9), 3)}
                       for th in THETAS},
+           "within_person_range_theta_0.5": within_person_range(rate_of),
+           "guarded": {f"{f}:{gn}": fits[f][gn] for f in fits for gn in GROUPS if not fits[f][gn]["triggers_onsets"]},
            "hours": round((time.time() - t0) / 3600, 2)}
     (ROOT / "research" / "data" / "m6" / f"face_hmm_{x.stratum}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({k: v for k, v in res.items() if k != "hmm"}))

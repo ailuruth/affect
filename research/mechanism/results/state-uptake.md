@@ -168,7 +168,7 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 
 **Pilot: 40 naturalistic people, 1,213 files, fold 0 shown.**
 
-| group | as specified (rank-normal): calm / excursion sd | excursion share | per-person standardised instead: calm / excursion sd | excursion share |
+| group | as specified (rank-normal): base / excursion sd | excursion share | per-person standardised instead: base / excursion sd | excursion share |
 |---|---|---|---|---|
 | smile | 0.61 / 0.61 | 0.47 | 0.32 / 0.96 | 0.35 |
 | brow | 0.61 / 0.63 (the **low** half chosen) | 0.52 | 0.36 / 1.41 | 0.28 |
@@ -179,7 +179,7 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 
 **As specified:** about 16 F onsets per minute at θ_F = 0.5 (15.3 at 0.3, 17.2 at 0.7), 39 % of them from gaze. That is about twenty times the V rate (0.82/min).
 
-**The finding.** The rank-normal transform makes each group's distribution exactly Gaussian. A 2-state Gaussian HMM on Gaussian data then splits it into a high and a low half of equal variance, each about half the time. "The state with the larger variance" decides between near-equal variances, so three of six groups take their low half as the "excursion". These onsets are regime switches, not excursions. Standardising per person instead (the diagnosis column) restores a narrow calm state and a rare wide excursion for smile, brow, lids and gaze. The two head-power groups split into equal halves either way: log power is near Gaussian.
+**The finding.** The rank-normal transform makes each group's distribution exactly Gaussian. A 2-state Gaussian HMM on Gaussian data then splits it into a high and a low half of equal variance, each about half the time. "The state with the larger variance" decides between near-equal variances, so three of six groups take their low half as the "excursion". These onsets are regime switches, not excursions. Standardising per person instead (the diagnosis column) restores a narrow base state and a rare wide excursion for smile, brow, lids and gaze. The two head-power groups split into equal halves either way: log power is near Gaussian.
 
 **For the search session to decide** (the spec is binding, so nothing is chosen here). Possible amendments:
 - **(i)** per-person standardisation in place of the rank-normal transform, for all groups;
@@ -188,3 +188,44 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 - **(iv)** something else.
 
 **Held:** the full naturalistic run waits for the answer. The 40-person pilot's per-file group signals and its JSON are in research/data/m6/, outside git, and are overwritten on the full run.
+
+## Stage A, part 8: the face-onset HMM under amendment v2.2, both strata, with the requested reports (2026-11-30T23:45:57Z)
+
+**Built per v2.2** (tools/mech/m6_face_hmm.py; tests/test_m6_face_hmm.py, 7 passing):
+- **Scaling:** robust per-person standardisation, (x − median) / (1.4826 · MAD) over her listening frames, for every group.
+- **Head groups:** pitch and yaw on 1–4 Hz power, not its log.
+- **Guard:** declared at excursion share ≤ 0.45 and sd ratio ≥ 1.5, per fold and group.
+- Everything else as in part 7.
+- **Runs:** naturalistic 3.4 min, improvised about 6 min, each under 1 GB. Group signals are stored per file in research/data/m6/face_groups/, outside git.
+
+**F onsets at θ_F = 0.5 (primary), with the sweep:**
+
+| | naturalistic (deciding) | improvised |
+|---|---|---|
+| people / files | 525 / 9,104 | 239 / 12,386 |
+| minutes (of which listening) | 30,780 (12,841) | 59,221 (18,762) |
+| **F onsets per minute**, θ 0.5 | **24.8** | **22.9** |
+| per listening minute | 26.6 | 25.0 |
+| θ 0.3 / 0.7, per minute | 23.6 / 25.7 | 21.4 / 24.0 |
+| by group: gaze / brow / head pitch / head yaw / lids / smile | 51 / 13 / 12 / 11 / 8 / 6 % | 47 / 13 / 13 / 10 / 7 / 9 % |
+| **within-person p10–p90 range of interaction-level F rates**, median over people (≥ 3 interactions; as for m) | **9.86 per min** (525 people) | **10.44 per min** (239 people) |
+| 10 % of that range | 0.99 per min | 1.04 per min |
+| guarded groups (any fold) | **none** | **none** |
+
+**Per group, over the five folds (naturalistic; improvised alike):**
+
+| group | base sd | excursion sd | excursion share | mean excursion |
+|---|---|---|---|---|
+| smile | 0.81–0.92 | 11.7–23.1 | 0.11–0.12 | 3.5–3.7 s |
+| brow | 0.70–0.72 | 4.1–4.6 | 0.17–0.18 | 2.7–2.9 s |
+| lids | 0.95–1.14 | 45–55 | 0.07–0.09 | 1.2–1.4 s |
+| head pitch | 1.24–1.72 | 32–36 | 0.13–0.16 | 1.7–1.8 s |
+| head yaw | 1.78–2.11 | 107–124 | 0.13–0.14 | 1.6 s |
+| gaze | 0.57–0.59 | 3.3–4.1 | 0.27–0.29 | 0.8 s |
+
+**For the search session, observations only; nothing is changed.**
+- **The amendment works as intended.** Every group now has a narrow base state and a rarer, wider excursion state, and no fit trips the guard.
+- **The excursion states are very heavy-tailed.** Their sd runs to 4–124 against a base sd of about 1. For smile, lids and the head groups, the MAD is small: these channels sit near zero most of the time, so robust standardisation scales rare values up a long way.
+- **Gaze dominates.** About half of all F onsets, with excursions of 0.8 s on average and a share of 0.27–0.34. So F at about 25 per minute is mostly short gaze shifts. That makes F about 30 times as frequent as V (0.82 per minute).
+- **m for F**, if wanted by the same method as V's m: 10 % of the within-person range is about 1.0 onset per minute in both strata.
+- **Stage B** waits only for naturalistic z (1,004 of 4,552 at this time; about 11:00 UTC) and for any further word from the search session on F.
