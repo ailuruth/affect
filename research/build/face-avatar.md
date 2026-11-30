@@ -330,3 +330,26 @@ The contact sheet is assets/face-reference/clean_views_sheet.png.
 
 - **What remains is the lips,** not fringe. Away from the silhouette, the pixels sit at mouth height. The few on the band are in the two profiles, where the lips are on the silhouette.
 - **Panel names are positions.** Both "profile" panels face the viewer's right: the set has one side profile, from two angles, and none of her other side.
+
+## UIKA, checked (2026-11-30T18:35:03Z; the operator's change of method, Q49 answers)
+
+| Item | Fact |
+|---|---|
+| Paper | UIKA: Fast Universal Head Avatar from Pose-Free Images (Wu et al., CVPR 2026 Highlight; Nanjing University and Ant Group) |
+| Code | github.com/ant-research/UIKA @ c539f41d (2026-05-29), **MIT**; CUDA 11.8, torch 2.3.0, xformers 0.0.26 |
+| Weights | HF Yuukki/UIKA: uika.safetensors (~4.6 GB, sha256 a1d7f56e…) for inference; fuvt_15k.safetensors (~1.4 GB) for training only |
+| Not redistributed | flame2023.pkl and FLAME_masks.pkl (FLAME login); DINOv3 ViT-B/16 and ViT-L/16 (gated, Meta licence). Q50 tells the operator where each goes |
+| Inference | `python -m uika.launch infer.uika --config configs/infer_uika.yaml inference.image_input=<image or folder> inference.motion_dir=<motion with transforms.json>`; its own head detection (vgg_heads_l) and matting (stylematte); PNG alpha ignored |
+| Output of the public script | RGBA frames, a video and metadata. The Gaussians themselves are internal (cano_gs_lst, GaussianModel.save_ply as in LAM) |
+
+**Representation:** UIKA is built on LAM's code (FlameHeadSubdivided, the lbs_weight_20k export, cano_gs_lst, save_ply with offset2xyz). Its Gaussians, however, come from **384 × 384 UV attribute maps**. Each is deformed by FLAME's skinning, interpolated at its own UV point (UVFlameHead).
+
+**Does it drive the current renderer directly? No.** LAM's WebGL renderer skins and morphs Gaussian *i* with vertex *i* of the ARKit-rigged skin.glb. It needs exactly one Gaussian per vertex of the 20K subdivided FLAME in LAM's order (vertex_order.json). UIKA's Gaussian count and placement follow the UV map, not that topology.
+
+**Conversion, as the operator chose (Q49 c): keep the renderer.**
+1. Export UIKA's canonical Gaussians.
+2. Run the authors' ARKit export (LAM's Blender template) on the same FLAME shape, to get the template's rig.
+3. Build a skin.glb whose vertices are UIKA's Gaussians. Each gets the template's skin weights and ARKit morph deltas, interpolated barycentrically at its point on the FLAME surface.
+4. Write offset.ply and vertex_order.json to match.
+
+This keeps the renderer, the ARKit drive and the live measurements. It needs UIKA's UV-to-surface mapping, which UVFlameHead holds; that is the next step. The fallback is CAP4D.

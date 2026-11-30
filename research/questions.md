@@ -2,6 +2,19 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q50. UIKA needs two downloads only your accounts can make, on the GPU machine (2026-11-30T18:35:03Z)
+
+UIKA's release (install/prepare_assets.md) downloads its own weights, but not these. The job checks for them and stops with a message if they are missing.
+
+1. **FLAME 2023:** `flame2023.pkl` and `FLAME_masks.pkl`, from flame.is.tue.mpg.de (your FLAME login).
+   - **Option A:** download both in a browser and copy them into `UIKA/model_zoo/human_parametric_models/` on the GPU machine.
+   - **Option B:** set `FLAME_USERNAME` and `FLAME_PWD` in the shell before running the job, and its fetch step downloads them.
+
+   This is the only place the credentials are used. They are never written to a file or log.
+2. **DINOv3 ViT-B/16 and ViT-L/16** (Meta; gated on Hugging Face: `facebook/dinov3-vitb16-pretrain-lvd1689m` and `facebook/dinov3-vitl16-pretrain-lvd1689m`).
+   - Accept Meta's licence on those two pages with your Hugging Face account.
+   - Set `HF_TOKEN` in the shell before running the job; it downloads them.
+
 ## Q49. The face with CAP4D: four points before the GPU job is packaged (2026-11-30T18:14:41Z)
 
 **Recorded (operator, 2026-12-01; as stated in the build loop's instruction):**
@@ -29,6 +42,19 @@ Only this summary reached this session. **If your instruction had more detail, p
 
 **(d) Where are the many reference images?** There is no views/ folder yet; only REF.png (six views) is in assets/face-reference/. Add the images to assets/face-reference/views/ (never in git).
 
+
+**Answers (operator, 2026-12-01; recorded 2026-11-30T18:35:03Z), with a change of method:**
+- **Method:** UIKA (Wu et al., CVPR 2026 Highlight, arXiv 2601.07603; github.com/ant-research/UIKA; weights huggingface.co/Yuukki/UIKA, MIT; FLAME and other third-party assets keep their own terms) replaces CAP4D. It is feed-forward from any number of unposed images, needs no camera or expression estimation, and does its own head detection and matting (it ignores PNG alpha). It outputs a canonical Gaussian head animated by linear blend skinning. Check whether its output drives the current renderer directly; if so keep the renderer. CAP4D stays the fallback if UIKA fails.
+- **(a) Licence:** moot with UIKA (MIT). For CAP4D, non-commercial is acceptable for this personal research project.
+- **(b) FLAME:** the operator registers at flame.is.tue.mpg.de himself and enters the credentials on the GPU machine. He asks to be told exactly where they are needed (Q50).
+- **(c) Route:** keep the current live renderer; fit or convert the new avatar into its format.
+- **(d) Images:** 23 reference images are in assets/face-reference/views/ (Gemini, split from one grid, 4× Real-ESRGAN, about 1600 × 1450 each; names give angle and expression). Known problems:
+  - left90_neutral and right90_neutral face the same direction (mirror one, or drop it);
+  - right15 to right60 show almost the same angle;
+  - the upscaling smoothed the skin and faded freckles.
+
+  Score all of them against front_neutral with ArcFace and drop outliers. REF.png's six views can be added once cleaned.
+- **Then:** package the UIKA GPU job like training/face_lam (all earlier fixes; one Ampere or Hopper GPU; one command; a log; ALL_DONE). State the time and GPU memory, and report the likeness metrics for the LAM avatar and the new one.
 ## Q48. Four decisions the mechanism search is waiting on (relayed from research/mechanism/report.md, reports 11 and 12; 2026-11-30T17:52:37Z)
 
 The search session writes its questions in its own report. They are copied here so you see them in one place. The details are in that report.

@@ -1484,3 +1484,19 @@ It follows the six-view LAM rebuild asked the same day, after LAM's one-image av
 **Q49** asks the operator about the licence, the FLAME account, the route (CAP4D's views fit to LAM's format, recommended; or CAP4D's own avatar live), and where the many references are.
 
 **To change:** the operator's answers to Q49.
+
+## D167. UIKA replaces CAP4D for the face; the live renderer stays (recorded 2026-11-30T18:35:03Z)
+
+**Operator answers to Q49 (2026-12-01):**
+- **Method:** UIKA (MIT), with CAP4D as the fallback.
+- **Licence:** CAP4D's non-commercial terms are acceptable.
+- **FLAME:** the operator registers and enters the credentials himself.
+- **Route:** keep the live renderer and convert into its format.
+- **Images:** 23 reference views in assets/face-reference/views/, to be scored against front_neutral with ArcFace, outliers dropped.
+
+**Found:**
+- UIKA's Gaussians come from 384 × 384 UV maps, so it does not drive LAM's renderer directly.
+- A conversion builds an ARKit-rigged mesh on UIKA's Gaussians from the authors' template (research/build/face-avatar.md).
+- Q50 tells the operator where FLAME and DINOv3 are needed.
+
+**To change:** a new operator decision. The fallback is CAP4D, or UIKA's own renderer, which would need a new browser renderer.
