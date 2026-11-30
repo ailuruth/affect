@@ -10,6 +10,7 @@ Handed off 2026-11-30, under the operator's answer C2 (report 4: measurement han
 
 The Mac rightly refused to amend A13 from a hand-off (results/face-foretells-words.md; Q41). This hand-off's request to amend A13 is **withdrawn**; the VAD question is the operator's (Q41).
 - **Now:** run step WT0 of measurements/word-timing-fallback.md (amendment WT, version 2): outcome-blind train counts with speech timing from the transcripts' word times. It needs no new data and no rule change.
+- **Lists and the JawDrop rule** the specs left open (asked for by the partial WT0, 09:24Z) are in measurements/wt0-lists.md; sealed with the predictions.
 - **If Q41 is "keep A13":** run this hand-off under amendment WT (its §6 lists the changes for this hand-off).
 - **If Q41 is "allow VAD":** run as handed off, with WT reported beside it.
 - Amendment WT was spot-checked independently and version 2 applies all 8 fixes; under WT, the bound variants of its §3 are part of the pass condition.
