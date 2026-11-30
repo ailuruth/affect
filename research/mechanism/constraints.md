@@ -114,3 +114,29 @@ The open degrees of freedom, where a new mechanism could still sit, are:
 5. **The divergence-bounded route to Claude** (K2, K3, K9). No surviving design has one beyond the build core's revision-1 Claim L.
 
 Item 2 is new as a stated problem. It is the dyadic version of learning from a teacher whose signal one is forbidden to use: the agent must become specific to a person while only that person's words, never his face, may shape what it becomes. The next design step aims there.
+
+## 5. What the constraint set leaves for a model of him (added 2026-11-30)
+
+Working through the sweep's suggested direction (an own-act-conditioned partner model in the learning sector) gives three lessons.
+
+**L25. A model of his replies may inform knowing, but may not score choices.**
+- Suppose the agent predicts what he will say after each of its candidate acts, and scores the acts by how his predicted words would move its own body.
+- Then it optimises his replies: it would learn to elicit reassurance, praise or engagement.
+- That is the approval route K4 closes. The build core avoids it by crediting his words only as recorded disturbances (do(his words = factual)).
+- So a model of his replies has two admissible uses: knowing (it shapes the agent's reading of him), and the agent's anticipation of its own body *given* his words as they come.
+
+**Where "becoming specific to him" can then live.** Three places, all of them conditioning, none of them optimising:
+- **(a)** How *his* words move *the agent's* body: a per-person map from his words to its own body change, learned from the body (B_T).
+  - Example: his "I'm fine" comes to mean what it has meant from him.
+  - The build core's per-person word → V map and H_id adapter are this already.
+- **(b)** How the agent reads him, on the knowing side (Q20). His face may enter here (B_F), but it may not teach (b) or (a).
+- **(c)** Which of the agent's own past moments with him are recalled: retrieval keyed on its partner-free own state (L2).
+
+**L26. The build core occupies most of this feasible space.** Its per-person calibration, H_id taught by words, the word → V map, need-conditioned retrieval and the population imitation prior (the gate, L_d, q̂) are (a)–(c) plus K4b's imitation route. Under K1–K16 a new core can differ from it only in:
+- the *representation* of the learning sector (what structure the per-person maps have, and how they share across people, topics and time);
+- the display generator (for example, the readiness preview that survived candidate 4);
+- the composition of Claude's context.
+
+None of these is where the brief puts the centre of the engine. This is consistent with the novelty analysis (novelty-analysis.md). It is the novelty counterpart of the five-pass conjecture: as the operator's rules stand, the space left for a new *core* is narrow.
+
+**L27. The constraint that does the narrowing is K4 together with K4b:** his face and his replies can be conditioned on but never optimised or learned from. A wider space would need the operator to relax K4. For example, he might allow learning from *his replies*, with a divergence bound on how much any choice can shift his reply distribution: a privacy-style bound on influence rather than a ban. That is the operator's decision, not the search's. It is recorded here as the one lever found that would open the space.
