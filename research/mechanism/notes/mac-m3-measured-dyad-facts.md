@@ -33,3 +33,9 @@ Not a literature note: a summary, for design, of what the Mac session has measur
 
 ## Caution on D134 (2026-11-30, from the critique of the history-bottleneck spec)
 D134's Λ target subtracts the 5 s before an utterance began. Segments average about 3.4 s, so that baseline overlaps the listener's response window to the previous segments, and part of D134's R² 0.0017 may be mechanical (a reader of recent words predicts the baseline). The critic estimates the effect at about 0.0005–0.0009. This is a note for the Mac session, not a finding: it has not been measured.
+
+## Update (2026-11-30, Report 24, D136, D137)
+- A listener laughs within 0.3–2.0 s of an utterance at a base rate of about 1.4 %. The build core's q̂, a monotone additive logistic over five transcript inputs, is barely better than that base rate on held-aside train listeners.
+- Two predictions were sealed before held-out people reached the Mac: Λ ranks wince-inducing utterances higher, and q̂ is calibrated on new people.
+- The transfer stalled for about 4.5 h after a network outage and was restarted; no data were lost.
+- Design reading: words alone carry little of a listener's moment-to-moment face (Λ) or laughter (q̂). This fits the measurement specs' expectation of small effects and the lessons common to them (measurements/README.md).
