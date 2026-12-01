@@ -42,9 +42,34 @@ export function startSpeech(port, stats) {
     setTimeout(() => watchStart(id), 5);
   }
 
+  // Pause and resume (the barge-in gate, D181): the audio clock itself is suspended, so every scheduled sample waits
+  // and nothing is lost; the reply playing at the pause reports where and for how long it paused.
+  let pause = null;
+  function playing() {
+    for (const [id, r] of replies) if (r.started && !r.done && ctx.currentTime < r.t0 + r.total) return [id, r];
+    return [null, null];
+  }
+  function resumeNow() {
+    if (!pause) return;
+    const p = pause;
+    pause = null;
+    ctx.resume();
+    if (p.id !== null) send({ id: p.id, event: "resumed", at_s: p.at_s, paused_ms: performance.now() - p.t });
+  }
+
   ws.onmessage = (ev) => {
     if (typeof ev.data === "string") {
       const m = JSON.parse(ev.data);
+      if (m.pause) {
+        if (!pause) {
+          const [id, r] = playing();
+          pause = { id, at_s: r ? ctx.currentTime - r.t0 : 0, t: performance.now() };
+          ctx.suspend();
+        }
+        return;
+      }
+      if (m.resume) { resumeNow(); return; }
+      if (m.stop !== undefined) resumeNow();      // a stop while paused: the clock runs again for what follows
       const r = replies.get(m.stop);
       if (r) {
         r.sources.forEach((s) => { try { s.stop(); } catch (e) { /* already ended */ } });

@@ -2,14 +2,17 @@
 playback report that makes OwnHeard (§1.3.1): the state hears only the words actually played.
 
 Engine -> page on `/speech`, binary: a 12-byte header (uint32 little-endian reply id, chunk number, flags; flag 1 =
-last chunk) then int16 PCM at 24 kHz, in 100-ms chunks. Text {"stop": id} cuts a reply short.
+last chunk) then int16 PCM at 24 kHz, in 100-ms chunks. Text {"stop": id} cuts a reply short; {"pause": true} and
+{"resume": true} hold and release her playback where it is (the barge-in gate, D181).
 Page -> engine, text: {"id", "event": "start", "lag_ms"} when the reply's first sample reaches the speaker
-(lag_ms = from the first chunk's arrival, scheduling and the output latency included), and {"id", "event": "end",
-"played_s"} when it has finished or was stopped.
+(lag_ms = from the first chunk's arrival, scheduling and the output latency included), {"id", "event": "resumed",
+"at_s", "paused_ms"} when a pause inside it ended (at_s into the reply), and {"id", "event": "end", "played_s"} when it
+has finished or was stopped (played_s excludes pauses).
 
 Clocks: the page's clock is never mapped onto the engine's. The engine stamps the moment it sends the first chunk;
 start = that stamp + lag_ms (loopback transit is well under 1 ms). Word end times are Speech.speak's, shifted to
-that start; `heard_at_playback` truncates them at played_s when the reply was cut short.
+that start, each later by the pauses before it; `heard_at_playback` truncates them at played_s when the reply was cut
+short.
 """
 from __future__ import annotations
 
@@ -55,7 +58,7 @@ class SpeechOut:
         self.next_id += 1
         self.pending[rid] = {"words": reply["words"], "template": (reply.get("templates") or ["statement"])[-1],
                              "sent_at": self.clock(), "t_start": None,
-                             "duration_s": len(reply["audio"]) / reply["fs"]}
+                             "duration_s": len(reply["audio"]) / reply["fs"], "pauses": []}
         for m in chunks(rid, reply["audio"]):
             self.send(m)
         return rid
@@ -63,6 +66,14 @@ class SpeechOut:
     def stop(self, rid: int) -> None:
         import json
         self.send(json.dumps({"stop": rid}))
+
+    def pause(self) -> None:
+        import json
+        self.send(json.dumps({"pause": True}))
+
+    def resume(self) -> None:
+        import json
+        self.send(json.dumps({"resume": True}))
 
     def report(self, msg: dict):
         """A playback report from the page; returns the OwnHeard it completes, if any."""
@@ -72,14 +83,19 @@ class SpeechOut:
         if msg.get("event") == "start":
             p["t_start"] = p["sent_at"] + max(0.0, float(msg.get("lag_ms", 0.0))) / 1000.0
             return None
+        if msg.get("event") == "resumed":
+            p["pauses"].append((float(msg.get("at_s", 0.0)), max(0.0, float(msg.get("paused_ms", 0.0))) / 1000.0))
+            return None
         if msg.get("event") != "end" or p["t_start"] is None:
             return None
         del self.pending[int(msg["id"])]
         played = float(msg.get("played_s", p["duration_s"]))
         t0 = p["t_start"]
         words = [w for w, _ in p["words"]]
-        ends = [t0 + te for _, te in p["words"]]
-        cut = t0 + played if played < p["duration_s"] - 1e-3 else None
+        def held(te):                                                       # pauses before this moment of the reply
+            return sum(d for at, d in p["pauses"] if at <= te)
+        ends = [t0 + te + held(te) for _, te in p["words"]]
+        cut = t0 + played + held(played) if played < p["duration_s"] - 1e-3 else None
         oh = heard_at_playback(words, ends, p["template"], t0, cut)
         self.heard.append(oh)
         if self.on_heard is not None:

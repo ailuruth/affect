@@ -1973,3 +1973,26 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - **What remains:**
   - the gate itself: pause on p(floor) at or over 0.7 while she speaks, confirm with a Kyutai word, then stop; otherwise resume. These are the copied Unmute and LiveKit rules;
   - the operator's double-talk run, which is the only one that can show the true-positive side and the latency.
+
+### D181 step 1: the barge-in gate (engine/boundary/bargein.py), with pause and resume of her playback (2026-12-01T14:34:28Z)
+
+**The gate** is a pure state machine over three inputs on the engine clock: her playback spans, the backchannel detector's frames, and Kyutai's words. Both of the latter come from the mic after echo cancellation. No number in it is tuned here:
+- **The first signal:** p(floor) at or over 0.7 (the detector card's threshold) while she speaks pauses her playback.
+- **The confirmation:** a Kyutai word stops her reply (SpeechOut.stop). This is the operator's design. A word heard while the detector read a backchannel (p(backchannel) at or over 0.7 in the last 0.5 s) does not stop her.
+- **The warm-up:** interruptions are ignored for the first 3 s of a session, while the echo canceller converges (Unmute's rule).
+- **The release:** if no word confirms a pause within 2 s, she resumes where she paused (LiveKit's false-interruption resume).
+- **Tests:** tests/test_bargein.py.
+
+**Pause and resume, rather than a duck:** a duck would need a level, and none of the copied systems states one. LiveKit's rule is to pause and resume in place.
+- **The page** (web/speech.js) suspends its audio clock on {"pause"} and resumes it on {"resume"}, so no scheduled sample is lost. It reports {"resumed", at_s, paused_ms}. A stop while paused releases the clock first.
+- **SpeechOut** gains pause() and resume(). It moves every word after a pause point later by the paused time, so OwnHeard's word times stay true.
+- **Verified in Chrome on this Mac** (one 3.99-s Kokoro reply, paused after 1 s for 1.5 s):
+  - the page paused 0.93 s into the reply for 1.51 s;
+  - it played the full 3.99 s;
+  - the last word's engine time moved by the pause.
+
+**Known limit:** the mouth loops in the voice and Ailurini sessions index her mouth by wall time since her start. During a pause they run ahead, which needs one change on their side, to be sent with the D181 step-3 patches. The server's AEC3 reference also runs on during a pause; LiveAEC does not yet pause with her.
+
+**What remains in step 1:**
+- the gate wired into the live session;
+- the operator's double-talk run, which measures caught interruptions, false barge-ins and latency.
