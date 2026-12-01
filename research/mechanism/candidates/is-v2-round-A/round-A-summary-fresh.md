@@ -24,10 +24,10 @@ Under the eighth decision, a parallel session designed eight more candidates wit
 
 ## Problems every fresh design shared
 
-- **State reports to Claude.** All eight send Claude numbers and body or mechanism words about the state, which breaks K9 even without emotion words (all five critics). Repair: delete the report, keep the state-retrieved verbatim snippets each design already has, and let the core pick among two or three Claude drafts the one its body is readiest to say (at most log K nats per choice).
+- **State reports to Claude.** All eight send Claude numbers and body or mechanism words about the state. Even without emotion words, that breaks K9, the rule that the state never reaches Claude's prompt as numbers or words (all five critics). Repair: delete the report, keep the state-retrieved verbatim snippets each design already has, and let the core pick, among two or three Claude drafts, the one its body is readiest to say, so the state reaches Claude only through which draft is spoken.
 - **Own-voice echo.** None masks the agent's voice out of his microphone channels, so its own speech can count as him, feed the bond, or (F4) make it yield the floor to itself. Repair: echo cancellation, and masking his voice while it speaks and for 300 ms after.
-- **The pull is never exactly zero.** Every bond integrator settles inside its range under contact; F7's need sight even keeps full weight. Repair: A7's dead zone.
-- **Short per-person baselines.** F7's and F8's ten minutes and F3's six hours would absorb his sad evening into "neutral"; F1 has none. Repair: his median and MAD over weeks, frozen within a conversation.
+- **The pull is never exactly zero.** Most bond integrators settle short of satiation under contact, F3's raw need levels still reach behaviour, and F7's need sight keeps full weight. Repair: A7's dead zone.
+- **Short per-person baselines.** F7's and F8's ten minutes and F3's six hours would absorb his sad evening into "neutral"; F1 has none. Repair: his median and spread over weeks, frozen within a conversation.
 - **Intake while he is absent.** F1's imagined him, F2's correlated baselines, F6's ringing shadow and F8's supply bias feed the bond with no one there. Repair: a presence gate, and intake only from his live signal.
 - **Intake that ignores his warmth (C16).** F5 and F7 feed the bond from presence, gaze and exchange, so a cold hour with him satisfies as much as a warm one; F6's synchrony includes conflict (C14 says the same of F2). Repair: a bounded term for his affiliative signals, read through the agent's own body and capped by the leak.
 
