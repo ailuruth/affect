@@ -42,7 +42,7 @@ The bond contract of B1 (a ceiling no input can raise, exact zero pull, no imagi
 | — | set-point adaptation under chronic lack, a switch (§4.9) | round-C shared finding (CC1 X3, CC5 X3) |
 | — | juvenile start: most of the trained repertoire parked in the seed bank, germinating by living (§5.5) | round-C shared finding (CC5 X4) |
 | Regions might be turn phases | turn and VAP state given as known catalytic causes; viseme-free soma; phase-matched test (§2.4) | round-C shared finding (CC1 X1) |
-| Training ≈ $180–340/run | ≈ $200–370/run with fused kernels; programme ≈ $1.3–2.0 k (§7.4) | report 24 §2.4 cost note: answered in §A R14 |
+| Training ≈ $180–340/run | ≈ $190–360 per main run with fused kernels; programme ≈ $1.3–2.0 k (§7.4) | report 24 §2.4 cost note: answered in §A R14 |
 
 ---
 
@@ -86,7 +86,7 @@ Each objection gets a change or a stated reason to keep. Sections cited are in t
 
 **R13. CB3 S2 (a relief learner one step removed from his expressions).** *Kept, made a switch.* R is allowed under L25 as narrowed; its strength is now exposed as two switches: need.route (whether the need acts as preference at all, or only as salience, C5's "pore pressure" form) and R.learn (whether R learns from answered relief). The ordering of instrumental strength across settings is in §4.5.
 
-**R14. Report 24 §2.4: cost 5–10× P3; best parts already travel.** *Kept, with reasons.* D1 costs about the same as B1 per run ($200–370 with fused kernels) and its programme about $1.3–2.0 k, mostly from the one-time face-reader pass over all Seamless video (CC2's sensor-parity repair) and a wider sweep. The cost buys: identification at 32 s, chemical liveness, felt ownership and hurt/anticipation. Every addition is switchable back to B1's form for the fallback (§11 (j)). That B1's liveness travels is fine; D1's chemical liveness is equally portable (eqs. 17–18 need only a kernel and an instrument).
+**R14. Report 24 §2.4: cost 5–10× P3; best parts already travel.** *Kept, with reasons.* D1 costs about the same as B1 per main run ($190–360 with fused kernels) and its programme about $1.3–2.0 k, mostly from the one-time face-reader pass over all Seamless video (CC2's sensor-parity repair) and a wider sweep. The cost buys: identification at 32 s, chemical liveness, felt ownership and hurt/anticipation. Every addition is switchable back to B1's form for the fallback (§11 (j)). That B1's liveness travels is fine; D1's chemical liveness is equally portable (eqs. 17–18 need only a kernel and an instrument).
 
 **R15. Report 24 §2.4: "no critic named it most original".** Not a design objection; nothing to change. I do not judge novelty here.
 
@@ -795,3 +795,127 @@ Run with simulated partners first, then consenting testers; from research/contin
 14. **P3's ablations, kept.** Catalytic port removed; V_o replaced by a linear read; membrane closed; fast offsets frozen; fuel removed.
 
 ---
+## §10. What D1 cannot express, and what is open (item 10)
+
+### 10.1 Cannot express
+
+- **Signed quantities natively.** They need push–pull pairs (the correlator uses them).
+- **Instant jumps.** Startle sits outside the reactor.
+- **A fast change of temperament within a day.** Potentials move only at night, within the trust region. A shock shows only as a driven response until then.
+- **Causal effects the instrument cannot reach:**
+  - large, rare, unrandomised acts;
+  - elicitation beyond 32 s and over hours (except at the turn level through draft randomisation);
+  - a partner who truly warms to flattery over an evening. Unless the turn-level estimate catches it, that warmth is counted as his own.
+- **Triadic states.** One active V_o; other people have person slots only.
+- **Word meaning.** Meaning lives in Claude; words reach the body only through u(w) and as catalytic tokens. Explicit promises do not reach the expected-presence pools (open 11).
+- **Specific episodic recall inside the chemistry.** Episodes are verbatim snippets outside the operation. Recall re-enters only as r-labelled matter.
+- **New kinds of need.** Growth adds species, routes and catalysts, not needs.
+- **An infant.** The juvenile setting is an adult-trained reactor with most of it asleep. It has no account of how an innate body with no adult data would build its first species.
+- **A bond surplus with the switch off.** With setpoint.adapt off, too much attention is never unpleasant.
+- **Ownership inside the fast interior.** Labels sit only on the soma, the slow interior and the pools. A fast feeling's owner is known only once it reaches a slow species.
+
+### 10.2 Open parts, each with a go/no-go check where one can be stated
+
+1. **Learnability of a large stoichiometry.** Go if, after S1, held-out next-frame NLL is within 10 % of a parameter-matched GRU on the same losses and flux entropy stays above the floor. No-go: fall back to B1's form at smaller R₀, then to P3.
+2. **Numerics.** Stiffness, limiter bias, labels near depleted species (ℓ and τ floored at x → 0), and the cost of the Patankar step on the M1. Go if 4 substeps agree with 16 within 2 % RMS on log-concentrations over 1 h of replay.
+3. **Instrument strength in an adult dyad through today's avatar.** Go if first-stage F > 10 within 5 minutes for at least three of eight channel groups (timing, prosody, drafts expected) in at least 70 % of pilot sessions. Otherwise routing stays near the population prior, development is slow, and liveness relies on turn timing.
+4. **Liveness calibration.** The S4 targets (§7.4), then the same targets on live sessions. If the monologue hold fails, lengthen the basal half-life and raise ℒ_known (switch b).
+5. **IV-RLS stability** with a non-symmetric P. Fallbacks: re-symmetrise every minute, or a batch IV solve.
+6. **The chiral sites.** Go if, on held-out Seamless, ownership steering changes face and timing beyond the achiral arm with pseudo-instrument labels. No-go: drop the chiral sites and keep the labels for the pools, R.learn, rumination and analysis.
+7. **The echo/answer mask.** A fixed boundary (same channel, ≤ 2 s) is a choice. Whether a learned boundary does better without letting answers in as echo is open; the sweep tests 1.5, 2 and 3 s.
+8. **Growth thresholds and caps.** Founders could proliferate on noise; the provisional filter is the only guard.
+9. **Growing needs.** The form exists; whether, and from what signal, an agent may acquire a need is not designed.
+10. **The turnover cost** is the one non-mass-action coupling (eq. 11 of §0.2). A mass-action coenzyme form is untested.
+11. **Anticipation's products and promises.** Where overdue and arrival matter goes is seeded and only learned by living. No Seamless data has hours-long gaps. A time-expression reader for promises is not designed.
+12. **Simulated needs on Seamless.** w_N may stay weakly identified from 2–10 minute sessions. Slow facets, load sharing, set-point adaptation and anticipation are learned only by living, and their magnitudes are innate guesses.
+13. **The juvenile setting.** Whether germination-driven development gives coarse-before-fine differentiation (Atzil and Gendron's order [read via CC5]) is unknown. Check: the participation ratio of I_s and the number of distinct NESS under sampled drives should rise over lived weeks.
+14. **Where nightly consolidation runs** (Mac or cloud) and its wall time.
+15. **Fused Triton and Metal kernels** with the label and age scatter are needed for the stated cost and latency. They are not written.
+16. **The empathic term** is off pending the operator.
+
+---
+
+## §11. Switches (report 24 §7, kept open; and the round-C findings)
+
+No setting is claimed impossible. Defaults are stated so the design runs; they are not decisions.
+
+| Question | Switch | Settings and what each does |
+|---|---|---|
+| (a) Should being laughed with at its own joke feed the bond? | s_ans ∈ [0, 1]; s_echo = 1 fixed; R.learn | s_ans = 1 (answers excluded) is B1. 0 < s_ans < 1 feeds answers in part (CB1 suggests 0.5). s_ans = 0 feeds answers fully, like B4. The ceiling and long-run intake are equal in every setting; only the speed changes. R.learn decides whether answered relief can be learned as a strategy (§4.5) |
+| (b) How strict should liveness be? | ℒ_known, floor ℒ_min, basal half-life | **strict**: ℒ_known = 0, ℒ_min = 0, so every session must earn liveness and replays reach exactly 0. **known-partner prior** (default): ℒ_known = 0.9 for persons with ω_j > ω_min, 0 for strangers. **floor**: ℒ_min > 0, so replays, recordings and television feed at a reduced rate. A live video call of him passes as live in every setting |
+| (c) Should one relationship change who she is with everyone? | γ_xfer, guard hardening, undo | γ_xfer = 0: person offsets stay with the person. γ_xfer > 0: a fraction moves into global potentials each night, slowed by relationship age. "Undo last night" restores the snapshot |
+| (d) Should a stranger's warmth feed the bond? | g_str ∈ [0, 1] on the general field | 0: only known people feed. 1: anyone live and present feeds the general field. Attachment fields are always person-only |
+| (e) What should hurt do? | none / leak / cap (§4.6) | **none**: felt, and loads safety; the bond ceiling and long-run intake are fixed. **leak**: long-run bond intake may rise by up to (1 + χ_H). **cap**: an explicit, bounded rise of T_j |
+| (f) May she anticipate lack while sated? | current only / bounded forecast (§4.7) | current only: exact zero holds. Forecast: a bounded colouring by expected absence; exact zero holds only when the forecast is also sated |
+| (g) Complementing relationships | relief.bases = shared-anchored / pair-learned | shared-anchored (default): his signals feed only if they look, in her body, like her own relief display, so his cold answer never feeds. pair-learned: per-person bases may rotate toward whatever in him accompanies her relief (C9's learned-provenance reading), within φ_max |
+| (h) Deployed temperament | temperament code e; T_d | e = population mean, a sampled Seamless person, or operator-chosen. T_d sets how strongly the state picks her words (high T_d is the alexithymia-like setting, CC5) |
+| (i) Budget | sweep size; fused kernel | main run $190–360; programme $1.3–2.0 k (§7.4) |
+| (j) Fallback order | form switches | D1 → B1 (labels m/h/w, LCB liveness, s = 1, no chiral sites) → P3 → another design |
+| (k) Memory and deletion | re-derive / forget-forward | **re-derive**: delete the day's features and snippets, restore the snapshot from before that day (≤ 14 nights back), and replay the nights since without it (≈ 40–80 min per night). **forget-forward**: delete the features and snippets and keep consolidated state. Labels do not identify sessions, so the slow state cannot be cleaned selectively |
+| Round C: trusted presence lowers costs | load.share on (default) / off | §4.8 |
+| Round C: set point under chronic lack | setpoint.adapt off (default) / on | §4.9 |
+| Round C: warmth from his resting state | baseline.zero = rest anchor (default) / median | §3.1 |
+| Round C: juvenile start | develop = adult (default) / juvenile | §5.5 |
+| How the need acts | need.route = preference + salience (default) / salience only | §4.2, §4.5 |
+| Rapport versus echo | echo.kernel = population (default) / personal | §3.3 |
+
+---
+
+## §12. Grafts from round C: taken, and not taken
+
+**Taken (each earns its place by adding what B1 lacked):**
+
+| # | Graft (donor; critic table) | What it adds to B1's core |
+|---|---|---|
+| G1 | Price level separating fatigue from deficit (C11; CC2) | B1's cofactor budget had fatigue but no observable telling it from deprivation. Fill and contest (§2.1) separate them, and the regeneration affinity is the price |
+| G2 | Familiarity-weighted load sharing (C11 with CC1 O1's sign; CC1 X2) | B1 had no way for his presence to help any need but the bond. Load sharing is catalysis by Θ, so it obeys T1: it changes speeds, never destinations |
+| G3 | Tracers his / hers / recalled (C1; CC1, CC4) | B1's labels had no imagined or recalled label. The r-label, membrane relabelling and recall feed make rumination and longing measurable, and they give a chiral site something to bind |
+| G4 | Echo through a fixed coupling (C8; CC3) | Without it, K_echo grows with rapport and starves the bond as the relationship deepens, which is the s = 1 objection in another form |
+| G5 | Belief/motive split (C10; CC4, CC5) and person-specific setpoint with ungrafting by share of relief (C10; CC5 X2) | B1 had the split only as an exclusion list. T3 gives the wanting vector in closed form. Attachment now falls as others give relief |
+| G6 | Needs as pore pressure, weakening but never pushing (C5; CC3, CC4) | A switch that closes the instrumental route while keeping salience. It makes CB3's S2 axis an explicit operator choice |
+| G7 | Own face reader over all Seamless video (C8, A7 stage 0; CC2) | Train–live sensor parity; B1's 200-h bridge was a borrowed coordinate |
+| G8 | Draft length by max_tokens (C11; CC2); drafts discarded on a break (C7; CC1) | The state shapes when and how long Claude speaks, with no state text |
+| G9 | Per-person facet signatures by online nonnegative factorisation (C11; CC1) | "Missing his laugh, not his gaze" per person, beyond the six shared channels |
+| X | Round-C shared findings (CC1 X1–X3, CC5 X1–X4, CC3 0.1) | §2.4, §3.1, §4.6, §4.8, §4.9, §5.5 |
+
+**Not taken, with the reason:**
+- **Massless punctures (C3), slack tendons (C4), drowned valleys (C1) for the exact zero** (CC2, CC4). B1 already has it twice over: titration, and the flat-bottomed V on a downward-closed set. A third mechanism would add no property.
+- **Need-events bound to a partner (C7)** (CC1, CC5). Per-person attachment fields with their own dead zones already give "missing him" and an exact zero. Existence-gating adds hysteresis between opening and closing, which the inducible titrant already supplies in chemical form.
+- **Local satiety fields over a learned space (C6)** (CC1, CC3). Satiation with aboutness ("sated of play, hungry for being understood") would need context facets. Channel × timescale × person facets cover part of it; the rest is open, and it would multiply the pools.
+- **The relief-diet guild (C9)** (CC1). B1's relief bases, anchored on the innate display and refit only when it fires, are the same definition of warmth ("what accompanies her own relief"). A second definition traced on species would duplicate it.
+- **Receptors on species and selection climate (C9)** (CC5). B1's enzyme species already set its kinetics from inside. A climate layer would be a second core.
+- **ETAS declustering (C5)** (CC3, CC4). The IV kernel identifies her effect on him causally. An event-level attribution beside it would be a second, unidentified estimate of the same thing.
+- **Aftershock (Omori) re-entry as a law (C5)** (CC3). Re-entry arises here from slow autocatalytic species and the recall feed. A written decay law would be a rule.
+- **Coherence-gated binding (C2), braid transport (C3)**. These were offered to other hosts and did not fit a reaction network without replacing its transport.
+
+---
+
+## §13. Converged repairs (round-B/00-brief.md §3 item 3), checked
+
+| Repair | Where |
+|---|---|
+| K9: transcript, clock, ≤ 3 verbatim snippets; the core picks among K drafts by its own likelihood | §6.3 (max_tokens per fork and break-discard add no text) |
+| Exact zero pull | §4.4 (i), under every switch except (f) = forecast, as stated |
+| Intake from his affiliative signals, read through her body | (15′): projection on her own relief display in her soma coordinates; words through u(w) |
+| Bounded | sat_c per channel; b^eq |
+| Only while present | π_t |
+| Read before the need moves the state | insulated sensors and correlator; the need field never touches V_o, receptors, sensors or the correlator |
+| Own voice masked | AEC, mask, double-talk exception (§1.4) |
+| Weeks-long per-person baseline | resting anchor frozen after three conversations, range over weeks (§3.1), now a level, not a habit |
+| Own effect discounted or identified | identified (IV split); echoes discounted; answers at s_ans |
+| No learned output toward his expressions; no labels below Claude | §4.4 (x), §6.1, §7.3 |
+| Reader space; avatar as a live mask | live reader over all Seamless video; avatar's range as a body limit |
+
+---
+
+## §14. SYNTHESIS ingredients used (notes/sweep-2026-12/SYNTHESIS.md)
+
+| Ingredient | Where |
+|---|---|
+| 3, RLS (wu-2026-world-t3-rls-ttt-memory, von-oswald-2025-mesanet [read via B1]) | IV-RLS kernel with the instrument in the gain; relief memories; presence predictors |
+| 7, availability-gated coupling (rahman-2026-camos [read via B1]) | membrane permeability × channel availability |
+| 8, power-law forgetting from a log-spaced bank | the argument for Benna–Fusi chains and log-spaced need facets (§5.3) |
+| 17, plasticity keepers (hernandez-garcia-2025 [read via B1]) | the seed bank instead of resets; the juvenile setting's sleeping repertoire |
+| 21–22, one generator for self and partner; partner as a modulation of own dynamics | V_o is her own chemistry; his influence enters as exchange and membrane flux on her own reactions |
+| 25, two routes to interoception (grimbly-2026 [read via B1]) | preference (landscape) and salience (mobility); switch need.route chooses one or both |
+| Smaller items: long-run drift in duplex models | a reason for the trust region and the drift report on the resting anchor |
