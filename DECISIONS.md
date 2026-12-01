@@ -1720,3 +1720,4 @@ The remaining holdings are listed for the operator's decision; none were removed
 - **Keep** her_uika_flame.zip and her_uika_flame_c.zip, with their sidecars, until her FATE avatar is built.
 
 **When:** only while the voice session is not measuring. At recording time it was running bench.py on its "breeze" candidate; the removal waits for the first gap.
+- **Done (2026-12-01T08:36:32Z),** in a gap of the voice session's measuring: research/data/m6 and runtime/vap are removed. Free disk is 39 GB.
