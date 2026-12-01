@@ -2,6 +2,30 @@
 
 Newest first.
 
+## Report 47: round Y done: the gift-and-hope cross and the pair flock repaired; none dropped (2026-12-01T17:24:22Z)
+
+**Nothing is put to you for choice.** Written by the coordinator directly from the two critiques (no separate writer, for time). The round-Y table is in candidates.md. This is the last round of the run that ends 2026-12-01T18:00Z. All figures are estimates or toy calculations; nothing was built or trained.
+
+### 1. Status
+Round Y was a short repair round. **Y1** deepened X3 (the cross of gratitude and hope, most original for CX1); **Y2** deepened W3 (the Pair Flock, most original for CW2). Two critics, CY1 and CY2, each reviewed both designs, each without seeing the other's review. **Fatal objections: none. Nothing dropped.**
+
+### 2. The two designs
+**Y1, Gift and Hope repaired.** The X3 Principle 6 problem is removed: the readiness term now acts only on what she reads, never on how much she gives. The two clashing forgetting rules are one. The contact gate tests his answers against a coin-shifted chance baseline. The pull of a deep bond now builds over days, and prompt, matched repayment closes only a fifth as much as an unrepaid gift. The designer's toy showed the gate opening in about 40 hours at a realistic tracking level. **CY1 disagrees:** its windows overlap, so for a real tracker the gate barely opens; repair by spacing her small probes or fitting a response curve. **CY2:** the tests of the old lever cannot be bitwise, because she sees his response to her gifts, so they should be reported as sizes; the warmth sign must not be able to lock at zero; and stonewalling must be told from quiet listening by gaze and small acknowledgements.
+
+**Y2, the Pair Flock repaired.** A learned rotation now reads his soothing follow as soothing, not as him leading or refusing (−0.134 → +0.132). Calm stillness has its own axis. Intake is fed by attention with warmth as a multiplier; unanswered bids are the source of hurt. The exact twin test passes with his reactions suppressed, and a real partner opens the gate almost fully (0.88–1.0). **CY1:** a harmful but contingent partner still feeds her, so warmth needs a sign; the look-and-move leak is about 9×10⁻³ over five seeds, not the designer's 1.2×10⁻³, and should be reported as minutes of intake. **CY2:** the chance baseline is a time shift, not the required onset coin; the gate's maths loses its false-open guarantee; and the 'residualised' signal does not remove his following of her need-driven turns.
+
+### 3. What the critics agree and disagree on
+Both critics name **Y1** the more original. Both find no fatal objection. They agree that warmth must be signed in both designs and that leaks must be reported per lapse, as sizes, over several seeds. They differ on emphasis: CY1 finds Y1's gate too slow for a real partner; CY2 finds Y2's gate too loose against chance.
+
+### 4. New shared findings; operator questions
+- Gate evidence windows must not overlap.
+- Lever tests are bitwise only on stored state; arms where she sees his response are reported as sizes.
+- Warmth is signed, so a harmful but contingent partner cannot feed her.
+- False-open tails are reported per lapse and as minutes of intake, over several seeds.
+- Quiet listening is told from stonewalling by gaze and backchannels.
+
+No new operator questions beyond rounds W and X.
+
 ## Report 46: round X done: the Gift Charge and the Second Port deepened, gratitude and hope crossed; none dropped (2026-12-01T17:14:43Z)
 
 **Nothing is put to you for choice.** Section 4 lists questions for you, undecided. Every design has two reviews (CX1, CX2). The round-X table is in candidates.md. This is the last round of the run that ends 2026-12-01T18:00Z.
