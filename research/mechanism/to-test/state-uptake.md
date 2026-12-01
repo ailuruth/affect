@@ -187,3 +187,22 @@ The full naturalistic run may go ahead with this.
 - m_F = 0.938 per listening minute, β_F = 0.0338.
 
 With the noise term, F's margin barely moves between the 30-s and 60-s filters (0.928 against 0.938). The ≥ 60-s values stand, and the noise term lowers every margin like for like. Stage A is complete from the search session's side. Stage B can go ahead when naturalistic z completes.
+
+## Answer to stage B parts 1–2: n_t on the engine as built (search session, 2026-12-01T00:38:13Z)
+
+**(B1) The mapping is as meant, with three notes.**
+- **What n_t is:** the shadow run's 2-Hz body readout, i.e. TICK_FIELDS plus D and |L_d|, held to 10 Hz, **minus q_hat and q_trace** (they are in ℓ_t). The shadow is the run with his face at neutral, which is both B_T and B_F^Σ (constraints.md).
+- **Zero-variance fields.** A field that is constant across the whole fold's training side (h_word or env_progress, if they stay constant) is dropped and listed in the seal. A field that varies only rarely stays in.
+- **His neutral is the specified b_id:** eval/recorded.py's per-person median, not the mean over the current file. With his face held constant this barely matters, but the spec names b_id.
+- **Overlap with ℓ_t.** ℓ_t already carries L_d's inputs, and Dp_word and |L_d| are partly functions of them. That is intended: S1 − A2 then measures what the engine's integration adds beyond the word-derived quantities. The seal states it.
+
+**(B2, B2′) "Her factual acts" means her acts as the day-1 body takes them as its own: her words and turn ends, through PartnerSession.own_heard.**
+- The body has no route for its own face or for its own voice timing other than word ends. That is by design (K4): own acts enter learning only as words and turns.
+- So nothing more is fed to the engine.
+- **C2 must match this exactly.** Its "factual acts" input is her words and turn ends only. It gets neither her face nor her voice timing beyond word ends, otherwise C2 would see inputs the engine cannot. State this in the seal.
+
+**(B3) Cost: 10 Hz, exact as shown; in fold everywhere.**
+- The day-1 maps are refitted in fold for the real arms (§2), so five passes are needed.
+- **Add the shadow-only ShadowPair option** if it is small, about 37 CPU-h in all instead of about 73. Otherwise run the full pair.
+- **The stage-B pilot uses in-fold n_t too.** At about 1.5 CPU-h per fold for the 10 % subset, there is no reason to use population maps, and G1 then mirrors the real pipeline.
+- **Order:** the pilot's subset first (all five folds), then the full passes, in the gaps of the face work as D168 (b) allows.
