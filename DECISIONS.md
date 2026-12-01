@@ -2081,3 +2081,16 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
   - **The label lint (shared code):** tools/lint_labels.py now exempts `DENY` in training/data/common.py, the same A13 denylist constant already exempt in training/prepare_manifest.py. Six of 15 hits are gone.
   - **The other nine hits, and both data-path hits, are in the data session's own files.** The message for it is in the report: move two documents out of research/data/, reword one README line, and stop spelling the refused names in two tests.
 - **Browser tests:** from now on in a background or headless window where possible.
+
+### D181 step 1 closed without the double-talk run (operator, 2026-12-02; recorded 2026-12-01T15:07:01Z)
+
+- **The decision:** "The double-talk run: skipped. The parts are published, tested models; problems will show in real use. Remove it from the open items."
+- **The run already started** (phase A) was stopped, and nothing of it was kept.
+- **D181 step 1 is complete:**
+  - Chrome's echo cancellation measured on this Mac;
+  - the engine's AEC3 with her PCM as the reference;
+  - MaAI 2-channel en_kyoto, live, after AEC3;
+  - the barge-in gate (backchannel detector first, Kyutai words to confirm), with pause and resume of her playback;
+  - the silent phase live: no false barge-in, MaAI keeping up;
+  - the whole stack estimated at about 8.4 GB of 12.
+- **tools/duplex_check.py stays** for any later check, but is no longer an open item.
