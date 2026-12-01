@@ -1,10 +1,34 @@
 # Pipelines: what to adopt instead of building
 
-A survey of released, maintained tooling for the project's plumbing. The core mechanism is out of scope. Two areas:
+A survey of released, maintained tooling for the project's plumbing. The core mechanism is out of scope.
+
+## In one minute (as of 09:51Z)
+
+**Area A, training data** (serves the next engine and the timing model; D177):
+
+| # | Adopt | Changes | Evidence here | Note |
+|---|---|---|---|---|
+| A1 | Re-extract Seamless faces with MediaPipe (the pinned `.task`) on a keypoint crop, into `face_map.p0` | `reduce.py` gains the live channel space | 6 files: 99.3–100 % tracked; whole frames fail; FUN and LPR are dead in the released FAUs | [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md) |
+| A2 | MaAI `train/` for the timing model, via a Seamless → MaAI CSV adapter | new training job | ran end to end on CPU after 6 fixes | [adopt-maai-timing.md](adopt-maai-timing.md) |
+| A3 | Choose Seamless v1 or v4 movement features and never mix them | manifest records the version | v4 re-extracts every feature | — |
+| A4–A6 | One restartable shard job (requests + Retry, PyAV, MediaPipe, SwiftF0, Parquet + zstd) | `training/` gains a features job | 1.8× real time per CPU process, ~18 MB/participant-hour, restart skips done shards | [adopt-extraction-job.md](adopt-extraction-job.md) |
+
+**Area B, live stack** (B5 and B6 bear on the current face work; B1–B4 apply when the live loop resumes):
+
+| # | Adopt | Changes | Evidence here | Note |
+|---|---|---|---|---|
+| B1 | Measure the Mac's echo; if it leaks, AEC3 from `livekit` with the agent's PCM as reference | session `on_audio`, `SpeechOut` reference | AEC3 removed 29–31 dB of a synthetic echo; without it every detector took the agent for the user | [adopt-live-audio-chain.md](adopt-live-audio-chain.md), [adopt-renderer-aec.md](adopt-renderer-aec.md) |
+| B2 | MaAI 2-channel models after AEC | timing-model input becomes stereo | after AEC3, `vad` back to clean-mic levels | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
+| B3 | Kokoro kept; per-sentence output; optional mlx-audio backend | `Speech.speak` yields per sentence | mlx-audio timings identical to `kokoro` pip | [adopt-voice-path.md](adopt-voice-path.md) |
+| B4 | Barge-in = Kyutai STT words on the AEC output | `LiveWords` input, stop rule | caught the whole barge-in that MaAI's `vad` and Silero missed | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
+| B5 | Learned mouth (`wav2arkit_cpu`) blended with the viseme code | `integration/ailurini/serve.py` `say()` | ~25× real time on CPU; adds lip channels the visemes leave at 0 | [adopt-audio-face.md](adopt-audio-face.md) |
+| B6 | Keep LAM_WebRender at the pinned version; archive its source map | models.lock entry | sha matches; Spark lacks blendshapes | [adopt-renderer-aec.md](adopt-renderer-aec.md) |
+
+Files:
 
 - [training-data.md](training-data.md): training-data pipelines for dyadic face-to-face interaction (area A). Covers Seamless tooling, dyadic generation pipelines, full-duplex training, audio and face extraction at scale, and sharded storage and jobs.
 - [live-stack.md](live-stack.md): real-time conversational avatar pipelines that run locally (area B). Covers open stacks, echo cancellation and barge-in, streaming TTS, audio → face, browser Gaussian renderers, and Apple Silicon runtimes.
-- [checks.md](checks.md): tools actually run in this session's container, with results.
+- [checks.md](checks.md): every tool actually run in this session's container, with set-up and results.
 - [adopt-maai-timing.md](adopt-maai-timing.md): adoption note, MaAI `train/` for the timing model on Seamless.
 - [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md): adoption note, re-extracting Seamless faces with MediaPipe into the live channel space.
 - [adopt-renderer-aec.md](adopt-renderer-aec.md): adoption notes, LAM_WebRender pinning, browser echo cancellation, server-side AEC3.
@@ -29,6 +53,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v21 (2026-12-01, 09:51Z):** an "In one minute" summary table at the top. No change in ranking.
 - **v20 (2026-12-01, 09:51Z):** new adopt-extraction-job.md (A4–A6) with a two-file prototype run. Every top pick in both areas now has an adoption note.
 - **v19 (2026-12-01, 09:47Z):** A4 corrected: Q51 is moot (research/questions.md), so the Kyutai cloud pass is justified by the timing model's inputs only.
 - **v18 (2026-12-01, 09:46Z):** new adopt-audio-face.md (B5). Every top pick in area B now has an adoption note.
