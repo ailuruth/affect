@@ -292,3 +292,42 @@ Both are struck through, with the correction next to them.
 **Reading:** short interactions give noisier rates and so wider ranges. The seal should name the filter. Like-for-like, m_F is about 4 % of F's mean rate, against about 7.7 % for V, as v2.4 item 1 notes.
 
 **Stage B** waits only for naturalistic z: 1,138 of 4,552 at this time, at 306/h, so about 11:00 UTC.
+
+## Stage A, part 11: m_V and m_F corrected for counting noise (amendment v2.5), the values for the seal (2026-12-01T00:15:56Z)
+
+**Method, per v2.5:**
+- **Data:** the stage-B event streams (part 9). V is over all minutes. F is over listening frames, with each person's own held-out fold's HMM at θ_F 0.5.
+- **Filter:** interactions with ≥ 60 s of the process's at-risk time.
+- **Per person** (≥ 3 interactions): the variance of her interaction-level rates r_i, minus the mean of r_i / T_i (T_i in at-risk minutes). Her range is 2.563 × √(corrected variance), with ≤ 0 counted as 0.
+- **Margin:** 10 % of the median range over people. β_p = log(1 + m_p / r̄_p).
+
+**The values for the seal (≥ 60 s, noise-corrected):**
+
+| | r̄ (per at-risk min) | people | at 0 | **m (corrected)** | **β (corrected)** |
+|---|---|---|---|---|---|
+| **naturalistic, V** | 10.58 | 522 | 8 (1.5 %) | **0.868** | **0.0788** |
+| **naturalistic, F** (listening) | 27.30 | 494 | 88 (17.8 %) | **0.938** | **0.0338** |
+| improvised, V | 12.28 | 239 | 4 (1.7 %) | 0.822 | 0.0648 |
+| improvised, F (listening) | 25.59 | 224 | 40 (17.9 %) | 0.990 | 0.0380 |
+
+**Uncorrected beside it (≥ 60 s), two ways, because they differ in method:**
+
+| | part 3 / part 10 method (empirical p10–p90) | v2.5's formula without the noise term (2.563 sd) | corrected | the correction's effect, like for like |
+|---|---|---|---|---|
+| naturalistic V | 0.819 | 0.998 | 0.868 | −13 % |
+| naturalistic F | 1.142 | 1.372 | 0.938 | −32 % |
+| improvised V | 0.795 | 0.936 | 0.822 | −12 % |
+| improvised F | 1.196 | 1.396 | 0.990 | −29 % |
+
+**Why the corrected V margin is above part 3's 0.82:** the formula differs. 2.563 sd assumes a normal spread, while the empirical p10–p90 of 3 to 20 interactions per person runs narrower. Taken like for like, the noise term lowers every margin, and F's most: its rates rest on shorter listening times.
+
+**The corrected values at the other filters** (they now move much less for F):
+
+| filter | nat. V m / β | nat. F m / β (at 0) | impr. V m / β | impr. F m / β (at 0) |
+|---|---|---|---|---|
+| ≥ 30 s | 0.868 / 0.0788 | 0.928 / 0.0334 (19.6 %) | 0.819 / 0.0646 | 0.988 / 0.0379 (17.5 %) |
+| **≥ 60 s** | **0.868 / 0.0788** | **0.938 / 0.0338** (17.8 %) | **0.822 / 0.0648** | **0.990 / 0.0380** (17.9 %) |
+| ≥ 120 s | 0.858 / 0.0780 | 0.782 / 0.0283 (24.7 %) | 0.791 / 0.0624 | 1.107 / 0.0423 (11.6 %) |
+
+- **The averaged m for Q3a** (v2.3; each converted to nats in its own process in the stage-B pilot) is built from m_V 0.868 and m_F 0.938 naturalistic.
+- **The known limit stated in v2.5 holds:** onsets cluster, so their counting noise is larger than Poisson. The correction is partial, and the margins stay somewhat inflated.
