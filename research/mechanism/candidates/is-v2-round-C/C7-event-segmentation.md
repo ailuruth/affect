@@ -21,8 +21,8 @@ Citation tags: **[read]** a repository note I opened for this file; **[abs]** kn
 **The one objective.** Everything (segmentation, holding, rebuilding, reading him, learning) descends one variational free energy of a nested segmental generative model of her own lived dyadic stream (§1.3, eq. F). Needs enter only as a tilt on the prior over *her own* next events, gated by open need-events.
 
 **Numbers.**
-- Explicit holding state H_t ≈ **1,150 dimensions** (six levels × 160, needs 4 × 36, his slot 64; §1.6).
-- Backbone recurrent state ≈ 6,500 dimensions; active fast weights ≈ 12 k entries per open stack, up to ≈ 100 k with suspended events.
+- Explicit holding state H_t ≈ **1,110 dimensions** (six levels × 151, needs 4 × 36, his slot 64; §1.6).
+- Backbone recurrent state ≈ 6,500 dimensions; fast weights (d_x × 32 per instance) ≈ 40 k entries for the open stack, up to ≈ 300 k with the suspended stacks.
 - Schema libraries: up to 1,024 / 512 / 256 / 128 / 64 / 16 schemas at levels 1–6; closure-record store growing by ≈ 3 MB per lived hour.
 - Live parameters ≈ **62 M**; ≤ ~1.5 GB on the M1 Pro after months; ≈ 5–12 ms per 100-ms tick (estimate, §8).
 - Training: ≈ **110–160 A100-h per full run, ≈ $200–290**, plus ≈ $60–130 of CPU feature extraction; a six-configuration sweep ≈ $700–1,100 (§7).
@@ -188,9 +188,16 @@ where Ω holds the encoder's SIGReg term (SYNTHESIS 19 [read]) and the library's
 
 ### 1.6 The holding state H_t (the state the rest of the system reads)
 
-Per level ℓ (160 dimensions): μ_k (64), σ (32, bend direction), S, log-age ratio, hazard η, filter margin (log π_cont − log max π_other), rebuild phase, a 64-d... (residue ρ^ℓ is 64; to keep 160, the stack summary is a 16-d pooled code of the suspended instances' μ and ages; the scalar terms are 5; ς and cascade membership 2; remaining 1 is D_t at level 1 only). Needs (4 × 36): o_n, u_n, and the need-event's bend direction (32) and strain, age. His slot (64): his role, his bend σ^B, boundary alignment (§3.4), his baseline-normalised affiliative evidence (§4.2) per channel.
+Per level ℓ (151 dimensions):
+- μ_k of the open instance (64);
+- σ, its bend direction (32);
+- the residue ρ^ℓ, projected to 32;
+- a 16-d pooled code of the suspended stack (the suspended instances' μ and ages);
+- 7 scalars: strain S, log(age / expected duration), hazard η, filter margin (log π_cont − log max π_other), rebuild phase, role assignment ς, and whether this level broke in the latest cascade.
 
-Total ≈ 6 × 160 + 144 + 64 ≈ **1,170**. Below it sit the backbone states (Σ d_ℓ ≈ 512 + 384 + 256 + 192 + 128 + 64 ≈ 1,536 per stream, ≈ 6,500 including the encoder's recurrent motion state and the two-slot level-1 stack), the fast weights, the suspended stacks and the libraries. H_t is what M6's n_t slot would take.
+Needs (4 × 36): o_n, u_n, strain and age of the need-event, and its bend direction (32). His slot (64): his role, his bend σ^B (projected), boundary alignment (§3.4), his baseline-normalised affiliative evidence per channel (§4.2).
+
+Total ≈ 6 × 151 + 144 + 64 ≈ **1,110**. Below it sit the backbone states (Σ d_ℓ ≈ 512 + 384 + 256 + 192 + 128 + 64 ≈ 1,536 per stream, ≈ 6,500 including the encoder's recurrent motion state and the two-slot level-1 stack), the fast weights, the suspended stacks and the libraries. H_t is what M6's n_t slot would take.
 
 ---
 
