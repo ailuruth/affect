@@ -31,7 +31,7 @@ Designer L1, written 2026-12-01. Parent: candidates/is-v2-round-H/H1-braid-dyad.
 
 | Part | H1 | L1 | Where |
 |---|---|---|---|
-| Gain bound | "≤ 7.33 under Σμ ≤ 1" (fails under repeated braiding: 507 after 200 repetitions [CH3]) | **Σμ ≤ 0.9 in every head, pole included.** Closed braiding is exactly unitary for the transport's own invariant Hermitian form H_μ (found numerically, unique, definite below total mass 1); the gain on content differences over any braid word is ≤ √cond(H_μ), and the bound is tight (random words reach 0.99 of it) [ran]. √cond(H_μ) at Σμ = 0.9: 2.0–2.6 (n = 3), 2.8–3.9 (n = 5–6), 4.0–4.7 (n = 8–10) [ran] | §0.2, R-CH3.O1 |
+| Gain bound | "≤ 7.33 under Σμ ≤ 1" (fails under repeated braiding: 507 after 200 repetitions [CH3]) | **Σμ ≤ 0.9 in every head, pole included.** Closed braiding is exactly unitary for the transport's own invariant Hermitian form H_μ (found numerically, unique, definite below total mass 1); the gain on content differences over any braid word is ≤ √cond(H_μ), and the bound is tight (random words reach 0.99 of it) [ran]. √cond(H_μ) at Σμ = 0.9: 1.6–2.6 (n = 3), 2.8–3.9 (n = 5–6), 4.0–4.7 (n = 8–14) [ran] | §0.2, R-CH3.O1 |
 | The rest floor ε_r | log max(\|w\|, ε_r) bounds separation gain | **Removed from the transport.** New finding: the floor makes the connection non-flat inside the floor zone, and the defects compound: gain from start ×120 to ×1,200 over 36,000 steps at Σμ = 0.9 [ran]. The transport is now exactly flat; steps are bisected until every pair increment is small; a **write gate** bounds what nearness can magnify. No drift over 3 × 30,000 steps (gain from start 1.9–8.8); gated write gain 5.6–6.2 against 11–37 ungated [ran] | §0.3 |
 | Routing by order | "content reaches memory **only if** crossed after him" | **Restated by mass** (CH3's numbers reproduced): selectivity is set by the crossing pair's mass sum s; 16–95 at s ≤ 0.2, 3–7.5 at s ≈ 0.3–0.5, 1.0 at s = 2/3 [ran]. Masses become the **dial between order layers**: like-channel heads carry routing, group and whole-body heads carry windings | §0.4, R-CH3.O2 |
 | The core's account | three layers with witnesses | plus **what each layer carries for an affective dyad, band by band**, and **reconsolidation by re-braiding**: a recalled memory changes only by what the present routes onto its ghost strands | §0.6, §0.7 |
@@ -126,7 +126,7 @@ CH3's half-turn figures (in step 1.02/1.01/1.03; following 1.29/1.07) agree on i
 
 | Claim (H1, where) | Found | Corrected statement | Check |
 |---|---|---|---|
-| P8: gain ≤ 7.33 under Σμ ≤ 1 (§0.5) | linear growth at Σμ = 1 (CH3: 507 at k = 200; mine 103, step-dependent); 26 at 0.9 with uneven masses [CH3] | closed braiding: ≤ √cond(H_μ), tight, under Σμ ≤ 0.9: 2.0–4.7 for n ≤ 10 | [ran] c1_form, c1b, c1c, c1d, c1j |
+| P8: gain ≤ 7.33 under Σμ ≤ 1 (§0.5) | linear growth at Σμ = 1 (CH3: 507 at k = 200; mine 103, step-dependent); 26 at 0.9 with uneven masses [CH3] | closed braiding: ≤ √cond(H_μ), tight, under Σμ ≤ 0.9: 1.6–4.7 for n ≤ 14 | [ran] c1_form, c1b, c1c, c1d, c1j |
 | The floor ε_r bounds separation gain (§0.4 c) | non-flat inside the floor zone; ×120–1,200 over 36k steps at Σμ = 0.9 | no floor; flat transport, bisected steps, write gate: 1.9–8.8 from start, gated writes 5.6–6.2 | [ran] c1g, c1h, c1i |
 | "Reaches memory only if crossed after him" (§0.3) | ratio 1.00 at masses 1/3 [CH3] | three regimes by pair mass s (§0.4) | [ran] c2_route |
 | G0 in-step 0.92/0.78/0.34 (R-CE2.O5) | definition-dependent [CH3] | transport's count: 1.00–1.08; G0 rebuilt | [ran] c3_g0 |
@@ -160,7 +160,7 @@ n points z₁(t), …, z_n(t) ∈ ℂ move without colliding. X_ij = log(z_i −
 - in any fixed norm the gain is bounded by its distortion: ‖G x‖ ≤ √(λ_max H_μ(p)/λ_min H_μ(q)) ‖x‖; for closed braiding at p, **gain ≤ √cond H_μ(p)**;
 - at Σμ = 1 the form degenerates (linear growth: the parabolic case); above 1 it is indefinite (exponential growth).
 
-This is the Deligne–Mostow form of the Lauricella monodromy [mem]; I did not derive it in closed form. **I computed it and checked every claim above numerically** [ran, c1b, c1c, c1d, c1j]:
+This is the Deligne–Mostow form of the Lauricella monodromy [mem]; I did not derive it in closed form. **I computed it and checked the closed-braiding claims numerically** [ran, c1b, c1c, c1d, c1j]; the open-path statement is the theory's [mem], consistent with the bounded, drift-free open-motion runs of §0.3:
 - **How:** at the line configuration p_* = (0, 1, …, n − 1), take the holonomies of the adjacent full twists σ_k², of A_{k,k+2} = σ_{k+1}σ_k²σ_{k+1}⁻¹ and of the full twist Δ², and solve M*HM = H as a linear system in the n² real entries of H. The solution is unique (null dimension 1) for n = 3, 5, 8, 10, 14.
 - **Isometry:** over random words of 3,000 generator loops, H-norm gain 1.000001–1.00014 (the residue is step error); μ-weighted gain up to 0.99 √cond (1.53 vs 1.54; 2.15 vs 2.16; 3.81 vs 3.85; 3.20 vs 3.25). **The bound is tight.**
 - **Signature:** definite at 0.5, 0.6, 0.75, 0.9 (all draws); near-degenerate at 1.0 (√cond 76–645); indefinite at 1.2.
@@ -169,7 +169,7 @@ This is the Deligne–Mostow form of the Lauricella monodromy [mem]; I did not d
 
 | n | 3 | 5 | 6 | 8 | 10 | 14 |
 |---|---|---|---|---|---|---|
-| √cond | 1.9–2.6 | 2.8–3.9 | 3.1–3.9 | 4.0–4.7 | 4.1–4.4 | 4.3–4.5 |
+| √cond | 1.6–2.6 | 2.8–3.9 | 3.1–3.9 | 4.0–4.7 | 4.1–4.4 | 4.3–4.5 |
 
 Against Σμ (n = 6): 1.6–1.7 at 0.5; 2.3 at 0.75; 3.1–3.9 at 0.9; 5.2–6.2 at 0.95. Roughly (1.1–1.4)/√(1 − Σμ), growing slowly with n. The 28-strand heads are not computed (§10.1 item 2, U2 measures them).
 
@@ -179,12 +179,12 @@ Against Σμ (n = 6): 1.6–1.7 at 0.5; 2.3 at 0.75; 3.1–3.9 at 0.9; 5.2–6.2
 
 ### 0.3 The floor removed, and what replaces it (new finding)
 
-H1 floored the modulus, log max(|w|, ε_r), to bound what separation can magnify. **The floor breaks flatness inside the floor zone, and the defects compound** [ran, c1g.py; 6 strands, Σμ = 0.9, OU motion in the lifted disc, ε_r = 0.3, about one pair in the floor zone per step]: gain from the start 2.4 → 120, 2.3 → 1,198, 2.7 → 593 over 500 → 35,500 steps. It is not a step-size effect: with the floor, finer steps do not stop it; without it, the same walks stay bounded.
+H1 floored the modulus, log max(|w|, ε_r), to bound what separation can magnify. **The floor breaks flatness inside the floor zone, and the defects compound** [ran, c1g.py; 6 strands, Σμ = 0.9, OU motion in the lifted disc, ε_r = 0.3, about one pair in the floor zone per step]: gain from the start 2.4 → 120, 2.3 → 1,198, 2.7 → 593 over 500 → 35,500 steps. It is not a step-size effect: with the floor **and** bisected steps it still grows (6.6 → 206 and 3.6 → 27.7 over 30,000 steps [ran, c1i.py with ε_r = 0.3]); without the floor the same walks stay bounded (below).
 
 **Replacement, three parts:**
 1. **Exact flat transport, no floor.** a_ij = log(w₁/w₀) (complex, principal branch).
 2. **Bisected steps:** a step is split at the midpoint of the feature change until every |a_ij| ≤ a_max = 1 (depth ≤ 8). Each pair factor is exact for any a; the bisection only bounds the splitting error between pairs. 7 % of pair-steps need it at 30 Hz on OU motion, ≈ 1.07 extra sub-steps per fast-head step [ran, c8_sub.py].
-3. **Write gate.** Leaving a near-collision at distance |w| restores a difference by up to (R/|w|)^{μ_i+μ_j}; a write made there would be magnified by that. So writes are scaled by κ_t = Π_{i<j} min(1, |w_ij,t|/ε_w)^{μ_i+μ_j}, ε_w = 0.3: a write made while two strands nearly coincide enters at the size it will have once they part.
+3. **Write gate.** Leaving a near-collision at distance |w| restores a difference by up to (R/|w|)^{μ_i+μ_j}; a write made there would be magnified by that. So writes are scaled by κ_t = Π_{i<j} min(1, |w_ij,t|/ε_w)^{μ_i+μ_j}, ε_w = 0.3: a write made while two strands nearly coincide is scaled down by the factor their parting will restore, so what reaches the separated state is bounded by (R/ε_w)^{μ_i+μ_j}.
 
 **Checks** [ran, c1h.py, c1i.py; 6 strands, Σμ = 0.9, three Dirichlet mass draws, 30,000 steps each, a_max = 0.5 and 1.0]:
 - gain from the start, every 5,000 steps: 3.48, 3.18, 3.12, 4.13, 3.41, 3.74 / 1.91–2.77 / 7.41, 6.40, 8.76, 5.00, 4.09, 6.65. **No drift.** At a_max = 1.0: 1.96–2.73 for the draw that gave 1.91–2.77 at 0.5.
@@ -277,7 +277,7 @@ Each episodic index entry e holds a need-free key (χ_W at four roots of unity a
 
 **(f) Fibre step, write gate, twins, mask:**
   S⁰_t = λ_h C_t G⁰_t S⁰_{t−1} + (1 − λ_h) κ_t diag(g_t) V_t,  then S⁰_t[pole] ← 0,
-  S⁺_t = λ_h C_t G⁺_t S⁺_{t−1} + (1 − λ_h) κ_t [diag(g_t) V_t + u_m d̂_m e_pole],  Δ_m,t = S⁺_t − S⁰_t,
+  S⁺_t = λ_h C_t G⁺_t S⁺_{t−1} + (1 − λ_h) κ_t [diag(g_t) V_t + u_m c_m e_pole],  Δ_m,t = S⁺_t − S⁰_t,
 with G⁰ at pole mass 0, G⁺ at pole mass μ̄ ĉ_m, κ_t the write gate of the need-free configuration. V_t, g_t read only need-free quantities.
 
 **(g) Reads:** r^h_t = Q_h* S⁰_t / (1 − λ_h^{a_h}) (age-corrected; pole row excluded); need reads r^m_t = Q_m* Δ_m,t, used only by the need head.
@@ -318,7 +318,7 @@ A hand-written RNN that detects crossings can compute the same holonomy; the ope
 
 ### 0.11 Cost
 
-Per head per step: N = n(n − 1)/2 pair increments; 2N rank-one factors applied to the fibre, O(N d_v); ×2 on pole heads (twin); ×(1 + bisections), ≈ ×2 on fast heads; central factor O(n d_v); J: C(n,3) O(1) updates. Live ≈ 34k rank-one factors per 10-Hz tick (§8). Training: the scan composes n × n step matrices built from the factors; O(T n³) work, O(log T) depth, chunked. The form: offline only.
+Per head per step: N = n(n − 1)/2 pair increments; 2N rank-one factors applied to the fibre, O(N d_v); ×2 on pole heads (twin); ×(1 + bisections), ≈ ×2 on fast heads; central factor O(n d_v); J: C(n,3) O(1) updates. Live ≈ 40–55k rank-one factors per 10-Hz tick (§8). Training: the scan composes n × n step matrices built from the factors; O(T n³) work, O(log T) depth, chunked. The form: offline only.
 
 ### 0.12 How it trains
 
@@ -493,7 +493,7 @@ and the **bond total** T_x = Re⟨e_x, Σ_k μ_k S^{bond}[k]⟩ obeys, by μᵀ 
 | still face on half her bids, hurt as debt | 272.6 | 0.00 (he keeps refusing) |
 | still face on half her bids, hurt off | 272.6 | 0.97 |
 
-Kept intake is the same in every row that satiates: it is the leak at the set point, as the rate identity says. **Condition for satiation by presence alone:** η α_att × (attended present seconds per day) ≥ (1 − λ_b^{day})(F* − δ); with the defaults, ≥ 20 minutes of attended presence a day. Below that, a partner who gives only answers satiates her only at s_ans > 0 (stated for §7(a)).
+Kept intake is the same in every row that satiates: it is the leak at the set point, as the rate identity says. **Condition for satiation by presence alone:** η α_att × (attended present seconds per day) ≥ (1 − λ_b^{day})(F* − δ); with the defaults, about 18 minutes of attended presence a day. Below that, a partner who gives only answers satiates her only at s_ans > 0 (stated for §7(a)).
 
 ### 4.6 Hurt: only in answer to her bid, only on negative evidence, held as a debt
 
@@ -682,11 +682,11 @@ Monitors, each with its rule: NLL(soft) − NLL(hard) on held-out ≤ 0.005 nats
 
 **Compute per 10-Hz tick.**
 - Body core ≈ 0.8 GFLOP; temporal block, need heads and outputs ≈ 0.25 GFLOP (MLX, GPU).
-- H-SCH: 26,832 rank-one factors per tick as CH2 counted (48 like heads × 15 pairs; 8 group × 91; 8 whole × 378; ×2 palindrome; ×2 twin; ×3 sub-steps on the fast quarter), plus bisection ≈ +1.07 sub-steps per fast-head step [ran] → **≈ 34k factors per tick**.
+- H-SCH: 26,832 rank-one factors per tick as CH2 counted (48 like heads × 15 pairs; 8 group × 91; 8 whole × 378; ×2 palindrome; ×2 twin; ×3 sub-steps on the fast quarter), plus bisection ≈ +1.07 sub-steps per 30-Hz step in a 6-strand head [ran], more in the 28-strand heads, where any of 378 pairs can trigger it → **≈ 40–55k factors per tick**.
 - J ≈ 0.1 MFLOP; write gate O(N) per head.
 - MediaPipe at 30 fps on the CPU/ANE.
 
-**The kernel (R-CH2.O2).** (a) One fused native loop (C with NEON, complex64) on one performance core: CH2 measured 3.1 ms for 26,832 factors on a 2.1-GHz container core [CH2]; scaled, ≈ 4 ms for 34k. (b) Or a batched product tree per head (≈ 10 matmul levels for n = 28), ≈ 0.5 GFLOP per tick on the GPU. Factors dispatched one by one from a framework would take ≈ 170–220 ms and are not an option.
+**The kernel (R-CH2.O2).** (a) One fused native loop (C with NEON, complex64) on one performance core: CH2 measured 3.1 ms for 26,832 factors on a 2.1-GHz container core [CH2]; scaled, ≈ 5–7 ms for 40–55k. (b) Or a batched product tree per head (≈ 10 matmul levels for n = 28), ≈ 0.5 GFLOP per tick on the GPU. Factors dispatched one by one from a framework would take ≈ 170–220 ms and are not an option.
 **Estimated time: ≈ 6–15 ms per tick** (body core and need heads on the GPU in parallel with the transport on a CPU core).
 
 **To measure, before stage 2, with the whole 8.9-GB stack running:** the kernel's p95 (rule: > 10 ms → (a), else either); batch-1 latency of the body core and need heads; MediaPipe at 30 fps beside the stack; fp64 bond totals on the CPU; bisection depth on the operator's webcam stream.
