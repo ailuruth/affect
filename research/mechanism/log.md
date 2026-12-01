@@ -304,3 +304,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 | 2026-12-01T13:47:07Z | report 27 written (round F) | round-F-summary.md (~3,990 words) carried into report.md; writer's six corrections applied to candidates.md. Most original: Fn1 (CF3, CF4), Fn3 (CF1), Fn4 (CF2); every cross beats its core parent |
 | 2026-12-01T13:47:27Z | round H brief fixed | H1–H6 deepen E1, E2, Fn1, Fn3, Fn4, Fn5 with every round-E/F repair and the shared answer set; critics CH1–CH4 |
 | 2026-12-01T13:48:22Z | round H designers launched (H1–H6) | deeper E1, E2, Fn1, Fn3, Fn4, Fn5 |
+| 2026-12-01T13:50:37Z | report 28 written (round E) | round-E-summary.md (~4,530 words) carried into report.md, incl. the list of fixed prompt notes for later approval; writer's corrections applied to candidates.md (E4 own cost; two C3 claims; E1 cost agreed; slow-state range; E3, E5 snippet counts) |
