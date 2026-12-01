@@ -1678,3 +1678,11 @@ M6 (state uptake) is not a copy guard and continues.
 - AFFECT_FOLD (in-fold refits) stays in the engine; unset, it changes nothing.
 
 **Also:** Q56 and Q57 are marked superseded. IS-9 is no longer the design, and the search session superseded Q-IS1 and Q-IS2 with it.
+
+## D176. The loop's tick is about 2 minutes until Wednesday 03:00 KST (operator, 2026-12-01; recorded 2026-12-01T08:15:35Z)
+
+**What:**
+- Until Wednesday 2026-12-02 03:00 KST (Tuesday 18:00 UTC), the build loop wakes about every 2 minutes, idle or waiting included. After that, the previous 10-minute interval returns.
+- Session scheduling: the recurring 2-minute job replaces the 10-minute one, and a one-time job at 03:01 KST restores the 10-minute interval.
+
+**The other sessions' measurement windows:** no heavy work while the voice session measures. It times candidates under memwatch (tools/voice/bench.py). Before a heavy step the loop checks for tools/voice/bench.py, engine/voice or the voice memwatch running, and does only light work while they are.
