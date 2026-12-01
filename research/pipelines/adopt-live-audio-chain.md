@@ -1,5 +1,11 @@
 # Adoption note: the live audio chain. Echo cancellation, then Kyutai words as the barge-in gate, then MaAI
 
+> **Update (10:01Z, release watch and container check):** `pipecat-ai/backchannel-detector` (BSD-2-Clause, 734k parameters, 2026-10-28) takes the AEC'd mic plus the bot's state in 40 ms chunks and outputs backchannel vs floor-take.
+> - On the synthetic dialogue after AEC3 (checks.md), it flagged the barge-in about 440 ms after speech began, ahead of Kyutai's first word.
+> - But its false floor-take peaked at 0.72, just over its 0.7 threshold, and it leaned to floor on a "mm-hmm".
+> - It fits the chain as an optional **first signal**: duck or pause on it, then confirm with Kyutai words before `SpeechOut.stop`.
+> - Its licence makes it the permissive alternative to MaAI's NC-ND `bc_det_en` weights.
+
 Live-stack recommendations B1, B2 and B4 of README.md, joined into one chain. Written 2026-12-01 (09:39Z) from this session's container checks (checks.md: the MaAI, AEC3 and Kyutai entries) and from the renderer/AEC note (adopt-renderer-aec.md). Effort figures are estimates and say so. The echo used in every check is synthetic; the real MacBook echo path is unmeasured.
 
 ## The chain, and why each link
