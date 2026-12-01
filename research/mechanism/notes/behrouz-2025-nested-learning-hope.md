@@ -58,7 +58,7 @@ What I read: the arXiv v1 PDF, text-extracted (4.5k lines). I read §1–1.1 (mo
   - (i) backprop into meta-learned initial states, which needs an outer loop, so it is not available online after deployment;
   - (ii) slower CMS levels taking gradient steps on their own chunk.
   - Only (ii) works during deployment. The design then needs its own stability account for each slow level, e.g. a Miras-style retention toward the level below (behrouz-2025-miras.md) or EWC.
-- **What NL leaves out and we need:** offline (sleep/replay) consolidation is explicitly out of scope. A nightly replay level is still our addition (see rolnick-2019-experience-replay-continual.md, van-de-ven-2020-brain-inspired-replay.md, kumaran-2016-cls-updated.md).
+- **What NL leaves out and we need:** offline (sleep/replay) consolidation is explicitly out of scope. A nightly replay level is still our addition (see research/rolnick-2019-experience-replay-continual.md, research/van-de-ven-2020-brain-inspired-replay.md, research/kumaran-2016-cls-updated.md).
 - **The §4.3 argument is relevant to how we pick the optimiser for slow levels.** Plain momentum forgets the gradient subspace of past "tasks" (days, moods) within ~43 steps. A slow-momentum term (M3's M²) or GEM-style gradient projection (lopez-paz-ranzato-2017-gem-metrics.md) is needed if the slow level is to avoid overwriting earlier weeks.
 - **Evaluation gap:** Hope's continual-learning evidence is final-accuracy-style on class-incremental text. To claim stability for our model we must report the full accuracy matrix with BWT/forgetting and continual-evaluation worst-case metrics (de-lange-2023-stability-gap.md) over a sequence of sessions.
 

@@ -37,6 +37,12 @@ What I read: the arXiv v6 PDF, text-extracted. I read §1–2 (framework, traini
   - R_{i,j} = held-out predictive performance on session j after the agent has lived through sessions 1…i, with its online fast weights and any consolidation that happened between them. Use a 70/30 within-session split for j ≤ i; see lin-2021-clear.md for the streaming alternative.
   - The performance measure must be "higher is better" and on a fixed scale. Options: per-tick negative NLL of the person's next facial/vocal features, or accuracy of a frozen affect probe on the latent state. If loss is used, report BWT with the sign flipped.
   - **b̄ for FWT should be the frozen Seamless-pretrained model, not random init.** Our FWT then measures how much living with the person helps on *their next* session beyond what pretraining gave. This is the personalisation gain. The deviation from GEM must be stated in reports.
+- **Data constraints on this protocol (from research/seamless-interaction.md, not from GEM):**
+  - Session order and dates are not released, so order must be randomised and metrics averaged over several orders (see mai-2022-online-continual-learning-survey.md).
+  - Per person there is only ~1–7.5 h of data: V00 median 56 min, p90 209 min; V02 median 90 min, p90 454 min. That is enough for T ≈ 10–40 "tasks" of a few minutes each, not literal weeks.
+  - Naturalistic participants meet up to 10 different partners, which gives natural task shifts.
+  - Repeat partners exist (195 improvised actor pairs in V00, up to 12 sessions each), which supports the CW20-style revisit test (wolczyk-2021-continual-world.md).
+  - The "weeks-to-months" scale has to be emulated by compressed time plus consolidation "nights" between groups of sessions. Reports must state this.
 - **Rows more often than tasks:** evaluating every few minutes of lived time turns columns into learning and forgetting curves, the input needed for de-lange-2023-stability-gap.md worst-case metrics.
 - **Controls GEM uses, which we should mirror:**
   - "single" without any CL machinery = naive online fine-tuning of the state model.

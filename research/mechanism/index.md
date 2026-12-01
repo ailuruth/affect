@@ -349,3 +349,23 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
 - [V-JEPA 2](notes/assran-2025-v-jepa-2.md) (1B encoder; planning 16 s per action on a 4090, not live), [TD-MPC2](notes/hansen-2024-td-mpc2.md) (a 512-d SimNorm latent trained by self-prediction, no decoder; 48M parameters cost 12 RTX-3090 GPU-days on 545M transitions), [SPR](notes/schwarzer-2021-spr.md) (self-prediction needs a cosine loss, a stop-gradient EMA target and multi-step prediction), [DreamerV3 sizes](notes/hafner-2023-dreamerv3-rssm-sizes.md) (8,192-unit block-GRU plus 32 × 64 categorical state at 200M).
 - [MARLIN](notes/cai-2023-marlin.md), [discrete facial encoding](notes/tran-2025-discrete-facial-encoding.md): unsupervised face-video latents from which emotion is linearly recoverable (over about 1-s clips).
 - **No paper shows affect as trajectories in a dyadic predictive latent:** a gap the design can aim at.
+
+### Continual learning inside sequence models, and continual-learning evaluation protocols
+- **Learning inside sequence models:**
+  - [Atlas](notes/behrouz-2025-atlas.md): learns from a gated window of recent steps. A matrix memory holds only O(d_k) associations, so months of episodes cannot live in fast weights.
+  - [Miras](notes/behrouz-2025-miras.md): W_t = argmin ℓ̃ + (1/η)D(W, W_{t−1}) + (1/α)G(W). Removing the retention term was the largest single loss in its ablation. Anchoring G to the nightly weights would make it EWC-like.
+  - [Nested Learning / HOPE](notes/behrouz-2025-nested-learning-hope.md): its test-time memory does not persist, and replay is out of scope.
+  - [Test-time regression](notes/wang-shi-fox-2025-test-time-regression.md): DeltaNet = LMS, stable for 0 < β‖k‖² < 2, forgetting horizon about 1/(1−γ).
+  - [LaCT](notes/zhang-2025-lact-large-chunk-ttt.md): normalised chunk updates, bounded by construction. Suits per-turn or per-session learning.
+- **Evaluation protocols:**
+  - [GEM metrics](notes/lopez-paz-ranzato-2017-gem-metrics.md): ACC, BWT, FWT on the score matrix R_{i,j}.
+  - [Stability gap (De Lange 2023)](notes/de-lange-2023-stability-gap.md): continual evaluation with min-ACC, WC-ACC, WF and WP. Coarse evaluation hides drops at each new task.
+  - [Online CL survey (Mai 2022)](notes/mai-2022-online-continual-learning-survey.md), [CLEAR](notes/lin-2021-clear-benchmark.md) (next-period score), [Continual World](notes/wolczyk-2021-continual-world.md) (forward transfer and plasticity).
+- **Long-horizon memory benchmarks:** [LoCoMo](notes/maharana-2024-locomo.md), [LongMemEval](notes/wu-2025-longmemeval.md) (knowledge-update and abstention probes).
+- **The protocol for "Seamless sessions in sequence"** (reader's synthesis):
+  - the GEM score matrix with the frozen Seamless-pretrained model as the FWT baseline;
+  - CLEAR's next-session score as the headline "lived" number;
+  - De Lange's continual evaluation;
+  - several session orders;
+  - planted change probes.
+  - **The data constraint:** Seamless has no session dates. Each person has 1–7.5 h (median 56–90 min); pairs recur up to 12 sessions. So "weeks to months" is simulated with compressed time and consolidation nights, and the reports say so.
