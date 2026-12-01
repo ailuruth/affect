@@ -830,3 +830,41 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 **Reading:**
 - The adapter's output is what MaAI's trainer reads, exactly.
 - It is a copy-ready reference for the `training/` job of D181 step 4, alongside the trainer fixes listed in adopt-maai-timing.md.
+
+## A tested reference for D181 step 1: research/pipelines/snippets/live_aec.py, AEC3 with her speech placed on the engine clock (2026-12-01, 13:53Z–13:54Z)
+
+**What:** `LiveAEC` sits between the page's /audio frames (`session.on_audio`) and their readers.
+- **Inputs:** `add(rid, audio, fs)` when `SpeechOut.say` sends a reply, `start(rid, t_start)` from the page's start report, `stop(rid, t)` on hush.
+- **Per frame:** `process(pcm16, t_arrival)` runs livekit 1.3.0's AEC3 on each 20 ms frame, with her speech  ahead as the reference.
+
+**Simulation:**
+- The 34 s synthetic dialogue of the earlier checks: agent replies at 0.5–9.6 s and 14.9–25.8 s, a 40 ms reverberant echo, the user speaking between.
+- The page is replaced by a clock model:
+  - each reply's `t_start` is set on a monotonic clock, optionally off by an error;
+  - 20 ms mic frames "arrive" at capture end + a capture latency + |Normal(0, jitter)|.
+
+**First version: the reference cut at each frame's own arrival time.**
+- Echo removal was 0.2–14 dB, varying with jitter, `t_start` error and lead. It is unusable.
+- Two errors were found and fixed:
+  1. the reference must be her speech *ahead* of the frame's moment, not behind it;
+  2. **the reference must stay one continuous signal.** Arrival jitter made consecutive reference chunks overlap or skip samples, which breaks AEC3's linear echo model.
+- The fixed version advances the reference by exactly n samples per n-sample mic frame (sample clock). It uses arrival times only to anchor at the first frame and to re-anchor on a sustained offset (median over 50 frames > 40 ms).
+
+**Fixed version:**
+
+| lead | capture latency | arrival jitter (sd) | `t_start` error | ERLE, agent-only stretches 1 / 2 | user-only out/in |
+|---|---|---|---|---|---|
+| 50 ms | 30 ms | 0 | 0 | 29.1 / 31.4 dB | −0.2 dB |
+| 50 ms | 30 ms | 5 ms | 0 | 30.9 / 31.4 dB | −0.2 dB |
+| 50 ms | 60 ms | 20 ms | 0 | 30.7 / 31.4 dB | −0.2 dB |
+| 50 ms | 30 ms | 5 ms | +50 ms | 29.4 / 31.4 dB | −0.2 dB |
+| 50 ms | 30 ms | 5 ms | −50 ms | 30.7 / 31.4 dB | −0.2 dB |
+| 50 ms | 30 ms | 5 ms | +100 ms | 30.5 / 31.4 dB | −0.2 dB |
+| 0 ms | 30 ms | 5 ms | 0 | 24.5 / 31.5 dB | −0.2 dB |
+| 150 ms | 30 ms | 5 ms | 0 | 29.5 / 31.4 dB | −0.2 dB |
+
+**Reading:**
+- With a continuous reference, AEC3 holds 29–31 dB across all the timing errors tried. That is the same as the directly aligned check (28.8 / 31.4 dB). AEC3's own delay estimation absorbs ±100 ms of `t_start` error and capture latency.
+- A lead of 0 costs ~5 dB on the first stretch, so keep a small lead (50 ms).
+- The trap is cutting the reference per frame by wall-clock arrival.
+- Synthetic echo and a modelled page. The Mac's real numbers come from `tools/echo_check.py` (D181 step 1).

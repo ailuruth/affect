@@ -8,7 +8,7 @@ The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). Th
 
 | D181 step | Survey items | Status | Record |
 |---|---|---|---|
-| 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress:** sub-step 0, the echo measurement through Chrome, with and without browser AEC (`tools/echo_check.py`, page `?aec=0`) | D181 step 1 |
+| 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress:** sub-step 0, the echo measurement through Chrome, with and without browser AEC (`tools/echo_check.py`, page `?aec=0`). A tested reference for the AEC stage is ready: [snippets/live_aec.py](snippets/live_aec.py) | D181 step 1 |
 | 2. The renderer pin | B6 ([adopt-renderer-aec.md](adopt-renderer-aec.md)) | **done:** tarball, module and source-map hashes verified equal to the survey's; open fallback recorded, not installed | D181 step 2 |
 | 3. The learned mouth | B5 ([adopt-audio-face.md](adopt-audio-face.md)) | planned, as a patch for the voice and Ailurini sessions. A tested reference is ready: [snippets/mouth_from_audio.py](snippets/mouth_from_audio.py) | — |
 | 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | planned. A tested reference adapter is ready: [snippets/seamless_to_maai.py](snippets/seamless_to_maai.py), validated with MaAI's own loader | — |
@@ -100,6 +100,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v40 (2026-12-01, 13:54Z):** for D181 step 1, a tested `LiveAEC` reference (snippets/live_aec.py): 29–31 dB under jitter and start errors. The trap found: the reference must stay continuous on the sample clock.
 - **v39 (2026-12-01, 13:50Z):** for D181 step 4, a tested Seamless → MaAI adapter (snippets/seamless_to_maai.py). MaAI's own loader read its output, and the VAD matched MaAI's subset function in 18 of 18 windows.
 - **v38 (2026-12-01, 13:47Z):** for D181 step 3, a tested reference for the learned mouth (snippets/mouth_from_audio.py), shaped like `visemes.track`.
 - **v37 (2026-12-01, 13:44Z):** adoption status table added: the operator adopted the recommendations (D181); step 2 is done, step 1 has started.

@@ -1,5 +1,9 @@
 # Adoption note: the live audio chain. Echo cancellation, then Kyutai words as the barge-in gate, then MaAI
 
+> **Reference implementation (13:54Z):** [snippets/live_aec.py](snippets/live_aec.py), `LiveAEC` for `session.on_audio` and `SpeechOut`.
+> - Tested with a modelled page (checks.md): 29–31 dB of echo removed under arrival jitter up to 20 ms, capture latency 30–60 ms and `t_start` errors of ±50–100 ms.
+> - **The one trap:** keep the reference one continuous signal, advanced on the sample clock per mic frame. Cutting it at each frame's wall-clock arrival time dropped echo removal to 0–14 dB.
+
 > **Update (10:01Z, release watch and container check):** `pipecat-ai/backchannel-detector` (BSD-2-Clause, 734k parameters, 2026-10-28) takes the AEC'd mic plus the bot's state in 40 ms chunks and outputs backchannel vs floor-take.
 > - On the synthetic dialogue after AEC3 (checks.md), it flagged the barge-in about 440 ms after speech began, ahead of Kyutai's first word.
 > - But its false floor-take peaked at 0.72, just over its 0.7 threshold, and it leaned to floor on a "mm-hmm".
