@@ -1,5 +1,7 @@
 # Measurement BC1: what each timing budget ε_T costs (version 2, 2026-12-01)
 
+**WITHDRAWN (2026-12-01, operator decision; problem-internal-state.md):** ε_T was an anti-copy budget, so this measurement is no longer needed. Kept on record.
+
 **Status:** version 2, after the spot-check (log 2026-11-30T18:55:51Z). Ready to hand off, except for operator question Q51 (§6).
 
 **Name.** "M7" is already the build's day-1 live milestone (spec.md; DECISIONS.md "M7's F22 live monitor"), and "E1" is the evaluation's lesion claim and the spec's event set (evaluation.md, spec.md), so this measurement is called **BC1** (budget cost; first called E1, renamed 2026-11-30T21:20:20Z). Its operator question is **Q51** in research/questions.md (first asked here as E1-a).

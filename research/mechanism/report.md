@@ -2,6 +2,51 @@
 
 Newest first.
 
+## Report 14: your decision of 2026-12-01 recorded; what it withdraws; what M6 still does; the new work (2026-12-01T03:33:52Z)
+
+**Recorded as binding** in problem-internal-state.md, with your rewritten Principle 6 in full. The build session should carry it into brief.md; this session writes only under research/mechanism/.
+
+**Withdrawn as copy guards:**
+- K1 (the copy bound), K2 (the ledger), K3 (the shadow), K5 (tempo), K8 (closed loops);
+- the two-sector body;
+- route typing as a guard, the ε budgets, the KL accountant, the copy ceilings and the no-attractor check in the frame and in A′;
+- Q18's "copying is never an attractor".
+
+**Replaced:** K4/K4b. Your affiliative signals may satisfy the bond need and be learned from; no objective, score or target may maximise your expressions, smile count, engagement or time.
+
+**Kept:**
+- innate physical limits;
+- no labels or classifiers below Claude;
+- no hand-coded behaviour;
+- Claude's prompt free of state;
+- the 12 GB live budget;
+- published protocols;
+- L25 (nothing scores a choice by your predicted reaction).
+
+**Also withdrawn:**
+- **BC1, the ε_T cost curve.** Its question no longer exists, and Q51 is moot.
+- **F22, the ledger, the governor and the typed-route guard,** as requirements. That is for the build session to act on.
+
+**What remains of M6** (amendment v3). Everything except the anti-copy definition of the engine's state.
+- The engine's state is now read from the **factual** run (your face and voice moving it as they would live), not the shadow.
+- The learned control model gets the same inputs.
+- M6 now measures **the present engine's** state as a **baseline**, and its arms, controls, margins and statistics become **the harness** for the redesigned state.
+- A result on the present state does not decide the redesign.
+
+**The new work: the internal state itself** (your point 3). Reading round 7 starts now, in the originals:
+- affective neuroscience and allostasis;
+- active inference and interoception;
+- social bonding and affiliation models;
+- embodied simulation;
+- state-space and attention-based sequence models;
+- continual learning.
+
+Then several candidates, each answering your (a)–(e), with derivations for:
+- stability;
+- **bond satiation, the first thing each must prove:** a satiable bond need learned from by living must not turn into maximising your smiles;
+- identifiability from Seamless;
+- what learning by living converges to.
+
 ## Report 13: what each ε_T costs is now a measurement (BC1); M6 is under way; one question for you (Q51) (2026-11-30T21:03:22Z)
 
 **BC1, the cost of each ε_T** (measurements/epsilon-cost.md; handed off as to-test/epsilon-cost.md). This is what you asked for in D168 (d).

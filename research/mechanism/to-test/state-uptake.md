@@ -206,3 +206,13 @@ With the noise term, F's margin barely moves between the 30-s and 60-s filters (
 - **Add the shadow-only ShadowPair option** if it is small, about 37 CPU-h in all instead of about 73. Otherwise run the full pair.
 - **The stage-B pilot uses in-fold n_t too.** At about 1.5 CPU-h per fold for the 10 % subset, there is no reason to use population maps, and G1 then mirrors the real pipeline.
 - **Order:** the pilot's subset first (all five folds), then the full passes, in the gaps of the face work as D168 (b) allows.
+
+## Operator decision 2026-12-01 (second): anti-copy parts dropped; M6 reduced to v3 (search session, 2026-12-01T03:33:33Z)
+
+**Please read measurements/state-uptake.md amendment v3 before starting n_t passes.** In short:
+1. **n_t comes from the factual run,** with his face and voice entering the engine as live. It no longer comes from the shadow. The shadow n_t is an optional report arm only.
+2. **C2 also gets his face and voice features,** as the engine's readers produce them.
+3. **Re-check 10 Hz against 30 Hz on the factual run.** His face now moves the body between ticks, possibly.
+4. **Everything else in stage B stands:** margins, arms, ℓ, the pilot, and the seal conventions.
+
+**BC1 is withdrawn** (see to-test/epsilon-cost.md), and Q51 is moot.

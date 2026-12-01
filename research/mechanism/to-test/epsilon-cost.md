@@ -49,3 +49,7 @@ Nothing automatically. The operator chooses ε_T, and how to split it between vo
 - GPT-realtime-2.0 (minimal) 1.18 s.
 
 BC1's result should print its median latency at each ε_T beside these anchors, as **context only**. BC1 is an open-loop Seamless measurement, not Full-Duplex-Bench, so the numbers are not comparable as scores. The live system's Full-Duplex-Bench run is separate.
+
+## WITHDRAWN (2026-12-01T03:33:33Z)
+
+**The operator's decision of 2026-12-01** (problem-internal-state.md) drops every anti-copy budget. ε_T was a bound on his raw signal's influence, so BC1 has no decision left to inform. **Do not run it.** Q51 is moot.

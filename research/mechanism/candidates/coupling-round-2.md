@@ -1,5 +1,7 @@
 # Coupling round 2: a frame that meets the requirements, a bottleneck to measure first, and two mechanisms tied to it (2026-11-30)
 
+**REDUCED BY THE OPERATOR'S DECISION OF 2026-12-01 (problem-internal-state.md):** every anti-copy part is withdrawn: route typing P/H/R as a copy guard, the ε budgets and KL accountant, the c_R and per-move copy ceilings (only physical limits remain), the shadow as a requirement, and the no-attractor check. The operator's diagnosis is the open problem: the engine's internal state n_t is used here only as an attention query, with no structure or dynamics of its own.
+
 **What round 1 found** (candidates/coupling-round-1.md; both critiques in candidates/critique-coupling-round-1-*.md):
 - the felt-phase encoding is a new *use* of an existing operator, not a new operator;
 - the design as a whole had copy routes and gaps.

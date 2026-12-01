@@ -1,5 +1,7 @@
 # Cascade coupling, round 2: need-conditioned opportunity attention in a competing-risk hazard (A′), and the measurement that decides it (2026-12-01)
 
+**REDUCED BY THE OPERATOR'S DECISION OF 2026-12-01 (problem-internal-state.md):** every anti-copy part is withdrawn: route typing P/H/R as a copy guard, the ε budgets and KL accountant, the c_R and per-move copy ceilings (only physical limits remain), the shadow as a requirement, and the no-attractor check. The operator's diagnosis is the open problem: the engine's internal state n_t is used here only as an attention query, with no structure or dynamics of its own.
+
 **Inputs.** This round answers candidates/critique-cascade-round-1.md (13 fixes) and the build session's measurements (research/build/timing-model.md):
 - MaAI's `en_kyoto` VAP, which never saw Seamless, runs at 10 Hz on the M1 CPU with 9 ms per frame and 0.39 GB;
 - the live stack with Kokoro and a turn model totals about 8.7 GB of the 12 GB cap.

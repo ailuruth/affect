@@ -6,6 +6,14 @@ The brief asks that the core be derived from the constraints, not from a framewo
 
 Binding sources: brief.md (Principles 1–10, Long-term goal); research/questions.md (Q18, Q20, Q22, Q26, Q29 with its 2026-11-28 extension, Q36); research/foundations/conjecture-five-passes.md; the build core research/foundations/design-cayley-ledger.md.
 
+> **Operator decision, 2026-12-01 (second; problem-internal-state.md): annotations.** Preventing copying is no longer a goal, and Principle 6 is rewritten (social bonding is a satiable need; his affiliative signals satisfy it and are learned from; nothing optimises his expressions as an objective).
+> - **Withdrawn:** K1, K2, K3, K5, K8, the two-sector body, L26 and L27.
+> - **Replaced:** K4 and K4b (his signals may be learned from; no objective, score or target may maximise his expressions, smile count, engagement or time); K6 as written.
+> - **Kept:** K7, K9–K16 (K12's "per-expression ceilings" now means innate physical limits only), L25 and L28.
+> - **Q18 reduced:** "copying is never an attractor" is dropped.
+>
+> The text below is kept as the record of the earlier constraint set. Read each item with the status above. The table is in problem-internal-state.md.
+
 ## 1. Signals and typing
 
 | Symbol | What | Notes |

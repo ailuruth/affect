@@ -317,3 +317,32 @@ The primary readout as written ("nats per onset event, summed over V and F") wou
    - the share of people at 0.
 
 **A known limit.** Onsets cluster, so their counting noise is larger than Poisson. The correction is therefore partial, and m stays somewhat inflated, which makes passing harder and the null easier. Stated in the seal.
+
+## Amendment v3: M6 reduced after the operator's decision of 2026-12-01 (2026-12-01T03:33:33Z; problem-internal-state.md)
+
+The operator dropped every anti-copy requirement and rewrote Principle 6: his affiliative signals may satisfy a bond need and be learned from.
+
+**What was anti-copy in M6, and what happens to it:**
+
+| Part | Was | Now |
+|---|---|---|
+| n_t from the **shadow** run (his face held at neutral) | the partner-free learning sector (K3, K4) | **withdrawn as the definition.** n_t is the **factual** run's body readout, with his face and voice entering the engine as they do live. The shadow-run n_t becomes an **optional report arm** (S1-shadow), run only if the full ShadowPair is run anyway |
+| C2's inputs ("the same inputs the engine reads": transcripts, timing, her acts) | matched to the partner-free engine | **extended to match:** C2 also gets his face and voice features as the engine's readers produce them, so it stays a capacity control for the same inputs |
+| Tokens are his speech segments only ("a declared data-type guard") | partly a typing guard | **kept** as a design choice of the attention arms (C1/S2), not a guard. Face-only tokens can be a later variant |
+| f_t in A2 (his features) | baseline content | **unchanged** |
+
+**What remains of M6:** everything else. That is:
+- the two onset processes and the equal-weight readout ℓ;
+- the margins m and m_b and their noise corrections;
+- the arms A0–S2 and the controls C1–C3;
+- the gates, the planting pilot, the person-cluster statistics and the seal.
+
+**Its question narrows to:** does the **current build's** engine state, moved by his words, his face and his voice as it is live, predict within-person variation in a listener's onsets beyond the population turn model, content, his features and her own history (Q3a)? And does a state-formed query select among his contributions better than a constant one (Q3b)?
+
+**What M6 is now for:**
+- **(i)** a measured baseline for the present state, against which the redesigned internal state (the operator's point 3) is later compared on the same harness;
+- **(ii)** the harness itself.
+
+A pass or a null on the present state does not decide the redesign. The redesign's own state takes the n_t slot in a later run under the same seal conventions.
+
+**Cost and 10 Hz.** Part 2 showed that 10 Hz is exact **with his face at neutral**. With his face entering the factual run, the readers' frame rate may matter. Check 10 Hz against 30 Hz on the factual run before choosing.

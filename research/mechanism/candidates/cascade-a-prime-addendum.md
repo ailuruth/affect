@@ -1,5 +1,7 @@
 # A′, build-time addendum: the eight fixes needed before A′ may be built (2026-12-01)
 
+**REDUCED BY THE OPERATOR'S DECISION OF 2026-12-01 (problem-internal-state.md):** every anti-copy part is withdrawn: route typing P/H/R as a copy guard, the ε budgets and KL accountant, the c_R and per-move copy ceilings (only physical limits remain), the shadow as a requirement, and the no-attractor check. The operator's diagnosis is the open problem: the engine's internal state n_t is used here only as an attention query, with no structure or dynamics of its own.
+
 **Purpose.** This prepares candidates/critique-cascade-round-2.md's fixes 1–3 and 5–8, which the critic required before A′ is **built**, not before M6. A′ remains unbuilt unless M6 (to-test/state-uptake.md) passes Q3a and Q3b. This addendum exists so that the build can start as soon as it does. Fix 4 (the T-only shadow) is folded in at §6.
 
 ## 1. Two onset processes, so moves may co-occur (fix 1)
