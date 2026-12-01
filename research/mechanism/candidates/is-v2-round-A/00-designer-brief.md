@@ -21,3 +21,10 @@ YOUR TASK: write ONE full candidate design in your direction. Richness over prov
 9. Evaluation: published benchmarks/protocols as published (Full-Duplex-Bench, VAP evaluation, established continual-learning protocols such as GEM's ACC/BWT/FWT or the stability-gap protocol — see notes), long-horizon tests built from Seamless sessions in sequence, and the M6 harness.
 10. What your design CANNOT express (self-assessment), and what is new about its core mechanism versus prior work (cite notes).
 Length: as long as needed to be complete, but no padding. Final reply (under 300 words): your file path and a summary of the design's core idea, state size, training cost, and its main self-declared limits.
+
+---
+ADDENDUM (2026-12-01T07:58:26Z): the operator's fifth decision (problem-internal-state-v2.md) expands round A to 16 designers:
+- eight lens designers, A1–A8;
+- eight new-primitive designers, P1–P8, each inventing one new differentiable operation from an assigned field (physics, pure mathematics, chemistry, biology outside the brain, ecology/evolution, economics/game theory, language/music, engineering).
+
+The brief above applies to all. New-primitive designers also follow 00-primitive-addendum.md.

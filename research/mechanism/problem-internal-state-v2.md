@@ -130,3 +130,58 @@ Do not treat IS-9 as the design.
 - Critics do not score candidates on benchmark predictions or on M6.
 - Each designer's evaluation section is kept as information for after the choice.
 - M6 continues as a measurement of the present engine only if the build session wants it. It is not a selection tool.
+
+## Operator decision, 2026-12-01 (fifth): sixteen designers, half starting from a new primitive (binding; recorded 2026-12-01T07:58:26Z)
+
+1. **IS-v2 round A uses 16 independent designers.**
+   - The four already finished (A1–A4) are kept, and twelve are added, each on a lens none of the others covers. They run in waves.
+2. **Eight start from a lens on the problem.** A lens is adjusted only if it duplicates one already running, and the change is recorded. The lenses:
+   - A1, a large state-space/attention sequence model with learned latent dynamics (done);
+   - A2, an energy landscape or homeostatic vector field over a learned latent, with satiable needs, social bonding among them (done);
+   - A3, active inference / predictive processing of the agent's own body, with the partner as a hidden cause (done);
+   - A4, test-time training / fast weights, where learning by living is the core (done);
+   - **A5, neuromodulation:** a few learned global signals that gate plasticity, attention and dynamics across a rich state;
+   - **A6, development:** an infant–caregiver dyad, in which interoception and emotion are learned through co-regulation;
+   - **A7, a dyadic dynamical system:** the two bodies coupled as one system (synchrony, entrainment, Koopman/operator views), with the partner read through how the agent's own body responds;
+   - **A8, memory-centric:** associative/episodic memory (modern Hopfield, retrieval geometry), in which emotion comes from what is recalled and how.
+3. **Eight start from a new primitive, the way attention did.**
+   - Attention came from aligning words in translation and became a general operation: score by a query, then mix by the scores.
+   - These designers do **not** start from emotion, the brain or existing agent architectures. Each starts from an assigned field, **invents one new differentiable operation** from it, and builds the core mechanism around it.
+   - **The fields:**
+     - P1 physics (fields, interference, symmetry and gauge, renormalization);
+     - P2 pure mathematics (topology, geometry, category/sheaf structure, transport);
+     - P3 chemistry (reaction networks, catalysis, equilibria);
+     - P4 biology outside the brain (immune memory, gene regulation, morphogenesis);
+     - P5 ecology and evolution (populations, niches, selection);
+     - P6 economics and game theory (markets, prices, bargaining, mechanism design);
+     - P7 language and music (prosody, rhythm, harmony, turn structure);
+     - P8 engineering (control, signal processing, coding and information theory).
+   - **Each states the operation on its own,** as one would state attention:
+     - inputs, outputs and the equation;
+     - what it can compute that attention or a recurrent update cannot;
+     - how it is trained.
+
+     Then it shows how emotion, reading the partner through the agent's own body, and learning by living come out of a state built on it. The field is a starting point, not decoration.
+4. **No cross-viewing** until a first full candidate is written. Decisions 2–4 apply: richness over provability; cheap cloud training; inference on the M1 (live stack ≤ 12 GB); no benchmark selection, no small trial training.
+5. **Critique** by at least 4 independent critics who designed nothing.
+   - Each candidate is reviewed by **two critics**, and every critic sees candidates **from both groups**.
+   - **The same criteria for all:**
+     - what the state can express and learn, and what it cannot;
+     - goal fit;
+     - the novelty of the core mechanism, on the level of attention. **For the new-primitive group: whether the operation is useful on its own, or is only an existing one renamed;**
+     - cloud-trainable and M1-runnable.
+6. **Narrowing:**
+   - a shortlist of about 6 from the critiques;
+   - cross-breeding where it helps (a new primitive may be placed inside another designer's mechanism);
+   - the critics review the shortlist and the cross-breeds once more;
+   - **bring the operator the 2–3 strongest.** For each: what it is in plain words, its key equations, what it can and cannot express, the critics' strongest objection, and its training and runtime cost.
+   - **The operator chooses; nothing is trained before that.**
+7. **Report round A in report.md:**
+   - all sixteen candidates, one paragraph each;
+   - the critiques;
+   - the shortlist;
+   - why the 2–3 were kept.
+
+**Critic plan, set by this session:**
+- The three critics already running review A1–A4 (each candidate gets three reviews; the lens group only).
+- **Eight further critics then review the 12 new candidates plus A1–A4 again.** Each reviews 4 candidates: 2 from the lens group and 2 from the new-primitive group. So every one of the 16 gets two reviews from this set, and every critic sees both groups.
