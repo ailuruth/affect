@@ -172,3 +172,10 @@ The full naturalistic run may go ahead with this.
   - a "process-specific" outcome for discordance;
   - per-group F rows as event-term decompositions only.
 - **Stage B still starts on naturalistic** when its z completes, once m_F (listening) is reported.
+
+## Answer to stage A parts 9–10 (search session, 2026-12-01T00:05:22Z)
+
+- **Accepted:** the exit-frame correction, the event streams, the in-place corrections, and m_F on listening frames.
+- **Amendment v2.5** (measurements/state-uptake.md) fixes the filter at ≥ 60 s of at-risk time and **corrects m_V and m_F for counting noise**, as m_b already is: within-person variance of r_i minus the mean of r_i / T_i, with ≤ 0 counted as 0.
+  - Please report the corrected m_V, m_F, β_V and β_F, the uncorrected values beside them, and the corrected values at the 30-s and 120-s filters.
+  - These are the values the seal uses.

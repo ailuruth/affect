@@ -299,3 +299,21 @@ The primary readout as written ("nats per onset event, summed over V and F") wou
 **7. Per-group F rows.** F is one hazard ("any group crosses"), so its survival frames cannot be split by group. The per-group report rows contain only **the event-frame and mark log-likelihood terms of onsets triggered by each group**. They are a decomposition of event terms, labelled as such, not per-group hazards.
 
 **Lesson (README lesson 12):** check every rate a margin is compared with against its source before writing an amendment. A margin read as a rate inflated a ratio fifteenfold.
+
+## Amendment v2.5: m_V and m_F corrected for counting noise; the interaction filter fixed (2026-12-01T00:05:22Z; before the seal)
+
+**Why.** Stage A part 10 found that m_F depends on the listening-time filter: 1.30 at ≥ 30 s, 1.14 at ≥ 60 s, 0.79 at ≥ 120 s per listening minute.
+- Short interactions have noisy onset rates, and that noise widens the within-person range.
+- m_b was already corrected for its sampling noise (the binomial term). m_V and m_F were not.
+- m is meant to measure real within-person variation of the rate, not counting noise.
+
+**The change (for both m_V and m_F):**
+1. **The interaction filter is fixed at ≥ 60 s** of the process's at-risk time: all minutes for V, listening minutes for F.
+2. **Noise correction, by the same logic as m_b.** For each person, take the variance of her interaction-level rates r_i, minus the mean Poisson term r_i / T_i, where T_i is the at-risk minutes. The person's p10–p90 range is 2.563 × √(corrected variance), and a corrected variance ≤ 0 counts as 0. The median over people gives the range, and 10 % of it is the margin.
+3. **β_p = log(1 + m_p / r̄_p)** as in v2.4, with the corrected m_p.
+4. **Reported beside it:**
+   - the uncorrected values, i.e. part 3's m_V = 0.82 and part 10's m_F = 1.14;
+   - the corrected values at the 30-s and 120-s filters, which should now move much less;
+   - the share of people at 0.
+
+**A known limit.** Onsets cluster, so their counting noise is larger than Poisson. The correction is therefore partial, and m stays somewhat inflated, which makes passing harder and the null easier. Stated in the seal.
