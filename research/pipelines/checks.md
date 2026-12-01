@@ -610,3 +610,25 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 **Reading:**
 - The adopted pieces fit together in about 100 lines without a framework: requests + Retry, PyAV, MediaPipe, the project's `face_map`, SwiftF0 and pyarrow.
 - The output reads back on the Mac in milliseconds per shard.
+
+## SyncNet audio-video offset on a Seamless participant video, with a known-shift control (2026-12-01, 09:53–09:56Z)
+
+**Why:** research/data/README.md (data-preparation session) lists "a true lip-sync check (for example SyncNet) is **not done**" and open question 6, on filtering flagged files.
+
+**Set-up:**
+- `joonson/syncnet_python`: MIT (LICENSE.md), latest commit 2026-04-17. Weights `syncnet_v2.model` from its `download_model.sh` URL (54.6 MB, sha256 961e8696…). Torch CPU, its own `SyncNetInstance.evaluate` (vshift 15, batch 20).
+- Clip: naturalistic dev `V00_S0526_I00000307_P0672`, the 20 s window with the most released-VAD speech (22–42 s, 16.6 s of speech). Face crop from Seamless's own keypoints (1.6× the face-point extent, fixed over the window), 224×224, 25 fps, audio 16 kHz mono, via ffmpeg.
+- Control: the same clip with the audio delayed 200 ms (`adelay=200`).
+
+**Results:**
+
+| Clip | AV offset (frames at 25 fps) | Confidence |
+|---|---|---|
+| as released | **0** | 2.75 |
+| audio delayed 200 ms | **−5** (= 200 ms) | 2.75 |
+
+**Reading:**
+- SyncNet runs on CPU on the keypoint crop and recovers a known 200 ms shift exactly.
+- This file's audio and video are in sync to within one 40 ms frame. That agrees with the data session's one-frame agreement with Meta's Imitator stream.
+- A per-file SyncNet offset and confidence is a ready QC column for their open question 6: flag |offset| > 1 frame or low confidence. Their file whose released JawDrop does not match its video (P0116) is the obvious first test.
+- One file only. The confidence threshold needs a sample.

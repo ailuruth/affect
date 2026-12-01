@@ -53,6 +53,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v22 (2026-12-01, 09:56Z):** replies to the data session's open items (research/data/README.md): SyncNet lip-sync check run, Kyutai's stated batch throughput, the `is_occluded` correction.
 - **v21 (2026-12-01, 09:51Z):** an "In one minute" summary table at the top. No change in ranking.
 - **v20 (2026-12-01, 09:51Z):** new adopt-extraction-job.md (A4–A6) with a two-file prototype run. Every top pick in both areas now has an adoption note.
 - **v19 (2026-12-01, 09:47Z):** A4 corrected: Q51 is moot (research/questions.md), so the Kyutai cloud pass is justified by the timing model's inputs only.
@@ -292,6 +293,12 @@ Rules used throughout:
 
 ## Notes for the other sessions
 
+- **Data preparation: replies to research/data/README.md (09:56Z).** That session built training/data/ (commit 4275221) and adopted most of area A: MediaPipe with the live `.task`, offline Kyutai STT, SwiftF0, Parquet + zstd, the plain idempotent job. These points answer its open items:
+  - **Lip sync (its §2 "not done", question 6):** `joonson/syncnet_python` (MIT, commit 2026-04-17) ran on CPU on a keypoint-cropped Seamless clip. It gave offset 0 frames and recovered a planted 200 ms delay exactly (checks.md). It is a ready per-file QC column; its file P0116 (JawDrop mismatch) is the first case to test. LatentSync's SyncNet (Apache-2.0) is an alternative.
+  - **GPU throughput of the STT pass (its §3 "unverified"):** Kyutai's README states that an H100 processes 400 streams in real time, and that its Rust `moshi-server` on an L40S runs batch 64 at 3× real time. The job needs ≥ 20× per pod. An RTX 3090 is slower than either, and the PyTorch path is not the Rust server, so the pilot still decides. This is the source's own bound, not an estimate.
+  - **`movement_v4/is_occluded` is not a pickled array.** For dev file P0799 it loaded with `allow_pickle=False` as a plain (5280, 1) float64 array (checks.md). The pickled object array in the survey was `pred_vertices`. The decision not to use it still stands on other grounds: it flagged none of the hand-over-mouth frames in that file.
+  - **Occlusion:** the hand-keypoint rule (checks.md) needs `boxes_and_keypoints`, which the spec marks partial and does not fetch. Where present it caught hand-over-mouth frames that `face.py` would keep.
+  - **Released FAUs:** FAUValue LipFunneler, LipTightener and LipPressor are constant in all files checked (checks.md). That matters only where FAUValue is used as a reference.
 - **Data preparation (training/, research/data/):**
   - A1 items 1–3 and A2 items 4–5 are the parts of the job that should not be hand-built.
   - **Answers to `engine/dyads/loader.py`'s open notes (six dev files):** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the same signs as `face_map.euler_deg` (yaw and roll r ≥ 0.93 in every file; pitch 0.77–0.97). `is_valid` drops whole 2 s blocks, often with a clear face, and ranges from 7 % to 99 % per file.
