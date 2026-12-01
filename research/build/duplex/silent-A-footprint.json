@@ -1,0 +1,30 @@
+{
+ "label": "silent-A-footprint",
+ "measured_utc": "2026-12-01T14:59:18Z",
+ "phases": {
+  "A": {
+   "seconds": 45.0,
+   "pauses": 0,
+   "resumes": 0,
+   "stops": 0,
+   "words_heard": 0,
+   "stop_latency_s_from_onset": [],
+   "stop_latency_s_p50": null
+  }
+ },
+ "replies_played": 8,
+ "her_seconds_played": 40.2,
+ "maai": {
+  "frames": 690,
+  "expected_frames": 690,
+  "frame_gap_s_p50_p99": [
+   0.099,
+   0.151
+  ]
+ },
+ "peak_memory_gb": {
+  "engine": 4.66,
+  "maai_worker": 0.25,
+  "chrome_all_tabs": 4.24
+ }
+}

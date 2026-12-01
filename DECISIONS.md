@@ -2037,3 +2037,21 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - **The error:** tools/duplex_check.py summed `ps` RSS, which leaves out the GPU buffers MLX allocates. D111 recorded this same mistake, and the pipelines survey flagged it (README v49). Kyutai runs on MLX, so the engine's 2.01 GB is low, possibly by gigabytes.
 - **The fix:** the tool now samples physical footprint with tools.week0.memory.tree_footprint_kb, the number macOS and Activity Monitor show, children included.
 - **Until it is measured again:** the 4.3-GB total and the "roughly 7 GB" sum are not valid, and are not to be used.
+
+### The live chain's memory, measured as physical footprint; and the Q51 lag numbers so far (2026-12-01T14:59:43Z)
+
+**Memory:** tools/duplex_check.py, silent phase, 45 s, 8 replies; research/build/duplex/silent-A-footprint.json. The gate did nothing (0 pauses, 0 stops, 0 words), and MaAI returned 690 of 690 frames.
+
+| Process | Peak physical footprint | ps RSS (the invalid figure) |
+|---|---|---|
+| the engine's process (Kyutai on MLX, Kokoro, AEC3, the backchannel detector, the page server) | **4.66 GB** | 2.01 GB |
+| the MaAI worker | 0.25 GB | 0.32 GB |
+| Chrome, every process of it, the operator's other tabs included | 4.24 GB | 2.01 GB |
+
+- **Reading:** the engine's process is 4.66 GB. Chrome's tree here includes everything open in the operator's browser; the page alone measured 2.22 GB earlier (face check).
+- **Estimate, not measured together:** the engine, MaAI and the page come to about 7.1 GB. Before the claim of headroom under the 12-GB cap is made, the whole live stack (adding the Claude pool and the utterance recogniser) is to be measured together as physical footprint.
+
+**Q51** (operator: low priority, numbers only; BC1 itself is dropped, so the numbers are kept for the record only):
+- **The sample:** Kyutai STT's per-word lag on Seamless naturalistic train audio, so far 8 files (0.44 h), 1,537 matched words (match share 0.90).
+- **The lag,** from the word's end in Seamless's alignment to the end of the 80-ms frame that holds its last piece: p10 0.56, p50 0.65, p90 0.83, p99 3.23 s; mean 0.71 s.
+- **Where it lives:** research/data/kyutai_lag/ (not in git). It resumes in idle gaps.
