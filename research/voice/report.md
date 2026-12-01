@@ -6,6 +6,8 @@ Report of 2026-12-01. Apple M1 Pro, 16 GB, macOS 27.2. All numbers were measured
 
 ## Recommendation
 
+**Chosen by the operator on 2026-12-01: Ming-3.0 with the af_bella clone** (research/voice/decisions.md V1). The live path is in "The live path" below. The recommendation that follows is what was given before the choice.
+
 **Listen first to Ming-3.0-tts-0.5B and Vui Nano.** They are the only candidates whose documentation covers all four non-verbal sounds: laughter, sigh, breath and hesitation.
 
 - **Ming-3.0 is the one that fits the 12 GB cap today.**
@@ -31,15 +33,17 @@ Speed is reported as information only, and the 12 GB cap applies to the final ch
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Vui Nano 1.1 (int8, `vui-tts` MLX) | 4 | conditions on the dialogue's own audio | **4.39** | 1.5 % | 1.62 s | 0.94 / 1.27 | 13.1 GB | 14.9 GB (cache capped) | no | Apache-2.0 | TTS Arena V2 #41 (1386, preliminary) |
 | 2 | Ming-3.0-tts-0.5B (8-bit, mlx-audio, with the CAM++ fix) | 4 | emotion (7), speed / pitch / volume (3 levels each), instruction | 4.11 | 0.0 % | 1.53 s | 0.63 / 0.66 | 4.8 GB | **10.7 GB** (cache capped) | **yes** | MIT | AA #27 (1179), 4th open; HF Open TTS #3 |
-| 3 | Dia 1.6B (fp16, mlx-audio) | 3 (no hesitation) | none | 3.72 | 43.6 % | 14.4 s | 6.45 / 10.4 | 12.8 GB | not measured | – | Apache-2.0 | none |
-| 4 | Breeze TTS 2 (4-bit, mlx-audio) | 2 (laugh, sigh) | instruction ("voice direction") | 4.35 | 0.0 % | 2.06 s | 1.35 / 1.47 | 6.7 GB | 12.4 GB (cache capped) | no (+0.4 GB) | research and non-commercial | AA #15 (1231), 3rd open |
-| 5 | Higgs TTS 3 (q6, mlx-audio) | 2 (laugh, sigh) | 21 emotion tokens, speed / pitch / expressive levels, styles | 4.32 | 0.0 % | 4.19 s | 1.39 / 2.05 | 12.3 GB | 13.0 GB (cache capped) | no | research and non-commercial | AA #81 (1034); HF Open TTS #8 (cloning) |
-| 6 | OmniVoice (bf16, mlx-audio) | 2 (laugh, sigh) | voice-design attributes | 4.26 | 4.5 % | 7.16 s | 1.89 / 3.22 | 11.3 GB | not measured | – | CC-BY-NC | HF Open TTS #4 (cloning) |
-| 7 | Chatterbox Turbo 350M (8-bit, mlx-audio) | 1 (laugh) | none | 3.59 | 0.6 % | 0.39 s | 0.84 / 1.17 | 3.6 GB | not measured | – | MIT; retired Aug 2026 | not listed separately |
-| 8 | ZONOS3-Mini (Zyphra MLX server) | 0 | **continuous** steering doses (valence, arousal and more), per character span | 4.35 | 8.2 % | **0.36 s** | **0.27** / 0.30 | 4.1 GB | 11.9 GB | yes | Apache-2.0 | HF Open TTS #23 / #12; streaming #1 |
-| 9 | Qwen3-TTS 1.7B VoiceDesign (6-bit, mlx-audio) | 0 | instruction | 4.28 | 0.0 % | 0.36 s | 0.56 / 0.57 | 4.0 GB | not measured | – | Apache-2.0 | HF Open TTS #13 (CustomVoice) |
-| 10 | Kokoro-82M af_bella (live, CPU) | 0 | `speed`; the engine re-renders pitch, loudness and rate through WORLD | 4.26 | 0.8 % | 0.46 s | 0.15 / 0.18 | 1.8 GB | 9.6 GB | yes | Apache-2.0 | AA #69 (1061); HF Open TTS #1 |
-| 11 | Chatterbox 500M (fp16, mlx-audio) | 0 | continuous `exaggeration`, `cfg_weight` | 4.04 | 5.1 % | 3.96 s | 1.32 / 1.62 | 6.4 GB | not measured | – | MIT; retired Aug 2026 | AA #87 (1023) |
+| 3 | Maya1 (4-bit, mlx-audio llama port, prompt corrected) | 3 (no hesitation) | voice designed from a description; 20 tags | 3.88 | 99.2 % | 1.17 s | 1.36 / 4.21 | 4.0 GB | not measured | – | Apache-2.0 | AA #74 (1050) |
+| 4 | Dia 1.6B (fp16, mlx-audio) | 3 (no hesitation) | none | 3.72 | 43.6 % | 14.4 s | 6.45 / 10.4 | 12.8 GB | not measured | – | Apache-2.0 | none |
+| 5 | Breeze TTS 2 (4-bit, mlx-audio) | 2 (laugh, sigh) | instruction ("voice direction") | 4.35 | 0.0 % | 2.06 s | 1.35 / 1.47 | 6.7 GB | 12.4 GB (cache capped) | no (+0.4 GB) | research and non-commercial | AA #15 (1231), 3rd open |
+| 6 | Higgs TTS 3 (q6, mlx-audio) | 2 (laugh, sigh) | 21 emotion tokens, speed / pitch / expressive levels, styles | 4.32 | 0.0 % | 4.19 s | 1.39 / 2.05 | 12.3 GB | 13.0 GB (cache capped) | no | research and non-commercial | AA #81 (1034); HF Open TTS #8 (cloning) |
+| 7 | OmniVoice (bf16, mlx-audio) | 2 (laugh, sigh) | voice-design attributes | 4.26 | 4.5 % | 7.16 s | 1.89 / 3.22 | 11.3 GB | not measured | – | CC-BY-NC | HF Open TTS #4 (cloning) |
+| 8 | Orpheus 3B 0.1 ft (4-bit, mlx-audio, preset voice tara) | 2 (laugh, sigh) | 8 preset voices | 4.03 | 1.2 % | 1.00 s | 1.22 / 1.24 | 3.1 GB | not measured | – | Apache-2.0 | none |
+| 9 | Chatterbox Turbo 350M (8-bit, mlx-audio) | 1 (laugh) | none | 3.59 | 0.6 % | 0.39 s | 0.84 / 1.17 | 3.6 GB | not measured | – | MIT; retired Aug 2026 | not listed separately |
+| 10 | ZONOS3-Mini (Zyphra MLX server) | 0 | **continuous** steering doses (valence, arousal and more), per character span | 4.35 | 8.2 % | **0.36 s** | **0.27** / 0.30 | 4.1 GB | 11.9 GB | yes | Apache-2.0 | HF Open TTS #23 / #12; streaming #1 |
+| 11 | Qwen3-TTS 1.7B VoiceDesign (6-bit, mlx-audio) | 0 | instruction | 4.28 | 0.0 % | 0.36 s | 0.56 / 0.57 | 4.0 GB | not measured | – | Apache-2.0 | HF Open TTS #13 (CustomVoice) |
+| 12 | Kokoro-82M af_bella (live, CPU) | 0 | `speed`; the engine re-renders pitch, loudness and rate through WORLD | 4.26 | 0.8 % | 0.46 s | 0.15 / 0.18 | 1.8 GB | 9.6 GB | yes | Apache-2.0 | AA #69 (1061); HF Open TTS #1 |
+| 13 | Chatterbox 500M (fp16, mlx-audio) | 0 | continuous `exaggeration`, `cfg_weight` | 4.04 | 5.1 % | 3.96 s | 1.32 / 1.62 | 6.4 GB | not measured | – | MIT; retired Aug 2026 | AA #87 (1023) |
 
 **Reading the columns:**
 - **UTMOS** is the UTMOS22 strong predictor's mean on the 20 Harvard sentences.
@@ -50,6 +54,31 @@ Speed is reported as information only, and the 12 GB cap applies to the final ch
 - **Whole stack** is measured with the live stack running (see "Memory").
 - Leaderboard sources and dates are in [survey.md](survey.md).
 - Ming's reference implementation reaches the same quality (UTMOS 4.15, WER 0 %) at RTF 4.7 on MPS.
+
+## Challengers measured after the choice (operator, 2026-12-01)
+
+**Maya1** (3 of 4 sounds documented).
+- **As released through mlx-audio's llama port it babbles:** Harvard WER 733 %, UTMOS 1.37.
+- **The port is written for Orpheus.** It used Orpheus's tokenizer, put "tara: " before every prompt, and left out the two tokens that Maya1's own build_prompt appends.
+- **Corrected** (research/voice/harness/adapters/maya1.py), plain lines speak, but:
+  - 5 of the 20 Harvard lines read the voice description aloud;
+  - both tagged lines turned to nonsense;
+  - WER is 99.2 %.
+- **A faithful run would need Maya1's own code in bf16.** Its weights alone are 6.6 GB, which would take the live stack past 12 GB.
+- **Not viable here.**
+
+**Orpheus 3B** (2 of 4: `<laugh>`, `<sigh>`; also `<chuckle>`, `<gasp>`, `<yawn>`, `<groan>`).
+- Clean and stable: UTMOS 4.03, WER 1.2 %. Its laughing and sighing lines render with the laugh and sigh.
+- It speaks in its preset voice "tara", not the af_bella clone; its port warns that cloning is unreliable.
+- RTF 1.22 at 4-bit, peak 3.1 GB alone.
+- It ranks below the other two-sound candidates on quality.
+
+**CosyVoice 2 not measured: no room on disk.**
+- It needs about 4.1 GB of weights and about 1.5 GB for its own PyTorch environment (no maintained Apple port; `mlx-audio-plus` lists none).
+- During this work free disk stayed between 24 and 30 GiB, with other sessions writing. The room above the 26 GiB floor was under 2 GiB when its turn came.
+- It needs about 6 GB freed elsewhere first.
+
+**None of the three changes the choice.** None documents all four sounds, and Ming-3.0 still ranks first among those that fit.
 
 ## How each top candidate could reach real time
 
@@ -171,7 +200,7 @@ The first Ming samples were 0.3 s long whenever a tag or caption was present. Th
 | Resemble Dramabox | needs a 12B text encoder, over 20 GB | survey, "Other 2026 models" |
 | ZONOS2, MOSS-TTS 8B | 15–17 GB | survey |
 | OpenAudio S1-mini | gated: the operator would have to accept its terms on Hugging Face | [survey](survey.md#fish-audio-s2-pro-openaudio-s1--s1-mini-fish-audio-drama-3) |
-| **Maya1, Orpheus 3B, CosyVoice 2 / 3** | **small enough and tag-rich (laugh, sigh, breath), but not run yet:** Maya1's "4-bit" repo carries two weight sets (6.6 GB and 1.9 GB), Orpheus has preset voices only and is unmaintained, CosyVoice has no maintained Apple port. **These are the next to measure.** | [survey](survey.md) |
+| CosyVoice 2 / Fun-CosyVoice3 | no room on disk when its turn came (see "Challengers"); no maintained Apple port | [survey](survey.md) |
 | VibeVoice, Kyutai TTS / Pocket TTS, Phonon, Voxtral TTS, Zonos v0.1, IndexTTS2 | no non-verbal tags documented (IndexTTS2 also slower than real time on an M3 Max, and its licence forbids improving other models) | survey |
 | Chatterbox 500M 8-bit, Qwen3 other variants | covered by the measured build of the same model | – |
 

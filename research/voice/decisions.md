@@ -18,6 +18,18 @@ The voice session's decisions, numbered V1 and up. Each can be reversed; the "To
 - **Tags as Claude writes them,** passed through unchanged.
 - **One rule:** a sigh or breath tag never opens a line. It moves after the first word, because the model stops after 0.3 s otherwise. Measured in the port and in the reference implementation.
 
+**As built** (engine/voice/README.md):
+- **The opening rule was adjusted on measurement.** A tag after one short word still stalled in 7 of 9 runs. So the tag goes:
+  - after the first word only when it ends in punctuation;
+  - otherwise after the second word;
+  - and a short tagged opening joins the next sentence.
+- **The worker guards against the rest:**
+  - a stalled tagged line is retried with new seeds, then rendered without tags;
+  - each line's length is capped, after one laughter line ran 23.9 s.
+- **Measured** (research/voice/report.md, "The live path"):
+  - first audio: median 1.42 s;
+  - whole live stack with the face page: 11.46 GB peak.
+
 **To change:** a new operator decision. The face window then goes back to engine/output/tts.py (Kokoro).
 
 ## V2. The measurement harness lives in research/voice/harness/; no lint allowlist (operator, 2026-12-01)

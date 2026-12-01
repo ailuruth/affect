@@ -15,7 +15,7 @@ SAMPLES = ROOT / "research" / "voice" / "samples"
 OUT = Path.home() / "affect-models" / "voice" / "out"
 ORDER = [("vui", "Vui Nano 1.1"), ("ming3", "Ming-3.0-tts-0.5B (MLX port, 8-bit)"),
          ("ming3_ref", "Ming-3.0-tts-0.5B (reference code, bf16)"), ("breeze", "Breeze TTS 2 (4-bit)"),
-         ("higgs3", "Higgs TTS 3 (q6)"), ("omnivoice", "OmniVoice (bf16)"), ("dia", "Dia 1.6B (fp16)"),
+         ("higgs3", "Higgs TTS 3 (q6)"), ("omnivoice", "OmniVoice (bf16)"), ("orpheus", "Orpheus 3B (4-bit, preset voice tara)"), ("maya1", "Maya1 (4-bit, prompt corrected)"), ("dia", "Dia 1.6B (fp16)"),
          ("chatterbox_turbo", "Chatterbox Turbo (8-bit)"), ("zonos3", "ZONOS3-Mini"),
          ("qwen3_design", "Qwen3-TTS 1.7B VoiceDesign (6-bit)"), ("kokoro", "Kokoro af_bella (live)"),
          ("chatterbox", "Chatterbox 500M (fp16)")]
