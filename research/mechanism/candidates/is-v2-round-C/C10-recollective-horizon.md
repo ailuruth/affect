@@ -528,7 +528,7 @@ s_t = Σ_{q∈{face, voice, laugh, gaze}} ω_q ⟨ẽ^his_{t,q}, u_q⟩₊,
 1. **The pull is exactly zero at satiation** [derived; under the strict gate]. Suppose δ_n(q, t, 0) = 0 at every candidate location for every n. Then:
    - G = 0, so τ_c = 0 for all c;
    - G_need = 1;
-   - the motive settle starts at ξ^b_t and descends the same energy as the belief settle, of which ξ^b_t is already the M-step output. So the motive settle starts at, and stays within one MM step of, the belief point. **To make the identity exact, the motive settle is skipped when every gate is 0, and ξ^m := ξ^b.** Then w_t = 0;
+   - the motive energy then equals the belief energy. Further MM steps from ξ^b_t could still move it slightly, because the belief settle stops after M steps, not at an exact fixed point. **So the motive settle is defined as skipped when every gate is 0, with ξ^m := ξ^b.** Then w_t = 0 exactly;
    - draft selection reads ξ^m (§7.4), and the satiety display's gain is ∝ −ΔD_b. **So every need path to behaviour is zero.**
    - Sated, she still *sees* his warmth: it is in the belief.
 2. **The value ceiling.** τ_c ≤ Σ_n η_n G Σ_b w_b D(δ̂_n(·, b)) ≤ Σ_n η_n/2.
