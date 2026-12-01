@@ -5,6 +5,7 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 - [training-data.md](training-data.md): training-data pipelines for dyadic face-to-face interaction (area A). Covers Seamless tooling, dyadic generation pipelines, full-duplex training, audio and face extraction at scale, and sharded storage and jobs.
 - [live-stack.md](live-stack.md): real-time conversational avatar pipelines that run locally (area B). Covers open stacks, echo cancellation and barge-in, streaming TTS, audio → face, browser Gaussian renderers, and Apple Silicon runtimes.
 - [checks.md](checks.md): tools actually run in this session's container, with results.
+- [adopt-maai-timing.md](adopt-maai-timing.md): adoption note, MaAI `train/` for the timing model on Seamless.
 
 Rules used throughout:
 - Facts come from primary sources (README, LICENSE, paper, model card, PyPI/npm, the repository's latest commit). Anything unconfirmed is marked **(unverified)**.
@@ -13,6 +14,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v5 (2026-12-01, 09:03Z):** A2 deepened. New adoption note adopt-maai-timing.md; MaAI's trainer runs end to end on CPU in the container, after six fixes listed under A2. No change in ranking.
 - **v4 (2026-12-01, 08:56Z):**
   - **A3 rewritten.** The engine already fetches Seamless per feature (v1). The open question is `movement_v4`, which re-extracts every feature (checks.md), not an added mask.
   - Ailurini's `design/avatar.md` is not readable from this session (no Ailurini repository is attached), so the live-stack notes rely on `integration/ailurini/` only.
@@ -51,6 +53,26 @@ Rules used throughout:
      - training/ gains a timing job.
      - Start from the MIT `*_kyoto` weights. `vap_en` is CC BY-NC-ND and was partly trained on Seamless, so it is neither shareable when fine-tuned nor clean against Seamless test data.
    - **Not released, so it is project work:** the Mimi-encoder branch, and the backchannel and nod heads. MaAI's inference-side model files serve as the architecture reference.
+   - **Adoption note: [adopt-maai-timing.md](adopt-maai-timing.md).** It holds the field-by-field Seamless → MaAI CSV spec, the steps, the risks and an effort estimate.
+   - **Checked in the container:** the full pipeline ran on CPU (train → evaluate → export → stream in `maai` 0.2.28 with `local_model=`). The MIT `vap_en_kyoto` weights load into the trainer with 0 missing keys.
+   - **Fixes the trainer needs:**
+     - `pandas` is missing from its requirements.
+     - `evaluation.py` ignores the frame rate, so it fails at 10 Hz (a one-line fix).
+     - A val or test split smaller than one batch aborts the run.
+     - Checkpoints must be exported to a plain state dict, because torch ≥ 2.6 refuses the Lightning file.
+     - It has no option to start from existing weights.
+     - Trainer and runtime need separate environments (torch 2.3 vs ≥ 2.6).
+   - **Seamless facts that shape the adapter:**
+     - The two participants of an interaction pair on `V…_S…_I…`.
+     - 20,533 file ids end in a letter (e.g. `P0844A`) and are dropped by the dataset's own regex.
+     - The WAV headers read were float32 mono 48 kHz, not the 16-bit the README says.
+   - **Licences and leakage:**
+     - Per MaAI's README, `vap_mc` en did not use Seamless, but `vap_en`, the 1-channel `en` models and `vad_en` did. This corrects timing-model.md's finding 3.
+     - Every non-`kyoto` VAP/VAD/bc_det weight except `bc_det_en` now carries an NC tag on HF.
+   - **Effort (the agent's estimate, unverified):**
+     - About 4–5 working days for the 2-channel CPC track.
+     - About 3–8 GPU-hours per 200 dyad-hours.
+     - About 1.4 GB of download per dyad-hour.
 3. **Choose between Seamless `movement/` (v1) and `movement_v4/`, and never mix them.** *Decision for the data-preparation session.*
    - **What the project already does:** `engine/dyads/loader.py` fetches per feature from `movement/` (v1). A1's "fetch per feature" advice is already in the repository.
    - **What is new (container check, one file):** `movement_v4/` re-extracts every movement feature. FAUValue, `is_valid`, `alignment_head_rotation`, `gaze_encodings` and `head_encodings` all differ from v1, and valid frames drop from 34 % to 25 %. v4 adds `is_occluded`. Its rollout is gradual (dataset README).
@@ -149,6 +171,5 @@ Rules used throughout:
 
 - Install and run, in the container:
   - WebRTC AEC3 (`pywebrtc-audio` / `livekit`) on the same synthetic echo files as the MaAI check;
-- Read MaAI `train/` end to end and write the Seamless → MaAI CSV adapter's exact spec.
 - Confirm Chrome's `echoCancellation: "all"` shipping status, and the LAM_WebRender API for head pose and gaze.
 - Re-check newer releases in both areas.
