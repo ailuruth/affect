@@ -662,7 +662,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - For this project its brows, blinks, gaze, smiles and head motion must **not** reach the face. They are speech-driven statistics, which the brief's critique of data-driven avatars (and Principle 2) rules out for expression. Only its mouth and jaw channels are admissible, as for wav2arkit.
 - Both learned models leave `mouthClose` near 0 and close through the jaw. Whether the LAM head's lips meet is a rendering question, untested.
 
-## pipecat-ai/backchannel-detector on the synthetic dialogue, with and without AEC3 (2026-12-01, 10:00–10:00Z)
+## pipecat-ai/backchannel-detector on the synthetic dialogue, with and without AEC3 (2026-12-01, 09:59–10:00Z)
 
 **Set-up:**
 - `pipecat-ai/backchannel-detector`: `backchannel-fp32.onnx`, BSD-2-Clause, uploaded 2026-10-28. ONNX Runtime on CPU, streamed in 40 ms chunks with its state tensors fed back, as its card specifies.
