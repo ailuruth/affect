@@ -16,6 +16,9 @@
 | P2 | C4, C5 | ledgered transport: inequality-marginal transport with ledgers refilled by sources; conservation and exact zero |
 | P3 | C6, C7 | catalysed reaction step: context changes rate and route, never the settled point; softmax and Sinkhorn as equilibria |
 | P7 | C10, C11 | cadence: consonance of harmonic spectra, tension toward tonics; needs as tonics that drift and are retuned only while heard |
+| F2 | C12 | (fresh-eyes) the core holds one joint state of the pair; her state is its partial trace; his signals update only his side and move her only as far as the two are correlated; closeness = mutual information |
+| F4 | C13 | (fresh-eyes) a population of half-started acts with charge and brake competing for the same channels; what she holds back is state; bond fed by being answered |
+| (C14–C16 picks) | | to be added |
 
 **No fatal objections** in round A, so nothing is dropped. Every candidate not on the shortlist remains available to the operator and as a graft donor.
 
@@ -37,6 +40,8 @@ These come from the critics' own cross-breed sections, gathered here. They are n
   - P4's consumable event pool → A3, A5, P3 (C6, C7).
 - **Dyadic dynamics:** A7 × P7, coupling operator plus cadence (C11: "would cross-breed well").
 - **Mixed states:** P5's coexistence → A2's mutually exclusive basins (C9).
+- **From the fresh-eyes critiques (C12, C13):** F1 and F8 independently reinvent P3 and P5 (graft sources: F1's energy-funded attention budget that tires → F8, P5; F8's speciation → F1, P3); F3's two-sided logarithmic time axis (anticipation and disappointment over hours to days) → any core; F2's partial-trace reading (his signals move her only as far as the pair is correlated) → A7, A6; F4's held, braked acts → any motor readout.
+- **A K9 repair every fresh design needs:** Claude gets only the transcript, the clock and ≤ 3 verbatim snippets, and the core picks among K Claude drafts.
 
 ## 3. Round B designs (proposed; fixed when finalised)
 
