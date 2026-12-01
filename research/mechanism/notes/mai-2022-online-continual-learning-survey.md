@@ -1,6 +1,6 @@
 # Mai, Li, Jeong, Quispe, Kim & Sanner 2022: "Online Continual Learning in Image Classification: An Empirical Survey" (read in the original, 2026-12-01)
 
-Citation: Z. Mai, R. Li, J. Jeong, D. Quispe, H. Kim, S. Sanner. "Online Continual Learning in Image Classification: An Empirical Survey." *Neurocomputing* 469:28–51 (2022). arXiv:2101.10423v4 (4 Oct 2021). https://arxiv.org/abs/2101.10423. Code: github.com/RaptorMai/online-continual-learning.
+Citation: Z. Mai, R. Li, J. Jeong, D. Quispe, H. Kim, S. Sanner. "Online Continual Learning in Image Classification: An Empirical Survey." *Neurocomputing* (2022). The arXiv PDF says "Preprint submitted to Neurocomputing". I took the volume and pages from memory and have not verified them: 469:28–51. arXiv:2101.10423v4 (4 Oct 2021). https://arxiv.org/abs/2101.10423. Code: github.com/RaptorMai/online-continual-learning.
 
 What I read: the arXiv v4 PDF, text-extracted. I read the abstract, §1, §3 (problem definition, scenarios, metrics Eqs. 1–6), §6 intro (recency bias), §7 (online hyperparameter tuning, Algorithm 2), §8 setup paragraphs, the §9–10 conclusions and the App. B paragraph on D_CV. Skimmed: §4–5 method descriptions. Not read: the per-method result tables in detail.
 
