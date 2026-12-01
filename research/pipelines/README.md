@@ -11,7 +11,7 @@ The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). Th
 | 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress:** sub-step 0, the echo measurement through Chrome, with and without browser AEC (`tools/echo_check.py`, page `?aec=0`) | D181 step 1 |
 | 2. The renderer pin | B6 ([adopt-renderer-aec.md](adopt-renderer-aec.md)) | **done:** tarball, module and source-map hashes verified equal to the survey's; open fallback recorded, not installed | D181 step 2 |
 | 3. The learned mouth | B5 ([adopt-audio-face.md](adopt-audio-face.md)) | planned, as a patch for the voice and Ailurini sessions. A tested reference is ready: [snippets/mouth_from_audio.py](snippets/mouth_from_audio.py) | — |
-| 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | planned | — |
+| 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | planned. A tested reference adapter is ready: [snippets/seamless_to_maai.py](snippets/seamless_to_maai.py), validated with MaAI's own loader | — |
 
 ## In one minute (as of 09:51Z)
 
@@ -100,6 +100,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v39 (2026-12-01, 13:50Z):** for D181 step 4, a tested Seamless → MaAI adapter (snippets/seamless_to_maai.py). MaAI's own loader read its output, and the VAD matched MaAI's subset function in 18 of 18 windows.
 - **v38 (2026-12-01, 13:47Z):** for D181 step 3, a tested reference for the learned mouth (snippets/mouth_from_audio.py), shaped like `visemes.track`.
 - **v37 (2026-12-01, 13:44Z):** adoption status table added: the operator adopted the recommendations (D181); step 2 is done, step 1 has started.
 - **v36 (2026-12-01, 13:21Z):** the live Ming path's proportional word layout measured against Kokoro's own timings: mean 104 ms off, 25 % within a frame. The mouth for Ming lines should come from the audio (B5).

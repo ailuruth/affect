@@ -804,3 +804,29 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - `scipy` is already in pyproject.toml (1.18.1 in uv.lock).
 - `onnxruntime` is not yet in pyproject.toml.
 - It runs in the engine's environment, not Ming's MLX one: no MLX, no torch.
+
+## A tested reference for D181 step 4: research/pipelines/snippets/seamless_to_maai.py, validated with MaAI's own loader (2026-12-01, 13:48Z–13:50Z)
+
+**What:** the Seamless → MaAI `train/` adapter, implemented to the field-by-field spec in adopt-maai-timing.md section 4.
+- Pairs files by `V…_S…_I…` (full participant string).
+- Channel order is the sorted file ids.
+- Fetches the 48 kHz WAVs and VAD with timeouts.
+- Parses, merges and clips the VAD.
+- Drops pairs shorter than 22 s or with < 10 s of speech per speaker.
+- Writes one 16 kHz stereo PCM16 WAV per interaction, and CSV rows of 20 s windows whose 22 s VAD lists stay inside the audio.
+
+**Test:**
+- Two naturalistic dev pairs: `V00_S0080_I00000135` and `V00_S0080_I00000140`, four files, fetched from the public mirror.
+- MaAI cloned at 22d585a (2026-11-28).
+- Its `train/dataset.VapDataset(csv, horizon=2, sample_rate=16000, frame_hz=50)` read every row, in a Python 3.11 venv with torch 2.3.0 / torchaudio 2.3.0 CPU.
+- MaAI's `utils.get_vad_list_subset` and `vad_list_to_onehot` were applied to the session-level lists for comparison.
+
+**Results:**
+- 2 pairs kept, 0 dropped, **18 windows**.
+- `VapDataset` returned waveform (2, 320000) and VAD (1100, 2) for every window. Mean VAD activity per channel is 0.41 / 0.37.
+- **VAD one-hot identical to MaAI's own subset function in 18 of 18 windows** (22 s × 50 Hz × 2, zero differing frames).
+- **Environment trap, confirmed:** with torch 2.15 / torchaudio 2.11, MaAI's `audio.get_audio_info` fails (`torchaudio` has no attribute `info`). The trainer needs its torch 2.3-era environment, as adopt-maai-timing.md says. The script also needs `scipy` (resampling) and `soundfile`.
+
+**Reading:**
+- The adapter's output is what MaAI's trainer reads, exactly.
+- It is a copy-ready reference for the `training/` job of D181 step 4, alongside the trainer fixes listed in adopt-maai-timing.md.

@@ -1,5 +1,7 @@
 # Adoption note: MaAI train/ for the timing model
 
+> **Reference implementation (13:50Z):** [snippets/seamless_to_maai.py](snippets/seamless_to_maai.py) implements section 4. On two real Seamless pairs, MaAI's own `VapDataset` read all 18 windows, and the VAD equalled MaAI's `get_vad_list_subset` frame for frame (checks.md). It needs the torch 2.3-era environment: torchaudio 2.11 lacks `info`.
+
 > **Update (10:25Z, release watch and container check):** non-NC dyadic audio now exists for this trainer:
 > - **Open Yap 1K:** 1,000 h, dual-channel 48 kHz, friends and family. The full corpus is under a DUA that allows training and commercial models; the 8.9 h sample is CC BY 4.0.
 > - **otoSpeech-full-duplex-280h:** CC BY 4.0.
