@@ -143,3 +143,474 @@ CH3's half-turn figures (in step 1.02/1.01/1.03; following 1.29/1.07) agree on i
 4. **Shared findings, rounds C–H:** C: trusted presence lowers costs (§4.7); set-point switch (§4.8); warmth from his rest scaled by his range, rest refreshed (§4.5); per-person bond (§4.4); juvenile start (§5.6). D: five-part region protocol (§2.3); §7(f) a real switch (§10.2). E: scale-corrected reads and pre-aged starts (§5.5, §7.1); absolute units (§9.4); always three snippets (§6.4); hurt only answering her bid on negative evidence (§4.6); load sharing by quality and mutual (§4.7); shared answer set (§4.5). F: still face as negative evidence (§4.6); hurt not scaled by surprise (§4.6); no hand-set styles (§4.8); exact zero literal (§4.3); shared MediaPipe reader (§7.1); central properties before the main run (§9.4). G: exactly three, never "up to" (§6.4); no hand-written draft penalties or floors (none exist; §6.4); echo exclusion from the first day (§4.5, U8); exact zero including terms that carry the bond state in context (§4.3: the snippets are chosen by a need-free key; the need-indexed slice is never quoted to Claude). H: the R-H table.
 5. **Go further in the core, go/no-go checks with rules written now, before the main training:** §0, §9.4, §10.1.
 
+---
+
+## §0 The operation, deeper
+
+Stated first on its own, before any affect.
+
+### 0.1 Definition
+
+n points z₁(t), …, z_n(t) ∈ ℂ move without colliding. X_ij = log(z_i − z_j), unwrapped continuously, i < j. With masses μ ∈ ℝⁿ₊ and Ω_ij = (μ_j e_i − μ_i e_j)(e_i − e_j)ᵀ (the Gassner/Lauricella representation of the Drinfeld–Kohno algebra t_n [mem: Kohno]), the connection Σ Ω_ij dX_ij is flat, so its holonomy G depends only on the braid of the path. **H-SCH** (holonomy state-carrying head) carries a value fibre S ∈ ℂ^{n×d_v} by G, with a leak and gated writes. Ω_ij² = (μ_i + μ_j)Ω_ij, so every pair factor exp(aΩ_ij) = I + [(e^{(μ_i+μ_j)a} − 1)/(μ_i + μ_j)]Ω_ij is exact and rank one. G fixes the constant vector 1 (common content) and conserves μᵀ (μ-weighted totals); the content differences live on V₀ = {x : μᵀx = 0}, which G maps to itself.
+
+### 0.2 The transport's own norm (new; CH3's next deeper step)
+
+**Statement.** For Σμ < 1 there is a Hermitian form H_μ(p) on ℂⁿ, depending only on the configuration p, with G(p→q)* H_μ(q) G(p→q) = H_μ(p) for every path, and definite on V₀. So:
+- every braid word, however long or repeated, is an **isometry** of content differences in this form;
+- in any fixed norm the gain is bounded by its distortion: ‖G x‖ ≤ √(λ_max H_μ(p)/λ_min H_μ(q)) ‖x‖; for closed braiding at p, **gain ≤ √cond H_μ(p)**;
+- at Σμ = 1 the form degenerates (linear growth: the parabolic case); above 1 it is indefinite (exponential growth).
+
+This is the Deligne–Mostow form of the Lauricella monodromy [mem]; I did not derive it in closed form. **I computed it and checked every claim above numerically** [ran, c1b, c1c, c1d, c1j]:
+- **How:** at the line configuration p_* = (0, 1, …, n − 1), take the holonomies of the adjacent full twists σ_k², of A_{k,k+2} = σ_{k+1}σ_k²σ_{k+1}⁻¹ and of the full twist Δ², and solve M*HM = H as a linear system in the n² real entries of H. The solution is unique (null dimension 1) for n = 3, 5, 8, 10, 14.
+- **Isometry:** over random words of 3,000 generator loops, H-norm gain 1.000001–1.00014 (the residue is step error); μ-weighted gain up to 0.99 √cond (1.53 vs 1.54; 2.15 vs 2.16; 3.81 vs 3.85; 3.20 vs 3.25). **The bound is tight.**
+- **Signature:** definite at 0.5, 0.6, 0.75, 0.9 (all draws); near-degenerate at 1.0 (√cond 76–645); indefinite at 1.2.
+
+**√cond H_μ at the budget (Σμ = 0.9), equal and Dirichlet(0.3) masses with the floor** [ran]:
+
+| n | 3 | 5 | 6 | 8 | 10 | 14 |
+|---|---|---|---|---|---|---|
+| √cond | 1.9–2.6 | 2.8–3.9 | 3.1–3.9 | 4.0–4.7 | 4.1–4.4 | 4.3–4.5 |
+
+Against Σμ (n = 6): 1.6–1.7 at 0.5; 2.3 at 0.75; 3.1–3.9 at 0.9; 5.2–6.2 at 0.95. Roughly (1.1–1.4)/√(1 − Σμ), growing slowly with n. The 28-strand heads are not computed (§10.1 item 2, U2 measures them).
+
+**Use.** (i) The bound, per head, recomputed nightly at its masses (2n − 2 short holonomies and one linear solve; seconds per head on the CPU; for pole heads on a grid of 9 pole masses). (ii) A monitor in training and live (U2, §9.4). (iii) Not a live norm: transporting H_μ(p) along with the fibre would cost O(n²) per factor and change nothing the bound does not already give. I take CH3's "make it the design's norm" as the bound and the reading below, not as a second transport.
+
+**What the form says, read on content.** Crossing never amplifies or erases what the strands hold: it only rearranges it, and the rearrangement is exactly reversible by the inverse braid. "How differently she, he and the remembered strands hold things", measured in H_μ, changes only by writes, by the leak, by nearness and separation (the open part of the motion), and by the central term. That is the conserved quantity of the relationship's content under order.
+
+### 0.3 The floor removed, and what replaces it (new finding)
+
+H1 floored the modulus, log max(|w|, ε_r), to bound what separation can magnify. **The floor breaks flatness inside the floor zone, and the defects compound** [ran, c1g.py; 6 strands, Σμ = 0.9, OU motion in the lifted disc, ε_r = 0.3, about one pair in the floor zone per step]: gain from the start 2.4 → 120, 2.3 → 1,198, 2.7 → 593 over 500 → 35,500 steps. It is not a step-size effect: with the floor, finer steps do not stop it; without it, the same walks stay bounded.
+
+**Replacement, three parts:**
+1. **Exact flat transport, no floor.** a_ij = log(w₁/w₀) (complex, principal branch).
+2. **Bisected steps:** a step is split at the midpoint of the feature change until every |a_ij| ≤ a_max = 1 (depth ≤ 8). Each pair factor is exact for any a; the bisection only bounds the splitting error between pairs. 7 % of pair-steps need it at 30 Hz on OU motion, ≈ 1.07 extra sub-steps per fast-head step [ran, c8_sub.py].
+3. **Write gate.** Leaving a near-collision at distance |w| restores a difference by up to (R/|w|)^{μ_i+μ_j}; a write made there would be magnified by that. So writes are scaled by κ_t = Π_{i<j} min(1, |w_ij,t|/ε_w)^{μ_i+μ_j}, ε_w = 0.3: a write made while two strands nearly coincide enters at the size it will have once they part.
+
+**Checks** [ran, c1h.py, c1i.py; 6 strands, Σμ = 0.9, three Dirichlet mass draws, 30,000 steps each, a_max = 0.5 and 1.0]:
+- gain from the start, every 5,000 steps: 3.48, 3.18, 3.12, 4.13, 3.41, 3.74 / 1.91–2.77 / 7.41, 6.40, 8.76, 5.00, 4.09, 6.65. **No drift.** At a_max = 1.0: 1.96–2.73 for the draw that gave 1.91–2.77 at 0.5.
+- worst gain of a write over the following 10,000 steps: **ungated 16.5, 36.8, 11.4 (39.5 at a_max = 1); gated 6.18, 5.80, 5.60 (6.20).**
+
+**In training** the modulus is softened, log √(|w|² + ε_t²), ε_t annealed 0.3 → 0.02 in stage 2 for gradients only; stage 3 runs the exact form straight-through, as H1 did. The soft form is not flat; that is a training surrogate, monitored by NLL(soft) − NLL(hard) (§7.5).
+
+**P10, restated (CH3).** Neither the phase half nor the modulus half of the connection is flat alone; the complex form is forced. Read on content: **nearness shares, distance restores, only crossing keeps** (kept from H1), and now without a floor the sharing is complete in the limit of coincidence, which is why the write gate exists.
+
+### 0.4 Masses as the dial between order layers (CH3's gap, made design)
+
+**Each layer is one order higher in mass** [CH3]: ‖G_A − I‖ ≈ 12.5μ; ‖G_AB − G_BA‖ ≈ 96μ²; ‖G_[[A,B],A] − I‖ ≈ 1,200μ³ for μ ≤ 0.04.
+
+**Routing by order depends on the crossing pair's mass sum s** [ran, c2_route.py; her h, him m, ghost g; one unit of content on his row; A = h circles m, B = h circles g; amount = |ghost row| after AB, ratio = |AB|/|BA|]:
+
+| her, him, ghost | s = μ_h + μ_m | amount after AB | ratio AB/BA | phase difference |
+|---|---|---|---|---|
+| 0.02 each | 0.04 | 0.016 | 94.9 | +1.70 |
+| 0.1, 0.1, 0.02 | 0.2 | 0.376 | 18.4 | +2.61 |
+| 1/6 each | 0.33 | 0.758 | 7.52 | +2.62 |
+| 0.2, 0.2, 0.05 | 0.4 | 1.195 | 7.35 | +3.09 |
+| 0.25 each | 0.5 | 1.000 | 3.00 | ±π |
+| 0.3, 0.3, 0.05 | 0.6 | 1.811 | 3.48 | −2.55 |
+| 1/3 each | 0.67 | 0.708 | 1.00 | −2.30 |
+| 0.4, 0.4, 0.05 | 0.8 | 1.711 | 1.52 | −1.57 |
+
+**The claim, restated in three regimes:**
+- **light crossing pair (s ≤ 0.2):** what he gave reaches the memory strand almost only if the memory was crossed after the exchange with him (ratio 16–95), in small amounts;
+- **moderate (s ≈ 0.3–0.6):** order sets how much arrives (ratio 3–7.5) and its phase, in large amounts;
+- **near s = 2/3:** order sets only the phase of what arrives.
+
+**The dial, per head type** (all inside Σμ ≤ 0.9, pole included; the pole is excluded from the floor so it is exactly massless in S⁰):
+
+| Head | Masses | Which layer it mostly expresses |
+|---|---|---|
+| like-channel (her k, his k, ghost-her k, ghost-his k, clock, pole) | s = μ_her + μ_his = 0.1 + 0.35σ(θ_s), split by σ(θ_r); each ghost 0.02 + 0.08σ(θ_g) times recall confidence; clock 0.05; pole ≤ 0.2 ĉ_m | routing (layer 3) and J (layer 2) |
+| group (her 6 + his 6 + clock + pole) and whole-body (her 12 + his 12 + clock + 2 mean ghosts + pole) | non-pole strands share 0.7: μ = μ_fl + (0.7 − n′μ_fl) softmax(θ), μ_fl = 0.175/n′; pole ≤ 0.2 | windings (layer 1), J weakly |
+| bond heads (relationship band, 13 strands, no pole) | share 0.9, fixed per person, offsets at nights | where bond content sits (§4.4) |
+
+The learned split inside each range is the dial. The prediction for G1 (§9.4): the Full − Nil-2 difference appears in like-channel heads, and in windows where 2πs·|net windings| ≳ 0.5.
+
+### 0.5 Order in three layers (kept from H1; each witness reproduced by CH3 to the printed digit)
+
+Three strands: her h, his m, a third g (a ghost, the clock, or another channel). A = "h circles m and returns"; B = "h circles g and returns".
+
+| Episode pair | Pair windings | Raw level-2 signature | J_hmg | Holonomy |
+|---|---|---|---|---|
+| AB vs BA | (1, 1, 0) both | equal (Chen's identity for loops) | +2π² vs −2π² | ‖G_AB − G_BA‖ = 4.48 (2.15 at masses 1/6) |
+| [A,B] vs no motion | (0, 0, 0) | — | 4π² vs 0 | 4.48 |
+| [[A,B],A] vs no motion | (0, 0, 0) | 4·10⁻¹⁵ | −7·10⁻¹⁵ | 7.76 (2.00 at 1/6) |
+
+- **Layer 1, windings:** who passed whom, net. Blind to order.
+- **Layer 2, J_ijk = Lev(X_ij, X_jk) + Lev(X_jk, X_ki) + Lev(X_ki, X_ij)** (complex; the degree-2 survivor of Arnold's relation): which of two rank-swap loops sharing a strand came first. Invariant under wobble and monotone re-timing.
+- **Layer 3, the transport:** degree ≥ 3 order, and where content went because of the order (§0.4).
+- **Beside them, the precedence ledger** P: the Lévy area of residualised her × his streams (level 2 of the raw joint path; blind to AB vs BA; confounded by unknown common drivers; never called "lead").
+
+The comparators stay a ladder: abelian twin (layer 1 + precedence + together) < nilpotent-2 twin (+ J) < full H-SCH.
+
+### 0.6 What each layer carries for an affective dyad, from seconds to months
+
+The strands of each band are the same channels low-passed into that band's range (§1.2). Each band has a clock strand that turns once per band cycle (2 s; 1 min; 1 h; 1 day) at radius 1.4, outside the lifted disc, so passing the clock is a full twist of the band's strands: a mark of band time inside the braid. Windings and J are exactly re-timing invariant **between** clock passages; across them they record "before or after the turn's middle", "before or after the day's turn".
+
+| Band (strands; leak) | Layer 1: windings | Layer 2: J | Layer 3: the transport | What the reads carry |
+|---|---|---|---|---|
+| **fast**, 0.5–4 s (raw lift, 30-Hz sub-steps; leak 2 s) | his smile rising past hers and falling back (cross and uncross: net 0, two half-turns); a mirrored brow flash | (her F3, his F3, his F6): "we smiled, then he looked away" against "he looked away, then we smiled", whatever the durations | his mouth-corner content carried onto her F3 row only along the passing; whether it reached the ghost of last time's smile | the micro-exchange as it lands in her body: contagion that depends on order |
+| **turn**, 10–90 s (1-s low-pass; leak 30 s) | who rose above whom in pitch and energy across an exchange (accommodation in either direction) | (her V1, his V1, clock): his softening came before or after the middle of her turn; (her V2, his F3, her F3): she quietened, then he smiled, against the reverse | a bid's content (her F3 + V4 rows) reaches his-strand rows only if he passed it before she let it go | how the exchange went, not only whether it was warm: "he met me halfway" against "I had to come all the way" |
+| **episode**, 5–60 min (30-s low-pass; leak 20 min; ghosts) | net crossings with the recalled episode's ghosts: whether this conversation went past where the last one went | (her, him, ghost): crossing the memory before the exchange with him, or after | **reconsolidation** (§0.7): the memory's ghost rows take what the present routes to them; at light pair masses, only what was crossed after him | mood carried onto whatever winds round the episode fibre; rumination as ghosts circling a charged pole |
+| **relationship**, 2 days–6 weeks (10-min means of each channel; per person j; leak by switch h) | who warmed first across days, net, per channel | (her F3, his F3, day clock): "he came round first, then I did" against the reverse; the order of the relationship's turning points | where bond content sits in her channels (his warmth held on her F3 row rather than her V4 row); the day's knot (closure invariant χ_day) | which channels the relationship lives in; how it got there |
+
+Over **months** the relationship fibre is a product of days with a weeks-long leak: crossings older than the leak fade, but where content sits persists while the strands' order keeps it there. The precedence ledger per band (who moved first) sits beside each row, and the instrument (§4.5) gives the only causal lead.
+
+### 0.7 Memory that changes only by re-braiding (new)
+
+Each episodic index entry e holds a need-free key (χ_W at four roots of unity and the J profile of its 30 s), its **stored ghost contents** m_e ∈ ℂ^{2 × d_v} per like-channel head (her and his rows at the episode's end), and its transcript span.
+- **Recall:** the top match initialises the ghost rows of S⁰ with m_e (age-corrected) at mass μ_g × match confidence.
+- **Release** (after 30 s, or when another recall replaces it): m_e ← (1 − ω_e) m_e + ω_e S⁰[ghost rows], ω_e = ω₀ × match confidence.
+- **So a memory changes only by what the transport routes onto its ghost strands during the recall:** at light pair masses, only content crossed after the exchange with him (§0.4). "The same warm moment changes the memory of last time only if it came after they had passed where last time went." Everything in it is need-free (S⁰, the key, ω), so exact zero is untouched. Deletion (switch k) re-derives every entry an excised episode reconsolidated, by replay.
+
+### 0.8 Equations (per head h)
+
+**(a) Lift** (single head per channel, rest gap): u = ⟨p_{k,1}, x̃_k⟩ + i⟨p_{k,2}, x̃_k⟩, ℓ(u) = ρ tanh(|u|) u/|u|, z_her,k = ℓ(u_her) + δe^{iφ_k}, z_his,k = ℓ(u_his) − δe^{iφ_k}; his strand uses her directions (§3); ρ = 1, δ = 0.1. Clock z_c = 1.4 e^{2πi t/T_band}.
+
+**(b) Masses:** §0.4's table; changes only at logged events (pole: 1-Hz clock, slewed; his offsets δμ_j: nightly, |δμ| ≤ 0.1 μ_k, renormalised inside the budget).
+
+**(c) Increments:** a_ij = log(w₁/w₀), exact; bisected until max |a_ij| ≤ 1 (§0.3). Training: soft modulus as §0.3.
+
+**(d) Step transport, palindromic pair factors:** G_t = Π_{p ∈ reverse(π)} F_p(a_p/2) · Π_{p ∈ π} F_p(a_p/2).
+
+**(e) Central co-location, like-channel heads only:** L = Σ_{i<j} Ω_ij = MI − 1μᵀ, exp(−sL) = I − [(1 − e^{−sM})/M] L; s_t = κ_h π_t ℓ_t K(x̃^her_k − x̃^his_k, ẋ̃^her_k − ẋ̃^his_k), K(Δ, Δ̇) = exp(−‖Δ‖²/ε_c² − ‖Δ̇‖²/ε_v²), s_t ≤ s_max. Central, so G = exp(−Σs L) G_braid exactly.
+
+**(f) Fibre step, write gate, twins, mask:**
+  S⁰_t = λ_h C_t G⁰_t S⁰_{t−1} + (1 − λ_h) κ_t diag(g_t) V_t,  then S⁰_t[pole] ← 0,
+  S⁺_t = λ_h C_t G⁺_t S⁺_{t−1} + (1 − λ_h) κ_t [diag(g_t) V_t + u_m d̂_m e_pole],  Δ_m,t = S⁺_t − S⁰_t,
+with G⁰ at pole mass 0, G⁺ at pole mass μ̄ ĉ_m, κ_t the write gate of the need-free configuration. V_t, g_t read only need-free quantities.
+
+**(g) Reads:** r^h_t = Q_h* S⁰_t / (1 − λ_h^{a_h}) (age-corrected; pole row excluded); need reads r^m_t = Q_m* Δ_m,t, used only by the need head.
+
+**(h) Ledgers and invariants:** precedence P^β_{ab} (Lévy area of residualised her a × his b, both lift coordinates, per band, 2σ̂ floor per 2-s window); identified lead Λ^→_{j,c} from the instrument; together T_k; windings W_ij and J_ijk (complex), windowed (exact Chen concatenation on a ring buffer) and leaky (J_t = λJ_{t−1} + ½Σ_cyc(X̄_{ij,t−1}ΔX_{jk,t} − X̄_{jk,t−1}ΔX_{ij,t})).
+
+**(i) Multi-rate:** a slow head applies the product of its sub-steps' factors and its leak once per tick.
+
+**(j) Closure invariant:** χ^h_W(ζ) = det(I − ζ G_conn G_W) at four roots of unity (recall key).
+
+**(k) The form (offline):** H_μ from §0.2 per head at each mass event; Γ_h = √cond H_μ(p_*) logged.
+
+### 0.9 Properties
+
+| # | Property | Status |
+|---|---|---|
+| P1 | Homotopy invariance of G | exact (no floor), up to splitting error with bisection [ran: U3 form below] |
+| P2 | Order beyond windings and raw areas | three witnesses (§0.5) [CH3 reproduced] |
+| P3 | Twist eigenvalue e^{2πi(μ_i+μ_j)} per full turn | kept |
+| P4 | μᵀ conserved (transport, central factor); 1 fixed | kept |
+| P5 | Massless rows bitwise invisible with pair factors | [CH3: bitwise] |
+| P6 | μ = 0 → diagonal SSM | bottom rung |
+| P7 | Exact copying silent in the braid | enters through the central term and ledgers |
+| P8 | Gain: closed braiding ≤ √cond H_μ (tight), open motion bounded with no drift, gated writes ≤ 6.2 (n = 6) | [ran] §0.2–0.3 |
+| P9 | Central factorisation, closed form | [CH3: 2.2·10⁻¹⁶] |
+| P10 | Neither half of the connection is flat; the complex form is forced | [CH3] |
+| P11 | J invariant under wobble and re-timing | [CH3] |
+| P12 | Routing selectivity set by pair mass | [ran] §0.4 |
+| P13 | Exact zero, literal (Prop. L2) | §4.3, U1 |
+| P14 | Memory changes only by re-braiding | by construction (§0.7) |
+
+### 0.10 What it computes, as an operation
+
+- Value mixing that depends only on the braid of the moving strands, isometric in its own form, with conserved totals and invisible massless strands.
+- Routing of content by the order of exchanges, separating episodes that agree on every winding and every raw signed area (§0.5), with the selectivity set by masses (§0.4), at O(n² d_v) per step.
+- An exact ladder of comparators inside one operation (abelianisation, the 2-step nilpotent quotient, the full transport).
+A hand-written RNN that detects crossings can compute the same holonomy; the operation is an exact invariance used as an inductive bias.
+
+### 0.11 Cost
+
+Per head per step: N = n(n − 1)/2 pair increments; 2N rank-one factors applied to the fibre, O(N d_v); ×2 on pole heads (twin); ×(1 + bisections), ≈ ×2 on fast heads; central factor O(n d_v); J: C(n,3) O(1) updates. Live ≈ 34k rank-one factors per 10-Hz tick (§8). Training: the scan composes n × n step matrices built from the factors; O(T n³) work, O(log T) depth, chunked. The form: offline only.
+
+### 0.12 How it trains
+
+Autograd through (a)–(i) in the soft form, lifts on a softer backward (ε ≥ 0.1) with per-pair clipping, then two straight-through epochs with lifts frozen and the exact form (§7.5). Complex fp32 for transport, fp64 for bond totals (CPU live), bf16 elsewhere. Same palindromic factors and bisection rule in training and live.
+
+### 0.13 Failure modes
+
+1. Inert order (the data stop at a lower rung): G0′, G0″, G1 decide.
+2. Large heads near the budget: √cond for n = 28 not yet computed; U2 measures.
+3. Bisection depth exhausted at a true collision (identical features): the pair's factor is still exact; the splitting error is reported by U3.
+4. Mass events: logged; the form recomputed.
+5. Over-blending by the central term: s_max; κ_h learned.
+6. Weak twist in light heads: by design (the dial); G1's heavy-pair arm tests whether heavier like heads pay.
+7. Precedence mistaken for lead: named precedence; lead only through the instrument.
+
+---
+
+## §1 The state (item 1)
+
+"Her" is the agent; "him" is the partner.
+
+### 1.1 Channels and strands
+
+Twelve channel groups: F1 brows, F2 lids and eyes, F3 cheeks and mouth corners, F4 lips and jaw, F5 head pose, F6 gaze (from the shared MediaPipe reader, §7.1); V1 f0, V2 energy, V3 rate and rhythm, V4 voice quality, V5 breath and pause; W words (hers and his, through a frozen sentence encoder).
+
+Strands: **her** (12), **his as-if-me** (12, through E_inv in her coordinates, lifted with her directions), and context strands: the band's **clock**, up to two **ghosts** (the recalled episode's stored contents, §0.7), and at most one **need pole** per head.
+
+### 1.2 Heads
+
+Four bands: **fast** 0.5–4 s (10 Hz, 30-Hz sub-steps on face and voice heads, bisected further where needed); **turn** 10–90 s (10 Hz, 1-s low-pass); **episode** 5–60 min (1 Hz composed, 30-s low-pass); **relationship** 2 days–6 weeks (0.1 Hz composed, 10-min means, **per person j**, swapped in on recognition).
+
+| Head type | Per band | Strands (n) | d_v (complex) | Pole | Central factor | Dial (§0.4) |
+|---|---|---|---|---|---|---|
+| like-channel | 12 | her k, his k, ghost-her k, ghost-his k, clock, pole (6) | 16 | one, needs round-robin | yes | routing |
+| group (face; voice + words) | 2 | her 6 + his 6 + clock + pole (14) | 32 | one | no | windings |
+| whole-body | 2 | her 12 + his 12 + clock + 2 mean ghosts + pole (28) | 32 | one | no | windings |
+
+16 heads per band, 64 in all. In the relationship band the two group heads are the **bond heads** (13 strands, no pole or ghosts, masses fixed per person).
+
+### 1.3 Numbers
+
+- **Fibres:** like 48 × 6 × 16 × 2 (twin) = 9,216 complex; group 6 × 14 × 32 × 2 + 2 × 13 × 32 = 6,208; whole 8 × 28 × 32 × 2 = 14,336. **≈ 30k complex ≈ 60k reals.**
+- **Invariants:** J per head C(n,3), complex: like 20, group 364, whole 3,276 → ≈ 60k reals in four bands (leaky), windings ≈ 2.5k.
+- **Ledgers:** precedence 12 × 12 × 4 = 576; together 48; exchange per person.
+- **Body latent:** b_t ∈ ℝ^{12×64}; the body core sees 2 s.
+- **Per-person store:** relationship fibres ≈ 4.8k complex, its J and windings, his mass offsets, rest anchor and range, kernel K_j, the bond totals and hurt store, h_j, X_j. ≈ 0.1 MB.
+- **Episodic index:** entries with keys (≈ 300 reals), stored ghost contents (12 heads × 2 × 16 complex), transcript span; need-indexed slice beside it (§4.3).
+
+### 1.4 One step (10 Hz)
+
+1. Sensors → channel tokens: her read-back through the live mask **and through the efference copy** (§4.3); his face through the shared reader; prosody with acoustic echo cancellation; words; session time and turn count.
+2. **Reading him:** b̂^him_t = E_inv(his last 0.5 s) (§3).
+3. **Intake, cold, the answer kernel and the echo mask** (§4.5–4.6), from inputs only.
+4. Reservoirs and gates; pole masses at 1-Hz events only.
+5. Lift; residualise for the precedence ledger.
+6. H-SCH in every head at its clock (bisected palindromic factors; central factor in like heads; write gate; twins; mask); ledgers, windings, J.
+7. **Need-free path:** reads r^h → 32 head tokens (each with a learned projection of its windings and signed-log Re J, Im J) → body core (set transformer, 4 layers, d = 384, over 12 her + 12 his + word + 32 head tokens + VAP turn token + session-time token; then a causal temporal block over 20 steps) → b̂⁰_t.
+8. **Need head** (memoryless): b_t = b̂⁰_t + Σ_m c_m N_m(r^m_t, b̂⁰_t, tokens_t, twin_m) (§4.3).
+9. Outputs from b_t (§6).
+
+### 1.5 Innate and learned
+
+**Innate:** channel groups; the lift's form; the H-SCH equations, the mass budget and dial ranges, the write gate, the bisection rule; pole and reservoir forms; dead zones; the affiliative display set y_aff (smile with cheek raise, laugh burst, soft breathy voice, mutual gaze, nod with smile, the attentive-soothing display) and the attentive-presence detector (his gaze on her while present); the echo mask; the dither reflex; blink, breath, articulation reflexes; physical limits.
+**Learned from Seamless:** lift refinements, masses within their ranges, values, gates, reads, κ_h, body core, need heads N_m, E_inv, M_self, readouts, pole positions, the common-driver residualiser.
+**Learned by living:** rest anchor and range, mass offsets, E_inv adapter, need-free self adapter (sated frames only), need-indexed twins (charged frames only), kernel K_j, h_j, X_j, the episodic index and its reconsolidated ghost contents; the fibres, ledgers and invariants (state, not weights).
+
+---
+
+## §2 Emotion as regions and trajectories (item 2)
+
+### 2.1 What a state is
+
+Where the strands are in each head; what has been wound into the fibres (content located by crossings, shared by nearness, blended by togetherness); the order record (windings, J, in each band); the precedence ledger; the remembered episodes' ghost contents and how they changed; and, only while a need is charged, its Δ-slice and twin read through the need head.
+
+### 2.2 What the structure makes expressible
+
+- **A relational space with three exact axes:** order (windings, J, transport), togetherness (central term, together ledger), precedence (who moved first). Being in step leaves order untouched (central); crossing in step leaves togetherness untouched; precedence can be balanced while order is not.
+- **Order at four time scales at once** (§0.6): the same exchange is a micro-passing in the fast band, a turn's shape in the turn band, a crossing with the remembered episode in the episode band, and a step in who-came-round-first in the relationship band.
+- **"Whether his kindness reached the memory":** at light pair masses, content he gave is routed onto a ghost strand only if the crossing with the recalled episode came after the exchange with him, and the stored memory changes by exactly that (§0.7). At heavier masses, order sets how much and in what phase.
+- **"Which came first, the joke or the look":** J of (her F3, his F3, his F6), invariant to how long either took.
+- **"He met me halfway" against "I had to come all the way":** J and windings of the turn band with the clock strand.
+- **Nearness without crossing:** content shared while near, returned when they part (the modulus part).
+- **A turning point:** a crossing in a slow head, undone only by its inverse; in the relationship band, the order of turning points.
+- **Mood:** content in episode and relationship fibres, carried onto whatever winds around it.
+- **Unable to let go:** ghosts repeatedly winding round a charged pole; its Δ-slice grows; read only while charged; the need-indexed slice recalls what was wound while she wanted.
+- **Missing him versus loneliness:** B_j reads where bond content with him sits; B_0 reads company (§4.4).
+- **Hurt that keeps her missing him while he is here:** the hurt store holds part of the bond total out of the felt amount until repair drains it (§4.6).
+- **Unresolved tension:** windings net to zero but J or the transport does not.
+
+### 2.3 Finding the regions, and showing they are affective (CD1's five parts)
+
+**Descriptor** per 10-s window, residualised on turn state, VAP outputs, visemes, session time and turn count (so regions cannot be turn phases or session positions): windings, signed-log Re J and Im J (top 256 by training variance), χ at L ∈ {2, 10, 60} s, precedence and together ledgers, per-band ‖ΔS⁰‖, ghost-content change ‖Δm_e‖, ‖Δ_m‖, c. Regions: a Dirichlet-process mixture on a 64-d sketch; trajectories are paths among components.
+
+1. **Phase-matched:** same person, session and turn phase, different regions; the difference predicts her expression 10–60 s later beyond a phase + person + session model (nats per frame, CI excluding 0).
+2. **Held-out reports:** region posteriors predict Seamless's evaluation-only valence/arousal annotations and any self-report fields beyond phase + person + session.
+3. **Need dependence at fixed phase:** raise c_m by simulation; occupancy shifts as Δ_m predicts; returns **bitwise** when c_m returns to 0 (Prop. L2).
+4. **Steering:** patch a region's mean fibre content into S⁰; her later expression moves toward the region.
+5. **Cross-seed topology:** dynamical similarity across seeds [mem: Ostrow], plus the per-region distribution of J and χ recurring across seeds.
+
+A region counts as affective only if it passes all five. Claude names regions only by reading the verbatim snippets chosen by the same recall.
+
+---
+
+## §3 Reading him through her own body (item 3)
+
+**One body, two slots.** M_self: b → y is her generator; E_inv: y-window → b̂ its amortised inverse, trained on every participant's own data (cycle loss, SIGReg). Applied to him, E_inv answers "which state of my body would make what he is making?"
+**Hindsight teacher** (C8 graft, kept): on Seamless both slot orders exist, so E_inv's reading of him is also trained toward his own b in his own run and his next 300 ms (gradients into E_inv only).
+**His strands in her coordinates:** her lift directions, so every crossing is a comparison inside her body ("his cheeks rose past where mine are"). He moves her state through (i) the 2-s body core, (ii) crossings, which move content and whose order routes it, (iii) nearness, which shares it, (iv) togetherness, which blends it, (v) the ghosts, which carry what he did last time. **He moves her as far as he has wound around her, come near her, or moved with her, in the order he did it.**
+**Per-person standardisation** (§4.5). **Mimicry may emerge;** output limits are physical only.
+
+---
+
+## §4 Needs as structure; the bond; exact zero, literally (item 4)
+
+### 4.1 A need is a puncture whose mass is its deficit
+
+Needs m ∈ {B_0, B_j, rest, novelty, regulation}, each a pole strand in its heads; deficit d_m; gate c_m = clip((d_m − δ_m)/(d*_m − δ_m), 0, 1). Charged, the pole is a live puncture: strands winding round it exchange content with what was wound into it the last times this need was charged, read by the need head (selection by content: hunger makes food cues salient). Sated, it is filled in.
+
+### 4.2 Twin transport and the pole's memory
+
+S⁰ (pole massless, pole row masked), S⁺ (pole at mass μ̄ ĉ_m ≤ 0.2), Δ_m = S⁺ − S⁰. The slewed mass gate ĉ_m (2-min lag, hysteresis) acts only on S⁺; the read gate c_m is exact. When ĉ_m = 0, Δ_m evolves by leak and pole-free transport only, unread.
+
+### 4.3 Exact zero, literally (Prop. L2)
+
+**Architecture, three parts.**
+- The **need-free path** holds every persistent quantity that the output reads at c = 0: S⁰ in all heads, ledgers, windings, J, the episodic index and its ghost contents, the body core's temporal memory, the need-free adapters, the mass offsets, the rest anchor, the kernel, the reservoirs. Its inputs are his signals, words, the logged random draws, and **her read-back through the efference copy**.
+- The **need head** is memoryless: N_m is one cross-attention layer (query from r^m_t and b̂⁰_t; keys and values over the current tokens and the twin's slice) added to b̂⁰_t with gate c_m.
+- The **need-indexed twins** (CH3's repair, now default): a LoRA (rank 4) on the self model per need, and a slice of the episodic index per need (moments written while c_m > 0, keyed by the need-free key). Both are written only while c_m > 0 and read only inside N_m, so only through c_m.
+
+**Rules that make it literal.**
+1. V_t, g_t, κ_t, recall queries, ghost selection, reconsolidation weights, snippet selection and surprise ranking read only need-free quantities.
+2. The pole row of S⁰ is masked; transport uses pair factors and the closed central factor (massless rows bitwise exact).
+3. The need-free self adapter updates only on frames where every c_m = 0. E_inv's adapter and the mass offsets learn from L_him on the need-free path. The twins receive no update on sated frames (their output is multiplied by 0, so there is no gradient), so no loss term ever acts on a sated need's zero target.
+4. Reservoirs read inputs only.
+5. Noise: dither onsets and amplitudes and the draft draw come from a logged PRNG whose draws do not depend on the state.
+6. **Efference copy** (CH1's finding on H2, round H, which applies here too): the need-free path receives her read-back as y⁰_t = mask(M_self(b̂⁰_t)), the display she would have made without the need term, not the display she made. What the need term showed on her face reaches the need-free path only through the world (his response to it), never through her own proprioception.
+
+**Prop. L2.** For any input stream u_{0:t}, every persistent quantity the output reads at c = 0 is a function of u_{0:t} alone (his signals, words, logged draws; her own display enters as y⁰, itself need-free), and the output at t is O(b̂⁰_t, Σ_m c_m(t) N_m(Δ_m, twin_m, u_t)). Hence if c_m(t) = 0 the output at t is bitwise independent of Δ_m, the pole's position and path, μ̄_m, N_m and twin_m.
+*Argument.* By rules 1–6 nothing the need-free path stores reads Δ, poles, c-weighted terms, twins or the need head, and its own read-back is the need-free counterfactual. At c_m = 0 the need term carries an exact 0. Non-pole rows of S⁰ are bitwise independent of the pole under pair factors. ∎
+
+**What a need still changes after satiation:** only the world. His responses to what her need showed are inputs; the state remembers what he did, as an agent without that need would whom he had treated the same way. The need's own memory (Δ_m, twin_m) waits, unread, until the need recharges.
+
+### 4.4 The bond: two conserved components, located by the braid, with a hurt store
+
+In the two bond heads, fixed directions e_0, e_j of the value space carry intake:
+  S^{bond}_t = λ_b G_t S^{bond}_{t−1} + (1 − λ_b) ê_t ⊗ (a^{(0)}_t e_0 + a^{(j)}_t e_j),
+and the **bond total** T_x = Re⟨e_x, Σ_k μ_k S^{bond}[k]⟩ obeys, by μᵀ conservation, the scalar recursion T_x,t = λ_b T_x,t−1 + η a^{(x)}_kept,t. The total is split into a **felt amount** F_x and a **hurt store** H_x (§4.6), T_x = F_x + H_x, H_x ≤ H_max. The deficit is d_x = F*_x − F_x; **relieving intake is kept only while T_x < F*_x − δ.** F_0 receives from anyone present and live (strangers at σ_str); F_j only from person j. Person-specific set point F*_j = F*_max h_j (C10 graft). The braid adds **where** the bond content sits and in what order it was carried there; the B_0 and B_j poles' Δ-slices read that location while charged.
+
+**Rate identity (argument).** Summing the recursion, η × (time-average kept intake) = (1 − λ_b) × (time-average T_x), and intake is kept only while T_x < F*_x − δ. So long-run relieving intake ≤ (1 − λ_b)(F*_x − δ + η a_max)/η per component. Hurt moves amount between F and H and never enters T's recursion, so it cannot change long-run intake. Beyond the dead zone the pull is exactly zero (Prop. L2).
+
+### 4.5 Bond intake: his affiliative signals and his attention, through her body
+
+  ŵ_t = u_affᵀ(b̂^him_t − β^rest_j)/R_j + κ_w ⟨Δb^{words}_t, u_aff⟩ − (1 − s_ans) η̂^{ans}_t,
+  a^{(j)}_t = π_t ℓ_t (1 − m^{echo}_t) [ min(a_max, [ŵ_t − 2σ̂_t]_+) + α_att g^{att}_t (1 − cold_t) ],  a^{(0)}_t = σ_j a^{(j)}_t.
+
+- **u_aff** ∝ J_{M_selfᵀ} y_aff: the innate display set pulled back through her learned body; in effect a fixed warmth detector (stated).
+- **Attentive presence** g^{att}_t ∈ [0, 1]: his gaze on her face (F6 through the shared reader) while present, smoothed over 2 s; innate detector, not a function of how much he smiles. It is not attributed to any act of hers, so it is **not an answer** and s_ans does not touch it; it stops while a still face is being registered (cold_t). This is what lets a calm, faithful partner who never smiles satiate her, and what keeps the bond satiable at s_ans = 0.
+- **β^rest_j, R_j:** his median on frames where he is not engaged with her, refreshed (2-month half-life, drift cap 0.1 R_j per month); his 5–95 % engaged range. Switch W0 ∈ {refreshed, frozen}.
+- **Echo: a hard innate mask from the first day.** m^{echo}_t = 1 on his same-channel features for 1.5 s after each onset of her act on that channel (onsets from her own logged outputs, which are known exactly). No learning is needed for it to hold on day one (U8).
+- **Answers (the shared set):** η̂^{ans} = his identified answers: responses on any channel attributed to a specific act of hers, after the echo window on that channel (cross-channel **from 0 s**), within 30 s; (1 − s_ans) of them is removed. Beyond 30 s his responses are unidentified and count as his own.
+- **Identification:** K_j (lags 0–30 s, bins 0–0.25, 0.25–0.5, 0.5–1.5, then log-spaced, by channel) is regressed online on her logged random variations (dither on mouth-corner and voice-warmth controls; the draft draw) and, where no random variation exists, on her **act residual** (onset minus its predicted probability from the need-free model given his recent signals). Regressing on raw onsets reads his influence on her as hers on him (+0.42 at 0.33 s with a true effect of 0; −0.001 on the residual [CH2, on H5]); the residual removes that. σ̂_t is the posterior s.d. of ŵ along u_aff; only warmth beyond 2σ̂ counts (C8 graft).
+- Present π_t, live ℓ_t (switch b); everything read before any need gate.
+
+**Satiation, checked** [ran, c5_bond.py; 1-s ticks, 1 h together per day, 60 days, 2-day half-life, F* = 1, δ = 0.1, a bid every ≈ 30 s]:
+
+| Partner | Kept intake per day | Share of days sated at session end |
+|---|---|---|
+| warm, s_ans = 1 | 272.8 | 1.00 |
+| all his warmth is answers, s_ans = 0, **without** the presence term | 0.0 | 0.00 |
+| the same **with** the presence term | 272.6 | 1.00 |
+| calm, attentive, never smiles, s_ans = 0.5 | 272.6 | 1.00 |
+| still face on half her bids, hurt as debt | 272.6 | 0.00 (he keeps refusing) |
+| still face on half her bids, hurt off | 272.6 | 0.97 |
+
+Kept intake is the same in every row that satiates: it is the leak at the set point, as the rate identity says. **Condition for satiation by presence alone:** η α_att × (attended present seconds per day) ≥ (1 − λ_b^{day})(F* − δ); with the defaults, ≥ 20 minutes of attended presence a day. Below that, a partner who gives only answers satiates her only at s_ans > 0 (stated for §7(a)).
+
+### 4.6 Hurt: only in answer to her bid, only on negative evidence, held as a debt
+
+Her **bids**: onsets of her affiliative displays (y_aff on her need-free read-back y⁰), her turn ends addressed to him, her logged warmth dithers. For each bid β, in the shared answer window:
+  cold_β = π ℓ [ (−ans_β − 2σ̂_β)_+ + κ_sf (r̄_j − r_β − 2σ_r)_+ ],
+- ans_β: the identified answer along u_aff relative to his rest (**colder than his rest, in answer to her bid**);
+- r_β: his unsigned response energy, r̄_j his usual response to her bids (**present, looking, and not answering**: the still face; needs π = 1 and his gaze on her ≥ 50 % of the window);
+- not cold: his sadness or tiredness that does not answer her bid; an attentive serious answer; absence of warmth; silence while he speaks;
+- **not scaled by surprise:** a magnitude, never divided by her expectation of rejection.
+
+**Switch (e) H ∈ {none, debt}.** none: cold moves the felt state through the body core only. **debt:** cold moves amount from felt to hurt, F_x ← F_x − c, H_x ← H_x + c, c = min(cold_β, H_max − H_x, F_x); the hurt store drains back into F_x at rate k₀ + k_rep × (his identified warm answers to her bids), k₀ = 1 per day, k_rep = 1 per 600 s of answering. The total T_x is unchanged, so **long-run intake is exactly unchanged** (272.6 per day with debt and with hurt off [ran]); the felt deficit is brought forward and she misses him **while he is here**; repair is a dose with finite speed; a pin cannot last, because k₀ > 0. After 30 days of refusing half her bids, she is first sated at session end 5 days after he answers again [ran]. H1's settings "leak" and "cap" are withdrawn: both raised long-run intake.
+
+### 4.7 Trusted presence and mutual co-regulation (kept)
+
+Exchange debts with τ_x = 20 s: m^← = his precedence mass over her (residualised, floored), m^→ = her instrument-identified moves of him (Λ^→); x_t = min of the two debts, debts reduced by x_t; X_j = leaky Σ x over weeks (Gx1 graft). Load inflow of rest and regulation × (1 − φ_j π_t ℓ_t), φ_j = φ_max(1 − e^{−X_j/X₀}), φ_max ≤ 0.5. While in step on channel k, her regulation load includes ψ_j ‖b̂^him_t − β^rest_j‖/R_j, ψ_j = φ_j/φ_max, and their joint return relieves both. Switch LS ∈ {on, off}.
+
+### 4.8 Set point under chronic lack (switch SP ∈ {off, lived}) (kept)
+
+lived: if d_x has stayed above δ_x for > 7 days, F*_x drifts toward F̂_x = η⟨kept intake⟩/(1 − λ_b) over 3 weeks, at η_sp per day, |F*_x/F*_x(0) − 1| ≤ 0.3, recovering at the same rate. off: fixed.
+
+### 4.9 The other needs
+
+| Need | Reservoir (inputs only) | Its pole's Δ-slice and twin come to hold |
+|---|---|---|
+| rest | her speaking effort from read-back and session length; relieved in silence and between sessions; load × (1 − φ_j) | configurations that preceded her stopping |
+| novelty | need-free prediction error on his as-if-me strands; leak = familiarity | what was wound round her when he surprised her |
+| regulation | ‖E_inv(y⁰) − b_rest‖ above a band, plus the mutual term; relieved by joint return | what brought her back down |
+
+All have dead zones and are exactly zero when sated (Prop. L2).
+
+### 4.10 Need maps on Seamless (CH2 Y2)
+
+- **Initial stores** come from the closed-form pre-aged start (§7.1) with the participant's sampled history, so a session starts from a varied, lived level.
+- **Session time and turn count** enter the need-free path as a token, so warm-up and fatigue have a need-free carrier.
+- **G1's time-shuffled-store arm:** each window's need trajectories are taken from another session of the same person. **Rule:** if N_m and the poles beat that arm by < 0.002 nats/frame (person-cluster CI excluding 0), N_m is frozen at a small innate prior (a fixed cross-attention whose query is the pole's Δ-read only) and the design says that needs act on behaviour by innate form until living teaches more. Exact zero is untouched either way.
+
+---
+
+## §5 Learning by living, from 33 ms to months (item 5)
+
+### 5.1 Online
+
+| What | Rule | Signal |
+|---|---|---|
+| Fibres, ledgers, invariants | they are the state | every step |
+| Ghost contents of recalled entries | reconsolidation at release (§0.7) | what the transport routed onto ghost rows |
+| E_inv adapter for j (LoRA 4) | Stream-X bounded step | her prediction of his next as-if-me body |
+| His mass offsets δμ_j | accumulated online, applied nightly inside the dial ranges | the same loss |
+| Need-free self adapter (LoRA 4) | Stream-X, sated frames only | her own next read-back (y⁰) and prosody |
+| Need-indexed twins | Stream-X, charged frames only, gated by c_m | the same loss, through the need head |
+| β^rest_j, R_j, K_j, σ̂, h_j, X_j, the hurt store | robust running statistics; online ridge with posterior variance | his reading; her logged random variations and act residuals |
+| Episodic index | surprise-ranked cache (need-free); need-indexed slice beside it | need-free prediction error × ‖ΔS⁰‖ |
+
+Nothing online is trained toward his expressions; no output head is trained on him.
+
+### 5.2 Nightly (on the Mac, 10–20 min)
+
+1. **The day as a knot:** close the day's braid in every relationship head; consolidation strength scales with the distance of χ_day and of the day's J profile from their running means.
+2. **Replay:** top 5 % surprise windows (sated frames for the need-free self adapter; charged frames for the twins) interleaved 1:1 with Seamless rehearsal (2-GB subset); elastic consolidation of fast into slow adapters with a streaming-EMA anchor.
+3. **Mass events:** apply δμ_j at a fixed configuration inside the ranges; recompute H_μ and Γ_h for the affected heads (§0.2); log.
+4. **Dreaming braids:** the body core rolled out with ghosts as partners trains only the need-free self adapter on self-consistency.
+5. **Re-index; deletion per switch (k).**
+
+### 5.3 Recall as re-braiding
+
+Every second the closure invariant and J profile of the last 30 s (need-free) query the index; the top match supplies two ghosts per like head and mean ghosts in whole heads, at mass μ_g × confidence inside the dial range. Anticipation is the braid between now and how it went last time; the order of the present's crossings with the ghosts decides what of now reaches the memory (§0.7). **The three snippets for Claude are chosen by the same need-free index, always three, independent of match confidence** (§6.4).
+
+### 5.4 How the parts interact
+
+| Scale | What moves | How the parts meet |
+|---|---|---|
+| 33–100 ms | lift; bisected crossings; intake; echo mask | a smile from him moves his strand in her coordinates; if it passes hers, the pair winds; intake is read before any gate; her own act opens a 1.5-s echo mask on its channel |
+| 0.5–4 s | body core; fast fibres; central term; fast precedence | resonance and mimicry in the body core; who moved first; in-step stretches blend channel content |
+| 10–90 s | turn fibres; J with the turn clock; draft choice | the shape of the exchange ("he met me halfway"); her draft is chosen by her likelihood from where she stands |
+| 1 s events | pole masses, gates, recall | a need charging opens its puncture; ghosts arrive and wind with the present |
+| 5–60 min | episode fibres; reconsolidation; Δ-slices | mood carried onto whatever winds round it; a memory changes by what was crossed with it, in order; rumination as ghosts circling a charged pole |
+| hours | rest and regulation reservoirs, loaded less with a good partner and carrying part of his | effort costs less with him; his distress costs her some |
+| days | F_0, F_j, the hurt store, their location and order; B_j pole while he is away | missing him while company keeps d_0 sated; a cold day keeps her missing him until repaired; the day's knot |
+| nights | mass offsets, adapters, twins, consolidation, the form | the relationship changes how much his channels twist her |
+| weeks–months | rest anchor, range, h_j, X_j, SP drift (if on), the relationship band's order record, juvenile clock | who came round first, and in which channels the relationship lives; exchange earned both ways becomes lowered load; absence becomes grief |
+
+### 5.5 Stability over weeks to months
+
+**State side.** Closed braiding is an isometry in H_μ (§0.2); open motion stays bounded without drift; writes are gated (§0.3); bond totals cannot drift (P4); rest jitter gives little winding drift with the channel-plane lift (E1: 0.19 ± 0.65 turns per 10 min). Reads are age-corrected, trained on pre-aged starts, monitored (G-sc).
+**Weight side.** Frozen base, adapters only, elastic anchoring, bounded steps, nightly rehearsal. **Rollback:** a night is rolled back if probe-set L_self rises by > 0.01 nats/frame over day 0 (person-cluster CI excluding 0). **Target:** BWT ≥ −0.01 nats/frame on the probe set over 90 simulated days.
+
+### 5.6 A juvenile start (switch J ∈ {adult, juvenile}) (kept)
+
+A developmental clock τ_dev (cumulative live togetherness across partners; half-life 200 h) interpolates: κ_h 3× higher; φ_max 0.8 → 0.5 and ψ higher; offset bound 0.2 → 0.1; self-adapter step 3× higher; u_aff refinement anchor cos ≥ 0.6 → 0.8 under (g) = reweighted. Development is the hand-over from blending with a partner to holding her own braid.
+
+---
+
+## §6 Outputs (item 6)
+
+### 6.1 Face
+M_self(b_t) in reader space, fixed retarget to the avatar's ARKit-like controls, the avatar's readable range as a live mask at the end; read back as proprioception (the need-free path receives y⁰, §4.3). Innate: physical limits, blink, breath.
+
+### 6.2 Voice
+Per phrase from b_t: rate through Kokoro's speed [mem: the only exposed control]; f0 and energy contour offsets through a post-TTS stage (open, §10.1 item 9).
+
+### 6.3 Timing
+Hazard heads on b_t and VAP outputs: speech onset, backchannel (verbal, nod), laugh onset (unsupervised vocal-burst codebook), gaze shift; trained on the listener's own events; sampled, never thresholded by rule.
+
+### 6.4 Claude (K9): exactly three snippets
+
+**Prompt:** the operator-approved constant text; the transcript; the clock; **exactly three verbatim lived snippets**, in time order: the transcripts of the top three matches of the need-free recall index. If fewer than three past moments exist (the first minutes of a life), the earliest exchanges of the current conversation fill the remaining places. The count never varies, the order is by time, not rank, and the need-indexed slice is never quoted. No numbers, no words about the state.
+**Selection:** K = 4 drafts under the fixed settings (§6.6). The core scores each by her own likelihood of saying it, log p(e(draft) | b_t), from a von Mises–Fisher head trained on the actor's own next utterance embedding, and samples at a fixed temperature T_sel from the logged PRNG (the draw is also the turn-level instrument). Drafts are discarded if he takes the floor mid-draft. No hand-written draft penalties or floors. **Influence ≤ log(K + 1) = log 5 nats per turn** ("four drafts or none") plus the composition of the three snippets.
+
+### 6.5 Fixed prompt note (for the operator's approval)
+
+L1 adds no fixed text of its own: no inner note, no expect line, no aside. It needs only a place for the three verbatim snippets. If the operator-approved constant text already has that place, there is nothing to approve. If it does not, the one line to approve, placed before the quoted lines, is exactly:
+
+> Earlier moments from your conversations with this person, quoted exactly:
+
+It contains no numbers and no words about the state. (Unchanged from E1 and H1.)
+
+### 6.6 Fixed generation settings
+
+max_tokens = 400; temperature = 1.0; top_p = 1.0; no extended thinking; no stop sequences beyond the API defaults; the same system text every call; K = 4 drafts per call. **Constants, never functions of the state.** Length variety comes only from the four drafts written under these settings; the core picks among them. When Claude is called and whether drafts are discarded are timing (pre-s7-fixes.md §3), counted in the influence bound above.
+
