@@ -1,5 +1,7 @@
 # Expressive TTS for the agent's voice: non-verbal tags, quality, Mac path, timings
 
+> **Status (12:47Z): for the voice choice, read research/voice/report.md first.** The voice session measured 11 candidates on the operator's M1 Pro (UTMOS, WER, first audio, RTF, whole-stack memory against the 12 GB cap) and ranks Ming-3.0-tts-0.5B first. That agrees with this file's pick, now with Mac numbers. This file stays as the source survey; the report's measurements supersede its unmeasured claims. Its container-only findings remain useful: the aligners (MFA over Qwen3-ForcedAligner) and the audio-driven mouth for tags (README.md, "Notes for the other sessions").
+
 > **Update 09:43Z (container tests, checks.md):**
 > - **Aligners:** on Kokoro audio (3 sentences, 47 words), MFA was most accurate as is: word starts +23 ms mean, 74 % within one 30 Hz frame. Its english_us_arpa model is on Hugging Face under CC-BY-4.0; `mfa model download` fails without GitHub access.
 > - wav2vec2-espeak CTC and MMS_FA start every word ~58–60 ms late. Corrected, they match MFA (15–16 ms).
