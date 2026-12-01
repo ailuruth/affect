@@ -201,3 +201,62 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 
    - The columns are **[pitch, yaw, roll] in radians** (180/π = 57.3), with the same signs as the project's own Euler convention on MediaPipe's transform.
    - This answers `engine/dyads/loader.py`'s note "signs not yet confirmed; units radian-like" for this file. The camera here is Seamless's, so it says nothing about the operator's camera.
+
+## The MediaPipe-on-Seamless check on five more files (2026-12-01, 09:09–09:13Z)
+
+**Set-up:**
+- The same pipeline as the entry above, but every 3rd frame only.
+- Whole-frame detection tried on 10 frames per file, in IMAGE mode.
+- Files: dev-split files with `has_imitator_movement=1`, picked at random (seed 1): three naturalistic, one improvised, plus the partner of the first file (`P0299A`, a letter-suffixed id).
+- Videos were deleted after each file.
+
+| File | Frames | Size | Median face height | Whole-frame detection | Crop detection | `is_valid` (v1) | MediaPipe on invalid frames | Head r (pitch, yaw, roll) | Slopes, deg/unit |
+|---|---|---|---|---|---|---|---|---|---|
+| naturalistic V00_S0526_I00000307_P0672 | 4,980 | 43.9 MB | 144 px | 0/10 | 100.0 % | 96.4 % | 100 % | 0.95, 0.93, 1.00 | 71, 49, 61 |
+| naturalistic V00_S1045_I00000605_P1067 | 7,500 | 37.7 MB | 133 px | 0/10 | 100.0 % | 96.8 % | 100 % | 0.94, 0.98, 0.99 | 58, 48, 57 |
+| naturalistic V00_S0554_I00000501_P0467 | 2,640 | 17.3 MB | 165 px | 0/10 | 99.5 % | **6.8 %** | 99.5 % | 0.77, 0.99, 1.00 | 34, 43, 60 |
+| improvised V00_S0809_I00000307_P0947 | 9,180 | 67.0 MB | 139 px | 0/10 | 99.9 % | 99.3 % | 85.0 % | 0.95, 0.98, 0.98 | 56, 48, 59 |
+| improvised V00_S0644_I00000129_P0299A | 5,280 | 32.7 MB | 149 px | 0/10 | 99.6 % | 97.7 % | 82.5 % | 0.97, 0.98, 1.00 | 61, 49, 62 |
+| (first check) improvised …P0799 | 5,280 | 38.9 MB | ~190 px wide | 0 % | 99.3 % | 34.1 % | 65 % of all frames | 0.92, 0.96, 0.99 | 59, 54, 61 |
+
+**Reading:**
+- **The crop is always needed and always works.** All six videos are 1080×1920 portrait with faces of 133–190 px. Whole-frame detection failed on all of them. The keypoint crop found the face on 99.3–100 % of frames.
+- **`is_valid` varies by file, not systematically.** Four of six files are 96–99 % valid. One is 34 % and one is 7 %, and in both MediaPipe tracks nearly every frame. The earlier "roughly three times the usable data" holds only for such files. Across the set, the gain depends on how many files have low `is_valid`, which this sample cannot say.
+- **The head axes hold.** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with r ≥ 0.93 for yaw and roll in every file. Pitch is 0.77–0.97, and its slope varies (34–71 deg/unit).
+- **The yaw slope is consistently below 57.3** (43–54). Either MediaPipe's yaw under-reads relative to Seamless, or the reverse. Calibration per person absorbs a constant gain.
+- **Bitrate:** 0.47–0.80 GB per participant-hour across these files.
+
+## WebRTC AEC3 (livekit 1.3.0) on the Kokoro echo files, then MaAI and Silero (2026-12-01, 09:14Z)
+
+**Set-up:**
+- The 34 s files of the MaAI check: a 40 ms delay, a reverberant tail and a low-pass on the echo, where `maai.bleed` removed only 1–8 dB.
+- AEC: `livekit==1.3.0` `rtc.AudioProcessingModule(echo_cancellation=True)`, 16 kHz int16, 10 ms frames. Reference = the agent's clean TTS signal via `process_reverse_stream`, `set_stream_delay_ms(0)`.
+- The output was shifted by AEC3's 8 ms processing delay, as measured by the renderer/AEC note (adopt-renderer-aec.md).
+- Then MaAI `vad` and `vap` (en, Mimi), with the cleaned mic as channel 1 and the TTS signal as channel 2, and Silero 6.3 on the cleaned mic.
+
+**Results:**
+- **AEC3:**
+  - Echo removed: 28.8 dB and 31.4 dB on the two agent-only stretches.
+  - User-only speech passed at −0.2 dB.
+  - Speed: 34 s in 0.24 s on one container CPU.
+  - During the barge-in (user over agent), the user's component in the output, projected on the clean user signal, is **−13.6 dB**. AEC3's suppressor cuts the user's voice during double-talk. This matches the renderer/AEC note's synthetic double-talk results (−15 to −16 dB for a user under a loud echo).
+
+| MaAI on | `vad` ch1, agent alone | `vad` ch1, agent alone before barge-in | `vad` ch1, barge-in | `vap` p_now, agent alone |
+|---|---|---|---|---|
+| clean mic (no echo) | 0.0002 | 0.00005 | 0.74 | [0.05, 0.95] |
+| mic with echo | 0.83 | 0.74 | 1.00 | [0.38, 0.62] |
+| **mic after AEC3** | **0.002** | **0.00005** | **0.44** | **[0.04, 0.96]** |
+
+- **Silero after AEC3:**
+  - The false segments during the agent's speech are gone.
+  - The first user turn is found (10.5–13.7 s).
+  - The barge-in comes back only as fragments (18.7–19.0, 19.3–19.8, 20.2–20.9 s).
+
+**Reading:**
+- On this echo path, AEC3 is what makes MaAI and Silero usable: the agent's own voice no longer reads as the user.
+- What remains hard is barge-in itself. During double-talk the user's voice is attenuated and MaAI's `vad` falls from 0.74 to 0.44.
+- Options, none tested here:
+  - a lower interrupt threshold while the agent speaks;
+  - Kyutai STT's semantic VAD on the AEC output (as Unmute does);
+  - LiveKit-style "pause, then resume if no words follow".
+- Synthetic echo; the real MacBook path is unmeasured.

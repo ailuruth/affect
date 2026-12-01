@@ -7,6 +7,8 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 - [checks.md](checks.md): tools actually run in this session's container, with results.
 - [adopt-maai-timing.md](adopt-maai-timing.md): adoption note, MaAI `train/` for the timing model on Seamless.
 - [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md): adoption note, re-extracting Seamless faces with MediaPipe into the live channel space.
+- [adopt-renderer-aec.md](adopt-renderer-aec.md): adoption notes, LAM_WebRender pinning, browser echo cancellation, server-side AEC3.
+- [voice-expressive-tts.md](voice-expressive-tts.md): for the voice session. Expressive local TTS with non-verbal tags, quality evidence, Mac paths, aligners for timings, WORLD conflicts, evaluation tools.
 
 Rules used throughout:
 - Facts come from primary sources (README, LICENSE, paper, model card, PyPI/npm, the repository's latest commit). Anything unconfirmed is marked **(unverified)**.
@@ -15,6 +17,14 @@ Rules used throughout:
 
 ## Version log
 
+- **v8 (2026-12-01, 09:15Z):** new voice-expressive-tts.md for the voice session (non-verbal tags and quality first, speed not a filter). The "Notes for the other sessions" voice entry is rewritten from it.
+- **v7 (2026-12-01, 09:14Z):**
+  - **B1 rewritten** with the renderer/AEC note (adopt-renderer-aec.md) and a composite check:
+    - Chromium source says Chrome-wide AEC on macOS cancels WebAudio playback, which supersedes the older bug reports.
+    - livekit AEC3 restored MaAI's `vad` to clean-mic levels on a reverberant echo.
+    - Barge-in under double-talk is now the identified weak spot (B4).
+  - **B6 confirmed:** keep the pinned renderer. The Spark fallback is downgraded (no blendshapes).
+  - **A1 tempered** by five more Seamless files: the crop is always required, and the data gain depends on how often `is_valid` is low.
 - **v6 (2026-12-01, 09:08Z):** A1 checked on a real Seamless video, with a new adoption note (adopt-mediapipe-seamless.md).
   - A keypoint crop is required.
   - Re-extraction may triple the usable frames.
@@ -43,7 +53,8 @@ Rules used throughout:
    - **Checked on a real Seamless video (checks.md, one file, one person):**
      - Seamless videos are full-body portrait 1080×1920, and on full frames MediaPipe found **no** face. A crop from Seamless's own face keypoints gives 99.3 % detection at 3× real time per CPU process.
      - The output goes through `face_map.p0` unchanged.
-     - MediaPipe tracked 65 % of the frames that Seamless's `is_valid` rejects, and 10 of 11 sampled rejected frames show a clear face. Re-extraction may roughly triple the usable face data. It needs its own occlusion flag: a hand over the mouth still yields a "face".
+     - In the first file, MediaPipe tracked 65 % of the frames that Seamless's `is_valid` rejects, and 10 of 11 sampled rejected frames show a clear face. It needs its own occlusion flag: a hand over the mouth still yields a "face".
+     - **Five more files:** the crop works on all of them (99.5–100 %, whole frame 0/10 each). `is_valid` is 96–99 % in four of six files, and 34 % and 7 % in two. Re-extraction recovers data mainly in such low-validity files, so the overall gain is unknown.
      - `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the project's signs (r 0.90–0.99).
      - FAUValue agrees with the blendshapes on brows, eyes, smile and jaw (r 0.62–0.89), but not on cheek raise, pucker or corner depressor (r ≈ 0).
    - **Checked here, earlier:**
@@ -116,16 +127,33 @@ Rules used throughout:
 
 ## Top recommendations, area B (live stack), ranked
 
-1. **Measure the browser's echo cancellation, then add server-side WebRTC AEC3 fed with the exact TTS audio if leakage shows.** *Adopt.*
-   - **Why, from the container check (checks.md):** with a synthetic 40 ms reverberant echo, MaAI's crosstalk-aware `vad` took the agent's leaked voice as user speech, so nothing downstream rejects echo by itself.
-   - **Why, from sources:** users report (Chromium bug 687574) that Chrome's AEC reliably cancels only audio played through an RTCPeerConnection, and the page plays Kokoro through WebAudio. No source measures self-echo into the ASR on a MacBook.
+1. **Measure the echo that reaches the server through Chrome on the Mac. If it leaks, add WebRTC AEC3 from `livekit` 1.3.0 at `/audio` ingress, fed with the exact Kokoro PCM and with the reference never late.** *Adopt.*
+   - **Adoption note: [adopt-renderer-aec.md](adopt-renderer-aec.md)**, notes 2 and 3.
+   - **Why AEC is needed (container checks, synthetic echo):**
+     - Neither MaAI's 2-channel `vad` nor Silero rejects the agent's own voice.
+     - AEC3 removed 29–31 dB of a reverberant 40 ms echo, and after it MaAI's `vad` on agent-only speech fell from 0.83 to 0.002, the clean-mic level.
+     - `maai.bleed` managed only 2–8 dB on that path.
+   - **Chrome may already do it (Chromium source):**
+     - In Chromium main (161), plain `echoCancellation: true` on macOS uses Chrome-wide echo cancellation, which cancels all Chrome playback to that output device, WebAudio included. That would cover web/speech.js.
+     - `"remote-only"` covers WebRTC peers only, so it is wrong for this page.
+     - `"all"` (Chrome 141+) uses system loopback on macOS 14.2+ and delays the mic by ~170 ms.
+     - That the operator's stable Chrome matches main is unverified. This supersedes the older user reports (Chromium bug 687574) cited in live-stack.md.
+     - **Safari:** by WebKit source, Safari probably does not cancel WebAudio output (inferred, not tested).
+   - **Server AEC choice (synthetic test in the note):**
+     - `livekit` 1.3.0 removed 37–42 dB, `pywebrtc-audio` 0.2.0 (a 2020 extraction) 22–23 dB.
+     - Neither needs a delay hint for 60–300 ms.
+     - Both collapse (~5–6 dB) if the reference arrives 40 ms after its echo.
+     - Both add 8 ms.
    - **What changes:**
-     - The page reports playback timestamps.
-     - The server's audio input passes through `pywebrtc-audio` or `livekit.rtc.AudioProcessingModule` (both Apache-2.0, with macOS arm64 wheels). The Kokoro PCM is the reference.
-     - Request `echoCancellation: "all"` where `getCapabilities()` offers it.
+     - The page reports playback timestamps (`t_start` / `lag_ms` already exist).
+     - The server aligns the speech PCM from the speech output on that timeline, slightly early, and passes the mic through the APM before Kyutai, MaAI and the VAD.
      - Hugging Face speech-to-speech's `echo_canceller.py` is a worked example.
+   - **Effort (note's estimate):** 2–3 days, including the Mac measurement.
+   - **Known limit:** during double-talk AEC3 attenuates the user's voice by about 14–16 dB (both checks). See item 4.
 2. **Run MaAI live with two channels, after AEC: the cleaned mic, and the TTS signal as the second channel.** *Adopt (research licence).*
-   - **Condition (container check):** MaAI does not reject echo on its own. Its value here is the hold/shift, backchannel and nod predictions on clean channels, not echo rejection. Its built-in `maai.bleed` canceller handles clean delays (~30 dB) but not a reverberant 40 ms+ path (2–8 dB), so it is not the AEC.
+   - **Condition (container checks):**
+     - MaAI does not reject echo on its own. After AEC3, its `vad` and `vap` returned to clean-mic values on agent-only speech.
+     - Its built-in `maai.bleed` canceller handles clean delays (~30 dB) but not a reverberant 40 ms+ path (2–8 dB), so it is not the AEC.
    - **Models:**
      - `vap` for hold or shift;
      - `vad` for who is talking (on AEC output; see the condition above);
@@ -139,6 +167,7 @@ Rules used throughout:
    - **Keep `kokoro` pip as the parity reference.** It has had no commits since 2025-08.
    - **Install trap:** its first run installs spaCy `en_core_web_sm` from GitHub, so an offline Mac needs it supplied in advance.
 4. **Copy proven barge-in mechanics into the own loop.** *Adapt.*
+   - **Why this matters more after the checks:** after AEC3, the user's barge-in reaches MaAI's `vad` at 0.44 (0.74 on a clean mic), and Silero sees only fragments, because AEC3 attenuates the user during double-talk. Barge-in therefore needs a gate built for it, not only a VAD threshold.
    - **From Unmute:** an interrupt gate on Kyutai STT's semantic-VAD heads (exposed in moshi-mlx), and VAD interrupts ignored for the first ~3 s while AEC converges.
    - **From LiveKit:** a false-interruption resume (pause, then resume if no words follow within 2 s), and 1 s windows at the start and end of each bot turn where backchannels are ignored.
    - **What changes:** the server's speech-output control. No new dependency.
@@ -156,11 +185,21 @@ Rules used throughout:
      - Run it per synthesised sentence before playback, so its ~2 s context adds no delay.
    - **What changes:** `engine/output/visemes.py` gains an optional learned path, kept deterministic as the fallback, or blended (learned co-articulation, phoneme closures for p/b/m).
    - **Reference wiring:** OpenAvatarChat's LAM handler.
-6. **Pin and benchmark LAM_WebRender; keep Spark (MIT, active) as the fallback renderer.** *Adopt / adapt.*
-   - **Why:** LAM_WebRender is a built-only fork of the unmaintained GaussianSplats3D. Its latest npm release is 0.0.9-alpha.2 (2026-04-02), and no Apple Silicon fps is published.
-   - **What changes:**
-     - `engine/config/models.lock` pins the npm tarball, the bundle and its source map.
-     - An fps and latency benchmark in Safari and Chrome on the M1 Pro.
+6. **Keep LAM_WebRender at the pinned `0.0.9-alpha.1`, and archive its source map. Benchmark it on the M1 Pro.** *Adopt.*
+   - **Adoption note: [adopt-renderer-aec.md](adopt-renderer-aec.md)**, note 1.
+   - **Version check:**
+     - The module's sha256 matches `engine/config/models.lock`.
+     - Record the tarball sha1 `f88099fb…` and its sha512 integrity.
+     - 0.0.9-alpha.2 (2026-04-02) only comments out the orbit controls and initial look-at, which `web/face_lam.js` already handles. There is no reason to move.
+   - **The tarball ships a full source map** with readable `render.ts`, `Viewer.js` and `SplatMesh.js`. It is the only place the library source exists. It confirms `face_lam.js`'s assumptions:
+     - `getExpressionData()` is polled once per animation frame;
+     - head pose goes through the bones;
+     - gaze and blink go through the `eyeLook*` / `eyeBlink*` weights.
+   - **Fallback downgraded:**
+     - GaussianSplats3D upstream is no longer developed and recommends Spark.
+     - Spark 2.4.0 (MIT, 2026-10-20) moves splats with bones but has **no blendshapes**, so switching means rewriting the expression path.
+     - OpenAvatarChat's audio/ARKit sync (1 s slices, wall-clock frame pick) is cruder than the page's `t_start` / `lag_ms`, so there is nothing to adopt from it.
+   - **Still open:** the fps and latency benchmark in Safari and Chrome on the M1 Pro.
 7. **Benchmark parakeet-mlx (streaming, word timestamps, CC BY 4.0 weights) against mlx-whisper small for the final transcript.** *Adapt.*
    - **Why:** mlx-whisper and moshi-mlx have had no PyPI release since 2025-08. Pin both.
 8. **Keep the own websocket server; do not migrate to a framework.** *Skip the frameworks as runtimes.*
@@ -175,15 +214,26 @@ Rules used throughout:
 
 - **Data preparation (training/, research/data/):**
   - A1 items 1–3 and A2 items 4–5 are the parts of the job that should not be hand-built.
-  - **Answers to `engine/dyads/loader.py`'s open notes (one file):** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the same signs as `face_map.euler_deg`. `is_valid` drops whole 2 s blocks, many with a clear face.
+  - **Answers to `engine/dyads/loader.py`'s open notes (six dev files):** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the same signs as `face_map.euler_deg` (yaw and roll r ≥ 0.93 in every file; pitch 0.77–0.97). `is_valid` drops whole 2 s blocks, often with a clear face, and ranges from 7 % to 99 % per file.
   - Seamless's `head_encodings` and `gaze_encodings` come from Meta's Imitator models. The agent observed a `head_encodings` range of about −45…+31, which looks like degrees, while the paper's units suggest radians **(unverified)**.
   - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
-- **Voice:** Kokoro is the only small, Apache-licensed TTS here that returns timings. Of the LLM-codec TTS models with non-verbal tags (CSM, Orpheus, Dia, Chatterbox), several are dormant or retired (live-stack.md, part 2). None returns phoneme timings, so choosing one means taking item B5 (audio → face) as well.
+- **Voice (research/voice/, when it exists), from voice-expressive-tts.md:**
+  - **Try first:** Ming-3.0-tts-0.5B (MIT, released 2026-10).
+    - 14 inline event tags (`[Laughter]`, `[Sigh]`, `[Breathing]`, `[Uhm]` …) plus emotion, pitch and speed controls.
+    - Artificial Analysis arena Elo 1179, the best permissively licensed model listed.
+    - It runs in mlx-audio (8-bit: RTF 0.39, 2.2 GB on an M4 Pro, per its port).
+  - **Higher arena rank, non-commercial weights:** Breeze TTS 2 (Elo 1231) and Fish Audio S2 Pro (Elo 1105).
+  - **Richest tag set:** Higgs Audio v3 (NC).
+  - **No tag-capable model returns phoneme timings.** Words come from Qwen3-ForcedAligner-0.6B (Apache-2.0; 37.5 ms mean error per its card), phonemes from MFA (MIT).
+  - **Aligner offset (container check):** MMS_FA's word starts on Kokoro audio were 38–137 ms later than Kokoro's own timings. An aligner needs offset calibration before it drives the mouth, or audio → face (B5) can drive it instead.
+  - **Kokoro** (no tags, Elo 1061, native timings) stays the timing-safe baseline.
+  - **Project-rule flag:** emotion and style tags are label-driven controls of the kind `chatterbox.md` and `cosyvoice2-2024.md` judged inadmissible. Event tags (laugh, breath) are a separate decision for the voice session.
+  - **WORLD:** re-rendering pitch over laughs and breaths is untested (inference only).
+
 - **Live stack (integration/ailurini/):** items B1–B6 apply unchanged. The view page plays her voice through `web/speech.js`, so B1's playback-timestamp change lands there too.
 
 ## Not yet checked (the loop's next steps)
 
 - Install and run, in the container:
   - WebRTC AEC3 (`pywebrtc-audio` / `livekit`) on the same synthetic echo files as the MaAI check;
-- Confirm Chrome's `echoCancellation: "all"` shipping status, and the LAM_WebRender API for head pose and gaze.
 - Re-check newer releases in both areas.
