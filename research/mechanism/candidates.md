@@ -475,3 +475,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round Z):** one shared not-harm test should replace the separate warmth and harm signals in both designs (CZ1); answer onsets must be signed so aversion never counts as answering (CZ2); gate thresholds start at the false-open budget (ln 10⁴), not below it (CZ1); a harmful partner whose responses depend on her is still the one case no gate here closes reliably (CZ1, CZ2).
 
 **New operator question (round Z, recorded, undecided):** whether a partner who keeps looking at her but has stopped tracking her movements may go on feeding her (Z1).
+
+## IS-v2 round AA (candidates/is-v2-round-AA/) (table written by the coordinator from the critiques, added 2026-12-01T23:31:39Z)
+
+**Round AA (first slow-pace round: lines 1, 2 and 4 deepened, one new shared not-harm test; critiques complete, CAA1–CAA2, each reviewing all four; 0 fatal). Both critics name AA4 most original. Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained.
+
+| Id | Parent / field | Core | Cost, M1 (est.) | Critics | Named most original by | Fatal |
+|---|---|---|---|---|---|---|
+| AA1 | X2 + Z2 (line 1) | probe and second port with the shared gate: 2-s sign-coin probes and 30-s bid slots, signed onsets, evidence frozen at block start, sized liveness bet; opens ~4 h at r = 0.05 (31–37 h at one probe per 20 s); null ≤7.5e-4 pooled | as X2 (~45M; $21–54/run) | CAA1, CAA2 | — | none (CAA2: stonewaller opens in ~4 h, open 95 % → close-only bid check that sticks. CAA1: liveness drops a still-answering partner in 6–7 h when mimicry fades → close only when both signals fall) |
+| AA2 | T2 (line 2) | return route: depth fed by need-free contact hours; letting go by total daily intake; yearning = depth; quiet-life depth 0.45 at 1 y, 0.03 at 10 y; opens 92–103 / 32–35 / 9–10 h | as T2 ($80–230/run) | CAA1, CAA2 | — | none (CAA1: decides depth.falls, letgo.floor and possibly depth.zero_sum by construction → switches; reactive control 9.5–10×, at the edge) |
+| AA3 | W2 (line 4) | held droplet: sore spots only from hurtful endings above a matched null (hurt.avoid); nine endings; evening tier; loved −0.90 vs sore −0.41; back from withdrawal in 22–93 d; opens 43 / 23–25 / 9–10 h | as W2 ($160–480 programme) | CAA1, CAA2 | — | none (CAA1: shy partners who answer read as stonewallers; reactive control 8–9×, under the bar) |
+| AA4 | new: shared not-harm test | one bit read from her relief or strain after randomised bids; starts closed; two e-processes (mean strain, severe-strain rate) must reject harm; alarms close; false reopen ≤1e-4 per relationship; harmful kinds 0/16,000; warm opens 17–68 h, neutral/quiet/disagreeing/sad 51–168 h | small (a test, not a core) | CAA1, CAA2 | CAA1, CAA2 | none (CAA2: cycling warm/harmful partner gets through on 36–43 % of harmful-phase bids → escrow after alarms; with AA4 in series any gate opens for a neutral partner in ~55–110 h. CAA1: her own bad month closes a kind partner 95–96 % → baseline when he is away, topic strain to sore spots; ordinary kind partner waits ~4–8 weeks → escrow) |
+
+**Shared findings (round AA):** escrow intake while any gate or harm test is deciding; a close-only bid check against stonewalling; harm read against her own baseline when he is away; the critics disagree on how strict AA4 should be (recorded for the operator).
+
+**New operator question (round AA, recorded, undecided):** how strict the not-harm test should be (harder against cyclical harm vs softer against her own stress); AA2's depth.falls, letgo.floor and depth.zero_sum returned to switches.
