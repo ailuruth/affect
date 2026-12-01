@@ -87,6 +87,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v33 (2026-12-01, 12:31Z):** Q59 (disk below floor): noted `uv cache prune/clean` and `hf cache prune/rm`, the tools' own cache managers, checked here.
 - **v32 (2026-12-01, 12:10Z):** B6 fallback renderer read for FLAME mode. It has the same `updateFlameBones` hook that the page's patch overrides.
 - **v31 (2026-12-01, 12:10Z):** D180 noted (new reference video, FATE in the page's FLAME mode). B5 keeps the mouth in ARKit: callable's FLAME 2023 Open output vs FATE's FLAME 2020 is unverified. B6's fallback must also take the FLAME drive.
 - **v30 (2026-12-01, 11:16Z):** D179's first Mac lag result added (not yet parity). The Mac disk floor noted, with the disk cost of each recommended addition.
@@ -379,6 +380,10 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
   - **Project-rule flag:** emotion and style tags are label-driven controls of the kind `chatterbox.md` and `cosyvoice2-2024.md` judged inadmissible. Event tags (laugh, breath) are a separate decision for the voice session.
   - **WORLD:** re-rendering pitch over laughs and breaths is untested (inference only).
 
+- **Disk (Q59, 12:31Z): the caches have their own managers.** The voice folder's `uv-cache` and `~/.cache/huggingface` are tool caches. The tools free them safely, which is better than deleting folders by hand:
+  - **`uv cache prune`** removes only dangling entries and cached environments; **`uv cache clean <pkg>`** clears specific packages; **`uv cache size`** reports usage. Checked on uv 0.11.32. Pass **`--cache-dir`** for a cache outside the default.
+  - **`hf cache ls`** lists cached repositories. **`hf cache prune`** removes detached revisions and incomplete downloads. **`hf cache rm <repo>`** removes one repository. **`hf cache verify <repo>`** checks checksums. Checked on huggingface_hub 2.5.0. Older releases name these `huggingface-cli scan-cache` / `delete-cache`.
+  - Pinned models outside these caches (models.lock) are unaffected.
 - **Live stack (integration/ailurini/):** items B1–B6 apply unchanged. The view page plays her voice through `web/speech.js`, so B1's playback-timestamp change lands there too.
 
 ## Open items (the loop's next steps)
