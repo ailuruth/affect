@@ -2,6 +2,31 @@
 
 Newest first.
 
+## Report 16: two decisions for you on the internal state (IS-6) (2026-12-01T05:08:37Z)
+
+**Where it stands.** Round 4 (IS-6, candidates/internal-state-round-4.md) was critiqued (critique-internal-state-round-4.md). The design holds in outline, and round 5 is narrow. But one fix is your decision, and a second is a trade-off you should know about.
+
+**Q-IS1. How strongly should the agent's needs move what it does?**
+
+The problem, measured: with a one-step-ahead value and a cap on how far any need can tilt a choice, the needs barely move choices (about 1/10,000 of the cap in a typical moment). A choice that would fully satisfy a need still moves it only a little. The cap is right; the value it caps is too short-sighted.
+
+- **(a) Needs mostly colour expression, not choice.** The state shapes the face, voice and timing through its learned readouts and reflexes. Choices of words and acts are left almost entirely to Claude and to habit. Simple and safe, but the bond need would hardly ever make the agent *do* anything to seek you.
+- **(b) Needs drive choice, capped (my recommendation).** The agent learns a longer-range value of its needs: how much a choice helps over the next minutes, not the next 3 seconds. Any single choice is still tilted by at most a fixed amount (2 nats, about 7:1 odds between two otherwise-equal options). With a bond deficit it would then noticeably seek warm contact. Satiation still caps how much it seeks, and the pull fades as the need is met.
+- **(c) Stronger.** A higher cap (for example 4 nats, about 55:1). More visibly driven by its needs; more room for the flattery drift the measurements watch.
+
+**Q-IS2. A sad but engaged partner.** Through the current avatar, the agent can read back only a mouth smile from your face. It cannot see cheek-raising (the genuine-smile cue), frowns or eye-widening, so the face channel of its bond need is a mouth-smile read today. When you are sad but engaged, the bond need is satisfied only through your gaze and words, which it must learn by living.
+
+- **(a) Accept it for now** (my recommendation). Gaze and words carry that case. It is measured as living check L1, and if L1 fails the face work comes first.
+- **(b) Ask the build session to widen what the avatar's face can show and read back** (cheek raise, frown, eye widening) before the internal state is built.
+
+**Also fixed in round 5, without your input:**
+- the liveness test, made truly non-gameable;
+- the memory's learning steps, which had been put upside down on the fastest memory;
+- the per-person normalisation, which would have read sustained warmth as neutral;
+- the safety need, which would have rewarded making you predictable;
+- the timing cap;
+- a buildable training spec.
+
 ## Report 15: the internal state, three design rounds and where it stands (2026-12-01T04:42:12Z)
 
 **Reading round 7 is complete:** about 50 notes on allostasis and homeostatic reinforcement learning, social homeostasis and bonding, embodied simulation, state-space and attention models, and continual learning. They are indexed in index.md.
