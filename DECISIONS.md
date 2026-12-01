@@ -1735,3 +1735,7 @@ The remaining holdings are listed for the operator's decision; none were removed
 - Nothing was kept, but downloads and load were wasted.
 - **Fixed:** WAV is read with scipy (scaled by its integer type), and three consecutive failures stop the run, so a systematic error cannot loop again.
 - The next run, in a gap, starts with one file.
+- **First real run (2026-12-01T11:15:02Z):** the tool works.
+  - **The first file** (V00_S0124_I00000374_P0184): 189 of 193 words matched, median lag 0.64 s.
+  - **Then the disk guard refused the next audio downloads:** free disk is at the 26-GB floor (26 GB free). The voice session's candidate weights (~/affect-models/voice) stand at 15 GB, and that session deletes them after measuring.
+  - Q51 pauses until there is room. The build leaves the voice session's files alone, and the 4.4-GB ~/.cache/huggingface, whose owner is not clear from here.
