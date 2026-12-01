@@ -4,7 +4,7 @@ Designer L1, written 2026-12-01. Parent: candidates/is-v2-round-H/H1-braid-dyad.
 
 **Binding inputs:** round-L 00-brief.md and the chain it carries (round K, I, H and E briefs; candidates/is-v2-round-E/pre-s7-fixes.md with its addendum, the shared answer set); problem-internal-state-v2.md (every operator decision); brief.md Principles; constraints.md as annotated; round-A 00-designer-brief.md (ten items, Addendum 2) and 00-primitive-addendum.md; candidates.md shared findings of rounds E–H; report.md Report 30 (including its corrections to candidates.md: H1's sated-only adapter is accepted; "adapters must not train while sated" is a finding on H3).
 
-**Marks.** [ran] = checked by me in this session with small numpy/scipy scripts (numpy 2.5.3, scipy 1.18.1) in /tmp/claude-0/-home-user-affect/66fc132b-d639-5649-8220-f16715d5f728/scratchpad/l1/ (braid.py, gens.py, fastform.py; c1_form.py, c1b–c1j.py for the norm and the gain; c2_route.py routing; c3_g0.py the first gate; c4_preage.py pre-aging; c5_bond.py the bond; c6_swap.py the order-swap check; c7_g0p.py the probe's power; c8_sub.py sub-steps). None is in the repository. [CH2], [CH3] = that critic's check, cited; re-run by me where marked [ran]. [mem] = from memory, not checked in an original this session.
+**Marks.** [ran] = checked by me in this session with small numpy/scipy scripts (numpy 2.5.3, scipy 1.18.1) in /tmp/claude-0/-home-user-affect/66fc132b-d639-5649-8220-f16715d5f728/scratchpad/l1/ (braid.py, gens.py, fastform.py; c1_form.py, c1b–c1j.py for the norm and the gain; c2_route.py routing; c3_g0.py the first gate; c4_preage.py pre-aging; c5_bond.py the bond; c6_swap.py the order-swap check; c7_g0p.py, c7b_g0p.py, c7c_g0p.py the probe's power; c8_sub.py sub-steps). None is in the repository. [CH2], [CH3] = that critic's check, cited; re-run by me where marked [ran]. [mem] = from memory, not checked in an original this session.
 
 ---
 
@@ -36,6 +36,7 @@ Designer L1, written 2026-12-01. Parent: candidates/is-v2-round-H/H1-braid-dyad.
 | Routing by order | "content reaches memory **only if** crossed after him" | **Restated by mass** (CH3's numbers reproduced): selectivity is set by the crossing pair's mass sum s; 16–95 at s ≤ 0.2, 3–7.5 at s ≈ 0.3–0.5, 1.0 at s = 2/3 [ran]. Masses become the **dial between order layers**: like-channel heads carry routing, group and whole-body heads carry windings | §0.4, R-CH3.O2 |
 | The core's account | three layers with witnesses | plus **what each layer carries for an affective dyad, band by band**, and **reconsolidation by re-braiding**: a recalled memory changes only by what the present routes onto its ghost strands | §0.6, §0.7 |
 | First gate G0 | crossing rate, one-sided figures from one definition | the transport's own count (half-turns of the unwrapped angle). Under it the crossing rate is nearly blind to both being in step and following (0.96–1.08) [ran]; nearness sees in-step (1.15–4.81); winding variance sees fast following (0.74). G0 now only rules out "no dyadic structure at the lift"; order is decided by **G0′** (probe at its real feature count, power re-run) and a new **G0″, the order-swap check** on commutator windows | §9.4 |
+| Probe gate G0′ | ΔR² ≥ 0.002 against 0 | **permutation-corrected ΔR²**: the raw statistic is biased by the probe's variance (null −0.0055 at 50k windows, −0.0008 at 400k), so real effects of 0.002–0.003 failed; corrected, null 0.0001 and true 0.003 passes 4/4 [ran] | §9.4, R-CH2.O4 |
 | Pre-aged starts | a simulated life per window (up to ≈ 5× the main compute [CH2]) | **closed-form periodic steady state**, S* = (I − Φ_cycle)⁻¹ b_cycle; matches 3,000 simulated days to 2.7·10⁻¹⁶ [ran]; ≈ +2 % of an epoch | §7.1, R-CH2.O1 |
 | Live kernel | "5–12 ms, dispatch-dominated" | one fused native loop (C/NEON on one performance core) or a batched product tree; adaptive sub-steps add ≈ 1 sub-step per fast step [ran]; rule before stage 2 | §8, R-CH2.O2 |
 | Bond intake | affiliative display above his rest, answers by s_ans | plus an **attentive-presence** term (his gaze on her while present and not cold), not an answer, so the bond satiates at s_ans = 0 and with a calm partner who never smiles [ran] | §4.5 |
@@ -89,7 +90,7 @@ CH3's half-turn figures (in step 1.02/1.01/1.03; following 1.29/1.07) agree on i
 
 **R-CH2.O3 (rollback and months target in relative units).** *Change.* Roll back a night if probe-set L_self rises by > 0.01 nats/frame over day 0 with person-cluster CI excluding 0; target BWT ≥ −0.01 nats/frame over 90 simulated days (§5.5).
 
-**R-CH2.O4 (G0′'s power check does not match its real feature count).** *Change, re-run.* Features reduced to the top 256 J by training variance (Re and Im, signed-log) plus per-head J norms, and 8 fixed random-vector images per head for (c). [ran, c7_g0p.py; 50,000 windows, 600 people, 30 % held out by person, 150 abelian + 264 J features, heavy-tailed J, ridge with CV, person-cluster bootstrap] [G0P]. Rule (§9.4): if a planted effect of the size the rule needs is not recovered at ≥ 80 % power at the real window count, G0′ is reported as underpowered, not NO-GO.
+**R-CH2.O4 (G0′'s power check does not match its real feature count).** *Change, re-run.* Features reduced to the top 256 J by training variance (Re and Im, signed-log) plus per-head J norms, and 8 fixed random-vector images per head for (c). [ran, c7_g0p.py, c7b_g0p.py, c7c_g0p.py; 150 abelian + 264 J features, heavy-tailed J, signed-log, 30 % of people held out, λ by inner cross-validation on training people, person-cluster bootstrap] **CH2's worry holds and is worse than stated:** the probe's own variance biases ΔR² against 0. At 50,000 windows the null gives −0.0055 ± 0.0014, so a true ΔR² of 0.003 reads −0.0026 and H1's rule (≥ 0.002, CI > 0) passes in 0 of 20 runs (true 0.005: 1 of 20). At 400,000 windows (V00 has ≈ 5·10⁵ 10-s windows per slot order) the null bias is −0.0008 ± 0.0001 and true 0.002 still fails (reads 0.0011; 0 of 5), true 0.005 passes (5 of 5). **Repair:** the statistic becomes ΔR² of the block **minus ΔR² of the same block with its rows permuted within person** (same dimension, same variance cost): null 0.0001 ± 0.0001 (0 of 4 pass); true 0.003 reads 0.0032 ± 0.0002 and passes 4 of 4. Rule (§9.4): computed at V00's real window count; if a planted ΔR² of 0.003 is not recovered at ≥ 80 % power there, G0′ is reported as underpowered, not NO-GO.
 
 **R-CH2.O5 (need heads cannot be identified on Seamless).** *Change.* Initial stores come from the pre-aged closed form (O1) with the person's sampled history; the need-free path gets session-time and turn-count inputs, so warm-up and fatigue have a need-free carrier; G1 gets the time-shuffled-store arm with CH2's rule (§4.10, §9.4).
 
@@ -120,7 +121,7 @@ CH3's half-turn figures (in step 1.02/1.01/1.03; following 1.29/1.07) agree on i
 
 ### R-H1: H1's own claims that failed, and one new failure found here
 
-**R-H1.1 (P8 ≤ 7.33).** Withdrawn; replaced by the form bound (R-CH3.O1). **R-H1.2 ("only if").** Restated (R-CH3.O2). **R-H1.3 (G0 in-step 0.92/0.78/0.34).** Withdrawn: those were a projection count; under the transport's count in-step is 1.00–1.08 (R-CH3.O3). **R-H1.4 (pre-aging "seconds of GPU per life").** True per life, false in aggregate (R-CH2.O1). **R-H1.5 (the floor bounds gain).** New: it does the opposite over long runs (R-CH3.O1 item 5, §0.3). **R-H1.6 (answers from 0.1 s).** Corrected to 0 s.
+**R-H1.1 (P8 ≤ 7.33).** Withdrawn; replaced by the form bound (R-CH3.O1). **R-H1.2 ("only if").** Restated (R-CH3.O2). **R-H1.3 (G0 in-step 0.92/0.78/0.34).** Withdrawn: those were a projection count; under the transport's count in-step is 1.00–1.08 (R-CH3.O3). **R-H1.4 (pre-aging "seconds of GPU per life").** True per life, false in aggregate (R-CH2.O1). **R-H1.5 (the floor bounds gain).** New: it does the opposite over long runs (R-CH3.O1 item 5, §0.3). **R-H1.6 (answers from 0.1 s).** Corrected to 0 s. **R-H1.7 (G0′'s rule "ΔR² ≥ 0.002, CI > 0").** New: biased by the probe's own variance; replaced by a permutation-corrected statistic (R-CH2.O4).
 
 ### Failed results, corrected (one table)
 
@@ -131,6 +132,7 @@ CH3's half-turn figures (in step 1.02/1.01/1.03; following 1.29/1.07) agree on i
 | "Reaches memory only if crossed after him" (§0.3) | ratio 1.00 at masses 1/3 [CH3] | three regimes by pair mass s (§0.4) | [ran] c2_route |
 | G0 in-step 0.92/0.78/0.34 (R-CE2.O5) | definition-dependent [CH3] | transport's count: 1.00–1.08; G0 rebuilt | [ran] c3_g0 |
 | Pre-aging cost "seconds" (R-CE2.X1) | up to ≈ 5× the main compute [CH2] | closed form, 2.7·10⁻¹⁶ against 3,000 days, ≈ +2 % | [ran] c4_preage |
+| G0′ rule ΔR² ≥ 0.002 against 0 (§9.4) | null −0.0055 at 50k windows, −0.0008 at 400k; true 0.002–0.003 fails | permutation-corrected ΔR²: null 0.0001, true 0.003 → 0.0032, passes 4/4 | [ran] c7, c7b, c7c |
 | Hurt settings "leak", "cap" (§10.2 e) | raise long-run intake (round-H shared finding) | debt inside the total; intake unchanged | [ran] c5_bond |
 
 ---
@@ -465,7 +467,7 @@ S⁰ (pole massless, pole row masked), S⁺ (pole at mass μ̄ ĉ_m ≤ 0.2), Δ
 
 In the two bond heads, fixed directions e_0, e_j of the value space carry intake:
   S^{bond}_t = λ_b G_t S^{bond}_{t−1} + (1 − λ_b) ê_t ⊗ (a^{(0)}_t e_0 + a^{(j)}_t e_j),
-and the **bond total** T_x = Re⟨e_x, Σ_k μ_k S^{bond}[k]⟩ obeys, by μᵀ conservation, the scalar recursion T_x,t = λ_b T_x,t−1 + η a^{(x)}_kept,t. The total is split into a **felt amount** F_x and a **hurt store** H_x (§4.6), T_x = F_x + H_x, H_x ≤ H_max. The deficit is d_x = F*_x − F_x; **relieving intake is kept only while T_x < F*_x − δ.** F_0 receives from anyone present and live (strangers at σ_str); F_j only from person j. Person-specific set point F*_j = F*_max h_j (C10 graft). The braid adds **where** the bond content sits and in what order it was carried there; the B_0 and B_j poles' Δ-slices read that location while charged.
+and the **bond total** T_x = Re⟨e_x, Σ_k μ_k S^{bond}[k]⟩ obeys, by μᵀ conservation, the scalar recursion T_x,t = λ_b T_x,t−1 + (1 − λ_b)⟨μ, ê_t⟩ a^{(x)}_kept,t, written T_x,t = λ_b T_x,t−1 + η a^{(x)}_kept,t below. The total is split into a **felt amount** F_x and a **hurt store** H_x (§4.6), T_x = F_x + H_x, H_x ≤ H_max. The deficit is d_x = F*_x − F_x; **relieving intake is kept only while T_x < F*_x − δ.** F_0 receives from anyone present and live (strangers at σ_str); F_j only from person j. Person-specific set point F*_j = F*_max h_j (C10 graft). The braid adds **where** the bond content sits and in what order it was carried there; the B_0 and B_j poles' Δ-slices read that location while charged.
 
 **Rate identity (argument).** Summing the recursion, η × (time-average kept intake) = (1 − λ_b) × (time-average T_x), and intake is kept only while T_x < F*_x − δ. So long-run relieving intake ≤ (1 − λ_b)(F*_x − δ + η a_max)/η per component. Hurt moves amount between F and H and never enters T's recursion, so it cannot change long-run intake. Beyond the dead zone the pull is exactly zero (Prop. L2).
 
@@ -730,9 +732,19 @@ Chained same-pair interactions (episode band carried vs reset); improvised repea
 
 **G0′: does the order-dependent part carry anything, untrained? (CPU; $10–30)**
 - Per 10-s window, from the frozen G0 lifts and the dial's lower-end masses: (a) abelian features (windings, half-turn counts, precedence cross block, together); (b) the top 256 J (Re and Im, signed-log) plus per-head J norms; (c) holonomy features: ‖G_W − I‖, χ_W at four roots of unity, the images of 8 fixed random fibre vectors under G_W.
-- Target: her standardised face/prosody change 10–60 s ahead. Person-cluster ridge probe; λ chosen by inner cross-validation on training people only; held-out people.
-- Power at the real feature count [ran, c7_g0p.py]: [G0PTAB].
-- **Rule:** if ΔR²((c) | a, b) ≥ 0.002 with CI > 0 → G1 with all arms. If only ΔR²((b) | a) ≥ 0.002 with CI > 0 → G1 runs, prior rung nilpotent-2. If neither, and the planted-effect power at this window count is ≥ 80 % → skip G1's Full arm, build the abelian rung, report. If power < 80 % → G0′ is **underpowered**, not NO-GO: G1 decides.
+- Target: her standardised face/prosody change 10–60 s ahead. Person-cluster ridge probe; λ chosen by inner cross-validation on training people only; held-out people; all V00 windows (≈ 5·10⁵ per slot order).
+- **Statistic (permutation-corrected):** ΔR² of a block over the blocks below it **minus** ΔR² of the same block with its rows permuted within person; person-cluster bootstrap CI.
+- **Power at the real feature count** [ran, c7_g0p.py, c7b, c7c; 150 abelian + 264 J features]:
+
+| Windows | True ΔR² | Raw ΔR² (H1's statistic) | H1's rule passes | Permutation-corrected | Corrected rule passes |
+|---|---|---|---|---|---|
+| 50,000 | 0 | −0.0055 ± 0.0014 | 0/20 | — | — |
+| 50,000 | 0.003 / 0.005 | −0.0026 / −0.0012 | 0/20 / 1/20 | — | — |
+| 400,000 | 0 | −0.0008 ± 0.0001 | 0/5 | 0.0001 ± 0.0001 | 0/4 |
+| 400,000 | 0.002 / 0.005 | 0.0011 / 0.0040 | 0/5 / 5/5 | — | — |
+| 400,000 | 0.003 | — | — | 0.0032 ± 0.0002 | 4/4 |
+
+- **Rule:** if the corrected ΔR²((c) | a, b) ≥ 0.002 with CI > 0 → G1 with all arms. If only the corrected ΔR²((b) | a) ≥ 0.002 with CI > 0 → G1 runs, prior rung nilpotent-2. If neither, and a planted ΔR² of 0.003 is recovered at ≥ 80 % power at this window count → skip G1's Full arm, build the abelian rung, report. If power < 80 % → G0′ is **underpowered**, not NO-GO: G1 decides.
 
 **G0″: the order-swap check (new; the decisive data check for layer 2; CPU; $5–15)**
 - **Windows:** commutator windows: 10-s windows in which every pair of a triple (her k, his k, his F6) has net winding 0, and |J| exceeds the median |J|. On OU-like motion there are ≈ 25 zero-winding windows per triple-hour and ≈ 3 commutator windows [ran, c6_swap.py]; with 12 channels and 3 choices of third strand, ≈ 100 per hour pooled, ≈ 1.4·10⁵ on V00's ≈ 1,400 h.
