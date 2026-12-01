@@ -301,9 +301,9 @@ The three regions appear from the answer regimes alone:
 - **rejects distress:** a high internal deficit with distress bids pushed *below* base (deactivation), and play untouched;
 - **intermittent:** learned volatility, inflated uncertainty, a chronic deficit and raised bids (hyperactivation).
 
-**Two ablations of the equations:**
-- removing the efficacy factor (tilt ∝ d alone) makes the rejected agent bid *more*, not less;
-- removing the volatility update makes the intermittent agent indistinguishable from a moderately responsive one.
+**Two ablations of the equations, run the same way:**
+- **Removing the efficacy factor** (tilt ∝ d alone) makes the rejected agent bid *more*, not less: its distress bid rate is 0.96 instead of 0.025.
+- **Fixing q = 0.01** (no volatility update) makes the intermittent agent indistinguishable from a steady 0.55 answerer: deficit 0.21 against 0.22–0.24, bid rate 0.10–0.12 for both.
 
 What this shows is only that the equations produce the claimed regions. Whether humans' and her own lived regions look like this is the evaluation (§10).
 
