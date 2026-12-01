@@ -798,3 +798,35 @@ Q52 carries the correction.
 - **Tests:** tests/test_video_filter.py.
 
 **Next:** the choice of tracker and training method by published metrics (a research pass is under way), then the GPU package.
+
+## Her video avatar: the method, by published metrics (D174; 2026-12-01T07:07:30Z)
+
+**FATE** (zjwfufu/FateAvatar, MIT).
+
+**Benchmarks:**
+- **NeRSemble mono-FLAME-avatar benchmark, v1:**
+  - unseen viewpoints: FATE 19.107 / 0.820 / 0.220, CSIM 0.770; FlashAvatar 16.300 / 0.731 / 0.386, CSIM 0.304;
+  - train viewpoints: FATE 23.741 / 0.853 / 0.135, CSIM 0.899;
+  - GaussianAvatars is not listed;
+  - above FATE: RGBAvatar (an MLP maps parameters to blendshape weights) and CAP4D (19.767 / 0.821 / 0.185 / 0.793).
+- **FATE paper Table 1** (overall): FATE 28.37 / 0.9439 / 0.0586, FlashAvatar 27.41 / 0.9322 / 0.0603, GaussianAvatars 26.20 / 0.9343 / 0.0804. FATE leads on every dataset in PSNR.
+
+**Renderer fit:**
+- **FATE:** Gaussians are barycentric on FLAME triangles with a learned normal offset, learned expression blendshapes (delta_shapedirs, linear), pose correctives and delta_vertex. No network at inference. The rotation follows the triangle frame and the scale the face's scale ratio.
+- **FlashAvatar:** an MLP every frame (6 × 256).
+- **GaussianAvatars:** triangle frames with rotation and scale per frame, nonlinear in expression.
+
+**The conversion to the page:**
+- **Each Gaussian's expression direction:** the barycentric mix of its triangle's vertices' FLAME shapedirs plus FATE's learned delta_shapedirs. This is exact.
+- **The binding:** the export's triangle and barycentric point, which gives pix_to_v_idx and pix_bary as in the UIKA export. FATE uses FLAME 2020, the same 5,023 vertices in FLAME's order, so the D170 topology converter applies directly.
+- **Approximated, and reported against FATE's own renders:** the normal offset's turning, the pose correctives, and the frozen rotation and scale.
+
+**The pipeline, for the package:**
+1. the frame filter (tools/face/video_filter.py);
+2. INSTA preprocessing (MICA identity, then metrical-tracker), as released;
+3. FATE's train_mono_avatar;
+4. train_generate_pseudo with SphereHead (Q55; one flag);
+5. train_full_avatar;
+6. an export to avatar.npz with test vectors, as for UIKA.
+
+**Stated costs:** FATE about 1.0 h on INSTA on one A6000; completion about 15 min. Its repository is tested on RTX 3090/3080/V100, so ≥ 24 GB will do, and an A40 (48 GB) is fine.

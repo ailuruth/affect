@@ -1619,3 +1619,30 @@ M6 (state uptake) is not a copy guard and continues.
   - output as FLAME-bound Gaussians for the page's FLAME mode, with test vectors;
   - one Ampere GPU, one command, a log, ALL_DONE.
 - **The current UIKA avatar (D170) stays live** until the new one is measured by ArcFace CSIM against REF, per yaw.
+
+## D174. Her video avatar is trained with FATE; tracking with FATE's own INSTA pipeline (recorded 2026-12-01T07:07:30Z)
+
+**Picked by published metrics** (D173 named GaussianAvatars, FlashAvatar or FATE):
+
+| Source | FATE | FlashAvatar | GaussianAvatars |
+|---|---|---|---|
+| NeRSemble mono-FLAME-avatar benchmark v1, unseen viewpoints: PSNR / SSIM / LPIPS / CSIM | 19.11 / 0.820 / 0.220 / 0.770 | 16.30 / 0.731 / 0.386 / 0.304 | not listed |
+| FATE paper Table 1, overall | 28.37 / 0.9439 / 0.0586 | 27.41 / 0.9322 / 0.0603 | 26.20 / 0.9343 / 0.0804 |
+
+- **The only full-head (360°) method of the three,** which is what her profile needs.
+- **No network at render time:** Gaussians sit at barycentric points on FLAME triangles with a normal offset and learned expression blendshapes, so the expression motion converts exactly to the page's format. Rotation, scale and the normal offset's turning are approximated, and the approximation is reported.
+- **Not chosen:**
+  - FlashAvatar runs an MLP every frame;
+  - GaussianAvatars has no monocular benchmark score and ranks below FATE in its paper;
+  - CAP4D and RGBAvatar, above FATE on the benchmark, need a network or shading the renderer lacks (RGBAvatar), or were not on the operator's list for this step (CAP4D).
+
+**Tracker:** FATE reads the INSTA (MICA + metrical-tracker) or IMAvatar layouts only, so INSTA's pipeline is used as released, not VHAP, which would need a converter. Its licence is MPI non-commercial, like FLAME.
+
+**Limits:**
+- FATE cannot start from her UIKA avatar (no initial-Gaussian loader).
+- It needs FLAME 2020 (the operator's account, entered on the GPU machine).
+- The completion's SphereHead licence is unclear: Q55. By default it is included and can be switched off with one flag.
+
+**Sources:** the NeRSemble leaderboard (kaldir.vc.cit.tum.de/nersemble_benchmark), arXiv 2411.15604v2, and the repositories' code. The reading is recorded in research/build/face-avatar.md.
+
+**Also, M6:** both extraction shards had hung since about 02:10 UTC on a dropped connection (urlretrieve has no timeout); 34 conversations had failed before. A 120-s socket timeout was added and the shards restarted. The run resumes and retries the failed ones.

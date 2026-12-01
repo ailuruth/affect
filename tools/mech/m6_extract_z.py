@@ -82,6 +82,8 @@ def main(argv=None) -> int:
     a.add_argument("--shard", default="0/1", help="i/n: this process takes conversations i, i+n, ... (parallel runs)")
     a.add_argument("--threads", type=int, default=4)
     x = a.parse_args(argv)
+    import socket
+    socket.setdefaulttimeout(120)        # a dropped connection fails the file (logged, retried on the next run), never hangs
     from engine.config import disk
     from engine.dyads import loader as Ld
     import torch

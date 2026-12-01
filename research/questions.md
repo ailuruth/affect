@@ -2,6 +2,18 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q55. Her video avatar: FATE's full-head completion uses SphereHead, whose licence is unclear. Use it? (2026-12-01T07:07:30Z)
+
+**The choice so far (D174):** FATE (zjwfufu/FateAvatar, CVPR 2025, MIT code). It ranks above FlashAvatar on the NeRSemble benchmark, and above GaussianAvatars and FlashAvatar in its paper. It is the only one of the three that completes the unseen sides and back of the head, which is the reason her profile looks wrong today. Its result converts to the page's renderer, and the expression part exactly.
+
+**The open point.** FATE fills the unseen side views by inverting her into **SphereHead**, a pretrained 3D head generator (github.com/lhyfst/SphereHead). The weights come from a CUHK SharePoint link. The README shows a CC BY 4.0 badge, but there is no licence file, and the code is "heavily based off" EG3D and PanoHead (NVIDIA's EG3D licence is non-commercial).
+
+**Options:**
+- **(a) Use it,** recommended. Treat it as non-commercial, as you accepted for CAP4D and FLAME. Her profile is then completed.
+- **(b) Skip the completion.** FATE then trains only on what the video shows. The slow head turns in your video still give real side views, but whatever the video never shows stays unfilled or average.
+
+**Default if you don't answer:** the package includes the completion as a separate step that can be switched off with one flag, so nothing waits.
+
 ## Operator decisions, 2026-12-01 (given in chat; recorded 2026-12-01T06:58:15Z): copying is not prevented; Principle 6 rewritten; her face from a video
 
 1. **Preventing copying is not a goal.** Humans mirror each other unconsciously; mirroring may emerge and is not something to stop.
