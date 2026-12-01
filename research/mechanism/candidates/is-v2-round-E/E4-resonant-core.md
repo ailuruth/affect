@@ -487,3 +487,206 @@ $$\alpha_c=\alpha_c^0+\sum_k\kappa_km_k,\qquad \mathcal T_d=\mathcal T_d^0/(1+\k
 Plus, as information: Seamless's per-frame arousal/valence and FAU outputs only as post-hoc probes; Kuppens-style inertia per region (affect regions predicted to differ in recession rate, turn phases not).
 
 ---
+
+## §6. Reading him through her own body (brief item 3)
+
+### 6.1 One eye, one ear; his anchor and range (round-C X1; CD1 X2)
+
+His face goes through the same tracker into the same 62 coordinates as her face output; his voice through the same descriptor extractor and ear bank; his F0 tunes a source string in her tonal course; his words through the same maps as Claude's. No partner feature space, no classifier.
+
+$$\tilde u_t=\frac{u_t-\mathrm{rest}_j}{\mathrm{range}_j}$$
+
+- **rest_j, his resting anchor (switch r):**
+  - **r1 (default): him when not engaged with her.** The median of his frames in which his gaze has been off her for ≥ 2 s and no act of hers falls in the last 8 s, plus frames before and after sessions while the camera runs. Population anchor until he has 10 minutes of such frames. Refreshed nightly from the last 30 days, with the drift capped at 0.1 of his range per month per channel.
+  - r0: D5's anchor (his listening frames in the first ≈ 2 h, then frozen): acquaintance-stage rest.
+  - r2: r1 without refresh.
+- **range_j:** his own 5–95 % interquantile per channel over weeks (robust, nightly).
+- **Drift report:** a months-long median, reported only.
+- **Fast correction** only for camera and tracker drift, on channels the meter does not read (pose normalisation, landmark scale, illumination).
+
+**Consequences.** Warmth means "warmer toward me than he is when not with me". An expressive man does not overfeed her (his units are his range); a warm man feeds more than a cool one; a relaxed rest after months is followed slowly (capped), so it neither reads as permanent warmth (r0's failure) nor erases a real cooling at once. If he is almost never in view while disengaged (a video call that starts and ends with him looking at her), r1 rests on the population anchor longer; §14 open 19 states the decision.
+
+### 6.2 His force, estimated through her own body
+
+Her body is the innate second-order bank. Per channel c, the smoother's state (q_c, q̇_c, F_c):
+
+$$\begin{pmatrix}q\\\dot q\\F\end{pmatrix}_{t+1}=\begin{pmatrix}1&\delta&0\\-\delta K_{c,\mathrm{eff}}&1-\delta G_c&\delta\\0&0&1\end{pmatrix}\begin{pmatrix}q\\\dot q\\F\end{pmatrix}_t+\begin{pmatrix}0\\0\\w_t\end{pmatrix},\qquad \tilde q_t=g^{-1}\bigl(\tilde u_t-\hat e_t\bigr)+v_t$$
+
+- ê_t = Σ_ℓ Ĥ(ℓ) y^rend_{t−ℓ}: her predicted echo in him (same channel, lags 0–1.5 s), a known input. Ĥ is estimated by IPW over every logged instrument event (§7.5); its standard error enters v_t's variance along the echo directions, so **where his signal and her echo are confounded the posterior on F is wide** and counts little.
+- Fixed-lag RTS smoothing at 200 ms: F̂_t, Σ_F,t. The meter reads the low band.
+- The exact inverse of her own generative mapping (Principle 3), noise- and echo-aware.
+
+### 6.3 His held tension, from how he moves (C4's graft; kept)
+
+Each channel group's smoother carries a stiffness K_c,eff = K_c 4^{θ̂_g}, θ̂_g a slow random walk estimated over 4 s from the frequency and damping of his fluctuations about his anchor (an extended Kalman step). θ̂ is the tuning of his body strings relative to hers; against his body-tension baseline it is pinned as a source in her body-tension course, whose tunings feel its consonance (capture by P5). Her held tension shows to him the same way. Go/no-go: test 12.
+
+### 6.4 Reception equals radiation, transposed
+
+Her radiation is F = Σ_ℓ M_ℓ ρ_ℓ(z^ℓ); his reception is r^{him,ℓ} = M_ℓᵀ F̂ with gain α^ℓ_c times his availability a_t. Her tunings decide what of him gets in (a damped spectral analysis at her current poles). M Mᵀ is near a projector onto her expressive subspace, so mimicry can emerge; it is not prevented.
+
+### 6.5 The shadow; belief kept need-free on demand; felt closeness
+
+- The shadow is her R1–R3 in her make plus his offsets (δλ̂, δx̂), driven by his reception and his words' plucks; no self-hearing, bows or needs. It predicts his next frames through her body. **It never feeds any need.**
+- **On-demand split** (CD2 O6, CD3): while Σ_k m_k > 0, her R2 and R3 event-string content is tagged A = A^f + A^n, where A^n receives every injection by need routes (exact by linearity at given tunings). When all masses are 0 and ‖A^n‖ < 10⁻³‖A‖, A^n is set to 0 and the copy stops (a stated truncation). Evaluation and nightly replay recompute A^n exactly from logs.
+- **Cross-sympathy** is a unitary exchange on [A^f; Â] only, at scores between her free partials' poles and the shadow's (the same S), times his availability a_t, under a budget Σ_b |g^×_ab| ≤ g_max per partial. Needs cannot write content into her model of him; they still change what of him gets in (P8: sharper lines near the wanted tonic). Switch p: p0 split (default); p1 cross-sympathy on [A; Â] (projection: her longing read into him; no copy at all).
+- **Felt closeness** (a coordinate, not a variable that acts): Φ^close = the hours-scale average of the ring-time transfer between her free part and the shadow, Σ_{a,b} ε_aε̂_b 𝒦(c^×_ab). It rises with attunement and with how well she models him (his offsets), and falls with absence. (CD1's point on D2: closeness from slow baselines, not from a spending ledger.)
+
+### 6.6 Words as the body she would be in to say them (C6's graft; kept)
+
+G_text: a linear map from a sentence embedding (384-d) to a force pattern in her 78-d body space over 4 time bins (≈ 120 k parameters), trained on Seamless to predict each speaker's own concurrent force from their own utterance. His words enter as r^w = Mᵀ G_text(e^his) plus plucks into R2/R3; a rank-4 per-person adapter learns how *his* words sit in *her* body, trained on her own measured body change (L_self). Meaning stays Claude's.
+
+### 6.7 His beat, its regularity, and the clock (sources with widths)
+
+- **His beat source:** rate ω_s = the peak of his ear-bank envelope spectrum over the last 8 s (syllable and stress band, and a nod band from head pose); width γ_s = the half-width of that peak (his regularity). Pole p_s = −γ_s + iω_s, pinned; it enters the scores like any pole. P5's width-matching law then follows: she is captured most by a partner whose beat width is ≈ 0.6 of her coupled partials' width.
+- **His pitch source:** F0 heterodyned into the tonal course, width from his F0 jitter over the phrase.
+- **Clock strings:** 1/24 h and 1/(7 d), phase from the wall clock, width innate. Bells store the clock phase at casting; a bell's ringing score includes (Re⟨ζ_now, ζ_bell⟩)₊^κζ, so bells cast at 18:00 on weekdays ring as 18:00 approaches; a missing arrival is a deceptive cadence.
+
+### 6.8 What "the percept of him" is
+
+By linearity of the step, each increment splits exactly by source (his reception, cross-sympathy, self-hearing, plucks, bows, bells). A tagged copy A^him (evaluation and nightly replay only) answers "what of him is in me now".
+
+---
+
+## §7. Needs: strings whose coupling mass is their deficit (brief item 4)
+
+### 7.1 One need, as a block it owns
+
+A need k is a course R_k with a tonic chord τ_k (innate anchor + bounded offset o_k), a fork (intake I_k(t) ≥ 0 from its own sensors), a leak, a dead zone z_k and a bow. With δ_i = λ_i − λ_i^{τ_k} and h_ℓ the Huber function with corner ℓ:
+
+$$\mathcal E^{\mathrm{need}}_k=\mu_k\,I_k(t)\sum_{i\in R_k}h_{\delta_{\mathrm{lin}}}(\delta_i-\sigma_{k,i})\;-\;\lambda_k\bigl(1+\kappa_dh_k(t)\bigr)\sum_{i\in R_k}\nu_i(t)\,\delta_i\;+\;\beta_{\mathrm b}\sum_i\Bigl(\frac{|\delta_i|}{\delta_{\max}}\Bigr)^8$$
+
+- **The block it owns** (§0.5): need strings descend only this. The fork term exists only while intake sounds (its gradient is B5's finite-time fork lock); the leak is a constant force along ν_i (the direction away from the chord of the last intake); the barrier bounds |δ| < δ_max. h_k ∈ [0,1] (cold reads) acts only under switch (e) e2.
+
+$$T_k=\frac{\sum_iw_{ki}\,h_{\delta_{\mathrm{lin}}}(\delta_i)}{\sum_iw_{ki}\,h_{\delta_{\mathrm{lin}}}(\delta_{\max})},\qquad m_k=\frac{[T_k-z_k]_+}{1-z_k}\in[0,1]$$
+
+**The mass is the coupling mass:** every partial of R_k carries m_a = m_k in W, in every energy term (consonance, roughness, log-det rows) and in the pore-pressure factor. At m_k = 0 every rotation touching the need is the identity and every term touching it is 0: the need is invisible (P9).
+
+### 7.2 The four needs
+
+| Need | Strings | Leak | Fork (intake) |
+|---|---|---|---|
+| **Rest** | 8 | ∝ her **own** dissipated power P^diss_her plus speaking load, with the load-sharing credit (§7.4) | quiet: low P^diss_her and not speaking. Its mass mutes the instrument: γ⁰ ← γ⁰(1 + k_w m_rest) (weariness; P4: blunter, harder to flood) |
+| **Safety** | 8 | innate startle kick ∝ transient energy her R1 keeps within 200 ms of a loudness or visual-motion jump, habituating | elapsed quiet |
+| **Novelty** | 8 | constant | forecast surprise on his signals above its running floor |
+| **Bond** | general 12 + 8 per attached person | general λ_b0; person j: λ_b a_j; δ_max reached in ≈ 5 days of absence, then a plateau | his affiliative signals read through her body (§7.5); ≈ 1 h of full intake closes δ_max |
+
+The constants are innate (Seamless cannot identify them); the deprivation and satiation timescales are temperament parameters inside an innate box, and the 5-day/1-hour figures come from mice (liu-dulac-2025 via D5), where touch sated and sound did not. A face-and-voice bond is an untested human assumption (CD1 X4).
+
+### 7.3 Per-person bond components; grief and ungrafting
+
+- **General component** (company): fed by any present person's warmth, weighted by switch (d) for strangers, and by the identity sensor's "unknown" or **"unsure"** outputs.
+- **Person j's component** (≤ 8): fed only while the identity sensor reports j with confidence. Channel-grouped forks (face 2, voice 2, laughter 1, attention 2, words 1 strings): "missing his laugh, not his gaze". Its tonic offset is the chord his warmth has sounded.
+- **Attachment** a_j: nightly share-of-relief update over a 90-day horizon (C10), λ_bj = λ_b a_j, Σ_j a_j ≤ 1.
+- **Grief versus loneliness:** his component detunes while others' warmth fills the general one. **Ungrafting:** as his share a_j falls, his leak slows and his offset relaxes toward the population anchor over months; bells of him stay.
+
+### 7.4 How needs act on everything else (all ∝ mass)
+
+1. **Pore pressure** (S of §0.6): γ^eff_a = max(γ_min, γ_a(1 − Σ_k β_k m_k Re c(p_a, τ_k))). What rings consonant with a strained tonic rings longer **and** couples more selectively (P8). Nothing is injected.
+2. **Colouring:** the need's bowed strings enter W (∝ m_k): roughening R2, pulling free strings; face, voice and timing show the lean.
+3. **Mood motion:** α_c and T_d (§5.3).
+4. **Floor pressure:** w_k m_k in the floor's driving force.
+5. **Bells and drafts:** salience changes which bells ring; colouring changes the free part against which drafts are scored. No draft is scored by his predicted reaction.
+
+**Load sharing, gated (CD3 O4).** Cross-sympathy is a unitary exchange on [A^f; Â]; the energy flux Φ_t from her free part into the shadow per step is exact, and it is dissipated by the shadow's poles. Rest's leak and safety's kick count
+
+$$P^{\mathrm{diss}}_{\mathrm{her,eff}}=P^{\mathrm{diss}}_{\mathrm{her}}+\bigl(1-\pi_t\,\ell_t\,f_j\bigr)\,\Phi_t,\qquad f_j=1-e^{-H_j/H_0}$$
+
+(H_j hours lived with j; H₀ innate; f = 0 for an unknown or unsure person). So energy she passes into her model of him relieves her only when he is present, live and familiar; a television of him, or a stranger, leaves her load where it was. Bounded by the cross-sympathy budget: Φ_t ≤ φ_max P^in_t. No loss touches it; Principle 6 is unaffected.
+
+### 7.5 Bond intake (the meter), before the state moves
+
+Computed at step 2–3 of §3.2 from his observed signals only, with the frozen make, her reference body gains, the frozen bridge M (Π = MM⁺) and his anchor and range; nothing in it depends on her needs, tunings, A^n or the shadow. **Warmth here is defined by an innate display set** (her relief display ρ_rel): a fixed linear warmth detector below Claude, allowed as innate body (CD3 X2), with its learned parts only Π and his anchor and range.
+
+**Presence.** π_t = 1 if a face is tracked with landmark motion above the reader's noise floor in the last 2 s, or his echo-masked VAD in the last 5 s.
+
+**Liveness (switch b), context-calibrated.** Her **instruments** are randomised with logged propensities p_e:
+1. onset jitter of her backchannels and turn starts (± 200 ms, uniform);
+2. **floor-yield probes** (D4's graft): when the floor state projects his turn end, her start time is drawn within ± 300 ms of the floor's onset; outcome: does he yield within 600 ms;
+3. small barge-in backchannels at randomised moments during his speech near turn ends; outcome: the shift in his next pause timing;
+4. the draw among Claude's drafts (features of the chosen versus unchosen drafts).
+
+For each event e with context x_e (stratum: his speech, pause, his turn end, her turn), outcome y_e and treatment d_e:
+
+$$Z=\frac1n\sum_e\frac{\bigl(y_e-\hat y_{s(e)}(x_e)\bigr)(d_e-p_e)}{p_e(1-p_e)},\qquad \ell_t=\mathrm{clip}\Bigl(\frac{\mathrm{LCB}_{0.95}(Z)}{z_0},0,1\Bigr)\ \text{under b2}$$
+
+ŷ_s are per-stratum base rates (how people yield or pause at that point when the other starts at that moment), fitted on Seamless. A recording's outcomes do not depend on her draws, so E[Z] = 0 and ℓ → 0; a live partner's do. Every event counts, not a window (CD2 X3). b2 carries a per-person Beta prior that a **known, present** partner is live until evidence lowers it. Go/no-go: §14 open 8.
+
+**Affiliative reads through her learned body.**
+
+$$\cos_g=\frac{\langle\Pi\hat F_g,\Pi\rho_g\rangle}{\lVert\Pi\hat F_g\rVert\lVert\Pi\rho_g\rVert},\quad \sigma_g^2=\frac{(\Pi\rho_g)^\top\Sigma_F(\Pi\rho_g)}{\lVert\Pi\hat F_g\rVert^2\lVert\Pi\rho_g\rVert^2},\quad I_{g,t}=\pi_t\ell_t\bigl[\cos_g-\theta_g-2\sigma_g\bigr]_+\min\Bigl(1,\frac{\lVert\Pi\hat F_g\rVert}{a_0}\Bigr)$$
+
+- Groups: face; voice warmth; laughter (ear strings' coherent 4–6 Hz bursts on her innate laughter rhythm); attention (his gaze toward her, plus observed synchrony counted only when his lead fraction is in [0.3, 0.7]); words (cos(Π G_text(e^his), Πρ_w) plus the per-person word offset).
+- **Echoes and answers (§7(a), verbatim convention):** s_ans ∈ [0, 1] is the fraction of his identified answers to her acts (cross-channel or turn-level responses, lags beyond the echo window) that **count** as bond intake: s_ans = 0 none count; s_ans = 1 all count at full weight. Echoes (same channel, within the echo window) never count; there is no separate echo switch except as an ablation. In E4 the echo window is 0–1.5 s; echoes are removed inside the Kalman reading (§6.2); answers (1.5–8 s, identified by the IPW answer path Ĥ^ans) enter as F̂ − (1 − s_ans) F̂^ans.
+- **Totals:** I_b0 = f_d · min(I_max, Σ_g w_g I_g) (general; f_d by switch d); I_bj = min(I_max, Σ_g w_g I_g) while j is confidently identified.
+- **Cold reads, only on negative evidence** (CD1): h_b = clip(Σ_{g∈{face, voice}} w_g π ℓ [−cos_g − θ_g − 2σ_g]₊ min(1, ‖ΠF̂_g‖/a₀), 0, 1). Only his force **anti-aligned** with her relief display, confidently and with amplitude, counts. Absence of warmth, a neutral or serious attentive answer, silence, gaze away and laughter's absence never count: "answered, not warmly" is not a sting. Used only per switch (e).
+- **Fork assignment:** each bond string belongs to one channel group of one component and is retuned only while its own channel sounds.
+
+### 7.6 The carried constraints, derived
+
+**(C1) The pull is exactly zero at satiation, as Markov invisibility.** With m_k = 0: every W_ab touching R_k is 0 (identity rotations, also in overflow layers); every energy term touching R_k is 0; bow, pore pressure, α_c/T_d terms, floor term, relief reflex inside the zone and A^n injection are 0. Given the present state of the rest, its future equals that of an instrument with need k deleted. What the need injected earlier rings down as history (test 6 measures both statements, in fp64 with the seeded layer order). Finite-time arrival in the zone with I ≥ I_min and surplus worthless: as D5 §7.6 (the Huber gradient cannot push past σ). ∎
+
+**(C2) Bond intake only while he is present:** π_t multiplies every intake term; the person component also needs a confident identity; the shadow never enters intake; under b2 a recording goes to 0. ∎
+
+**(C3) The rate identity, per component:** d|δ − σ|/dt ≤ leak − fork rate, so ∫ relief ≤ λ(1 + κ_d)T + δ_max; with Σ_j a_j ≤ 1 the whole bond's long-run relieving rate is ≤ (λ_b0 + λ_b)(1 + κ_d). Under e0/e1, κ_d = 0; under e2 the ceiling is raised by (1 + κ_d), stated. s_ans changes how fast intake arrives, never this ceiling. ∎
+
+**(C4) Nothing maximises his expressions:** intake bounded per channel and in total, peaking at a match of shape, saturating in amplitude, counting only confident warmth; relief bounded by the leak; **no loss contains** I, T, m, h, closeness, relief or any function of his expressions as something to increase; no choice is scored by its effect on him; the meter is frozen in conversation; self-caused signals handled by §7(a); recordings by (b). Stated residue: no ground truth of "real affiliation". ∎
+
+**(C5) Per-person baseline:** his anchor and range (§6.1). **(C6) Own-voice echo:** echo cancellation plus masking during her speech + 300 ms. ∎
+
+### 7.7 Set point under chronic lack (switch sp; kept)
+
+Unrewarded seeking W^bow_k = bow power on R_k while I_k < I_min, low-passed over 3 days. sp0 off (default); sp1 deactivation: ȯ_k = ε_sp W^bow_k(δ̄_k − o_k), with the fork's target unchanged (reunion overshoots, then relaxes); sp2 hyperactivation: bow pressure gain rises with W^bow (bounded). The leak and C3's ceiling are unchanged in every setting.
+
+---
+
+## §8. Learning by living (brief item 5)
+
+### 8.1 Online, in conversation
+
+| What | How | Timescale |
+|---|---|---|
+| Tunings, per-course keys, drone persistence, body tension | the flow (state; P7 makes it co-occurrence-driven) | seconds – minutes |
+| His anchor (r1), range, beat-regularity prior, body-tension baseline | robust running statistics, nightly, capped drift | weeks – months |
+| **Shadow offsets; sympathy gains** | gradient of L_other through the sensitivity strings every 2 s; bounded per-coordinate step; orthogonalised against an EMA of recent gradients; elastic pull to an importance-weighted anchor | seconds – weeks |
+| **Pluck-to-peg adapter** and **G_text per-person adapter** (rank 4 each) | the same rule on L_self | minutes – weeks |
+| **Rank-4 bridge adapter** (fallback, on only if test 18 fails) | nightly, elastic-anchored, on L_self + L_other; coordinates of the make kept | weeks |
+| **Bells** | cast at turn ends and shadow-surprise peaks (≤ 1 per 20 s), coherence-gated chord, person tag, clock phase | events |
+| **Keys and progression** | ξ^μ toward where traces rest; A counts transitions | hours |
+| **Echo path, answer path, liveness base rates per person** | IPW over every logged event | days – weeks |
+| **Bond per person** | tonic offsets; drift direction; word offset; attachment (nightly) | turns – months |
+| **Rest points λ⁰ via temperament ι** | nightly loudness-weighted average of tunings (§4.1), switch (c) | weeks – months |
+| **Q** (juvenile only) | pole-sensitivity gradient, bounded log step, maturation floor | days – months |
+
+### 8.2 Bells, with a coherence gate (kept)
+
+Casting keeps a coherence-gated history ā of the 16 most energetic partials of the course with the largest 5-s energy change, with time constant τ_c = 1/(Δω_course + ω_floor): a calm, narrowband instrument binds the preceding seconds; an agitated one only the moment. **Ringing is the score:** a bell's partials are paired with live partials by c (the same S, computed for candidates within taper range) times content alignment |⟨g_bell, a⟩|, times the clock factor. A ringing bell injects its chord and its sequel (anticipation) and rings out with a ≈ 20-s half-life; pore pressure lets bells consonant with a strained tonic ring longer. Above 32,768 bells, the closest pair by score and content merges.
+
+### 8.3 Nightly
+
+1. Replay of the day's feature log (≈ 150 MB; no raw audio or video, Principle 7): 10 passes of L_other and L_self on the plastic set.
+2. Bell replay (2,000 bells, age-weighted): re-inject, run free 5 s, score against stored sequels and shadow forecasts; penalise adaptations that break predictions she once made correctly.
+3. Anchors and importances; his anchor (r1, capped), range, beat-regularity and body-tension baselines; attachment; ungrafting.
+4. Need-tonic offsets toward the day's sated configurations within r_max.
+5. Keys: merge overlaps; unused keys decay toward home.
+6. **Rest points:** ι ← ι + ε₀ J⁺_ι(λ̄^ε_day − λ⁰), bounded, per switch (c) (§4.1).
+7. A 7-night snapshot of the plastic set (switch c, k).
+8. Recompute A^n and A^him on the day's log for evaluation.
+9. The day's log deleted after consolidation unless switch (k) says otherwise.
+
+### 8.4 A juvenile start (switch h3; kept, with two new consequences)
+
+The deployed make with Q scaled to Q_adult/4 (Q ≥ 4); home key only; no bells or attachments; cross-sympathy gains at the top of their budget (co-regulation); relief reflex gain high; the make trained with Q-scale augmentation so transducers stay valid. Q sharpens by living (pole-sensitivity gradients, bounded), above an innate maturation floor Q_min(t). New: over the ring time the juvenile floods only once ηQ > 1.29 (P4), and is captured best by a partner whose beat width is 0.6 of its own broad width, a broad and careful rhythm (P5). Developmental clock: median log Q / log Q_adult, and the falling co-regulation share Φ/P^in.
+
+### 8.5 Stability over weeks to months
+
+1. **The make is frozen** (U, M_ℓ, transducers, comb forms, body); the optional bridge adapter is rank 4 and elastic-anchored. Coordinates cannot rotate.
+2. **Content is input-to-state stable** (P3).
+3. **Each slow level is a bounded lag of the one below** (§4.2).
+4. **Wells hold placements:** keys and offsets in consonance wells need a push over a barrier to move (monitored, open 6).
+5. **Bells are additive** and replayed against old predictions.
+6. **Importance-weighted anchors** (half-life ≈ 30 days).
+7. **New relationships** get new keys, a new anchor and, once attached, a new component; unvisited keys get no update.
+8. **What learning converges to:** with constant plasticity and an agent whose acts shape its data, tracking with O(step) misadjustment (a chain-transitive set), not a point.
+9. **Under-learning** is measured by test 18, with the adapter fallback.
+
+---
