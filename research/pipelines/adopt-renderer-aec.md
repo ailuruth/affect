@@ -3,6 +3,14 @@
 > **Update (09:59Z, release watch):** `@myned-ai/gsplat-flame-avatar-renderer` (MIT, npm 1.4.0, 2026-07-10, open repository github.com/myned-ai/gsplat-flame-avatar-renderer) is an open-source renderer derived from `gaussian-splat-renderer-for-lam`, with ARKit-52 and LAM avatar support.
 > - Where this note says the source map is the only place the library's source exists, that holds for the LAM package itself. A maintained open derivative also exists.
 > - It is the better fallback than Spark, which has no blendshapes.
+> - **Its API (read from the npm 1.4.0 package README and `index.d.ts`, 10:08Z):**
+>   - **Same core as the LAM package:** `GaussianSplatRenderer.create(container, zip, {getExpressionData, getChatState, …})`, with the same 52 ARKit names (including `tongueOut`) and the same LAM avatar zip layout (`offset.ply`, `animation.glb`, `skin.glb`, `vertex_order.json`).
+>   - **`getNeckPose()`:** per-frame bone rotation deltas (Euler YXZ, radians) by bone name. It is an official route for the head pose that `web/face_lam.js` now applies by reaching into `renderer.viewer.skinModel`'s bones (HEAD_SPLIT).
+>   - **`getGazeOffset()`:** **must stay unset.** It solves the eyeLook blendshapes itself to keep the eyes on the camera, which would override the engine's own gaze channels.
+>   - **`getChatState`:** its `'Responding'` state cross-fades canned speak clips (indices 1–6 of `animation.glb`), and Idle/Listening/Thinking share clip 0. As with the LAM package, the canned clips must stay off. Whether clip 0 moves the head needs checking per avatar.
+>   - **Dependencies:** `three` ≥ 0.150 is a peer dependency, plus `jszip`. The LAM package bundles three.js. So a switch means pinning three in `web/` and in models.lock.
+>   - **Optional `iris_occlusion.json`:** fades the iris during blinks.
+>   - **Effort to switch (estimate):** about a day. Swap the import, move the head pose to `getNeckPose`, pin `three`, then re-run the own-face tracking check on the canvas.
 
 Checked 2026-12-01 from npm tarballs, shallow clones, Chromium and WebKit source, and a synthetic AEC run in this container (Linux x86-64, 4 CPU threads). Container work is under `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d2/`.
 
