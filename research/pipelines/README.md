@@ -2,7 +2,7 @@
 
 A survey of released, maintained tooling for the project's plumbing. The core mechanism is out of scope.
 
-## Adoption status (D181–D183, operator; updated 15:08Z; was 13:44Z)
+## Adoption status (D181–D183, operator; updated 15:08Z)
 
 The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). The build session follows the adoption notes' file-level steps and verifies each on the Mac before the next.
 
@@ -14,7 +14,7 @@ The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). Th
 | 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | **not run, by decision** (D183): turn timing uses the published models as they are (vap en_kyoto, the backchannel detector). The package is kept | D183 |
 | — | Memory | The whole live stack with Ming and D181's additions is **~11.7 GB of 12** (physical footprint, composed: the voice session's 11.46 GB + 0.09 AEC3/detector + 0.14 learned mouth). Anything added must be measured against the 0.3 GB margin | correction of 15:08Z |
 
-## In one minute (as of 09:51Z)
+## In one minute (the ranking, first written 09:51Z; see the adoption status above for what has since been done)
 
 **Area A, training data** (serves the next engine and the timing model; D177):
 
