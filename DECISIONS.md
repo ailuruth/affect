@@ -2184,3 +2184,11 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
 - **Kept:** ~/affect-models/fitted (item 4), and ~/.cache/hyperframes and ~/.cache/node (item 6).
 - **Waiting:** ~/affect-models/runtime/face/webrender (item 5) goes once her FATE face is measured.
 - **Free disk:** 44 → 50 GB.
+
+### A combined memory run attempted; Ming did not load in the harness (2026-12-01T17:35:41Z)
+
+- **The run:** tools/voice/stack_mem.py ming_live (the voice session's tool: the load session with core, recognisers, Claude pool and MaAI, plus the Ming adapter's speed lines, plus the page's measured 2.22 GB). It ran together with the new tools/d181_load.py: AEC3 and the backchannel detector in real time, and the learned mouth on a sentence every 4 s.
+- **The result is not valid for Ming.** The harness reported 380 Ming runs in 240 s at a 0.021-GB peak, so each run failed at once. The stack without Ming peaked at 5.91 GB, D181's parts at 0.224 GB.
+- **Her live voice is not affected.** engine.voice.ming.MingSpeech spoke a sentence (2.4 s of audio) in the engine environment.
+- **Likely cause:** the harness side, possibly stack_mem's HF_HOME pointing at ~/affect-models/voice/hf, which D184 removed on the voice session's "unused". The voice session has been asked to check its tool, and a direct run of its harness by this session was refused by the auto-mode guard.
+- **Until a valid run:** the composed figure stands, about 11.7 GB of 12, with D181's parts now measured at 0.22 GB under load.
