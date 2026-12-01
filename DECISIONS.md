@@ -2192,3 +2192,19 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
 - **Her live voice is not affected.** engine.voice.ming.MingSpeech spoke a sentence (2.4 s of audio) in the engine environment.
 - **Likely cause:** the harness side, possibly stack_mem's HF_HOME pointing at ~/affect-models/voice/hf, which D184 removed on the voice session's "unused". The voice session has been asked to check its tool, and a direct run of its harness by this session was refused by the auto-mode guard.
 - **Until a valid run:** the composed figure stands, about 11.7 GB of 12, with D181's parts now measured at 0.22 GB under load.
+
+### The combined memory run: the whole live stack with Ming and D181's parts, 11.28 GB of 12 (2026-12-01T17:42:59Z)
+
+- **The earlier attempt failed because of this session's wrong `--py`,** not the clean-up (the voice session's diagnosis). The live Ming adapter imports kokoro for mouth timing, which only the engine .venv has. The voice session also made its tool stop on a failed candidate run (897e0e9).
+- **The run:** tools/voice/stack_mem.py ming_live --py .venv/bin/python, 240 s, physical footprint sampled every 0.5 s. tools/d181_load.py ran at the same time.
+
+| Part | Peak |
+|---|---|
+| the load session (core, Kyutai and utterance recognisers, the idle Claude pool of 3, MaAI) and Ming (the engine client and its worker), summed per sample | **8.82 GB** (stack 5.94, Ming 3.17) |
+| the page with her face (measured peak, added as the tool adds it) | 2.22 GB |
+| D181's parts in their own process: AEC3, the backchannel detector, the learned mouth | 0.23 GB |
+| **the whole live stack** | **11.28 GB**, against the 12-GB cap |
+
+- **About 0.7 GB under the cap.** It replaces the composed 11.7 GB.
+- **Where it is high:** D181's peak is added on top of the summed peak rather than per sample, and its own interpreter would not exist in the live engine process, so the true figure is if anything lower.
+- **The FATE face is still to come:** its page footprint replaces the 2.22 GB once it is installed.
