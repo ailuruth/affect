@@ -17,6 +17,8 @@
   "avatars/her_uika_flame_c.zip": "968e7454efb6722774fe5a9d78aa884fd86d0d43585dcc84232b3661e4c2da72",
   "avatars/her_uika_lam.zip": "50fdb3f637b892ee81275d6c119d1b6cc310fd9c4d93580f249ab0ccb368b356",
   "avatars/lam_sample_p2-1.zip": "1f3fae0f9e3b137a065957f52e4761bda7f25f6531908b1bf1216e8a091097be",
+  "backchannel_detector/backchannel-fp32.onnx": "3e5d47740e5f75211cc78c5df701be9afe7b76c4115144212a18598766909240",
+  "backchannel_detector/model.json": "db970ffd0367225c0482c962e9b70c6553700582c720e35c3dda551ed31b7073",
   "face_landmarker/face_landmarker.task": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
   "kokoro_82m/config.json": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f",
   "kokoro_82m/kokoro-v1_0.pth": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
@@ -101,6 +103,14 @@
    "integrity": "sha512-Zn7vHrS8DLAqTDflfd6snPXTREF3dwDfxsVT+cyh/LIPfTORqGsD+XR+71wFKt/QhPFPmLRDRzPNcEKQl3CCXw==",
    "peer": "three >=0.150.0 (to be pinned in web/ if switched)",
    "status": "recorded, not installed: the open derivative of the LAM renderer, same avatar zip and ARKit-52 names; getNeckPose for the head; getGazeOffset must stay unset (D181)"
+  },
+  "backchannel_detector": {
+   "name": "pipecat-ai/backchannel-detector",
+   "revision": "4896f4774cdf1a9c5b581b0cd4a0c4000e8bb854",
+   "licence": "BSD-2-Clause (weights)",
+   "published": "2026-10-28",
+   "training_data": "Open Yap 1K (DUA v1), Open Yap sample and otoSpeech-full-duplex-280h (CC BY 4.0)",
+   "status": "D181 step 1: the barge-in gate's first signal, confirmed by Kyutai words"
   }
  }
 }

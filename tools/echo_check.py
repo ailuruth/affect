@@ -18,6 +18,9 @@ return loss enhancement (ERLE: mic level minus AEC3 output level on her active f
 With --maai, the turn-taking model (engine/boundary/turn.py: MaAI vap en_kyoto, 10 Hz) hears, after the run, the mic
 (and with --server-aec also the AEC3 output) as the person's channel and her speech as her own; reported per input:
 its person-vad while only she speaks (her own voice read as the person's) and in the quiet stretch.
+With --bsd, the barge-in gate's first signal (engine/boundary/backchannel.py) hears the same inputs with her timeline
+as its bot state; reported: its p(floor) while only she speaks (a floor-take read from her echo) against the card's
+0.7 threshold.
 """
 from __future__ import annotations
 
@@ -129,8 +132,26 @@ def maai_read(person: np.ndarray, her: np.ndarray, t0: float, quiet: tuple, play
             "person_vad_in_quiet_p50_p90": pct(qv) if qv else None}
 
 
+def bsd_read(person: np.ndarray, t0: float, replies: list, starts: dict, plays: list) -> dict:
+    """The backchannel detector's p(floor) on 20-ms frames while only she speaks."""
+    from engine.boundary.backchannel import BackchannelDetector, HerTimeline
+    tl = HerTimeline()
+    for rid, r in replies:
+        tl.add(rid, r["audio"], r["fs"])
+        if rid in starts:
+            tl.start(rid, starts[rid])
+    det = BackchannelDetector()
+    res = det.feed(person, t0 + len(person) / RATE, tl)
+    on = [r["p_floor"] for t, r in res if any(s0 <= t <= s1 for s0, s1 in plays)]
+    if not on:
+        return {"frames": len(res)}
+    return {"frames": len(res), "p_floor_while_she_speaks_p50_p99_max": [round(float(np.median(on)), 3),
+            round(float(np.percentile(on, 99)), 3), round(float(np.max(on)), 3)],
+            "frames_over_0.7": int(np.sum(np.array(on) >= 0.7)), "frames_while_she_speaks": len(on)}
+
+
 async def run(port: int, label: str, quiet_s: float, wait_s: float, server_aec: bool = False,
-              maai: bool = False) -> dict:
+              maai: bool = False, bsd: bool = False) -> dict:
     from scipy.signal import resample_poly
     from engine.boundary.asr.kyutai import Kyutai
     from engine.boundary.asr.live import LiveWords
@@ -225,6 +246,10 @@ async def run(port: int, label: str, quiet_s: float, wait_s: float, server_aec: 
         extra["maai_on_mic"] = maai_read(mic, ref, t0, quiet, plays)
         if aec is not None:
             extra["maai_on_aec3"] = maai_read(np.pad(y, (0, len(mic) - len(y))), ref, t0, quiet, plays)
+    if bsd:
+        extra["bsd_on_mic"] = bsd_read(mic, t0, replies, starts, plays)
+        if aec is not None:
+            extra["bsd_on_aec3"] = bsd_read(np.pad(y, (0, len(mic) - len(y))), t0, replies, starts, plays)
     gaps = np.diff([t for t, _ in frames])
     return {"label": label, "measured_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "frames_received": len(frames), "frame_gap_ms_p99": round(float(np.percentile(gaps, 99)) * 1000, 1),
@@ -239,12 +264,13 @@ def main(argv=None) -> int:
     a.add_argument("--port", type=int, default=PORT)
     a.add_argument("--quiet-s", type=float, default=5.0)
     a.add_argument("--wait-s", type=float, default=300.0)
+    a.add_argument("--bsd", action="store_true", help="also read the barge-in gate's first signal (after the run)")
     a.add_argument("--maai", action="store_true", help="also read the turn-taking model's person-vad (after the run)")
     a.add_argument("--server-aec", action="store_true",
                    help="run the engine's AEC3 on /audio (Kyutai hears its output)")
     x = a.parse_args(argv)
     op.require("downloads_approved", "conversation_language", "hub_offline_after_download")
-    res = asyncio.run(run(x.port, x.label, x.quiet_s, x.wait_s, x.server_aec, x.maai))
+    res = asyncio.run(run(x.port, x.label, x.quiet_s, x.wait_s, x.server_aec, x.maai, x.bsd))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{x.label}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res))

@@ -1940,3 +1940,36 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
   - about 80 GB of disk.
 - **Not yet run anywhere:** the job is checked only by the adapter's tests, a syntax check, and the four download URLs resolving. The pieces are MaAI's own code, which the survey ran on CPU end to end. The smoke mode is the first real check.
 - **Licence of the result:** trained on Seamless, the weights carry its non-commercial terms.
+
+### D181 step 1: the barge-in gate's first signal (the BSD backchannel detector) built and measured on this Mac (2026-12-01T14:23:41Z)
+
+**The detector, engine/boundary/backchannel.py:**
+- **The model:** pipecat-ai/backchannel-detector, revision 4896f477, BSD-2-Clause weights. Its fp32 ONNX (sha256 3e5d4774…) and model.json are locked in models.lock and checked at load (A17).
+- **How it runs:** streamed in 40-ms chunks with its seven state tensors fed back, as its card specifies.
+- **Outputs:** p(floor) = negative + floor_take, and p(backchannel) = continuer + assessment, per 20-ms frame.
+- **The 8-number bot state:** it comes from her timeline (HerTimeline):
+  - speaking;
+  - time since her onset;
+  - time since her last pause of 200 ms or more, read from her own PCM (the survey's check approximated this one);
+  - time since she stopped.
+
+  Each is clipped to 5 s.
+- **One reading is unverified:** while she speaks, "since she stopped" is taken as the time since her previous reply ended. The training code is not public: github.com/pipecat-ai/pipecat-vap is still not found, and PyPI's pipecat-backchannel is an unrelated package.
+- **Speed:** 0.33 ms per 40-ms chunk on this Mac (the card states 0.3).
+- **Tests:** tests/test_backchannel.py.
+
+**Measured:** echo_check --server-aec --maai --bsd, Chrome's AEC on plus the server's AEC3 (the live chain), built-in speakers at 13 %, nobody speaking; research/build/echo/chrome-aec-serveraec-gate.json. The values are while only she spoke (889 frames of 20 ms, 5 replies).
+
+| Signal | On the mic (Chrome AEC) | After the server's AEC3 too |
+|---|---|---|
+| BSD p(floor), median / p99 / max | 0.23 / 0.32 / 0.36 | 0.24 / 0.32 / 0.35 |
+| BSD frames at or over its 0.7 threshold | 0 | 0 |
+| MaAI person-vad, median / p90 | 0.11 / 0.24 | 0.05 / 0.13 |
+| MaAI share of her frames read as the person (> 0.5) | 1.5 % | 0.7 % |
+| Kyutai words | — | 0 |
+
+- **Reading:** on the live chain, at this volume, no signal reads her own voice as a floor-take.
+- **AEC3's echo reduction** in this run was a median of 3.1 dB: Chrome left little to remove.
+- **What remains:**
+  - the gate itself: pause on p(floor) at or over 0.7 while she speaks, confirm with a Kyutai word, then stop; otherwise resume. These are the copied Unmute and LiveKit rules;
+  - the operator's double-talk run, which is the only one that can show the true-positive side and the latency.
