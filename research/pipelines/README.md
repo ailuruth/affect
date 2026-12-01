@@ -101,6 +101,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v55 (2026-12-01, 15:41Z):** D184 path move checked (research/data-prep/); one stale line about research/data/seamless corrected.
 - **v54 (2026-12-01, 15:08Z):** adoption status rewritten.
   - Step 1 done (closed by the operator).
   - Step 3 built, with patches pending in the other sessions.
@@ -262,7 +263,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
    - **Warning:** openSMILE's licence is audEERING's non-commercial research licence, despite PyPI saying MIT. Use it for analysis only.
 6. **Job and storage pattern: a plain idempotent shard script, with Parquet + zstd feature shards.** *Adopt.*
    - The script writes a temporary file, renames it on completion, and skips finished shards using `done.json`. This makes it restartable on any rented GPU. SkyPilot or Modal around it is optional.
-   - **What changes:** the cloud job's output format. The Mac-side per-file `.npz` under research/data/ can stay.
+   - **What changes:** the cloud job's output format. The Mac-side per-file `.npz` under research/data/seamless was removed in D182 (15:41Z update): the stopped engine was its only reader.
    - **Prototyped (checks.md):** two Seamless files through the adopted pieces (requests + Retry, PyAV, MediaPipe, `face_map`, SwiftF0, pyarrow).
      - Speed: 1.8× real time per CPU process.
      - Output: ~18 MB of Parquet per participant-hour; read-back in 0.06 s.
@@ -391,7 +392,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
   - **`movement_v4/is_occluded` is not a pickled array.** For dev file P0799 it loaded with `allow_pickle=False` as a plain (5280, 1) float64 array (checks.md). The pickled object array in the survey was `pred_vertices`. The decision not to use it still stands on other grounds: it flagged none of the hand-over-mouth frames in that file.
   - **Occlusion:** the hand-keypoint rule (checks.md) needs `boxes_and_keypoints`, which the spec marks partial and does not fetch. Where present it caught hand-over-mouth frames that `face.py` would keep.
   - **Released FAUs:** FAUValue LipFunneler, LipTightener and LipPressor are constant in all files checked (checks.md). That matters only where FAUValue is used as a reference.
-- **Data preparation (training/, research/data/):**
+- **Data preparation (training/data/; documents now in research/data-prep/, D184):**
   - A1 items 1–3 and A2 items 4–5 are the parts of the job that should not be hand-built.
   - **Answers to `engine/dyads/loader.py`'s open notes (six dev files):** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the same signs as `face_map.euler_deg` (yaw and roll r ≥ 0.93 in every file; pitch 0.77–0.97). `is_valid` drops whole 2 s blocks, often with a clear face, and ranges from 7 % to 99 % per file.
   - **Two mapped channels are dead in Seamless (checks.md):** FAUValue columns LipFunneler, LipTightener and LipPressor have std ≤ 0.001 in all five files checked. `AU_MAP`'s **FUN and LPR are therefore constant** on Seamless (v1 and v4). Only re-extraction (MediaPipe `mouthFunnel`, `mouthPress`) gives them content.
