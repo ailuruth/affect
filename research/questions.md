@@ -2,6 +2,21 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q56 and Q57. The internal state (IS-9) waits only on these two answers (relayed from the search session's Q-IS1 and Q-IS2, reports 16–18; 2026-12-01T07:26:52Z)
+
+The search session has handed off the agent's internal state: four satiable needs (rest, safety, novelty, and a bond with you), specified under your new Principle 6 (D172), in research/mechanism/to-test/internal-state.md. It is marked "do not build until you answer".
+
+**Q56 (= Q-IS1). How strongly should the agent's needs move what it does?**
+- **(a) Needs mostly colour expression,** the search session's current recommendation (report 17). The state shapes the face, voice and timing through its learned readouts and reflexes. Choices of words and acts stay with Claude and habit. The bond need would rarely make it *do* anything to seek you.
+- **(b) Needs drive choice, capped at 2 nats** (about 7:1 between two otherwise-equal options), through a learned 10-minute value. The search session first recommended this, then withdrew it: in a richer test world the learned value pointed the wrong way in the states the agent visits most, favouring pushing your engagement up. It would be a later experiment, after a closed-loop sign check.
+- **(c) Stronger:** a higher cap (4 nats, about 55:1). More visibly need-driven, with more room for flattery drift.
+
+**Q57 (= Q-IS2). A sad but engaged partner.** The agent reads your face through its own avatar's face, and today it reads back only a mouth smile reliably: cheek raise, frowns and eye widening barely register (research/build/face-avatar.md, the read-back tables). So the bond need's face channel is a mouth-smile read, and a sad but engaged you is read through gaze and words.
+- **(a) Accept it for now,** recommended by the search session. Living check L1 measures it, and if L1 fails, the face work comes first.
+- **(b) Widen what the avatar's face can show and read back** (cheek raise, frown, eye widening) before the internal state is built.
+
+**The build's note on Q57:** the video-trained avatar (D173/D174) is the face work that bears on this. FATE learns her own expression blendshapes from the video, so cheek raise and frowns may read back better than with the template rig. That will be measured when it exists, with the same read-back. Choosing (a) now does not block that.
+
 ## Q55. Her video avatar: FATE's full-head completion uses SphereHead, whose licence is unclear. Use it? (2026-12-01T07:07:30Z)
 
 **The choice so far (D174):** FATE (zjwfufu/FateAvatar, CVPR 2025, MIT code). It ranks above FlashAvatar on the NeRSemble benchmark, and above GaussianAvatars and FlashAvatar in its paper. It is the only one of the three that completes the unseen sides and back of the head, which is the reason her profile looks wrong today. Its result converts to the page's renderer, and the expression part exactly.
