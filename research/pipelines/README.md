@@ -8,7 +8,14 @@ The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). Th
 
 | D181 step | Survey items | Status | Record |
 |---|---|---|---|
-| 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress.** First Mac measurement (13:58Z): at 13 % volume, Chrome's AEC takes her voice below the room's noise floor (−8.6 dB), with 0 false Kyutai words. Without it, +5 dB above the floor at a 70 ms delay. This confirms the Chromium-source reading. Next: repeat at conversation volume, then AEC3 behind a switch. Ready reference: [snippets/live_aec.py](snippets/live_aec.py). The Mac's measured 70 ms echo delay is inside the range the reference was tested at. Container check: two AEC3 stages in series cost barge-in ~6 dB for +0.3 dB of echo removal, so use one canceller, not both | D181 step 1 |
+| 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress.** On the Mac at 13 % volume (14:06Z):
+- **Chrome AEC alone:** her voice 8.6 dB below the noise floor, 0 false words.
+- **Server AEC3 alone** (`engine/boundary/aec.py`, the survey's `LiveAEC` logic unchanged): median 14.6 dB removed, her voice 1.8 dB below the floor, 0 false words.
+- A page bug was fixed: reply starts were lost while the page was hidden.
+- **Two notes from the container checks:**
+  - at this volume the raw echo is only ~4.5 dB above the floor, so any canceller's measured reduction is floor-limited. Compare the two at conversation volume;
+  - the planned "both together" run should expect a barge-in cost: two AEC3 stages cut the user ~6 dB more in double-talk, for +0.3 dB of echo removal (checks.md). Pick one.
+| D181 step 1 |
 | 2. The renderer pin | B6 ([adopt-renderer-aec.md](adopt-renderer-aec.md)) | **done:** tarball, module and source-map hashes verified equal to the survey's; open fallback recorded, not installed | D181 step 2 |
 | 3. The learned mouth | B5 ([adopt-audio-face.md](adopt-audio-face.md)) | planned, as a patch for the voice and Ailurini sessions. A tested reference is ready: [snippets/mouth_from_audio.py](snippets/mouth_from_audio.py) | — |
 | 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | planned. A tested reference adapter is ready: [snippets/seamless_to_maai.py](snippets/seamless_to_maai.py), validated with MaAI's own loader | — |
@@ -100,6 +107,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v43 (2026-12-01, 14:06Z):** D181 step 1: server AEC3 measured on the Mac (14.6 dB median at 13 % volume, floor-limited; Chrome's AEC alone did better at this volume). Status table updated.
 - **v42 (2026-12-01, 14:03Z):** two AEC3 stages in series tested. No echo gain, a 6 dB barge-in loss, and Kyutai mishears the first words. Use Chrome's AEC or the server's, not both.
 - **v41 (2026-12-01, 13:58Z):** D181 step 1's first Mac result recorded: Chrome's AEC already removes the echo at 13 % volume.
 - **v40 (2026-12-01, 13:54Z):** for D181 step 1, a tested `LiveAEC` reference (snippets/live_aec.py): 29–31 dB under jitter and start errors. The trap found: the reference must stay continuous on the sample clock.
