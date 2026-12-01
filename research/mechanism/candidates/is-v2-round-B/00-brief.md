@@ -12,11 +12,10 @@
 |---|---|---|
 | A2 | critic-3 | need energy ΣV_i((n_i − R_i(z))₊) with need coordinates outside the flow; value ≤ current deficit, exactly zero pull when sated |
 | A4 | critic-1, critic-2 | mood is the matrix momentum of the agent's own test-time learning: mood with content |
-| A6 | C9 | own randomised variation as an instrument; learned ownership split self / shared / his; the bond in the shared middle; liveness by a contingency test |
+| A6 | C8, C9 | own randomised variation as an instrument; learned ownership split self / shared / his; the bond in the shared middle; liveness by a contingency test |
 | P2 | C4, C5 | ledgered transport: inequality-marginal transport with ledgers refilled by sources; conservation and exact zero |
 | P3 | C6, C7 | catalysed reaction step: context changes rate and route, never the settled point; softmax and Sinkhorn as equilibria |
 | P7 | C10, C11 | cadence: consonance of harmonic spectra, tension toward tonics; needs as tonics that drift and are retuned only while heard |
-| (C8's pick) | C8 | to be added |
 
 **No fatal objections** in round A, so nothing is dropped. Every candidate not on the shortlist remains available to the operator and as a graft donor.
 
