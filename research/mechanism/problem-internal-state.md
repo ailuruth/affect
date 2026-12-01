@@ -82,7 +82,7 @@ Mathematics-paper rigour is not required. **The mathematics must constrain the d
 | K12 (no hand-written behaviour rules) | **kept.** "Per-expression ceilings" among the allowed innate parts now means **innate physical limits only**: muscle and actuator range, rate limits | |
 | K13 (no emotion labels or named emotion variables) | **kept** | |
 | K14 (richness), K15 (ground up), K16 (novelty, reading B) | **kept** | |
-| L25 (a model of his replies may inform knowing, may not score choices) | **kept** | still the line between knowing him and optimising him |
+| L25 (a model of his replies may inform knowing, may not score choices) | **narrowed** (corrected 2026-12-01T03:52:20Z): choices may be valued by the expected drive reduction of a satiable need, including predicted affiliation from him when there is a bond deficit; never by an unbounded function of his predicted expressions or engagement. The proof that this stays bounded is obligation C3 in candidates/internal-state-obligations.md | the rewritten Principle 6 lets a satiable need act on his signals; "kept" as first written would have forbidden the bond need from acting at all |
 | L26, L27 (K4 narrows the space) | **moot**: K4 is gone | |
 | L28 (a hand-off may not presume a safety-row change) | **kept** | |
 | Q18 | **reduced.** Dropped: "copying is never an attractor". Kept: no single quantity runs the face from flat to copy, i.e. per-channel strengths set by context and relationship, sign-flippable, within innate physical limits (a richness and form rule, not a copy guard) | |
