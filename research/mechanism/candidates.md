@@ -73,11 +73,11 @@ Under the sixth decision there are **no averaged scores**. Each critic names one
 |---|---|---|---|---|---|
 | A1 | Dyadic Mirror World Model: tied self/other SSM streams; drafts selected by own likelihood of saying them | ~120M; $45–85/run | 1, 2, 3, C4, C5 (C8 running) | — | none |
 | A2 | Homeostatic energy landscape: E = E_W + E_X + ΣV_i((n_i − R_i(z))₊), need coordinates outside the flow | ~85M | 1, 2, 3, C5 (C9 running) | critic-3 | none |
-| A3 | Deep self-model (active inference) with a cross-perspective term | ~95M | 1, 2, 3, C6 (C10 running) | — | none (C6: term near-empty on Seamless → privileged teacher) |
+| A3 | Deep self-model (active inference) with a cross-perspective term | ~95M | 1, 2, 3, C6, C10 | — | none (C6, C10: cross-perspective term near-trivial → privileged or hindsight teacher) |
 | A4 | Living Learner (TTT): mood = matrix momentum of its own learning | ~45M | 1, 2, 3, C7 (C11 running) | critic-1, critic-2 | none (C7: Newton–Schulz flattens mood → spectral clip) |
 | A5 | Neuromodulated state: 12 modulators through receptor fields; missing him as receptor rebound; emotion partly a way of learning | ~80M | C6, C7 | — | none (both: bond channel trains its own relief region → fit on innate channels, deviation-based) |
 | A6 | Developmental co-regulation: ownership operator Ω, own randomised variation as an instrument | ~130M | (C8, C9 running) | — | — |
-| A7 | Coupled dyadic dynamics: 2×2 complex coupling operator per mode pair as state; exact flux split, you→me = reading | ~60M; $65–100/run; <1 GB, 4–8 ms | (C10, C11 running) | — | — |
+| A7 | Coupled dyadic dynamics: 2×2 complex coupling operator per mode pair as state; exact flux split, you→me = reading | ~60M; $65–100/run; <1 GB, 4–8 ms | C10 (C11 running) | — | none so far (C10: coupling coordinates may stay inert → auxiliary loss) |
 | A8 | Recollective state: the present as settled recall over a need-tilted memory | ~110M | C4, C5 | — | none |
 | P1 | CovProp: Ψ = K⁻¹J over a connection Laplacian with SO(d) links; loop consistency as curvature | ~20M | C4, C5 | — | none |
 | P2 | Ledgered Transport: two-sided inequality-marginal transport, ledgers refilled by sources; conservation, exact zero | ~27M | C4, C5 | C4, C5 | none |
@@ -85,7 +85,7 @@ Under the sixth decision there are **no averaged scores**. Each critic names one
 | P4 | Clonal selection: antigen-limited softmax over clones, co-stimulated growth, tolerance, memory; reading consumes what is read | ~25M; cheapest at run time | C6, C7 | — (C7: close second) | none (both: zero pull fails under leak → dead zone) |
 | P5 | Niche Assembly: consumer–resource community equilibrium, globally stable LV/replicator flow; self and mirror patches; needs as inflows | ~11.4M + 9.6M seed bank; $50–86/run; ~0.5 GB | (C8, C9 running) | — | — |
 | P6 | CLEARING: differentiable Fisher-market equilibrium with prices; inverse clearing; the Bazaar | ~32M | (C8, C9 running) | — | — |
-| P7 | Cadence: harmonic-spectrum overlap; tonics and tensions; voice leading / entrainment | ~20M | (C10, C11 running) | — | — |
-| P8 | ALLOCATE: box-constrained control-allocation QP; regions by saturation pattern | ~75M | (C10, C11 running) | — | — |
+| P7 | Cadence: harmonic-spectrum overlap; tonics and tensions; voice leading / entrainment | ~20M | C10 (C11 running) | C10 | none so far (C10: harmonic template only on pitch/rate inputs) |
+| P8 | ALLOCATE: box-constrained control-allocation QP; regions by saturation pattern | ~75M | C10 (C11 running) | — | none so far (C10: operation known (OptNet); read him through a human repertoire, act through the avatar's) |
 
-**Automatic shortlist so far:** A2, A4, P2, P3. **Fatal objections so far:** none.
+**Automatic shortlist so far:** A2, A4, P2, P3, P7. **Fatal objections so far:** none.
