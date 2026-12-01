@@ -2055,3 +2055,15 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - **The sample:** Kyutai STT's per-word lag on Seamless naturalistic train audio, so far 8 files (0.44 h), 1,537 matched words (match share 0.90).
 - **The lag,** from the word's end in Seamless's alignment to the end of the 80-ms frame that holds its last piece: p10 0.56, p50 0.65, p90 0.83, p99 3.23 s; mean 0.71 s.
 - **Where it lives:** research/data/kyutai_lag/ (not in git). It resumes in idle gaps.
+
+### The whole live stack with D181's additions: about 8.4 GB, composed from physical-footprint measurements (2026-12-01T15:00:38Z)
+
+| Part | Peak physical footprint | Source |
+|---|---|---|
+| the load session: core, Kyutai and utterance recognisers, Kokoro, MaAI timing, the idle Claude pool of 3 | 6.12 GB | D175's run (research/build/timing-model.md) |
+| D181's AEC3 and backchannel detector, running on 60 s of audio | **0.09 GB** | measured now, in one process before and after |
+| the page in Chrome, with her face | 2.22 GB | the face check |
+| **together** | **about 8.4 GB**, against the 12-GB cap | |
+
+- **A sum, not one run:** the three parts were measured separately. The engine's own process in the duplex run (4.66 GB) overlaps the load session's workers (Kyutai, Kokoro), so it is not added again.
+- **Still to do:** one run of the load session together with the page and the duplex chain would replace this sum; it fits the next idle window.
