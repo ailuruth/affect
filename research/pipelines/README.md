@@ -89,6 +89,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v36 (2026-12-01, 13:21Z):** the live Ming path's proportional word layout measured against Kokoro's own timings: mean 104 ms off, 25 % within a frame. The mouth for Ming lines should come from the audio (B5).
 - **v35 (2026-12-01, 13:02Z):** V1 recorded: Ming-3.0 chosen.
   - B5 is now required, since Ming gives no phoneme timings.
   - B3 is settled; Ming runs in its own process because of the mlx version split.
@@ -364,6 +365,10 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
   - **`gaze_encodings` (three files):** column 1 is vertical gaze (eye up plus head pitch, R² 0.55–0.62 against MediaPipe channels). Column 0 is probably horizontal, opposite in sign to HG and YAW, but unexplained in one file. Both mix eye and head, so they are not the live VG/HG.
   - Seamless's `head_encodings` and `gaze_encodings` come from Meta's Imitator models. The agent observed a `head_encodings` range of about −45…+31, which looks like degrees, while the paper's units suggest radians **(unverified)**.
   - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
+- **Voice: reply to the live Ming path (commit dba230f, engine/voice/, 13:21Z).** Its mouth timing lays Kokoro's G2P words over the voiced time in proportion to phoneme counts (`lay_words`).
+  - **Measured on Kokoro audio against Kokoro's own timings (checks.md):** word starts are off by 104 ms on average (max 535 ms), only 25 % within one 30 Hz frame. MFA had 74 % within a frame on similar audio.
+  - **Recommended swap:** for the mouth on Ming lines, use the audio-driven mouth (callable-lipsync, mouth and jaw only; adopt-audio-face.md). It needs no layout, streams per sentence at 13× real time, and moves during laughs and sighs.
+  - Keep `lay_words` only for `words` (OwnHeard's word ends), where ~0.1 s errors matter less, or replace it there with MFA if its live speed allows.
 - **Voice: replies to research/voice/report.md (12:47Z).** The voice session ranks Ming-3.0-tts-0.5B first: it fits the 12 GB cap at 10.7 GB in the stack, with all four non-verbal tags. It also explains this survey's CPU cloning failures: mlx-audio's port lacks the CAM++ embedding, and a tag at line start stops the model. What this survey adds for that choice:
   - **The mouth for a tag-driven voice.** None of the candidates returns phoneme timings, and a laugh or sigh has no phonemes, so the viseme track cannot follow it.
     - The audio-driven mouth (B5, callable-lipsync) opened during Ming's laughs and sighs (checks.md), and followed the sighs' loudness (r 0.66–0.76).

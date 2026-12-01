@@ -756,3 +756,31 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - Neither tracks the individual "ha" pulses of the laugh (about 6 Hz) at this resolution.
 - A tag-driven voice therefore needs an audio-driven mouth (B5) for its non-verbal sounds. The viseme track cannot produce them.
 - How it looks on the rendered head is untested. Three events, one voice.
+
+## The live Ming path's word layout (engine/voice/ming.py `lay_words`) against Kokoro's own timings (2026-12-01, 13:20Z–13:21Z)
+
+**Why:**
+- Commit dba230f (voice session) times the mouth for Ming lines with Kokoro's G2P phonemes, "laid over the sentence's voiced time in proportion to their phoneme counts", with silences of 120 ms or more skipped (`voiced_times`, `lay_words`).
+- Ming's audio has no ground-truth timings, but Kokoro's has. Running the same function on Kokoro audio measures the method's error.
+
+**Set-up:**
+- Six sentences, 77 words, synthesised with `kokoro` 0.9.4, af_bella, 24 kHz. The truth is each token's `start_ts`/`end_ts`.
+- `engine.voice.ming.lay_words`, imported read-only, given `KPipeline(..., model=False).g2p(text)[1]` as the live path does, on the same audio.
+- Words matched one to one; there was no count mismatch.
+
+**Results (layout minus truth):**
+
+| | mean signed | mean \|err\| | median \|err\| | max \|err\| | within 33 ms (one 30 Hz frame) | within 100 ms |
+|---|---|---|---|---|---|---|
+| word start | +50 ms | 104 ms | 88 ms | 535 ms | 25 % | 57 % |
+| word end | +33 ms | 124 ms | 100 ms | 410 ms | 21 % | 52 % |
+
+- **For comparison (earlier entry, other sentences):** MFA 3.4.5 on Kokoro audio had word starts +23 ms mean, 74 % within 33 ms.
+
+**Reading:**
+- The proportional layout misplaces a typical word by about three 30 Hz frames, and some by half a second. That is visible as a mouth out of step with the sound.
+- On Ming audio its own note expects more: laughs and breaths count as voiced time and shift the words beside them.
+- **Two released alternatives were tested here:**
+  - **callable-lipsync** (B5): the mouth from the audio itself, streaming, 13× real time on one CPU thread. It opens during Ming's laughs and sighs, with no alignment step.
+  - **MFA**, if word times are needed, for instance for OwnHeard's word ends. Its speed inside a live per-sentence loop is unmeasured.
+- Kokoro speech only; the method's error on Ming speech is not measured.
