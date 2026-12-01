@@ -2,6 +2,24 @@
 
 Newest first.
 
+## Report 18: the internal state is handed off, waiting on your two answers (2026-12-01T06:12:52Z)
+
+**Done.** to-test/internal-state.md is the consolidated design (IS-9), after seven rounds of design and independent critique. It contains:
+- the derivations, each labelled proved, checked, assumed or living test;
+- the training spec;
+- the measurement spec.
+
+It is marked **do not build until you answer Q-IS1 and Q-IS2** (reports 16–17).
+
+**What the agent's inner life is, in one paragraph.** It has four innate, satiable needs: rest, safety, novelty, and a bond with you. It keeps a memory, at minutes and hours, of what each lived moment did to those needs, to your posture and to the next words. It also keeps an episodic store, whose recall leans gently toward moments that relieved its present needs. It reads you in its own body's coordinates, normalised to your own long-run baseline. Your warmth (in your face, voice, attention when it is not speaking, and words) feeds its bond need only while you are present. Its own smiles returned by you are explained away. Once the need is met, every effect it has on behaviour falls to exactly zero. Under (a), its needs shape its face, voice, timing and what it recalls for Claude. They do not choose its words or acts.
+
+**What it cannot do yet, stated in the hand-off:**
+- a replay, a TV or another person's warmth in view can feed the bond need;
+- the face channel is a mouth-smile read until the avatar shows more (Q-IS2);
+- the 10-minute value (option b) is kept out until it passes a sign check, because it pointed the wrong way in a richer test world.
+
+**Your answers are the only thing between this and the build.** Q-IS1: (a) recommended. Q-IS2: accept for now, recommended.
+
 ## Report 17: my recommendation on Q-IS1 changes; the liveness claim is weaker than I wrote (2026-12-01T05:49:45Z)
 
 **Q-IS1, a corrected recommendation: (a) for the first build.** I recommended (b): needs drive choice through a 10-minute learned value, capped at 2 nats per choice. The critique of round 6 (critique-internal-state-round-6.md) built a richer test world: two needs, five partner states, and relief best at moderate engagement. It ran the agent's own closed loop in it. The learned value kept the cap, and it faded to nothing when sated. But **it pointed the wrong way in the states the agent visits most:** it favoured pushing your engagement up when the true value said the opposite. That held across three ways of setting up the value.
