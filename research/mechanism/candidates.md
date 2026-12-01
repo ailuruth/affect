@@ -64,3 +64,28 @@ Note (2026-12-01): A′'s build-time design is ready (candidates/cascade-a-prime
 **2026-12-01:** IS-9 critiqued (critique-internal-state-round-7.md): hand-off-ready with edits R1–R7. **Handed off** as to-test/internal-state.md (R1–R7 applied: likelihood-only readouts, habit as counts, one Claude draft with the snippet path stated, the 1-s delay prediction corrected, a presence motion term and own-speech mask, the remnants withdrawn and the replay limit widened, the (b) gate with linear W). **Waiting on the operator's Q-IS1 and Q-IS2.**
 
 **2026-12-01T07:32:16Z, operator decision (second; problem-internal-state-v2.md):** IS-9 is too simple and superseded as the design (its still-valid results become constraints). New criteria: richness, goal fit, novelty, and GPU-trainable and Mac-runnable; provability is not a criterion. A new table for IS-v2 candidates follows.
+
+## IS-v2 round A candidates (problem-internal-state-v2.md; candidates/is-v2-round-A/) (table started 2026-12-01T08:27:51Z)
+
+Under the sixth decision there are **no averaged scores**. Each critic names one most original candidate, which goes on the shortlist automatically. A candidate is dropped only for a fatal objection that survives a second critic's repair. Fresh-eyes candidates (candidates/is-v2-fresh/, eighth decision) join this table as F1, F2, … when they land.
+
+| Id | Core operation / idea | Size, cost, M1 | Critics so far | Named most original by | Fatal |
+|---|---|---|---|---|---|
+| A1 | Dyadic Mirror World Model: tied self/other SSM streams; drafts selected by own likelihood of saying them | ~120M; $45–85/run | 1, 2, 3, C4, C5 (C8 running) | — | none |
+| A2 | Homeostatic energy landscape: E = E_W + E_X + ΣV_i((n_i − R_i(z))₊), need coordinates outside the flow | ~85M | 1, 2, 3, C5 (C9 running) | critic-3 | none |
+| A3 | Deep self-model (active inference) with a cross-perspective term | ~95M | 1, 2, 3, C6 (C10 running) | — | none (C6: term near-empty on Seamless → privileged teacher) |
+| A4 | Living Learner (TTT): mood = matrix momentum of its own learning | ~45M | 1, 2, 3, C7 (C11 running) | critic-1, critic-2 | none (C7: Newton–Schulz flattens mood → spectral clip) |
+| A5 | Neuromodulated state: 12 modulators through receptor fields; missing him as receptor rebound; emotion partly a way of learning | ~80M | C6, C7 | — | none (both: bond channel trains its own relief region → fit on innate channels, deviation-based) |
+| A6 | Developmental co-regulation: ownership operator Ω, own randomised variation as an instrument | ~130M | (C8, C9 running) | — | — |
+| A7 | Coupled dyadic dynamics: 2×2 complex coupling operator per mode pair as state; exact flux split, you→me = reading | ~60M; $65–100/run; <1 GB, 4–8 ms | (C10, C11 running) | — | — |
+| A8 | Recollective state: the present as settled recall over a need-tilted memory | ~110M | C4, C5 | — | none |
+| P1 | CovProp: Ψ = K⁻¹J over a connection Laplacian with SO(d) links; loop consistency as curvature | ~20M | C4, C5 | — | none |
+| P2 | Ledgered Transport: two-sided inequality-marginal transport, ledgers refilled by sources; conservation, exact zero | ~27M | C4, C5 | C4, C5 | none |
+| P3 | Rx catalysed reaction step: mass-action CRN; context changes rate and route, never the settled point; softmax/Sinkhorn as equilibria | ~17M | C6, C7 | C6, C7 | none (repairs: reference-drive steady state, motif library, membrane self-feeding) |
+| P4 | Clonal selection: antigen-limited softmax over clones, co-stimulated growth, tolerance, memory; reading consumes what is read | ~25M; cheapest at run time | C6, C7 | — (C7: close second) | none (both: zero pull fails under leak → dead zone) |
+| P5 | Niche Assembly: consumer–resource community equilibrium, globally stable LV/replicator flow; self and mirror patches; needs as inflows | ~11.4M + 9.6M seed bank; $50–86/run; ~0.5 GB | (C8, C9 running) | — | — |
+| P6 | CLEARING: differentiable Fisher-market equilibrium with prices; inverse clearing; the Bazaar | ~32M | (C8, C9 running) | — | — |
+| P7 | Cadence: harmonic-spectrum overlap; tonics and tensions; voice leading / entrainment | ~20M | (C10, C11 running) | — | — |
+| P8 | ALLOCATE: box-constrained control-allocation QP; regions by saturation pattern | ~75M | (C10, C11 running) | — | — |
+
+**Automatic shortlist so far:** A2, A4, P2, P3. **Fatal objections so far:** none.
