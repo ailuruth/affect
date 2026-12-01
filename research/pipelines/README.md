@@ -101,6 +101,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v56 (2026-12-01, 17:29Z):** final pass: open items rewritten to what is settled and what remains at the end of this session.
 - **v55 (2026-12-01, 15:41Z):** D184 path move checked (research/data-prep/); one stale line about research/data/seamless corrected.
 - **v54 (2026-12-01, 15:08Z):** adoption status rewritten.
   - Step 1 done (closed by the operator).
@@ -440,15 +441,24 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
   - Pinned models outside these caches (models.lock) are unaffected.
 - **Live stack (integration/ailurini/):** items B1–B6 apply unchanged. The view page plays her voice through `web/speech.js`, so B1's playback-timestamp change lands there too.
 
-## Open items (the loop's next steps)
+## Open items at the end of this session (17:29Z)
 
-**Only the operator's Mac can settle these:**
-- The real echo through Chrome on the M1 Pro: whether Chrome-wide AEC already cancels the page's WebAudio speech.
-- LAM_WebRender fps and latency in Safari and Chrome.
-- Kokoro time to first audio through mlx-audio.
-- parakeet-mlx against mlx-whisper.
-- wav2arkit under ONNX Runtime with the CoreML provider.
+**Settled on the Mac today** (DECISIONS.md D181–D185):
+- Chrome's AEC cancels the page's WebAudio speech at 13 % volume.
+- Server AEC3, MaAI after AEC3, the backchannel detector and the barge-in gate are live, with no false barge-in in the silent phase.
+- The renderer is pinned.
+- The learned mouth is built.
+- Memory is about 11.7 GB of 12, as physical footprint.
 
-**Planned here:**
-- More Seamless files, if the data session wants the pilot widened. Five people and the occlusion rule are checked (checks.md).
-- A sweep for newer releases in both areas, later today.
+**Still open, for the Mac or the operator:**
+- **Combined memory run:** one run of the whole stack with Ming, the page and D181's parts, replacing the 11.7 GB sum. The margin is only ~0.3 GB.
+- **Learned mouth:** a Ming reply through the learned-mouth patch, and the operator's comparison on the rendered (FATE) head. The voice and Ailurini sessions also apply the patch and index the mouth by `SpeechOut.position(rid)`.
+- **Renderer:** LAM_WebRender fps and latency in Safari and Chrome on the M1 Pro. No source publishes them.
+- **Echo at conversation volume:** whether Chrome's AEC alone suffices, which decides whether the server AEC3 stays on. Use one canceller, not both (checks.md).
+- **Transcript recogniser:** parakeet-mlx against mlx-whisper, low priority.
+- **Not needed any more:** Kokoro through mlx-audio, since Ming is the voice (V1).
+
+**Watch:**
+- moshi-mlx (no release since 2025-08) pins mlx < 0.27, which keeps Ming and Kyutai in separate environments.
+- callable-lipsync is days old; re-check its releases.
+- The pipecat VAP training code (`pipecat-ai/pipecat-vap`) was not public as of today.
