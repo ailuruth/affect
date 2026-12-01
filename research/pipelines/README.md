@@ -9,6 +9,7 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 - [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md): adoption note, re-extracting Seamless faces with MediaPipe into the live channel space.
 - [adopt-renderer-aec.md](adopt-renderer-aec.md): adoption notes, LAM_WebRender pinning, browser echo cancellation, server-side AEC3.
 - [adopt-live-audio-chain.md](adopt-live-audio-chain.md): adoption note joining B1, B2 and B4: AEC3 → Kyutai words as the barge-in gate → MaAI, with the files to change.
+- [adopt-voice-path.md](adopt-voice-path.md): adoption note for B3, Kokoro through mlx-audio with per-sentence output.
 - [voice-expressive-tts.md](voice-expressive-tts.md): for the voice session. Expressive local TTS with non-verbal tags, quality evidence, Mac paths, aligners for timings, WORLD conflicts, evaluation tools.
 
 Rules used throughout:
@@ -26,6 +27,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v17 (2026-12-01, 09:46Z):** new adopt-voice-path.md (B3). Found: `Speech.speak` returns only after the whole reply is rendered, so per-sentence yielding is the main latency step, independent of the backend.
 - **v16 (2026-12-01, 09:45Z):** B5 checked against the project's own viseme code. They complement each other (different channels, closures vs lip shapes; wav2arkit leads the sound by ~67 ms). B5 stays "adapt", now as a blend.
 - **v15 (2026-12-01, 09:43Z):** project context from D173–D178 added at the top: the engine is stopped and the face is the Mac's work. A6 gains the timeout-and-retry requirement after the M6 hang.
 - **v14 (2026-12-01, 09:43Z):** voice tests (checks.md):
@@ -190,7 +192,11 @@ Rules used throughout:
 3. **Keep Kokoro-82M, synthesised sentence by sentence through mlx-audio's `KokoroPipeline` (MIT, active), reading word timings from its tokens.** *Adopt.*
    - **Verified here (checks.md):** `kokoro` 0.9.4 yields per-word `start_ts`/`end_ts`.
    - **Parity verified (checks.md):** mlx-audio 0.6.9's `KokoroPipeline` returns identical word timings and segment lengths on the same text. It needs `misaki[en]` installed separately (not a dependency of mlx-audio). Its speed on Apple Silicon is still to be measured.
-   - **What changes in `engine/output/tts.py`:** the backend and the sentence splitter. The viseme code keeps using `pred_dur`.
+   - **What changes in `engine/output/tts.py`:**
+     - `Speech.speak` already synthesises sentence by sentence, but returns only when the whole reply is rendered. Making it yield per sentence is most of the latency gain, with either backend.
+     - Then the backend swap.
+     - The viseme code keeps using the per-word phonemes and times.
+   - **Adoption note: [adopt-voice-path.md](adopt-voice-path.md).**
    - **Keep `kokoro` pip as the parity reference.** It has had no commits since 2025-08.
    - **Install trap:** its first run installs spaCy `en_core_web_sm` from GitHub, so an offline Mac needs it supplied in advance.
 4. **Copy proven barge-in mechanics into the own loop.** *Adapt.*
