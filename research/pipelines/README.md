@@ -14,27 +14,32 @@ The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). Th
 | 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | **not run, by decision** (D183): turn timing uses the published models as they are (vap en_kyoto, the backchannel detector). The package is kept | D183 |
 | — | Memory | The whole live stack with Ming and D181's additions is **~11.7 GB of 12** (physical footprint, composed: the voice session's 11.46 GB + 0.09 AEC3/detector + 0.14 learned mouth). Anything added must be measured against the 0.3 GB margin | correction of 15:08Z |
 
-## In one minute (the ranking, first written 09:51Z; see the adoption status above for what has since been done)
+## Final ranked recommendations (17:36Z, end of session)
 
-**Area A, training data** (serves the next engine and the timing model; D177):
+Ranked by what they change for the project now: the face is the Mac's work (D177), her voice is Ming (V1), and the operator adopted the live-stack items (D181–D183). Each row gives the state the item ended the day in.
 
-| # | Adopt | Changes | Evidence here | Note |
+**Area B, live stack:**
+
+| # | Recommendation | State | Evidence | Note |
 |---|---|---|---|---|
-| A1 | Re-extract Seamless faces with MediaPipe (the pinned `.task`) on a keypoint crop, into `face_map.p0` | **done in `training/data/`** (data session) | 6 files: 99.3–100 % tracked; whole frames fail; FUN and LPR are dead in the released FAUs | [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md) |
-| A2 | MaAI `train/` for the timing model, via a Seamless → MaAI CSV adapter | new training job | ran end to end on CPU after 6 fixes | [adopt-maai-timing.md](adopt-maai-timing.md) |
-| A3 | Choose Seamless v1 or v4 movement features and never mix them | manifest records the version | v4 re-extracts every feature | — |
-| A4–A6 | One restartable shard job (requests + Retry, PyAV, MediaPipe, SwiftF0, Parquet + zstd) | **done in `training/data/`** (data session) | 1.8× real time per CPU process, ~18 MB/participant-hour, restart skips done shards | [adopt-extraction-job.md](adopt-extraction-job.md) |
+| 1 | **Learned mouth, required by Ming:** callable-lipsync (Apache-2.0), mouth and jaw channels only, blended with the viseme track for Kokoro lines; index it by `SpeechOut.position(rid)` | built (`engine/output/lipsync.py`); patches waiting in the voice and Ailurini sessions | closes on 79 % of p/b/m (wav2arkit 14 %); opens during Ming's laughs and sighs; `lay_words` misplaces words by 104 ms | [adopt-audio-face.md](adopt-audio-face.md), [snippets/mouth_from_audio.py](snippets/mouth_from_audio.py) |
+| 2 | **One echo canceller, not two:** Chrome's AEC if it suffices at conversation volume, else server AEC3 (livekit) with the page's AEC off; the reference continuous on the sample clock and paused with her | built and live (`engine/boundary/aec.py`) | 29–31 dB on synthetic echo; two stages cost the user ~6 dB more; a running reference over a pause cut the user by 30.8 dB | [adopt-live-audio-chain.md](adopt-live-audio-chain.md), [snippets/live_aec.py](snippets/live_aec.py) |
+| 3 | **Barge-in gate:** backchannel detector (BSD-2) pauses her; a Kyutai word on the AEC output stops her; otherwise resume after 2 s | built and live (`engine/boundary/bargein.py`) | no false trigger on synthetic or silent-Mac runs; barge-in stopped ~0.7 s after onset (synthetic) | [snippets/barge_in_gate.py](snippets/barge_in_gate.py) |
+| 4 | **Turn timing:** MaAI `vap_en_kyoto` (MIT) 2-channel after AEC3, as published (D183) | live | after AEC3, misreads of her voice fell from 9.5 % to 0.7–2.9 % of frames on the Mac | [adopt-maai-timing.md](adopt-maai-timing.md) (fine-tune not run, by decision) |
+| 5 | **Voice path:** Ming in its own process (mlx-audio's mlx ≥ 0.32 vs moshi-mlx's mlx < 0.27), streamed by sentence | built by the voice session | stack ~11.7 GB of 12 (physical footprint, composed) | [adopt-voice-path.md](adopt-voice-path.md) (backend part superseded) |
+| 6 | **Renderer:** keep LAM_WebRender at the pinned alpha.1 with its source map; fallback `@myned-ai/gsplat-flame-avatar-renderer` (MIT, same FLAME-mode hook) | pinned | hashes verified on the Mac | [adopt-renderer-aec.md](adopt-renderer-aec.md) |
+| 7 | **Keep the own server;** Pipecat as the pattern source only | — | no framework covers the stack | [live-stack.md](live-stack.md) |
 
-**Area B, live stack** (B5 and B6 bear on the current face work; B1–B4 apply when the live loop resumes):
+**Area A, training data** (serves the next engine; the data session built most of it in `training/data/`):
 
-| # | Adopt | Changes | Evidence here | Note |
+| # | Recommendation | State | Evidence | Note |
 |---|---|---|---|---|
-| B1 | Measure the Mac's echo; if it leaks, AEC3 from `livekit` with the agent's PCM as reference | session `on_audio`, `SpeechOut` reference | AEC3 removed 29–31 dB of a synthetic echo; without it every detector took the agent for the user | [adopt-live-audio-chain.md](adopt-live-audio-chain.md), [adopt-renderer-aec.md](adopt-renderer-aec.md) |
-| B2 | MaAI 2-channel models after AEC | timing-model input becomes stereo | after AEC3, `vad` back to clean-mic levels | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
-| B3 | **Decided by the voice session (V1, research/voice/decisions.md): Ming-3.0-tts-0.5B via mlx-audio, streamed by sentence; Kokoro the fallback.** Ming must run in its own process: mlx-audio 0.6.9 needs mlx ≥ 0.32.4, moshi-mlx 0.3.0 needs mlx < 0.27 (uv.lock: 0.26.5), as in the voice session's own measurements | per-sentence output in the live voice path | 10.7 GB whole stack (voice session, measured) | [adopt-voice-path.md](adopt-voice-path.md) |
-| B4 | Barge-in = Kyutai STT words on the AEC output | `LiveWords` input, stop rule | caught the whole barge-in that MaAI's `vad` and Silero missed | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
-| B5 | **Now required by V1:** Ming returns no phoneme timings, so the viseme code cannot drive the mouth. Learned mouth, blended with the viseme code where timings exist: **callable-lipsync** (Apache-2.0, released 2026-11-28; mouth and jaw channels only) first, wav2arkit_cpu second | `integration/ailurini/serve.py` `say()` | callable closes on 79 % of p/b/m, wav2arkit on 14 %; callable is 17.7 MB at 13× real time on one thread; it opens the mouth during Ming's laughs and sighs | [adopt-audio-face.md](adopt-audio-face.md) |
-| B6 | Keep LAM_WebRender at the pinned version; archive its source map. Fallback: **`@myned-ai/gsplat-flame-avatar-renderer`** (MIT, open source, derived from the LAM renderer, ARKit-52), not Spark | models.lock entry | sha matches; Spark lacks blendshapes | [adopt-renderer-aec.md](adopt-renderer-aec.md) |
+| 1 | **MediaPipe (live `.task`) on a face crop for Seamless,** one feature space for training, live input and avatar | built by the data session | whole frames fail on Seamless; the crop tracks 99.3–100 %; FAUValue's FUN and LPR are constant | [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md) |
+| 2 | **One restartable shard job,** timeouts and retries on every download, Parquet + zstd | built by the data session | prototype 1.8× real time per CPU process, ~18 MB per participant-hour | [adopt-extraction-job.md](adopt-extraction-job.md) |
+| 3 | **Lip-sync QC with SyncNet** (MIT) per file | recommended | recovered a planted 200 ms shift exactly | checks.md |
+| 4 | **Never mix Seamless movement v1 and v4;** v4 re-extracts every feature | recommended | all v4 fields differ from v1 on the file checked | checks.md |
+| 5 | **Non-NC dyadic audio** (Open Yap 1K, otoSpeech) and MIT MaAI weights, if timing is ever fine-tuned | held (D183) | `vap_en_kyoto` AUC 0.85 on an Open Yap conversation | [snippets/seamless_to_maai.py](snippets/seamless_to_maai.py) |
+
 
 Files:
 
@@ -101,6 +106,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v57 (2026-12-01, 17:36Z):** final ranked recommendations, by the operator's stop decision. The morning's ranking was replaced by the end-of-day state of each item.
 - **v56 (2026-12-01, 17:29Z):** final pass: open items rewritten to what is settled and what remains at the end of this session.
 - **v55 (2026-12-01, 15:41Z):** D184 path move checked (research/data-prep/); one stale line about research/data/seamless corrected.
 - **v54 (2026-12-01, 15:08Z):** adoption status rewritten.
