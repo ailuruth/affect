@@ -835,7 +835,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 
 **What:** `LiveAEC` sits between the page's /audio frames (`session.on_audio`) and their readers.
 - **Inputs:** `add(rid, audio, fs)` when `SpeechOut.say` sends a reply, `start(rid, t_start)` from the page's start report, `stop(rid, t)` on hush.
-- **Per frame:** `process(pcm16, t_arrival)` runs livekit 1.3.0's AEC3 on each 20 ms frame, with her speech  ahead as the reference.
+- **Per frame:** `process(pcm16, t_arrival)` runs livekit 1.3.0's AEC3 on each 20 ms frame, with her speech `lead_s` ahead as the reference.
 
 **Simulation:**
 - The 34 s synthetic dialogue of the earlier checks: agent replies at 0.5–9.6 s and 14.9–25.8 s, a 40 ms reverberant echo, the user speaking between.
