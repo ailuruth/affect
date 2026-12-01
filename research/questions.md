@@ -2,6 +2,17 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Operator decisions, 2026-12-02 (from chat; recorded 2026-12-01T15:04:37Z)
+
+- **Q51:** stop the Kyutai lag measurement; the analysis it served is dropped. Keep the numbers already recorded.
+- **Q59: (c).** Remove research/data/seamless (the old engine's features); the voice session has already cleared its caches.
+- **Q60 and the MaAI timing job:** on hold until the mechanism is chosen, since the core may take over turn timing. Keep the package; do not run it.
+- **FATE:** Claude in chat is already running it on RunPod.
+- **The data session's two failing guard tests:** fix them if they are in shared code, or say what to send that session.
+- **Browser tests:** run them in a background or headless window where possible, so they don't take the foreground.
+
+(Recorded as D182.)
+
 ## ~~Q56 and Q57~~ (superseded 2026-12-01T07:56:25Z: the operator's decision of about 07:30Z made IS-9 no longer the design, and the search session marks Q-IS1 and Q-IS2 superseded; research/mechanism/problem-internal-state-v2.md). Kept as history. The internal state (IS-9) waited only on these two answers (relayed from the search session's Q-IS1 and Q-IS2, reports 16–18; 2026-12-01T07:26:52Z)
 
 The search session has handed off the agent's internal state: four satiable needs (rest, safety, novelty, and a bond with you), specified under your new Principle 6 (D172), in research/mechanism/to-test/internal-state.md. It is marked "do not build until you answer".

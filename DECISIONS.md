@@ -2067,3 +2067,17 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 
 - **A sum, not one run:** the three parts were measured separately. The engine's own process in the duplex run (4.66 GB) overlaps the load session's workers (Kyutai, Kokoro), so it is not added again.
 - **Still to do:** one run of the load session together with the page and the duplex chain would replace this sum; it fits the next idle window.
+
+## D182. Q51 stopped, research/data/seamless removed, the MaAI job held, the data guards partly fixed (operator, 2026-12-02; recorded 2026-12-01T15:04:37Z)
+
+- **Q51:** the lag run was stopped. Its numbers stay as recorded (8 files, p50 0.65 s), with no further runs.
+- **Q59 (c):** research/data/seamless was removed.
+  - It held 6.5 GB, 6.4 GB of it the old engine's reduced features.
+  - Its only readers were the stopped engine/dyads/* code and the lag tool. training/data/ names only the spec file research/data/seamless-spec.md.
+  - Free disk went from 30 GB to 36 GB, so the 26-GB floor holds.
+- **Q60 and the MaAI timing job:** held until the mechanism is chosen. assets/timing_maai_upload.tar.gz is kept, not run.
+- **FATE:** being run by Claude in chat on RunPod. Next here: her_fate.zip, its install, and the likeness check.
+- **The data guards:**
+  - **The label lint (shared code):** tools/lint_labels.py now exempts `DENY` in training/data/common.py, the same A13 denylist constant already exempt in training/prepare_manifest.py. Six of 15 hits are gone.
+  - **The other nine hits, and both data-path hits, are in the data session's own files.** The message for it is in the report: move two documents out of research/data/, reword one README line, and stop spelling the refused names in two tests.
+- **Browser tests:** from now on in a background or headless window where possible.

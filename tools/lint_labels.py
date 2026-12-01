@@ -10,8 +10,10 @@ PascalCase at each lower-to-upper change, acronym ends and letter-digit boundari
 fullmatched against the stem table in tests/lint_stems.py.
 
 Allowlist (by path, reviewed): engine/omega/instruction.txt; the fork-line constants in engine/omega/lines.py;
-DENY_FIELDS in engine/dyads/loader.py; GREET_CLOSE in tools/mechanism_wt0_h4.py (D146); DENY in training/prepare_manifest.py; tests/lint_stems.py. Documentation .md files outside the scanned trees are
-not scanned at all. Usage: python tools/lint_labels.py [root]  (exit 1 on any hit).
+DENY_FIELDS in engine/dyads/loader.py; GREET_CLOSE in tools/mechanism_wt0_h4.py (D146); DENY in
+training/prepare_manifest.py and training/data/common.py (the A13 denylist the data job refuses); tests/lint_stems.py.
+Documentation .md files outside the scanned trees are not scanned at all.
+Usage: python tools/lint_labels.py [root]  (exit 1 on any hit).
 """
 from __future__ import annotations
 
@@ -33,7 +35,8 @@ ALLOW_CONSTANTS = {"engine/omega/lines.py": {"LINE_WHAT_HE_SAID", "LINE_HOW_HE_S
                    # utterances from a count; an offline measurement tool, never the engine (D146)
                    "tools/mechanism_wt0_h4.py": {"GREET_CLOSE"},
                    # the A13 denylist, repeated so the cloud job can refuse those fields without the engine package
-                   "training/prepare_manifest.py": {"DENY"}}
+                   "training/prepare_manifest.py": {"DENY"},
+                   "training/data/common.py": {"DENY"}}
 
 _CAMEL = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
 
