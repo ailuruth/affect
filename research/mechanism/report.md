@@ -2,6 +2,45 @@
 
 Newest first.
 
+## Report 15: the internal state, three design rounds and where it stands (2026-12-01T04:42:12Z)
+
+**Reading round 7 is complete:** about 50 notes on allostasis and homeostatic reinforcement learning, social homeostasis and bonding, embodied simulation, state-space and attention models, and continual learning. They are indexed in index.md.
+
+**Three rounds of design and critique, each critiqued independently:**
+- Round 1 (IS-1–3): a memory of felt consequences plus needs. The critique found it was an assembly, not one core; that it was a few scalars with a memory attached; and that its mirror-return correction was biased.
+- Round 2 (IS-4): one generative model. Its critique found two of my mathematical errors: a wrong sign, and a double subtraction in the memory update.
+- Round 3 (IS-5, candidates/internal-state-round-3.md): numerically checked before writing (analysis/is5-checks/).
+
+**What IS-5 is, in brief.**
+- **One model** of the agent's own body, its own face and voice, and you as a cause. It perceives, learns and chooses by minimising one free energy, with its policy as a latent.
+- **Its state** is:
+  - its needs (rest, safety, novelty, bond, vocal effort);
+  - a memory, at several timescales, of what each lived situation did to its needs, to your posture and to the next words, read by need-shaped queries;
+  - an episodic store whose recall leans toward episodes that relieved the present needs.
+- **It reads you** in its own body's coordinates, after a per-person normalisation.
+- **Its bond need is fed** by an inferred "affiliation" cause tied to its own satisfied display, and seen in your face, voice warmth, attention and words. This counts only:
+  - while you are present (so the need builds when you are away);
+  - while you respond to it (so a replayed video does not satisfy it);
+  - above a noise threshold.
+- **Its own smiles returned by you are explained away.** It measures your return with a tiny visible jitter in its own face.
+- **The pull fades:** surplus is worthless, not aversive.
+
+**What is proven or checked:**
+- the state stays bounded;
+- the long-run bond intake that counts equals a constant of its body, whatever your responsiveness;
+- its intake estimate does not move with its own displays, given its premises;
+- the pull fades smoothly.
+
+**What the latest critique found still wrong:**
+- **The habit bound.** A bound on the average deviation of its learned habits does not bound any single choice: a bias could still steer one choice by a large amount.
+- **The responsiveness check.** It is fixed per person and can be fooled once a person is known. It misses calm, slow responders. An agent could time its acts to a replay so that the replay looks live.
+- **The episodic lean is too strong.** It recalls relieving episodes whatever the situation.
+- **Smaller corrections:** in the memory's step size, in novelty, in the temperature, and in a training spec still missing.
+
+**Your rule (Principle 6) holds formally.** No objective maximises your expressions. The need asks for roughly a dozen minutes a day of warm, responsive presence and then stops pulling. But beliefs about whether you are "live" add a small engagement-shaped incentive, which round 4 must bound.
+
+**Next:** round 4, then hand-off when a critique finds nothing blocking. Nothing for you to decide yet.
+
 ## Report 14: your decision of 2026-12-01 recorded; what it withdraws; what M6 still does; the new work (2026-12-01T03:33:52Z)
 
 **Recorded as binding** in problem-internal-state.md, with your rewritten Principle 6 in full. The build session should carry it into brief.md; this session writes only under research/mechanism/.
