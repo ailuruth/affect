@@ -212,3 +212,17 @@ Do not treat IS-9 as the design.
 - **The operator sees all sixteen,** one paragraph each in plain words, with the critics' strongest form and their main objection. The operator may pick any of them, including ones the critics dropped.
 
 **This supersedes**, for round A onward: the fifth decision's critic criteria order and scoring as a selection device (scores may still be reported, but are never averaged or used to cut), and section 6's "shortlist of about 6 from the critiques" where it conflicts with the narrowing rules above.
+
+## Operator decision, 2026-12-01 (eighth): fresh-eyes candidates and a literature sweep from two parallel sessions (binding; recorded 2026-12-01T08:24:13Z)
+
+**The operator's text:** "Two parallel sessions will add material: fresh-eyes candidates in research/mechanism/candidates/is-v2-fresh/ (designed without reading the repository) and a literature sweep in research/mechanism/notes/sweep-2026-12/. Treat each fresh candidate as a round A candidate under the sixth decision's critique rules, and use the sweep's SYNTHESIS.md as material for round B."
+
+**How this session applies it:**
+- Each file in candidates/is-v2-fresh/ gets the same treatment as A1–A8 and P1–P8:
+  - **two reviews** by critics who designed nothing, under the REPLACEMENT PROCEDURE of 00-critic-brief.md (strongest form, objections with repairs, novelty, cost last);
+  - each critic names a single most original candidate, which joins the shortlist automatically;
+  - drop only for a fatal objection that survives a second critic's repair.
+- Fresh candidates are labelled F1, F2, … in the order they land, and are written up for the operator alongside the sixteen, one paragraph each.
+- **This session does not edit is-v2-fresh/ or notes/sweep-2026-12/**; it only reads them, and its critics write under candidates/is-v2-round-A/.
+- **Round B** (cross-breeding of the shortlist) reads notes/sweep-2026-12/SYNTHESIS.md as design material: cross-breed designers are given it alongside the shortlisted candidates and their critiques.
+- **Timing:** the round A report waits for the fresh candidates that have landed by the time the sixteen's critiques are complete. If more arrive later, they are critiqued and added to the round A record before round B is narrowed.
