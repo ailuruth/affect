@@ -26,6 +26,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v16 (2026-12-01, 09:45Z):** B5 checked against the project's own viseme code. They complement each other (different channels, closures vs lip shapes; wav2arkit leads the sound by ~67 ms). B5 stays "adapt", now as a blend.
 - **v15 (2026-12-01, 09:43Z):** project context from D173–D178 added at the top: the engine is stopped and the face is the Mac's work. A6 gains the timeout-and-retry requirement after the M6 hang.
 - **v14 (2026-12-01, 09:43Z):** voice tests (checks.md):
   - Ming-3.0-tts tags render as measurable events, but voice cloning failed often on CPU.
@@ -213,6 +214,10 @@ Rules used throughout:
      - Mean `jawOpen` is 0.05 inside words, against 0.02 outside.
      - Size: 0.4 GB of weights (not the 1.8 MB the card states).
      - Amplitude is modest and may need a gain.
+   - **Against the project's own viseme track (checks.md, same Kokoro speech):** they are different mouths.
+     - The viseme code moves 7 channels, strongly: `mouthClose` max 0.60, `jawOpen` 0.45, jaw in phase with loudness.
+     - wav2arkit moves lip channels the viseme code leaves at 0 (`mouthLowerDown` up to 0.49, `mouthUpperUp` 0.35, `mouthShrugUpper` 0.27), but closes weakly (0.10) and leads the sound by ~67 ms.
+     - This supports the blend: wav2arkit for the extra lip channels, the viseme code for closures and jaw.
    - **Steps:**
      - Start with the CPU ONNX export `wav2arkit_cpu` under ONNX Runtime.
      - Run it per synthesised sentence before playback, so its ~2 s context adds no delay.

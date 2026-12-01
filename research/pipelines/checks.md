@@ -555,3 +555,34 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - A check that each aligned word's span contains voicing at a plausible duration would catch both cases here **(inference)**.
   - The project's own non-verbal labels (which tag, where in the text) give the expected order, so a gap search can be anchored on them.
 - n = 7 tagged outputs, two voices, one container. Too few to rank the aligners on events. Run more tags before relying on this.
+
+## The project's viseme track against wav2arkit_cpu on the same Kokoro speech (2026-12-01, 09:45–09:45Z)
+
+**Set-up:**
+- Three sentences synthesised with `kokoro` 0.9.4, voice af_bella: 399 frames at 30 Hz, about 13 s.
+- **Project track:** `engine/output/visemes.track(phones, duration)` (imported read-only), with `phones` = Kokoro's per-word (phonemes, start_ts, end_ts), as `engine/output/tts.py` builds them.
+- **wav2arkit_cpu:** the ONNX model on the same audio, resampled to 16 kHz.
+- **Envelope:** the audio's RMS envelope at the same 30 Hz.
+
+**Results:**
+- **Channels moved:**
+  - The project's viseme code moves 7 channels: `jawOpen`, `mouthClose`, `mouthFunnel`, `mouthPucker`, `mouthRollLower`, `mouthStretchLeft` and `mouthStretchRight`.
+  - wav2arkit also moves channels the viseme code never sets. Mean/max: `mouthLowerDownLeft` 0.21/0.49, `mouthUpperUpLeft` 0.08/0.35, `mouthShrugUpper` 0.08/0.27, plus small amounts of `mouthRollUpper`, `mouthPress` and `mouthSmile`.
+- **Amplitude, mean/max:**
+  - `jawOpen`: visemes 0.13/0.45, wav2arkit 0.05/0.23.
+  - `mouthClose`: visemes 0.07/**0.60**, wav2arkit 0.03/**0.10**.
+  - `mouthFunnel`: visemes 0.04/0.30, wav2arkit 0.005/0.03.
+  - `mouthPucker`: visemes 0.06/0.45, wav2arkit 0.06/0.31.
+- **Agreement:** per-channel r between the two tracks is 0.09–0.29 (`mouthRollLower` −0.11). `jawOpen` reaches r 0.46 when wav2arkit is shifted ~100 ms later.
+- **Against the sound (`jawOpen` vs RMS envelope):**
+  - The viseme track fits best at 0 ms (r 0.42).
+  - wav2arkit fits best when delayed 67 ms (r 0.34), so it **leads** the sound by about 67 ms.
+
+**Reading:**
+- The two are different mouths. The project's code is a sparse, strong, phoneme-locked track: hard bilabial closures, jaw in phase with loudness.
+- wav2arkit is a broader, weaker, anticipatory one: lips moving on more channels, opening ~67 ms before the sound.
+- Real speakers' mouths also move ahead of the acoustic onset. Which reads as more natural on the LAM head is a judgement for the rendered face, not this check.
+- **The data support the blend proposed for B5:**
+  - wav2arkit for the lip channels the viseme code leaves at 0;
+  - the viseme code for closures and jaw;
+  - the 67 ms lead decided on the rendered face.
