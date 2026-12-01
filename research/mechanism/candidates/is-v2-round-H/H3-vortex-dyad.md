@@ -44,7 +44,7 @@ Per disc p (index dropped), write u_ij = |z_i − z_j|² and ũ_ij = |1 − z_i 
 
   f_p(u; s) = −(1/4π)[log u + E₁(u/s)] + Σ_{m=1}^{8} c_{p,m} B_m(u),
 
-with B_m cubic B-splines supported on u ≤ u_max = 0.36. The far field is therefore exactly the logarithm, and only the near field is learned. Define the content factor
+with B_m cubic B-splines supported on u ≤ u_max = 0.5. The far field is therefore exactly the logarithm, and only the near field is learned. Define the content factor
 
   k_ij = 1 + tanh(D_iᵀ(UUᵀ − VVᵀ)D_j) ∈ (0, 2),
 
@@ -70,7 +70,7 @@ With every learned part at zero, this is the regularised point-vortex system in 
 - **[ran t1d]** Normal velocity at r = 0.999999 was at most 1.7e-6 (proportional to the distance), against a typical tangential speed of 0.26.
 - **[ran t1c, t1d]** 16 random vortices, Γ ∈ ±[0.5, 1.5], dt = 0.005, 3 iterations plus projection: **0/30 crossed over t = 20** at σ = 0.05 and at σ = 0.1, and 0/30 with cores spreading to σ² = 0.04.
 - Fn1's scheme, rerun on my setup over t = 6: 0/10 at σ = 0.05 and 2/10 at σ = 0.1 (CF3 found 3/10 and 8/10 on its own setup).
-- **CF3's repair, unregularised exact images beside a regularised interior, still crossed: 2/10 at σ = 0.05 and 3/10 at σ = 0.1 over t = 6, and with the solver converged at dt = 0.001 the crossings remained** [ran t1, t1b]. The cause is a mismatch: near the wall a close neighbour's direct pull is softened by its core, but its image's push is not. Mirrored regularisation removes the mismatch.
+- **CF3's repair, unregularised exact images beside a regularised interior, still crossed: 2/10 at σ = 0.05 and 3/10 at σ = 0.1 over t = 6 with 3 iterations; with the solver converged (dt = 0.001, tolerance 1e-12) 1/10 and 4/10 crossed** [ran t1, t1b]. The cause is a mismatch: near the wall a close neighbour's direct pull is softened by its core, but its image's push is not. Mirrored regularisation removes the mismatch.
 - **In discrete time a step can still overshoot:** at dt = 0.02 (4× larger) 2/30 runs crossed [ran t1d]. The integrator therefore carries a step rule and a counted clamp (§0.5).
 
 ### 0.4 Events, each a counted ledger term
@@ -79,7 +79,7 @@ With every learned part at zero, this is the regularised point-vortex system in 
 |---|---|---|---|
 | **Creation** (impulse J at ξ) | z_± = ξ ± (iJ/\|J\|)ℓ/2, Γ_± = ±\|J\|/ℓ, ℓ = c_ℓσ₀; Σ Γz = iJ exactly | 0 | ΔA = 2Re(i ξ̄ J): the moment of the push about the centre |
 | **Same-sign merger** (overlap ω_ij = exp(−u_ij / (c_m s_ij))) | weaker gives δ = η_m ω Γ_j Δt; stronger moves to the circulation-weighted centroid | 0 | ΔA = −Γ_iδ\|z_i − z_j\|²/(Γ_i + δ) **[ran t4: −1.8028395321898e-2 measured = ledger to 15 digits; Σ Γz unchanged to 6e-17]** |
-| **Annihilation** (opposite sign) | both lose δ = η_a(1 + ρ_a q_j χ_cross) ω min(\|Γ_i\|, \|Γ_j\|) Δt | 0 | ΔA = −δ sgn(Γ_i)(\|z_i\|² − \|z_j\|²) |
+| **Annihilation** (opposite sign) | both lose δ = η_a(1 + ρ_a q_j χ_cross) ω min(\|Γ_i\|, \|Γ_j\|) Δt, with χ_cross = 1 when the two differ in dominant provenance, else 0 | 0 | ΔA = −δ sgn(Γ_i)(\|z_i\|² − \|z_j\|²) |
 | **Drag** | Γ ← Γe^{−α_pΔt} | scaled | A ← A e^{−α_pΔt} |
 | **Core spreading** | σ² ← min(σ² + 4ν_pΔt, σ²_max) | 0 | 0 (A has no σ) |
 | **Recycling** | a new pair takes the two slots of least \|Γ\|; their content is first merged into the nearest same-sign slot | 0 | merger term |
@@ -122,7 +122,7 @@ with the same mirrored near-field spline. A rail vortex travels at about Γ/(4π
 - **Ledger:** x-translation invariance conserves the rail impulse P_r = Σ Γ_i y_i exactly, under any Runge–Kutta or midpoint step. It changes only by creation (Γh per push), merger, drag and recycling.
 - **Coaxiality is exact by construction:** every pair on the rail is symmetric about the axis. Fn1's rare coaxial event is the only case here (CF3 O6).
 - **Leapfrog on the rail [ran t3, L = 40]:** two same-sign vortices at heights h₁ < h₂ leapfrog (the lead is bounded, changes sign repeatedly, and its maximum is set by the ratio) for h₁/h₂ ≥ 0.18. At 0.17 and below they separate and the faster one **laps** the slower around the ring. The ratio-0.15 run reached half the ring and lapped. The threshold is the same as Love's 3 − 2√2 ≈ 0.172 [CF3 confirmed 0.17–0.18 in the free plane].
-- **Periods [ran t3]:** κ(α)h₂²/Γ with κ ≈ 71, 17 and 5.6 at α = 0.2, 0.3 and 0.5. These match Fn1's and CF3's 70.1, 16.7 and 5.65 once lengths are measured as half-widths. Fn1 did not state that convention, which is why its periods look 4× longer than a full-width reading gives. A tight ring (L = 8) gave the same period at α = 0.3.
+- **Periods [ran t3]:** κ(α)h₂²/Γ with κ ≈ 71, 17 and 5.6 at α = 0.2, 0.3 and 0.5 (h₂ the outer height). Fn1's and CF3's 70.1, 16.7 and 5.65 are these κ, i.e. periods for an outer half-width of 1 at Γ = 1. With an outer full width of 1, as in t3, periods are 4× shorter (17.8, 4.2, 1.4). A tight ring (L = 8) gave the same period at α = 0.3.
 - **Rail features:** the lead ℓ_t, the wrapped x-difference between her and his most recent rail vortices, weighted by recency and |Γ|; dℓ/dt; the bound/lapping indicator (|ℓ| bounded below L/4 over the last period); the lap count; and the rail impulse by provenance.
 
 ### 0.8 What the learned conservative law computes, and what no weight can make it do
@@ -137,7 +137,7 @@ Each item holds for any S, readout and θ_law.
    Which flow a given pair of acts makes depends on where and how S places the pairs, and S learns that.
 2. **Partner exchange with a threshold.** Head-on pairs swap partners for offsets up to **0.95 pair widths** and keep their partners at 1.0 and above **[ran t2: swap at 0, 0.3, 0.5, 0.7, 0.8, 0.85, 0.9, 0.95; kept at 1.0, 1.1, 1.3, 1.5, 2.0]**, in agreement with CF3's "below about 0.9". Fn1's "1.5" is withdrawn. A collision exchanges partners; a graze only deflects.
 3. **Holding (new; CF3 "cannot hold still").** Where the learned near field has f′(d*²) = 0, a dipole of width d* stands still and a same-sign pair at d* does not turn. **[ran t4: spline bump (0.06, centre u = 0.36, width 0.15); roots at widths 0.487 and 0.551; at 0.487 the speed is 3e-4, against 0.327 under the plain log kernel.]** Between the two roots the pair travels **against** its impulse. So the law can make some acts hold where they were made and others travel; the width S gives an act decides which.
-4. **The rhythm's threshold is learned.** With the plain kernel, coaxial pairs leapfrog from width ratio 0.18 [ran t7]. A spline bump of +0.04 at width 0.9 makes them leapfrog at every ratio tested down to 0.12 (not resolved further); −0.04 moves the threshold to between 0.20 and 0.24 [ran t7]. How much dominance an exchange tolerates before it breaks is a learned property of the law, not a constant of nature.
+4. **The rhythm's threshold is learned.** With the plain kernel, coaxial pairs leapfrog from width ratio 0.18 [ran t7]. With the outer pair's width 1, a spline bump of +0.04 centred at separation 0.45 makes them leapfrog at every ratio tested down to 0.12 (not resolved further); −0.04 moves the threshold to between 0.20 and 0.24 [ran t7]. How much dominance an exchange tolerates before it breaks is a learned property of the law, not a constant of nature.
 5. **Content-selective coupling.** k_ij makes similar content turn about itself faster and travel faster as a pair, or slower if UUᵀ − VVᵀ says so. In the free plane, two tokens alone never approach or separate under any learned law: their separation is a constant of motion for any radial pair energy. Content therefore decides *how fast* things turn and *whom they meet among the rest*. It cannot pull two tokens together directly; merging needs a third body or the wall. This replaces CF4's "content-blind after injection" with a precise statement of what content can do.
 6. **Tempo without bookkeeping.** τ_t speeds or slows the whole flow by context. It changes how fast things happen, never what was put in.
 7. **An exact ledger.** By Proposition L and §0.4, A_t = A₀ + Σ(creation moments) + Σ(pinned work) + Σ(merger) + Σ(annihilation) + Σ(clamp) − (drag), to rounding. Net stirred circulation is zero forever. No weight can drift these.
@@ -191,7 +191,7 @@ A step is 3 evaluations, about 1.05 GFLOP forward. The content factor uses rank-
 | # | Objection or failed result | Response |
 |---|---|---|
 | R1 | O1: the disc ledger is not exact (asymmetric regularised image; uncounted merger and recycling; 3 fixed iterations drift 3e-4) | **Changed.** Mirrored Green's function (§0.3, Proposition L), checked [ran t1c]; merger, recycling, annihilation, pinned work and clamp are all counted (§0.4), with merger and pinned work checked to 13–15 digits [ran t4]; projection to the ledger value after every step (§0.5). Fn1's "angular impulse relative drift 5e-14 with 3 iterations" held only for small interior cores; **withdrawn**, replaced by the figures in Proposition L(iii) |
-| R2 | O2: vortices leave the disc | **Changed, and CF3's repair corrected.** Exact unregularised images beside a regularised interior still leak (2/10 and 3/10, also with the solver converged [ran t1, t1b]). The mirrored regularisation makes the wall a streamline for any learned near field (Proposition W): 0/30 at σ = 0.05 and 0.1 over t = 20 [ran t1d]. A 4× step leaked in 2/30 runs, so the step rule and counted clamp stay. Fn1's failure mode 3 ("in a disc they never leave") is **withdrawn as written** and replaced by Proposition W plus the step rule |
+| R2 | O2: vortices leave the disc | **Changed, and CF3's repair corrected.** Exact unregularised images beside a regularised interior still leak (2/10 and 3/10; 1/10 and 4/10 with the solver converged [ran t1, t1b]). The mirrored regularisation makes the wall a streamline for any learned near field (Proposition W): 0/30 at σ = 0.05 and 0.1 over t = 20 [ran t1d]. A 4× step leaked in 2/30 runs, so the step rule and counted clamp stay. Fn1's failure mode 3 ("in a disc they never leave") is **withdrawn as written** and replaced by Proposition W plus the step rule |
 | R3 | O3: RK2 in training, 3-iteration midpoint live, in a chaotic system | **Changed.** One integrator for both (§0.5), with iteration-count jitter in training; readouts that must be stable read sets and invariants |
 | R4 | O4: no gradient crosses an 8-s window, so slow discs get no credit | **Changed.** L_cross (§7.2) predicts interaction k + 1's turn and face statistics from the set reads of the consolidated field, through a differentiable short night of 300 steps at high drag. The consolidation constants (c_m, T_c, B_K, hyperviscosity) are fitted by evolution strategies over stitched pair sequences. Burn-in starts (§7.2) make slow reads see live-scale inputs |
 | R5 | O5: exact zero leaks through the online adapter trained on sub-threshold deficits and through cache ranking | **Changed.** The interoceptive target is (n_k − θ_k)₊; cache ranking drops need k's term while sated; trust is computed from warmth exposure, not intake; no noise on deficits or pinned sources. Need-made structure lives only in need discs (lifetimes ≤ 60 s). The literal test (G3) is bitwise. See §4.4 |
@@ -630,7 +630,7 @@ When Claude is called (state-driven timing) is processing timing, outside this f
 - concatenated sessions of the same participant, else of matched participants;
 - with simulated nights.
 
-At 25 Hz without heads, a life is about 9 × 10⁷ field steps, or about 0.3 H100-h per life on a fused kernel. 64 lives are reused across windows, **≈ 20 H100-h**.
+At 25 Hz without heads, a life is about 9 × 10⁷ field steps (≈ 10¹⁷ FLOP), or about 1 H100-h per life on a fused kernel. 16 lives are reused across windows, **≈ 20 H100-h** with overhead.
 
 **Sizes.**
 
@@ -681,7 +681,7 @@ At 25 Hz without heads, a life is about 9 × 10⁷ field steps, or about 0.3 H10
   - at 1–1.5 TFLOP/s achieved on the M1 Pro GPU (MLX or Metal, fused): ≈ 0.7–1.1 ms of arithmetic.
   - With kernel launches, the step rule's occasional halving (2–3 extra evaluations) and the projection: **≈ 5–12 ms per 40 ms frame**.
 - **Per turn:** encoding 4 drafts ≈ 10–20 ms, off the frame loop.
-- **Nights:** replay plus cascade over ≈ 3 h of a day's streams at 4× speed ≈ 45–60 min on the M1 GPU; or skipped frames at 2× density, ≈ 30 min.
+- **Nights:** replay of ≈ 3 h of a day's streams is ≈ 2.7 × 10⁵ field steps ≈ 3 × 10¹⁴ FLOP (≈ 5 min of arithmetic); with the cascade, the ledger audit and weight consolidation, ≈ 15–40 min on the M1.
 - **Memory:**
   - weights 27 M fp32 ≈ 0.11 GB;
   - text encoder ≈ 0.09 GB;
@@ -822,7 +822,7 @@ All gates are reported with person-cluster bootstrap 95 % intervals. "Gap" means
 | Script | What it checks | Result |
 |---|---|---|
 | core.py, t1_ledger_wall.py | velocity = Kirchhoff gradient (Fn1 kernel with exact Robin images); lone-vortex orbit; crossings and A drift for Fn1's images vs exact unregularised images | orbit 0.2122066 = theory; Fn1 images 0/10, 2/10 crossed (σ 0.05, 0.1; t = 6); exact images 2/10, 3/10 |
-| t1b.py | the same with the solver converged (dt 0.001, tol 1e-12) | exact unregularised images still cross (4/20 runs), so the leak is in the law, not the solver |
+| t1b.py | the same with the solver converged (dt 0.001, tol 1e-12) | exact unregularised images still cross (1/10 at σ 0.05, 4/10 at σ 0.1), so the leak is in the law, not the solver |
 | core2.py, t1c.py | the H3 law: gradient check with spline and content factor; rotation identity; A drift and crossings | 6e-10; 1.6e-16; 0/10 crossed at σ 0.05, 0.1, 0.15 (t = 6); pre-projection drift ≤ 2.8e-8 per step |
 | t1d.py | normal velocity near the wall; 30 runs to t = 20; core spreading; 4× step | 1.7e-6 at r = 0.999999; 0/30, 0/30, 0/30; 2/30 at 4× step |
 | t2_swap.py | partner exchange against offset | swap up to 0.95 widths; kept from 1.0 |
