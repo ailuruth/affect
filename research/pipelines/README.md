@@ -19,9 +19,9 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 |---|---|---|---|---|
 | B1 | Measure the Mac's echo; if it leaks, AEC3 from `livekit` with the agent's PCM as reference | session `on_audio`, `SpeechOut` reference | AEC3 removed 29–31 dB of a synthetic echo; without it every detector took the agent for the user | [adopt-live-audio-chain.md](adopt-live-audio-chain.md), [adopt-renderer-aec.md](adopt-renderer-aec.md) |
 | B2 | MaAI 2-channel models after AEC | timing-model input becomes stereo | after AEC3, `vad` back to clean-mic levels | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
-| B3 | Kokoro kept; per-sentence output. The mlx-audio backend only in its own process: mlx-audio 0.6.9 needs mlx ≥ 0.32.4, moshi-mlx 0.3.0 needs mlx < 0.27 (uv.lock: 0.26.5) | `Speech.speak` yields per sentence | mlx-audio timings identical to `kokoro` pip | [adopt-voice-path.md](adopt-voice-path.md) |
+| B3 | **Decided by the voice session (V1, research/voice/decisions.md): Ming-3.0-tts-0.5B via mlx-audio, streamed by sentence; Kokoro the fallback.** Ming must run in its own process: mlx-audio 0.6.9 needs mlx ≥ 0.32.4, moshi-mlx 0.3.0 needs mlx < 0.27 (uv.lock: 0.26.5), as in the voice session's own measurements | per-sentence output in the live voice path | 10.7 GB whole stack (voice session, measured) | [adopt-voice-path.md](adopt-voice-path.md) |
 | B4 | Barge-in = Kyutai STT words on the AEC output | `LiveWords` input, stop rule | caught the whole barge-in that MaAI's `vad` and Silero missed | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
-| B5 | Learned mouth blended with the viseme code: **callable-lipsync** (Apache-2.0, released 2026-11-28; mouth and jaw channels only) first, wav2arkit_cpu second | `integration/ailurini/serve.py` `say()` | callable closes on 79 % of p/b/m, wav2arkit on 14 %; callable is 17.7 MB at 13× real time on one thread | [adopt-audio-face.md](adopt-audio-face.md) |
+| B5 | **Now required by V1:** Ming returns no phoneme timings, so the viseme code cannot drive the mouth. Learned mouth, blended with the viseme code where timings exist: **callable-lipsync** (Apache-2.0, released 2026-11-28; mouth and jaw channels only) first, wav2arkit_cpu second | `integration/ailurini/serve.py` `say()` | callable closes on 79 % of p/b/m, wav2arkit on 14 %; callable is 17.7 MB at 13× real time on one thread; it opens the mouth during Ming's laughs and sighs | [adopt-audio-face.md](adopt-audio-face.md) |
 | B6 | Keep LAM_WebRender at the pinned version; archive its source map. Fallback: **`@myned-ai/gsplat-flame-avatar-renderer`** (MIT, open source, derived from the LAM renderer, ARKit-52), not Spark | models.lock entry | sha matches; Spark lacks blendshapes | [adopt-renderer-aec.md](adopt-renderer-aec.md) |
 
 Files:
@@ -44,7 +44,9 @@ Rules used throughout:
 - Speed numbers are each source's own, rarely on an M1 Pro.
 - "Adopt" means use as released. "Adapt" means use with changes or as a reference. "Skip" means no.
 
-## Project context these recommendations sit in (DECISIONS.md, read 09:43Z)
+## Project context these recommendations sit in
+
+- **V1 / V2 (voice session, 13:02Z):** her voice is Ming-3.0-tts-0.5B (mlx-audio, 8-bit, af_bella clone), with Kokoro as the fallback. The live path streams by sentence, passes Claude's tags through unchanged, and never lets a sigh or breath tag open a line. The measurement harness moved to research/voice/harness/. This makes B5 (an audio-driven mouth) a requirement, not an option, and settles B3's backend. (DECISIONS.md, read 09:43Z)
 
 - **D177:** the engine as built is stopped, and the Mac's work is the face.
   - Area A's recommendations therefore serve the next engine (the mechanism search's design), not the stopped one.
@@ -87,6 +89,10 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v35 (2026-12-01, 13:02Z):** V1 recorded: Ming-3.0 chosen.
+  - B5 is now required, since Ming gives no phoneme timings.
+  - B3 is settled; Ming runs in its own process because of the mlx version split.
+  - adopt-voice-path.md and adopt-audio-face.md updated.
 - **v34 (2026-12-01, 12:47Z):** replies to the voice session's report (research/voice/report.md). A learned mouth was tested on Ming's laughs and sighs: it opens during them, so a tag-driven voice needs B5.
 - **v33 (2026-12-01, 12:31Z):** Q59 (disk below floor): noted `uv cache prune/clean` and `hf cache prune/rm`, the tools' own cache managers, checked here.
 - **v32 (2026-12-01, 12:10Z):** B6 fallback renderer read for FLAME mode. It has the same `updateFlameBones` hook that the page's patch overrides.

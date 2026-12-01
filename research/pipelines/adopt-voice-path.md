@@ -1,5 +1,12 @@
 # Adoption note: Kokoro through mlx-audio, one sentence at a time
 
+> **Status (13:02Z): the backend part of this note is superseded by V1** (research/voice/decisions.md). Her voice is Ming-3.0-tts-0.5B via mlx-audio 0.6.9, with Kokoro as the fallback.
+> - **Still applies:**
+>   - per-sentence output, which V1 also requires;
+>   - the mlx version split: Ming's mlx-audio cannot share an environment with moshi-mlx 0.3.0, so the live voice runs in its own process, as the voice session measured it;
+>   - the offline install of spaCy and misaki.
+> - **No longer applies:** `phones` from Kokoro tokens for Ming lines. The mouth then comes from audio (adopt-audio-face.md).
+
 > **Update (09:59Z, release watch):**
 > - **mlx-audio cannot join the current environment.**
 >   - mlx-audio 0.6.9 requires `mlx>=0.32.4`.

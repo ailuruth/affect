@@ -1,5 +1,11 @@
 # Adoption note: a learned audio → ARKit mouth (wav2arkit_cpu, from LAM Audio2Expression), blended with the viseme track
 
+> **Status (13:02Z): required by V1** (research/voice/decisions.md). Ming-3.0-tts returns no phoneme timings, so for Ming lines `visemes.track` has no input.
+> - The learned mouth (callable-lipsync, mouth and jaw channels only) becomes the mouth for every Ming line.
+> - The viseme blend below remains for Kokoro fallback lines.
+> - **Checked:** callable-lipsync opens the mouth during Ming's laughs and sighs, and follows the sighs' loudness (checks.md).
+> - **Run it on the PCM that `SpeechOut` sends**, per sentence as it streams; it accepts any chunk size. Or run it in the page on the WebAudio playback, with the same frames.
+
 > **Update (09:59Z, release watch and container check):** try **callable-lipsync** first (github.com/callabledev/callable-lipsync; PyPI/npm `callable-lipsync`; Apache-2.0 code and weights; first release 2026-11-28).
 > - **Same Kokoro speech (checks.md):**
 >   - p/b/m closed on 79 % against wav2arkit_cpu's 14 %;
