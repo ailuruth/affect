@@ -52,6 +52,11 @@ Rules used throughout:
 - **D173/D174:** her avatar is trained with FATE on a rented GPU, tracked with INSTA's MICA + metrical-tracker. training/face_fate/ already holds that package, so this survey does not revisit it.
 - **D178:** the live turn-taking model is MaAI (runtime/timing). The voice session is benchmarking a "breeze" candidate. Breeze TTS 2's weights are research/non-commercial per voice-expressive-tts.md.
 
+- **Mac disk (D179 addendum, 11:16Z):** the build session's tools stop at a 26 GB free-disk floor, and the Mac is at it; the voice session's candidate weights take ~15 GB. Disk cost of what this survey recommends adding to the Mac:
+  - callable-lipsync `tiny`: 17.7 MB, so prefer it over wav2arkit_cpu (0.4 GB) on this ground too;
+  - the Kyutai `-candle` checkpoint, only if the end-of-turn head is wanted: about 2.4 GB, as a second copy beside the pinned `-mlx`;
+  - `livekit` (AEC3), `pipecat-ai/backchannel-detector` (3.9 MB fp32 ONNX) and MaAI: small.
+
 ## Release watch (09:59Z; full table in releases.md)
 
 These change a verdict:
@@ -79,6 +84,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v30 (2026-12-01, 11:16Z):** D179's first Mac lag result added (not yet parity). The Mac disk floor noted, with the disk cost of each recommended addition.
 - **v29 (2026-12-01, 10:40Z):** A4 updated for D179 (Q51's lag tool on the Mac). Its numbers and the data session's PyTorch lags form the M8 parity check. The tool's WAV reader was checked: it handles Seamless's float32 WAVs.
 - **v28 (2026-12-01, 10:25Z):** A2 checked on non-NC data: the Open Yap sample conversation, MIT vs NC-ND MaAI weights (AUC 0.85 vs 0.91, simplified protocol).
 - **v27 (2026-12-01, 10:08Z):** B6 fallback's API read. It has an official head-pose hook (`getNeckPose`); its gaze hook must stay unset; it needs `three` pinned. Switching is about a day (adopt-renderer-aec.md).
@@ -200,7 +206,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
      - Apply `is_valid`, plus `is_occluded` if v4 is chosen. `reduce.py`'s `valid10` reads `is_valid` only, since v1 has no occlusion mask.
    - **Known bug:** the package's own WebDataset dataloader example passes an argument its download function does not take. This was read from the code, not run.
 4. **Word timings: Seamless's WhisperX transcripts as released, plus Kyutai STT run on the cloud over the same audio.** *Adopt.*
-   - **Why:** the Kyutai pass records when words arrive in the live stack, which the timing model's training inputs should match. Update (10:40Z): D177 answered Q51 (a) and D179 built `tools/kyutai_seamless_lag.py`, which runs the live MLX recogniser on the Mac in gaps. The data session's `training/data/stt.py` runs the same model in PyTorch on the cloud and already reports emission after the released word end at p10/p50/p90 = 0.46/0.57/0.75 s (10 files; research/data/README.md). The two measurements together are the MLX-vs-PyTorch parity check the data spec lists as mismatch M8: compare them on the same files.
+   - **Why:** the Kyutai pass records when words arrive in the live stack, which the timing model's training inputs should match. Update (10:40Z): D177 answered Q51 (a) and D179 built `tools/kyutai_seamless_lag.py`, which runs the live MLX recogniser on the Mac in gaps. The data session's `training/data/stt.py` runs the same model in PyTorch on the cloud and already reports emission after the released word end at p10/p50/p90 = 0.46/0.57/0.75 s (10 files; research/data/README.md). The two measurements together are the MLX-vs-PyTorch parity check the data spec lists as mismatch M8: compare them on the same files. First Mac result (D179 addendum, 11:16Z): one file, 189/193 words matched, median lag 0.64 s, against the PyTorch p50 of 0.57 s on 10 *other* files. That is not yet parity: run both on the same files.
    - **Own recordings:** Parakeet-TDT-0.6b (CC BY 4.0, native word timestamps) or WhisperX.
 5. **Prosody and VAD for own recordings: Silero VAD (MIT) and SwiftF0 (MIT, ONNX), next to pyworld.** *Adopt.*
    - SwiftF0 can run identically offline and live on the M1.
