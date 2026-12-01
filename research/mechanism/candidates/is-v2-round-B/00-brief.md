@@ -1,6 +1,6 @@
 # IS-v2 round B: cross-breeding the shortlist (DRAFT, 2026-12-01T08:31:32Z)
 
-**Status:** a draft. It is finalised when critic C8 has landed (the last round-A critique), and when the literature sweep's SYNTHESIS.md (notes/sweep-2026-12/, eighth decision) and the fresh-eyes candidates (candidates/is-v2-fresh/) have either landed or been waited for. Nothing in round B is launched before that.
+**Status:** a draft. It is finalised when critic C8 has landed (the last round-A critique), and when the literature sweep's SYNTHESIS.md (notes/sweep-2026-12/, eighth decision) and the fresh-eyes candidates (candidates/is-v2-fresh/) have either landed or been waited for. Nothing in round B is launched before that. **Bounded wait:** if SYNTHESIS.md has not landed by 2026-12-01T10:30Z, round B launches without it, and the designers are sent it when it lands, to revise before round B's critics start.
 
 **Binding:**
 - problem-internal-state-v2.md (decisions second to eighth);
