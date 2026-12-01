@@ -101,3 +101,22 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - `get_speech_timestamps`, defaults, 137–168× real time on one thread.
 - **Clean user channel:** found (10.5–13.8), (18.1–19.2), (19.3–21.0) against true spans of 10.2–14.4 and 17.9–21.6 s. Onsets are about 0.2–0.3 s late and ends about 0.6 s early with the default padding.
 - **Mic with the agent's echo:** five extra segments fall inside the agent-only stretches. Silero, like MaAI, takes echo as speech. That confirms the AEC-first order.
+
+## MediaPipe FaceLandmarker 1.2.3 in Python, VIDEO mode, as the offline extractor (2026-12-01, ~10:15Z)
+
+**Set-up:**
+- PyPI `mediapipe==1.2.3` (Apache-2.0, uploaded 2026-11-11), `opencv-python-headless`, Python 3.12, CPU.
+- Model: `face_landmarker.task` downloaded from storage.googleapis.com (`…/float16/latest/`). Its SHA-256, `64184e22…c9ff`, is **the same file** the project already pins in `engine/config/models.lock`.
+- Input: MediaPipe's own sample `portrait.jpg` (820×1024), rolled ±12° by a sine over 150 frames, fed with `detect_for_video` at 30 fps timestamps. One still face, so expressions do not change.
+
+**Results:**
+- **Install trap:** on a headless Linux box the library fails to load without `libEGL.so.1`. Here it needed `apt-get install libegl1 libgles2 libgl1`. A cloud job's setup script needs the same.
+- **Speed:** 150 of 150 frames detected, 12.5 ms per frame on one process, including the rotation warp. That is about 80 frames/s per process on this x86 CPU.
+  - Arithmetic, not a measurement of the job: Seamless's ~432 M frames at 32 such processes (~2,560 frames/s) would take about 47 h.
+- **Output:**
+  - 478 landmarks;
+  - 52 blendshape categories, beginning with `_neutral`. MediaPipe's 52 are not ARKit's 52: it has `_neutral` and no `tongueOut`. The project already maps this in `engine/boundary/face_map.py`, which the offline job should import rather than re-implement;
+  - a 4×4 transformation matrix.
+- **Head pose:** roll recovered from the matrix (`atan2(R10, R00)`) follows the applied roll with correlation 0.999 and slope 1.01.
+- **Stability:** the largest blendshape standard deviation across the rotated copies of the same still face was 0.044 (`browDownLeft`). Rotation alone barely moves the expression readout.
+- **Not tested here:** expression accuracy, profile views, occlusion, and video decode cost on real Seamless 1080p files.

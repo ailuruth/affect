@@ -13,6 +13,11 @@ Rules used throughout:
 
 ## Version log
 
+- **v3 (2026-12-01, ~10:20Z):** more container checks (checks.md):
+  - MediaPipe 1.2.3 in Python (A1): same model file as the live page, 12.5 ms per frame per CPU process, head pose tracks; it needs EGL libraries on headless Linux.
+  - SwiftF0 (A5): 114× real time on one thread, F0 close to pyworld's.
+  - Silero VAD (A5): fires on the agent's echo, like MaAI; the project's pinned pyworld 0.3.5 needs `setuptools` to import.
+  - No change in ranking.
 - **v2 (2026-12-01, ~09:50Z):** three container checks (checks.md) changed area B:
   - **B2 is narrowed.** In the check, MaAI's 2-channel `vad` read the agent's leaked voice as user speech (0.83 vs 0.0002 on a clean mic), so the TTS channel does not replace echo cancellation. AEC (B1) must come before MaAI.
   - **MaAI's own `maai.bleed` canceller is noted:** about 30 dB on pure delays, but only 2–8 dB once the echo path is reverberant and 40 ms or more.
@@ -23,6 +28,12 @@ Rules used throughout:
 
 1. **Re-extract Seamless faces with MediaPipe FaceLandmarker, the same `.task` file the browser runs.** *Adopt.*
    - **Why:** Meta's extractors behind FAUValue and the head and gaze encodings are internal and unreleased. As things stand, the engine learns from one extractor (Meta's) and lives on another (MediaPipe). This step puts training data, live input and the avatar's own ARKit-52 output in one space.
+   - **Checked here (checks.md):**
+     - `mediapipe` 1.2.3 runs the same `face_landmarker.task` the project pins (identical SHA-256).
+     - Speed: 12.5 ms per frame per CPU process.
+     - Head roll from its 4×4 matrix tracks the applied roll (r = 0.999).
+     - A headless Linux job needs the EGL libraries.
+     - Its 52 categories include `_neutral` and lack `tongueOut`. `engine/boundary/face_map.py` already maps that, and the job should import it.
    - **What changes:**
      - `engine/dyads/reduce.py` gains an ARKit-52 + head-pose + eyeLook stream alongside, or instead of, the 17 mapped FAUValue columns.
      - The cloud job must download video, not only the feature `.npy` files. The full set is ~27 TB; a subset is the realistic start.
@@ -134,9 +145,6 @@ Rules used throughout:
 
 - Install and run, in the container:
   - WebRTC AEC3 (`pywebrtc-audio` / `livekit`) on the same synthetic echo files as the MaAI check;
-  - SwiftF0;
-  - Silero VAD;
-  - MediaPipe FaceLandmarker in Python VIDEO mode on a public test clip.
 - Read MaAI `train/` end to end and write the Seamless → MaAI CSV adapter's exact spec.
 - Confirm Chrome's `echoCancellation: "all"` shipping status, and the LAM_WebRender API for head pose and gaze.
 - Re-check newer releases in both areas.
