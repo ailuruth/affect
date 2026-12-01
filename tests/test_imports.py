@@ -45,10 +45,11 @@ def violations(src: str, path: str = "<src>", in_engine: bool = False) -> list:
     return out
 
 
-# The one exception, by the operator's instruction (D167, 2026-12-01: "score them against front_neutral with ArcFace"
-# and "report likeness metrics"; Q54 asks him to confirm it): ArcFace identity similarity between the avatar's renders
-# and its own reference images, offline, in these two asset tools only. Never on a user, never in engine/ or eval/.
-ALLOWED = {("tools/face/arcface_screen.py", "insightface"), ("tools/face/likeness_csim.py", "insightface")}
+# The one exception, by the operator's instructions (D167, 2026-12-01: "score them against front_neutral with ArcFace"
+# and "report likeness metrics"; D173: "ArcFace cosine against REF's front view per frame"): ArcFace identity similarity between the avatar's renders
+# and its own reference images, offline, in these asset tools only. Never on a user, never in engine/ or eval/.
+ALLOWED = {("tools/face/arcface_screen.py", "insightface"), ("tools/face/likeness_csim.py", "insightface"),
+           ("tools/face/video_filter.py", "insightface")}       # D173: ArcFace frame filtering of her video
 
 
 def test_repository_clean():

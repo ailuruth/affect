@@ -781,3 +781,20 @@ Q52 carries the correction.
 - the scale against REF's measured proportions;
 - the camera framing (FRAME_DIST): framed on her head, long hair falls mostly out of view;
 - the seam where her UIKA hair ends.
+
+## Her face from a video (D173): stage 1, the frame filter (2026-12-01T07:02:34Z)
+
+**tools/face/video_filter.py** scores each frame of the operator's clip with ArcFace (InsightFace buffalo_l, as released) against REF's six cleaned views, and keeps the spans that stay the same person.
+
+**The same-person threshold is derived, not chosen.** τ = 0.56: the lowest best-over-REF cosine among the 25 reference images the operator accepted (D167). A kept frame is therefore at least as close to REF as every reference he has already accepted.
+- For scale: REF's own views score 0.42–0.73 against each other.
+- The report always shows 0.44, 0.50 and 0.62 beside it.
+
+**Spans:** runs of same-person frames, gaps up to 0.2 s bridged, at least 1 s long. Dropped frames are never repaired. Output: report.json (per-frame scores, yaw, the spans, the sensitivity) and the kept frames as PNG, the tracker's input.
+
+**Checked on a synthetic clip** (170 frames at 25 fps):
+- **The clip:** her references for frames 0–49; another identity (LAM's released sample avatar, rendered) for 50–89; a blank for 90–119; her again for 120–169.
+- **Result:** spans 0–49 and 120–169, exactly. The other identity and the blank are rejected, identically at every τ from 0.44 to 0.62.
+- **Tests:** tests/test_video_filter.py.
+
+**Next:** the choice of tracker and training method by published metrics (a research pass is under way), then the GPU package.
