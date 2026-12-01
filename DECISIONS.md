@@ -2120,3 +2120,14 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - **FLAME 2020 against 2023:** the converter fits its ARKit-to-FLAME mapping on the avatar it is given (ridge_by_rule, the avatar's own expr_dirs as the basis). FATE's mapping is therefore fitted in FATE's FLAME 2020 basis, not reused from UIKA's 2023 one. The ARKit targets come from FLAME's vertex order, which 2020 and 2023 share.
 - **front.zip stays:** ~/affect-models/avatars/front.zip is the ARKit template source (the LAM authors' template, baked into that export's skin.glb). It must survive D180's removal of the old face's files.
 - **The BEAT2 template:** the copy under ~/affect-models/third_party, removed in the earlier clean-up, is read by no code. Its removal was harmless.
+
+### A mistake with the FATE package, and its guard (D180; 2026-12-01T15:11:56Z)
+
+- **What happened:**
+  - mica.tar (MICA's weights, 503 MB, a PyTorch archive) appeared in ~/Downloads. setup.sh fetches it from Google Drive with gdown, whose quota often refuses, so the build loop changed the job to prefer a bundled copy (weights_manual/mica.tar) and repacked it.
+  - Meanwhile the operator had moved the hand-placed inputs out of ~/Downloads. FLAME2020.zip and the SphereHead checkpoint are now in assets/flame/; TextureSpace.zip and mica.tar are no longer visible anywhere on the Mac.
+  - The pack script read only ~/Downloads, so it wrote a 17-MB package without them **over the complete 1.86-GB one**.
+- **Effect:** the run in progress is unaffected; Claude in chat already has its own copy on RunPod. The complete package no longer exists on the Mac. The broken 17-MB one was removed so it cannot be uploaded by mistake.
+- **The guard:** tools/face/pack_fate_job.sh now looks in ~/Downloads and assets/flame/. It refuses to write a package without FLAME2020.zip and TextureSpace.zip, and it replaces a package only when the new one is complete.
+- **setup.sh:** prefers weights_manual/mica.tar over gdown, and stops with a clear message if neither gives MICA's weights.
+- **To rebuild the package** (needed only for a rerun): put TextureSpace.zip, and mica.tar if wanted, in assets/flame/, then run `bash tools/face/pack_fate_job.sh`.

@@ -49,7 +49,12 @@ log "MICA (identity), as its install.sh does, without the interactive prompt"
 envexists MICA || conda env create -q -f MICA/environment.yml
 conda activate MICA
 pip install -q gdown
+# MICA's weights: the copy the operator bundled (weights_manual/mica.tar) first; Google Drive's quota often refuses gdown
+if [ ! -f MICA/data/pretrained/mica.tar ] && [ -f "$HERE/weights_manual/mica.tar" ]; then
+  cp "$HERE/weights_manual/mica.tar" MICA/data/pretrained/mica.tar
+fi
 [ -f MICA/data/pretrained/mica.tar ] || gdown -q --id 1bYsI_spptzyuFmfLYqYkcJA6GZWZViNt -O MICA/data/pretrained/mica.tar
+[ -f MICA/data/pretrained/mica.tar ] || { echo "MICA weights missing: put mica.tar in weights_manual/ (README)"; exit 1; }
 mkdir -p ~/.insightface/models
 [ -d ~/.insightface/models/antelopev2 ] || { gdown -q --id 16PWKI_RjjbE4_kqpElG-YFqe8FpXjads -O ~/.insightface/models/antelopev2.zip
   unzip -o -q ~/.insightface/models/antelopev2.zip -d ~/.insightface/models/antelopev2; }
@@ -117,7 +122,7 @@ if [ ! -f weights/modnet_webcam_portrait_matting.ckpt ]; then
     echo "MODNet: place weights/modnet_webcam_portrait_matting.ckpt by hand (README)"
   fi
 fi
-for f in ../weights_manual/*; do [ -f "$f" ] && cp "$f" weights/; done 2>/dev/null || true
+for f in ../weights_manual/*; do [ -f "$f" ] && [ "$(basename "$f")" != mica.tar ] && cp "$f" weights/; done 2>/dev/null || true
 # pre-cache the perceptual-loss networks torchvision and lpips download on first use
 python -c "import torchvision, lpips; torchvision.models.vgg16(weights=torchvision.models.VGG16_Weights.DEFAULT); lpips.LPIPS(net='vgg')" \
   >/dev/null 2>&1 || echo "VGG pre-cache failed; the first training step will download it"
