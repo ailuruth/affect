@@ -686,3 +686,19 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - But after AEC3 its false floor-take peak (0.72) sits just above the card's 0.7 threshold, and it leaned toward floor (0.72) over backchannel (0.58) on the "mm-hmm". The card warns that its training echo was "the partner's channel mixed back in, not real echo cancellation residue".
 - **Usable as:** a fast first signal, with a threshold above 0.72 or confirmed by Kyutai words. Not alone.
 - Synthetic echo, synthetic voices, approximated bot state. The real test is the Mac.
+
+## callable-lipsync: Python against JavaScript (onnxruntime-web, WebAssembly), same audio and seed (2026-12-01, 10:02–10:01Z)
+
+**Set-up:**
+- One Kokoro sentence (af_bella, 4.33 s, resampled to 16 kHz).
+- **Python:** `callable-lipsync` 0.3.1 `animate(..., model="tiny", ahead=0.16, seed=0)`.
+- **JavaScript:** npm `callable-lipsync` 0.3.1 with `onnxruntime-web` 1.22.0 in Node v22.23.5, `ort.env.wasm.numThreads = 1`, `LipSync.load(ort, {model: "tiny", ahead: 0.16, seed: 0})`, then `process` per 1 s chunk and `flush`.
+
+**Results:**
+- **Parity:** 108 frames from each. Max absolute difference over all 118 parameters 4.3e-6 (mean 2.1e-7), so the same output to float rounding. This matches the README's "the same audio and seed give the same frames in both".
+- **Speed:** JS WebAssembly 1.10 s for 4.33 s of audio on one thread, 3.9× real time, model load excluded. Python ran the same in 0.31 s. The README states 5× in a browser at 0.16 s lookahead (7× at 0.64 s).
+
+**Reading:**
+- The mouth can be computed in the page itself, as a Web Audio node on the same WebAudio graph that `web/speech.js` plays Kokoro through, with the same numbers as a server-side Python run.
+- That would keep the mouth in time with what is actually heard, with no change to the server.
+- Browser speed on the M1 Pro is unmeasured.

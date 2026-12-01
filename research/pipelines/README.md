@@ -78,6 +78,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v26 (2026-12-01, 10:01Z):** callable-lipsync's JavaScript build matches its Python build (max difference 4.3e-6) at 3.9× real time in WebAssembly, so B5 can also run in the page (adopt-audio-face.md).
 - **v25 (2026-12-01, 10:00Z):** the BSD backchannel detector tested on the synthetic dialogue: fast after AEC, but near-threshold false floor-takes. It becomes a first signal for B4, confirmed by Kyutai words.
 - **v24 (2026-12-01, 09:59Z):** release watch (releases.md). Changed:
   - B5: callable-lipsync first, tested.

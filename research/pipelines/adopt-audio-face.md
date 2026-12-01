@@ -10,6 +10,12 @@
 > - **Use only its mouth and jaw channels.** It also drives brows, blinks, gaze, smiles and head motion from speech. For this project those must come from the engine (Principle 2; the brief's critique of data-driven avatars), so mask them.
 > - **Caveats:** it is 4 days old; its training data is proprietary; its benchmark is the authors' own.
 > - The rest of this note applies unchanged, with callable-lipsync in place of wav2arkit_cpu in the module and the blend.
+> - **Two routes, both checked in the container (10:01Z, checks.md):**
+>   - (1) **Server-side,** as below: Python `animate`/`LipSync`, mouth channels into `serve.py`'s blend.
+>   - (2) **In the page:** `LipSyncNode` on the WebAudio graph `web/speech.js` already plays through. The face then follows what is actually heard, and the server is unchanged.
+>   - Python and JavaScript gave the same frames (max difference 4.3e-6).
+>   - JS WebAssembly ran 3.9× real time on one thread. Browser speed on the M1 is unmeasured.
+>   - In route (2) the page must still mask everything but mouth and jaw, and merge the result with the RenderFrame's own channels by the same per-blendshape maximum `rig.py` uses.
 
 Live-stack recommendation B5 of README.md. Written 2026-12-01 (09:46Z) from `integration/ailurini/serve.py`, `engine/output/visemes.py` and `engine/output/rig.py` (read-only), and from two container checks in checks.md (the wav2arkit entry; the viseme-against-wav2arkit entry). Under D177 the Mac's work is the face, and today her face in Ailurini's window moves only with her mouth while she speaks (integration/ailurini/README.md). So this is the item of the survey closest to current work. Effort figures are estimates and say so.
 
