@@ -1,6 +1,6 @@
 # Adoption note: re-extract Seamless faces with MediaPipe FaceLandmarker, in the live channel space
 
-Recommendation A1 of README.md. Written 2026-12-01 (09:10Z) from the container checks in checks.md: "MediaPipe FaceLandmarker 1.2.3 in Python" and "MediaPipe FaceLandmarker on a real Seamless video". Effort figures are this session's estimates and say so. Everything measured comes from **one Seamless file and one person**.
+Recommendation A1 of README.md. Written 2026-12-01 (09:08Z) from the container checks in checks.md: "MediaPipe FaceLandmarker 1.2.3 in Python" and "MediaPipe FaceLandmarker on a real Seamless video". Effort figures are this session's estimates and say so. Everything measured comes from **one Seamless file and one person**.
 
 ## What it replaces, and why
 

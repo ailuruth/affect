@@ -15,7 +15,7 @@ Rules used throughout:
 
 ## Version log
 
-- **v6 (2026-12-01, 09:12Z):** A1 checked on a real Seamless video, with a new adoption note (adopt-mediapipe-seamless.md).
+- **v6 (2026-12-01, 09:08Z):** A1 checked on a real Seamless video, with a new adoption note (adopt-mediapipe-seamless.md).
   - A keypoint crop is required.
   - Re-extraction may triple the usable frames.
   - `alignment_head_rotation` units and signs confirmed.
