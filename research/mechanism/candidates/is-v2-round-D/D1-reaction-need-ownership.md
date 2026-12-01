@@ -141,9 +141,9 @@ Stated on its own, before any emotion. Everything P3 proved for Rx and B1 proved
   d(x_i τ_i)/dt = x_i + Σ_r (J⁺_r Y⁺_ri τ̄⁺_r + J⁻_r Y⁻_ri τ̄⁻_r) − τ_i Σ_r (J⁺_r Y⁻_ri + J⁻_r Y⁺_ri) − [v^port_i]₋ τ_i − D x_i τ_i,
   with τ̄^±_r the mass-weighted mean age of the reacting side; port inflow and feed enter at age 0.
 
-(11) Cofactor turnover (B1 eq. 9): use converts C_h → C̄_h in proportion to the catalysed extent drawn from head h; regeneration C̄_h + E ⇌ C_h + E′ is an ordinary reaction of the network (its catalysis is where a trusted partner acts, §4.8).
+(10b) Cofactor turnover (B1 eq. 9): use converts C_h → C̄_h in proportion to the catalysed extent drawn from head h; regeneration C̄_h + E ⇌ C_h + E′ is an ordinary reaction of the network (its catalysis is where a trusted partner acts, §4.8).
 
-(12) Entropy production σ = Σ_r J_r ξ_r ≥ 0, plus port terms.
+(10c) Entropy production σ = Σ_r J_r ξ_r ≥ 0, plus port terms.
 
 ### 0.3 Properties
 
@@ -535,7 +535,7 @@ As B1: V_o has one generic need slot; an empathic term w_max s̄_j V^o((n^o − 
 
 | What | Rule | Signal |
 |---|---|---|
-| Global and per-person rate offsets δρ, δρ^{(j)} | P3's three-factor rule: ε_r ← γ_e ε_r + ξ_r ν_r-weighted; δρ_r ← δρ_r − η clip(ε_r⟨ν_r, g_t⟩) | g_t = ∇_x of this tick's loss on his channels through V_o, the need channels and the re-afference residual only (no live loss on her own efference: C7's habit loop) |
+| Global and per-person rate offsets δρ, δρ^{(j)} | P3's three-factor rule: ε_r ← γ_e ε_r + ξ_r; δρ_r ← δρ_r − η clip(ε_r⟨ν_r, g_t⟩) | g_t = ∇_x of this tick's loss on his channels through V_o, the need channels and the re-afference residual only (no live loss on her own efference: C7's habit loop) |
 | Enzyme levels ln e_g | the same form, reallocation inside each head's softmax (no head total can grow by learning) | the same |
 | Kernels K_ans (and K_echo if echo.kernel = personal), P | IV-RLS (11) | his signal, her efference, her logged instrument |
 | Liveness | the reactions themselves (17) | coincidences |
@@ -595,7 +595,7 @@ The juvenile setting uses the same trained reactor, configured as follows. Nothi
 | 0.2–2 s | echo window; reflexes; mirroring through the membrane | (12′) |
 | 2–32 s | answers identified; relief horizon H; probes and their expiry | (11), (12′), (18) |
 | 30 s – 10 min | fast bond facets fill; inducible titrant rises and decays; liveness holds or falls; cofactor spending | §4.1, (17) |
-| 10 min – hours | cofactor depletion and regeneration (fatigue; load sharing); slow interior moods; expected presence feeding; lateness | (11 of §0.2), §4.7–4.8 |
+| 10 min – hours | cofactor depletion and regeneration (fatigue; load sharing); slow interior moods; expected presence feeding; lateness | (10b), §4.7–4.8 |
 | hours – 7 days | slow bond facets empty in absence; attachment fields; Benna–Fusi beakers 3–5 | §4.1, §5.1 |
 | nightly | potentials (landscape), satiety geometry, relief bases, kernels to prior, growth, trust region | §5.2, §5.4 |
 | weeks | resting anchor frozen, range; person kernel; attachment ω_j; dormancy (14 days); chronic titrant if on | §3.1, §4.2, §4.9 |
@@ -825,7 +825,7 @@ Run with simulated partners first, then consenting testers; from research/contin
 7. **The echo/answer mask.** A fixed boundary (same channel, ≤ 2 s) is a choice. Whether a learned boundary does better without letting answers in as echo is open; the sweep tests 1.5, 2 and 3 s.
 8. **Growth thresholds and caps.** Founders could proliferate on noise; the provisional filter is the only guard.
 9. **Growing needs.** The form exists; whether, and from what signal, an agent may acquire a need is not designed.
-10. **The turnover cost** is the one non-mass-action coupling (eq. 11 of §0.2). A mass-action coenzyme form is untested.
+10. **The turnover cost** is the one non-mass-action coupling (eq. 10b). A mass-action coenzyme form is untested.
 11. **Anticipation's products and promises.** Where overdue and arrival matter goes is seeded and only learned by living. No Seamless data has hours-long gaps. A time-expression reader for promises is not designed.
 12. **Simulated needs on Seamless.** w_N may stay weakly identified from 2–10 minute sessions. Slow facets, load sharing, set-point adaptation and anticipation are learned only by living, and their magnitudes are innate guesses.
 13. **The juvenile setting.** Whether germination-driven development gives coarse-before-fine differentiation (Atzil and Gendron's order [read via CC5]) is unknown. Check: the participation ratio of I_s and the number of distinct NESS under sampled drives should rise over lived weeks.
