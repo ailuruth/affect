@@ -21,3 +21,5 @@ Attention did not come from neuroscience or emotion research. It came from align
    - the 10 required items, a GPU training spec, and an M1 inference estimate;
    - what it cannot express;
    - novelty against prior work, including **whether the operation is genuinely new or an existing one renamed**. Check: attention, convolution, SSM scans, message passing, optimal transport, normalising flows, neural ODEs, Hopfield updates, mixture of experts.
+
+ADDENDUM 2 (operator decision 2026-12-01, sixth; binding): aim for the BOLDEST operation and mechanism you can still state in equations. Do not judge your own novelty or check whether your operation is "really new"; the critics and the operator judge that. State the operation, what it computes, and how it trains. A strange, partly specified or expensive design is welcome; mark the open parts plainly and go on.

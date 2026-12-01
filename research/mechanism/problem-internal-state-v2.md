@@ -185,3 +185,30 @@ Do not treat IS-9 as the design.
 **Critic plan, set by this session:**
 - The three critics already running review A1–A4 (each candidate gets three reviews; the lens group only).
 - **Eight further critics then review the 12 new candidates plus A1–A4 again.** Each reviews 4 candidates: 2 from the lens group and 2 from the new-primitive group. So every one of the 16 gets two reviews from this set, and every critic sees both groups.
+
+## Operator decision, 2026-12-01 (sixth): the critique stopped rewarding safe designs (binding; recorded 2026-12-01T08:05:52Z; applies to round A from now on, including critiques already written)
+
+**Why** (the operator's judgement): creative ideas were being dropped.
+- Critics were asked only what a design cannot express, so unfamiliar ideas looked full of holes and familiar ones looked sound.
+- Designers judged their own work a recombination and played safe.
+- Averaging scores across critics cut the ideas one critic loves and another rejects, which are usually the newest.
+- Cost and trainability were judged from the first pass, so fixable problems became reasons to drop.
+
+**Designers:**
+- Aim for the **boldest mechanism you can still state in equations.**
+- Do **not** judge your own novelty, and do not hedge toward known designs: the critics and the operator judge that.
+- A design may be strange, partly specified or expensive. **Say plainly which parts are open, and go on.**
+
+**Critics, in this order, for every candidate:**
+1. **Strongest form.** Before any objection, write the candidate in its strongest form: if it works, what does it make possible that nothing else here does? Where the designer left a gap, fill it the best way you can.
+2. **Objections with repairs.** Each objection comes with at least one concrete repair. Mark an objection **fatal** only if no repair keeps the core idea, and say why.
+3. **Novelty.** Say what is genuinely new, at the level of attention, and what is borrowed. A borrowed part is not a fault if the whole is new.
+4. **Cost last.** Training and runtime cost is a note, not a reason to drop, unless no repair can make it run on the M1 at inference.
+
+**Narrowing:**
+- **Scores are not averaged.** Each critic names their **single most original** candidate, and every candidate so named stays on the shortlist automatically.
+- A candidate is dropped only for a **fatal objection that survives a second critic's attempt at repair**.
+- **The 2–3 brought to the operator include at least one "boldest" slot:** the most original surviving candidate, even if riskier than the others.
+- **The operator sees all sixteen,** one paragraph each in plain words, with the critics' strongest form and their main objection. The operator may pick any of them, including ones the critics dropped.
+
+**This supersedes**, for round A onward: the fifth decision's critic criteria order and scoring as a selection device (scores may still be reported, but are never averaged or used to cut), and section 6's "shortlist of about 6 from the critiques" where it conflicts with the narrowing rules above.

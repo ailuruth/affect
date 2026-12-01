@@ -11,3 +11,16 @@ Do NOT score benchmark predictions. Provability is NOT a criterion. Name what ca
 
 Then: (a) rank the four; (b) say which TWO are strongest and why; (c) propose specific CROSS-BREEDS (which part of which candidate should be grafted onto which, and what that would fix); (d) list the 3–5 most important weaknesses each surviving candidate must fix in the next round.
 Final reply (under 350 words): your scores table, ranking, the two strongest, and the cross-breeds.
+
+---
+REPLACEMENT PROCEDURE (operator decision 2026-12-01, sixth; binding; it overrides the scoring-and-ranking procedure above).
+
+For EVERY candidate, in this order:
+1. **STRONGEST FORM.** Before any objection, write the candidate in its strongest form: if it works, what does it make possible that nothing else here does? Where the designer left a gap, fill it the best way you can.
+2. **OBJECTIONS WITH REPAIRS.** Each objection comes with at least one concrete repair. Mark an objection FATAL only if no repair keeps the core idea, and say why.
+3. **NOVELTY.** What is genuinely new, at the level of attention, and what is borrowed. A borrowed part is not a fault if the whole is new. For new-primitive candidates: is the operation useful on its own?
+4. **COST LAST.** Training and runtime cost is a note, not a reason to drop, unless no repair can make it run on the M1 at inference.
+
+Then name your **SINGLE MOST ORIGINAL** candidate among those you reviewed (it stays on the shortlist automatically), and list any objection you consider fatal.
+
+Scores (C1–C4) may be given as information, but they are NOT averaged and NOT used to drop.

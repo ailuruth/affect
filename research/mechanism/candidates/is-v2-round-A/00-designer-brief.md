@@ -28,3 +28,6 @@ ADDENDUM (2026-12-01T07:58:26Z): the operator's fifth decision (problem-internal
 - eight new-primitive designers, P1–P8, each inventing one new differentiable operation from an assigned field (physics, pure mathematics, chemistry, biology outside the brain, ecology/evolution, economics/game theory, language/music, engineering).
 
 The brief above applies to all. New-primitive designers also follow 00-primitive-addendum.md.
+
+---
+ADDENDUM 2 (operator decision 2026-12-01, sixth; binding): aim for the BOLDEST mechanism you can still state in equations. Do NOT judge your own novelty and do NOT hedge toward known designs (the critics and the operator judge that). A design may be strange, partly specified or expensive; say plainly which parts are open, and go on. In your item 10, list what is open instead of assessing novelty.
