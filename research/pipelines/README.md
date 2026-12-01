@@ -13,6 +13,10 @@ Rules used throughout:
 
 ## Version log
 
+- **v2 (2026-12-01, ~09:50Z):** three container checks (checks.md) changed area B:
+  - **B2 is narrowed.** In the check, MaAI's 2-channel `vad` read the agent's leaked voice as user speech (0.83 vs 0.0002 on a clean mic), so the TTS channel does not replace echo cancellation. AEC (B1) must come before MaAI.
+  - **MaAI's own `maai.bleed` canceller is noted:** about 30 dB on pure delays, but only 2–8 dB once the echo path is reverberant and 40 ms or more.
+  - **B5 is upgraded:** `wav2arkit_cpu` ran at ~25× real time on CPU on Kokoro sentences, and the mouth moves inside word spans.
 - **v1 (2026-12-01, ~09:00Z):** first pass of both areas. One container check (Kokoro word timestamps).
 
 ## Top recommendations, area A (training data), ranked
@@ -63,16 +67,18 @@ Rules used throughout:
 ## Top recommendations, area B (live stack), ranked
 
 1. **Measure the browser's echo cancellation, then add server-side WebRTC AEC3 fed with the exact TTS audio if leakage shows.** *Adopt.*
-   - **Why:** users report (Chromium bug 687574) that Chrome's AEC reliably cancels only audio played through an RTCPeerConnection, and the page plays Kokoro through WebAudio. No source measures self-echo into the ASR on a MacBook.
+   - **Why, from the container check (checks.md):** with a synthetic 40 ms reverberant echo, MaAI's crosstalk-aware `vad` took the agent's leaked voice as user speech, so nothing downstream rejects echo by itself.
+   - **Why, from sources:** users report (Chromium bug 687574) that Chrome's AEC reliably cancels only audio played through an RTCPeerConnection, and the page plays Kokoro through WebAudio. No source measures self-echo into the ASR on a MacBook.
    - **What changes:**
      - The page reports playback timestamps.
      - The server's audio input passes through `pywebrtc-audio` or `livekit.rtc.AudioProcessingModule` (both Apache-2.0, with macOS arm64 wheels). The Kokoro PCM is the reference.
      - Request `echoCancellation: "all"` where `getCapabilities()` offers it.
      - Hugging Face speech-to-speech's `echo_canceller.py` is a worked example.
-2. **Run MaAI live with two channels: the mic after AEC, and the TTS signal as the second channel.** *Adopt (research licence).*
+2. **Run MaAI live with two channels, after AEC: the cleaned mic, and the TTS signal as the second channel.** *Adopt (research licence).*
+   - **Condition (container check):** MaAI does not reject echo on its own. Its value here is the hold/shift, backchannel and nod predictions on clean channels, not echo rejection. Its built-in `maai.bleed` canceller handles clean delays (~30 dB) but not a reverberant 40 ms+ path (2–8 dB), so it is not the AEC.
    - **Models:**
      - `vap` for hold or shift;
-     - the crosstalk-aware `vad` to separate the user from leaked bot voice;
+     - `vad` for who is talking (on AEC output; see the condition above);
      - `bc_det` so the user's "mm-hm" does not count as barge-in;
      - `bc` and `nod` for listener behaviour.
    - **What changes:** the timing model's input becomes stereo, with the agent's own voice as channel 2.
@@ -88,8 +94,15 @@ Rules used throughout:
    - **What changes:** the server's speech-output control. No new dependency.
 5. **Evaluate LAM_Audio2Expression (Apache-2.0) against the own phoneme → viseme code.** *Adapt.*
    - **Why:** it outputs ARKit-52 in LAM's own convention.
+   - **Checked here (checks.md):**
+     - `wav2arkit_cpu` (Apache-2.0; base model `3DAIGC/LAM_audio2exp`, Apache-2.0) runs under ONNX Runtime on CPU.
+     - Speed: ~25× real time per Kokoro sentence on 4 x86 threads.
+     - Output: [batch, ceil(30·samples/16000), 52].
+     - Mean `jawOpen` is 0.05 inside words, against 0.02 outside.
+     - Size: 0.4 GB of weights (not the 1.8 MB the card states).
+     - Amplitude is modest and may need a gain.
    - **Steps:**
-     - Start with the CPU ONNX export `wav2arkit_cpu` (Apache-2.0) under ONNX Runtime.
+     - Start with the CPU ONNX export `wav2arkit_cpu` under ONNX Runtime.
      - Run it per synthesised sentence before playback, so its ~2 s context adds no delay.
    - **What changes:** `engine/output/visemes.py` gains an optional learned path, kept deterministic as the fallback, or blended (learned co-articulation, phoneme closures for p/b/m).
    - **Reference wiring:** OpenAvatarChat's LAM handler.
@@ -119,7 +132,11 @@ Rules used throughout:
 
 ## Not yet checked (the loop's next steps)
 
-- Install and run, in the container: MaAI (`maai`) on synthetic stereo audio; `pywebrtc-audio` / `livekit` AEC on a synthetic echo; SwiftF0; Silero VAD; `wav2arkit_cpu` on a Kokoro sentence; MediaPipe FaceLandmarker in Python VIDEO mode on a public test clip.
+- Install and run, in the container:
+  - WebRTC AEC3 (`pywebrtc-audio` / `livekit`) on the same synthetic echo files as the MaAI check;
+  - SwiftF0;
+  - Silero VAD;
+  - MediaPipe FaceLandmarker in Python VIDEO mode on a public test clip.
 - Read MaAI `train/` end to end and write the Seamless → MaAI CSV adapter's exact spec.
 - Confirm Chrome's `echoCancellation: "all"` shipping status, and the LAM_WebRender API for head pose and gaze.
 - Re-check newer releases in both areas.

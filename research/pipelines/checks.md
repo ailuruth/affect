@@ -8,3 +8,75 @@ Tools run inside this survey's cloud container (Linux x86-64, 4 CPU threads, no 
 - **Timestamps (checked):** each yielded `Result` carries `.tokens`, one per word, each with its phonemes and `start_ts` / `end_ts` in seconds from the segment start. Example: `Hello` `həlˈO` 0.375–0.65 s; `there` `ðˈɛɹ` 0.65–1.25 s. The timings are per word. Per-phoneme durations stay inside the model (`pred_dur`), which is what the project's viseme code needs. The word timings are a ready check on that code.
 - **Speed in this container (CPU, first call, warm-up included):** the first sentence (1.55 s of audio) came back after 1.62 s. The whole two-sentence reply (6.12 s of audio) took 2.64 s, a real-time factor of 0.43. Loading the pipeline took 10.9 s. This is not an M1 number.
 - **Install trap (checked):** on first use the pipeline downloads and installs spaCy's `en_core_web_sm` 3.8.0 from GitHub releases. An offline Mac install has to supply it in advance, or the first call fails without network. The project's offline-hub rule (engine/output/tts.py) applies to the Hugging Face hub; check whether it also covers this spaCy download.
+
+## wav2arkit_cpu (LAM Audio2Expression as a fused ONNX) on Kokoro speech (2026-12-01, ~09:15Z)
+
+- **Model:**
+  - `myned-ai/wav2arkit_cpu` (HF, Apache-2.0, last modified 2026-02-22). Its base model `3DAIGC/LAM_audio2exp` is also Apache-2.0 per its card.
+  - Files: `wav2arkit_cpu.onnx` (1.9 MB graph) plus `wav2arkit_cpu.onnx.data` (402 MB of external weights). The card's "1.8 MB" is the graph only. Plan for ~0.4 GB on disk and in memory.
+- **Set-up:**
+  - onnxruntime 1.32.0, CPUExecutionProvider, 4 intra-op threads.
+  - Input: Kokoro af_bella audio (24 kHz), resampled to 16 kHz with `scipy.signal.resample_poly(2, 3)`, one whole sentence per call.
+  - Graph signature as read from the session: input `audio_waveform` [batch, samples]; output `blendshapes` [1, ceil(30·samples/16000), 52].
+- **Speed in this container:**
+  - 3.95 s sentence: 0.147 s, 26.8× real time.
+  - 2.83 s sentence: 0.117 s, 24.2× real time.
+  - 10 s of noise: 0.445 s.
+  - The card claims 22× real time (hardware not stated). This is not an M1 number.
+- **Output sanity:**
+  - Values lie in [0, 0.51].
+  - Mean `jawOpen` inside Kokoro's word spans is 0.052, against 0.016–0.021 outside them, so the mouth moves with the speech.
+  - The most active channels are `mouthLowerDown{Left,Right}`, `mouthUpperUp{L,R}`, `mouthPucker` and `mouthShrugUpper`. Overall amplitude is modest, so it may need a gain before the LAM head reads clearly. That is a judgement for the rendered face, not made here.
+- **What this settles for live-stack item B5:**
+  - It runs on CPU through ONNX Runtime with no CUDA port.
+  - A sentence-at-a-time call fits inside the time Kokoro already takes to synthesise the sentence.
+  - It can be fed the same PCM the page plays.
+
+## MaAI 0.2.28: do its 2-channel models reject the agent's own voice leaking into the mic? (2026-12-01, ~09:40Z)
+
+The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS signal as channel 2, and leaning on the crosstalk-aware `vad` to separate the agent's leaked voice from the user. This check tests that suggestion on synthetic audio.
+
+**Set-up:**
+- `pip install maai==0.2.28` (it needs the system `portaudio19-dev` for PyAudio), torch CPU, `MaaiBatch(configs=[{"mode": ..., "lang": "en"}])`, Mimi encoder (`normal-ver2`, the default, 12.5 Hz).
+- 34 s of synthetic dialogue built from Kokoro voices: agent `af_bella`, user `am_adam`, both resampled to 16 kHz.
+  - Agent speaks 0.5–9.6 s.
+  - User speaks 10.2–14.4 s.
+  - Agent speaks 14.9–25.8 s, and the user barges in at 17.9–21.6 s.
+- Mic = user + echo of the agent + white noise at 0.002.
+  - Echo path: 40 ms delay, a 250 ms exponentially decaying random tail (τ = 50 ms, 0.15 relative), a 2-tap low-pass, gain 0.35.
+  - Channel 2 = the agent's clean TTS signal.
+- This is not a measured room. A real MacBook echo path is unknown here.
+
+**Results (mean per span, channel 1 = user, channel 2 = agent):**
+
+| Model, input | agent alone (0.5–9.6 s) | user alone | agent alone before barge-in | barge-in (overlap) |
+|---|---|---|---|---|
+| `vad`, clean mic (no echo) | ch1 **0.0002**, ch2 0.83 | ch1 0.80 | ch1 0.00005 | ch1 0.74 |
+| `vad`, mic with echo | ch1 **0.83**, ch2 0.84 | ch1 0.80 | ch1 **0.74** | ch1 1.00 |
+| `vap` p_now, clean mic | [0.05, 0.95] | [0.90, 0.10] | [0.04, 0.96] | [0.45, 0.55] |
+| `vap` p_now, mic with echo | [0.38, 0.62] | [0.90, 0.10] | [0.36, 0.64] | [0.51, 0.49] |
+| `bc_det` | ≤ 0.03 everywhere, both inputs | | | |
+
+**Reading:**
+- On this echo, MaAI's 2-channel `vad` takes the leaked agent voice as user speech: 0.83, against 0.0002 with a clean mic.
+- `vap` shifts about a third of the way towards "user holds the floor" while only the agent speaks.
+- So the TTS channel does **not** replace echo cancellation. Its source notes say the crosstalk-aware VAD was made for bleed between human lapel mics. Loudspeaker echo is a different case, and this one synthetic test agrees.
+- Each model ran 34 s of audio in about 4.5 s on 4 CPU threads, model loading included.
+
+**MaAI's own canceller (`maai.bleed`, MIT, in the same package):** a 2-pass PBFDAF linear AEC with a 192 ms filter, plus an ERB-band residual suppressor. It is made for lapel-mic bleed, with the partner's mic as the reference. Here the TTS signal was used as the reference.
+
+| Echo path | ERLE, offline `process_pair` (two agent-only stretches) |
+|---|---|
+| pure delay 10 ms, gain 0.3 | 30.6 / 32.6 dB |
+| pure delay 25 / 40 / 80 ms | 31.1 / 29.4 / 29.0 dB (first stretch) |
+| 25 ms + reverb tail + low-pass | 14.2 / 15.7 dB |
+| 40 ms + reverb tail + low-pass | 3.7 / 7.5 dB |
+| 80 ms + reverb tail + low-pass | 1.8 / 4.4 dB |
+
+- The real-time `BleedCanceller` (block 256, latency 448 samples, about 12× real time on CPU) on the 40 ms + tail mic removed 1.0–1.1 dB. After it, `vad` still read 0.82 on the leaked agent voice.
+- The user's own speech passed unchanged (−0.06 dB) in every case.
+- **Reading:**
+  - The canceller works on clean delays.
+  - With a reverberant, low-passed path it degrades as the delay grows, and its delay estimate goes wrong (−23.9 ms estimated for 40 ms).
+  - It is not a drop-in loudspeaker AEC.
+  - The WebRTC AEC3 check (live-stack item B1) is the comparison to make on the same files.
