@@ -730,3 +730,29 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - The MIT weights are a workable starting point for fine-tuning.
 - The Open Yap sample is usable as a public, non-NC evaluation set. Its 16 conversations (8.9 h) were not in either model's stated training data: `vap_en` lists Switchboard, Seamless and an online conversation corpus; `en_kyoto` lists the online corpus only.
 - One conversation, a simplified protocol. Not comparable with published VAP scores.
+
+## Learned mouths on Ming-3.0-tts laughs and sighs (2026-12-01, 12:46Z–12:47Z)
+
+**Why:** research/voice/report.md (voice session) ranks Ming-3.0-tts-0.5B first for its non-verbal tags. No tag-capable model returns phoneme timings, and a tag has no phonemes. So the project's viseme track has nothing to move the mouth with during a laugh or sigh. This checks whether an audio-driven mouth does.
+
+**Set-up:**
+- Audio: the voice-test outputs from earlier today (checks.md, the Ming-3.0-tts entry), Ming's built-in US_Emma voice on CPU, 44.1 kHz resampled to 16 kHz, with event spans measured there:
+  - `[Laughter]` at 0.92–1.52 s;
+  - `Well, [Sigh] I suppose`, sigh at 0.72–1.04 s;
+  - `I know, I know. [Sigh] We…`, sigh at 1.68–1.96 s.
+- callable-lipsync 0.3.1 `tiny` (ahead 0.16 s, seed 0) through its ARKit converter, and wav2arkit_cpu, as in the earlier entries.
+- Speech reference: the 75th percentile of `jawOpen` over frames louder than the file's median.
+
+**Results:**
+
+| Event | callable `jawOpen` max (speech p75) | callable jaw vs event loudness, r | wav2arkit `jawOpen` max (speech p75) |
+|---|---|---|---|
+| laugh 0.92–1.52 s | 0.35 (0.24) | −0.21 | 0.15 (0.10) |
+| sigh 0.72–1.04 s | 0.29 (0.22) | 0.66 | 0.16 (0.12) |
+| sigh 1.68–1.96 s | 0.48 (0.25) | 0.76 | 0.16 (0.10) |
+
+**Reading:**
+- Both learned mouths open during the non-verbal events, at or above their speech level. callable-lipsync moves more, and its jaw follows the sigh's loudness.
+- Neither tracks the individual "ha" pulses of the laugh (about 6 Hz) at this resolution.
+- A tag-driven voice therefore needs an audio-driven mouth (B5) for its non-verbal sounds. The viseme track cannot produce them.
+- How it looks on the rendered head is untested. Three events, one voice.

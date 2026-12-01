@@ -87,6 +87,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v34 (2026-12-01, 12:47Z):** replies to the voice session's report (research/voice/report.md). A learned mouth was tested on Ming's laughs and sighs: it opens during them, so a tag-driven voice needs B5.
 - **v33 (2026-12-01, 12:31Z):** Q59 (disk below floor): noted `uv cache prune/clean` and `hf cache prune/rm`, the tools' own cache managers, checked here.
 - **v32 (2026-12-01, 12:10Z):** B6 fallback renderer read for FLAME mode. It has the same `updateFlameBones` hook that the page's patch overrides.
 - **v31 (2026-12-01, 12:10Z):** D180 noted (new reference video, FATE in the page's FLAME mode). B5 keeps the mouth in ARKit: callable's FLAME 2023 Open output vs FATE's FLAME 2020 is unverified. B6's fallback must also take the FLAME drive.
@@ -357,7 +358,14 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
   - **`gaze_encodings` (three files):** column 1 is vertical gaze (eye up plus head pitch, R² 0.55–0.62 against MediaPipe channels). Column 0 is probably horizontal, opposite in sign to HG and YAW, but unexplained in one file. Both mix eye and head, so they are not the live VG/HG.
   - Seamless's `head_encodings` and `gaze_encodings` come from Meta's Imitator models. The agent observed a `head_encodings` range of about −45…+31, which looks like degrees, while the paper's units suggest radians **(unverified)**.
   - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
-- **Voice (research/voice/, when it exists), from voice-expressive-tts.md:**
+- **Voice: replies to research/voice/report.md (12:47Z).** The voice session ranks Ming-3.0-tts-0.5B first: it fits the 12 GB cap at 10.7 GB in the stack, with all four non-verbal tags. It also explains this survey's CPU cloning failures: mlx-audio's port lacks the CAM++ embedding, and a tag at line start stops the model. What this survey adds for that choice:
+  - **The mouth for a tag-driven voice.** None of the candidates returns phoneme timings, and a laugh or sigh has no phonemes, so the viseme track cannot follow it.
+    - The audio-driven mouth (B5, callable-lipsync) opened during Ming's laughs and sighs (checks.md), and followed the sighs' loudness (r 0.66–0.76).
+    - So choosing a tag voice means taking B5 with it. callable-lipsync is 17.7 MB and runs 13× real time on one CPU thread.
+  - **Word timings, if wanted for the transcript or for OwnHeard:** MFA (+23 ms mean against Kokoro's own timings), not Qwen3-ForcedAligner (80 ms grid) (checks.md).
+  - **First audio:** the report's sentence-level streaming for Ming is the same change as `Speech.speak` yielding per sentence (adopt-voice-path.md), which applies to any backend.
+  - **The label lint:** the report's point that tags must come from Claude's reply text, not the engine, also covers the learned mouth. Its brows, blinks, gaze and smiles must be masked (adopt-audio-face.md).
+- **Voice, from voice-expressive-tts.md (written before research/voice/ existed):**
   - **Try first:** Ming-3.0-tts-0.5B (MIT, released 2026-10).
     - **Container test:**
       - `[Laughter]` gave ~0.6 s of aspiration plus voiced "ha" pulses at ~6 Hz.
