@@ -580,3 +580,135 @@ Decision rules are in §14.
 | `juvenile` | on (default); off | §8 |
 
 ---
+## 13. What J1 cannot express (item 10, part 1)
+
+- **Physical play.** There is no touch, chase or tickle.
+- **Marking through today's avatar.** The face is mouth-only, so her marking travels through prosody and laugh pulses until the face work (D173) widens it.
+- **Irony carried only by words.** The core reads a draft through its key and her planned prosody. A dry joke whose markedness is purely semantic may score as serious.
+- **Third parties.** Aboutness is in the key (R8), but consequences for an absent target are not represented, so the exclusion in "we laugh at him" is not felt.
+- **Tenderness in words.** The relief side of meaning reaches face and timing (y), and reaches words only through the needs. This is the price of keeping the frame's route to choice violation-side and amplitude-blind (§9.3). A design that let P₊WQ reach the draft head would gain this and lose the clean Principle 6 argument.
+- **Lost answers.** His laugh 0.8 s after her own laugh is masked as an echo even when it also answers her joke. Echo exclusion from day one costs some shared laughter.
+- **A linear rewrite per act.** A meaning that flips on a third variable needs different keys or two stored frames.
+- **Interference freshness.** This is only partly expressible. If people do find rapidly alternated material funnier under pressure, ν_net forbids it (O6).
+- **Nothing is named "play".** A readout of "they are playing" can only be a post-hoc region.
+
+---
+
+## 14. Open parts, each with a go/no-go check and a decision rule (item 10, part 2)
+
+Every rule is in absolute units. Checks O1–O3, O10 and O11 run before the main training run.
+
+| # | Open part | Check | Decision rule (written now) |
+|---|---|---|---|
+| **O1** | Is there learnable play in Seamless? | 10 % S2 run. T1: ΔNLL of his next 3 s after acts in the top decile of v₀, framed reading vs c⁰ alone, at matched phase. Count the interactions with ≥ 3 such acts followed by his laugh. | **Go** if ΔNLL ≥ 0.02 nats/act and ≥ 2,000 interactions. If ΔNLL ≥ 0.02 but fewer interactions: go, with the improvised subset ×4. **No-go** if < 0.01: fall back to (j)(3), and let living supply play from the juvenile frame. |
+| **O2** | Does the cap locate the tip? | T2: AUROC for cold or withdrawal displays within 6 s of a top-decile act, (o, v₀_j − ρ_eff) vs v₀ alone | **Go** if the gain is ≥ 0.03 and AUROC ≥ 0.65. Otherwise try a learned norm ‖NW‖_* once. If still < 0.03, keep the ball for stability only and drop o from inputs. |
+| **O3** | Markedness through her body | T4: ablate m from the gates and keys | Go if T1's gain falls ≥ 30 %. At 10–30 %: keep it and add the envelope residual. At < 10 %: drop m from the keys. |
+| **O4** | Does y/Ŵ earn its place? | Backchannel and laugh-onset NLL with and without y on held-out Seamless | Keep if ≥ 0.01 nats per onset. Otherwise delete y and Ŵ (fallback (j)(2)): the design gets simpler, and nothing about choice changes. |
+| **O5** | Does wear-out match people? | T7: in Seamless, his-laugh log-likelihood on her repeated material (a repeated key cluster within an interaction), using ν_net vs r as the laugh-hazard input | Keep ν_net if it beats r by ≥ 0.005 nats per act. If r beats ν_net by ≥ 0.005, use r × (1 − e^(−‖ΔW‖/e₀)) (CG1's form) and recheck the rate identity numerically. |
+| **O6** | Gross ν vs net ν_net under eviction | Same data: alternated themes (two key clusters interleaved within 30 s) | Keep net unless gross is better by ≥ 0.005 nats per act. |
+| **O7** | Is ρ_j identifiable from real days? | Fit ρ_j per pair on interactions 1–5, and predict 𝓛_cons on 6–9 against a population ρ | Go if the per-pair ρ improves 𝓛_cons on 6–9 by ≥ 0.005 nats per act. Otherwise fix ρ_j at the population value plus the shrink factor, and record that trust is not identified from Seamless. |
+| **O8** | Are the shrink boxes right? (Panksepp) | T8 in closed loop: teasing-draft selection rate in reunion turns 1–3 vs turns ≥ 10, with ψ̃_b sampled high at separation | Go if turns 1–3 ≤ 0.5 × the later rate. If not, raise the lower box bound κ_b,min from 1 to 2 once. If the rate still exceeds 0.5×, record it as not expressed. Never add a draft rule. |
+| **O9** | Principle 6 in closed loop | T3: 30 sessions per amplitude A ∈ {0.5, 1, 2} | **Go** if the sated-phase teasing-draft rate and act rate differ by ≤ 0.02 per turn across A (equivalence test). **No-go:** remove F° from the draft head, keep f(w), and retest. If it still fails, the design does not meet Principle 6 and stops. |
+| **O10** | Literal partitions (Ŵ, echoes, needs) | Perturb Ŵ, y and every masked segment by N(0, 10²): compare draft scores, the speak hazard, needs and W. Set ψ = 0 and ‖h‖ ≤ θ_h, and compare all outputs with the need-channel-deleted twin. | **Any** non-zero difference (bitwise) is a bug, fixed before training. No tolerance. |
+| **O11** | Echo exclusion from day one | Closed loop with an untrained core and a partner who echoes every laugh and smile within 0.5 s and does nothing else | Bond and stimulation intake must be 0.000 exactly. Any value > 0 is a mask bug. |
+| **O12** | The still face (Mesman) | Closed loop: 2 min normal, 2 min still face (present, gaze on her, no answers), 2 min reunion | Go if in the still phase her positive displays fall ≥ 30 % and her gaze aversion rises ≥ 30 % relative to normal, and in reunion her positive displays stay ≥ 10 % below normal (carry-over). Otherwise raise the withheld-answer rate within its box once, then record. |
+| **O13** | Rejection sensitivity | Living simulation: one unrepaired cold answer a day at one key for 10 days | Go if the hurt from the 10th ≥ 1.2 × the 1st, and if the same with same-day repair gives ≤ 0.8 × (the [scratch] values are 1.5× and 0.2× under the default settings). Otherwise adjust μ (the anchor) and recheck. |
+| **O14** | Laughter as temperament (Wood) | T10: social-relations decomposition over ≥ 40 recorded partners | Go if actor share ≥ 40 % and relationship-plus-error ≤ 45 %. Otherwise raise the actor random-effect prior and retrain the hazard head only. |
+| **O15** | The SVD gradient | Gradient-norm and NaN rate at 5 % of S2 | If > 0.1 % of steps: use a smooth surrogate (log-sum-exp of the singular values) in training and the exact projection at inference, and confirm T2 within 0.01 AUROC. |
+| **O16** | Sealing | Living simulation: an induced break, then a partner who teases her benignly and never invites her teasing | Go if ρ_j regains ≥ 50 % of its pre-break value within 10 simulated days. Otherwise lower a_ρ's prior pull toward yesterday after breaks, by a fixed general learning bias, and retest. |
+| **O17** | M1 | Measure §11.1 with the full stack | Go if p99 ≤ 25 ms per step and ≤ 1 GB. Otherwise halve the width of x. |
+| **O18** | Does W^s_j carry anything in Seamless? | Long-horizon arm: W^s_j fitted on interactions 1–5 vs a shuffled pair, consequence NLL on 6–9 | Keep if ≥ 0.01 nats per act. Otherwise keep W^s_j for living only, with `idiom` on, and state that its months-scale claims rest on living alone. |
+| **O19** | Juvenile convergence | 60 simulated nights with recorded partners in sequence | Go if ρ_j for the main partner reaches ≥ 3× ρ_min and breaks per hour fall ≥ 50 % by night 30. Otherwise start with `juvenile` off. |
+
+---
+
+## 15. Grafts taken, and why each earns its place
+
+| Graft | From | Why |
+|---|---|---|
+| Exactly three snippets in time order; the state picks which, not how many | E2 (round-E shared finding) | K9 |
+| Liveness with expiry ∝ 1/probe² | E16/D1 | the frame needs contingency evidence |
+| Pre-aged starts; scale-corrected slow reads | CE2 | ρ_j, W^s_j and the deficits barely move in 4-minute interactions |
+| How an episode ended decides sensitising vs protective long-lived change | CG1's repair of Gn2 | W^s_j's sore spot vs idiom comes out of the nightly fit, not a rule |
+| "Stopping asking stops learning" | Gx3 (CG1, CG4) | made a test (O16), answered by matured acts done to her |
+| Gn4's slots as a sequential scope for frames | CG4's suggestion | **not taken**: the bank's retrieval already gives a frame a scope by key; a sequential scope would add a second frame object |
+
+---
+
+## 16. How the parts interact, end to end
+
+- **100 ms.** His face and voice pass through her inverse: masked into x, whole into y. Need pulls bend only the heads and the read-time cap.
+- **One act.** It is read three ways. The consequence matures or is censored. The write feeds ν_net. The laugh hazard in y reads his phrase end.
+- **A minute.** A theme grows and then wears out. Escalation reaches ρ_eff. He answers coldly, h_j rises, ρ_eff drops, and the frame cuts and cascades. Her inhibited bite shrinks her next motor jab. The draft head, which knows the headroom only as a feature, finds a repair-like draft more likely.
+- **A conversation.** The stretch that held is stored with its founding words.
+- **A night.** ρ_j is refitted by prediction. W^s_j softens keys that ended well and sharpens keys left hurt. The bank merges. The LoRA moves within budget.
+- **The next week.** One word from that evening retrieves the frame, ν_net bursts, she laughs before he finishes, and the three snippets let Claude say the rest.
+- **Months.** Their jokes go stale where they were overused and stay fresh where they were rare. Insults become idiom and sore spots form, both bounded by ρ^s. The cap has grown where it was safe. His rest and range follow him as he relaxes with her.
+
+---
+
+## Appendix A. Scratch checks (numpy 2.5.3; /tmp/claude-0/…/scratchpad/j1/; outside the repository)
+
+Common settings: consequence dimension 64, keys 128, P₋ onto 8 coordinates, unit keys, nuclear projection by SVD and simplex projection of the singular values, rank ≤ 16.
+
+**stale.py: wear-out and callback.** η = 0.8, λ = 1/120 s⁻¹, v₀ = 0.5, ρ = 0.6, 60 tellings.
+
+| τ (s) | ν first | ν steady | closed form | ratio | Gn5's r at steady state |
+|---|---|---|---|---|---|
+| 5 | 0.4000 | 0.0202 | 0.0202 | 0.050 | 0.495 |
+| 30 | 0.4000 | 0.1048 | 0.1048 | 0.262 | 0.474 |
+| 120 | 0.4000 | 0.2729 | 0.2729 | 0.682 | 0.432 |
+| 600 | 0.4000 | 0.3978 | 0.3978 | 0.995 | 0.401 |
+| 3600 | 0.4000 | 0.4000 | 0.4000 | 1.000 | 0.400 |
+
+Callback by retrieval of a stored frame (stored resolution 0.4998): gap 10 s ν = 0.0401; 120 s 0.3161; 600 s 0.4966; 1,800 s 0.5000.
+
+**shrink.py: exact zero, reunion, too soon.** ρ_j = 0.6, κ_b = 2, κ_h = 3, θ_h = 0.05.
+- Factor at satiation: 1.0. Projection at ρ_eff vs ρ_j: bitwise equal (max |diff| = 0.0).
+- Reunion (ψ̃_b from 0.6, falling by 0.12 per turn; frame resolution 0.5; a v₀ = 0.5 tease):
+
+| turn | 0 | 1 | 2 | 3 | 4 | 5–7 |
+|---|---|---|---|---|---|---|
+| ρ_eff | 0.181 | 0.230 | 0.292 | 0.371 | 0.472 | 0.600 |
+| lands | 0.319 | 0.270 | 0.208 | 0.129 | 0.028 | 0.000 |
+
+- Too soon (h = 0.5 halving hourly; joke at v₀_j = 0.45):
+
+| hours | 0 | 0.5 | 1 | 2 | 3 | 4 | 6 |
+|---|---|---|---|---|---|---|---|
+| ρ_eff | 0.156 | 0.241 | 0.329 | 0.479 | 0.578 | 0.600 | 0.600 |
+| lands | 0.294 | 0.209 | 0.121 | 0 | 0 | 0 | 0 |
+
+**rhofit.py: capacity by prediction.** Dimensions 16 × 32, P₋ on 4. Truth is a stationary frame W* (projected gradient toward "all benign", 3,000 iterations) inside ρ*; 10 act kinds, v₀ ~ U(0.05, vmax); 200 acts; noise 0.02; 3 seeds. The candidate is the online writer (η = 0.8) from W = 0. Loss is the mean pre-write P₋ error ×10³.
+- ρ* = 0.3: argmin 0.6, Occam 0.4 (vmax 1.0 and 0.4 alike).
+- ρ* = 0.6: argmin 0.9, Occam 0.7.
+- ρ* = 0.9: argmin 1.2, Occam 1.0.
+- Loss curves (vmax 1.0), grid 0.1…1.6:
+  - ρ* = 0.3: 8.59, 5.77, 3.99, 3.19, 2.91, 2.87, 2.94, 3.05, 3.10, then flat at 3.10;
+  - ρ* = 0.9: 47.75 … 5.03 at 1.2, then 5.12.
+
+The fit is monotone in ρ* and offset by +0.3 (the online writer's transient). Identification is steep from below and shallow from above. An earlier version of this check, with a truth generated by the same online writer, timed out and was replaced. Its partial output (ρ* = 0.3 → argmin 0.2, flat 0.1–0.3) used a mismatched truth and is not relied on.
+
+**idiom.py: months.** Nightly anchored ridge (μ = 20), 60-night half-life, ρ^s = 0.4, ρ_eff = 0.6, v₀ = 0.5.
+- Running jokes, feed at callback (first / ~day 30 / day 365):
+  - 3×/day daily: 0.500 / 0.100 / 0.100;
+  - 1×/day: 0.500 / 0.164 / 0.100;
+  - weekly: 0.500 / 0.427 / 0.320;
+  - monthly: 0.500 / 0.483 / 0.449;
+  - 3× weekly: 0.500 / 0.322 / 0.196.
+- Ten daily rebuffs with the frame capped at 0.3:
+  - unrepaired: 0.200, 0.214, 0.227, 0.240, 0.252, 0.263, 0.273, 0.283, 0.292, 0.301;
+  - repaired the same day: 0.200, 0.170, 0.144, 0.122, 0.103, 0.086, 0.072, 0.060, 0.050, 0.041.
+- 400 nights of severe rebuffs: v₀_j = 0.900 = v₀ + ρ^s.
+
+**pingpong.py: rate identity and eviction.** Two jokes alternated every 5 s, λ = 1/120, v₀ = 0.5, 400 tellings.
+- Per-key bound Σν ≤ L_k + ρ: holds for both keys at ρ = 0.5, 1.0 and 2.0 (e.g. ρ = 0.5: food 27.93, 27.84 vs losses 27.74, 27.52).
+- Gross ν at steady state: 0.1385 (ρ = 0.5) vs 0.0390 (ρ = 1.0 and 2.0).
+- Net ν_net: 0.0000 (ρ = 0.5) and 0.0390 (ρ = 1.0).
+- First telling, net: 0.400.
+- Over-cap first telling (v₀ = 0.9, ρ = 0.6, η = 1): ν = 0.600, overflow 0.300.
+
+**lowrank.py: factored write.** 2,000 random writes, decay 0.995, ρ = 0.6.
+- Factored rank-17 SVD vs full SVD projection: max |diff| = 1.01·10⁻¹⁵.
+- Rank-16 truncation removed a non-zero value in 0 of 2,000 writes.
+- Time: 0.206 ms vs 0.841 ms per write (numpy, single thread, generic CPU; not the M1).
