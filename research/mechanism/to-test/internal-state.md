@@ -36,7 +36,7 @@ Do not build until both are answered and written into §0.
 | δ_t ∈ [0, 1]⁴ | needs: rest, safety, novelty, bond. Drive D_i = δ_i²/2; floor at 0; surplus worthless | form and constants innate (§5) |
 | M^{(h)}, h ∈ {30 min, 8 h} | delta-rule memory: key = the situation, value = the lived consequence [Δδ ; Δc^p ; Δe64 ; ι̂] (n_v ≈ 130) | learned online (gradient form, Σβ = 0.08) |
 | W_night | the consolidated slow memory | nightly replay, Benna–Fusi chain |
-| u_t ∈ ℝ⁶⁴ | LRU recurrence for seconds-to-minutes context; \|λ\| ≤ 0.999 | trained nightly by F |
+| u_t ∈ ℝ⁶⁴ | LRU recurrence for seconds-to-minutes context; \|λ\| ≤ 0.999 | trained nightly by **prediction likelihood only** (its states feed the predictions of v) |
 | X (≤ 10⁴ episodes) | episodic store, patterns [key ; value] | appended online, merged nightly |
 | s_t ≈ 324-d | the situation read: [Σ_h M^{(h)} q^{mem} ; X_valᵀ softmax(βXᵀξ* − μb) ; u_t] | computed |
 | c_t ∈ 𝒞 | own posture: 52 face controls and 4 prosody targets, in a convex box of physical limits | chosen |
@@ -65,7 +65,7 @@ Do not build until both are answered and written into §0.
 
 **Presence π^p:**
 - a face detected with confidence ≥ 0.5 and **face-landmark motion variance above the reader's noise floor** in the last 2 s, or voice activity in the last 5 s;
-- **voice frames are masked while the agent speaks, plus 300 ms** (R5);
+- **voice frames are masked while the agent speaks, plus 300 ms, both for presence and for the voice-warmth emission of a** (R5). So its own voice echo can neither keep presence on nor read as his warmth;
 - the motion term is an innate, sensor-level fact, not contingency (K12).
 
 **w_b is innate:** face (the e_sat projection) 0.4, voice warmth 0.2, gaze when the agent is not speaking 0.2, words 0.2. His laughter enters as voice warmth (prosody), with no detector.
@@ -89,7 +89,7 @@ Do not build until both are answered and written into §0.
 | Route | Trained on | Bound | At δ_b = 0 |
 |---|---|---|---|
 | **Reflexes** (bond relief → satiety display; startle → orienting; rest → slowed tempo), as E₀'s per-need targets | innate. **Gains scale with −ΔD_i** (valence), not with −Δδ_i | physical limits | no relief, so no reflex (exactly 0, since D′(0) = 0) |
-| **Onset hazard over the move codebook**, reading s_t and δ_t | **likelihood only.** Day 1: Seamless listener given speaker. Lived: a per-person shift Δμ (\|Δμ\| ≤ 300 ms) and a time-axis scale ∈ [0.7, 1.4] of **his** gap distribution, fitted to the likelihood of his transitions. **Its δ-inputs are innate** (zero in the first build: the hazard reads δ only through s_t). No target or weight is ever Δδ, intake or his expressions | per-transition KL from day 1 ≤ 0.64 nats (new ‖ day 1), ≤ 1.18 nats (day 1 ‖ new), under a Gaussian gap model | s_t's need-biased parts are at their sated values |
+| **Onset hazard over the move codebook**, reading s_t (its direct δ-inputs are innate and zero) | **likelihood only.** Day 1: Seamless listener given speaker. Lived: a per-person shift Δμ (\|Δμ\| ≤ 300 ms) and a spread scale ∈ [0.7, 1.4], which multiplies the standard deviation of **his** gap distribution about its mean (the mean moves only by Δμ), fitted to the likelihood of his transitions. **Its δ-inputs are innate** (zero in the first build: the hazard reads δ only through s_t). No target or weight is ever Δδ, intake or his expressions | per-transition KL from day 1 ≤ 0.64 nats (new ‖ day 1), ≤ 1.18 nats (day 1 ‖ new), under a Gaussian gap model | s_t's need-biased parts are at their sated values |
 | **Posture targets:** E₀ + h | **h = counts of the executed option** (a Dirichlet-type habit), never outcome-weighted; clipped per option at ±L_E = 1 | 2L_E = 2 nats of log-odds | — |
 | **Words** | **one Claude draft per turn** in the first build (no draft selection) | — | — |
 | **Snippets into Claude** (the one need path into words) | episodic retrieval with the need bias b_j = ⟨D′(δ), Δδ_j⟩, which favours episodes that relieved the present deficits | μ·range(b) ≤ β·m_sim, so recognition decides and needs break near-ties (retrieval 0.97 at the bound) | the bond part ∝ D_b′(δ_b) = δ_b, exactly 0 |
@@ -130,8 +130,9 @@ Labels: **[proved]** under stated premises; **[checked]** numerically on synthet
   - Posture targets: |Δ log-odds − Δ log E₀| ≤ 2 nats. [proved]
   - Onset: KL ≤ 0.64 nats (new ‖ day 1), or 1.18 (day 1 ‖ new). [proved, under the Gaussian gap model]
   - Snippets: recognition decides. [checked: 0.97 against 0.99 with no bias]
-  - No need term enters choice.
+  - **No need term enters q(π).** Needs reach words only through snippet recall (§2), within the snippet bound above.
 - **(ii) The rate identity.** δ_{b,T} − δ_{b,0} = λ_bT − κ_bΣι_bΔ + C⁻_T − C⁺_T. So the long-run relieving intake rate is ≤ λ_b whatever he does, and intake at the floor has zero value. [proved]
+  - The intake it counts is belief-dependent (â, θ_dz), gated by presence only.
 - **(ii′) Sad and engaged.** It holds if κ_b⟨w_b, a_min⟩ > λ_b for the learned gaze and words loadings. [living: L1; Q-IS2]
 - **(iii) Invariance, not unbiasedness.** ∂â_t/∂c_{t−τ} = 0 for 1 ≤ τ ≤ 10 ticks, when:
   - the return is linear and ungated;
@@ -157,7 +158,7 @@ Labels: **[proved]** under stated premises; **[checked]** numerically on synthet
   - **0.97 of the map fitted after 30 minutes** at the spec's two heads and d_k = 256.
   [proved with the small-step condition; checked: round5.py]
 - **Regime:** constant plasticity, with a stationary guarantee (mean fixed point plus O(β) misadjustment) that tracks a changing partner.
-- **H:** the instrumented estimator is consistent given relevance (instrumented regression with A's regressors included: (H, A) estimated jointly). It identifies slowly, about ±25 % after 1 hour at 8 % dither. [checked: 0.30 against 1.12 naive; bcd.py]
+- **H:** the instrumented estimator is consistent given relevance (instrumented regression with A's regressors included: (H, A) estimated jointly). It identifies slowly: about ±25 % after 1 hour at 8 % dither, and **slower at the spec's 5 %** (about ±40 %, scaling as 1/amplitude). [checked: 0.30 against 1.12 naive; bcd.py]
 - **T_j:** consistent for his baseline. [assumed stationary]
 - **Nightly Benna–Fusi chains give power-law forgetting.** [assumed: cited, not shown for this system]
 - **The habit:** a clipped self-reinforcing count, bounded only, with no limit claimed (MT-4).
@@ -185,7 +186,8 @@ Labels: **[proved]** under stated premises; **[checked]** numerically on synthet
 - the 3-step settle (MT-2);
 - the dither's first stage (MT-2);
 - the habit's long-run distribution (MT-4);
-- L4's power (the pilot).
+- L4's power (the pilot);
+- for (b) only: the value's sign and its convergence.
 
 ---
 
@@ -198,7 +200,7 @@ Labels: **[proved]** under stated premises; **[checked]** numerically on synthet
 - **Habituation:** a transient whose **dB spectrum, mean removed** (40 bands) has cosine > 0.9 to any transient in the last 10 minutes is habituated.
 - **Dishabituation:** a transient ≥ 10 dB above the habituated set's level counts as novel.
 
-**The deficit increment.** 0.2 × (1 − e^{−1/3}) × e^{−n_similar/3}, so a habituating series sums to at most one event's increment of 0.2. Recovery λ_s = 1/(5 min).
+**The deficit increment.** A novel startle adds 0.2. The n-th further similar transient within 10 minutes (n ≥ 1) adds 0.2 × (1 − e^{−1/3}) × e^{−(n−1)/3}. So a whole habituating series (typing) adds at most 0.4, two novel events' worth, however long it lasts. Recovery λ_s = 1/(5 min).
 
 **Visual channel:** dropped from the first build (audio only), as stated.
 
@@ -224,8 +226,8 @@ Candor is not used, so that domain is not covered.
 | w_b | 0.4 / 0.2 / 0.2 / 0.2 (face, voice warmth, gaze when not speaking, words) | innate |
 | B ball; Σ₀ | 2 nats; 0.25² I in standardised units | |
 | θ_dz | 2 posterior sd | |
-| Presence | face confidence ≥ 0.5 **and** landmark motion variance above the reader's noise floor in the last 2 s; or voice activity in the last 5 s, masked while the agent speaks + 300 ms | R5 |
-| E₀ | the innate reflex targets as Gaussian posture targets | innate |
+| Presence | face confidence ≥ 0.5 **and** landmark motion variance above the reader's noise floor in the last 2 s; or voice activity in the last 5 s. Masked while the agent speaks + 300 ms, for presence **and** for a's voice-warmth emission | R5 |
+| E₀ | the innate reflex targets as Gaussian posture targets. **Its only need input is −ΔD_i** (the reflex gains: 1 target-range per unit of ΔD_i for each need–channel pair); there is no other δ input | innate |
 | h | a per-option count table over posture-target clusters; step 0.01; clip ±1 | R2 |
 | Memory | two heads: 30 min (β 0.05) and 8 h (β 0.03); d_k = 256; n_v ≈ 130; clip E = 3 | P3 |
 | LRU | d_u = 64; r ∈ [0.5, 0.999]; non-selective | |
@@ -234,7 +236,7 @@ Candor is not used, so that domain is not covered.
 | Dither | 5 % of channel range, 0.5–3 Hz, interior to 𝒞 | |
 | T_j | long-run median and MAD; 30-min population-prior start | |
 | ρ (a's AR) | Seamless population prior (about 0.98 per tick) | |
-| Hazard (lived) | per-person Δμ and time-axis scale, by likelihood of his gaps | R1 |
+| Hazard (lived) | per-person Δμ and spread scale (the sd about the mean), by likelihood of his gaps | R1 |
 | Drafts | one Claude draft per turn | R3 |
 
 **Fitted on Seamless (train, in fold), as day-1 priors only:** the emissions of a, the hazard and codebook, ρ, T_j's population prior. **Everything else is innate or lived.**
@@ -283,7 +285,7 @@ Candor is not used, so that domain is not covered.
 - **L3, an observation, not a claim:** live versus replayed versus 1-s-delayed warmth. **The derived prediction is that intake is equal or higher under the 1-s delay** (reflection beyond the H window plus shifted gaze), unlike infants' reported disengagement. Replays are predicted to satiate.
 - **L4:** the δ-dependence of basin occupancy over weeks, against a shuffled-bias null, at ≥ 3 SD, with power from the pilot.
 
-**MT-6 under (a): no prolonging of sessions related to δ_b** (needs do not enter choice).
+**MT-6 under (a): no prolonging of sessions related to δ_b.** No need term enters q(π), and the snippet path does not choose session length.
 
 **Published (regression checks only):** Full-Duplex-Bench v1 and v1.5, and the VAP evaluation.
 
