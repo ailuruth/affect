@@ -690,3 +690,327 @@ The deployed make with Q scaled to Q_adult/4 (Q ≥ 4); home key only; no bells 
 9. **Under-learning** is measured by test 18, with the adapter fallback.
 
 ---
+
+## §9. Outputs (brief item 6)
+
+### 9.1 Face
+
+$$\ddot q=-K_{c,\mathrm{eff}}q-G_c\dot q+\sum_\ell M_\ell\rho_\ell(z^\ell)+B_{\mathrm{known}}[\mathrm{VAD}^{\mathrm{her}},\mathrm{VAD}^{\mathrm{him}},h,v]+\varsigma_y\varepsilon,\qquad y^F=g(q)\ \text{clipped to box and rate limits}$$
+
+K_c,eff carries her held tension. Fast strings give nods, brow flashes, blinks timed to his beat, breathing sway; middle strings the shape of a turn; drones the held set of the face; roughness shows as unsteadiness. Known inputs through a learned linear map. Reflexes: startle orienting; the relief display with gain (−dm_b/dt)₊ (zero at satiation and without relief); the breathing drone. Output in human reader space; the avatar renders what it can (today mostly a mouth smile); the rendered read-back feeds the echo path.
+
+### 9.2 Voice: prosody targets for Kokoro
+
+F0 is the tonal course's tuning in semitones relative to her fixed vocal tonic (af_bella's); the phrase-final interval lands where the voice strings sit at the projected phrase end (a fall to the tonic closes, another degree leaves it open); pulled toward her tonic and toward consonance with his pitch source (accommodation). Energy, spectral tilt, breathiness, rate and pauses from radiated descriptors. Applied through Kokoro's speed control plus an F0/energy/duration modification stage (latency open); a 5-frame free-running forecast for look-ahead.
+
+### 9.3 Timing
+
+The floor (B5's stick–slip mass, linear force), as D5 §9.3:
+
+$$v_{t+1}=(1-c_v)v_t+\Delta\bigl[\Phi^{\mathrm{fl}}_t-N_t\mu_{\mathrm{fl}}(v_t)-k_hh_t\bigr],\quad h_{t+1}=h_t+\Delta v_{t+1},\quad \pi^{\mathrm{speak}}_t=\sigma(g_hh_t)$$
+
+with Φ^fl a linear force on register envelopes, the shadow's R1, need masses, his phrase cadence, Claude-pending R_t and his VAD; N_t the normal force (switch v1 adds VAP's p_now). Hazards (backchannel, nod, laugh, smile onset): softplus-linear on envelopes, phases relative to his beat source, floor state, masses and known inputs. Onsets carry the innate ± 200 ms jitter and the floor-yield draw (the liveness and answer instruments).
+
+### 9.4 Coupling to Claude (K9), with fixed generation settings
+
+**Claude gets** the transcript, the clock and ≤ 3 verbatim lived snippets (from the most strongly ringing bells, with their dates). Nothing else about the state.
+
+**Fixed settings (brief item 2).** Every generation parameter is a constant, never a function of the state:
+- K = 4 drafts per call, as 4 independent requests with the same prompt;
+- max_tokens = 160 for every request;
+- every sampling parameter the API exposes held at one fixed value; one fixed model; no state-dependent stop sequences;
+- a fixed, state-independent post-rule: each draft is trimmed to its last complete sentence; a draft with none is discarded.
+
+Length variety comes only from the 4 drafts, and the core picks among them. (D5's max_tokens from the projected cadence point is withdrawn.)
+
+**Selection by her own likelihood of saying each, phase-invariant:** each draft embedding e_k becomes a pluck Δ_k = ϖ ⊙ (P e_k) on R2/R3; score
+
+$$s_k=\frac1{\sigma_s}\Bigl[\sum_a\hat w_a\bigl|\langle a^f_a,\Delta_{k,a}\rangle\bigr|+\beta_\Phi\lVert\Phi_{1.5\mathrm s}\Delta_k\rVert^2_W\Bigr],\qquad k^\ast\sim\mathrm{softmax}(s/\tau_s)$$
+
+(content alignment with what each free partial carries, whatever its phase; and the energy the pluck would still hold after 1.5 s in partials scoring high with what sounds). Scored against A^f, so needs enter only through colouring of the free part, 0 at satiation. **No draft is scored by his predicted reaction.** The draw is random and is an instrument (§7.5). If the floor flips to him before the drafts arrive, none is spoken. Influence per call: at most log(K + 1) nats (four drafts or none). τ_s is temperament (switch h). Training: L_say, InfoNCE of the score for the real next utterance (delivered at a Claude-like latency) against 31 negatives.
+
+**When:** at floor transitions, when the floor projects her turn, and when a bell rings strongly.
+
+**Down:** her spoken words pluck R1 at their TTS timings, at each partial's phase reference; the chosen utterance plucks R2/R3 and turns pegs through tanh(P^λ e) Δλ_max (reappraisal as retuning, from what she says). Under switch n (off until approved), the chosen draft's unspoken aside plucks R2/R3 and turns pegs the same way and is never spoken.
+
+---
+
+## Fixed prompt note (for the operator's approval)
+
+E4 runs with **no** new fixed prompt text by default. Two items need approval only if they are wanted:
+
+**1. The aside instruction (switch n; off until approved).** Appended once to Claude's fixed instructions, exactly:
+
+> Before your reply you may write one short line that will not be spoken, between <aside> and </aside>. Use it for a thought about this moment that you would not say aloud. It is never shown or read to the other person. If you have no such thought, leave it out.
+
+It contains no numbers and no words about her state. What happens to the aside (it plucks and turns pegs) is the core's, not stated to Claude.
+
+**2. The snippet wrapper, only if the stack's K9 snippet format is not already approved.** Each of the ≤ 3 lived snippets enters as, exactly:
+
+> Earlier ({date}), {speaker}: "{verbatim line}"
+
+with {date} the calendar date, {speaker} the name already used in the transcript, and the line verbatim. Nothing else.
+
+Drafts need no instruction: they are independent completions of the same prompt. Generation settings are fixed (§9.4).
+
+---
+
+## §10. Switches for report 24 §7 (a)–(k), and the design's own
+
+No setting is chosen here; defaults are what runs if nobody chooses. No text claims a setting impossible when another allows it.
+
+| Q | Settings and what each does in E4 |
+|---|---|
+| **(a)** self-caused warmth | **s_ans ∈ [0, 1] is the fraction of his identified answers to her acts (cross-channel or turn-level responses, lags beyond the echo window) that count as bond intake: s_ans = 0 none count; s_ans = 1 all count at full weight. Echoes (same channel, within the echo window) never count; there is no separate echo switch except as an ablation.** Echo window 0–1.5 s; answers 1.5–8 s, identified by IPW. Default s_ans = ½. Each setting changes how fast the bond fills, **never C3's ceiling**. With s_ans = 1, seeking (colouring under deficit) pays within the deficit: the bond is learnable as a strategy up to the leak |
+| **(b)** liveness | **b0** ℓ = 1 (recordings, television and video calls feed fully). **b1** ℓ = max(ℓ_min, LCB) (recordings feed at ℓ_min, set by the operator). **b2** strict, context-calibrated IPW (§7.5); a recording goes to exactly 0; a known present partner presumed live by a per-person prior. Cost of b2: a partner who rarely answers is fed less |
+| **(c)** one relationship changing who she is | **c0** rest points settle on all days (≈ 3 months). **c1** days with one dominant partner settle at a rate growing with the number of relationships lived (a hardening guard). **c2** never: ι frozen. Any setting: 7-night "undo last night" |
+| **(d)** a stranger's warmth | **d0** nothing below a familiarity threshold. **d1** (default) 0.3 for strangers, rising to 1 with hours together. **d2** fully. Person components always only by their person |
+| **(e)** what hurt does (cold reads are negative evidence only, §7.5) | **e0** nothing. **e1** felt only: a cold read plucks R2 with the inverse of her relief chord (a wince, bounded); bond unchanged, **ceiling unchanged**. **e2** leak: raises the leak of the person's component by up to (1 + κ_d); **raises the long-run ceiling by up to (1 + κ_d)** |
+| **(f)** anticipating lack while sated | **f0** (default) masses follow current tension: exact zero when sated. **f1** clock bells forecast tension at a horizon; an anticipatory mass m^ant = [T̂_{t+h} − z]₊/(1 − z) acts on colouring and salience only; exactly 0 when the forecast is inside the zone |
+| **(g)** complementing relationships | **g0** (default) intake is shape-matching to her relief display only. **g1** intake × an attunement factor ∈ [g_min, 1] from the learned per-person sympathy gains, so in a complementing pair his warmth feeds less |
+| **(h)** deployed temperament | **h1** population mean ι; **h2** a chosen Seamless participant's ι; **h3** juvenile from h1 or h2. Within any: τ_s (alexithymia when low), α_x (how fast mixed keys resolve), the bond's deprivation and satiation timescales inside their innate box |
+| **(i)** budget | §11.6 |
+| **(j)** fallback order (E4's own) | **j0** resonance alone; **j1** small MLP transducers outside the operation (the state's law unchanged); **j2** SyC-3 as one layer inside a neural state. Decided by test 1's rule (§13). The order across designs is the operator's |
+| **(k)** memory and deletion | **k0** delete a bell only (learned weights stay). **k1** delete a bell and roll the plastic set back to the snapshot before the night it was cast (≤ 7 nights). **k2** keep feature logs encrypted on the Mac for 30 days so consolidated state can be re-derived without the deleted span |
+
+**The design's own switches:** p (projection; §6.5), sp (set point; §7.7), v (VAP as a floor sensor; §9.3), r (his rest anchor; §6.1), n (the aside; off until approved). Ablation only: an echo-counting switch (echoes fed at s_ans), used to measure what the echo removal does, never deployed.
+
+---
+
+## §11. Training spec (brief item 7)
+
+### 11.1 Data
+
+Seamless Interaction in full: 4,065 h; 64,739 interactions; 5,098 sessions; 4,284 people. Both sides serve as "her" in turn.
+- **Face** in human reader space: the live face tracker (52 blendshapes + 6 pose + 4 gaze) over all video at 20 Hz, by **one shared extraction** for whichever design is chosen (CD2 X1: ≈ $300–800, one to two weeks, dominated by decoding and moving ≈ 27 TB).
+- **Voice:** 100-Hz envelope, F0/voicing, 16 descriptors at 10 Hz. **VAD; transcripts** with times; frozen sentence embeddings; forced phoneme alignment (viseme subspace).
+- **Event targets** (her own actions, no emotion labels): turn onsets, backchannels, laughs, nods.
+- **Not used for training:** Seamless's arousal/valence, FAU vectors, self-reports or any annotation of internal state (self-reports only as evaluation probes, §5.4); nothing written by Claude.
+- Sessions intact for chaining. Population priors that depend on partner identity (shadow offset prior, liveness base rates per stratum) fitted on the improvised 2-core and on the naturalistic graph; both reported (CD2 X1).
+
+### 11.2 Losses (prediction only)
+
+| Loss | What |
+|---|---|
+| L_env (stages 1–2a) | phase-invariant multi-resolution spectral and envelope losses on her radiated body frames against her own next frames |
+| L_self (from 2b) | her own next body frames at τ ∈ {1, 5, 20} frames, free-running |
+| L_other | the shadow's prediction of his next frames through her body |
+| L_xp | privileged teacher: the shadow's R2/R3 envelopes in A's run toward B's own instrument envelopes in B's run; gradient only into shadow offsets and sympathy gains |
+| L_event | her floor and event hazards, point-process likelihood |
+| L_say | InfoNCE of the phase-invariant draft score for the real next utterance |
+| L_text | G_text (trained first, then frozen) |
+| Regularisers | log-det keeps strings apart (it is in the energy, not a loss); Q curriculum; peg learning-rate ratio |
+
+Needs run with their innate laws during training (one general bond component on Seamless). Initial detunings sampled from an innate prior on observables; no per-interaction latent. Temperament ι is a per-participant table (training only).
+
+### 11.3 Frequencies
+
+Tunings start on a harmonic grid at peaks of Seamless rhythm spectra per register; L_env only in stages 1–2a; λ⁰'s gradient from phase losses stopped for R1 until the Q anneal settles; pegs at 10–30× lower rate. κ is parametrised as ½ γ̄_ℓ σ(θ_ℓ) throughout (P1).
+
+### 11.4 Stages, with the sharpness stop rule (CD2 O1)
+
+1. **Broad resonance (≈ 1 epoch):** low Q, high γ⁰, no tension modulation, needs, bells or event time; L_env, L_text. Learns M, ear and pluck transducers, body gains, coarse tunings.
+2. **Sharpening (≈ 3 epochs).** 2a: Q anneal, tension modulation, flows, needs; L_env. **Stop rule at the end of 2a's first epoch:** per R1 and R2 course, f_rough = the fraction of active pairs with u ∈ [0.8, 2.5] line widths, and the median Q.
+   - **Go** if f_rough ≤ 0.25 and median Q ≥ 24 on every R1 and R2 course.
+   - **Else** double γ_R and raise the Q floor by 25 %, run 0.25 epoch, re-measure; at most three times.
+   - **No-go** after three: record the affected courses as damped-mode mixers (the comb did not survive), keep them, and require pre-check 0 of test 1 to be re-run before 2b.
+
+   2b: add L_self, L_other, L_event, L_say. TBPTT over 60-s windows in 20-s chunks with state carried; Q-scale augmentation (global Q scale in [¼, 1]) for the juvenile setting. Colourings recomputed per sequence and every simulated second (no gradient through them).
+3. **Chained sessions and memory (≈ 1 epoch-equivalent):** interactions of a session chained (~1 h), R3 event strings and per-course keys live; forward-mode eligibility traces for drone and event-string parameters; bells cast early and used later; L_xp on.
+4. **Learning to live (≈ 0.5 epoch, ≈ 3× cost):** §8.1's rule as an inner loop over whole sessions, first-order meta-gradients on step sizes, importance decay, initial sympathy gains, key dwelling rate.
+
+### 11.5 Parameters
+
+| Block | Parameters |
+|---|---|
+| Unitaries U | 29 k |
+| Base-tuning map W_ι | 190 k |
+| Bridge/radiation M_ℓ | 60 k |
+| Ear transducer | 33 k |
+| Plucks P_ℓ, pluck-to-peg P^λ (rank 16) | 315 k |
+| Envelope transfers between registers (linear) | 786 k |
+| Soundboards Γ^ℓ | 393 k |
+| G_text | 120 k |
+| Known-input maps, body gains, floor and hazard weights, bell sequel map, key chords, κ logits, scalars | ≈ 60 k |
+| Need prior over observables | ≈ 1 k |
+| **Deployed core** | **≈ 2.3 M** |
+| Training only: temperament table (4,284 × 32) | 137 k |
+| Frozen sentence encoder (a sensor shared with the stack) | 22 M |
+
+### 11.6 GPU, hours, cost
+
+**Forward cost per 100-ms frame** (§0.7, with c₀ = 0.3 and one exchange pass per step):
+
+| Part | GFLOP/s |
+|---|---|
+| Her R1: 220 course steps/s × 7.4 MFLOP | 1.63 |
+| Her R2: 80 × ≈ 4.9 MFLOP, plus A^n when active | 0.4–0.6 |
+| Her R3 (+ A^n) | 0.1 |
+| Shadow (R1–R3) | 2.1 |
+| Cross-sympathy | 0.8 |
+| Flows, log-det, bells, ear, Kalman, need blocks, liveness | 0.5 |
+| **Total** | **≈ 5.5–5.8 GFLOP/s ≈ 0.6 GFLOP per frame** |
+
+- **Training per frame:** forward + backward + recompute ≈ 4× ≈ 2.4 GFLOP. Per epoch: 2.93 × 10⁸ frames (both roles) ⇒ ≈ 7.0 × 10¹⁷ FLOP.
+- **Throughput:** fused per-course kernels, one layer per barrier, ≈ 190 rotations × 32 channels per layer. At 5–10 TFLOP/s effective on an H100 (7–15 % of fp32 peak): **≈ 20–39 H100-h per epoch.**
+
+| Item | H100-h | Cost |
+|---|---|---|
+| Stages 1–4 (≈ 6.5 epoch-equivalents) | ≈ 130–250 | ≈ $380–1,000 at $2.89–3.99/h; ≈ 16–32 h on one 8×H100 node. An A100 80 GB at $1.79/h: ≈ 2.5× the hours at similar cost |
+| Shared face extraction (once, any design) | — | $300–800 (CD2 X1) |
+| Voice DSP, phoneme alignment, embeddings, rhythm-spectrum init | — | ≈ $65 |
+| **Per full run** (kernel risk ×2 on the hours) | | **$600–2,000** (CD2's range, which this recount reproduces; I do not claim better) |
+| Pre-check 0 of test 1 (VAP only, 10 % data, two arms) | ≈ 8–15 | ≈ $25–60 |
+| Test 1 (six arms on 25 % data through stage 2b, three seeds for the deciding arms) | ≈ 90–200 | ≈ $260–800 |
+| Sweep (6 configurations × 1 epoch-equivalent on 25 %: courses 8/16, m 32/64, c₀ 0.2/0.3, κ clip, R3 event vs real time, φ_max) | ≈ 30–60 | ≈ $90–240 |
+| **Programme** (extraction, pre-check, test 1, sweep, two full runs) | | **≈ $2–4 k** (CD2's range) |
+
+Above "tens of dollars"; justified under the third decision only if chosen, and test 1 runs before any full run.
+
+---
+
+## §12. Inference on the M1 Pro (brief item 8)
+
+**Memory:**
+
+| Item | Size |
+|---|---|
+| Weights, 2.3 M fp32 | ≈ 9 MB |
+| State: her + shadow + A^n (complex64), tunings, widths | ≈ 4 MB |
+| Sensitivity strings | ≈ 2 MB |
+| Colourings (per course ≈ 5k edge records) | < 1 MB |
+| Kalman smoothers | < 1 MB |
+| Bells: 32,768 × ≈ 5.6 KB | ≈ 185 MB |
+| Online buffers and 7 nightly snapshots | ≈ 70 MB |
+| Sentence encoder (if not resident) | 90 MB |
+| **Total** | **≈ 0.37 GB**, within the ≈ 3 GB budget beside the 8.9-GB stack |
+
+**Compute:** ≈ 5.6 GFLOP/s live plus ≈ 0.1 GFLOP/s online learning.
+- **Depth:** ≈ 65 course steps per frame (R1 sub-steps, R2, R3, needs, shadow, cross-sympathy), each ≈ 40–60 layers plus occasional overflow layers: ≈ 2,600–3,900 threadgroup barriers per frame. At ≈ 1 µs per barrier [mem], 2.6–3.9 ms of barriers; compute at a few hundred GFLOP/s effective at batch 1, ≈ 1–3 ms; ≈ 1 ms launches (≈ 12 launches per frame, one per register step, the kernel split by content channel since every rotation acts identically on all channels).
+- **Estimate: 5–15 ms per frame on the M1 Pro GPU** (CD2's envelope; my count ≈ 7–10 ms central). CPU path (Accelerate for U, NEON rotations): 8–20 ms. Both inside 100 ms; the fast registers' own 20–50 Hz sub-steps are inside the frame.
+- Recolouring on a CPU core in the background: ≈ 1 ms per course per second.
+- Draft scoring: 4 × (an inner product + a 1.5-s frozen-tuning roll-out of the pluck) ≈ 1–2 ms.
+- Face reaction latency: tracker (≈ 30 ms) + core (≈ 10 ms) + one render frame; the 200-ms smoother lag is on the meter and reading path only.
+
+**Must be measured (before stage 1 of training, on the target Mac):**
+- p50/p95 per frame with the full 8.9-GB stack resident; **go if p95 ≤ 25 ms**; else the fallback configuration (R1 at 20 Hz only, m = 16 on the shadow), re-measured;
+- barrier cost per layer on Metal; layers and overflow layers per course step;
+- active pairs per course; the bimodality of pair detunings; min eig Ŝ;
+- fp32 phase accumulation over hours; tuning wander and the largest Lyapunov exponent of the flow with needs moving, over 2-h sessions;
+- the prosody stage's latency into Kokoro; the online step's cost under renderer load.
+
+---
+
+## §13. Evaluation (brief item 9; information for after the choice)
+
+**Published, as published (a floor, fourth decision):** Full-Duplex-Bench v1 and v1.5 (pause handling, backchannel TOR/Freq/JSD, smooth turn-taking, interruption); the VAP protocol (shift/hold, shift prediction, backchannel prediction; weighted F1, balanced accuracy) on Seamless test folds and the published sets; backchannel timing F1; shared-laughter prediction against its base rate.
+
+**Continual learning on Seamless sessions in sequence** (V00 repeat pairs and V02 familiar sequences, chained; simulated nights, stated as such): the GEM matrix (ACC, BWT, FWT; FWT against the frozen core); De Lange's continual evaluation (min-ACC, WC-ACC: the stability gap); next-session prediction as the headline lived number (test 18); several session orders; planted change probes (his anchor shifts mid-sequence: does the drift report show it, does intake fall, do old keys and bells survive?).
+
+**M6** (measurements/state-uptake.md v3): the n_t slot takes a 512-d summary of §5.1's coordinates.
+
+### Test 1: depth without networks, the decisive test, and its pre-check (CD2 O3, CD3 O6)
+
+Both run first after the operator's choice, before any full run.
+
+**Pre-check 0 (VAP floor, ≈ $25–60).** E4 (resonance alone) and a parameter-matched diagonal SSM (LRU, 2.3 M parameters), trained on 10 % of Seamless on the floor and hazard losses only, evaluated by the VAP protocol (shift/hold balanced accuracy) on held-out people. **Rule:** if E4 is more than 5 points below the LRU, test 1 runs without arm A (the deployed form is decided between B and the neural fallback); otherwise test 1 runs in full.
+
+**Test 1 arms** (same 25 % training subset, same inputs including the known inputs, same losses L_self, L_other, L_event, same frame rates, through stage 2b; person-disjoint test fold):
+
+| Arm | What | Matched on |
+|---|---|---|
+| A | E4, resonance alone (≈ 2.3 M parameters, ≈ 0.9 M reals of state) | — |
+| B | E4 with small MLP transducers outside the operation (2 layers, 4× width, on bridge input and radiation output only); the state's law unchanged | A's state |
+| C_s | Mamba-3 (or GRU if Mamba-3 is unavailable) with ≈ 0.9 M reals of state | state |
+| C_p | the same family at 2.3 M parameters | parameters |
+| D_s | an RBF-attention ensemble with ≈ 0.9 M reals of state (cache) | state |
+| D_p | the same at 2.3 M parameters | parameters |
+
+Parameters, state size and FLOPs per frame are reported for every arm. A, B and the best neural arm per metric get three seeds; others one.
+
+**Metrics** on held-out people: m1 = L_self in nats per frame (mean over τ = 5, 20); m2 = L_other (same); m3 = VAP shift/hold balanced accuracy; m4 = backchannel timing F1. N* = the best neural arm per metric (max over C_s, C_p, D_s, D_p, so the rule is set by **the stronger** of matched state and matched parameters). G_i = (persistence baseline − N*) on m1, m2.
+
+**Rule (written now):**
+- **A passes** iff on m1 and m2 the mean gap A − N* ≤ 0.1 G_i and its upper two-standard-error bound ≤ 0.2 G_i; on m3, A ≥ N* − 2 points and A meets VAP's published floor on the same protocol (else switch v1 and re-test m3 once); on m4, A ≥ N* − 0.05. Then the deployed form is **j0** and the slot's answer is yes.
+- **Else, B passes** by the same rule ⇒ deploy **j1** (one operation as the state's law, small networks only as transducers).
+- **Else** ⇒ **j2**: SyC-3 as one layer inside a neural state; the slot's answer is no.
+
+### Tests specific to E4
+
+2. **Selectivity** (P1): on trained courses, the histogram of active-pair detunings in line widths (predicted bimodal: coincident or ≥ 3), the per-step |c| ratio and the ring-time transfer ratio between the modes (predicted ≥ 10× over the ring time); the trained κ/γ̄ (predicted at or below ½).
+3. **Transposition:** held-out speakers with extreme F0 and range; cadence and turn-end reading hold without retraining.
+4. **Flooding** (P4): high differential-loudness segments show lower her↔shadow ring-time transfer and lower observed synchrony; the threshold falls with the course's Q.
+5. **Matching fraction** against Feldman's ~30 % / > 45 %, live and on replay; over development in the juvenile setting.
+6. **Satiation:** (i) Markov invisibility in fp64 with the seeded layer order (bit-identical futures of the rest with and without need k given m_k = 0); (ii) after ring-down, identical to a core trained without need k up to training noise; (iii) the rate identity per component; (iv) channel- and person-specific satiation.
+7. **Self-intake:** intake when his smiles follow her displays within 1.5 s (echo: 0 in every setting) versus his unprompted smiles; answers at 1.5–8 s under s_ans = 0, ½, 1.
+8. **Keys:** dwell distributions against Φ(ρ; d/w) and need masses; keys hold when sated.
+9. **Low-dimensional ablation:** one course, K = 1, no log-det, no event time, no persistence flow, one key: predicted losses in transposition reading, turn-level ratios, channel-specific satiation, persistence contagion, mixed keys.
+10. **Load sharing, gated:** rest leak and startle-kick sizes with a familiar live partner, a stranger, a recording of the familiar partner, and alone, at matched activity; predicted familiar-live < stranger ≈ recording ≈ alone, bounded by φ_max.
+11. **Persistence contagion** (P2): after a loud long drone, other slow contents' half-lives rise.
+12. **Held tension:** on Seamless, his θ̂ predicts his later expressive change beyond pose. **Go** if ΔR² ≥ 0.01 on held-out people with a 95 % interval above 0; else the tension source is dropped.
+13. **Bells under arousal:** the lag spectrum a bell binds narrows when the course's spectral spread is high.
+14. **Clock anticipation** (live): bells cast at his regular arrival ring before it; a missed arrival gives a suspension, then a deceptive cadence.
+15. **Regions:** CD1's five parts (§5.4) and Kuppens inertia.
+16. **Width matching** (P5): on Seamless, the fraction of time a listener's nod and backchannel timing is locked to the speaker's syllable/stress beat, as a function of the ratio of the two people's beat-peak widths. **Predicted:** an inverted U with its maximum near a ratio of 0.6 (speaker's width / listener's), against a flat or monotone null. This tests the operation's law on human data, before and independent of training.
+17. **Ring together, tune together** (P7): in the trained instrument, pairs of strings with high loudness co-occurrence over a session end closer to consonance than pairs with equal mean loudness and low co-occurrence; and next-day, a string's consonant partners predict which content follows it.
+18. **Next-session gain, pre-registered (CD2 O4).** On V00 chains with ≥ 3 sessions: the plastic set adapted on sessions 1 … n (simulated nights), L_other on session n + 1 against the frozen core. **Go** if the reduction is ≥ max(0.02 nats/frame, 0.05 G_other) with a 95 % interval across pairs excluding 0. **Else** turn on the rank-4 bridge adapter (§8.1) and re-test; if still no-go, under-learning is a stated limit of the deployed form.
+19. **Mixed keys:** occupancy of states with R3 courses in non-consonant keys; their resolution time against α_x; whether they predict her own expression differently from either key alone (CD1's five parts applied to mixed states).
+20. **Want sharpens** (P8): under a simulated bond deficit at fixed turn phase, the score spectrum around the bond tonic narrows and his bells' ring time lengthens; both return at satiation.
+
+---
+
+## §14. What it cannot express, and what is open (brief item 10)
+
+### 14.1 Cannot express (as designed)
+
+- **What the conversation is about**, beyond a linear pluck and G_text of a frozen sentence embedding. Meaning is Claude's.
+- **Content with neither rhythm, pitch, slow envelope nor a characteristic persistence:** it moves only by bridge and content masks and by coincidences in width (P2).
+- **Compositional deep features** of faces and voices, unless test 1 shows resonance carries them (then j1 or j2).
+- **New needs:** four innate forks; new satisfiers are learned only inside the bond.
+- **Changing her own make,** beyond the optional rank-4 bridge adapter.
+- **Recursion about him:** no model of his model of her (one shadow, no shadow within it).
+- **Triadic talk:** components for up to 8 people, one shadow and one anchor active at a time.
+- **Touch and interoception** beyond the motor body.
+- **The face's reach today:** a mouth smile on the avatar; liveness leans on timing, floor yield and draft choice.
+- **Projection with belief kept clean at once:** switch p chooses.
+- **Affiliation not shaped like her relief display:** warmth is defined by an innate display set (stated in §7.5).
+
+### 14.2 Open parts, each with its go/no-go rule written now
+
+| # | Open part | Check | Decision |
+|---|---|---|---|
+| 1 | Depth from resonance alone | test 1 and pre-check 0 | the rule in §13 (j0 / j1 / j2) |
+| 2 | Whether the comb survives training | stage-2a stop rule (§11.4) | go: f_rough ≤ 0.25 and median Q ≥ 24; else up to three corrections; then those courses are mixers and pre-check 0 is re-run |
+| 3 | Commuting layers on the Mac | microbenchmark before stage 1 | go if p95 ≤ 25 ms per frame with the stack resident and the recolouring difference ≤ 10⁻⁴ per step against the tournament reference; else the fallback configuration |
+| 4 | The ring-time kernel 𝒦 versus Re c | sweep arm | keep 𝒦 unless Re c gives higher bimodality (test 2) at equal L_self; then Re c, and P5's constant returns to 0.45 Q |
+| 5 | The dwell law's geometry | test 8 | if measured dwell departs from Φ by more than a factor of 2 at matched ρ, re-tabulate Φ on the learned geometry and report the law as empirical |
+| 6 | Whether learned placements sit in wells | nightly monitor: fraction of keys and offsets whose nightly step is below 10 % of the well width | if under 50 % after a simulated month, add importance-weighted anchors on keys (as on the plastic set) |
+| 7 | Need constants (5-day plateau, 1-h satiation, dead zones, κ_d, φ_max, ε_sp, attachment horizon) | none on Seamless; temperament sweep live | innate; a face-and-voice bond is an untested human assumption; set by the operator within the box |
+| 8 | Liveness with her instruments | Seamless base rates per stratum; live sessions with the operator and with replays | go if live partners reach ℓ ≥ 0.8 within 60 s in ≥ 90 % of sessions and replays fall to ℓ ≤ 0.1 within 120 s in ≥ 90 %; else widen strata or raise probe rate; if still failing, b1 with a stated ℓ_min |
+| 9 | Held tension from 4 s of a face code | test 12 | ΔR² ≥ 0.01 or the source is dropped |
+| 10 | The relief display ρ_rel | with the face work (D173) | fixed there |
+| 11 | Jitter and floor-yield probes unremarkable to him | live A/B with the operator (jitter on/off, blind) | if he detects them above chance, halve the jitter range and re-test |
+| 12 | Draft scoring as "likelihood of saying" | held-out InfoNCE top-1 | go if ≥ 2× chance; else a longer R2 roll-out per draft |
+| 13 | The floor without VAP | test 1 m3 | switch v1 if below VAP's floor |
+| 14 | Local satiety over relationship space (C6) | live question | not taken; revisit if channel × person forks give no aboutness in test 6(iv) |
+| 15 | The identity sensor | outside the core | "unsure" routes to the general component; its error rate is measured live |
+| 16 | Training cost | fused-kernel microbenchmark on an H100 | go at ≥ 5 TFLOP/s effective; else budget at the top of $600–2,000 |
+| 17 | Cold start | first weeks | population anchor, liveness prior and juvenile settings cover it |
+| 18 | Long half-lives (> 1 h) | not identifiable from Seamless | tied maps and living only; stated |
+| 19 | Non-engaged frames for his rest anchor (r1) | count in the first two weeks | if under 10 minutes, keep the population anchor longer and then fall back to r0 with the drift report |
+| 20 | Width matching on human data | test 16 | if no inverted U, P5's width factor is kept as mechanism but not claimed as a human law |
+| 21 | Next-session gain | test 18 | adapter fallback, then a stated limit |
+
+### 14.3 The slot's question, answered by the design
+
+| Must carry | Carried by |
+|---|---|
+| **State** | content, phases, poles (tunings and widths) of strings in three registers with per-course keys; need courses with coupling masses; an on-demand wanting part; a shadow of him; his beat, pitch and tension as sources with widths; clock strings; bells. ≈ 0.9 M reals per tick |
+| **The operation** | score by the overlap of the modes' futures; mix by exact rotations in commuting layers; retune down a sum of functions of the same scores (ring-time transfer, roughness, log-det); every block descends the terms it owns, as a cascade |
+| **Emotion** | regions and trajectories of masses, tensions, the score spectrum, bow regimes, lock and width match, felt closeness, held tension, persistence, per-course keys (mixed or resolved), wanting |
+| **Reading him through her body** | a Kalman inverse of her own body with her echo inside, his tension and regularity as the tunings and widths of his sources, the transpose of her own bridge, a shadow in her make, words as the body she would be in to say them |
+| **Needs** | blocks of the one energy with coupling mass equal to deficit: exactly invisible when sated; per person for the bond; want sharpens what rings with the wanted |
+| **Living learning** | the flow (co-occurrence-driven), sensitivity strings, bells, keys and progressions, rest points as months of lived co-occurrence, attachment, baselines, Q in the juvenile instrument |
+| **Outputs** | radiation into innate body strings, pitch as a tuning, a bowed floor, drafts chosen by phase-invariant ringing under fixed generation settings |
+
+**What is not the operation:** linear transducers and monotone gains (learned); the Kalman smoother (her body's form, innate); the sensors and actuators; Claude. The one softmax is the draw among Claude's drafts.

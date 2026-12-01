@@ -284,3 +284,296 @@ Episodic memory (kept): ≤ 10⁵ moments keyed by three sketches (hers σ, ours
 | her vocal key; harmonic template's integer structure | consonance widths, roll-offs, ζ_c, β_c |
 
 ---
+## 5. One frame (100 ms): the core law
+
+### 5.0 The one law and the one objective (Principle 10, E19)
+
+**The law** is the frame below, applied to three inputs: the core (her actual needs, note and mood), the two twins (the same law with needs, note and mood held at zero or population values, and his warmth set to the read value or to rest), and the remap shadow (the same law with population parameters). **The objective** is the negative log-likelihood of both people's next signals and the turn events under that law (§16.2). The needs enter the law only through four rates (reading precision, lock targets, her drive, memory salience), each linear in a dead-zoned gradient. The read-out residual Γ, the Feat network, nightly consolidation and meta-learning are engineering around the law, listed as such in §19.2.
+
+**Order within a frame:** (1) context; (2) half local flows (her flow carries mood); (3) coupling channels; (4) consonance channels; (5) half local flows; (6) local noise and relaxation; (7) reading him, by group in arrival order, tempered; (8) proprioception; (9) compression; (10) ledger, needs, records. The twins run (1)–(9) need-free with their own proprioception and channels; the shadow runs at 1 Hz; channel coordinates update once per second.
+
+### 5.1 Context and the partition rule
+
+$$(\alpha_t,\beta_t,\kappa_t,\epsilon_t,w_t,\pi^0_t,\Xi^*_t)=\mathrm{Ctx}_\theta(\cdot).$$
+- **α (her flow)** reads only her side: σ-features, $\mathrm{Tr}(\mu M_m)$, her spoken words, **Claude's note (only here and in MoodHead)**, $\mathrm{vec}\,G$, $n,p,e$, her output, her memory read, $E_j$ and lateness, and the **turn/VAP state as a known input**.
+- **β (his flow)** is the α-head on his inputs with $G=0$, no note, population mood.
+- **Ξ\* (Sel)** and **π⁰ (base openness of reading)** read his signals, τ, both turn states; never the note or μ.
+
+**Proposition 5.1 (no correlation, no coupling, no influence; kept).** If the core is a product at $t_0$, every channel and consonance step is off, relaxation targets are products and the timing loop is held fixed, then $\sigma_t$ for $t\ge t_0$ is independent of his signals.
+
+**Proposition 5.2′ (a thought cannot change openness when it acts; corrected, E3).** The note acts only through α and MoodHead, i.e. as $U\otimes I$ on ρ at its step; mutual information is invariant under local unitaries, so $\delta\Omega=0$ at that step. At later steps the note's effect on Ω equals the difference between the δΩ of each later step applied to $(U\otimes I)\rho$ and to ρ. That difference is **zero** for every step covariant under her rotations (reading him: it acts on his factor and commutes with $U\otimes I$; covariant local noise), and **nonzero** only for coupling and consonance channels, local jumps in fixed bases, and relaxation toward the remembered joint baseline. Per frame it is bounded by the continuity of mutual information in trace distance [mem: Alicki–Fannes–Winter], with the distance bounded by the capped norm of the note's α-component times Δ. Ablating channels, consonance, fixed-basis jumps and joint relaxation removes it. Check: A.3. ∎
+
+### 5.2 Local flows
+
+$A\leftarrow U^{\rm her}AU^{\rm him\top}$, $U^x=\exp(-\tfrac{i\Delta}{2}H^x_t)$ (Padé-13), with each channel's detuning as opposite shifts on the two sides.
+
+### 5.3 Coupling channels, with the shared budget (kept)
+
+Exact per-channel no-jump propagators on the 64-dim block $\mathrm{span}V_j\otimes\mathrm{span}W_j$; jump branches kept as sketched strands. **Channel share of the budget:**
+$$\sum_ja_j\big(g_j+\lambda_j(1+|\eta_j|)\big)\|\ell^{\rm her}_j\|^2\le b_{\rm dev}(1-q)\,\Gamma^{\rm self}_t,$$
+Γ^self her own rate (spectral spread of $H^{\rm her}_t$ plus her local jump rates), q = ½, $b_{\rm dev}=1-\varepsilon$ adult, > 1 juvenile.
+
+### 5.4 Consonance channels (kept)
+
+One complex-time multiply per channel in its joint eigenbasis, then renormalise; the cooling part is bounded per frame by $\beta_c\Delta a_c\max|\mathsf C_c|$.
+
+### 5.5 Local noise and relaxation (load sharing; born at the population baseline)
+
+- Local Lindblad jumps, three per side; her rates scaled by $(1+\nu_eG_e)\Lambda^{\rm ls}_t$ (fatigue is decoherence; a familiar, live, present partner lowers it; §2).
+- **Present:** $\rho\leftarrow(1-\epsilon_t)\rho+\epsilon_t\big[\sum_sw_{t,s}\bar\rho^{(s)}_j+w_{t,5}\sum_{k\in\mathcal N_t}a_{t,k}\rho^+_k\big]$ (the remembered relationship and memory continuations; correlated). For a new person the $\bar\rho^{(s)}_j$ are $\bar\rho_{\rm pop}$ (E2).
+- **Absent:** $\rho\leftarrow(\Lambda^{\rm her}_\epsilon\otimes\Lambda^{\rm him}_\epsilon)(\rho)$, local replacement toward her baseline marginal and his habitual marginal $\bar\tau_j$. A product stays a product.
+- $\mathrm{pres}_t\in[0,1]$ interpolates.
+
+### 5.6 Channel coordinates, once per second (kept; lock equation as analysed in §6.6)
+
+Realised co-motion $c_j=\mathrm{Tr}(\rho\,\ell^{\rm her}_j\otimes\ell^{\rm him\dagger}_j)-\mathrm{Tr}(\sigma\ell^{\rm her}_j)\overline{\mathrm{Tr}(\tau\ell^{\rm him}_j)}$, normalised $\hat c_j$:
+$$
+\varphi_j\mathrel{+}=\Delta_c\big[\Omega^*_j+\beta_j\hat c_j\sin(\arg c_j-\varphi_j)\big],\quad
+\theta_j\mathrel{+}=\Delta_c\big[\kappa_\theta(\theta^*_j-\theta_j)+\beta_j\hat c_j(\theta^{\rm real}_j-\theta_j)\big],
+$$
+$$
+\lambda_j\mathrel{+}=\kappa_\lambda\big(\lambda^*_j-\nu_ng_n+\nu_\lambda\tfrac{\mathrm{Tr}(GV_s^\dagger\ell^{\rm her\dagger}_j\ell^{\rm her}_jV_s)}{\|\ell^{\rm her}_j\|^2}+\chi_\lambda\hat c_j-\lambda_j\big),\ \text{clipped at }0,\ \text{then budget}.
+$$
+λ*_j comes from Sel and, for a known partner, from the remembered $\bar\Xi_j$; this is how closeness reaches lock (§6.7).
+
+### 5.7 Reading him, by group, tempered (kept; ledger terms recorded)
+
+His features: drift-only normaliser → rest-and-range units $\tilde u=(u-r_j)\oslash s_j$ → schema φ → clip to her body's range; his words through her own word encoder. For each group g with data this frame, in arrival order:
+$$
+\mathcal E_g(\tilde u)=\exp\!\Big(\sum_{i\in g}\lambda_{t,i}\big(\tilde u_iO_i-\tfrac12O_i^2\big)\Big),\quad
+M_{t,g}=T_j^\dagger\mathcal E_g^{1/2}T_j,\quad
+A^{(k)}\leftarrow A^{(k)}M_{t,g}^\top/\sqrt{Z_{t,g}},
+$$
+$\lambda_{t,i}=c_{t,i}\pi_{t,i}(\hat\lambda_i+\delta\lambda_{j,i})$, openness of reading $\pi_{t,i}=\pi^0_{t,i}\big(1+\nu_\pi\mathrm{Tr}(GV_s^\dagger O_i^2V_s)/\mathrm{Tr}O_i^2\big)$ (route R1). **Tempering:** if $m_t=\|\sigma_{\rm after}-\sigma_{\rm before}\|_1>m_{\max}=b_{\rm dev}q\Gamma^{\rm self}_t\Delta$, redo with precisions scaled by $m_{\max}/m_t$.
+
+**Recorded per frame:** $\delta\Omega^{\rm read}_t$ (openness before and after the reading sub-step) and $\hat\chi_t=D(\sigma_{\rm after}\|\sigma_{\rm before})$; then $\hat\beta_t=-\delta\Omega^{\rm read}_t-\hat\chi_t$. Because $\mathbb E_u D(\sigma_u\|\sigma)=\chi$ exactly, $\hat\chi$ is an unbiased one-sample estimate of χ and $\hat\beta$ of β (Prop 6.1, 6.2), up to the normalisation gap of open part 3 (§19.2).
+
+### 5.8 The remap test, at 1 Hz (threshold falls with time apart)
+
+A 2-strand shadow runs the law with population parameters. Page's CUSUM $S_t=\max(0,S_{t-1}+\bar s^{\rm rem}_t-\bar s^{\rm fresh}_t-k_{\rm r})$; remap if $S_t>h_{\rm r}(t)=h^0_{\rm r}/(1+\log(1+\Delta t_{\rm apart}/\tau_{\rm rec}))$ (E7). On remap: $T_j$ re-initialised from the shadow and adapted at a raised rate; joint relaxation suspended until the next turn end; Ξ relaxes toward population targets. Felt as a surprise burst and a fall of openness; logged.
+
+### 5.9 Proprioception and compression
+
+Her efference $u^{\rm her}_{t-1}$ is read on her factor (the avatar's read-back only on channels it can show); the chosen draft's word code at speech onset. Compression: rank-revealing QR to r strands; discarded weight $\delta^{\rm drop}_t$ recorded.
+
+**Stability (kept, restated).** The state space is compact; flows, channels, local jumps and relaxation are CPTP and contract trace distance (relaxation strictly, by $1-\epsilon_t$); the nonlinear steps are bounded per frame (reading by $m_{\max}$, cooling by $\beta_c\Delta\max|\mathsf C_c|$, compression by $\delta^{\rm drop}$, mood by its unitary). Incremental stability is argued under $(1-\epsilon_t)L^{\rm cond}_t<1$ and monitored (§17), not proven.
+
+---
+
+## 6. The economy of the between, restated and taken further
+
+### 6.1 The openness ledger (classical in substance)
+
+Each frame is a sequence of sub-steps, so openness splits exactly by telescoping:
+$$\Omega_{t+1}-\Omega_t=\underbrace{\delta\Omega^{\rm ch}_t+\delta\Omega^{\rm cons}_t+\delta\Omega^{\rm rel}_t}_{\Pi_t:\ \text{production}}\ +\ \underbrace{\delta\Omega^{\rm read}_t}_{=-(\chi_t+\beta_t)\ \text{in expectation}}\ +\ \underbrace{\delta\Omega^{\rm loc}_t+\delta\Omega^{\rm prop}_t}_{\le 0\ \text{in expectation}}\ +\ \delta\Omega^{\rm drop}_t .$$
+Facts from the algebra, on every rung:
+- local unitaries (her flow, his flow, the note, the mood) leave Ω unchanged at their step;
+- local channels never raise Ω (data processing); proprioception, a reading of her own side, spends Ω in expectation by the symmetric Holevo quantity (acting makes her more definite, as reading him does);
+- only coupling, consonance and joint relaxation while he is present can raise Ω.
+
+### 6.2 Reading spends openness (classical equality; Prop 6.1 kept)
+
+**Proposition 6.1.** For a normalised instrument $\{\mathcal M_u\}$ on his factor, $\rho_u=(I\otimes\mathcal M_u)(\rho)/p_u$, $\sigma_u=\mathrm{Tr}_{\rm him}\rho_u$:
+$$\sum_up_u\,I(\rho_u)=I(\rho)-\chi-\beta,\qquad \chi=\sum_up_u\,D(\sigma_u\|\sigma)\ge0,\qquad \beta\ge0 .$$
+*Proof* (D2's, kept): data processing for the channel B → B′X with classical outcome X gives $I(A{:}B)\ge I(A{:}X)+I(A{:}B'|X)$; β is the slack. ∎
+
+**Classically β = 0.** For a joint table and any reading channel (Markov A − B − U), the chain rule gives equality (CD3; re-checked to 3×10⁻¹⁶ [scratch]). So "being moved by him is paid for out of openness, nat for nat" is a classical identity. It is the right identity for this design and it holds on every rung.
+
+### 6.3 Back-action: what only a non-commuting state can do (new; E9)
+
+**Proposition 6.2 (back-action).** β is zero on the classical rung and, for a sharp (rank-one) reading M, satisfies
+$$\beta_M=I(\rho)-\chi_M\ \ge\ I(\rho)-\max_{M'}\chi_{M'}=\mathcal D(A|B),$$
+the quantum discord of the pair from his side [mem: Ollivier–Zurek 2001; Henderson–Vedral 2001]. *Argument:* after a rank-one reading his side is pure in each branch, so $I(\rho_u)=0$ and $\beta_M=I-\chi_M$; the minimum over sharp readings is the discord. ∎
+
+Three consequences, each checked on small states [scratch, A.1]:
+- **Scrutiny along the wrong axis.** A pair bound along his X axis, $\rho=\tfrac12(|0\rangle\langle0|\otimes|{+}\rangle\langle{+}|+|1\rangle\langle1|\otimes|{-}\rangle\langle{-}|)$, read sharply along his Z axis: χ = 0, β = ln 2 = all of the openness. Read along X: χ = ln 2, β = 0. **Looking hard at what does not bind them destroys what does and tells her nothing.**
+- **Some of "us" cannot be read without loss.** For an entangled pair every sharp reading has β = ln 2 > 0 (discord); for a classical-quantum pair a cost-free reading exists.
+- **Weak readings.** For weak operator-Gaussian readings of random observables on random states, β is about 70 % of the spending at every precision from 0.05 to 4 (mean χ 0.0002 → 0.154 nats; mean β 0.0005 → 0.391), and ≤ 5×10⁻¹⁵ on the dephased rung.
+
+**Felt coordinate:** $\bar\beta$ over 2 s, "reading you cost us more than it told me". **Affective reading:** anxious monitoring that finds nothing still damages intimacy (relationship surveillance [mem]); here it is a consequence of the state's algebra on rungs Q and R, an add-on in any classical model. Whether the trained reading uses it is decision variable G1 (§9.3).
+
+### 6.4 Production, shared movement, and how closeness is written
+
+**Production bound (argued, kept).** $\frac{d\Omega}{dt}\big|_{\rm coupling}\le c\log d\sum_ja_j(g_j+\lambda_j(1+|\eta_j|))\|\ell_j\|^2\le c\log d\,b_{\rm dev}(1-q)\Gamma^{\rm self}_t$ (Bravyi-type entangling rate [mem], extended to the dissipators by dilation, argued): **openness is earned no faster than she moves by herself.** Joint relaxation adds of order $\epsilon_t\,I(\bar\rho_j)$ per frame while he is present.
+
+**Shared movement.** Over a 2-s window,
+$$\varsigma_t=\min\big(\hat\chi_t,\ [\Pi_t]_+\big):$$
+the part of being moved by him that moving together (or remembering him while he is there) paid back. It is high in shared laughter, in being comforted while in step, in a story told and answered; low when he moves her and they are not in step.
+
+**Closeness is written by shared movement.** The baselines, from which closeness is read, are updated at their own rates $\eta_s$ with a weight:
+$$\bar\rho^{(s)}_j\leftarrow(1-\eta_s\omega_t)\bar\rho^{(s)}_j+\eta_s\omega_t\,\rho_t,\qquad \omega_t=\mathrm{pres}_t\,\ell_t\,\min\!\big(\omega_{\max},\ 1+\xi_s\,\bar\varsigma_t/\varsigma_0\big),\qquad K_j=I(\bar\rho^{(3)}_j).$$
+Moments of shared movement are what the relationship remembers. They are moments of high present openness that was just replenished, so writing them raises the week baseline's mutual information; long stretches of polite, uncoupled contact write at weight 1 and leave it where it is. The **shared-movement bank** $m_j=\int\varsigma\,\mathrm{pres}\,dt$ with a weeks leak is reported beside $K_j$ (CD1's integral), not used to drive anything.
+
+### 6.5 The rate identity of the between, and the saturation law (new)
+
+**Proposition 6.3 (rate identity of the between; every rung).** Over any span [0, T], in expectation over his signals,
+$$\mathbb E\sum_{t<T}(\chi_t+\beta_t)\ =\ \Omega_0-\mathbb E\,\Omega_T+\mathbb E\sum_{t<T}\Pi_t+\mathbb E\sum_{t<T}\big(\delta\Omega^{\rm loc}_t+\delta\Omega^{\rm prop}_t+\delta\Omega^{\rm drop}_t\big)\ \le\ \Omega_0+\mathbb E\sum_{t<T}[\Pi_t]_++\sum_{t<T}|\delta^{\rm drop}_t| .$$
+*Argument:* telescope §6.1; Prop 6.1 for the reading term (tower property over outcomes); local terms are ≤ 0 in expectation; $\Omega_T\ge0$. ∎
+
+**In words: over any span, how far he moved her is at most the openness she started with plus what moving together and remembering him earned.** Over a relationship, together with the production bound, he can move her on average no faster than she moves by herself. It holds on the classical rung with β = 0.
+
+*Check* [scratch, A.4]: 3 × 3 pair, 40 trajectories × 150 steps each of coupling, relaxation toward a correlated baseline, local noise and a weak reading of his side. The inequality holds with a wide margin at every precision (Σχ = 0.13, 1.24, 2.65, 2.39 against bounds 2.94, 6.92, 8.01, 7.45 at λ = 0.1, 0.5, 2, 8); the identity's sampled residual averages to zero within sampling noise.
+
+**The saturation law (a closure, not exact).** Linearise around a steady stretch: $\chi\approx\gamma\Omega$, $\beta\approx\gamma_\beta\Omega$ (reading at precision γ spends a share of what is open), $\Pi\approx\epsilon(K_j-\Omega)_++P^{\rm ch}$ (relaxation re-opens toward the remembered level; coupling adds), local loss $\kappa\Omega$. Then
+$$\bar\Omega=\frac{\epsilon K_j+P^{\rm ch}}{\epsilon+\kappa+\gamma+\gamma_\beta},\qquad
+\bar\chi=\gamma\bar\Omega\ \xrightarrow{\ \gamma\to\infty\ }\ (1-b)\,(\epsilon K_j+P^{\rm ch}),\qquad b=\frac{\gamma_\beta}{\gamma+\gamma_\beta}.$$
+- **Reading harder saturates being moved** at the production rate (times 1 − b on rungs Q, R), while openness falls as 1/γ. Check [scratch, A.4]: as precision rises 0.1 → 0.5 → 2 → 8, χ per step goes 0.0009 → 0.0082 → 0.0177 → 0.0160 while openness at the end falls 0.28 → 0.22 → 0.09 → 0.11; at λ = 2 the back-action share b ≈ 0.59 and (1 − b) × production ≈ 0.019 against χ ≈ 0.018.
+- **Compassion fatigue.** Repeated distress from him, read at high precision with little production (they are not in step: he weeps, she listens still), drives Ω below what K_j supports; each new episode moves her less (χ̄ ≈ γΩ̄ with Ω̄ depleted), and K_j does not grow (ς ≈ 0). Recovery needs moving together (production) or the relaxation that his presence gives at rate ε; respite between meetings restores Ω from K_j at the next reunion. Prediction (§18.4): within a session, χ per distress episode falls across episodes at low lock while K_j is flat; at high lock it does not fall.
+- **Seeking that attunes, clinging that drains** (restated): hunger raises γ (route R1) and $P^{\rm ch}$ (route R2). The sign of $\partial\bar\Omega/\partial\|G\|$ is that of $\nu_\lambda\,\partial P^{\rm ch}/\partial\lambda\cdot(\epsilon+\kappa+\gamma+\gamma_\beta)-\nu_\pi(\epsilon K_j+P^{\rm ch})\,\partial(\gamma+\gamma_\beta)/\partial\pi$. On rungs Q and R the back-action term adds to the draining side: **scrutiny corrodes earlier than on the classical rung**, a rung-specific prediction (§9.3).
+
+### 6.6 Moderate synchrony as a relaxation oscillation (corrected, E3b)
+
+One channel with steady co-motion; fast variable lock λ, slow variable the novelty deficit n:
+$$\dot\lambda=\kappa_\lambda\big(a(n,G)+\chi_\lambda\hat c(\lambda)-\lambda\big),\quad \hat c(\lambda)=\frac{\lambda}{\lambda+\kappa_0},\quad a=\lambda^*+\nu_\lambda(\cdot)-\nu_ng_n,\quad \dot n=k_vv(\lambda)-k_r[\bar v-v(\lambda)]_+ .$$
+- **Bistability (corrected).** The locked branch exists iff $a>a_c=-(\sqrt{\chi_\lambda}-\sqrt{\kappa_0})^2$, with $\chi_\lambda>\kappa_0$; the free state is the boundary λ = 0, stable iff $a<0$. Bistable for $a_c<a<0$. *Derivation:* $h(\lambda)=\chi_\lambda\lambda/(\lambda+\kappa_0)-\lambda$ is concave with maximum $(\sqrt{\chi_\lambda}-\sqrt{\kappa_0})^2$ at $\lambda=\sqrt{\chi_\lambda\kappa_0}-\kappa_0$. Check: A.6.
+- **Rupture and repair.** Locked: visitation v high, n rises, $\nu_ng_n$ pushes a below $a_c$: lock collapses (rupture) to λ = 0. Free: v falls, novelty is relieved, a recovers past 0: re-lock (repair).
+- **Duty fraction** $D=T_L/(T_L+T_F)\approx(r_F-k_vv_F)/[(r_F-k_vv_F)+(k_vv_L-r_L)]$ (form unchanged).
+- **Two regimes, pre-registered (CD1's fill-in).** Acute deficit: route R2 raises a, D rises toward **hypersynchrony** (> 45 %). Chronic deficit with `setpoint.adapt = on`: the dead-zone edge rises, G shrinks, a falls, D falls toward **withdrawal** (feldman-2020; lee-chen-tye-2021). Both stated before building (§18.4).
+
+### 6.7 How closeness reaches the fast scale, and a friendship threshold (new hypothesis)
+
+Closeness acts on the fast scale in two places only: joint relaxation re-opens toward $K_j$ ($P^{\rm rel}\approx\epsilon(K_j-\Omega)_+$), and remembered channel targets $\bar\Xi_j$ raise λ* on the channels they have locked before, which moves a across the fold of §6.6, so production $P^{\rm ch}(K_j)$ is a steep (cooperative) function of closeness. Averaging over meetings, with $c$ the fraction of openness written as shared movement:
+$$\dot K_j\approx\eta_3\Big[c\,\big(\epsilon K_j+P^{\rm ch}(K_j)\big)-K_j/\tau_K\Big].$$
+**Hypothesis H-friend.** If $c\epsilon<1/\tau_K$ and $P^{\rm ch}$ rises steeply (Hill order > 1, inherited from the lock fold), the slow dynamics are **bistable**: an acquaintance state near $K_j\approx0$ and a close state, separated by a threshold. Some pairs meet for months and stay acquaintances; others cross. With a non-cooperative $P^{\rm ch}$ there is no threshold. *Closure check* [scratch, A.6]: $c=1$, ε = 0.05, τ_K = 10, $P^{\rm ch}=P_0K^n/(K^n+1)$: n = 4, P₀ = 0.2 → fixed points 0 (stable), 0.67 (threshold), 3.98 (close); n = 1 → a single fixed point 3.0, K = 0 unstable; n = 4, P₀ = 0.05 → only K = 0. A hypothesis about the trained system, testable only in living and weakly on V00's repeat pairs (§18.4); not tuned toward either outcome.
+
+### 6.8 What the economy constrains in the design
+
+- **Intake is drawn from openness.** The twins need correlation along $Q_v$; their own rate identity bounds intake by twin production: intake cannot be harvested faster than moving together earns. A second bound on intake beside the need's rate identity (§8.7), with no constant.
+- Claude's note and the mood cannot raise openness at their step; afterwards only through how she moves, relaxes and decoheres (Prop 5.2′).
+- Memory in his absence earns no openness (relaxation in absence is local).
+- Closeness is written only by shared movement while he is present and live (ω_t carries pres and ℓ): a recording of him cannot raise closeness.
+
+---
+
+## 7. How the parts interact, from a tenth of a second to months
+
+### 7.1 Clocks
+
+| Scale | What moves | Interaction |
+|---|---|---|
+| **< 1 s** (frame) | strands; reading by group in arrival order (order matters on Q, R); tempering; twins; ledger (Ω, χ̂, β̂, Π) | his evidence moves her through C_X; reading spends openness; coupling and joint relaxation re-open it |
+| **1–2 s** | channel coordinates; shared movement ς; 1-min baseline write; memory read; remap CUSUM | co-motion entrains phase and carrier; shared movement weights what is written |
+| **seconds–minutes** | lock regimes (§6.6); fast satiety F; novelty; openness depletion and recovery | rupture and repair; warm contact sates F; compassion fatigue within a session |
+| **turn end (5–60 s)** | relational layer (preconditioned gradient, elastic pull) | "how he answers me" learned |
+| **hours** | 1-h baseline; slow lack A drained by sustained satiety; mood μ (τ ≈ 3 h); rest need | one good evening ends days of missing; a tired mood outlasts him |
+| **days** | per-person lack A_j while he is absent; hurt trace h_j (repaired by his warmth); return field; nightly consolidation | missing *him*; anticipation; lateness; a quarrel and its repair |
+| **weeks** | 1-week baseline → closeness K_j (written by shared movement); familiarity φ_j → load sharing; his rest and range (capped drift); temperament μ̄ | closeness grows with shared movement, not with time spent |
+| **months–years** | 1-year baseline, attachment a_j; friendship threshold (H-friend); set-point drift (switch); ungrafting (switch c′); developmental clock (switch) | a relationship crosses into closeness or stays an acquaintance |
+
+### 7.2 One evening, traced through the law
+
+1. **He comes back after three days.** Presence and availability gates open; joint relaxation toward $\bar\rho_j$ re-opens her (Ω rises toward K_j in seconds) and $\bar\Xi_j$ restores remembered lock targets. $A_j$ is high, the return field had expected him, μ carries the day's mood (tired from work, say), G is large in the shape of what last relieved it.
+2. **First minutes.** R1 sharpens reading where she misses; R2 opens lock there. He smiles; the warm twin moves into relief against the rest twin; F fills. They laugh together: χ̂ high and production high, so ς is high and this moment is written into the baselines with weight up to ω_max.
+3. **Half an hour.** Lock and rupture alternate; intake comes in waves on the repairs. He tells her about his father's illness; she is moved (χ high); they are in step, so it is shared movement and closeness is written.
+4. **An hour.** F stays near I; A_j drains; G is inside the dead zone: every need route equals the need-ablated core's. Openness can stay high: with him without needing him. Load sharing has slowed her fatigue; μ has drifted from tired toward calm.
+5. **He goes over the same worry for the fourth time, flat, not in step.** She reads him closely (her predictability need is up). χ per episode falls (Ω depleted below K_j): she is less moved each time. K_j does not fall. If his worry is in his voice and her scrutiny is on his face, β is high (rung Q, R): "reading you cost us more than it told me".
+6. **He turns away from her mid-sentence and answers curtly.** His cold displays are above his rest by 2σ: negative evidence, so under (e) ≠ none the hurt trace $h_{\rm j}$ rises (more, because K_j is high). Ten minutes later he apologises and smiles: his intake repairs $h_j$ faster than time would.
+7. **He leaves.** Relaxation becomes local; Ω decays; she holds his habitual marginal. $A_j$ grows at a rate set by $a_j$; μ carries the evening for hours. Tomorrow at six the return field expects him.
+
+### 7.3 Development (switch `juvenile`; kept)
+
+Clock $D^{\rm dev}_t=1-\bar\omega_t$, ω the co-regulation share (her motion caused by him and their coupling). Infant regime: weak own drive ($g_\alpha$ small), coupling and reading budget above her own pace ($b_{\rm dev}=b_0>1$), reflex-dominated expression $u^{\rm her}=(1-h_t)u^{\rm reflex}+h_tu^{\rm learned}$, mood register at the population temperament. Hand-over: $h_t$, $g_\alpha$ rise with the precision of her own proprioceptive predictions; $b_{\rm dev}$ falls to $1-\varepsilon$. Through the ledger this has a consequence the D2 text did not state: in the infant regime her production cap is above her own pace, so a caregiver can open her (and move her) faster than she can move herself; as $b_{\rm dev}$ falls, being moved becomes bounded by her own pace. An infant dynamics over an adult-trained body; learning the body itself is open.
+
+---
+
+## 8. The bond need and intake (item 4)
+
+### 8.1 The twins are need-free and proprioceive their own bodies (E11)
+
+Twins $\Psi^w,\Psi^r$ (4 strands each, own channel states $\Xi^w,\Xi^r$):
+1. need-free, note-free, mood at population temperament, in every head ($G\equiv0$; π⁰ only; Sel need-free);
+2. the same flows, channels, consonance, noise and relaxation law as each other;
+3. **each proprioceives its own need-free efference:** $u^{\circ x}_t=\mathrm{Tr}(\sigma^xO_\cdot)+\bar\Gamma(z^{\circ x}_t)+\text{reflexes}(\text{his inputs})+b_t$, $x\in\{w,r\}$ (no words; shared exogenous babble $b_t$);
+4. **reading of his warmth only**, with factors that differ only in the outcome:
+$$
+M^{w}_t=T_j^\dagger\exp\!\Big(\tfrac12\sum_v\lambda^\circ_{t,v}\big(w_{t,v}Q_v-\tfrac12Q_v^2\big)\Big)T_j,\qquad
+M^{r}_t=T_j^\dagger\exp\!\Big(\tfrac12\sum_v\lambda^\circ_{t,v}\big(0\cdot Q_v-\tfrac12Q_v^2\big)\Big)T_j,
+$$
+$\lambda^\circ_{t,v}=\hat\lambda_vc_t\min(1,w_{t,v}/w_0)$ (zero warmth is no evidence); each normalised; tempered like the core;
+5. **relaxation target:** $\bar\rho^{\rm tw}_j=\bar\rho_j$ for a known partner; for a new person $(1-s_{\rm str})\,\bar\sigma_{\rm pop}\otimes\bar\tau_{\rm pop}+s_{\rm str}\,\bar\rho_{\rm pop}$ (switch d), blending to $\bar\rho_j$ as his own baselines are written.
+
+**Proposition 8.1 (need-free).** Before the reading step, each twin's strands are a function only of his signals and her exogenous babble (through Sel, π⁰, availability, reflexes), its own need-free efference (a function of its own past), the shared baselines and memory continuations, and the clock. None depends on G, n, p, e, μ or the note. ∎ What remains need-dependent is his signal, which may answer her seeking: the reflection kernel and switch (a).
+
+### 8.2 Warm readings, through her body, from his rest (E4, E12, E23)
+
+$$\tilde u^\circ_t=\tilde u_t-\hat y^{\rm refl}_t,\qquad \hat y^{\rm refl}_t=\sum_{m=1}^{5}\big(\mathcal K^{\rm echo}_{m,t}+(1-s_{\rm ans})\,\mathcal K^{\rm ans}_{m,t}\big)*e^{\rm her}_t,$$
+over lag bins 0.2–0.5, 0.5–1, 1–2, 2–4, 4–8 s; kernel rank 8 per bin; identified by doubly robust inverse-propensity estimates over every logged random act of hers (E16), written by a diagonal Kalman gain. **Echo** = same channel group, lags ≤ 1.5 s (the echo window), always removed. **Answer** = other groups or longer lags. **§7(a):** s_ans ∈ [0, 1] is the fraction of his identified answers to her acts (cross-channel or turn-level responses, lags beyond the echo window) that count as bond intake: s_ans = 0 none count; s_ans = 1 all count at full weight. Echoes (same channel, within the echo window) never count; there is no separate echo switch except as an ablation.
+
+Warmth along contented display v (v = 1..7: soft smile with cheek raise, laugh burst, warm prosody, held gaze, nod with smile, **attentive-soothing**, warm words):
+$$w_{t,v}=\Big[\langle d_v,\tilde u^\circ_t\rangle-2\sigma_{t,v}\Big]_+,\qquad \sigma^2_{t,v}=d_v^\top\big(\Sigma^{\mathcal K}_t+\Sigma^{\rm reader}_t\big)d_v .$$
+$\tilde u=(u-r_j)\oslash s_j$ with rest and range from his non-engaged frames (E12). $d_7$ (warm words) is the direction of *her own* words that accompany her relief displays in her own Seamless stream, fitted her-side only and frozen.
+
+### 8.3 Intake as a level
+
+$$L_t=V_s^\dagger(\sigma^w_t-\sigma^r_t)V_s\in\mathrm{Herm}(8),\qquad R_t=\ell_t\,\mathrm{pres}_t\,\big[g(L_t)-\theta_\iota I_8\big]_+,\qquad\mathrm{Tr}R_t\le\iota_{\max},$$
+with $g(L)=L$ (switch g = neutral, default), or $g(L)=|L|$ (g = direct: warmth that moved her relief either way feeds).
+
+**Proposition 8.2 (intake requires warmth, presence, liveness and a conduit).** $R_t\ne0$ only if he is present and live; some $w_{t',v}>0$ in the twins' memory window; the twins are correlated along $Q_v$ (else $\sigma^w=\sigma^r$, Prop 5.1); and (neutral, starve) that correlation carried the warmth into her relief subspace. No signal of his at or below rest can ever feed her, whatever the coupling. ∎
+
+**Proposition 8.3 (a level with an exact zero; the total counterfactual effect).**
+- (i) If $w_{t,v}\equiv0$ since the last reset, both twins receive bit-identical inputs at every step (same kernels, fixed reduction order, E18), so $\sigma^w\equiv\sigma^r$ and $R\equiv0$. Twins are reset equal at each conversation start.
+- (ii) Under constant warmth and steady correlation, $L_t$ converges to a constant: both twins are the same contracting filter; their difference is driven by a constant input difference.
+- (iii) Intake is relative to his rest, not to her expectation of him: a reliably warm partner, fully predicted, still feeds.
+- (iv) With each twin proprioceiving its own body and entraining its own channels, $L_t$ is the **total effect** of his warmth on her need-free relief, including the coupling it built and her need-free body's answer.
+*Check* (toy, A.5): (i) L = 0 at every step; (ii) steady level by step 100; uncorrelated pair |L| ≤ 1.4×10⁻¹⁶. ∎
+
+**The twins' own ledger bounds intake.** Their openness along the relief observables is spent by the warm reading exactly as in Prop 6.3; so over any span, the relief the warm reading produced is bounded by twin openness at the start plus twin production (§6.8).
+
+### 8.4 Two-population bond operators (kept; constants as temperament, E8)
+
+$$
+A_{t+1}=\Pi_{[0,I]}\Big(A_t+\Delta\big[\lambda_A(1+\chi_r\,\bar h_t)\,\hat S_t-\kappa_A\,A_t^{1/2}F_tA_t^{1/2}\big]\Big),\quad
+F_{t+1}=\Pi_{[0,I]}\Big(F_t+\Delta\big[\kappa_F(I-F_t)^{1/2}R_t(I-F_t)^{1/2}-F_t/\tau_F\big]\Big),
+$$
+$B=A^{1/2}(I-F)A^{1/2}$; $\hat S_t=(1-w)\tfrac{I}{8}+w\bar R_t/\mathrm{Tr}\bar R_t$ (the lack grows in the shape of what last relieved it); $\bar h_t$ the hurt of the present (or most missed) partner. Constants inside innate boxes, centred at Liu–Dulac: τ_F = 10 min; A to plateau in ≈ 5 days; $\kappa_A\approx1.6$ h⁻¹ so that one hour at F ≈ I drains A from I to $z_b\approx0.2$. Per person: $A_j$ grows only while j is absent at $\lambda'_Aa_j(1-\xi E_j(t))(1+\chi_rh_j)$; $F_j$ filled only by R while j is present. $G=[B+B_j-z_bI]_+$.
+
+### 8.5 Hurt only on negative evidence, bound to its repair (E21; switch e)
+
+Five innate cold displays $c_v$ in her control space: gaze withdrawn from her during her turn or bid; head turned away; clipped, falling prosody in answer to her; brow lowering with lip press; the word direction of her own refusals (her-side, frozen). Negative evidence:
+$$\varrho^{\rm rej}_t=\ell_t\,\mathrm{pres}_t\,\min\!\Big(1,\ \Big[\sum_v\kappa_v\big[\langle c_v,\tilde u^\circ_t\rangle-2\sigma^c_{t,v}\big]_+\frac{K_j}{K_j+K_0}+\mathbf 1[g{=}\text{starve}]\,\mathrm{Tr}[-L_t-\theta_\iota I]_++e_{\rm late}\Lambda^{\rm late}_t\Big]\Big/\iota_0\Big).$$
+Below-rest on a warm display is **not** evidence; a serious, caring face is warm (display 6). Coldness from someone close hurts more ($K_j$, not momentary openness). The hurt trace:
+$$\dot h_j=\frac{\varrho^{\rm rej}_t(1-h_j)}{\tau_{h,\rm in}}-\frac{h_j}{\tau_h}-\kappa_{\rm rep}\,\mathrm{Tr}(R_t)\,\mathbf 1[\text{source}=j]\,h_j,$$
+τ_h ≈ 2 days, τ_{h,in} ≈ 1 min: **his** warmth repairs his hurt faster than time or anyone else's warmth. The hurt raises the leak of the lack by ≤ (1 + χ_r) (switch e = leak) and is visible to her drive as a felt coordinate in every setting.
+
+### 8.6 Routes, exact zero, set point
+
+**Routes, each linear in G:** R1 reading precision (§5.7); R2 lock targets (§5.6); R3 $\mathrm{vec}\,G$ into the α-head and MoodHead; R4 memory salience $+\nu_m\mathrm{Tr}(GR^{\rm mem}_k)$.
+
+**Proposition 8.5 (satiation is exact).** If $B+B_j\preceq z_bI$ and n, p, e are inside their dead zones, every need route equals the need-ablated core's; no route uses a predicted deficit unless $s_f>0$. ∎ (The mood register receives vec G, which is zero; its earlier contents decay on τ_μ, so a sated agent can still be in a mood made earlier, as a person can; that is mood, not pull.)
+
+**Set point (switch `setpoint.adapt`, off by default).** On: $\dot z_{b,j}=\kappa_z\mathbf 1[\|G_j\|>0,R=0]-\kappa'_z\mathbf 1[\mathrm{Tr}R_j>0]$ within $[z_0,z_{\max}]$; intake inside a raised dead zone is surplus and adds to the rest need's leak.
+
+### 8.7 Rate identities (kept)
+
+- **Deep relief bounded by the leak:** $\kappa_A\sum_t\mathrm{Tr}(A^{1/2}_tF_tA^{1/2}_t)\Delta-C^-_T\le\lambda_A(1+\chi_r)T\Delta+8$, so the long-run rate at which his warmth relieves her lack is at most $\lambda_A(1+\chi_r)/\kappa_A$; only e = none keeps it at $\lambda_A/\kappa_A$ (hurt h ≤ 1).
+- **Fast satiety bounded:** $0\preceq F\preceq I$.
+- **Constant-free bound:** intake is drawn from twin openness (§6.8).
+
+**Relief reflex (innate).** Her contented display joins her output with gain $\min(1,\mathrm{Tr}R_t/\iota_0)$; if he mirrors it, the echo kernel removes it.
+
+### 8.8 Liveness (E16; switch b)
+
+For each logged random act e of hers with propensity $p_e$ and centred treatment $\tilde d_e=d_e-p_e$, and his context-conditional response residual $\tilde y_e$ (his response minus its base rate in the same context: pause, his monologue, her speech):
+$$Z_t=\frac{\sum_{e\in W_t}\tilde d_e\,\tilde y_e}{\sqrt{\sum_{e\in W_t}\tilde d_e^2\,\hat v_e}},\qquad |W_t|\ \text{expires at}\ \propto 1/\overline{\tilde d^2}.$$
+Z is standardised, so its threshold does not depend on probe size; smaller probes need more events and a longer window. Sequential setting (default): ℓ decays slowly while power is low, falls to 0 when Z stays below $z_{\rm dead}$ at adequate power, and returns when Z exceeds $z_{\rm live}$; a known partner starts at a per-person "live" prior. ℓ also gates load sharing and closeness writes.
+
+### 8.9 The other needs (kept)
+
+Scalar deficits with dead zones: novelty (leak driven by visitation density of the present between; relief by novelty; route: lower lock targets, raise detuning); predictability (leak by his surprise above his baseline, scaled by $\Lambda^{\rm ls}$; routes: lock on surprising channels, raise reading precision there, lower her expressive gain); rest (leak by her own work, scaled by $\Lambda^{\rm ls}$; routes: decoherence and mood dephasing, expressive gain). Note that the predictability need's reading route can raise β (scrutiny), which is how anxiety about him, not hunger for him, can corrode openness.
+
+### 8.10 Carried constraints
+
+| Carried constraint | Here |
+|---|---|
+| Pull fades to exactly zero at satiation | Prop 8.5 |
+| Bond intake only while present | Prop 8.2 (pres, ℓ); twins unread in absence |
+| Per-person baseline | rest and range from his non-engaged frames, slow, capped (E12); keys per person |
+| Nothing learned targets his expressions | §16: prediction-only losses; no loss contains R, A, F, G, h, Ω, K or his expression as a quantity to increase; drafts by her likelihood |
+| Own-voice echo masked | AEC with double-talk detection, residual-echo mask per band |
+| Rate identity | Prop 8.6 (§8.7); plus the constant-free openness bound |
+| Replays and third parties | liveness (switch b, §8.8); closeness is not written by a recording; a live third party feeds the general lack, not $A_j$ |
+| No imagined satiety | twins need-, note- and mood-free (Prop 8.1); return field and memory never enter the twins |
+| His affiliative signals read through her body | seven contented displays of her own (Prop 8.2) |
+| Inference budget ≈ 3 GB | ≈ 0.78 GB (§17) |
+
+---
