@@ -2,7 +2,7 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Q61. Disk clean-up, the items left to your call: keep or remove each? (2026-12-01T15:38:41Z)
+## ~~Q61~~ (answered 2026-12-01T15:42:45Z: 1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face is measured, 6 keep; D185). Disk clean-up, the items left to your call: keep or remove each? (2026-12-01T15:38:41Z)
 
 Group A of the clean-up is done. These six were not clearly covered by your instruction. Answer each with keep or remove.
 

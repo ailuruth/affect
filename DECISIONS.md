@@ -2170,3 +2170,17 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - **Group B** is Q61, with a recommendation for each item.
 
 **The mouth patches** (D181 step 3) are held until her FATE avatar is installed, then applied and checked on the new face (operator).
+
+## D185. Q61 answered: the rest of the clean-up (operator, 2026-12-02; recorded 2026-12-01T15:42:45Z)
+
+The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face is measured, 6 keep."
+
+| Removed | Size |
+|---|---|
+| ~/affect-models/voice/out (the voice candidates' audio) | 81 MB |
+| ~/.cache/huggingface: Qwen2.5-1.5B-Instruct and faster-whisper-large-v3-turbo, with the files only they used | 3.1 + 1.62 GB (4.72 GB freed) |
+| ~/.cache/torch/hub: checkpoints/model.pt and torchaudio's hdemucs | 1.26 + 0.32 GB |
+
+- **Kept:** ~/affect-models/fitted (item 4), and ~/.cache/hyperframes and ~/.cache/node (item 6).
+- **Waiting:** ~/affect-models/runtime/face/webrender (item 5) goes once her FATE face is measured.
+- **Free disk:** 44 → 50 GB.
