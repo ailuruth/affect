@@ -17,6 +17,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v12 (2026-12-01, 09:36Z):** B3 parity checked: mlx-audio's Kokoro gives the same word timings as `kokoro` pip. No change in ranking.
 - **v11 (2026-12-01, 09:30Z):** data-session findings from five Seamless files (checks.md):
   - `AU_MAP`'s FUN and LPR map to FAU columns that are constant in the release.
   - Six FAU channels agree with MediaPipe across people; five do not.
@@ -170,6 +171,7 @@ Rules used throughout:
    - **Licences:** English VAP/VAD weights are CC BY-NC-ND. `bc_det_en` states no licence.
 3. **Keep Kokoro-82M, synthesised sentence by sentence through mlx-audio's `KokoroPipeline` (MIT, active), reading word timings from its tokens.** *Adopt.*
    - **Verified here (checks.md):** `kokoro` 0.9.4 yields per-word `start_ts`/`end_ts`.
+   - **Parity verified (checks.md):** mlx-audio 0.6.9's `KokoroPipeline` returns identical word timings and segment lengths on the same text. It needs `misaki[en]` installed separately (not a dependency of mlx-audio). Its speed on Apple Silicon is still to be measured.
    - **What changes in `engine/output/tts.py`:** the backend and the sentence splitter. The viseme code keeps using `pred_dur`.
    - **Keep `kokoro` pip as the parity reference.** It has had no commits since 2025-08.
    - **Install trap:** its first run installs spaCy `en_core_web_sm` from GitHub, so an offline Mac needs it supplied in advance.

@@ -370,3 +370,18 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - **Vary by person:** corner depressor, chin raiser, lid raiser.
 - **Do not agree:** cheek raise, pucker, stretch, dimple, nose wrinkle.
 - **For the data-preparation session:** the engine's `AU_MAP` maps **FUN (LipFunneler) and LPR (LipPressor)**, which are constant in the released data. Those two channels carry nothing from Seamless (v1 or v4). Re-extraction with MediaPipe (`mouthFunnel`, `mouthPress`) is the only way to get them.
+
+## mlx-audio 0.6.9 `KokoroPipeline` against `kokoro` 0.9.4: same word timings? (2026-12-01, 09:34–09:36Z)
+
+**Set-up:**
+- PyPI `mlx[cpu]==0.32.5` (MLX's Linux CPU build; uploaded 2026-11-25) and `mlx-audio==0.6.9` (2026-11-30). Model `mlx-community/Kokoro-82M-bf16`.
+- `KokoroPipeline(lang_code='a', model=load_model(repo), repo_id=repo)`, voice af_bella. The same text and sentence split as the `kokoro` pip check at the top of this file.
+
+**Results:**
+- **Install:** `misaki` is not installed with mlx-audio. The pipeline raises `ImportError` until `pip install "misaki[en]"` (0.9.4). Like `kokoro` pip, its first run downloads spaCy `en_core_web_sm` 3.8.0 from GitHub.
+- **Timings:** identical to `kokoro` 0.9.4 on every token printed. For example, "Hello" 0.375–0.65, "there" 0.65–1.25, "thinking" 0.675–1.025, "you" 1.425–1.5875, and the same segment lengths (1.55 s and 4.58 s). The pipelines share `join_timestamps` (pred_dur × 600 samples at 24 kHz) per its source.
+- **Speed:** on MLX's x86 CPU build, 6.12 s of audio took 160 s (first sentence 42 s). That is not meaningful for Apple Silicon, where MLX uses the GPU. The M1 Pro speed is still to be measured on the Mac.
+
+**Reading:**
+- Swapping `engine/output/tts.py`'s backend to mlx-audio keeps the timings the viseme code relies on.
+- The Mac install must add `misaki[en]` and pre-supply the spaCy model.
