@@ -1,5 +1,12 @@
 # Build specification: the Cayley–ledger build core (revision 9.2) on the operator's Mac
 
+> **Status (2026-12-01T07:56:51Z): parts superseded by the operator's decisions of 2026-12-01 (DECISIONS.md D171–D175).** The text below is kept as history; where it states the following as requirements, they no longer are:
+> - **Copy prevention (D171):** the safety net (§1.6: the governor and the attenuate-only ledger), the per-expression copy ceilings c_k and their use as route budgets (the cone's and the fast echo's charged budgets, §1.4–§1.5), §4 (the ledger and the safety invariants A3, A4 and A4g), and F22 with its diagnosis.
+>   - The innate physical limits of the face and voice stay.
+>   - The switch `safety_net` is "off" (D171, step 1), and the remaining code is removed step by step.
+> - **Principle 6 (D172):** wherever this text says his face or expressions never teach or score, the rule is now the brief's new Principle 6. Social bonding is a satiable need whose satisfiers, his affiliative signals, are learned from by living; nothing optimises his face or engagement.
+> - **The core itself is being redesigned** by the mechanism search under the operator's fourth decision (problem-internal-state-v2.md). This build core runs until a chosen design replaces it.
+
 Written 2026-11-26 under D90 ("building means writing the build specification and code in this repository to run on the operator's Mac; no downloads, datasets or experiments in this cloud session"). This file specifies; it builds nothing, downloads nothing and runs nothing.
 
 **Spec revision 2 (2026-11-26), after research/build/review-spec.md (verdict NOT READY).** Every issue of the review is closed in the text below; the section "Changes after review" at the end lists each one and where. No situation-specific rule is added (D88): every new value names no situation, scene, user type or event, and each is tagged in INNATE.lock (§3.3, A15).
@@ -185,6 +192,8 @@ Effective dimensionality is that of r3 §3.16 (T: μ 128 + slots 128 × 64 + loa
 - Initiative: at 2 Hz in mutual silence with no turn owed, speak with probability h(t) Δt · exp(β ΔĴ), ΔĴ the 𝓜-rollout drop of 𝒟 + 𝒟_p from speaking now rather than in H_init. β = 4 and H_init = 5 s are generic decision parameters (§3.3): hand-set, not fitted on dyads (ΔĴ needs the agent's own 𝓜, which recorded people do not have), and swept at M9 (β ∈ {0, 1, 2, 4, 8}, H_init ∈ {2.5, 5, 10} s). On day 1 𝓜 is untrained, ΔĴ ≈ 0 and timing follows h(t) alone.
 
 ### 1.6 Assembly, shadow run and the attenuate-only ledger (`engine/shadow/`)
+
+*Superseded as a requirement by D171 (2026-12-01): the net is off (`safety_net` = "off"); rendered = the assembled output within the physical limits. Kept as history.*
 
 **Assembly (design §2.3), 30 Hz:** y = sat(g·y_f|smile–laugh + y_f|others + y_C + y_A + g_o·y_o|smile–laugh + y_o|others) + visemes; then the safety net (the governor, then the ledger); then M ∗ (y + blink reflex).
 
@@ -420,6 +429,8 @@ Everything else is learned (§3.2, §1.9) or is Claude's words. The fixed percep
 ---
 
 ## 4. Ceilings, the per-channel ledger, and the safety invariants as runtime assertions
+
+*Superseded as a requirement by D171 (2026-12-01) as far as it concerns copy prevention: the copy ceilings, the ledger and A3/A4/A4g. Physical limits stay. Kept as history.*
 
 ### 4.1 Where each ceiling is enforced
 
