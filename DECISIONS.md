@@ -1708,3 +1708,15 @@ M6 (state uptake) is not a copy guard and continues.
 The remaining holdings are listed for the operator's decision; none were removed.
 
 **Left alone:** the voice session's and the integration session's files.
+
+## D178. Disk: the M6 data and the VAP environment go; the FLAME-mode avatars stay (operator, 2026-12-01; recorded 2026-12-01T08:34:36Z)
+
+**What:**
+- **Remove research/data/m6/** (4.0 GB: z 1.3 GB, events 2.0 GB, face groups 0.7 GB). The code and notes stay.
+- **Remove ~/affect-models/runtime/vap** (1.6 GB), since the live stack does not use it:
+  - the live turn-taking model runs from runtime/timing (MaAI);
+  - runtime/vap is used only by the offline tools/vap_measure.py;
+  - nothing under it is in models.lock.
+- **Keep** her_uika_flame.zip and her_uika_flame_c.zip, with their sidecars, until her FATE avatar is built.
+
+**When:** only while the voice session is not measuring. At recording time it was running bench.py on its "breeze" candidate; the removal waits for the first gap.
