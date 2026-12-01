@@ -1803,3 +1803,20 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
   - the page server serves the module with the pinned sha256 (7eb00f12…);
   - the tests on the server and the lock pass.
 - **Measured effect:** none on the live path, by design. Archiving the map lets DevTools show render.ts, Viewer.js and SplatMesh.js. Patches can now be written against readable source.
+
+### D181 step 3 built: the learned mouth (engine/output/lipsync.py), with patches for the voice and Ailurini sessions (2026-12-01T13:49:32Z)
+
+- **What it replaces:** the phoneme-only viseme track as her mouth. With the default `AFFECT_MOUTH=blend`, each blendshape takes the larger of the viseme track and callable-lipsync 0.3.1's mouth and jaw. Ming lines have no phonemes, so they get the learned mouth alone. `viseme` restores today's mouth.
+- **The model:**
+  - Apache-2.0 code and weights;
+  - a 19 MB wheel, sha256 0f52d31e…, whose code was read before install (no network, subprocess or eval);
+  - onnxruntime 1.32.0;
+  - both declared in pyproject.toml's engine extras and in uv.lock.
+- **What is kept from it:** only the jaw and the mouth's articulatory channels. Smiles, frowns, dimples, brows, blinks, gaze and head stay with the engine (Principle 2).
+- **Where it plugs in:** the two callers belong to other sessions, and the auto-mode guard refused a direct edit of integration/ailurini/serve.py. So both changes are patches in research/build/patches/d181-learned-mouth/, with what to send each session.
+- **Measured effect on this Mac,** both patched paths run from a clean origin/main checkout (Kokoro, one 3.1-s sentence):
+  - blend adds lip channels the viseme track never set: lower lip down 0.13–0.14, upper lip up 0.17;
+  - the jaw (0.44) and closures (0.57) are unchanged, and no smile or brow moves;
+  - the cost is about 0.4–0.5 s before a sentence is sent (6× real time on one thread, measured under the voice session's load).
+- **Tests:** tests/test_lipsync.py runs the real model. It checks the mask, the frame count, and that the blend is the per-channel maximum.
+- **Not yet:** a Ming reply through the patched live path (the voice session's check), and the operator's comparison on the rendered head.

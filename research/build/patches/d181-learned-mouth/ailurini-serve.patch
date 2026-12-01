@@ -1,0 +1,30 @@
+--- a/integration/ailurini/serve.py	2026-12-01 22:47:07
++++ b/integration/ailurini/serve.py	2026-12-01 22:47:07
+@@ -6,7 +6,7 @@
+ 
+ Ailurini starts this as a child process and talks to it only through the pipe:
+ - stdin, one JSON object per line: {"say": text} speaks a reply (Kokoro, engine/output/tts.py) with the mouth moving
+-  to it (engine/output/visemes.py); {"hush": true} cuts the current reply short. stdin closing ends the process, so it
++  to it (engine/output/lipsync.py: the viseme track and the learned mouth, D181); {"hush": true} cuts the current reply short. stdin closing ends the process, so it
+   never outlives the Ailurini process that started it.
+ - stdout, one JSON object per line: {"event": "ready", "url"} once the page is served; {"event": "error", "error"}.
+ Nothing about the engine's state is written to stdout.
+@@ -74,14 +74,16 @@
+         self.rest = np.zeros(len(TABLE.codes))
+ 
+     async def say(self, text: str) -> None:
++        from engine.output.lipsync import mouth as mouth_track
+         from engine.output.tts import Speech
+-        from engine.output.visemes import FPS, track
++        from engine.output.visemes import FPS
+         if self.tts is None:
+             self.tts = await asyncio.to_thread(Speech)
+         reply = await asyncio.to_thread(self.tts.speak, text)
+         if not len(reply["audio"]):
+             return
+-        mouth = track(reply["phones"], len(reply["audio"]) / reply["fs"])
++        # the learned mouth blended with the viseme track (D181 step 3; AFFECT_MOUTH = viseme | blend | learned)
++        mouth = await asyncio.to_thread(mouth_track, reply["phones"], reply["audio"], reply["fs"])
+         self.hush()
+         rid = self.current = self.out.say(reply)
+         await self._move_mouth(rid, mouth, FPS)
