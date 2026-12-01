@@ -15,6 +15,9 @@ And beside the zip, <name>.drive.json for the page: the joints at rest, their sh
 joint transforms exactly (tools/face/uika_anim.rigid_transforms, ported to web/face_lam.js).
 Everything here derives from FLAME 2023 (academic licence): written under ~/affect-models, never into git.
     uv run python -m tools.face.uika_to_flame_zip --out ~/affect-models/avatars/her_uika_flame.zip [--residual]
+For her FATE avatar (D180), whose expression basis is FLAME 2020's: the mapping is fitted here on the avatar given,
+so it is in that avatar's own basis.
+    uv run python -m tools.face.uika_to_flame_zip --avatar <her_fate>/her --out <avatars>/her_fate_flame.zip
 """
 from __future__ import annotations
 
@@ -119,5 +122,7 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--residual", action="store_true", help="path (c): add the template part UIKA's model cannot hold")
+    a.add_argument("--avatar", type=Path, default=HER,
+                   help="the export folder holding avatar.npz and arkit_to_flame.npz (FATE's her/ from fate_export.py)")
     x = a.parse_args()
-    print(json.dumps(build(x.out.expanduser(), x.residual)))
+    print(json.dumps(build(x.out.expanduser(), x.residual, avatar=x.avatar.expanduser())))

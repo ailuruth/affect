@@ -2113,3 +2113,10 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - **Q60 is closed.**
 - **The package** (assets/timing_maai_upload.tar.gz, training/timing_maai) is kept and not run. It replaces D182's "held until the mechanism is chosen".
 - **The double-talk run** is skipped and removed from the open items, as recorded above.
+
+### FATE's install path checked ahead of the result (D180; 2026-12-01T15:09:21Z)
+
+- **The route:** fate_export.py writes the UIKA export's keys. tools/face/uika_to_flame_zip.py builds the FLAME-mode zip from them, and now takes `--avatar` for FATE's export folder.
+- **FLAME 2020 against 2023:** the converter fits its ARKit-to-FLAME mapping on the avatar it is given (ridge_by_rule, the avatar's own expr_dirs as the basis). FATE's mapping is therefore fitted in FATE's FLAME 2020 basis, not reused from UIKA's 2023 one. The ARKit targets come from FLAME's vertex order, which 2020 and 2023 share.
+- **front.zip stays:** ~/affect-models/avatars/front.zip is the ARKit template source (the LAM authors' template, baked into that export's skin.glb). It must survive D180's removal of the old face's files.
+- **The BEAT2 template:** the copy under ~/affect-models/third_party, removed in the earlier clean-up, is read by no code. Its removal was harmless.
