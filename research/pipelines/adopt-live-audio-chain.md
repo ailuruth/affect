@@ -1,6 +1,6 @@
 # Adoption note: the live audio chain. Echo cancellation, then Kyutai words as the barge-in gate, then MaAI
 
-> **Pause (14:38Z):** with D181's pause/resume gate, the AEC3 reference must pause with her. Running on over the silence, it made AEC3 cut the user's first 0.5 s of barge-in by 30.8 dB (checks.md). `snippets/live_aec.py` now has `pause(rid, t)` / `resume(rid, t)`.
+> **Pause (14:38Z):** with D181's pause/resume gate, the AEC3 reference must pause with her. Running on over the silence, it made AEC3 cut the user's first 0.5 s of barge-in by 30.8 dB (checks.md). `snippets/live_aec.py` now has `pause(rid, t)` / `resume(rid, t)`. Wiring (14:44Z): `SpeechOut.pause()` / `resume()` hold every reply at once (its `holds`), so call `LiveAEC.pause(rid, t)` / `resume(rid, t)` for each reply in `SpeechOut.pending` at the same engine times.
 
 > **Gate reference (14:20Z):** [snippets/barge_in_gate.py](snippets/barge_in_gate.py) runs the detector-duck / Kyutai-stop / 2 s-resume logic. On the synthetic dialogue after AEC3 it made no false duck or stop and ignored the user's "mm-hmm". It ducked ~0.55 s and stopped ~0.7 s after the barge-in began (checks.md).
 

@@ -100,6 +100,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v47 (2026-12-01, 14:44Z):** wiring notes for the gate's pause: the mouth follows `SpeechOut.position(rid)`; `LiveAEC.pause`/`resume` are driven per pending reply from `SpeechOut`'s global holds.
 - **v46 (2026-12-01, 14:38Z):** the gate's pause tested against AEC3. A reference running on over the pause cuts the user's first 0.5 s by 30.8 dB. `LiveAEC` gains pause/resume, unit-checked.
 - **v45 (2026-12-01, 14:26Z):** D181 step 1: the detector measured on the Mac's live chain (no false floor-takes at 13 % volume).
 - **v44 (2026-12-01, 14:20Z):** a tested barge-in gate reference (snippets/barge_in_gate.py): no false triggers on the synthetic dialogue, "mm-hmm" ignored, barge-in stopped at Kyutai's first word. MaAI-after-AEC3 Mac result recorded.

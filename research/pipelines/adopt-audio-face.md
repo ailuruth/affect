@@ -12,6 +12,10 @@
 > - **Reference implementation (13:47Z):** [snippets/mouth_from_audio.py](snippets/mouth_from_audio.py), tested against the engine's `ARKIT_52`, `visemes.track` (same shape) and `rig.render_frame` (checks.md).
 >   - In `engine/voice/live.py`: `mouth = LearnedMouth(ARKIT_52)(s["audio"], s["fs"])` in place of `track(s["phones"], len(s["audio"]) / s["fs"])`.
 >   - It needs `callable-lipsync` and `onnxruntime` in the engine's environment, not Ming's.
+> - **With D181's pause/resume (14:44Z):** index the mouth track by `SpeechOut.position(rid)` (engine/output/speech_out.py, "what the mouth follows", pauses taken out), not by `time.monotonic() - t_start`.
+>   - In `integration/ailurini/serve.py` `_move_mouth`: `k = int((time.monotonic() - t_start) * fps)` becomes `k = int(self.out.position(rid) * fps)`.
+>   - Do the same in the voice session's `engine/voice/live.py` `_mouth`.
+>   - Otherwise the mouth runs ahead of the sound for the length of every pause.
 
 > **Update (09:59Z, release watch and container check):** try **callable-lipsync** first (github.com/callabledev/callable-lipsync; PyPI/npm `callable-lipsync`; Apache-2.0 code and weights; first release 2026-11-28).
 > - **Same Kokoro speech (checks.md):**
