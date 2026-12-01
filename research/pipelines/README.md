@@ -67,6 +67,7 @@ These change a verdict:
 - **A2:** two dyadic audio corpora without NC terms, for the timing model:
   - Open Yap 1K: 1,000 h of dual-channel audio; its DUA allows training and commercial models.
   - otoSpeech-full-duplex-280h: CC BY 4.0.
+  - **Tested here (checks.md):** one 23-minute Open Yap sample conversation, with this session's simplified shift/hold protocol. MaAI's MIT `vap_en_kyoto` scored AUC 0.85, against 0.91 for the NC-ND `vap_en`. The sample works as a public non-NC evaluation set for the timing model, and the MIT weights as a fine-tuning start.
 
 Watch, no verdict change:
 - Silero VAD 6.3 has new weights.
@@ -78,6 +79,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v28 (2026-12-01, 10:25Z):** A2 checked on non-NC data: the Open Yap sample conversation, MIT vs NC-ND MaAI weights (AUC 0.85 vs 0.91, simplified protocol).
 - **v27 (2026-12-01, 10:08Z):** B6 fallback's API read. It has an official head-pose hook (`getNeckPose`); its gaze hook must stay unset; it needs `three` pinned. Switching is about a day (adopt-renderer-aec.md).
 - **v26 (2026-12-01, 10:01Z):** callable-lipsync's JavaScript build matches its Python build (max difference 4.3e-6) at 3.9× real time in WebAssembly, so B5 can also run in the page (adopt-audio-face.md).
 - **v25 (2026-12-01, 10:00Z):** the BSD backchannel detector tested on the synthetic dialogue: fast after AEC, but near-threshold false floor-takes. It becomes a first signal for B4, confirmed by Kyutai words.

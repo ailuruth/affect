@@ -702,3 +702,31 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - The mouth can be computed in the page itself, as a Web Audio node on the same WebAudio graph that `web/speech.js` plays Kokoro through, with the same numbers as a server-side Python run.
 - That would keep the mouth in time with what is actually heard, with no change to the server.
 - Browser speed on the M1 Pro is unmeasured.
+
+## MaAI on Open Yap 1K (CC BY 4.0 sample): a simplified shift/hold test of the MIT and the NC-ND English weights (2026-12-01, 10:14–10:25Z)
+
+**Why:** A2 recommends fine-tuning the timing model from MaAI's MIT `*_kyoto` weights. The release watch found Open Yap 1K, a dyadic corpus without NC terms: a CC BY 4.0 sample on HF, and the full 1,000 h under a DUA that allows training. This tests both together on data that neither Seamless's licence nor its leakage into `vap_en` touches.
+
+**Set-up:**
+- **Data:** one sample conversation, `conv_31bedfc99b53` (friends, 23.1 min, two 48 kHz FLAC tracks), from `open-yap-1k-sample.tar` (1.9 GB, 16 conversations; streamed, one conversation extracted). Resampled to 16 kHz.
+- **Speech activity:** Silero VAD 6.3 per channel (min silence 100 ms) at 100 Hz.
+- **Events, this session's own simplified protocol, not MaAI's or VAP's published one:**
+  - A speaker stops, and both channels stay silent for ≥ 250 ms.
+  - Exactly one person speaks next, within 2 s. If it is the other person, the event is a shift; otherwise a hold.
+  - 232 events: 27 shifts, 205 holds.
+- **Score:** the mean `p_now` of the other speaker over the first 200 ms of the silence. Balanced accuracy at 0.5, and AUC.
+- **Models:** `MaaiBatch(configs=[{"mode": "vap", "lang": L}])`, maai 0.2.28, Mimi encoder, noise-robust (mc) variant, CPU, 4 threads.
+
+**Results:**
+
+| Weights | Licence | Balanced acc. @ 0.5 | AUC | Time for 23.1 min |
+|---|---|---|---|---|
+| `vap_en_kyoto` (mc, Mimi) | MIT | 0.622 | 0.852 | 309 s |
+| `vap_en` (mc, Mimi) | CC BY-NC-ND | 0.657 | 0.910 | 304 s |
+
+**Reading:**
+- On this one conversation, both rank shifts above holds well (AUC 0.85 and 0.91). The NC-ND weights are somewhat better.
+- At the default 0.5 threshold both under-call shifts. The threshold, and the 27-shift sample, make the balanced accuracy noisy.
+- The MIT weights are a workable starting point for fine-tuning.
+- The Open Yap sample is usable as a public, non-NC evaluation set. Its 16 conversations (8.9 h) were not in either model's stated training data: `vap_en` lists Switchboard, Seamless and an online conversation corpus; `en_kyoto` lists the online corpus only.
+- One conversation, a simplified protocol. Not comparable with published VAP scores.
