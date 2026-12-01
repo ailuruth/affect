@@ -2,7 +2,7 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Q56 and Q57. The internal state (IS-9) waits only on these two answers (relayed from the search session's Q-IS1 and Q-IS2, reports 16–18; 2026-12-01T07:26:52Z)
+## ~~Q56 and Q57~~ (superseded 2026-12-01T07:56:25Z: the operator's decision of about 07:30Z made IS-9 no longer the design, and the search session marks Q-IS1 and Q-IS2 superseded; research/mechanism/problem-internal-state-v2.md). Kept as history. The internal state (IS-9) waited only on these two answers (relayed from the search session's Q-IS1 and Q-IS2, reports 16–18; 2026-12-01T07:26:52Z)
 
 The search session has handed off the agent's internal state: four satiable needs (rest, safety, novelty, and a bond with you), specified under your new Principle 6 (D172), in research/mechanism/to-test/internal-state.md. It is marked "do not build until you answer".
 

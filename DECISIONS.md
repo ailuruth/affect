@@ -1660,3 +1660,21 @@ M6 (state uptake) is not a copy guard and continues.
 **Verified:** the full suite, 506 passed. The two failures belong to an untracked engine/voice/ that another session is writing, not to this change.
 
 **To change back:** set `safety_net` to "scaled_rev2_with_floor" in engine/config/operator.py.
+
+## D175. M6 stopped by the build: it is no longer a selection tool (recorded 2026-12-01T07:56:25Z)
+
+**Why:** the operator's fourth decision of 2026-12-01 (research/mechanism/problem-internal-state-v2.md; report 21) drops benchmark and M6 selection, and small trial training, from the choice of design. Candidates go to the operator side by side in plain language, and only the chosen one is trained. "M6 continues as a measurement of the present engine only if the build session wants it."
+
+**The build does not want it now:**
+- The present engine is being replaced.
+- The run competed for the Mac with the face work and the live stack: two extraction processes at about 1.5 GB each, about 30 hours of CPU still to go, and about 9 GB of disk to come.
+
+**What:**
+- The z extraction is stopped: 1,420 of 4,552 naturalistic conversations were done; improvised had not started.
+- Everything already built is kept on the Mac, outside git, so M6 can resume where it stopped if anyone wants it:
+  - the face HMM, the event streams and the folds;
+  - the margins m_V, m_F and m_b;
+  - the z files.
+- AFFECT_FOLD (in-fold refits) stays in the engine; unset, it changes nothing.
+
+**Also:** Q56 and Q57 are marked superseded. IS-9 is no longer the design, and the search session superseded Q-IS1 and Q-IS2 with it.
