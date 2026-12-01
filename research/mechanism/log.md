@@ -388,3 +388,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 | 2026-12-01T15:47:15Z | round P brief fixed (final round) | P1 N4 deeper, P2 N3 deeper, P3 active sensing (new primitive), P4 trust and betrayal (lens); critics CP1, CP2 |
 - 2026-12-01T15:48Z O4 wondering-play landed (certified gap; noisy-partner 0.33; cost $290–360/run).
 | 2026-12-01T15:48:59Z | round L: L1 braid-dyad landed | gain bound as transport-invariant form (mass ≤ 0.9/head); floor removed (compounded gain ×120–1,200); G0/G0′ rebuilt, G0″ order-swap; $70–190/run |
+| 2026-12-01T15:49:21Z | round L: critics CL2 (L1, L2, L4; math/ML) and CL3 (all six; lived system) launched | |
