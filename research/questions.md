@@ -17,7 +17,23 @@ The search session has handed off the agent's internal state: four satiable need
 
 **The build's note on Q57:** the video-trained avatar (D173/D174) is the face work that bears on this. FATE learns her own expression blendshapes from the video, so cheek raise and frowns may read back better than with the template rig. That will be measured when it exists, with the same read-back. Choosing (a) now does not block that.
 
-## Q58. The new reference set (avatar_3d_reference_set.tar.gz): her new look, or meant to match REF? (2026-12-01T11:32:59Z)
+## Operator decision, 2026-12-01 (from chat; recorded 2026-12-01T12:07:26Z): her face starts over from a new reference video
+
+- **The only reference** is assets/face-reference/avatar_54s_reference.mp4 (54 s, 1280×704, 24 fps, one continuous take, both full profiles, many expressions).
+- **REF's front** is its most frontal, neutral, eyes-open frame in the first 3 s, saved as assets/face-reference/front.png. It is used everywhere REF was: the D173 filter, MICA's identity frame, CSIM.
+- **Everything built from the old face is obsolete:**
+  - the UIKA avatar and its exports;
+  - the LAM avatar;
+  - assets/gpu-upload/;
+  - the old face_fate_upload.tar.gz and face_lhm_upload.tar.gz;
+  - the per-view and CSIM results against the old REF.
+
+  The current avatar stays live only until the new one replaces it; then the old files are removed and listed with sizes.
+- **Now:** run D173 on the video against front.png; handle the clip's zoom; repack the FATE job with this video and front.png. Claude in chat runs it on RunPod; the build does not start paid GPU work.
+- **Later:** CSIM per yaw against the new front.png. **Q53 (long hair) is reopened for the new face,** decided from what FATE produces.
+- **Q58 is answered by this decision:** the new face is the reference.
+
+## ~~Q58~~ (answered by the operator's decision above: her face starts over from the new reference video). The new reference set (avatar_3d_reference_set.tar.gz): her new look, or meant to match REF? (2026-12-01T11:32:59Z)
 
 **What arrived in ~/Downloads (20:31 KST):** 12 AI-generated portraits on white, 832 × 1248.
 - A long-haired blonde woman in white (blouse, blazer, scarf; one with a shirt, tie and vest), hoop earrings.

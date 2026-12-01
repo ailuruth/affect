@@ -1739,3 +1739,34 @@ The remaining holdings are listed for the operator's decision; none were removed
   - **The first file** (V00_S0124_I00000374_P0184): 189 of 193 words matched, median lag 0.64 s.
   - **Then the disk guard refused the next audio downloads:** free disk is at the 26-GB floor (26 GB free). The voice session's candidate weights (~/affect-models/voice) stand at 15 GB, and that session deletes them after measuring.
   - Q51 pauses until there is room. The build leaves the voice session's files alone, and the 4.4-GB ~/.cache/huggingface, whose owner is not clear from here.
+
+## D180. Her face starts over from a new reference video; the old face is obsolete (operator, 2026-12-01; recorded 2026-12-01T12:07:26Z)
+
+**The reference:** assets/face-reference/avatar_54s_reference.mp4 (54.2 s, 1280×704, 24 fps). Everything built from the old face is obsolete (listed in research/questions.md). The current avatar (D170) stays live only until the new one replaces it; then the old files are removed and listed with sizes.
+
+**front.png, by a stated rule:** of the first 3 s (72 frames), those with eye openness ≥ the median and mouth openness ≤ the median (InsightFace 68 landmarks), then the smallest |yaw| + |pitch|.
+- The result is frame 22 (0.92 s): yaw −0.3°, pitch −12.2°, from 9 candidates. It is recorded in front.json.
+
+**The zoom, and the fix:** the face-height track confirms the operator's description:
+- about 1.4× from 2 to 12 s;
+- about 0.95 from 13 to 39 s;
+- about 1.3 from 41 s to the end.
+
+metrical-tracker fixes its crop from the first frame, so the face would occupy a changing share of it, and could reach its edges when the clip zooms back in. tools/face/stabilize_scale.py therefore crops every frame to a constant face scale:
+- the face box is smoothed over 1 s (moving median, then mean), so turns and expressions do not jitter the crop;
+- the crop side is 3 × the face height, resized to 1024²;
+- this cancels the zoom, which matches the tracker's single fixed camera;
+- no detection was missed.
+
+**The D173 filter, re-derived for one frontal reference.** The old 0.56 line came from the deleted references. With one front reference, a full profile of the same person scores low by construction, so a fixed line would cut her profiles (0.56 would keep 3 spans and drop 6 s). The rule is now: a frame is drift when its cosine is more than 3 robust sd below its 15° yaw bin's median.
+
+**Result:**
+- **Kept:** one span, 0–54.17 s, all 1,300 frames.
+- **Yaw:** −82.4° to +83.0°: 100 frames beyond −60°, 51 beyond +60°.
+- **Cosine to front.png:** p10 / p50 / p90 0.52 / 0.76 / 0.93.
+- **Drift:** none at z 2, 3 or 4.
+- tests/test_video_filter.py covers the drift rule.
+
+**The package:** assets/face_fate_upload.tar.gz (17 MB) replaces the old one. It holds the stabilised video as inputs/video.mp4, front.png, the filter and the FATE scripts (D174; SphereHead completion included, Q55 a). The README is updated; no input needs adding. Claude in chat runs it on RunPod.
+
+**Q58** is answered by this decision. **Q53** is reopened for the new face.

@@ -49,7 +49,8 @@ def violations(src: str, path: str = "<src>", in_engine: bool = False) -> list:
 # and "report likeness metrics"; D173: "ArcFace cosine against REF's front view per frame"): ArcFace identity similarity between the avatar's renders
 # and its own reference images, offline, in these asset tools only. Never on a user, never in engine/ or eval/.
 ALLOWED = {("tools/face/arcface_screen.py", "insightface"), ("tools/face/likeness_csim.py", "insightface"),
-           ("tools/face/video_filter.py", "insightface")}       # D173: ArcFace frame filtering of her video
+           ("tools/face/video_filter.py", "insightface"),       # D173: ArcFace frame filtering of her video
+           ("tools/face/stabilize_scale.py", "insightface")}    # D180: her face box, to cancel the clip's zoom
 
 
 def test_repository_clean():

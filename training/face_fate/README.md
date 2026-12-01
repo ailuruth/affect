@@ -1,15 +1,17 @@
 # Her video avatar (D173, D174): FATE from the operator's clip
 
-From a 20–60 s image-to-video clip of her (made from REF's front view: plain background, slow head turns left, right,
-up and down, talking, smiling, laughing, blinking), one Ampere GPU builds a per-subject FATE head avatar, the full head
-completed, and exports it in the page's format. On the Mac it is converted (tools/face/uika_to_lam.py topology mode,
-or the FLAME mode), installed, measured by ArcFace CSIM against REF per yaw, and only then may replace D170.
+From her reference video (the operator's decision of 2026-12-01: assets/face-reference/avatar_54s_reference.mp4, 54 s,
+one continuous take with both full profiles and many expressions), one Ampere GPU builds a per-subject FATE head avatar,
+the full head completed, and exports it in the page's format. The video is packed scale-stabilised
+(tools/face/stabilize_scale.py cancels the clip's zoom), with front.png (its most frontal neutral early frame) as the
+identity reference. On the Mac the result is converted, installed, measured by ArcFace CSIM per yaw against front.png,
+and only then replaces the current face.
 
 **Runs on:** one Ampere or Hopper GPU, >= 24 GB (A40, A100, H100). FATE's own training uses about 2 GB (its issue
 #8); the completion's SphereHead inversion and the tracker need more. FATE was tested on RTX 3090/3080/V100.
 
-**Inputs:** `assets/face_fate_upload.tar.gz` from `tools/face/pack_fate_job.sh` (these scripts, the frame filter, REF's
-six cleaned views). Add the clip as `inputs/video.mp4`. The operator uploads it himself.
+**Inputs:** `assets/face_fate_upload.tar.gz` from `tools/face/pack_fate_job.sh`: these scripts, the frame filter, the
+stabilised video as `inputs/video.mp4`, and `inputs/ref/front.png`. Nothing to add.
 
 **By hand, once (links that cannot be scripted):**
 - FLAME 2020: set `FLAME_USERNAME` and `FLAME_PWD` in the shell before setup.sh, or put `FLAME2020.zip` (and
@@ -19,7 +21,6 @@ six cleaned views). Add the clip as `inputs/video.mp4`. The operator uploads it 
   Without them the run trains on the video's own views only and says so.
 
     tar xzf face_fate_upload.tar.gz && cd face_fate
-    cp /path/to/her_clip.mp4 inputs/video.mp4
     bash setup.sh          # about 60–90 min: four conda environments, CUDA extensions, about 3 GB of weights
     bash run.sh            # about 2–3.5 h; run.log; ALL_DONE at the end. COMPLETION=0 bash run.sh skips completion
 
