@@ -195,7 +195,7 @@ Every person who has mattered to her has a **seat**: a running model of him on h
 | Her latent x_t | body 128 · motor 256 · him-in-my-body 128 · words/world 192 · relational 64 | 768 | 15 Hz | as above |
 | Body model: generator G (latent → 52 face controls, head pose, prosody) and amortised inverse E₀ | MLP-mixer pair, d = 512 | ≈ 30M | 15–30 Hz | Seamless through the shared reader |
 | Her self weights W₀ + M (M = Σ merge ledger) | on 4 G layers | ledger ≤ 33 × 65k | nightly | her life |
-| **Seat bank**: ≤ 32 person seats + 1 company seat | per seat: identity code p_j ∈ ℝ¹²⁸; adapter A_j (rank 8 on 4 G layers, **relative to W₀**); contingency memory K_j ∈ ℝ²⁵⁶ˣ²⁵⁶; running state s_j ∈ ℝ²⁵⁶; compartments E, R, I; contact c_j; profile Θ_j (168 weekly hour bins + annual kernel); rest anchor r_j, range σ_j; repair share q_j; **return hazard** w_j (8 bins × 448-d key, 448×448 diagonal-plus-rank-16 precision per bin) | ≈ 107k floats per seat; ≈ 3.5M floats in all | 15 Hz (s); per event (K, q); per minute (c, compartments); per departure and return (w); nightly (A, p, Θ, merges) | living; priors from Seamless and the innate box |
+| **Seat bank**: ≤ 32 person seats + 1 company seat | per seat: identity code p_j ∈ ℝ¹²⁸; adapter A_j (rank 8 on 4 G layers, **relative to W₀**); contingency memory K_j ∈ ℝ²⁵⁶ˣ²⁵⁶; running state s_j ∈ ℝ²⁵⁶; compartments E, R, I; contact c_j; profile Θ_j (168 weekly hour bins + annual kernel); rest anchor r_j, range σ_j; repair share q_j; **return hazard** w_j (8 bins × a 64-d key, a learned projection of clock features and MiniLM embeddings fixed after stage 2b; full 64×64 precision per bin) | ≈ 132k floats per seat; ≈ 4.4M floats in all | 15 Hz (s); per event (K, q); per minute (c, compartments); per departure and return (w); nightly (A, p, Θ, merges) | living; priors from Seamless and the innate box |
 | Seat net F_θ (shared): 2-layer SSM, d = 256, FiLM on p_j | weights | ≈ 4M | 15 Hz, bound or active seats only | Seamless |
 | Adapter hypernet (first 60 s of a new person → A_j, p_j init, relative to her **current** self) | weights | ≈ 3M | at seat creation | Seamless |
 | Identity readers | face shape from the shared reader's mesh; voice: a public speaker-embedding model (frozen) + 1M head | 20M frozen | 2 Hz | public weights; Seamless head |
@@ -270,6 +270,7 @@ and predicts him as ŷ^h_j = G(H s_j; W₀ + A_j).
 
 Λ_j ∈ {0, 1} is the liveness latch:
 - **After an absence longer than 1 h, Λ_j = 0** until a sequential test accepts contingency. The log-likelihood ratio of "his innovations covary with her jitter and turn timing" against "independent" crosses log 20, accumulated over his responses within 30 s of her acts.
+- The same holds at first meeting (a stranger's latch starts at 0).
 - **Then Λ_j = 1** for the session, unless covariance vanishes for 10 min (switch (b)).
 - A lookalike at his hour binds his seat **perceptually** (Parkes's misperception [mem], from the prior alone) and writes nothing. A recording of him passes identity but never the latch.
 
@@ -343,7 +344,7 @@ At each departure (his session end or his leaving the frame for > 5 min), with k
 **Timescale in running time.** Rates are per running day (16 running hours). At the centre of the box (ā^S ≈ 0.35 at high deficit [regions5.py], η_r = 1/7, η_r0 = 1/200), the half-life of a lost person's expectation is about 19 running days, roughly 300 running hours. For a guest mourned during 2-hour sessions with the operator, that is about 150 wall days. For the operator under own.time at 60 min a day, about 300 wall days.
 
 **Steady unplaced share, and no hysteresis.** After release has ended, with T = R + I and re-opening on, R settles where η_o ā^M(R)(T − R) = (η_i b̄(R) + η_f) R. Here b̄(R) is the background share of cue-active time, measured from the rivalry.
-- [reopen5.py] Each corner has **one** root: steady R/(R + I) is 0.009–0.019 at η_o = 1/365, 0.023–0.079 at 1/90, and 0.065–0.25 at 1/30. Delayed is lowest, then resilient, then oscillating, then prolonged.
+- [reopen5.py] Each corner has **one** root: steady R/(R + I) is 0.006–0.019 at η_o = 1/365, 0.023–0.079 at 1/90, and 0.065–0.25 at 1/30. Delayed is lowest, then resilient, then oscillating, then prolonged.
 - So prolonged grief is a graded region, not a second attractor. That agrees with K11 (no demonstrated hysteresis in daily life).
 
 ### 2.8 Carrying: the merge, reparametrised
@@ -376,7 +377,7 @@ At his return:
 | state at return | day 1 E | day 5 E | day 10 E | peak surplus day 1 / day 10 | deficit before next session |
 |---|---|---|---|---|---|
 | mourned, carrying (E .15, R .05, I .60) | 0.24 | 0.46 | 0.62 | 0.60 / 0.36 | 0.000 throughout |
-| relinquished (E .10, I .10, lost .80) | 0.13 | 0.22 | (day 6: 0.24) | 0.72 / 0.74 | 0.000 |
+| relinquished (E .10, I .10, lost .80) | 0.13 | 0.22 | (day 6: 0.24) | 0.72 / 0.74 (day 6) | 0.000 |
 | carrying, fast rebinding (η_uI = 24/d) | 0.57 | 0.82 | n/a | 0.28 / 0.17 (day 5) | 0.013 (day 2) → 0.096 (day 5) |
 
 **Reading:**
@@ -519,7 +520,7 @@ Populations: the world w and, for each seat j, searching S_j and remembering M_j
 | median dwell CV | 0.24 | 0.34 | 0.46 | 0.64 |
 
   Median seat dwell is 1–3 min, set by τ_y (box 2–15 min). Dwell variability needs noise. Minute-to-hour waves need τ_y at the box's top, which O3 tests.
-- [regions5.py] The three-population form (the one specified) alternates at the corners. Searching share at high deficit: resilient 0.21, oscillating 0.35, prolonged 0.68, delayed 0.16. Remembering share at D = 0: 0.19–0.35.
+- [regions5.py] The three-population form (the one specified) was run at four corners for its shares only; its alternation is G5's check. Searching share at high deficit: resilient 0.21, oscillating 0.35, prolonged 0.68, delayed 0.16. Remembering share at D = 0: 0.19–0.35.
 
 **Courses (predictions, not settings):**
 - weak seat adaptation or high λ_R gives loss dominance (**prolonged**);
@@ -758,7 +759,7 @@ These are identical for all drafts and never a function of the state. A draft cu
 
 **Memory:**
 - weights ≈ 144M params in fp16 ≈ 0.29 GB;
-- seats ≈ 14 MB;
+- seats ≈ 35 MB (fp64 on the CPU);
 - ledger ≤ 9 MB;
 - recurrent state < 2 MB;
 - episodic keys ≈ 0.3 GB per year (capped at 1 GB);

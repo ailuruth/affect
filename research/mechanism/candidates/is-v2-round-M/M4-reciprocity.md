@@ -663,7 +663,7 @@ At Λ = d^b = 0 the score is her own likelihood alone. Influence is ≤ log 4 na
 
 **Stage 0. Shared extraction (one time).** MediaPipe face reader (blendshapes, head pose, iris gaze), prosody, transcript clause embeddings, VAP states. About $300–800 and 1–2 weeks wall clock (the round-D shared figure).
 
-**Stage P. Central checks before any main run** (G1–G5 and G9 of §13): CPU plus about 10 A100-h, about $20. They use the stage-0 features, a small public turn model and a 10M-parameter pilot core.
+**Stage P. Central checks before any main run** (G1–G5, G8 and G9 of §13; G0 is live, G6 runs at stage 4): CPU plus about 10 A100-h, about $20. They use the stage-0 features, a small public turn model and a 10M-parameter pilot core.
 
 **Stage 1. Reader E, generator G, adapters A.** 30M parameters. Losses: reconstruction, E∘G cycle, cross-person cycle with A_j; the read-back path E(G(·)) for the mirror. About 8 A100-h.
 
