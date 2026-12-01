@@ -32,6 +32,7 @@ class LiveAEC:
         self.resync = resync_s
         self.t_next = None                    # engine time of the next mic sample, on the sample clock
         self.offsets = []                     # recent (t_arrival - sample-clock end), for drift
+        self.held = None                      # engine time her playback paused at, while paused
 
     def add(self, rid: int, audio, fs: int) -> None:
         x = np.asarray(audio, np.float32).reshape(-1)
@@ -48,10 +49,28 @@ class LiveAEC:
         if rid in self.replies:
             self.replies[rid]["t_stop"] = t
 
+    def hold(self, t: float) -> None:
+        """Her playback paused at t (the barge-in gate, D181): the reference is silent from t on."""
+        if self.held is None:
+            self.held = t
+
+    def release(self, t: float) -> None:
+        """Her playback resumed at t: every reply not yet over at the pause plays that much later."""
+        h = self.held
+        if h is None:
+            return
+        self.held = None
+        for r in self.replies.values():
+            if r["t0"] is not None and r["t0"] + len(r["x"]) / RATE > h:
+                r["t0"] += t - h
+
     def _reference(self, t_end: float, n: int) -> np.ndarray:
         """Her speech over the n samples ending at t_end + lead, summed over playing replies."""
         out = np.zeros(n, np.float32)
         t_first = t_end + self.lead - n / RATE
+        h = self.held
+        if h is not None and t_first >= h:
+            return out
         for rid, r in list(self.replies.items()):
             if r["t0"] is None:
                 continue

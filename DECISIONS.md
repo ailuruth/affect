@@ -1996,3 +1996,20 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 **What remains in step 1:**
 - the gate wired into the live session;
 - the operator's double-talk run, which measures caught interruptions, false barge-ins and latency.
+
+### D181 step 1: the whole chain runs live with the gate; the silent phase measured (2026-12-01T14:45:38Z)
+
+- **The echo canceller follows her pauses:** LiveAEC.hold() and release() in engine/boundary/aec.py. While she is paused the reference is silent; on release, every reply not yet over moves later by the pause. Tested in tests/test_aec.py.
+- **tools/duplex_check.py runs the live chain:**
+  - the page's mic (Chrome's AEC on);
+  - the engine's AEC3 with her PCM as the reference;
+  - Kyutai and the backchannel detector on its output;
+  - the gate, pausing, resuming or stopping her through SpeechOut and the page.
+
+  Numbers only are kept. She talks in a steady stream through three timed phases: A, silence; B, backchannels only; C, interruptions. It reports, per phase, the pauses, resumes and stops, the words heard, and each stop's latency from the person's speech onset (the start of the detector's own vad run at or over 0.5).
+- **Phase A on this Mac** (built-in speakers at 13 %, 45 s, nobody speaking; research/build/duplex/silent-A.json):
+  - she played 8 replies, 40.2 s of speech;
+  - 0 pauses, 0 stops, 0 words heard;
+  - no false barge-in.
+- **A slip found on the way:** Chrome's microphone permission is per origin, port included. On a new port the page waited on a permission prompt and sent no audio, so the tool hung. The tool now prints every thread's stack on SIGUSR1. The runs use port 8792, which the operator had already allowed.
+- **Still needed:** phases B and C, a person speaking, to measure false barge-ins on backchannels and caught interruptions with their latency. The command is in the report.

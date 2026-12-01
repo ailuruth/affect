@@ -48,3 +48,16 @@ def test_echo_removed_and_near_end_kept():
     assert erle > 20, erle
     c, d = int(10.6 * RATE), int(11.4 * RATE)
     assert db(near[c:d]) - db(y[c:d]) < 6                  # his voice, when she is silent, mostly kept
+
+
+def test_hold_and_release_shift_the_reference():
+    a = LiveAEC()
+    x = np.ones(2 * RATE, np.float32) * 0.1
+    a.add(1, x, RATE)
+    a.start(1, 10.0)
+    assert np.any(a._reference(10.5 - a.lead + 0.02, 320))
+    a.hold(11.0)
+    assert not np.any(a._reference(11.2, 320))                  # silent while she is paused
+    a.release(12.0)
+    assert a.replies[1]["t0"] == 11.0                            # 1 s of pause moves the rest of her reply
+    assert np.any(a._reference(12.5 - a.lead, 320))

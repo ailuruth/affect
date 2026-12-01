@@ -1,0 +1,17 @@
+{
+ "label": "silent-A",
+ "measured_utc": "2026-12-01T14:45:20Z",
+ "phases": {
+  "A": {
+   "seconds": 45.0,
+   "pauses": 0,
+   "resumes": 0,
+   "stops": 0,
+   "words_heard": 0,
+   "stop_latency_s_from_onset": [],
+   "stop_latency_s_p50": null
+  }
+ },
+ "replies_played": 8,
+ "her_seconds_played": 40.2
+}
