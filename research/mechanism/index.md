@@ -269,3 +269,19 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
   - Timing is partly the listener's own choice: humans differ, and random timing still scores 3.8/5.
   - Text instructions alone can move a turn model's timing over the human range (LPS-TC). So a state *can* in principle steer it, but instructions are prompt text, which the operator forbids.
   - The natural entry point is the **uptake** of opportunities the partner's speech cues, and their **form**, read off a per-frame turn model.
+
+## Reading round 7 (2026-12-01): for the internal-state redesign (problem-internal-state.md)
+
+### State-space and attention-based sequence models (stability and online memory)
+- [LRU](notes/orvieto-2023-lru.md): λ = exp(−exp(ν) + i·exp(θ)), so |λ| < 1 for every parameter; normaliser √(1−|λ|²); stable by construction.
+- [Mamba](notes/gu-dao-2023-mamba.md): selective SSM; Thm 1, the N = 1 case is a gated convex combination (state stays in the hull of its inputs).
+- [SSD / Mamba-2](notes/dao-gu-2024-ssd-mamba2.md): scalar-decay SSM = masked linear attention, y = (L ∘ CBᵀ)X.
+- [Linear transformers as fast-weight programmers](notes/schlag-irie-schmidhuber-2021-linear-transformers-fwp.md): the delta rule overwrites selectively, leaving orthogonal keys intact; capacity ≤ d orthogonal keys.
+- [DeltaNet, parallel](notes/yang-2024-deltanet-parallel.md): I − βkkᵀ has eigenvalues 1 and 1 − β‖k‖². Without decay there is no uniform norm bound.
+- [Gated DeltaNet](notes/yang-kautz-hatamizadeh-2025-gated-deltanet.md): S_t = α_t S_{t−1}(I − β_t k_t k_tᵀ) + β_t v_t k_tᵀ = decay plus one SGD step on ½‖Sk − v‖². With unit keys and α ≤ α_max < 1 it is a Frobenius contraction, so ‖S‖ ≤ V/(1 − α_max) (reader's derivation). **The cleanest stability hook.**
+- [TTT layers](notes/sun-2024-ttt-layers.md): the hidden state is a learner, updated by a gradient step on a self-supervised loss; linear TTT = linear attention, Nadaraya–Watson = softmax attention.
+- [Titans](notes/behrouz-2025-titans.md): memory updated by surprise (momentum SGD) with a forgetting gate; no stability result.
+- [Modern Hopfield](notes/ramsauer-2021-hopfield-is-all-you-need.md): energy E decreasing under the attention update (a CCCP step); contraction to a unique fixed point if β·m_max² < 1; exponential storage capacity. **A Lyapunov function to reuse.**
+- [LTC](notes/hasani-2021-liquid-time-constant.md) and [CfC](notes/hasani-2022-closed-form-cfc.md): bounded time constants. The fused step is a convex combination, so any box containing its terms is invariant.
+- [xLSTM](notes/beck-2024-xlstm.md) (qualitative), [RWKV-7](notes/peng-2025-rwkv7-goose.md) (a generalised delta rule; its eigenvalues lie in (−1, 1) under stated conditions), [S5](notes/smith-2023-s5.md) (exact ZOH with per-step Δ for irregular ticks).
+- **Compute:** all of these are well under 1 M multiply-accumulates per tick per layer at 10 Hz on CPU.
