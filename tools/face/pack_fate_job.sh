@@ -22,7 +22,7 @@ missing=()
 for f in FLAME2020.zip TextureSpace.zip; do
   if p=$(find_in "$f"); then cp "$p" "$T/face_fate/"; else missing+=("$f"); fi
 done
-for f in spherehead-ckpt-025000.pkl modnet_webcam_portrait_matting.ckpt mica.tar; do
+for f in spherehead-ckpt-025000.pkl modnet_webcam_portrait_matting.ckpt mica.tar antelopev2.zip buffalo_l.zip; do
   if p=$(find_in "$f"); then cp "$p" "$T/face_fate/weights_manual/"; else echo "optional, not found: $f"; fi
 done
 if [ ${#missing[@]} -gt 0 ]; then

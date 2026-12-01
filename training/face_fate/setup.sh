@@ -56,10 +56,18 @@ fi
 [ -f MICA/data/pretrained/mica.tar ] || gdown -q --id 1bYsI_spptzyuFmfLYqYkcJA6GZWZViNt -O MICA/data/pretrained/mica.tar
 [ -f MICA/data/pretrained/mica.tar ] || { echo "MICA weights missing: put mica.tar in weights_manual/ (README)"; exit 1; }
 mkdir -p ~/.insightface/models
-[ -d ~/.insightface/models/antelopev2 ] || { gdown -q --id 16PWKI_RjjbE4_kqpElG-YFqe8FpXjads -O ~/.insightface/models/antelopev2.zip
-  unzip -o -q ~/.insightface/models/antelopev2.zip -d ~/.insightface/models/antelopev2; }
-[ -d ~/.insightface/models/buffalo_l ] || { gdown -q --id 1navJMy0DTr1_DHjLWu1i48owCPvXWfYc -O ~/.insightface/models/buffalo_l.zip
-  unzip -o -q ~/.insightface/models/buffalo_l.zip -d ~/.insightface/models/buffalo_l; }
+# InsightFace's model packs: the operator's bundled copies (weights_manual/) first, then Google Drive
+for pack in antelopev2:16PWKI_RjjbE4_kqpElG-YFqe8FpXjads buffalo_l:1navJMy0DTr1_DHjLWu1i48owCPvXWfYc; do
+  name=${pack%%:*}; id=${pack#*:}
+  if [ ! -d ~/.insightface/models/$name ]; then
+    if [ -f "$HERE/weights_manual/$name.zip" ]; then
+      cp "$HERE/weights_manual/$name.zip" ~/.insightface/models/$name.zip
+    else
+      gdown -q --id "$id" -O ~/.insightface/models/$name.zip
+    fi
+    unzip -o -q ~/.insightface/models/$name.zip -d ~/.insightface/models/$name
+  fi
+done
 pip install -q opencv-python                      # the frame filter (tools/face/video_filter.py) runs here, with buffalo_l
 conda deactivate
 
@@ -122,7 +130,10 @@ if [ ! -f weights/modnet_webcam_portrait_matting.ckpt ]; then
     echo "MODNet: place weights/modnet_webcam_portrait_matting.ckpt by hand (README)"
   fi
 fi
-for f in ../weights_manual/*; do [ -f "$f" ] && [ "$(basename "$f")" != mica.tar ] && cp "$f" weights/; done 2>/dev/null || true
+for f in ../weights_manual/*; do
+  case "$(basename "$f")" in mica.tar|antelopev2.zip|buffalo_l.zip) continue ;; esac     # placed above, not FATE's
+  [ -f "$f" ] && cp "$f" weights/
+done 2>/dev/null || true
 # pre-cache the perceptual-loss networks torchvision and lpips download on first use
 python -c "import torchvision, lpips; torchvision.models.vgg16(weights=torchvision.models.VGG16_Weights.DEFAULT); lpips.LPIPS(net='vgg')" \
   >/dev/null 2>&1 || echo "VGG pre-cache failed; the first training step will download it"

@@ -18,6 +18,7 @@ stabilised video as `inputs/video.mp4`, and `inputs/ref/front.png`. Nothing to a
   `TextureSpace.zip`) next to setup.sh. Needed by MICA, metrical-tracker and FATE.
 - For the full-head completion (Q55): `weights_manual/spherehead-ckpt-025000.pkl` from FATE's README link
   (CUHK SharePoint), and `weights_manual/modnet_webcam_portrait_matting.ckpt` if the script's Google Drive fetch fails.
+- InsightFace's `antelopev2.zip` and `buffalo_l.zip` in `weights_manual/`, likewise when Google Drive refuses.
 - MICA's weights: `weights_manual/mica.tar`, when its Google Drive fetch is refused (the pack script bundles the copy in
   ~/Downloads; MICA's site needs a login). setup.sh stops with a clear message if neither source gives it.
   Without them the run trains on the video's own views only and says so.
