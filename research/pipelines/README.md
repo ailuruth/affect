@@ -10,6 +10,7 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 - [adopt-renderer-aec.md](adopt-renderer-aec.md): adoption notes, LAM_WebRender pinning, browser echo cancellation, server-side AEC3.
 - [adopt-live-audio-chain.md](adopt-live-audio-chain.md): adoption note joining B1, B2 and B4: AEC3 → Kyutai words as the barge-in gate → MaAI, with the files to change.
 - [adopt-voice-path.md](adopt-voice-path.md): adoption note for B3, Kokoro through mlx-audio with per-sentence output.
+- [adopt-audio-face.md](adopt-audio-face.md): adoption note for B5, a learned audio → ARKit mouth blended with the viseme track in `integration/ailurini/serve.py`.
 - [voice-expressive-tts.md](voice-expressive-tts.md): for the voice session. Expressive local TTS with non-verbal tags, quality evidence, Mac paths, aligners for timings, WORLD conflicts, evaluation tools.
 
 Rules used throughout:
@@ -27,6 +28,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v18 (2026-12-01, 09:46Z):** new adopt-audio-face.md (B5). Every top pick in area B now has an adoption note.
 - **v17 (2026-12-01, 09:46Z):** new adopt-voice-path.md (B3). Found: `Speech.speak` returns only after the whole reply is rendered, so per-sentence yielding is the main latency step, independent of the backend.
 - **v16 (2026-12-01, 09:45Z):** B5 checked against the project's own viseme code. They complement each other (different channels, closures vs lip shapes; wav2arkit leads the sound by ~67 ms). B5 stays "adapt", now as a blend.
 - **v15 (2026-12-01, 09:43Z):** project context from D173–D178 added at the top: the engine is stopped and the face is the Mac's work. A6 gains the timeout-and-retry requirement after the M6 hang.
@@ -229,6 +231,7 @@ Rules used throughout:
      - Run it per synthesised sentence before playback, so its ~2 s context adds no delay.
    - **What changes:** `engine/output/visemes.py` gains an optional learned path, kept deterministic as the fallback, or blended (learned co-articulation, phoneme closures for p/b/m).
    - **Reference wiring:** OpenAvatarChat's LAM handler.
+   - **Adoption note: [adopt-audio-face.md](adopt-audio-face.md).** The blend goes in `integration/ailurini/serve.py` `say()`. `rig.render_frame`'s per-blendshape maximum already merges tracks. Under D177 this is the item closest to current work.
 6. **Keep LAM_WebRender at the pinned `0.0.9-alpha.1`, and archive its source map. Benchmark it on the M1 Pro.** *Adopt.*
    - **Adoption note: [adopt-renderer-aec.md](adopt-renderer-aec.md)**, note 1.
    - **Version check:**
