@@ -226,8 +226,10 @@ window.__readback = async (targets, levels = [0.25, 0.5, 0.75, 1.0], heads = [])
 document.getElementById("mic").onclick = async () => {
   const audioWs = new WebSocket(`ws://127.0.0.1:${location.port}/audio`);
   audioWs.binaryType = "arraybuffer";
+  // ?aec=0 turns the browser's echo cancellation off, only for the echo comparison (tools/echo_check.py, D181)
+  const aec = new URLSearchParams(location.search).get("aec") !== "0";
   const stream = await navigator.mediaDevices.getUserMedia({ audio: {
-    echoCancellation: true, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+    echoCancellation: aec, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
   const ctx = new AudioContext({ sampleRate: 16000 });
   await ctx.audioWorklet.addModule("/worklet_audio.js");
   const node = new AudioWorkletNode(ctx, "capture");
