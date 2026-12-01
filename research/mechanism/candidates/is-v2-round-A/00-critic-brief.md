@@ -24,3 +24,7 @@ For EVERY candidate, in this order:
 Then name your **SINGLE MOST ORIGINAL** candidate among those you reviewed (it stays on the shortlist automatically), and list any objection you consider fatal.
 
 Scores (C1–C4) may be given as information, but they are NOT averaged and NOT used to drop.
+
+## Addendum 3 (2026-12-01T08:24:13Z): fresh-eyes candidates
+
+Candidates in research/mechanism/candidates/is-v2-fresh/ (labelled F1, F2, … in the order they land) were designed by parallel sessions without reading the repository. Review them exactly as A1–A8 and P1–P8, under the REPLACEMENT PROCEDURE above. Their terms may differ from this repository's; translate rather than penalise. Each gets two reviews.
