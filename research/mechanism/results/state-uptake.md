@@ -363,3 +363,43 @@ Both are struck through, with the correction next to them.
   - **(c)** run the engine at 10 Hz instead of 30 Hz, if the body fields' dynamics allow it, which is to be checked against a 30-Hz run on a sample. That is about a third of the cost.
 
 The stage-B pilot plants into a 10 % subset, so it needs n_t on only about 10 % of the data first, about 3 CPU-h per fold. That can start once (B1) and (B2) are answered.
+
+## Stage B, part 2: n_t's cost measured, and running at 10 Hz is exact with his face at neutral (2026-12-01T00:36:17Z)
+
+**Probe:** naturalistic train conversations through eval/drive.run with the installed day-1 fits:
+- the installed fits are readers, enc, lam, qhat, pop, ld, gates, turns, theta_end, surprisal;
+- his channels held at his neutral (his mean over the file);
+- his words at their end times, through the normaliser;
+- **her transcript words as the agent's heard turns** (PartnerSession.own_heard, already supported).
+
+**30 Hz against 10 Hz** (the same 3.1-min conversation; the 2-Hz tick readouts of the factual run's body):
+
+| field | 30 vs 10 Hz |
+|---|---|
+| E, A_L, K, P_play, I_lp, Dp_word, q_hat, q_trace, env_drop, env_rise, env_laugh, D, \|L_d\| | identical (max \|difference\| / sd = 0.000) |
+| h_word, env_progress | constant in this conversation, so they could not be compared |
+
+- **Why:** with his face constant, the body moves only on its 2-Hz ticks, from words, her turns and time. The frame rate does not enter.
+- **10 Hz is the floor:** the governor runs at 10 Hz and refuses any input rate that is not an integer multiple of it.
+- **So option (B3 c) is exact, not an approximation.**
+
+**Measured speed** (the spec's 1 ms/frame was a budget, not a measurement):
+
+| | ms per frame | ms per second of data |
+|---|---|---|
+| 30 Hz | 2.13 | 64 |
+| **10 Hz** | 2.84 | **28** |
+
+**Cost at 10 Hz, naturalistic train** (30,780 listener-minutes, about 1.85 M s), full ShadowPair:
+- **one pass about 15 CPU-h; five fold passes about 73 CPU-h;**
+- **the stage-B pilot's 10 % subset: about 1.5 CPU-h per fold.**
+- The shadow run alone would roughly halve these. That needs a ShadowPair option the build would add.
+
+**What this answers of the three questions:**
+- **(B2) Her factual acts:** her words already enter as the agent's heard turns through PartnerSession.own_heard. **No new hook is needed for her words.** Two parts of her acts are not inputs of the day-1 body in this code path:
+  - her speech timing other than her words' end times;
+  - her face.
+
+  **(B2′) for the search session:** is "her factual acts" in §2 meant to include more than her words? The engine's body has no route for her face or her voice timing as the agent's own acts. Today they reach only the rendered output.
+- **(B3):** run at 10 Hz, which is exact here. Five passes cost about 73 CPU-h, or one about 15.
+- **(B1)**, the mapping of n_t, is still open.
