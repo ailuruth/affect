@@ -80,3 +80,24 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - With a reverberant, low-passed path it degrades as the delay grows, and its delay estimate goes wrong (−23.9 ms estimated for 40 ms).
   - It is not a drop-in loudspeaker AEC.
   - The WebRTC AEC3 check (live-stack item B1) is the comparison to make on the same files.
+
+## SwiftF0 0.3.0, pyworld 0.3.5 and Silero VAD 6.3 on the same synthetic audio (2026-12-01, ~10:05Z)
+
+**Set-up:**
+- PyPI `swift-f0==0.3.0` (MIT, uploaded 2026-09-25), `silero-vad==6.3` and `pyworld==0.3.5`, on 1 CPU thread (Silero runs on torch).
+- Audio: the 34 s files from the MaAI check. The user voice is am_adam, the agent voice af_bella, 16 kHz.
+
+**SwiftF0:**
+- API, read from the installed package: `SwiftF0(threads=…, spin=…)`, `.detect(audio, sample_rate, fmin, fmax)` returning `PitchResult(pitch_hz, confidence, loudness_db, timestamps)` with a 16 ms frame step. There is also `.stream()` / `PitchStream` for live use. The parameter names differ from older examples (`fmin` belongs to `detect`, not the constructor), so pin the version.
+- Speed: 68 s of audio in 0.60 s on one thread, 114× real time. Its README claims about 180×; hardware differs.
+- Median F0 at confidence > 0.9: user 120.3 Hz, agent 206.4 Hz. That is plausible for a male and a female voice. pyworld's `harvest` gave a user median of 116.2 Hz on the same audio.
+- Only 94 of ~260 user frames passed confidence 0.9. The threshold needs tuning against pyworld on real speech.
+
+**pyworld 0.3.5 (the version the project pins):**
+- **Install trap:** it does `import pkg_resources`, which fails on a fresh Python 3.12 venv without `setuptools` (`ModuleNotFoundError`). Here it needed `setuptools<81` installed.
+- `harvest` ran 8.3× real time on one thread, so SwiftF0 is about 14× faster on this machine.
+
+**Silero VAD 6.3:**
+- `get_speech_timestamps`, defaults, 137–168× real time on one thread.
+- **Clean user channel:** found (10.5–13.8), (18.1–19.2), (19.3–21.0) against true spans of 10.2–14.4 and 17.9–21.6 s. Onsets are about 0.2–0.3 s late and ends about 0.6 s early with the default padding.
+- **Mic with the agent's echo:** five extra segments fall inside the agent-only stretches. Silero, like MaAI, takes echo as speech. That confirms the AEC-first order.
