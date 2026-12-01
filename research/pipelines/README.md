@@ -6,6 +6,7 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 - [live-stack.md](live-stack.md): real-time conversational avatar pipelines that run locally (area B). Covers open stacks, echo cancellation and barge-in, streaming TTS, audio → face, browser Gaussian renderers, and Apple Silicon runtimes.
 - [checks.md](checks.md): tools actually run in this session's container, with results.
 - [adopt-maai-timing.md](adopt-maai-timing.md): adoption note, MaAI `train/` for the timing model on Seamless.
+- [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md): adoption note, re-extracting Seamless faces with MediaPipe into the live channel space.
 
 Rules used throughout:
 - Facts come from primary sources (README, LICENSE, paper, model card, PyPI/npm, the repository's latest commit). Anything unconfirmed is marked **(unverified)**.
@@ -14,6 +15,11 @@ Rules used throughout:
 
 ## Version log
 
+- **v6 (2026-12-01, 09:12Z):** A1 checked on a real Seamless video, with a new adoption note (adopt-mediapipe-seamless.md).
+  - A keypoint crop is required.
+  - Re-extraction may triple the usable frames.
+  - `alignment_head_rotation` units and signs confirmed.
+  - A1 stays first, now with evidence.
 - **v5 (2026-12-01, 09:03Z):** A2 deepened. New adoption note adopt-maai-timing.md; MaAI's trainer runs end to end on CPU in the container, after six fixes listed under A2. No change in ranking.
 - **v4 (2026-12-01, 08:56Z):**
   - **A3 rewritten.** The engine already fetches Seamless per feature (v1). The open question is `movement_v4`, which re-extracts every feature (checks.md), not an added mask.
@@ -33,7 +39,14 @@ Rules used throughout:
 
 1. **Re-extract Seamless faces with MediaPipe FaceLandmarker, the same `.task` file the browser runs.** *Adopt.*
    - **Why:** Meta's extractors behind FAUValue and the head and gaze encodings are internal and unreleased. As things stand, the engine learns from one extractor (Meta's) and lives on another (MediaPipe). This step puts training data, live input and the avatar's own ARKit-52 output in one space.
-   - **Checked here (checks.md):**
+   - **Adoption note: [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md).**
+   - **Checked on a real Seamless video (checks.md, one file, one person):**
+     - Seamless videos are full-body portrait 1080×1920, and on full frames MediaPipe found **no** face. A crop from Seamless's own face keypoints gives 99.3 % detection at 3× real time per CPU process.
+     - The output goes through `face_map.p0` unchanged.
+     - MediaPipe tracked 65 % of the frames that Seamless's `is_valid` rejects, and 10 of 11 sampled rejected frames show a clear face. Re-extraction may roughly triple the usable face data. It needs its own occlusion flag: a hand over the mouth still yields a "face".
+     - `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the project's signs (r 0.90–0.99).
+     - FAUValue agrees with the blendshapes on brows, eyes, smile and jaw (r 0.62–0.89), but not on cheek raise, pucker or corner depressor (r ≈ 0).
+   - **Checked here, earlier:**
      - `mediapipe` 1.2.3 runs the same `face_landmarker.task` the project pins (identical SHA-256).
      - Speed: 12.5 ms per frame per CPU process.
      - Head roll from its 4×4 matrix tracks the applied roll (r = 0.999).
@@ -162,6 +175,7 @@ Rules used throughout:
 
 - **Data preparation (training/, research/data/):**
   - A1 items 1–3 and A2 items 4–5 are the parts of the job that should not be hand-built.
+  - **Answers to `engine/dyads/loader.py`'s open notes (one file):** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the same signs as `face_map.euler_deg`. `is_valid` drops whole 2 s blocks, many with a clear face.
   - Seamless's `head_encodings` and `gaze_encodings` come from Meta's Imitator models. The agent observed a `head_encodings` range of about −45…+31, which looks like degrees, while the paper's units suggest radians **(unverified)**.
   - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
 - **Voice:** Kokoro is the only small, Apache-licensed TTS here that returns timings. Of the LLM-codec TTS models with non-verbal tags (CSM, Orpheus, Dia, Chatterbox), several are dormant or retired (live-stack.md, part 2). None returns phoneme timings, so choosing one means taking item B5 (audio → face) as well.

@@ -149,3 +149,55 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - Moving to v4 means recomputing them, and handling files where v4 is not yet available. The package's `check_movement_v4_availability()` HEAD-probes this.
 - Which version is better is not settled by one file.
 - This is for the data-preparation session to decide. Note it in the manifest either way, so a job does not mix versions.
+
+## MediaPipe FaceLandmarker on a real Seamless video, through the project's own `face_map.p0` (2026-12-01, 09:02–09:07Z)
+
+**Set-up:**
+- File: dev file `V00_S0644_I00000129_P0799`, its `video/*.mp4` (HTTPS from dl.fbaipublicfiles.com) and its `boxes_and_keypoints/keypoints`.
+- Model: mediapipe 1.2.3 with the project's pinned `face_landmarker.task` (SHA-256 identical), VIDEO mode, decoded with PyAV, one CPU process.
+- Mapping: blendshapes ordered by `engine.boundary.face_map.ARKIT_52` (MediaPipe's `_neutral` dropped, `tongueOut` = 0), then `face_map.p0(bs, M)` and `face_map.euler_deg(M)`, imported read-only from the repository.
+- One person, one file. Everything below may not generalise.
+
+**The video:**
+- H.264, 1080×1920 portrait, 30 fps, 5,280 frames (176 s), 38.9 MB, so about 0.8 GB per participant-hour.
+- It shows the participant **full body, standing**, against a grey wall. The face is about 190×160 px.
+
+**Results:**
+1. **The whole frame does not work.** On full frames, FaceLandmarker found a face in **0 %** of frames. Its face detector sees a downscaled whole frame, where this face is too small.
+2. **A keypoint crop does.** A square crop of 2.5× the extent of Seamless's own 68 face keypoints (`keypoints[:, 23:91]`, confidence 0.96–0.98), smoothed over frames, found a face in **99.3 %** of frames.
+   - Time per frame: decode 2.5 ms, landmarker 8.4 ms.
+   - The whole file took 58.9 s, 3.0× real time in one process.
+   - `boxes_and_keypoints/boxes` is a pickled object array and was not opened. `keypoints` is a plain (T, 133, 3) float32 array.
+3. **`p0` takes the Python output unchanged** and returns the 33-dimensional channel vector `u` with its 23 face and head-gaze channels filled. The voice channels are NaN, as in the live path. Gaze (VG, HG) comes from the eyeLook blendshapes, so it is in the live space, unlike `gaze_encodings`.
+4. **Seamless's `is_valid` against a visible face.**
+   - `movement/is_valid` marks 34.1 % of frames valid (v4: 25.0 %), always in whole 60-frame (2 s) blocks.
+   - MediaPipe tracked 65.2 % of all frames that Seamless marks invalid.
+   - Of 12 sampled crops, 11 fell in invalid blocks; 10 of those 11 show a clear, unoccluded face. Frame 3500 has a hand over the mouth, and MediaPipe still returns a face there.
+   - Reading: in this file `is_valid` drops many usable frames in 2 s blocks. MediaPipe gives no occlusion flag, so a re-extraction needs its own (for example, hand keypoints near the face from the same `keypoints` array). v4's `is_occluded` was 0 % for this file, including frame 3500.
+5. **FAUValue against MediaPipe blendshapes** (Pearson r, 1,800 frames valid in both):
+
+   | Pair | r |
+   |---|---|
+   | EyesClosed ~ eyeBlink | 0.89 |
+   | InnerBrowRaiser ~ browInnerUp | 0.85 |
+   | UpperLidRaiser ~ eyeWide | 0.83 |
+   | LipCornerPuller ~ mouthSmile | 0.80 |
+   | JawDrop ~ jawOpen | 0.74 |
+   | BrowLowerer ~ browDown | 0.62 |
+   | CheekRaiser ~ cheekSquint | 0.05 |
+   | LipPuckerer ~ mouthPucker | 0.04 |
+   | LipCornerDepressor ~ mouthFrown | −0.02 |
+
+   - Brows, eyes, smile and jaw agree.
+   - Cheek raise, pucker and corner depressor do not agree in this file. Either one extractor misses them, or this person barely moves them.
+   - A FAU → ARKit regression (option b of A1) would be weak on those channels.
+6. **`movement/alignment_head_rotation` units and axes** (600 valid frames, against `face_map.euler_deg` on MediaPipe's matrix):
+
+   | Column | MediaPipe angle | Slope (deg per unit) | Offset | r |
+   |---|---|---|---|---|
+   | 0 | pitch | 59.3 | −5.6° | 0.90 |
+   | 1 | yaw | 53.8 | +4.4° | 0.96 |
+   | 2 | roll | 61.1 | −0.2° | 0.99 |
+
+   - The columns are **[pitch, yaw, roll] in radians** (180/π = 57.3), with the same signs as the project's own Euler convention on MediaPipe's transform.
+   - This answers `engine/dyads/loader.py`'s note "signs not yet confirmed; units radian-like" for this file. The camera here is Seamless's, so it says nothing about the operator's camera.
