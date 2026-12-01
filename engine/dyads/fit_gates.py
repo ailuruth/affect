@@ -45,8 +45,8 @@ from engine.shadow.shadow import Run
 from engine.state.body import Session, SlowInputs
 from engine.state.types import Utterance, heard_at_playback
 
-SAMPLES = EMB.MODELS_DIR / "fitted" / "gate_samples.npz"
-OUT = EMB.MODELS_DIR / "fitted" / "gates.npz"
+SAMPLES = EMB.FITTED_DIR / "gate_samples.npz"
+OUT = EMB.FITTED_DIR / "gates.npz"
 FS, SLOW_DT = REC.FS, 0.5
 RETURN_WIN, SIZE_S, GO_S, GO_EVERY = (0.3, 1.5), 1.0, 3.0, 4
 

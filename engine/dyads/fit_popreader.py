@@ -25,7 +25,7 @@ from engine.dyads import fit_lambda as FL
 from engine.dyads import loader as Ld
 from engine.dyads.calibrate import calibrate, person_of, scales
 
-OUT = EMB.MODELS_DIR / "fitted" / "popreader.npz"
+OUT = EMB.FITTED_DIR / "popreader.npz"
 WINDOW_S = 20.0
 TOPIC = 16
 

@@ -30,7 +30,7 @@ from engine.dyads import loader as Ld
 from engine.dyads.calibrate import calibrate, person_of, scales
 from engine.routes.learned_t import BIN_S, N_BINS, ListenerDisplay
 
-OUT = EMB.MODELS_DIR / "fitted" / "listener_display.npz"
+OUT = EMB.FITTED_DIR / "listener_display.npz"
 FITTED_ROWS = ("BI", "BO", "LD", "LP", "CR", "HP", "TILT")
 HELD_ZERO = {"VG": "gaze axes undocumented", "FR": "no audio downloaded", "EN": "no audio downloaded",
              "RT": "target needs a definition"}

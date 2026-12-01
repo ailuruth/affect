@@ -45,11 +45,18 @@ def violations(src: str, path: str = "<src>", in_engine: bool = False) -> list:
     return out
 
 
+# The one exception, by the operator's instruction (D167, 2026-12-01: "score them against front_neutral with ArcFace"
+# and "report likeness metrics"; Q54 asks him to confirm it): ArcFace identity similarity between the avatar's renders
+# and its own reference images, offline, in these two asset tools only. Never on a user, never in engine/ or eval/.
+ALLOWED = {("tools/face/arcface_screen.py", "insightface"), ("tools/face/likeness_csim.py", "insightface")}
+
+
 def test_repository_clean():
     bad = []
     for top in ("engine", "eval", "tools"):
         for p in sorted((ROOT / top).rglob("*.py")) if (ROOT / top).exists() else []:
             bad += violations(p.read_text(encoding="utf-8"), str(p.relative_to(ROOT)), in_engine=top == "engine")
+    bad = [v for v in bad if not any(v[0] == f and pkg in v[2] for f, pkg in ALLOWED)]
     assert bad == []
 
 

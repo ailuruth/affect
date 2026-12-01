@@ -25,7 +25,7 @@ from engine.boundary.asr.normaliser import normalise
 from engine.dyads import loader as Ld
 
 SPLITS = Ld.SPLITS
-WORDS_MODEL = EMB.MODELS_DIR / "fitted" / "words_trigram.npz"
+WORDS_MODEL = EMB.FITTED_DIR / "words_trigram.npz"
 DISCOUNT = 0.75
 MIN_COUNT = 2
 BOS, EOS, UNK = "<s>", "</s>", "<unk>"

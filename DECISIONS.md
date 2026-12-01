@@ -1557,3 +1557,65 @@ The governor and ledger stay as the second line. **F22's late engagement on some
 - **Kept:** the previous LAM avatar, front.zip, stays installed as the fallback.
 
 **To change:** set engine/config/avatar.txt (or AFFECT_AVATAR) to front.zip; or convert another UIKA export with tools/face/uika_to_lam.py --avatar-npz.
+
+## D171. Preventing copying is not a goal; the anti-copy machinery stops being a requirement (operator, 2026-12-01; recorded 2026-12-01T06:58:45Z)
+
+**What:**
+- Mirroring may emerge and is not stopped.
+- No longer requirements:
+  - the copy ledger;
+  - the per-expression copy ceilings c_k;
+  - the route budgets (T/H/R, the KL caps / ε_T) as copy guards;
+  - the scaled safety net (governor revision 2, the evidence floor);
+  - the F22 falsifier and its diagnosis.
+- Kept: innate physical limits of the face and voice.
+- In Q18's rule, "copying never an attractor" is dropped. The rest stands unless the mechanism session replaces it.
+- The old records (D104, Q35, F22.seamless.v1, the safety-net design) stay as history.
+
+**Stopped now** (measurements whose only purpose was copy prevention):
+- the F22 diagnosis hand-off (to-test/f22-diagnosis.md);
+- the F22 falsifier runs (eval/f22_recorded.py, eval/f22_delayed_copy.py);
+- BC1, the ε_T cost measurement (to-test/epsilon-cost.md), together with its question Q51.
+
+M6 (state uptake) is not a copy guard and continues.
+
+**To remove in the coming ticks, each with its tests.** The engine runs unchanged until then:
+1. **engine/shadow:** the governor and ledger leave the output path. Rendered = the factual output within the innate physical limits (one-sided channels clipped, the muscle filter). The shadow run stays as long as anything else uses it (the factual/shadow split also serves Principle 6's old F→T firewall; see D172).
+2. **engine/config/innate.py:** the copy ceilings c_k and the ledger's constants. The physical limits stay.
+3. **engine/invariants/asserts.py:** A3, A4 and A4g (the ledger and governor checks). A9 (the laugh synth) stays.
+4. **eval/:** the F22 harnesses, plus the parts of lesions, switches, dry_run and mirror that exist for the net.
+5. **tests:** test_governor, test_ledger_injected, test_ledger_regression and test_ledger_30hz, and the net cases in test_eval_harnesses and test_shadow.
+6. **research/build/spec.md:** the sections stating the net, the ledger and F22 as requirements are marked superseded by D171.
+
+## D172. Principle 6 rewritten: social bonding is a satiable need whose satisfiers are learned from (operator, 2026-12-01; recorded 2026-12-01T06:58:45Z)
+
+**What:**
+- brief.md's Principle 6 now carries the operator's wording.
+- Social bonding is one of the satiable homeostatic needs. The partner's affiliative signals (smiles, laughter, warmth in voice and words, attention) satisfy it and are learned from by living.
+- It satiates, so nothing maximises his expressions, and nothing optimises his face, smile count or engagement as an objective.
+- **Replaces:** "the user's expressions are evidence only, never reward" (the brief's old Principle 6 and the loop rules' wording).
+
+**Where it changes specs and code** (the details: research/mechanism/results/operator-decisions-2026-12-01.md):
+- **The mechanism search's constraints are built on the old rule:**
+  - K4 ("learning and scoring never read his face", citing Principle 6) and K4b ("conditioned on, never optimised or learned from");
+  - and from them, the two-sector body (B_T learns only from words, own acts and time; B_F felt but never teaching).
+  These are the search session's to revise. A bond need, satiated by his affiliative signals, now has to be learned from his face and voice.
+- **Engine:**
+  - the A5 invariant and the factual/shadow T-field comparison enforce that nothing his face moves reaches the learning (T) state, so they become a design question, not a requirement;
+  - the drive set (E, A, V, K, P, I) has no bond need as such: K (in-session contact) is the nearest.
+
+  Nothing in the engine changes until the mechanism session specifies the bond need. Building it ad hoc would be a hand-written rule.
+- **M6:** n_t is defined as B_T plus the shadow (K4's sectors). If the sectors change, n_t's definition follows the search session's revision.
+- **The loop's own rule** "the user's expressions are evidence, never reward" is superseded for the build by this decision.
+
+## D173. Her face from a video: per-subject optimisation (operator, 2026-12-01; recorded 2026-12-01T06:58:45Z)
+
+**What:**
+- The operator will make a 20–60 s image-to-video clip of her from REF's front view.
+- **The GPU package to prepare:**
+  - ArcFace frame filtering against REF's front view, reporting the kept spans;
+  - FLAME tracking with a published tracker (for example VHAP);
+  - per-subject training with a published method, picked by published metrics (GaussianAvatars, FlashAvatar or FATE; FATE for a full 360° head), initialised from her UIKA avatar if the method allows;
+  - output as FLAME-bound Gaussians for the page's FLAME mode, with test vectors;
+  - one Ampere GPU, one command, a log, ALL_DONE.
+- **The current UIKA avatar (D170) stays live** until the new one is measured by ArcFace CSIM against REF, per yaw.

@@ -16,7 +16,10 @@ from engine.invariants.asserts import check_a17_model
 
 MODELS_DIR = Path(os.environ.get("AFFECT_MODELS_DIR", Path.home() / "affect-models"))
 MODEL_DIR = MODELS_DIR / "all_minilm_l6_v2"
-PROJECTION = MODELS_DIR / "fitted" / "embed_projection_64.npz"
+# AFFECT_FOLD=k (offline in-fold refits only, engine/dyads/folds.py): every fitted file lives in fitted_fold{k}/
+FOLD = os.environ.get("AFFECT_FOLD")
+FITTED_DIR = MODELS_DIR / ("fitted" if FOLD is None else f"fitted_fold{int(FOLD)}")
+PROJECTION = FITTED_DIR / "embed_projection_64.npz"
 
 
 class NotFitted(RuntimeError):

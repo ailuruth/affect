@@ -2,6 +2,29 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Operator decisions, 2026-12-01 (given in chat; recorded 2026-12-01T06:58:15Z): copying is not prevented; Principle 6 rewritten; her face from a video
+
+1. **Preventing copying is not a goal.** Humans mirror each other unconsciously; mirroring may emerge and is not something to stop.
+   - Remove the anti-copy machinery as a requirement: the copy ledger, the per-expression copy ceilings, the route budgets (T/H/R and the KL caps) as copy guards, the scaled safety net, and the F22 diagnosis. Keep innate physical limits of the face and voice (what a face can physically do), but not limits whose purpose is to prevent copying.
+   - In Q18's rule, drop "copying never an attractor". The rest of the rule (per-channel strengths set by context and relationship, sign-flippable) stays unless the mechanism session replaces it.
+   - Record this as a new decision; keep the old records as history. Update brief.md and any spec, test or ledger file that states anti-copy as a requirement. Stop measurements whose only purpose was copy prevention.
+2. **Principle 6 is rewritten.**
+   - Old: the user's expressions are evidence only, never reward.
+   - New: social bonding is one of the agent's satiable homeostatic needs, like the others in the brief. The partner's affiliative signals (smiles, laughter, warmth in voice and words, attention) satisfy it and are learned from by living, the way other needs' satisfiers are.
+   - Because the need satiates, the agent is not maximising the user's expressions: once the bond need is met, its pull fades. Nothing optimises the user's face, smile count or engagement as an objective.
+   - Update brief.md with this wording and say where it changes code or specs.
+3. **The face, from a video.** The operator will make a 20–60 s video of her at home with an image-to-video model, from REF's front view: plain background, slow head turns left, right, up and down, talking, smiling, laughing, blinking. Per-subject optimisation from a video is the standard way to get one specific identity at high fidelity; feed-forward models (LAM, UIKA) fill unseen sides with an average face, which is why her profile looks wrong. Prepare the GPU package now:
+   - **Frame filtering:** ArcFace cosine against REF's front view per frame; keep only spans that stay the same person; report the kept spans.
+   - **FLAME tracking** with a published tracker used as released (for example VHAP, used by GaussianAvatars' authors).
+   - **Per-subject training** with a published method with released code, picked by published metrics: GaussianAvatars, FlashAvatar or FATE (a full 360° head from monocular video, which matters for her profile). Consider initialising from her UIKA avatar if the method allows it.
+   - **Output:** FLAME-bound Gaussians for the page's FLAME mode, with test vectors like the UIKA export.
+   - One Ampere GPU, one command, a log, ALL_DONE at the end; state the time and GPU memory.
+   - Keep the current UIKA avatar live until the new one is measured. Measure the new one with ArcFace CSIM against REF, per yaw, as before.
+
+**Consequences recorded by the build loop:**
+- **Q51** (Kyutai lag numbers for BC1, the ε_T cost) is **moot**, since the route budgets were BC1's subject. **Q52** and **Q53** stand, but Q53 (long hair) may be superseded by the video-trained avatar.
+- **The ArcFace exception** in tests/test_imports.py, which lets the asset tools import insightface, is covered by decision 3 (ArcFace frame filtering) and by D167.
+
 ## Q53. Her long hair: the references show it past the shoulders, UIKA stops at the shoulders. How to add it? (2026-11-30T22:15:44Z)
 
 **The gap:**

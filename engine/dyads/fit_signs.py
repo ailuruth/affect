@@ -23,7 +23,7 @@ from engine.config.innate import ENTRIES
 from engine.dyads import loader as Ld
 
 SPLITS = Ld.SPLITS
-OUT = EMB.MODELS_DIR / "fitted" / "dyad_sign_prior.npz"
+OUT = EMB.FITTED_DIR / "dyad_sign_prior.npz"
 _P = ENTRIES["sign_prior"].value
 FACE = list(ENTRIES["face_channels"].value)
 FPS10 = 10.0

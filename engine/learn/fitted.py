@@ -19,7 +19,7 @@ import numpy as np
 
 from engine.boundary import embed as EMB
 
-FITTED = EMB.MODELS_DIR / "fitted"
+FITTED = EMB.FITTED_DIR
 EMPTY_RELEASED = 86
 REGISTRY_LOG = Path(__file__).resolve().parents[2] / "research" / "eval" / "registry" / "log.jsonl"
 F24_TESTS = {"F24.qhat.calibration.v1": "qhat", "F24.qhat.calibration.v2": "qhat"}

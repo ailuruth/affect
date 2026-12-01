@@ -30,7 +30,7 @@ from engine.learn.objectives import ridge
 from engine.routes.free_display import pi_tilde0
 
 SPLITS = Ld.SPLITS
-OUT = EMB.MODELS_DIR / "fitted" / "lambda.npz"
+OUT = EMB.FITTED_DIR / "lambda.npz"
 LAM = 5.0
 MASK = ("LP", "CR", "BU_L", "BU_S")
 AFTER = (0.5, 5.0)
@@ -73,8 +73,17 @@ def targets(speaker_tr, listener_read, listener_valid) -> list:
 
 
 def train_paths() -> tuple:
-    """(reduced train files present, number of train files planned with a V00 stream)."""
+    """(reduced train files present, number of train files planned with a V00 stream). With AFFECT_FOLD=k set
+    (engine/dyads/folds.py), every interaction touching a person of fold k is left out, in both roles, from both."""
     train = set(json.loads(SPLITS.read_text())["files"]["train"])
+    if EMB.FOLD is not None:
+        from engine.dyads.calibrate import person_of
+        from engine.dyads.folds import touches_fold
+        k = int(EMB.FOLD)
+        people = collections.defaultdict(set)
+        for f in train:
+            people[f.rsplit("_P", 1)[0]].add(person_of(f))
+        train = {f for f in train if not touches_fold(people[f.rsplit("_P", 1)[0]], k)}
     paths = [p for p in sorted((Ld.ROOT / "reduced").glob("*/*/*.npz")) if p.stem in train]
     return paths, sum(1 for f in train if f.startswith("V00_"))
 

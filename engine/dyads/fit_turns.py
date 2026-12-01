@@ -39,7 +39,7 @@ from engine.dyads.fit_text import EOS, KneserNey
 from engine.dyads.reduce import AU_MAP, HEAD
 from engine.routes.learned_t import TurnModel
 
-OUT = EMB.MODELS_DIR / "fitted" / "turns.npz"
+OUT = EMB.FITTED_DIR / "turns.npz"
 SIL_MIN, FIRST, STEP, HORIZON = 0.2, 0.2, 0.5, 0.5
 MAX_SAMPLES = 2_000_000          # float32 [n, 64]: 0.5 GB; the words model itself takes about 3 GB
 RIDGE = 1e-4

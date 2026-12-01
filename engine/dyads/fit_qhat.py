@@ -32,7 +32,7 @@ from engine.dyads.fit_text import KneserNey
 from engine.dyads.laughs import laugh_onsets
 from engine.routes.gates import basis
 
-OUT = EMB.MODELS_DIR / "fitted" / "qhat.npz"
+OUT = EMB.FITTED_DIR / "qhat.npz"
 INPUTS = tuple(ENTRIES["qhat_form"].value["inputs"])
 WIN = tuple(ENTRIES["qhat_target"].value["window_s"])
 _B = ENTRIES["gate_basis"].value

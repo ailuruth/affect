@@ -29,7 +29,7 @@ from engine.dyads.calibrate import calibrate, person_of, scales
 from engine.dyads.fit_text import KneserNey
 from engine.dyads.reduce import HEAD
 
-OUT = EMB.MODELS_DIR / "fitted" / "theta_end.npz"
+OUT = EMB.FITTED_DIR / "theta_end.npz"
 L_BUDGET = (2.2, 3.5)                        # spec §1.8 latency budget p50, p90 (r6 §6.5): not measured yet
 THETAS = np.round(np.arange(0.05, 0.96, 0.05), 2)
 
