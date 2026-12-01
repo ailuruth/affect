@@ -415,7 +415,7 @@ The restoring prior toward ½ (C8 O1 repair c) means ownership moves only as evi
 | S2 open bid (hers) | she releases act k | m₀ · min(1, ‖Σ_m K_{j,m}(κ) a_k‖ / γ̄): its identified **answerability**; no hand list of "bid acts" | a_k | me |
 | S3 open bid (his) | his act ends (φ̂ → 1) | m₀ · min(1, ‖Γ^rev₀(â)‖ / γ̄) | Γ^rev₀(â): the reply she would owe | him |
 | S4 unsaid | Claude queues a phrase | m₀^sp per phrase | its speech act a^sp | Claude |
-| S5 intent | Claude's inner note (decision 0.3: Claude's output is allowed) | m₀^int | W_I Enc(inner) | Claude |
+| S5 intent | Claude's inner note (Claude's output; K9 allows it) | m₀^int | W_I Enc(inner) | Claude |
 | S6 cold answer | an answer that the bond rejects as misfit (§2.7) | its unabsorbed mass | the bid's key | him |
 | S7 aged bid | an open bid unanswered after T_bid = 30 s, or at session end | its remaining mass | unchanged, kind → held | unchanged |
 
