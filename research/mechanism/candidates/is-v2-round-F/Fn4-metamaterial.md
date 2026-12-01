@@ -584,7 +584,7 @@ All of Seamless Interaction (4,065 h; 64,739 interactions; 4,284 people; meta-20
 
 ### 10.2 Things the design leaves partly specified
 
-- The exact two-phase construction for intake vs leak pulses when both arrive in one tick (order of application: leak first is the current choice).
+- The down-count. The scratch check (§0.5 a) verified counting up only. Opening the top crease on an intake pulse needs a second, reverse-coupled two-phase path (each crease also loaded by its successor's state, gated by the unfold pulse). Its inequalities are the mirror image of the up-count's, but they have not been checked numerically. Also open: the order of application when an intake pulse and a leak pulse arrive in the same tick (leak first is the current choice). Propositions 4.1–4.2 rest on the count being exact, not on this construction; if the reverse path proves fragile, the ratchet's count can be kept as an exact integer register updated by the pulses, with its creases set from the register. That loses only the lattice form of the need.
 - How person sheets for strangers are allocated (on first presence; reclaimed if never seen again within a month).
 - Night-pass rates (opening tops, kirigami thresholds) are set by hand at first; they are temperament parameters, not behaviour rules, but are not learned.
 
