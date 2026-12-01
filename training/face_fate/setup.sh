@@ -27,18 +27,21 @@ log() { echo; echo "== $(date -u +%H:%M:%SZ) $*"; }
 envexists() { conda env list | awk '{print $1}' | grep -qx "$1"; }
 
 log "FLAME 2020 (once, for all four)"
-if [ ! -f FLAME2020.zip ]; then
-  : "${FLAME_USERNAME:?set FLAME_USERNAME and FLAME_PWD, or put FLAME2020.zip next to setup.sh}"
+if [ ! -f FLAME2020.zip ] || [ ! -f TextureSpace.zip ]; then
+  : "${FLAME_USERNAME:?set FLAME_USERNAME and FLAME_PWD, or put FLAME2020.zip and TextureSpace.zip next to setup.sh}"
   urle() { python3 -c "import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=''))" "$1"; }
   U=$(urle "$FLAME_USERNAME"); P=$(urle "$FLAME_PWD")
-  wget -q --post-data "username=$U&password=$P" -O FLAME2020.zip \
+  [ -f FLAME2020.zip ] || wget -q --post-data "username=$U&password=$P" -O FLAME2020.zip \
     'https://download.is.tue.mpg.de/download.php?domain=flame&sfile=FLAME2020.zip&resume=1'
-  wget -q --post-data "username=$U&password=$P" -O TextureSpace.zip \
+  [ -f TextureSpace.zip ] || wget -q --post-data "username=$U&password=$P" -O TextureSpace.zip \
     'https://download.is.tue.mpg.de/download.php?domain=flame&resume=1&sfile=TextureSpace.zip'
 fi
 wget -q -nc 'https://files.is.tue.mpg.de/tbolkart/FLAME/FLAME_masks.zip' -O FLAME_masks.zip || true
 mkdir -p flame2020 && unzip -o -q FLAME2020.zip -d flame2020
+# some copies of FLAME2020.zip hold their files inside a FLAME2020/ folder: flatten it
+if [ ! -f flame2020/generic_model.pkl ] && [ -d flame2020/FLAME2020 ]; then mv flame2020/FLAME2020/* flame2020/ && rmdir flame2020/FLAME2020; fi
 [ -f flame2020/generic_model.pkl ] || { echo "FLAME2020.zip has no generic_model.pkl"; exit 1; }
+[ -f TextureSpace.zip ] || { echo "TextureSpace.zip is missing: metrical-tracker needs FLAME's texture space. Put it next to setup.sh (flame.is.tue.mpg.de, Downloads, 'FLAME texture space') or set FLAME_USERNAME and FLAME_PWD"; exit 1; }
 
 log "MICA (identity), as its install.sh does, without the interactive prompt"
 [ -d MICA ] || git clone -q https://github.com/Zielon/MICA.git

@@ -1770,3 +1770,6 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
 **The package:** assets/face_fate_upload.tar.gz (17 MB) replaces the old one. It holds the stabilised video as inputs/video.mp4, front.png, the filter and the FATE scripts (D174; SphereHead completion included, Q55 a). The README is updated; no input needs adding. Claude in chat runs it on RunPod.
 
 **Q58** is answered by this decision. **Q53** is reopened for the new face.
+- **The package made self-contained (2026-12-01T12:09:04Z).** The operator put FLAME2020.zip (154 MB) and spherehead-ckpt-025000.pkl (571 MB) in ~/Downloads; the pack script now bundles them (FLAME next to setup.sh, SphereHead in weights_manual/). The package is 700 MB.
+  - **Fixed:** this FLAME2020.zip keeps its files in a FLAME2020/ folder, which would have failed setup.sh's check and the copies into MICA and metrical-tracker. setup.sh now flattens it; checked on this zip.
+  - **Still needed on the GPU machine:** FLAME's TextureSpace.zip (metrical-tracker uses it) or FLAME_USERNAME/FLAME_PWD. setup.sh now stops at once, with that message, if neither is there. MODNet is fetched from its Google Drive folder; if that fails, the completion is skipped and the log says so.
