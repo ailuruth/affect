@@ -128,3 +128,13 @@ Real-time factor, per-frame latency and peak memory beside the engine, for VAP a
 - The 12 GB cap holds with 3.1 GB to spare. The earlier additive estimate (about 9.9 GB) was high.
 - **The Mac itself was tight.** It has 16 GB of RAM; during the run, system-wide free memory fell to 34 %, and swap stood at 7.2 GB used afterwards (cumulative, including the operator's other apps). Free memory was back at 77 % once the run ended.
 - **The two M6 shards are the largest other residents,** about 1.5 GB each. When the operator talks to her live, stopping them avoids swap pressure on the stack. They resume where they stopped: `pkill -f m6_extract_z`, then restart with the same command.
+
+## The live stack with the copy guards off (D171 step 1) and M6 stopped (D175) (2026-12-01T08:07:04Z)
+
+**The engine:** a 90-s load session with every live component, whose core steps `ShadowPair` in real time with the new default net ("off"). It ran without an error.
+- **Peak:** 6.12 GB, against 6.68 GB on the earlier measurement (median 5.35 GB, against 6.05).
+- **The difference is load, not the net:** M6's two extraction processes were still running then and are stopped now.
+
+**The page:** render_loop_check gives 60 fps; engine → drawn 16.8 / 24.0 / 25.8 ms (p50 / p95 / p99); the closed loop reads LP 0.8 as 0.49 and JO 0.8 as 0.78, unchanged.
+
+**With Chrome's 2.22 GB measured earlier,** the whole live stack is at most about 8.3 GB, against the 12-GB cap.
