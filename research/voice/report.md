@@ -73,10 +73,10 @@ Speed is reported as information only, and the 12 GB cap applies to the final ch
 - RTF 1.22 at 4-bit, peak 3.1 GB alone.
 - It ranks below the other two-sound candidates on quality.
 
-**CosyVoice 2 not measured: no room on disk.**
+**CosyVoice 2 not measured: no room on disk, then skipped (operator, 2026-12-01).**
 - It needs about 4.1 GB of weights and about 1.5 GB for its own PyTorch environment (no maintained Apple port; `mlx-audio-plus` lists none).
 - During this work free disk stayed between 24 and 30 GiB, with other sessions writing. The room above the 26 GiB floor was under 2 GiB when its turn came.
-- It needs about 6 GB freed elsewhere first.
+- It would need about 6 GB freed elsewhere first. The operator chose to skip it.
 
 **None of the three changes the choice.** None documents all four sounds, and Ming-3.0 still ranks first among those that fit.
 
@@ -200,7 +200,7 @@ The first Ming samples were 0.3 s long whenever a tag or caption was present. Th
 | Resemble Dramabox | needs a 12B text encoder, over 20 GB | survey, "Other 2026 models" |
 | ZONOS2, MOSS-TTS 8B | 15–17 GB | survey |
 | OpenAudio S1-mini | gated: the operator would have to accept its terms on Hugging Face | [survey](survey.md#fish-audio-s2-pro-openaudio-s1--s1-mini-fish-audio-drama-3) |
-| CosyVoice 2 / Fun-CosyVoice3 | no room on disk when its turn came (see "Challengers"); no maintained Apple port | [survey](survey.md) |
+| CosyVoice 2 / Fun-CosyVoice3 | no room on disk when its turn came, then skipped by the operator (see "Challengers"); no maintained Apple port | [survey](survey.md) |
 | VibeVoice, Kyutai TTS / Pocket TTS, Phonon, Voxtral TTS, Zonos v0.1, IndexTTS2 | no non-verbal tags documented (IndexTTS2 also slower than real time on an M3 Max, and its licence forbids improving other models) | survey |
 | Chatterbox 500M 8-bit, Qwen3 other variants | covered by the measured build of the same model | – |
 

@@ -29,6 +29,7 @@ The voice session's decisions, numbered V1 and up. Each can be reversed; the "To
 - **Measured** (research/voice/report.md, "The live path"):
   - first audio: median 1.42 s;
   - whole live stack with the face page: 11.46 GB peak.
+- **Confirmed** (operator, 2026-12-01): the measured rule stands; Kokoro stays as the fallback; CosyVoice is skipped.
 
 **To change:** a new operator decision. The face window then goes back to engine/output/tts.py (Kokoro).
 
