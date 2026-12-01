@@ -1,5 +1,7 @@
 # D5: the Resonant Core, deeper. One operation, Sympathetic Cadence, with routing and landscape the same matrix
 
+> **Erratum 2026-12-01 (operator decision; round-E pre-§7 fix):** draft length no longer depends on the state; max_tokens is a fixed constant (§9.4 and the graft table changed). Nothing else changed.
+
 Designer D5, IS-v2 round D, written 2026-12-01. Row D5 of round-D/00-brief.md §2. A full rewrite of B5 (round-B/B5-boldest-resonant-core.md, which stays as it is).
 
 **What I read:**
@@ -235,7 +237,7 @@ Each response is a change (C) or a stated reason to keep (K). "§x" points to wh
 | **Clock-keyed anticipation** | C10 (CC5) | 24-h and 7-day clock strings as pinned sources; bells carry the clock phase of their casting. "He usually calls at six" rings before he calls; a missing call is a deceptive cadence | §6.7 |
 | **Words as the body she would be in to say them** | C6 G_text (CC1) | Words reach the meter and the strings through her own force space, from day one (B5's word channel started at 0 and opened only by living, B5 open 8) | §6.6 |
 | **Release noise as instrument at longer lags** | C9 (CC1) | B5 identified echo only at 0–1.5 s. The draft draw and onset jitter identify his answers at 1.5–8 s, which switch (a) needs | §7.5 |
-| **Draft length by max_tokens** | C11 (CC2) | A state-set API parameter, not prompt text: the projected cadence point of her R2 phrase strings sets max_tokens | §9.4 |
+| ~~Draft length by max_tokens~~ (withdrawn 2026-12-01) | C11 (CC2) | Withdrawn: max_tokens is now a fixed constant; length variety only from the K drafts | §9.4 |
 | **Recession constant per region (Kuppens inertia)** | C1 (CC1) | An affective-science test of the regions, for evaluation only | §13 |
 
 ### 2.2 Considered and not taken
@@ -676,7 +678,7 @@ $$s_k=\frac{1}{\sigma_s}\Bigl[\sum_a\hat w_a\,\bigl|\langle a^{f}_a,\Delta_{k,a}
 - The draw is random (≤ log K nats per choice) and doubles as an instrument (§7.5). τ_s is part of temperament (switch h): a low gain gives "moved, but talks as if not" (CC5's alexithymia point).
 - Training: L_say, InfoNCE of the score for the real next utterance (delivered at a Claude-like latency, L ~ U(0.3, 4) s) against 31 negatives.
 
-**When:** Claude is called at floor transitions, when the floor projects her turn, and when a bell rings strongly. Drafts are discarded if the floor flips to him before they arrive (C7's graft, by the floor state, not text). **Length:** max_tokens is set from the projected cadence point of her R2 phrase strings (an API parameter, not prompt text; C11's graft via CC2).
+**When:** Claude is called at floor transitions, when the floor projects her turn, and when a bell rings strongly. Drafts are discarded if the floor flips to him before they arrive (C7's graft, by the floor state, not text). **Length:** max_tokens is a fixed constant (erratum 2026-12-01: it was set from the projected cadence point of her R2 phrase strings, a state-dependent channel to Claude; removed under the operator's pre-§7 fix). Length variety comes only from the K drafts, among which the core picks.
 
 **Down:** her spoken words pluck R1 at their TTS timings, injected at each partial's phase reference so what she says adds to what rings; her utterance plucks R2/R3. An optional unspoken aside from Claude plucks R2/R3 and turns pegs through tanh(P^λ e) Δλ_max (reappraisal as retuning).
 

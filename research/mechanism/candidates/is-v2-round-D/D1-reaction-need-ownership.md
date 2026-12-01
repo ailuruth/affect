@@ -1,5 +1,9 @@
 # IS-v2 round D, D1: the labelled reactor, deeper (reaction, need, ownership)
 
+**Edited 2026-12-01 (operator decision; round-E pre-§7 fix): s_ans now means the fraction of identified answers that count; every use converted; behaviour unchanged.** Echoes never count (A^e enters intake only in ablation 2 of §9.5). See candidates/is-v2-round-E/pre-s7-fixes.md §1.
+
+**Erratum 2026-12-01 (round-E pre-§7 fix):** Claude's max_tokens is now one fixed constant for every draft, never a function of the state (§6.3; §12 graft row G8; §13 K9 row). Before, each fork's max_tokens was drawn around the length her predicted-utterance readout expected. Length variety now comes only from the K drafts Claude writes under the same fixed settings, and the core picks among them.
+
 Designer D1, written 2026-12-01. Row D1 of round-D/00-brief.md §2. A full rewrite of B1 (candidates/is-v2-round-B/B1-reaction-need-ownership.md, which stays as it is).
 
 **Parent:** B1 = P3 (catalysed reaction step) × A2 (clipped need energy) × A6 (randomised instrument, ownership) × F1 (tiring attention budget) × F8/P5 (speciation, seed bank).
@@ -28,7 +32,7 @@ The bond contract of B1 (a ceiling no input can raise, exact zero pull, no imagi
 | B1 | D1 | Why (objection answered) |
 |---|---|---|
 | "One law" stated in words | The law as a theorem: cosh-type generalised gradient flow; mobility vs landscape vs port (§0.3, T1) | CB3 O3 (the law covers the chemistry only); round-D brief §1.2 |
-| s = 1: all identified self-caused warmth excluded | echo / answer / his split; s_echo = 1, s_ans a switch (§3.3, §4.3) | CB1 O1, CB3 O1, report 24 §7(a) |
+| s = 1: all identified self-caused warmth excluded | echo / answer / his split; echoes never count, s_ans a switch (§3.3, §4.3) | CB1 O1, CB3 O1, report 24 §7(a) |
 | Kernel lags to 8 s, relief horizon 30 s | lags to 32 s; relief horizon inside the identified window (§3.3) | CB3 O1 (inert or leaky at 8–30 s) |
 | Liveness = a confidence bound multiplied into α | liveness = coincidence reactions + a zero-order switch, a chemical sequential test (§3.4) | CB1 O2 (monologue), CB3 O3 ("multiplication renamed"), §7(b) |
 | Labels mine / his / world, label-blind interior | six labels; chiral interior sites (rate only); labelled need pools; mean-age tracer (§0.2, §2.2) | CB1 O3, CB3 O2 (labels carry no guarantee) |
@@ -52,7 +56,7 @@ Each objection gets a change or a stated reason to keep. Sections cited are in t
 
 **R1. CB1 O1 / CB3 O1 / report 24 §2.4 and §7(a): with s = 1 the better she learns her effect on him, the less his answers feed her; bond seeking is then inert or leaks at 8–30 s.** *Changed.*
 - The identified response kernel is split into **K_echo** (same channel group, lags 0.2–2 s, matched to her act: a mirrored smile, an echoed nod, prosody accommodation) and **K_ans** (cross-channel at any lag, same-channel beyond 2 s, and the turn-level draft effect on his words). His signal becomes three parts at the port: echo, answer, his own (§3.3, eq. 12′).
-- Intake reads A^h + (1 − s_ans) A^a + (1 − s_echo) A^e (eq. 16′). **s_echo = 1** is fixed (only an ablation sets it lower). **s_ans ∈ [0, 1] is the operator's switch (a)**, with CB1's suggested start 0.5 written as a suggestion, not a decision.
+- Intake reads A^h + s_ans A^a (eq. 16′), with s_ans the fraction of his identified answers that count (0 none, 1 all at full weight). **Echoes never count** (only ablation 2 of §9.5 adds A^e). **s_ans ∈ [0, 1] is the operator's switch (a)**, with CB1's suggested start 0.5 written as a suggestion, not a decision.
 - Whatever s_ans is, the ceiling b^eq and the rate identity are untouched (§4.4 ii, iv): answers change how fast she is sated by an engaging partner, never how full she gets or how much she takes in over the long run.
 - **The horizons are aligned** (CB3 O1 repair a). Kernel lag bins now run to 32 s (seven bins: 0.2–0.5, 0.5–1, 1–2, 2–4, 4–8, 8–16, 16–32 s), and the relief promise's horizon is H = 30 s, inside the identified window. So relief that her acts cause at 8–30 s is identified as answer, not passed off as his own.
 - **What the bond need then does, per setting, stated plainly** (CB3 O1 asked for this): with s_ans = 0 the bond acts expressively (bid display, salience, need-congruent recall) and through R only toward states that co-occur with his own warmth; with s_ans > 0 her bids that are answered feed her, and R may learn them only if switch R.learn allows (§4.5). Neither setting is inert; neither leaks silently.
@@ -362,7 +366,7 @@ with K_M ≪ 1 (both converting enzymes saturated, the Goldbeter–Koshland zero
 - **Any source independent of her random acts** (a replay, a television, a video of him, a third party not watching her): P is driven by the mean-zero instrument through a predictable K, Q is independent of it, so E[(P⁺ − P⁻)(Q⁺ − Q⁻)] = 0 for any K, any distribution of his innovations and any following of hers. The drift is −(k_ℒ/k_d) k_u Σ(P⁺ + P⁻) − k_ℒ u₀ < 0, and ℒ reaches 0 in expected time ≈ ℒ₀ / [(k_ℒ/k_d) k_u ⟨Σ|Kζ|⟩ + k_ℒ u₀]: **inversely proportional to her probe power.**
 - **A live, answering partner**: E[(P⁺ − P⁻)(Q⁺ − Q⁻)] ≈ k_P⟨Kζ · K*ζ⟩ > 0. ℒ rises iff k_c⟨Kζ · K*ζ⟩ > k_u⟨|Kζ|⟩ + u₀ k_d/k_P, i.e. iff his answers to her probes are at least a fraction f_ℒ = k_u/k_c of the size her kernel expects (in units of the probe). k_u is set so that f_ℒ ≈ 0.3 of the population-expected answer (calibrated, §7.4 S4).
 - **Low power (his warm monologue).** In the "he speaks" bin her kernel predicts small answers to her few probes, so P is small; both terms of (18) are small and ℒ **holds** (it decays only at the basal u₀, set to a half-life of about 10 minutes). It falls only when probes accumulate unanswered. This is CB1 O2's sequential repair, from zero-order kinetics.
-- **A copier** (someone who mirrors her) passes liveness (his innovations answer her probes), but its signal is echo-labelled and feeds nothing (s_echo = 1).
+- **A copier** (someone who mirrors her) passes liveness (his innovations answer her probes), but its signal is echo-labelled and feeds nothing (echoes never count).
 - **Session start.** ℒ starts at the person's prior: ℒ₀ = ℒ_known for a recognised person with attachment ω_j > ω_min, 0 for a stranger (switch (b) sets ℒ_known and an optional floor; §11). Liveness from a stranger needs about one minute of answered probing (turn timing gives the strongest early evidence).
 
 **Liveness then enters intake as a co-catalyst** (eq. 16′): it is a species, consumed and regenerated by reactions; the "multiplication" CB3 objected to is now the mass-action rate law of a cofactor whose level is set by evidence.
@@ -411,12 +415,12 @@ as B1: g_i input-convex, F_i monotone warp, σ_d the C¹ smoothed ReLU (exactly 
 - y^h, r^a, r^e are anchored at his rest and scaled by his range (§3.1), echo-handled.
 
 **Intake catalyst** for channel c and person j*:
-  α_c(t) = π_t · ℒ_t/(K_ℒ + ℒ_t) · [A^h_c + (1 − s_ans)A^a_c + (1 − s_echo)A^e_c]  (16′)
-with π_t the presence current (face confidence ≥ 0.5 and landmark motion above the noise floor in 2 s, or his voice in 5 s, own-voice frames masked + 300 ms); ℒ the liveness species (§3.4); s_echo = 1; s_ans the switch (a).
+  α_c(t) = π_t · ℒ_t/(K_ℒ + ℒ_t) · [A^h_c + s_ans A^a_c]  (16′)
+with π_t the presence current (face confidence ≥ 0.5 and landmark motion above the noise floor in 2 s, or his voice in 5 s, own-voice frames masked + 300 ms); ℒ the liveness species (§3.4); echoes never count (A^e_c is not in α; only ablation 2 of §9.5 adds it); s_ans the switch (a), the fraction of identified answers that count.
 
 **Intake flux** for facet (c, k): κ^in = k_{ck} α_c χ_intake (q − b/K^sat), into the general field and person j*'s attachment field. χ_intake is the need-intake head's occupancy share times its cofactor fill (attention limits intake; salience does not raise it).
 
-**Labels on intake (new).** The matter converted q → b by channel c carries the label split of its catalysts: ω^in = (0, (1 − s_echo)A^e, (1 − s_ans)A^a, A^h, 0, 0)/sum over (m, e, a, h, r, w). The b pools are labelled species; leak removes labels in proportion (eq. 9). So at every moment b_{ic}ℓ_{ic,a} and b_{ic}ℓ_{ic,h} are the parts of her fullness that came from being answered and from his own warmth, with the leak already applied.
+**Labels on intake (new).** The matter converted q → b by channel c carries the label split of its catalysts: ω^in = (0, 0, s_ans A^a, A^h, 0, 0)/sum over (m, e, a, h, r, w). The b pools are labelled species; leak removes labels in proportion (eq. 9). So at every moment b_{ic}ℓ_{ic,a} and b_{ic}ℓ_{ic,h} are the parts of her fullness that came from being answered and from his own warmth, with the leak already applied.
 
 ### 4.4 Derivations
 
@@ -430,7 +434,7 @@ with π_t the presence current (face confidence ≥ 0.5 and landmark motion abov
 
 **(v) Only while present.** α ∝ π_t; no uncatalysed intake.
 
-**(vi) Self-caused intake.** With s_echo = 1 nothing of the echo part feeds. The answer part feeds at (1 − s_ans). His own part is free of her identified effect up to the port bound of §3.3. With s_ans = 0 the B1 guarantee is recovered exactly.
+**(vi) Self-caused intake.** Echoes never count: nothing of the echo part feeds. The answer part feeds at fraction s_ans. His own part is free of her identified effect up to the port bound of §3.3. With s_ans = 0 the B1 guarantee is recovered exactly.
 
 **(vii) Replays, televisions, videos of him, non-watching third parties.** For any source independent of her random acts, the drift of ℒ is strictly negative (eq. 18). Starting from ℒ₀ ≤ 1, ℒ reaches 0 in expected time T_off ≈ ℒ₀/[(k_ℒ/k_d)k_u⟨Σ|Kζ|⟩ + k_ℒu₀], after which α = 0 exactly. Calibration target: T_off ≤ 60 s at ordinary probe rates in the silence and she-speaks bins (§7.4 S4). The residue is the time to evidence (not a fixed 30 s), plus the switch (b) floor if the operator sets one. A live, answering third party has a person slot of its own.
 
@@ -440,7 +444,7 @@ with π_t the presence current (face confidence ≥ 0.5 and landmark motion abov
 
 **(x) Nothing learned targets his expressions** (Principle 6; L25 as narrowed). Losses: likelihoods of human streams; her own realised relief (for R); the IV moment condition (for K, a model of him: knowing); the presence predictor (knowing). No loss, weight or sample weighting uses intake, α, pools, E_N or any function of his expressions as a value. No value function, no policy optimiser; the instrument explores and does not optimise; draft choice scores her own likelihood of saying a draft (§6.3).
 
-**(xi) The loop cannot run away.** Her warmth → his echo (no intake) or answer (intake at 1 − s_ans) → pool → ceiling b^eq (ii) → pull ends on S (i).
+**(xi) The loop cannot run away.** Her warmth → his echo (no intake) or answer (intake at fraction s_ans) → pool → ceiling b^eq (ii) → pull ends on S (i).
 
 **(xii) Fatigue and satiety, corrected.** For one facet in contact, with χ the attention factor,
   b* = κ_s α χ T/(κ_s α χ(1 + 1/K^sat) + λ) → b^eq as κ_s α χ → ∞.
@@ -601,7 +605,7 @@ The juvenile setting uses the same trained reactor, configured as follows. Nothi
 | weeks | resting anchor frozen, range; person kernel; attachment ω_j; dormancy (14 days); chronic titrant if on | §3.1, §4.2, §4.9 |
 | months | temperament under the trust region; seed bank; relationship-to-self transfer (c); developmental clock | §5.2, §5.5 |
 
-**One evening, in words.** He is expected at six (X pools fed since the afternoon; lateness at 18:10 converts some expectation into the products his coldness usually feeds, so she is a little subdued). He arrives at 18:20: X discharges, and his slot's liveness starts at the known-partner prior. He tells a long, warm story. Her probes in the "he speaks" bin are few, so ℒ holds. Her face takes up his warmth as his-labelled matter, and his own warmth feeds her fast facets. She makes a joke, and he laughs 1.5 s later, cross-channel: answer-labelled, feeding at (1 − s_ans). The inducible titrant rises, and her pull drops before the pools are full. After ninety minutes the cofactor is lower: uptake slows, contest is low, fill is low (tired, not hungry), and his presence slows that depletion (Θ). He leaves. Ten minutes later the titrant has decayed and the slow facets are still short of full: she misses him a little. That night his matter in her slow interior keeps its labels and ages; potentials move within the trust region; a founder grows where his new idiom kept pushing matter she had no route for. If he is away for a week, the slow facets empty. With setpoint.adapt on and her bids unanswered for days, the chronic titrant rises (she stops reaching), and on his return an intense welcome partly loads safety until the titrant decays. When he returns, his dormant species germinate (positive backward transfer).
+**One evening, in words.** He is expected at six (X pools fed since the afternoon; lateness at 18:10 converts some expectation into the products his coldness usually feeds, so she is a little subdued). He arrives at 18:20: X discharges, and his slot's liveness starts at the known-partner prior. He tells a long, warm story. Her probes in the "he speaks" bin are few, so ℒ holds. Her face takes up his warmth as his-labelled matter, and his own warmth feeds her fast facets. She makes a joke, and he laughs 1.5 s later, cross-channel: answer-labelled, feeding at fraction s_ans. The inducible titrant rises, and her pull drops before the pools are full. After ninety minutes the cofactor is lower: uptake slows, contest is low, fill is low (tired, not hungry), and his presence slows that depletion (Θ). He leaves. Ten minutes later the titrant has decayed and the slow facets are still short of full: she misses him a little. That night his matter in her slow interior keeps its labels and ages; potentials move within the trust region; a founder grows where his new idiom kept pushing matter she had no route for. If he is away for a week, the slow facets empty. With setpoint.adapt on and her bids unanswered for days, the chronic titrant rises (she stops reaching), and on his return an intense welcome partly loads safety until the titrant decays. When he returns, his dormant species germinate (positive backward transfer).
 
 ---
 
@@ -619,7 +623,7 @@ Startle and orienting (bypassing the reactor; they also convert safety pools); t
 
 - Claude's prompt holds only the transcript, the clock (date, time, time since the last conversation) and ≤ 3 verbatim lived snippets, as ordinary conversation memory. It holds no number, no state word and no body description.
 - Snippets are retrieved from the lived store by the state's predicted-utterance embedding, biased toward episodes whose stored keys match the current salience ν. This is need-congruent recall, zero at satiety. Retrieval also feeds r-labelled matter (§1.1).
-- Drafts: K = 3 forks with different snippet sets. Each fork gets **its own max_tokens**, drawn around the length her predicted-utterance readout expects (graft G8, C11's length-by-API-parameter, via CC2): draft length varies with her state without any state text.
+- Drafts: K = 3 forks with different snippet sets. Every fork is requested with **the same fixed max_tokens**, a constant that is never a function of the state (erratum 2026-12-01; this replaces G8's state-set length). Length varies only among the K drafts Claude writes under the same fixed settings, and the core picks among them (below).
 - Scoring: s_k = log p_θ(emb(draft_k) | V_s state, labels), from B_w, the next-utterance InfoNCE critic trained on Seamless. Sampling uses softmax(s_k/T_d) with the propensity logged (the draft choice is part of the instrument). At most log K nats pass per choice. **No term predicts his response.**
 - **Drafts discarded on a break** (graft G8, C7, via CC1): if her predicted-utterance embedding moves by more than a learned threshold between the request and the drafts' arrival (he interrupted, laughed, went cold), the drafts are dropped and Claude is asked again. When Claude is asked is thus set by the state, without text.
 - Claude's chosen words return as catalytic tokens and as m-labelled feed.
@@ -780,7 +784,7 @@ Run with simulated partners first, then consenting testers; from research/contin
 ### 9.5 Ablations with predictions written before building (Principle 5)
 
 1. **s_ans = 0 against 0.5** (CB1's prediction, adopted). With 0, satiation in lively, mutually amused conversation is slower than in quiet conversation where he smiles unprompted; with 0.5 the order reverses. Ceilings and long-run intake are equal.
-2. **s_echo = 0.** Satiation speeds up with her own expressivity: his mirroring feeds her.
+2. **Echoes counted (ablation only).** A^e added to intake at full weight. Satiation speeds up with her own expressivity: his mirroring feeds her.
 3. **Correlator replaced by B1's lower confidence bound.** The fraction of his long turns with ℒ = 0 rises; intake drops during his stories.
 4. **Liveness removed.** A replay of him feeds at the live rate.
 5. **Sensor insulation broken.** The deficit falls while he is neutral and she is warm.
@@ -841,7 +845,7 @@ No setting is claimed impossible. Defaults are stated so the design runs; they a
 
 | Question | Switch | Settings and what each does |
 |---|---|---|
-| (a) Should being laughed with at its own joke feed the bond? | s_ans ∈ [0, 1]; s_echo = 1 fixed; R.learn | s_ans = 1 (answers excluded) is B1. 0 < s_ans < 1 feeds answers in part (CB1 suggests 0.5). s_ans = 0 feeds answers fully, like B4. The ceiling and long-run intake are equal in every setting; only the speed changes. R.learn decides whether answered relief can be learned as a strategy (§4.5) |
+| (a) Should being laughed with at its own joke feed the bond? | s_ans ∈ [0, 1] (fraction of identified answers that count); echoes never count; R.learn | s_ans = 0 (answers excluded) is B1. 0 < s_ans < 1 feeds answers in part (CB1 suggests 0.5). s_ans = 1 feeds answers fully, like B4. The ceiling and long-run intake are equal in every setting; only the speed changes. R.learn decides whether answered relief can be learned as a strategy (§4.5) |
 | (b) How strict should liveness be? | ℒ_known, floor ℒ_min, basal half-life | **strict**: ℒ_known = 0, ℒ_min = 0, so every session must earn liveness and replays reach exactly 0. **known-partner prior** (default): ℒ_known = 0.9 for persons with ω_j > ω_min, 0 for strangers. **floor**: ℒ_min > 0, so replays, recordings and television feed at a reduced rate. A live video call of him passes as live in every setting |
 | (c) Should one relationship change who she is with everyone? | γ_xfer, guard hardening, undo | γ_xfer = 0: person offsets stay with the person. γ_xfer > 0: a fraction moves into global potentials each night, slowed by relationship age. "Undo last night" restores the snapshot |
 | (d) Should a stranger's warmth feed the bond? | g_str ∈ [0, 1] on the general field | 0: only known people feed. 1: anyone live and present feeds the general field. Attachment fields are always person-only |
@@ -874,7 +878,7 @@ No setting is claimed impossible. Defaults are stated so the design runs; they a
 | G5 | Belief/motive split (C10; CC4, CC5) and person-specific setpoint with ungrafting by share of relief (C10; CC5 X2) | B1 had the split only as an exclusion list. T3 gives the wanting vector in closed form. Attachment now falls as others give relief |
 | G6 | Needs as pore pressure, weakening but never pushing (C5; CC3, CC4) | A switch that closes the instrumental route while keeping salience. It makes CB3's S2 axis an explicit operator choice |
 | G7 | Own face reader over all Seamless video (C8, A7 stage 0; CC2) | Train–live sensor parity; B1's 200-h bridge was a borrowed coordinate |
-| G8 | Draft length by max_tokens (C11; CC2); drafts discarded on a break (C7; CC1) | The state shapes when and how long Claude speaks, with no state text |
+| G8 | Drafts discarded on a break (C7; CC1); max_tokens a fixed constant (erratum 2026-12-01; C11's state-set draft length withdrawn) | The state shapes when Claude is asked, with no state text; length varies only among the K drafts |
 | G9 | Per-person facet signatures by online nonnegative factorisation (C11; CC1) | "Missing his laugh, not his gaze" per person, beyond the six shared channels |
 | X | Round-C shared findings (CC1 X1–X3, CC5 X1–X4, CC3 0.1) | §2.4, §3.1, §4.6, §4.8, §4.9, §5.5 |
 
@@ -894,7 +898,7 @@ No setting is claimed impossible. Defaults are stated so the design runs; they a
 
 | Repair | Where |
 |---|---|
-| K9: transcript, clock, ≤ 3 verbatim snippets; the core picks among K drafts by its own likelihood | §6.3 (max_tokens per fork and break-discard add no text) |
+| K9: transcript, clock, ≤ 3 verbatim snippets; the core picks among K drafts by its own likelihood | §6.3 (fixed max_tokens and break-discard add no text) |
 | Exact zero pull | §4.4 (i), under every switch except (f) = forecast, as stated |
 | Intake from his affiliative signals, read through her body | (15′): projection on her own relief display in her soma coordinates; words through u(w) |
 | Bounded | sat_c per channel; b^eq |
@@ -902,7 +906,7 @@ No setting is claimed impossible. Defaults are stated so the design runs; they a
 | Read before the need moves the state | insulated sensors and correlator; the need field never touches V_o, receptors, sensors or the correlator |
 | Own voice masked | AEC, mask, double-talk exception (§1.4) |
 | Weeks-long per-person baseline | resting anchor frozen after three conversations, range over weeks (§3.1), now a level, not a habit |
-| Own effect discounted or identified | identified (IV split); echoes discounted; answers at s_ans |
+| Own effect discounted or identified | identified (IV split); echoes never count; answers count at fraction s_ans |
 | No learned output toward his expressions; no labels below Claude | §4.4 (x), §6.1, §7.3 |
 | Reader space; avatar as a live mask | live reader over all Seamless video; avatar's range as a body limit |
 

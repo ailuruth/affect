@@ -1,5 +1,7 @@
 # IS-v2 round D, D3: the Rheological Learner — mood as the momentum of her own changes, from a tenth of a second to years
 
+**Erratum 2026-12-01 (round-E pre-§7 fix):** Claude's max_tokens is now one fixed constant for every draft, never a function of the state (§11.5, Selection). Before, draft length varied by a max_tokens set in the request from the state. Length variety now comes only from the K = 4 drafts Claude writes under the same fixed settings, and the core picks among them.
+
 Designer D3, written 2026-12-01 under round-D/00-brief.md, which makes binding: problem-internal-state-v2.md (all decisions); problem-internal-state.md; brief.md Principles; constraints.md as annotated; round-A/00-designer-brief.md (ten items, Addendum 2); round-B/00-brief.md §3 item 3 (the converged repairs). No other round-D design file was opened.
 
 **Parent:** B3, the Yielding Learner (round-B/B3-living-learner-memory.md), itself A4 × F5 × F3 × SYNTHESIS 1, 4, 13, 15–17. B3 stays as written.
@@ -934,7 +936,7 @@ As §5.8. No hand-written behaviour rules beyond them.
 
 **Claude's prompt holds exactly:** the transcript (with Claude's own earlier `<expect>` lines verbatim, if the tag is approved); the clock (date, time of day, time since the last conversation: facts about the world); **at most three verbatim lived snippets** from 𝒳, chosen as the **provenance of the present expectation** (the entries with the largest α φ weight in the recall at the slow bands now dominating protention) and, failing that, by B3's need-biased, mood-congruent, size-ranked retrieval. Each is shown as quoted past dialogue with its date and the text that followed. No scores, credences, names of anything or numbers about the state.
 
-**Selection.** Claude writes K = 4 drafts; each draft's sentence embedding is scored by its Gaussian log-likelihood under her own-words protention at the fast scales; a softmax at temperature T_sel picks one (at most log 4 nats per turn). T_sel is a temperament parameter (switch h; CC5's alexithymia point: a high T_sel gives a body that is moved and words that are not). No term values his predicted reaction. Draft length varies by `max_tokens` in the request, never by prompt text (C11).
+**Selection.** Claude writes K = 4 drafts; each draft's sentence embedding is scored by its Gaussian log-likelihood under her own-words protention at the fast scales; a softmax at temperature T_sel picks one (at most log 4 nats per turn). T_sel is a temperament parameter (switch h; CC5's alexithymia point: a high T_sel gives a body that is moved and words that are not). No term values his predicted reaction. Every draft is requested with the same fixed `max_tokens`, a constant that is never a function of the state (erratum 2026-12-01; this replaces C11's state-set draft length); length varies only among the K drafts, never by prompt text.
 
 **Downward channels:** `<say>`; optionally `<expect when spread confidence>` and `<resolve>` (operator-approval item: new fixed text, K9/Q36). Claude has no channel to the face, the prosody or the needs.
 

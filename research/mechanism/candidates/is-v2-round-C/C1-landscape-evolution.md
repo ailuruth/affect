@@ -1,5 +1,7 @@
 # IS-v2 round C, candidate C1: the Watershed (a state whose terrain is carved by the flows that cross it)
 
+> **Edit 2026-12-01 (operator decision; round-E pre-§7 fix):** s_ans now means the fraction of his identified answers that count (as the switch table already said); the intake equation is converted to match, and echoes never count. Behaviour as the table describes is unchanged.
+
 Designer: C1 (new primitive; field: geomorphology and hydrology). Written 2026-12-01.
 Binding sources read: round-C/00-brief.md; problem-internal-state-v2.md; problem-internal-state.md; brief.md Principles; constraints.md; round-A/00-designer-brief.md (ten items, Addendum 2); round-A/00-primitive-addendum.md; round-B/00-brief.md §3 item 3; report.md Report 24 §7. Material: notes/sweep-2026-12/SYNTHESIS.md (ingredients 4, 13, 15, 19, 20, 21, 22 used); notes on Seamless, GPU cost, GEM, the stability gap, Full-Duplex-Bench, VAP, Benna–Fusi, Liu–Dulac, Kuppens, Fredrickson (each read before being relied on). Geomorphology facts are cited from memory and marked [mem].
 
@@ -255,7 +257,7 @@ A drowned valley (a ria) is a valley cut when the sea was low and flooded when t
 
 ### 4.4 Bond intake (the converged repairs, applied one by one)
 
-a_t = p_t · g_j · Σ_c w_c · tanh( (Π_{A,c} ẑ_his,t − med_{j,c}) / MAD_{j,c} )₊ − s_echo · ê_t − s_ans · â_t
+a_t = p_t · g_j · Σ_c w_c · tanh( (Π_{A,c} ẑ_his,t − med_{j,c}) / MAD_{j,c} )₊ − ê_t − (1 − s_ans) · â_t
 I_k,t = κ · a_t routed: the affiliative rain (the same tokens, weighted by their positive projection on A) is routed on the **dry surface h + s** with no water and no need term, and I_k is the part that arrives in lake k's catchment.
 
 | Repair (round-B/00-brief.md §3 item 3) | Where it is |
