@@ -1,6 +1,8 @@
 # Hand-off: the internal state (IS-9, first-build version), with derivation, training spec and measurement spec
 
-**Status: WAITING ON THE OPERATOR.**
+**Status: SUPERSEDED AS THE DESIGN (2026-12-01T07:32:02Z; operator decision, problem-internal-state-v2.md).** IS-9 is "too simple: a few variables plus linear maps". Its results that still hold are carried as constraints (see that file). **Do not build this.** Kept as history.
+
+**Former status: waiting on the operator.**
 - **Q-IS1:** how strongly needs move choices. This hand-off is written for **(a)**, the search session's recommendation since report 17.
 - **Q-IS2:** whether the sad-and-engaged case may rest on gaze and words while the face reads back only a mouth smile.
 

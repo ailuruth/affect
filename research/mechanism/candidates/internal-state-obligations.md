@@ -103,3 +103,35 @@ Include the coupling with needs, whose drives must not destabilise.
 **F3. Compute.** ≤ 12 GB for the whole stack (measured 8.9 GB without the state), at 10 Hz on the M1 Pro CPU.
 
 **F4. Novelty, reading B.** A measured bottleneck, a mechanism aimed at it, and a held-out gain. The harness is M6 (v3), with the candidate's state in the n_t slot, plus a candidate-specific test.
+
+
+## v2: criteria after the operator's decision of 2026-12-01 (second; problem-internal-state-v2.md) (2026-12-01T07:32:02Z)
+
+**Candidates are judged by these, in this order:**
+1. **The richness of the state and of what it learns:**
+   - the state's dimension and structure (hundreds to thousands of dimensions);
+   - how much of it is learned, from how much data;
+   - its effective dimensionality on real data;
+   - **what it cannot express**: name it.
+2. **Goal fit:**
+   - emotion emerges as regions and trajectories of the learned state, not as named variables;
+   - the partner is read through the agent's own body;
+   - learning by living is built into the core;
+   - needs, including the satiable bond need, are structure inside the state, and satiation is a property of that structure.
+3. **Novelty of the core mechanism, on the level of attention** (reading B: a measured bottleneck, a mechanism aimed at it, a held-out gain).
+4. **Trainable and runnable:**
+   - GPU training spec (GPU type, hours, cost);
+   - live inference on the M1 Pro within about 3 GB, in real time.
+
+**No longer criteria:** provability and numerical checkability. Derivations are welcome where they help. **No design is shrunk to make it provable.**
+
+**Still binding:**
+- no labels or classifiers below Claude;
+- no hand-coded behaviour rules (innate physical limits and innate reflexes allowed);
+- copying not prevented;
+- Principle 6 as rewritten;
+- the IS-9 constraints carried in problem-internal-state-v2.md.
+
+**Evaluation:**
+- published benchmarks and protocols as published, including established continual-learning protocols;
+- long-horizon tests built from Seamless sessions in sequence.

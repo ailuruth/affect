@@ -2,6 +2,33 @@
 
 Newest first.
 
+## Report 19: your decision received; the internal state is widened (2026-12-01T07:32:16Z)
+
+**Recorded** as problem-internal-state-v2.md, which is binding.
+- IS-9 is marked superseded. It is history, and a source of constraints:
+  - the pull fades to zero at satiation;
+  - you are read against your own long-run baseline;
+  - bond intake counts only while you are present;
+  - nothing learned targets your expressions;
+  - the agent's own voice echo is masked.
+- Q-IS1 and Q-IS2 lapse with it.
+
+**The critique loop is changed as you asked.** Candidates are judged by:
+- the richness of what the state is and learns;
+- how well they serve the goal (emotion emerging from the state, reading you through its body, learning by living);
+- the novelty of the core mechanism;
+- whether they can be trained on rented GPUs and run on the Mac.
+
+Critiques must name what a design cannot express. Provability is no longer a criterion.
+
+**Next.** A focused reading round (four readers):
+- large learned latent sequence and world models, especially ones trained on dyadic face-and-voice data, including Seamless Interaction's own;
+- continual learning inside sequence models (test-time training, fast weights) and the published continual-learning evaluation protocols;
+- energy landscapes and homeostatic vector fields over learned latent spaces;
+- GPU training costs at these sizes.
+
+Then several candidates with GPU training specs.
+
 ## Report 18: the internal state is handed off, waiting on your two answers (2026-12-01T06:12:52Z)
 
 **Done.** to-test/internal-state.md is the consolidated design (IS-9), after seven rounds of design and independent critique. It contains:
