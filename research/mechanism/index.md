@@ -325,3 +325,12 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
 - [Gordon 2000](notes/gordon-2000-sarsa-converges-to-region.md): with the policy fixed within a trajectory, the weights converge to a bounded region, not a point; the policy can chatter.
 - [Murray and Trevarthen 1985](notes/murray-trevarthen-1985-double-video.md), [Rochat, Neisser and Marian 1998](notes/rochat-neisser-marian-1998-interpersonal-contingency.md): NOT READ (no open copy reachable).
 - **For IS-8:** none of these covers the exact scheme (a nightly freeze, TD(0.99), a continuous state, a value of V rather than Q). The honest claim is per-day convergence of evaluation (Tsitsiklis and Van Roy, modulo feature drift and finite days), and convergence across days to a region (Gordon), or to a point if the clipped softmax is soft and Lipschitz enough (Perkins and Precup; Melo et al.), with τ_V large. The infant-contingency citations stay unread until an open copy is found.
+
+## Reading round 9 (2026-12-01): for the widened internal state (problem-internal-state-v2.md)
+
+### Compute
+- [GPU costs and Mac inference (fact sheet)](notes/gpu-cost-and-mac-inference-2026.md).
+  - **Prices:** RunPod A100 80GB $1.79/h, H100 $2.89–3.99, L40S $1.09, 4090 $0.89 (price files refreshed November 2026).
+  - **Seamless Interaction:** 4,065 h, 64,739 interactions, 4,284 participants, about 27 TB.
+  - **A worked estimate:** a 50M model, 5 epochs at 30 Hz both sides, takes about 4–12 A100-hours, about $7–22 per run. Data movement, not compute, is the real cost.
+  - **On the M1 Pro**, a 50M recurrent model at 10 Hz is about 1–2 ms per step by bandwidth estimate. To be measured.
