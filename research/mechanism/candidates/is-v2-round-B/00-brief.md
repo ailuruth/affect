@@ -1,6 +1,6 @@
 # IS-v2 round B: cross-breeding the shortlist (drafted 2026-12-01T08:31:32Z)
 
-**Status: FINAL (2026-12-01T08:48:38Z).** The round-A critiques of the original sixteen are complete (C1–C11). Fresh-eyes critiques C12–C15 are in; C16 (F5, F6, F7) is still running, and any candidate it names joins the shortlist and is sent to the round-B designers if it bears on their design. The literature sweep's notes/sweep-2026-12/SYNTHESIS.md has landed (25 ingredients) and is round-B material (eighth decision).
+**Status: FINAL (2026-12-01T08:48:38Z).** The round-A critiques of the original sixteen are complete (C1–C11). Fresh-eyes critiques C12–C15 are in; C16 (F5, F6, F7) has landed and also names F5. The literature sweep's notes/sweep-2026-12/SYNTHESIS.md has landed (25 ingredients) and is round-B material (eighth decision).
 
 **Binding:**
 - problem-internal-state-v2.md (decisions second to eighth);
@@ -18,7 +18,7 @@
 | P7 | C10, C11 | cadence: consonance of harmonic spectra, tension toward tonics; needs as tonics that drift and are retuned only while heard |
 | F2 | C12 | (fresh-eyes) the core holds one joint state of the pair; her state is its partial trace; his signals update only his side and move her only as far as the two are correlated; closeness = mutual information |
 | F4 | C13, C14 | (fresh-eyes) a population of half-started acts with charge and brake competing for the same channels; what she holds back is state; bond fed by being answered |
-| F5 | C15 | (fresh-eyes primitive) Hysteron Return Map: memory that persists by the size of an event, not its recency; repetition changes nothing; return to a turning point restores the state; guardedness relaxes, the event does not |
+| F5 | C15, C16 | (fresh-eyes primitive) Hysteron Return Map: memory that persists by the size of an event, not its recency; repetition changes nothing; return to a turning point restores the state; guardedness relaxes, the event does not |
 
 **No fatal objections** in round A, so nothing is dropped. Every candidate not on the shortlist remains available to the operator and as a graft donor.
 
@@ -61,7 +61,7 @@ Five designers, each writing one file in this folder, without seeing each other'
 3. **Applies the repairs that critics converged on**, unless the design makes one unnecessary (then say why):
    - **K9:** no numbers or words about the state in Claude's prompt. Claude gets the transcript, the clock and ≤ 3 verbatim lived snippets; the core picks among K Claude drafts by its own likelihood of saying each.
    - **Satiation:** the pull reaches exactly zero (a dead zone or a flat-bottomed set), not merely near zero.
-   - **Bond intake:** only while he is present; from his signals as read before the need moves the state (no imagined satiety); own voice masked; against a long-run per-person baseline (weeks, not minutes); the agent's own effect on him discounted or identified (A6's instrument where possible).
+   - **Bond intake:** depends on his affiliative signals (warmth, smiles, laughter, attention, words) as read through her own body, bounded (Principle 6; C16 found intake that ignores warmth in F5–F7); only while he is present; from his signals as read before the need moves the state (no imagined satiety); own voice masked; against a long-run per-person baseline (weeks, not minutes); the agent's own effect on him discounted or identified (A6's instrument where possible).
    - **No learned output trained toward his expressions; no labels below Claude** (no Claude-written appraisals as training targets).
    - **Train in human reader space;** the avatar's current face (mostly a mouth smile) is a live mask, not the training target.
 4. Uses SYNTHESIS.md (notes/sweep-2026-12/) where it helps, citing ingredient numbers, and reads the underlying notes for any ingredient it relies on.
