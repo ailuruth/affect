@@ -100,6 +100,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v51 (2026-12-01, 14:59Z):** second release sweep (releases.md): no change. Every adopted tool is at the version tested or pinned today.
 - **v50 (2026-12-01, 14:56Z):** the memory correction was accepted by the build session; the figure is to be re-measured with the physical footprint.
 - **v49 (2026-12-01, 14:50Z):** D181 step 1: MaAI live. The memory figure was flagged: `ps` RSS misses MLX GPU buffers (D111), so use the physical footprint.
 - **v48 (2026-12-01, 14:47Z):** D181 step 1: the live chain runs on the Mac with the gate. The AEC reference pauses with her. The silent phase shows no false barge-in; the operator's phases remain.

@@ -200,3 +200,29 @@ No verdict change found for: MediaPipe (the HF-hosted `face_landmarker.task` is 
 - Shallow clones (`git log`, deleted after use): MaAI-Kyoto/MaAI, facebookresearch/seamless_interaction, NVIDIA/NeMo, m-bain/whisperX, snakers4/silero-vad, lars76/swift-f0, JeremyCCHsu/Python-Wrapper-for-World-Vocoder, livekit/python-sdks, strands-labs/pywebrtc-audio, kyutai-labs/moshi, kyutai-labs/delayed-streams-modeling, ml-explore/mlx, Blaizzy/mlx-audio, hexgrad/misaki, hexgrad/kokoro, aigc3d/LAM, aigc3d/LAM_Audio2Expression, aigc3d/LAM_WebRender, sparkjsdev/spark, pipecat-ai/pipecat, pipecat-ai/smart-turn, inclusionAI/Ming-3.0-tts, MontrealCorpusTools/Montreal-Forced-Aligner, xg-chu/UniLS, reactmultimodalchallenge/baseline_react2025, reactmultimodalchallenge/baseline_react2026, cosanlab/py-feat, google-ai-edge/mediapipe, senstella/parakeet-mlx, kyutai-labs/aura, kyutai-labs/unmute, callabledev/callable-lipsync, lee101/audio2face-mojo, kimtaesu24/MBG_duplex, Ruiqi-Yan/Awesome-Full-Duplex-SDM, localai-org/LocalVQE, myned-ai/gsplat-flame-avatar-renderer, ath92/realtime-avatar, whitphx/gagavatar-web, zju3dv/StreamingTalker, RobinWitch/EchoAvatar, lzk901372/GLARE. Not cloneable through the proxy: microsoft/onnxruntime, myned-ai/wav2arkit_cpu, pipecat-ai/pipecat-vap.
 - Web search (leads only, each confirmed above from a primary source or marked unverified): queries on streaming audio → ARKit, full-duplex/backchannel weights, Seamless updates, Smart Turn v4, neural AEC, WebGPU Gaussian avatars, EchoAvatar, dyadic datasets, streaming TTS on MLX, LAM successors. Search result pages cited: https://github.com/callabledev/callable-lipsync , https://arxiv.org/pdf/2605.28272 , https://arxiv.org/abs/2511.14223 , https://arxiv.org/pdf/2606.03874 , https://github.com/localai-org/LocalVQE , https://github.com/myned-ai/gsplat-flame-avatar-renderer , https://github.com/whitphx/gagavatar-web
 - Project files read (read-only): /home/user/affect/research/pipelines/README.md, checks.md, live-stack.md, adopt-voice-path.md (grep), /home/user/affect/uv.lock (grep), /home/user/affect/engine/config/models.lock (grep)
+
+---
+
+## Second sweep, 2026-12-01 14:59Z (registries only, the tools now being adopted)
+
+Read from PyPI JSON, the npm registry and the Hugging Face API. **No change since the morning sweep and today's checks.** Each is the version tested in checks.md or pinned by the build session.
+
+| Tool | Latest | Uploaded / last modified |
+|---|---|---|
+| callable-lipsync (PyPI, npm) | 0.3.1 | 2026-11-30 |
+| mlx-audio | 0.6.9 | 2026-11-30 |
+| livekit | 1.3.0 | 2026-11-16 |
+| maai | 0.2.28 | 2026-11-28 |
+| mediapipe | 1.2.3 | 2026-11-11 |
+| moshi-mlx | 0.3.0 | 2025-08-04 (no release since) |
+| moshi (PyTorch) | 0.2.13 | 2026-02-12 |
+| kokoro / misaki | 0.9.4 / 0.9.4 | 2025-04-05 |
+| onnxruntime | 1.32.0 | 2026-11-13 |
+| swift-f0 | 0.3.0 | 2026-09-25 |
+| silero-vad | 6.3 | 2026-11-23 |
+| mlx | 0.32.5 | 2026-11-25 |
+| gaussian-splat-renderer-for-lam (npm) | 0.0.9-alpha.2, the pin stays at alpha.1 | 2026-04-02 |
+| pipecat-ai/backchannel-detector (HF) | revision 4896f477, as locked by the build | 2026-10-28 |
+| inclusionAI/Ming-3.0-tts-0.5B (HF) | ffd36ab5 | 2026-11-19 |
+| kyutai/stt-1b-en_fr-mlx (HF) | 2b995724 | 2025-06-19 |
+| maai-kyoto/vap_en_kyoto (HF) | 8450d1d8, as locked by the build | 2026-10-01 |
