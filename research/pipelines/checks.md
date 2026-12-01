@@ -120,3 +120,32 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - **Head pose:** roll recovered from the matrix (`atan2(R10, R00)`) follows the applied roll with correlation 0.999 and slope 1.01.
 - **Stability:** the largest blendshape standard deviation across the rotated copies of the same still face was 0.044 (`browDownLeft`). Rotation alone barely moves the expression readout.
 - **Not tested here:** expression accuracy, profile views, occlusion, and video decode cost on real Seamless 1080p files.
+
+## Seamless `movement/` (v1) against `movement_v4/` for one file (2026-12-01, ~10:30Z)
+
+**Why:** the project's loader (`engine/dyads/loader.py`, `ALLOW_FIELDS`) already fetches Seamless one feature at a time, from `movement/`. The dataset README's December 2025 news says "Imitator v4 features now available! … improved … facial action units, and new occlusion tracking", served under `movement_v4/` and "being gradually rolled out". The question is whether v4 only adds a mask, or replaces the features.
+
+**Set-up:**
+- HTTPS GET of `https://dl.fbaipublicfiles.com/seamless_interaction/improvised/dev/{movement,movement_v4}/{feature}/V00_S0644_I00000129_P0799.npy`.
+- Read with `np.load(allow_pickle=False)`.
+- One dev file only (5,280 frames, ~176 s at 30 fps).
+
+**Results:**
+
+| Feature | v1 → v4 |
+|---|---|
+| `FAUValue` (5280, 24) | **differs**, max abs diff 1.94 (on a 0–2 scale) |
+| `is_valid` (5280, 1) | **differs**: valid frames 34.1 % in v1, 25.0 % in v4 |
+| `alignment_head_rotation` (5280, 3) | **differs**, max abs diff 0.55 (v1 valid range about −0.25…+0.44, radian-like) |
+| `gaze_encodings` (5280, 2) | **differs**, max abs diff 2.64 |
+| `head_encodings` (5280, 3) | **differs**, max abs diff 45.4 |
+| `is_occluded` | v4 only (v1 returns 403); 0 % of frames occluded in this file |
+
+- In both versions, every valid frame has non-zero FAUs. In v4 the zero-FAU frames are exactly the invalid ones in this file.
+
+**Reading:**
+- v4 is a re-extraction of every movement feature, not an added mask.
+- The project's numbers, ceilings and calibrations computed on `movement/` are **not** interchangeable with v4.
+- Moving to v4 means recomputing them, and handling files where v4 is not yet available. The package's `check_movement_v4_availability()` HEAD-probes this.
+- Which version is better is not settled by one file.
+- This is for the data-preparation session to decide. Note it in the manifest either way, so a job does not mix versions.

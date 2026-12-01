@@ -13,6 +13,9 @@ Rules used throughout:
 
 ## Version log
 
+- **v4 (2026-12-01, ~10:35Z):**
+  - **A3 rewritten.** The engine already fetches Seamless per feature (v1). The open question is `movement_v4`, which re-extracts every feature (checks.md), not an added mask.
+  - Ailurini's `design/avatar.md` is not readable from this session (no Ailurini repository is attached), so the live-stack notes rely on `integration/ailurini/` only.
 - **v3 (2026-12-01, ~10:20Z):** more container checks (checks.md):
   - MediaPipe 1.2.3 in Python (A1): same model file as the live page, 12.5 ms per frame per CPU process, head pose tracks; it needs EGL libraries on headless Linux.
   - SwiftF0 (A5): 114× real time on one thread, F0 close to pyworld's.
@@ -48,12 +51,13 @@ Rules used throughout:
      - training/ gains a timing job.
      - Start from the MIT `*_kyoto` weights. `vap_en` is CC BY-NC-ND and was partly trained on Seamless, so it is neither shareable when fine-tuned nor clean against Seamless test data.
    - **Not released, so it is project work:** the Mimi-encoder branch, and the backchannel and nod heads. MaAI's inference-side model files serve as the architecture reference.
-3. **Fetch Seamless per feature, and apply its masks.** *Adapt the `seamless_interaction` package.*
-   - **What changes in `training/prepare_manifest.py` and the job:**
-     - Build per-feature S3 URLs and fetch only `movement_v4/*`, `metadata/*` and audio. The agent fetched single `.npy` files from this container.
+3. **Choose between Seamless `movement/` (v1) and `movement_v4/`, and never mix them.** *Decision for the data-preparation session.*
+   - **What the project already does:** `engine/dyads/loader.py` fetches per feature from `movement/` (v1). A1's "fetch per feature" advice is already in the repository.
+   - **What is new (container check, one file):** `movement_v4/` re-extracts every movement feature. FAUValue, `is_valid`, `alignment_head_rotation`, `gaze_encodings` and `head_encodings` all differ from v1, and valid frames drop from 34 % to 25 %. v4 adds `is_occluded`. Its rollout is gradual (dataset README).
+   - **What changes:** moving to v4 means recomputing the project's ceilings and calibrations, and recording the version in the manifest.
+   - **Other details for `training/prepare_manifest.py` and the job:**
      - Filter on `has_imitator_movement==1`. Only 33% of file ids have movement features.
-     - Apply `is_valid` and the v4 `is_occluded` mask. In one sampled file, 34% of frames were valid.
-   - **Check:** whether `reduce.py`'s `valid10` already uses `is_occluded`.
+     - Apply `is_valid`, plus `is_occluded` if v4 is chosen. `reduce.py`'s `valid10` reads `is_valid` only, since v1 has no occlusion mask.
    - **Known bug:** the package's own WebDataset dataloader example passes an argument its download function does not take. This was read from the code, not run.
 4. **Word timings: Seamless's WhisperX transcripts as released, plus Kyutai STT run on the cloud over the same audio.** *Adopt.*
    - **Why:** the Kyutai pass records when words arrive in the live stack. It moves Q51(a) (Kyutai lag on Seamless train audio) off the Mac.
