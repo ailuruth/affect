@@ -10,6 +10,11 @@ together every 0.5 s with the same phys_footprint sampler (tools/voice/memwatch.
 stack figure. The page with her face runs in Chrome, outside these trees: its measured peak, 2.22 GB
 (research/build/timing-model.md, 2026-11-30), is added, as that note adds it. Writes
 ~/affect-models/voice/stack/<tag>.json. Standard library only.
+
+--py is the candidate's own Python: the engine's .venv/bin/python for ming_live (the live path imports the kokoro
+package for its mouth timing), ~/affect-models/voice/envs/mlx/bin/python for the MLX candidates. Only the candidate
+gets HF_HOME=~/affect-models/voice/hf, for its downloads; the stack keeps its own environment. A candidate run that
+exits with an error stops the measurement, so a crash is never recorded as a peak.
 """
 from __future__ import annotations
 
@@ -46,8 +51,8 @@ def main() -> int:
     out = VOICE / "stack"
     out.mkdir(parents=True, exist_ok=True)
     (VOICE / "week0").mkdir(exist_ok=True)
-    env = os.environ | {"AFFECT_WEEK0_DIR": str(VOICE / "week0"), "HF_HOME": str(VOICE / "hf")}
-    env |= dict(kv.split("=", 1) for kv in a.env)
+    env = os.environ | {"AFFECT_WEEK0_DIR": str(VOICE / "week0")}
+    tts_env = env | {"HF_HOME": str(VOICE / "hf")} | dict(kv.split("=", 1) for kv in a.env)
     log = open(out / f"{tag}.log", "w")
     stack = subprocess.Popen(["uv", "run", "--no-sync", "python", "-m", "tools.week0.load_session", "--seconds",
                               str(a.seconds), "--with-models", "--with-pool", "--with-timing"],
@@ -56,12 +61,17 @@ def main() -> int:
     tts, runs, xs = None, 0, []
     while stack.poll() is None:
         if tts is None or tts.poll() is not None:
+            if tts is not None and tts.returncode:
+                stack.terminate()
+                stack.wait()
+                print(f"{a.adapter} exited with {tts.returncode}; see {out / f'{tag}.log'}. Nothing recorded.", file=sys.stderr)
+                return 1
             if time.time() - t0 > 30:
                 runs += tts is not None
                 tts = subprocess.Popen([a.py, "-I", str(ROOT / "research" / "voice" / "harness" / "run.py"), a.adapter, "speed",
                                         "--device", a.device, "--out", str(VOICE / "stack" / tag), "--ref",
                                         str(VOICE / "ref" / "af_bella_ref.wav")],
-                                       cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+                                       cwd=ROOT, env=tts_env, stdout=log, stderr=subprocess.STDOUT)
         s = gb(tree(stack.pid))
         v = gb(tree(tts.pid)) if tts is not None and tts.poll() is None else 0.0
         xs.append((round(time.time() - t0, 1), round(s, 3), round(v, 3)))
