@@ -1,5 +1,13 @@
 # Adoption note: re-extract Seamless faces with MediaPipe FaceLandmarker, in the live channel space
 
+> **Status (09:56Z): implemented by the data-preparation session in `training/data/`** (commit 4275221; report in research/data/README.md, spec in research/data/seamless-spec.md). Read those first. Where they differ from this note, their choice is the measured one:
+> - MediaPipe **0.10.35** (the live version) rather than 1.2.3;
+> - a per-video face search (`face.locate`) and a live-like 640×480 crop, rather than Seamless's keypoints;
+> - all four vendors, not V00 only;
+> - RunPod pods rather than SkyPilot.
+>
+> This note remains as the rationale and the record of the container checks.
+
 Recommendation A1 of README.md. Written 2026-12-01 (09:08Z) from the container checks in checks.md: "MediaPipe FaceLandmarker 1.2.3 in Python" and "MediaPipe FaceLandmarker on a real Seamless video". Effort figures are this session's estimates and say so. Everything measured comes from **one Seamless file and one person**.
 
 ## What it replaces, and why

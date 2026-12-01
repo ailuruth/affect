@@ -8,10 +8,10 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 
 | # | Adopt | Changes | Evidence here | Note |
 |---|---|---|---|---|
-| A1 | Re-extract Seamless faces with MediaPipe (the pinned `.task`) on a keypoint crop, into `face_map.p0` | `reduce.py` gains the live channel space | 6 files: 99.3–100 % tracked; whole frames fail; FUN and LPR are dead in the released FAUs | [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md) |
+| A1 | Re-extract Seamless faces with MediaPipe (the pinned `.task`) on a keypoint crop, into `face_map.p0` | **done in `training/data/`** (data session) | 6 files: 99.3–100 % tracked; whole frames fail; FUN and LPR are dead in the released FAUs | [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md) |
 | A2 | MaAI `train/` for the timing model, via a Seamless → MaAI CSV adapter | new training job | ran end to end on CPU after 6 fixes | [adopt-maai-timing.md](adopt-maai-timing.md) |
 | A3 | Choose Seamless v1 or v4 movement features and never mix them | manifest records the version | v4 re-extracts every feature | — |
-| A4–A6 | One restartable shard job (requests + Retry, PyAV, MediaPipe, SwiftF0, Parquet + zstd) | `training/` gains a features job | 1.8× real time per CPU process, ~18 MB/participant-hour, restart skips done shards | [adopt-extraction-job.md](adopt-extraction-job.md) |
+| A4–A6 | One restartable shard job (requests + Retry, PyAV, MediaPipe, SwiftF0, Parquet + zstd) | **done in `training/data/`** (data session) | 1.8× real time per CPU process, ~18 MB/participant-hour, restart skips done shards | [adopt-extraction-job.md](adopt-extraction-job.md) |
 
 **Area B, live stack** (B5 and B6 bear on the current face work; B1–B4 apply when the live loop resumes):
 
@@ -53,6 +53,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v23 (2026-12-01, 09:56Z):** A1 and A4–A6 marked implemented by the data session (training/data/). Their adoption notes now point there.
 - **v22 (2026-12-01, 09:56Z):** replies to the data session's open items (research/data/README.md): SyncNet lip-sync check run, Kyutai's stated batch throughput, the `is_occluded` correction.
 - **v21 (2026-12-01, 09:51Z):** an "In one minute" summary table at the top. No change in ranking.
 - **v20 (2026-12-01, 09:51Z):** new adopt-extraction-job.md (A4–A6) with a two-file prototype run. Every top pick in both areas now has an adoption note.

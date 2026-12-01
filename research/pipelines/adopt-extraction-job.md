@@ -1,5 +1,13 @@
 # Adoption note: one restartable cloud job for Seamless features (words, VAD, pitch, face) in Parquet shards
 
+> **Status (09:56Z): implemented by the data-preparation session in `training/data/`** (commit 4275221; report in research/data/README.md, spec in research/data/seamless-spec.md). Read those first. Where they differ from this note, their choice is the measured one:
+> - MediaPipe **0.10.35** (the live version) rather than 1.2.3;
+> - a per-video face search (`face.locate`) and a live-like 640×480 crop, rather than Seamless's keypoints;
+> - all four vendors, not V00 only;
+> - RunPod pods rather than SkyPilot.
+>
+> This note remains as the rationale and the record of the container checks.
+
 Area A recommendations A4–A6 of README.md, together with A1's face pass (adopt-mediapipe-seamless.md). Written 2026-12-01 (09:50Z) from this session's container checks (checks.md: "A prototype of the adopted extraction job", the SwiftF0/Silero entry, the Kyutai entry). Under D177 the engine as built is stopped. This job serves whatever the next engine and the timing model need; it is not urgent for the current face work. Effort figures are estimates and say so.
 
 ## The job, per manifest shard
