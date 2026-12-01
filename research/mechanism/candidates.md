@@ -88,4 +88,10 @@ Under the sixth decision there are **no averaged scores**. Each critic names one
 | P7 | Cadence: harmonic-spectrum overlap; tonics and tensions; voice leading / entrainment | ~20M | C10, C11 | C10, C11 | none (both: harmonic template forced on face/words → template on pitch/rate only, or a learned comb; C11: no reflection guard on bond intake) |
 | P8 | ALLOCATE: box-constrained control-allocation QP; regions by saturation pattern | ~75M | C10, C11 | — | none (both: operation known (OptNet/sparse coding/constrained sparsemax); C10: read him through a human repertoire; C11: regions collapse to which modes are on; a state-derived length instruction in Claude's prompt breaks K9 → remove) |
 
+| F1 | (fresh-eyes) Chemostat Body: an open reaction network held from equilibrium by perception; conserved reserves, catalytic attention that costs energy, a second imagined body of him joined by a membrane; emotion = currents and dissipation | — | (C12, C13 running) | — | — |
+| F2 | (fresh-eyes) Between Matrix | — | (C12, C14 running) | — | — |
+| F3 | (fresh-eyes) Specious Present | — | (C12, C14 running) | — | — |
+| F4 | (fresh-eyes) Poise Ecology | — | (C13, C14 running) | — | — |
+| F8 | (fresh-eyes) Chemostat | — | (C13, C14 running) | — | — |
+
 **Round A critiques complete (11 critics; every candidate reviewed at least twice). Automatic shortlist: A2, A4, A6, P2, P3, P7.** No fatal objections. **Shared fix (C11):** in A4, P7 and P8 the pull nears zero but never reaches it; A7's dead-zone construction fixes all three (P4 has the same issue, per C6 and C7). **Fatal objections so far:** none.
