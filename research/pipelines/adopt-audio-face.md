@@ -5,6 +5,10 @@
 > - The viseme blend below remains for Kokoro fallback lines.
 > - **Checked:** callable-lipsync opens the mouth during Ming's laughs and sighs, and follows the sighs' loudness (checks.md).
 > - **Run it on the PCM that `SpeechOut` sends**, per sentence as it streams; it accepts any chunk size. Or run it in the page on the WebAudio playback, with the same frames.
+> - **Where, in the live Ming path (13:21Z):** `engine/voice/live.py` builds each sentence's mouth as `track(s["phones"], len(s["audio"]) / s["fs"])`, from `lay_words`.
+>   - Replace that call with the learned mouth on `s["audio"]` (24 kHz, resampled to 16 kHz), masked to mouth and jaw.
+>   - The rest of the queue (`_mouth`, `render_frame`) is unchanged.
+>   - Measured: `lay_words` misplaces words by 104 ms on average (checks.md).
 
 > **Update (09:59Z, release watch and container check):** try **callable-lipsync** first (github.com/callabledev/callable-lipsync; PyPI/npm `callable-lipsync`; Apache-2.0 code and weights; first release 2026-11-28).
 > - **Same Kokoro speech (checks.md):**
