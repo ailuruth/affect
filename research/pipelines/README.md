@@ -28,6 +28,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v19 (2026-12-01, 09:47Z):** A4 corrected: Q51 is moot (research/questions.md), so the Kyutai cloud pass is justified by the timing model's inputs only.
 - **v18 (2026-12-01, 09:46Z):** new adopt-audio-face.md (B5). Every top pick in area B now has an adoption note.
 - **v17 (2026-12-01, 09:46Z):** new adopt-voice-path.md (B3). Found: `Speech.speak` returns only after the whole reply is rendered, so per-sentence yielding is the main latency step, independent of the backend.
 - **v16 (2026-12-01, 09:45Z):** B5 checked against the project's own viseme code. They complement each other (different channels, closures vs lip shapes; wav2arkit leads the sound by ~67 ms). B5 stays "adapt", now as a blend.
@@ -133,7 +134,7 @@ Rules used throughout:
      - Apply `is_valid`, plus `is_occluded` if v4 is chosen. `reduce.py`'s `valid10` reads `is_valid` only, since v1 has no occlusion mask.
    - **Known bug:** the package's own WebDataset dataloader example passes an argument its download function does not take. This was read from the code, not run.
 4. **Word timings: Seamless's WhisperX transcripts as released, plus Kyutai STT run on the cloud over the same audio.** *Adopt.*
-   - **Why:** the Kyutai pass records when words arrive in the live stack. It moves Q51(a) (Kyutai lag on Seamless train audio) off the Mac.
+   - **Why:** the Kyutai pass records when words arrive in the live stack, which the timing model's training inputs should match. Q51 (Kyutai lag on Seamless train audio) is marked moot in research/questions.md, so this serves the timing model, not Q51.
    - **Own recordings:** Parakeet-TDT-0.6b (CC BY 4.0, native word timestamps) or WhisperX.
 5. **Prosody and VAD for own recordings: Silero VAD (MIT) and SwiftF0 (MIT, ONNX), next to pyworld.** *Adopt.*
    - SwiftF0 can run identically offline and live on the M1.
