@@ -103,7 +103,7 @@ Under the sixth decision there are **no averaged scores**. Each critic names one
 
 ## IS-v2 round B cross-breeds (candidates/is-v2-round-B/; brief 00-brief.md) (table started 2026-12-01T09:03:44Z)
 
-**Round B critiques complete (CB1–CB3; every design two reviews; 0 fatal). Most-original picks: B2 (CB1), B5 (CB2, CB3). Nothing dropped.**
+**Round B critiques complete (CB1–CB3; every design two reviews; 0 fatal). Most-original picks: B2 (CB1), B5 (CB2, CB3). Nothing dropped. Offered to the operator (report 24; comparison-for-operator.md): B3 (strongest on the goal), B2 (strongest relational), B5 (boldest). B1 and B4 remain available.**
 
 | Id | Core × donors | One law / core idea | Size, cost, M1 | Critics | Named most original by | Fatal |
 |---|---|---|---|---|---|---|

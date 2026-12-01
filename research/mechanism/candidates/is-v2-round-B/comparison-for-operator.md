@@ -30,7 +30,7 @@ Written 2026-12-01T09:21:52Z by the comparison writer named in round-B/00-brief.
 
 | Slot | Design | One-line reason (from the critiques) |
 |---|---|---|
-| Strongest on the goal | **B3, the Yielding Learner** | CB1: beats its parent by the widest margin, the richest affect and the best fit to the bond-need evidence; CB2: the best long-term stability story, and it contains its parent as a fallback |
+| Strongest on the goal | **B3, the Yielding Learner** | CB1: beats its parent by the widest margin, the richest affect and the best fit to the bond-need evidence; CB2: a strong stability story over months, and it contains its parent as a fallback |
 | Strongest relational design | **B2, the Joint Dyad** | CB1's most original pick: the only design whose basic quantities belong to the pair; CB3: "a new whole", beats its parent clearly |
 | **Boldest** | **B5, the Resonant Core** | the most original pick of two critics (CB2, CB3): the only cross-breed where crossing produced a new operation; the riskiest as a model of behaviour |
 
@@ -47,7 +47,7 @@ The three are listed in this order for reading, not as a ranking. The operator c
   - hurt sized by what was expected of him.
 - **The bond need fits the evidence best** (CB1): separate need and satiety populations, with constants taken from the mouse study the project uses (Liu…Dulac 2025, repo note), so a brief reunion's satiety fades in minutes and the need returns.
 - **It is the direction the operator named first in the second decision:** a large learned state, continual learning built into the core, test-time-learning layers.
-- **Training risk has a floor.** CB2: "it contains its parent as an ablation". If the new parts fail to train, A4, already shortlisted, is a defined way back.
+- **Training risk has a floor.** CB2: "it contains its parent as an ablation". If the new parts fail to train, A4, already shortlisted, is a defined way back. CB2 calls its exact elastic bound and frozen committed levels "the best stability story of my three" (CB2 also calls B5 "the most stable of my three by construction", with the opposite risk, under-learning).
 - **Its one converged-repair gap is a graft** (liveness, from B1), which CB1 calls "the cheapest high-value graft in my three reviews".
 - **What it is not:** original as a whole. CB1 calls it "the least original as an operation". CB2 names one new operation inside it: the return map between learning levels, "a forgetting law by size".
 
@@ -111,26 +111,18 @@ The three are listed in this order for reading, not as a ranking. The operator c
 
 ### 3.1 What it is, in plain words
 
-**Her state is a learner that never stops learning.**
-- Every tenth of a second, four stacked memories try to predict how things will go: one for the moment, one for the conversation, one for the relationship with this person, and one for herself.
-- What they predict: her own body, his face and voice as her own body would make them, her needs, and the words.
-- They predict not only the next second but 46 time scales, from a tenth of a second to about three years.
+**Her state is a learner that never stops learning.** Four stacked memories (the moment, the conversation, the relationship with this person, herself) keep predicting her own body, his face and voice as her body would make them, her needs and the words, on 46 time scales from a tenth of a second to about three years.
 
-**Mood is the momentum of that learning.**
-- Prediction errors change the memories' weights. The running sum of those changes, the "momentum" of learning, is her mood.
-- Because the momentum is a matrix, a mood is about something: a bodily direction paired with a situation and a horizon. For example: "about him, on this topic, over the coming hours, my body will fare worse than I expected."
+**Mood is the momentum of that learning.** Prediction errors change the memories' weights, and their running sum is her mood. Because it is a matrix, a mood is about something: a bodily direction, a situation and a horizon ("about him, on this topic, over the coming hours, my body will fare worse than I expected").
 
-**Claude can write expectations,** such as "he said he'd be back tomorrow at six".
-- The expected event slides down the time scales as the hour approaches.
-- If it does not come, every slow scale is surprised at once: disappointment.
+**Claude can write expectations** ("he'll be back tomorrow at six"). The expected event slides down the time scales as the hour nears. If it does not come, every slow scale is surprised at once: disappointment.
 
-**What lasts is decided by size, not recency,** by a rule borrowed from the bending of metal.
-- A small push bends the weights and springs back: being moved.
-- A push past a threshold leaves a permanent "set": being changed. Only that set is passed up to the slower level.
-- Where a threshold was crossed, it hardens. That is guardedness, about that topic, with him. The guard relaxes over time while the set stays.
-- Exact past moments are kept ranked by how much they changed her, never by age.
+**What lasts is decided by size, not recency,** by a rule from the bending of metal:
+- a small push bends the weights and springs back (being moved);
+- a push past a threshold leaves a permanent "set" (being changed), and only the set passes to the slower level;
+- the threshold hardens there (guardedness, about that topic, with him) and relaxes over time while the set stays.
 
-**Needs** (rest, safety, novelty, bond) are fields with a dead zone. The bond is fed by his warmth as read through her own body.
+Past moments are kept by size, never by age. **Needs** (rest, safety, novelty, bond) are fields with a dead zone. The bond is fed by his warmth as read through her own body.
 
 ### 3.2 Key equations (copied from B3; §1.4, §1.5, §1.6, §4.1, §4.2)
 
@@ -304,30 +296,13 @@ $$
 
 ### 4.1 What it is, in plain words
 
-**The agent holds one object: "us".**
-- That object is a joint state of the pair, written as twelve complex 64×64 matrices. Rows are her modes and columns are his.
-- What she feels as her own is that state seen from her side: its "partial trace", the joint state averaged over his half.
-- His face, voice and words are evidence about *his* half only. Evidence on his half changes her by exactly as much as the two halves are correlated. A stranger's smile does nothing to her; the same smile from a partner of years moves her a great deal.
+**The agent holds one object: "us",** a joint state of the pair (twelve complex 64×64 matrices; rows are her modes, columns his). What she feels as her own is that state seen from her side: its "partial trace", the joint state averaged over his half.
 
-**The direction she is moved in is learned:** mirroring, complementing or following.
+**He enters only on his side.** His face, voice and words are evidence about his half, and they change her exactly as much as the two halves are correlated. A stranger's smile does nothing. The same smile from a partner of years moves her a great deal, in a learned direction: mirroring, complementing or following.
 
-**The correlation is built by 36 "coupling channels".** Each joins a patch of her body-space to a patch of his. Each has coordinates from the study of interpersonal coordination:
-- who carries the shared motion;
-- the relative phase (mirroring, or taking turns);
-- the lock: how fast deviations from the shared pattern die;
-- the detuning;
-- the back-and-forth exchange;
-- who leads and who follows.
+**Coupling channels build the correlation.** Up to 36 channels each join a patch of her body-space to a patch of his. Their coordinates come from the study of interpersonal coordination: who carries the shared motion, relative phase, lock, detuning, exchange, and who leads. They are entrained by how the two actually move, remembered per person, restored at a reunion, and active only while both ends are observed. On pitch and rate, coupling is musical consonance.
 
-These coordinates are entrained by how the two actually move, remembered per person, and restored when they meet again. A channel acts only while both ends are observed.
-
-**On pitch and rate, coupling is musical consonance:** being in tune is a form of being with.
-
-**The bond is an operator on her "relief subspace",** the part of her body-space her own innate contented display lights up.
-- **Closeness** (mutual information, the amount the two halves tell about each other) is the conduit.
-- **Relief through that conduit** is the food. It is counted on a need-free copy of the core, from his own (not reflected) signals, while he is present and live.
-
-So a quarrel can be close and feed nothing: "lonely in his company".
+**The bond is an operator on her "relief subspace",** the part of her body-space her innate contented display lights up. Closeness (mutual information) is the conduit. Relief through it is the food, counted on a need-free copy from his own signals while he is present and live. So a quarrel can be close and feed nothing: "lonely in his company".
 
 ### 4.2 Key equations (copied from B2; §2.2, §3.6, §3.9, §3.10, §3.11, §3.12)
 
@@ -491,32 +466,13 @@ $$
 
 ### 5.1 What it is, in plain words
 
-**Inside her is an instrument, and nothing else.**
-- **Fast strings** ring for a second or two and carry nods, syllables, laughter and breath.
-- **Middle strings** carry the shape of an exchange.
-- **Slow strings** count in turns rather than seconds.
-- **Drones** hold a mood for minutes to hours without swinging.
+**Inside her is an instrument.** Fast strings ring for a second or two (nods, syllables, laughter, breath). Middle strings carry the shape of an exchange. Slow strings count in turns. Drones hold a mood for minutes to hours.
 
-**How the strings interact:**
-- A string takes up content from another only where their overtones coincide.
-- Its tuning drifts toward strings it can exchange with: toward consonance, away from rough near-misses.
-- A loud string goes sharp and drops out of its chord, so strong arousal changes who resonates with whom.
-- One identity ties the two donors together: the consonance that moves the tunings *is* the long-run amount of content the strings would exchange. So "who talks to whom" and the landscape that retunes it are one quantity.
+**A string takes content from another only where their overtones coincide.** Its tuning drifts toward strings it can exchange with and away from rough near-misses. A loud string goes sharp and drops out of its chord, so arousal changes who resonates with whom. One identity fuses the donors: the consonance that moves the tunings *is* the long-run content the strings would exchange.
 
-**Needs are strings too.**
-- A need drifts out of tune by itself and can be brought back only while its own "tuning fork" sounds.
-- For the bond, the fork is his warmth, smiles, laughter, attention and words, read as the force her own body would need to make them.
-- A strained need is "bowed": it plays a restless sound that roughens the instrument. In tune means sated: the bow lifts and the need falls exactly silent.
+**Needs are strings too.** A need drifts out of tune by itself and is brought back only while its own "tuning fork" sounds. For the bond, the fork is his warmth, smiles, laughter, attention and words, read as the force her own body would need to make them. A strained need is "bowed" into a restless sound that roughens the instrument. In tune means sated: the bow lifts and the need is exactly silent.
 
-**Moods are musical keys.** A key holds while she is content and turns over to the next key while a need strains.
-
-**Memories are bells** that ring when the present sounds like them.
-
-**She reads him** by pushing the force his face implies into her strings, through the same bridge that moves her face.
-
-**She speaks** the draft whose "pluck" would ring most coherently with what is already sounding in her.
-
-**Size and parts.** There is no neural network, attention or gated memory in the core: about 2.1 M parameters, carrying about 0.9 M numbers of state per tick.
+**Moods are musical keys** that hold while she is content and turn over while a need strains. **Memories are bells** that ring when the present sounds like them. **She reads him** by pressing the force his face implies into her strings, through the bridge that moves her own face. **She speaks** the draft whose pluck rings most coherently with her. No neural network: about 2.1 M parameters, about 0.9 M numbers of state per tick.
 
 ### 5.2 Key equations (copied from B5; §0.2, §5.1, §5.3)
 
@@ -643,7 +599,7 @@ $$
 **Measure first:**
 - p50 and p95 per frame with the full 8.9 GB stack resident;
 - fp32 phase accumulation over hours;
-- conditioning of the exchange step (moot after the brick-wall repair);
+- conditioning of the exchange step (no solve is needed after CB2's brick-wall repair);
 - tuning wander and the largest Lyapunov exponent over two-hour sessions;
 - latency of the prosody stage into Kokoro;
 - cost of the online step under renderer load;
@@ -677,7 +633,7 @@ All of these are readable, because the core is small and has no hidden layers.
 
 | | **B3, Yielding Learner** | **B2, Joint Dyad** | **B5, Resonant Core (boldest)** |
 |---|---|---|---|
-| **State** | A learner: four levels of fast-weight memory predicting her embodied future on 46 time scales. Mood is the momentum of learning (a matrix with content and horizon). Elastic and plastic parts with guards. About 6.5 M live floats | One joint state of the pair: 12 complex 64×64 strands, her state a partial trace. 36 coupling channels with coordination coordinates. About 0.1 M fast reals, plus about 0.3 M per relationship | Damped, content-carrying strings in three registers plus drones, needs, a shadow of him and bells. About 0.9 M numbers per tick |
+| **State** | A learner: four levels of fast-weight memory predicting her embodied future on 46 time scales. Mood is the momentum of learning (a matrix with content and horizon). Elastic and plastic parts with guards. About 6.5 M live floats | One joint state of the pair: 12 complex 64×64 strands, her state a partial trace. Up to 36 coupling channels with coordination coordinates. About 131 k fast reals, plus about 0.3 M per relationship | Damped, content-carrying strings in three registers plus drones, needs, a shadow of him and bells. About 0.9 M numbers per tick |
 | **Reading him** | Her learner run on his body (a "ghost" with its own momentum); his signal projected on her own synergies; contagion scaled by attachment | Evidence on his half moves her only through correlation; shared observables clipped to her body's range | His face turned into the force her body would need, pressed in through her own bridge; a shadow instrument retuned to him |
 | **Needs and satiation** | Accumulation and satiety fields with a dead zone (the best fit to Liu…Dulac, per CB1); exact zero on six routes (need history still colours readouts, CB2 O5); no liveness yet | Bond as an operator on her relief subspace; exact zero by a matrix dead zone; intake is relief through correlation (needs the coldness gate, both critics) | Needs as strings with forks and bows; in tune is sated and exactly silent; replays feed down to a floor |
 | **Learning by living** | The core itself: the Kalman write; yield cascade from moment to self; guards; size-ranked cache; nights | A relational layer per person (about 0.3 M) with elastic consolidation; remembered coupling (power-law retention); baselines over a minute to a year | Tunings, keys and progressions, shadow offsets, bells, his key; the make frozen; online learning by resonators |
@@ -706,7 +662,7 @@ All of these are readable, because the core is small and has no hidden layers.
 - *Where the chosen three stand:*
   - B3 nets out his identified response kernel K_j;
   - B2 removes reflection at lags of 0.2–8 s on its meter;
-  - B5 subtracts the echo path at lags of 0–1.5 s, so answers at longer lags already count.
+  - B5 subtracts the echo path at lags of 0–1.5 s, so his responses at longer lags are not removed.
 - *If the operator says yes, partly:* CB1's echo/answer split applies to all three (CB1 O1 for B1; O4 for B3's pull). B4 is then the design that already embodies the stronger answer.
 
 **(b) How strict should liveness be?**
@@ -755,9 +711,9 @@ All of these are readable, because the core is small and has no hidden layers.
 ## 8. All five round-B designs, one paragraph each
 
 **B1, the labelled reactor (core P3; donors A2, A6, F1, F8/P5).**
-- **The idea.** Her state is a chemistry in two vessels: hers, and one clamped to his face and voice. One law: context (catalysts, attention, fatigue, salience, ownership) changes routes and speeds, never where things settle. Every molecule carries a label (mine, his, world) that the reactions ignore, an exact record of where each feeling's matter came from. Bond intake is catalysed only by his warmth, read on her own relief display, with a co-factor that only a live, answering partner can make. Inside sit A2's flat-bottomed need energy and F1's tiring attention budget.
+- **The idea.** Her state is a chemistry in two vessels: hers, and one clamped to his face and voice. One law: context (catalysts, attention, fatigue, salience, ownership) changes routes and speeds, never where things settle. Every molecule carries a label (mine, his, world) that reactions ignore: an exact record of where each feeling's matter came from. Bond intake is catalysed only by his warmth, with a co-factor only a live, answering partner can make. A2's flat-bottomed need energy and F1's tiring attention budget sit inside.
 - **Strongest form** (CB1, CB3): the bond contract enforced by chemistry. A ceiling no input can raise, exact zero pull, no imagined satiety, replays at exactly zero, and ownership as a coordinate of every feeling.
-- **Main objection** (both): with full discount, the better it knows its effect on him, the less his answers feed it. *Repair:* an "answered" label counted at part strength.
+- **Main objection** (both): with full discount, the better it knows its effect on him, the less his answers feed it. *Repair:* an "answered" label counted at part strength. CB3: the labels carry none of the guarantees.
 - **Beats P3** (both). Not named most original; CB1's close second.
 
 **B2, the joint dyad (core F2; donors A7, P7, SYNTHESIS 7).**
