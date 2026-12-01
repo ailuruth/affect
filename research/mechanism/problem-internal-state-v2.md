@@ -226,3 +226,15 @@ Do not treat IS-9 as the design.
 - **This session does not edit is-v2-fresh/ or notes/sweep-2026-12/**; it only reads them, and its critics write under candidates/is-v2-round-A/.
 - **Round B** (cross-breeding of the shortlist) reads notes/sweep-2026-12/SYNTHESIS.md as design material: cross-breed designers are given it alongside the shortlisted candidates and their critiques.
 - **Timing:** the round A report waits for the fresh candidates that have landed by the time the sixteen's critiques are complete. If more arrive later, they are critiqued and added to the round A record before round B is narrowed.
+
+## Operator decision, 2026-12-01, on report 24: too early to choose; keep exploring (binding; recorded 2026-12-01T10:40:22Z)
+
+**The operator's text:** "Operator decision: it is too early to choose. Do not converge yet; keep exploring until the operator says otherwise. Run more rounds: new designs from directions not yet tried (new primitives, new fields), cross-breeds that include the candidates not shortlisted, and deeper versions of B2, B3, B5, B1 and B4. Use the sixth decision's critique rules. After each round, add what is new to report.md, and keep every candidate available. The questions in report 24 §7 stay open for later."
+
+**How this session applies it:**
+- **No choice is put to the operator** until the operator says otherwise. Report 24's offer of B3, B2 and B5 stands as a record, not as a pending decision. Nothing is trained.
+- **Round C:** designers in directions not yet tried: new primitives from fields not used in rounds A and B, two new lenses, and cross-breeds built mainly from candidates that were not shortlisted (A1, A3, A5, A7, A8, P1, P4, P5, P6, P8, F1, F3, F6, F7, F8).
+- **Round D:** deeper versions of B2, B3, B5, B1 and B4, each answering its round-B critiques and free to take grafts from round C.
+- **Critique:** the sixth decision's procedure (strongest form; objections each with a repair; novelty; cost last; each critic names one most original; drop only for a fatal objection that survives a second critic's repair; no averaging). Every design gets two reviews by critics who designed nothing in that round.
+- **After each round** a separate writer adds what is new to report.md. Every candidate from every round stays available.
+- **Report 24 §7 (a)–(k) stay open.** Designers do not decide them; where a design depends on one, it exposes the choice as a switch and says what each setting does.

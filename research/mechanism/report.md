@@ -2,6 +2,14 @@
 
 Newest first.
 
+## Note: your decision on report 24 (recorded 2026-12-01T10:40:22Z)
+
+You said it is too early to choose. Report 24's three designs are kept as a record, not as a pending choice, and nothing is trained. The search goes on in rounds:
+- **Round C (now):** five new basic operations from fields not used before (landscapes carved by flow, holography, braids, prestressed structures, fault mechanics), two new lenses (a map of the relationship, event segmentation), and four cross-breeds built from candidates that were not shortlisted.
+- **Round D (next):** deeper versions of B2, B3, B5, B1 and B4.
+
+Critique follows your sixth decision. Every candidate stays available. The questions in report 24 §7 stay open; designs that depend on one show it as a switch.
+
 ## Report 24: round B done; three designs for your choice: B3, B2 and B5 (boldest) (2026-12-01T09:27:44Z)
 
 **Your decision is needed.** Choose one design to train on all of Seamless, and answer the questions in "Before you choose" (§7 below; the first is whether being laughed with at its own joke should feed the bond). Nothing is trained before you choose. You may pick any design from round A or round B, including those not offered here.
