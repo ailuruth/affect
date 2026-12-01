@@ -2,6 +2,17 @@
 
 A survey of released, maintained tooling for the project's plumbing. The core mechanism is out of scope.
 
+## Adoption status (D181, operator; updated 13:44Z)
+
+The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). The build session follows the adoption notes' file-level steps and verifies each on the Mac before the next.
+
+| D181 step | Survey items | Status | Record |
+|---|---|---|---|
+| 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress:** sub-step 0, the echo measurement through Chrome, with and without browser AEC (`tools/echo_check.py`, page `?aec=0`) | D181 step 1 |
+| 2. The renderer pin | B6 ([adopt-renderer-aec.md](adopt-renderer-aec.md)) | **done:** tarball, module and source-map hashes verified equal to the survey's; open fallback recorded, not installed | D181 step 2 |
+| 3. The learned mouth | B5 ([adopt-audio-face.md](adopt-audio-face.md)) | planned, as a patch for the voice and Ailurini sessions | — |
+| 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | planned | — |
+
 ## In one minute (as of 09:51Z)
 
 **Area A, training data** (serves the next engine and the timing model; D177):
@@ -89,6 +100,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v37 (2026-12-01, 13:44Z):** adoption status table added: the operator adopted the recommendations (D181); step 2 is done, step 1 has started.
 - **v36 (2026-12-01, 13:21Z):** the live Ming path's proportional word layout measured against Kokoro's own timings: mean 104 ms off, 25 % within a frame. The mouth for Ming lines should come from the audio (B5).
 - **v35 (2026-12-01, 13:02Z):** V1 recorded: Ming-3.0 chosen.
   - B5 is now required, since Ming gives no phoneme timings.
