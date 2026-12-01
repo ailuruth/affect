@@ -2,14 +2,14 @@
 
 Tools run inside this survey's cloud container (Linux x86-64, 4 CPU threads, no GPU, no paid resources). The numbers say what the tool does, not how fast it is on the operator's M1 Pro. Each entry gives the date, the version and exactly what was run.
 
-## Kokoro 0.9.4 (`kokoro` pip), `KPipeline` with word timestamps (2026-12-01, ~08:50Z)
+## Kokoro 0.9.4 (`kokoro` pip), `KPipeline` with word timestamps (2026-12-01, 08:45Z (before commit 61e4351))
 
 - **Set-up:** fresh venv, Python 3.12, `kokoro==0.9.4`, torch 2.15.0+cpu, `KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M')`, voice `af_bella`, `split_pattern=r'(?<=[.!?])\s+'` (one segment per sentence).
 - **Timestamps (checked):** each yielded `Result` carries `.tokens`, one per word, each with its phonemes and `start_ts` / `end_ts` in seconds from the segment start. Example: `Hello` `həlˈO` 0.375–0.65 s; `there` `ðˈɛɹ` 0.65–1.25 s. The timings are per word. Per-phoneme durations stay inside the model (`pred_dur`), which is what the project's viseme code needs. The word timings are a ready check on that code.
 - **Speed in this container (CPU, first call, warm-up included):** the first sentence (1.55 s of audio) came back after 1.62 s. The whole two-sentence reply (6.12 s of audio) took 2.64 s, a real-time factor of 0.43. Loading the pipeline took 10.9 s. This is not an M1 number.
 - **Install trap (checked):** on first use the pipeline downloads and installs spaCy's `en_core_web_sm` 3.8.0 from GitHub releases. An offline Mac install has to supply it in advance, or the first call fails without network. The project's offline-hub rule (engine/output/tts.py) applies to the Hugging Face hub; check whether it also covers this spaCy download.
 
-## wav2arkit_cpu (LAM Audio2Expression as a fused ONNX) on Kokoro speech (2026-12-01, ~09:15Z)
+## wav2arkit_cpu (LAM Audio2Expression as a fused ONNX) on Kokoro speech (2026-12-01, before 08:52Z (commit 19c0070))
 
 - **Model:**
   - `myned-ai/wav2arkit_cpu` (HF, Apache-2.0, last modified 2026-02-22). Its base model `3DAIGC/LAM_audio2exp` is also Apache-2.0 per its card.
@@ -32,7 +32,7 @@ Tools run inside this survey's cloud container (Linux x86-64, 4 CPU threads, no 
   - A sentence-at-a-time call fits inside the time Kokoro already takes to synthesise the sentence.
   - It can be fed the same PCM the page plays.
 
-## MaAI 0.2.28: do its 2-channel models reject the agent's own voice leaking into the mic? (2026-12-01, ~09:40Z)
+## MaAI 0.2.28: do its 2-channel models reject the agent's own voice leaking into the mic? (2026-12-01, before 08:52Z (commit 19c0070))
 
 The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS signal as channel 2, and leaning on the crosstalk-aware `vad` to separate the agent's leaked voice from the user. This check tests that suggestion on synthetic audio.
 
@@ -81,7 +81,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - It is not a drop-in loudspeaker AEC.
   - The WebRTC AEC3 check (live-stack item B1) is the comparison to make on the same files.
 
-## SwiftF0 0.3.0, pyworld 0.3.5 and Silero VAD 6.3 on the same synthetic audio (2026-12-01, ~10:05Z)
+## SwiftF0 0.3.0, pyworld 0.3.5 and Silero VAD 6.3 on the same synthetic audio (2026-12-01, before 08:54Z (commit ada5437))
 
 **Set-up:**
 - PyPI `swift-f0==0.3.0` (MIT, uploaded 2026-09-25), `silero-vad==6.3` and `pyworld==0.3.5`, on 1 CPU thread (Silero runs on torch).
@@ -102,7 +102,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - **Clean user channel:** found (10.5–13.8), (18.1–19.2), (19.3–21.0) against true spans of 10.2–14.4 and 17.9–21.6 s. Onsets are about 0.2–0.3 s late and ends about 0.6 s early with the default padding.
 - **Mic with the agent's echo:** five extra segments fall inside the agent-only stretches. Silero, like MaAI, takes echo as speech. That confirms the AEC-first order.
 
-## MediaPipe FaceLandmarker 1.2.3 in Python, VIDEO mode, as the offline extractor (2026-12-01, ~10:15Z)
+## MediaPipe FaceLandmarker 1.2.3 in Python, VIDEO mode, as the offline extractor (2026-12-01, before 08:55Z (commit 1056417))
 
 **Set-up:**
 - PyPI `mediapipe==1.2.3` (Apache-2.0, uploaded 2026-11-11), `opencv-python-headless`, Python 3.12, CPU.
@@ -121,7 +121,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - **Stability:** the largest blendshape standard deviation across the rotated copies of the same still face was 0.044 (`browDownLeft`). Rotation alone barely moves the expression readout.
 - **Not tested here:** expression accuracy, profile views, occlusion, and video decode cost on real Seamless 1080p files.
 
-## Seamless `movement/` (v1) against `movement_v4/` for one file (2026-12-01, ~10:30Z)
+## Seamless `movement/` (v1) against `movement_v4/` for one file (2026-12-01, before 08:56Z (commit 7ff6399))
 
 **Why:** the project's loader (`engine/dyads/loader.py`, `ALLOW_FIELDS`) already fetches Seamless one feature at a time, from `movement/`. The dataset README's December 2025 news says "Imitator v4 features now available! … improved … facial action units, and new occlusion tracking", served under `movement_v4/` and "being gradually rolled out". The question is whether v4 only adds a mask, or replaces the features.
 

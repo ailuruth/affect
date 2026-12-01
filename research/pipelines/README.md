@@ -13,19 +13,19 @@ Rules used throughout:
 
 ## Version log
 
-- **v4 (2026-12-01, ~10:35Z):**
+- **v4 (2026-12-01, 08:56Z):**
   - **A3 rewritten.** The engine already fetches Seamless per feature (v1). The open question is `movement_v4`, which re-extracts every feature (checks.md), not an added mask.
   - Ailurini's `design/avatar.md` is not readable from this session (no Ailurini repository is attached), so the live-stack notes rely on `integration/ailurini/` only.
-- **v3 (2026-12-01, ~10:20Z):** more container checks (checks.md):
+- **v3 (2026-12-01, 08:55Z):** more container checks (checks.md):
   - MediaPipe 1.2.3 in Python (A1): same model file as the live page, 12.5 ms per frame per CPU process, head pose tracks; it needs EGL libraries on headless Linux.
   - SwiftF0 (A5): 114× real time on one thread, F0 close to pyworld's.
   - Silero VAD (A5): fires on the agent's echo, like MaAI; the project's pinned pyworld 0.3.5 needs `setuptools` to import.
   - No change in ranking.
-- **v2 (2026-12-01, ~09:50Z):** three container checks (checks.md) changed area B:
+- **v2 (2026-12-01, 08:52Z):** three container checks (checks.md) changed area B:
   - **B2 is narrowed.** In the check, MaAI's 2-channel `vad` read the agent's leaked voice as user speech (0.83 vs 0.0002 on a clean mic), so the TTS channel does not replace echo cancellation. AEC (B1) must come before MaAI.
   - **MaAI's own `maai.bleed` canceller is noted:** about 30 dB on pure delays, but only 2–8 dB once the echo path is reverberant and 40 ms or more.
   - **B5 is upgraded:** `wav2arkit_cpu` ran at ~25× real time on CPU on Kokoro sentences, and the mouth moves inside word spans.
-- **v1 (2026-12-01, ~09:00Z):** first pass of both areas. One container check (Kokoro word timestamps).
+- **v1 (2026-12-01, 08:46Z):** first pass of both areas. One container check (Kokoro word timestamps).
 
 ## Top recommendations, area A (training data), ranked
 
