@@ -15,6 +15,9 @@ to /audio as it does in a session. After a quiet stretch (the noise floor), she 
 With --server-aec, every /audio frame also goes through the engine's AEC3 (engine/boundary/aec.py, her PCM as the
 reference) and Kyutai hears the AEC3 output, as the D181 chain does; both signals are analysed, and the echo
 return loss enhancement (ERLE: mic level minus AEC3 output level on her active frames) is reported.
+With --maai, the turn-taking model (engine/boundary/turn.py: MaAI vap en_kyoto, 10 Hz) hears, after the run, the mic
+(and with --server-aec also the AEC3 output) as the person's channel and her speech as her own; reported per input:
+its person-vad while only she speaks (her own voice read as the person's) and in the quiet stretch.
 """
 from __future__ import annotations
 
@@ -101,7 +104,33 @@ def analyse(mic: np.ndarray, t0: float, ref: np.ndarray, quiet: tuple, plays: li
     }
 
 
-async def run(port: int, label: str, quiet_s: float, wait_s: float, server_aec: bool = False) -> dict:
+def maai_read(person: np.ndarray, her: np.ndarray, t0: float, quiet: tuple, plays: list) -> dict:
+    """MaAI's person-vad on 100-ms frames while only she speaks and in the quiet stretch."""
+    from engine.boundary.turn import TurnModel
+    tm = TurnModel()
+    for s in range(0, len(person) - 1600 + 1, 1600):
+        tm.push(person[s:s + 1600], her[s:s + 1600])
+    time.sleep(2.0)
+    tm.close()
+    on, qv = [], []
+    for f in tm.frames:
+        a = int(f["i"] * 1600)
+        tc = t0 + (f["i"] + 0.5) * 0.1
+        v = f["vad"][0]
+        if any(s0 <= tc <= s1 for s0, s1 in plays) and db(her[a:a + 1600]) >= -40.0:
+            on.append(v)
+        elif quiet[0] <= tc <= quiet[1]:
+            qv.append(v)
+    def pct(x):
+        return [round(float(np.median(x)), 3), round(float(np.percentile(x, 90)), 3)]
+    return {"frames": len(tm.frames),
+            "person_vad_while_she_speaks_p50_p90": pct(on) if on else None,
+            "share_over_0.5_while_she_speaks": round(float(np.mean(np.array(on) > 0.5)), 3) if on else None,
+            "person_vad_in_quiet_p50_p90": pct(qv) if qv else None}
+
+
+async def run(port: int, label: str, quiet_s: float, wait_s: float, server_aec: bool = False,
+              maai: bool = False) -> dict:
     from scipy.signal import resample_poly
     from engine.boundary.asr.kyutai import Kyutai
     from engine.boundary.asr.live import LiveWords
@@ -192,6 +221,10 @@ async def run(port: int, label: str, quiet_s: float, wait_s: float, server_aec: 
                  "erle_db_p50_p10": [round(float(np.median(erle)), 1), round(float(np.percentile(erle, 10)), 1)]
                  if erle else None,
                  "kyutai_heard": "the AEC3 output"}
+    if maai:
+        extra["maai_on_mic"] = maai_read(mic, ref, t0, quiet, plays)
+        if aec is not None:
+            extra["maai_on_aec3"] = maai_read(np.pad(y, (0, len(mic) - len(y))), ref, t0, quiet, plays)
     gaps = np.diff([t for t, _ in frames])
     return {"label": label, "measured_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "frames_received": len(frames), "frame_gap_ms_p99": round(float(np.percentile(gaps, 99)) * 1000, 1),
@@ -206,11 +239,12 @@ def main(argv=None) -> int:
     a.add_argument("--port", type=int, default=PORT)
     a.add_argument("--quiet-s", type=float, default=5.0)
     a.add_argument("--wait-s", type=float, default=300.0)
+    a.add_argument("--maai", action="store_true", help="also read the turn-taking model's person-vad (after the run)")
     a.add_argument("--server-aec", action="store_true",
                    help="run the engine's AEC3 on /audio (Kyutai hears its output)")
     x = a.parse_args(argv)
     op.require("downloads_approved", "conversation_language", "hub_offline_after_download")
-    res = asyncio.run(run(x.port, x.label, x.quiet_s, x.wait_s, x.server_aec))
+    res = asyncio.run(run(x.port, x.label, x.quiet_s, x.wait_s, x.server_aec, x.maai))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{x.label}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res))

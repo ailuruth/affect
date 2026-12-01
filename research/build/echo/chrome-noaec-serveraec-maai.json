@@ -1,0 +1,62 @@
+{
+ "label": "chrome-noaec-serveraec-maai",
+ "measured_utc": "2026-12-01T14:16:48Z",
+ "frames_received": 1951,
+ "frame_gap_ms_p99": 72.0,
+ "noise_floor_dbfs_p50_p90": [
+  -51.0,
+  -48.6
+ ],
+ "mic_while_she_speaks_dbfs_p50_p90": [
+  -52.8,
+  -49.4
+ ],
+ "echo_above_floor_db_p50": -1.7,
+ "coupling_db_p50": -26.7,
+ "bulk_delay_s": 0.16,
+ "active_frames": 582,
+ "words_while_she_speaks": 0,
+ "false_barge_ins": 0,
+ "replies": 5,
+ "words_in_quiet": 0,
+ "after_server_aec": {
+  "noise_floor_dbfs_p50_p90": [
+   -59.1,
+   -56.5
+  ],
+  "mic_while_she_speaks_dbfs_p50_p90": [
+   -60.3,
+   -56.9
+  ],
+  "echo_above_floor_db_p50": -1.2
+ },
+ "erle_db_p50_p10": [
+  7.2,
+  2.8
+ ],
+ "kyutai_heard": "the AEC3 output",
+ "maai_on_mic": {
+  "frames": 390,
+  "person_vad_while_she_speaks_p50_p90": [
+   0.286,
+   0.498
+  ],
+  "share_over_0.5_while_she_speaks": 0.095,
+  "person_vad_in_quiet_p50_p90": [
+   0.392,
+   0.478
+  ]
+ },
+ "maai_on_aec3": {
+  "frames": 390,
+  "person_vad_while_she_speaks_p50_p90": [
+   0.166,
+   0.326
+  ],
+  "share_over_0.5_while_she_speaks": 0.029,
+  "person_vad_in_quiet_p50_p90": [
+   0.542,
+   0.609
+  ]
+ }
+}

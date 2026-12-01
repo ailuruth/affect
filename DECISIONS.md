@@ -1886,3 +1886,36 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
 - **Verified on the Mac:** with the page hidden behind another tab for the whole run, all 5 starts arrived (before the fix, 2 of 5 and 0 of 5). The measured echo delay was unchanged at 70 ms, so the corrected starts are on time.
 
 **Dependencies:** livekit added to pyproject.toml's engine extras and to uv.lock.
+
+### D181 step 1: MaAI 2-channel after AEC3, measured on this Mac; both cancellers together (2026-12-01T14:17:13Z)
+
+**The turn-taking worker:**
+- **The code:** engine/boundary/turn.py (the engine's side) and engine/boundary/turn_worker.py, which runs in MaAI's own environment (runtime/timing, maai 0.2.28).
+- **The model:** vap en_kyoto (MIT, never trained on Seamless), CPC, 10 Hz, 20-s context, the standard 2-channel variant. Channel 1 is the person after echo cancellation; channel 2 is her own speech.
+- **The weights:** vap_state_dict_en_kyoto_10hz_20000msec.pt, 24.5 MB, sha256 f2d716b2…, revision 8450d1d8. They were fetched into the runtime's cache; only the noise-robust variant was there before.
+- **A fix found on the way:** maai prints its own notices to stdout, so the worker keeps a private stdout for its protocol.
+- **Synthetic check:** it loads in 1.2 s and runs about 4× faster than real time on this Mac, and each synthetic speaker's activity lands on the right channel (vad 1.00 against 0.00).
+
+**Measured:** tools/echo_check.py --maai, built-in speakers at 13 %, Chrome's AEC off so the raw echo reaches the server. The values are MaAI's person-vad on 100-ms frames while only she spoke.
+
+| MaAI's person channel | person-vad, median / p90 | share of her frames read as the person (> 0.5) |
+|---|---|---|
+| the raw mic | 0.29 / 0.50 | 9.5 % |
+| the AEC3 output | 0.17 / 0.33 | 2.9 % |
+
+- **The effect:** AEC3 removes about two-thirds of MaAI's misreadings of her own voice as the person.
+- **AEC3 in this run:** a median echo reduction of 7.2 dB, less than the earlier 14.6 dB. Run-to-run spread at this low volume.
+- **Kyutai:** 0 words while she spoke.
+- **Caveat:** the quiet stretch is the first 5 s of the stream, while MaAI's 20-s context is still filling. Its person-vad there (0.39 raw, 0.54 after AEC3) is not read as a result.
+
+**Both cancellers together** (Chrome's AEC on plus the server's AEC3; research/build/echo/chrome-aec-serveraec.json):
+- her voice stays about 5 dB below the noise floor;
+- AEC3 adds about 5 dB, since little echo is left for it;
+- 0 Kyutai words in 5 replies.
+
+Whether the double cancellation harms the person's voice in double-talk needs a person speaking over her, which only the operator can provide.
+
+**Still to do in step 1:**
+- MaAI fed live, beside the server, rather than after the run;
+- the barge-in gate (the BSD backchannel detector as the first signal, confirmed by Kyutai words);
+- false barge-ins and latency with the operator speaking over her.

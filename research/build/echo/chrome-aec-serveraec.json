@@ -1,0 +1,38 @@
+{
+ "label": "chrome-aec-serveraec",
+ "measured_utc": "2026-12-01T14:07:13Z",
+ "frames_received": 1989,
+ "frame_gap_ms_p99": 70.9,
+ "noise_floor_dbfs_p50_p90": [
+  -51.8,
+  -44.9
+ ],
+ "mic_while_she_speaks_dbfs_p50_p90": [
+  -56.7,
+  -51.6
+ ],
+ "echo_above_floor_db_p50": -4.9,
+ "coupling_db_p50": -29.2,
+ "bulk_delay_s": 0.5,
+ "active_frames": 580,
+ "words_while_she_speaks": 0,
+ "false_barge_ins": 0,
+ "replies": 5,
+ "words_in_quiet": 0,
+ "after_server_aec": {
+  "noise_floor_dbfs_p50_p90": [
+   -57.2,
+   -46.4
+  ],
+  "mic_while_she_speaks_dbfs_p50_p90": [
+   -61.8,
+   -57.3
+  ],
+  "echo_above_floor_db_p50": -4.6
+ },
+ "erle_db_p50_p10": [
+  5.0,
+  1.3
+ ],
+ "kyutai_heard": "the AEC3 output"
+}
