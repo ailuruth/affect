@@ -22,6 +22,13 @@ Newest first.
 | **B2, the Joint Dyad** | Strongest relational design: the state belongs to the pair |
 | **B5, the Resonant Core** | The boldest slot: the one cross-breed that produced a new operation; the riskiest |
 
+**Citation check (2026-12-01T09:38:56Z; notes/round-B-mem-citations-check.md).** All the works the critics cited from memory were checked: 69 rows, about 85 works.
+- **Confirmed:** 60 rows, including all nine marked "[mem, unchecked]" below: Large's oscillator networks, the hidden quantum Markov models, Gergely and Watson, Ainsworth, Reis, and others.
+- **Does not support its claim (1):** Somerville et al. 2006. It does not show social pain growing with violated expectation, which CB1 used for B3's "hurt as violated expectation". The design idea stands, but it has no citation behind it.
+- **Partly supports its claim (5):** for example, Kurtz and Algoe 2015 is correlational: shared laughter goes with closeness, but is not shown to raise it.
+- **B4's novelty:** its claim to be the "first computational form" of unfinished intentions is too strong. Atkinson and Birch (1970) modelled them mathematically.
+- **Effect on the comparison:** the choice and the numbers stand.
+
 **Costs.** The critics put training higher than the designers did. Per run:
 - B3: $200–800;
 - B2: $400–1,300, plus $400–900 for feature extraction;
