@@ -687,7 +687,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - **Usable as:** a fast first signal, with a threshold above 0.72 or confirmed by Kyutai words. Not alone.
 - Synthetic echo, synthetic voices, approximated bot state. The real test is the Mac.
 
-## callable-lipsync: Python against JavaScript (onnxruntime-web, WebAssembly), same audio and seed (2026-12-01, 10:02–10:01Z)
+## callable-lipsync: Python against JavaScript (onnxruntime-web, WebAssembly), same audio and seed (2026-12-01, 10:00–10:01Z)
 
 **Set-up:**
 - One Kokoro sentence (af_bella, 4.33 s, resampled to 16 kHz).
