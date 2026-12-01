@@ -1,5 +1,9 @@
 # Adoption note: the live audio chain. Echo cancellation, then Kyutai words as the barge-in gate, then MaAI
 
+> **Update (14:03Z): do not stack two echo cancellers.** The Mac's first measurement (D181 step 1) found Chrome's AEC already clears the echo at 13 % volume.
+> - In the container, a second AEC3 stage after a first added only 0.3 dB of echo removal, but cut the user's voice during barge-in by another ~6 dB. Kyutai then misheard the first two barge-in words, though it still detected the barge-in (checks.md).
+> - **So:** keep Chrome's AEC if it suffices at conversation volume, with the server stage off. Or use the server stage with the page's AEC off (`?aec=0`). Not both.
+
 > **Reference implementation (13:54Z):** [snippets/live_aec.py](snippets/live_aec.py), `LiveAEC` for `session.on_audio` and `SpeechOut`.
 > - Tested with a modelled page (checks.md): 29–31 dB of echo removed under arrival jitter up to 20 ms, capture latency 30–60 ms and `t_start` errors of ±50–100 ms.
 > - **The one trap:** keep the reference one continuous signal, advanced on the sample clock per mic frame. Cutting it at each frame's wall-clock arrival time dropped echo removal to 0–14 dB.

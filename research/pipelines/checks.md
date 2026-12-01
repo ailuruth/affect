@@ -868,3 +868,28 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - A lead of 0 costs ~5 dB on the first stretch, so keep a small lead (50 ms).
 - The trap is cutting the reference per frame by wall-clock arrival.
 - Synthetic echo and a modelled page. The Mac's real numbers come from `tools/echo_check.py` (D181 step 1).
+
+## Two AEC3 stages in series (browser AEC, then server AEC3), on the synthetic dialogue (2026-12-01, 14:01Z–14:03Z)
+
+**Why:**
+- D181 step 1's first Mac measurement found that Chrome's own AEC already removes her echo at 13 % volume. The next step adds livekit AEC3 on the server while the page keeps Chrome's AEC on.
+- Chrome's AEC is itself WebRTC AEC3 (adopt-renderer-aec.md), so two AEC3 instances in series stand in for that stack.
+- adopt-live-audio-chain.md had marked this untested.
+
+**Set-up:** the 34 s dialogue (40 ms reverberant echo). livekit 1.3.0 APM with the agent's PCM as reference, run once, then run again on its own output with the same reference. Each stage's 8 ms delay was compensated.
+
+**Results:**
+
+| | ERLE, agent-only 1 / 2 | user alone, out/in | user during barge-in, retained | Kyutai STT on the barge-in |
+|---|---|---|---|---|
+| one stage | 28.8 / 31.4 dB | −0.2 dB | −13.6 dB | "Wait, wait, sorry. Can I ask something about the bathtub?" |
+| two stages | 29.2 / 31.7 dB | −0.4 dB | **−19.5 dB** | "**Quick, quick**, sorry. Can I ask something about the bathtub?", at the same times |
+
+- Kyutai's end-of-turn head behaved the same with two stages: 0.27 during the barge-in, 0.88 after.
+
+**Reading:**
+- A second AEC3 stage adds almost no echo removal (+0.3 dB). It costs the user's voice during double-talk another ~6 dB, enough that Kyutai misheard the first two barge-in words, though it still detected the barge-in at the same moment.
+- **Practical consequence for D181 step 1:**
+  - If Chrome's AEC already clears the echo at conversation volume, the server stage is redundant and slightly harmful to barge-in. Keep it behind its switch, off.
+  - If Chrome's AEC does not clear it, run the server stage with the page's AEC **off** (`?aec=0`), not both.
+- Two library AEC3 instances are not Chrome's exact processing, and the echo is synthetic. The Mac comparison (echo_check with the switch on) decides.
