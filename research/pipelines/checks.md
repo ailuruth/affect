@@ -312,7 +312,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - This partly answers `engine/dyads/loader.py`'s "axes are not yet confirmed": column 1 is vertical, column 0 probably horizontal, and both mix eye and head.
 - Where gaze matters, MediaPipe's eyeLook-based VG/HG (the live definition) is the consistent choice.
 
-## An occlusion flag from Seamless's hand keypoints, for the MediaPipe route (2026-12-01, 09:25Z)
+## An occlusion flag from Seamless's hand keypoints, for the MediaPipe route (2026-12-01, 09:24Z)
 
 **Set-up:**
 - File P0799 (the file of the first MediaPipe entry), `boxes_and_keypoints/keypoints` (COCO-WholeBody, 133 points).
