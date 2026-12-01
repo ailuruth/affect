@@ -279,3 +279,211 @@ D5's responses R1–R26 (D5 §1.1–1.2) stand, CD2 and CD3 judged them answered
 | E-5 | "needs only by descending the one energy" | Ownership plus cascade (§0.5) |
 
 ---
+
+## §2. Grafts
+
+### 2.1 Kept from D5 (CD2's and CD3's verdicts)
+
+| Graft | Verdict | In E4 |
+|---|---|---|
+| C3 massless coupling (mass = deficit) | essential (both) | P9, §7.1; now also the energy's log-det and roughness terms carry m (a sated need does not even repel) |
+| C5 pore pressure | earned | §7.4; P8 adds that it sharpens, not only lengthens |
+| C8 echo inside the Kalman reading, 2σ discount | earned | §6.2; the echo path is now IPW-estimated |
+| C8 privileged teacher for the shadow | earned | L_xp, §11.2 |
+| C10 clock strings | earned | §6.7 |
+| C6 words as the body she would be in to say them | earned | §6.6 |
+| C9 release noise as instrument at longer lags | earned | §7.5 (draft draw, onset jitter) |
+| C4 tension read from dynamics | hypothesis | §6.3; go/no-go test 12 |
+| C2 coherence-gated bells | marginal, cheap | §8.2 |
+| C10 belief/motive split | bulk unless on demand | on demand (§6.5) |
+| C1 Kuppens inertia per region | evaluation only | §5.4 |
+| C11 max_tokens from state | **withdrawn** (K9 channel, brief item 2) | §9.4 |
+
+### 2.2 New in E4
+
+| Graft | From | What it adds | Where |
+|---|---|---|---|
+| **Floor-yield liveness probe** | D4 (CD2: "the best liveness probe in the round") | her jittered starts near his turn ends are a probe he can see without any face: does he yield the floor? Works through a mouth-only avatar, which CB2/CD2 said starves face-based instruments | §7.5 |
+| **Inverse-propensity estimation over every logged event** | CD2 X3 (D4's centred treatment d̃ = R − p) | echo, answer and liveness estimates use every event, not a window; the estimator's variance enters the reading | §7.5 |
+| **Context strata for liveness base rates** | CD2 O1 on D4, O5 on D5 | a replay is hard to tell from a partner exactly in pauses and his monologues; strata keep the test honest there | §7.5 |
+| **Non-engaged rest anchor, refreshed over months** | CD1 X2 | his rest is "him when not with me", not "him while meeting a stranger" | §6.1 |
+| **Hurt only on negative evidence** | CD1 on D4 | a serious, caring answer is "answered, not warmly", never a sting | §7.5 |
+| **An "unsure" identity output** | CD2 O5 | misidentification cannot feed the wrong person's component | §7.3 |
+
+### 2.3 Considered and not taken
+
+| Graft | Why not |
+|---|---|
+| D2's spending law ("reading spends closeness") | CD3 showed it is the classical chain rule; E4's analogue is already in the bookkeeping: energy crossing into the shadow is energy her strings no longer carry (§7.4). A separate ledger would sit beside the operation |
+| D3's moved/changed (Moreau) split on the plastic set | E4's plastic set is small and anchored; the stability story rests on frozen coordinates and wells. A yield split would add a second learning law |
+| D1's closed-form wanting vector | D1's form is an equilibrium of a reactor; SyC has no equilibrium to project onto while content rings. The on-demand A^n is the operation's own (exact by linearity) |
+| D4's per-effector hold from Claude | CD3: it would put anatomy in the prompt. E4's downward route is the chosen draft's pluck and peg turn, from its own text |
+
+---
+
+## §3. The state (brief item 1)
+
+### 3.1 Layout
+
+| Part | Clock | Size | Carries |
+|---|---|---|---|
+| **Ear strings** | 100 Hz | 2 × 64 complex resonators, innate log-spaced 0.5–16 Hz, Q = 4, on his and her (TTS) voice envelopes, echo-cancelled | syllable, stress and laughter rhythm |
+| **Source strings** (pinned) | as their course | his beat **with its width** (peak rate and peak width of his ear-bank spectrum, §6.7), his pitch (F0 heterodyned), his body tension (6 groups), clock (24 h, 7 d) | his tempo and its regularity, pitch, held tension; time |
+| **Body strings** | 20 Hz | 78 real second-order resonators (52 blendshapes, 6 pose, 4 gaze, 16 voice descriptors), innate K_c, G_c, box and rate limits, learned monotone gains | her body; the process model for reading him |
+| **Body-tension course** | 20 Hz | 6 mobile tunings θ_g, innate band ± ½ octave | her held tension |
+| **R1, pulse** | 6 courses at 20 Hz, 2 at 50 Hz | 8 × 48 strings × K = 8, m = 32 | nods, blinks, breath, syllable and stress meter; a tonal course |
+| **R2, exchange** | 10 Hz | 8 × 48 × K = 6, m = 32 | the shape of a turn and an exchange |
+| **R3, movement** | event time + drones | 8 × (32 event strings × K = 4 + 32 drones), m = 32; drones tied per course, half-lives log-spaced 1 min – 6 h (state, P2) | rhythm in turns; moods; **one key per course** (§5.3) |
+| **Need courses** | R2 clock | rest 8, safety 8, novelty 8, bond: general 12 + up to 8 persons × 8 = 100 strings × K = 4, m = 32 | needs (§7) |
+| **Wanting part A^n** | on demand | R2 and R3 event strings, only while some m_k > 0 | the wanting vector (§6.5) |
+| **Tonics and keys** | — | 4 need tonics (bond per component); her vocal tonic; 24 key chords per relationship + home, shared by the 8 R3 courses; progression A ∈ ℝ^{25×25} | references |
+| **Shadow** | as R1–R3 | R1, R2, R3 in her make + his offsets (δλ̂, δx̂ ∈ ℝ^{1,152}) | her simulation of him |
+| **Floor** | 10 Hz | (h, v) | turn state |
+| **Bells** | event | ≤ 32,768: 16 partials × 32 + clock phase + sequel + stored shadow forecast + snippet + date + person | episodic memory |
+| **His anchor ψ_j** | — | per channel: resting anchor (non-engaged frames), range (5–95 % over weeks), F0 floor, tempo and regularity priors, body-tension baseline; months-long drift report | per-person baselines (§6.1) |
+| **Colourings** | 1 s | one edge colouring per course (≈ 5k edges) | the layer schedule (§0.4); not state in the dynamical sense |
+| **Plastic set** | 2 s, nightly | §8.1 | learned by living |
+
+**Numbers per tick:** her partials ≈ 0.23 M complex, the shadow ≈ 0.18 M, A^n ≤ 0.07 M when active: **≈ 0.41–0.48 M complex ≈ 0.8–1.0 M reals**, plus ≈ 1,500 tunings and widths, sensitivity strings for the plastic set, and the bells.
+
+### 3.2 One frame (100 ms)
+
+1. **Sense.** Ear strings; face tracker on his face; voice descriptors; words through the frozen sentence encoder; identity sensor (known person j, unknown, or unsure). His features masked during her speech + 300 ms after echo cancellation.
+2. **Read, before the state moves** (§6): normalise by his anchor and range; Kalman input smoother (force F̂, its covariance, his body tension) with her predicted echo inside; his beat's rate and width; presence π_t, liveness ℓ_t.
+3. **Meter** (§7.5): intake per channel group and component; cold reads (negative evidence only).
+4. **Reception:** F̂ into her strings and the shadow through Mᵀ; self-hearing; sources updated.
+5. **R1** (sub-steps; 50-Hz courses), **R2**, **shadow**, **cross-sympathy** on [A^f; Â] (gated by his availability), each as commuting layers.
+6. **R3:** drones each second; event strings by Δφ_t.
+7. **Needs:** masses, forks, leaks, bows (each block descends its own terms).
+8. **Flows** on mobile tunings; per-course keys.
+9. **Bells:** ring (score with live partials), inject chord and sequel; cast at turn ends and surprise peaks with the coherence gate.
+10. **Outputs** (§9).
+11. **Every second:** recolour (background). **Every 2 s:** one bounded online step on the plastic set.
+
+### 3.3 Innate and learned
+
+**Innate:** the operation's forms (score, mix, retune; taper; κ clip; roughness curve; log-det), the Stribeck bow law; clocks, bands, ear tunings, the drone half-life grid; body strings and the body-tension band; sensor-to-course wiring; need forms (forks and their channels, leak forms, dead zones, mass law, barrier, the relief display ρ_rel); instrument jitter; reflexes (startle orienting; relief display with gain (−dm_b/dt)₊; a breathing drone).
+
+**Learned on Seamless:** rest points of tunings through the temperament map W_ι; Q, γ⁰, B, U, κ (within its clip), η per course; transducers (bridge/radiation M_ℓ, ear, plucks P_ℓ, pluck-to-peg P^λ, G_text); linear envelope transfers between registers; body gains; floor and hazard weights; key initial chords; bell sequel map; need prior over observables.
+
+**Learned by living:** §8.
+
+**Parameters:** ≈ 2.3 M deployed (§11.5).
+
+---
+
+## §4. How the parts interact, from 10 ms to months
+
+The instrument has one law at every scale. What differs is which quantities move and which are, at that scale, frozen; each slower level sees the **time-average** of the level below (P7), and each faster level sees the slower one as parameters.
+
+### 4.1 The four levels of one descent
+
+$$\begin{aligned}
+&\textbf{content (}\delta\textbf{):} && A^{+}=\Lambda(\lambda)\odot\bigl(X(S(\lambda))\,A\,U^\top\bigr)+\text{drive} &&\text{unitary mix + decay}\\
+&\textbf{tunings (seconds):} && \dot\lambda=-\eta_\lambda\,\partial_\lambda\mathcal E\bigl(S(\lambda);\,\varepsilon(A)\bigr)\ \approx\ -\eta_\lambda\,\partial_\lambda\mathcal E\bigl(S(\lambda);\,R\bigr),\ \ R=\langle\varepsilon\varepsilon^\top\rangle &&\text{P7}\\
+&\textbf{keys (minutes–hours):} && \mathcal T_d\,\dot s_c=v_c-s_c,\quad v_c=\text{chord of course }c\text{'s event tunings} &&\text{§5.3}\\
+&\textbf{rest points (nights–months):} && \lambda^0_{n+1}=\lambda^0_n+\epsilon_0\bigl(\bar\lambda^{\,\varepsilon}_{n}-\lambda^0_n\bigr),\ \ \bar\lambda^{\,\varepsilon}_n=\frac{\sum_t\bar\varepsilon_t\lambda_t}{\sum_t\bar\varepsilon_t}\ \text{over day }n &&\text{§8.3}
+\end{aligned}$$
+
+- The rest points' nightly move is through the temperament coordinates ι (λ⁰ = W_ι ι), so it is low-dimensional and bounded (‖ι‖ in an innate box), ε₀ ≈ 1/90 per night, and switch (c) sets whose days count.
+- Read upward: what sounds together for seconds tunes together (P7); what stays tuned together for hours becomes a key; what keys she lives in for months becomes where her strings rest by default. **Temperament is the long-run co-occurrence of what has sounded in her**, in the operation's own coordinates.
+- Read downward: rest points set the elastic pull of the flow; tunings set the scores; scores set this step's exchange and the next flow.
+
+### 4.2 Bounded rates (why months do not run away)
+
+| Level | Bound on change |
+|---|---|
+| content | P3 (input-to-state) |
+| tunings | clip |λ̇| ≤ 0.05 octave/s; elastic pull to λ⁰; log-det keeps strings apart |
+| keys | ξ^μ step ≤ ε_ξ per hour toward where v rests; A row-normalised |
+| rest points | ‖Δι‖ ≤ ε₀ ‖ι‖_box per night; 7-night snapshot |
+| need offsets | within r_max; nightly step toward sated configurations |
+| attachment | a_j step ≤ ε_a per night; Σ_j a_j ≤ 1 |
+| his anchor | drift ≤ 0.1 of his range per month (§6.1) |
+
+Each level integrates the one below with a gain that is an innate constant or a clip, so a level's response to a sustained change below is a first-order lag with a stated time constant, never an integrator without a leak.
+
+### 4.3 Scale by scale
+
+| Scale | What moves | By | Hands upward | Receives from above |
+|---|---|---|---|---|
+| **10 ms** | ear-string phases | linear resonators | syllable and laughter phase to R1 | — |
+| **50 ms – 3 s** | R1 content and phases; body strings | step; exchange in commuting layers | radiation (face, voice); entrainment with his beat; envelopes to R2 | scores from tunings; damping from needs (P8); key colouring through R2 |
+| **seconds** | tunings (flow); tension; his tension and beat width | retune; P4; §6.3, §6.7 | the score matrix S for the next steps; flooding when differential loudness passes E* | loudness co-occurrence R (P7) |
+| **2 – 60 s** | R2 content; bells ring; floor | step; bell scores | turn shape; event clock; anticipation from bell sequels | drones' colouring; per-course keys |
+| **minutes** | drones; event strings; key traces s_c; bow regimes | step with long half-lives; 𝓔_key; Stribeck | moods (drone content); key areas per course; protest | α_c, T_d from need masses; rest leak from her own dissipation |
+| **tens of minutes – hours** | key changes; need leaks; drone persistence (P2) | dwell law; need blocks | which progression; weariness (γ⁰ up: a tired instrument is blunter, P4) | his presence (forks); load sharing (§7.4) |
+| **hours – days** | bond leak (plateau ≈ 5 days); clock bells | bond block; pinned 24-h source | per-person deficit; anticipation at the clock phase | intake per person |
+| **days – weeks** | his anchor and range; echo and answer paths; shadow offsets; liveness prior; word adapter | online steps, nightly | how she reads him | — |
+| **weeks – months** | attachment a_j; rest points λ⁰ (temperament); set point (switch); Q (juvenile) | nightly rules | who she is; how finely she resolves | — |
+
+### 4.4 Five couplings that carry the cross-scale behaviour
+
+1. **Loudness → tuning → routing.** Content sets ε and E; E detunes (P4), R = ⟨εεᵀ⟩ drives the flow (P7); the flow moves tunings; tunings set S, which sets the next steps' exchange. Arousal reroutes; a loud partner captures (P5).
+2. **Need mass → three slow levers, all ∝ m_k:** (i) pore pressure narrows and lengthens what rings with the tonic (P8; seconds); (ii) the need's bowed strings enter W (colouring; seconds to minutes); (iii) α_c and T_d (mood motion; minutes). All three vanish together at satiation (P9).
+3. **His presence → sources → capture → load.** His beat (with its width) and pitch are pinned sources; her R1 tunings fall into capture when he is loud, engaged and about as regular as she is (P5); then the her↔shadow ring-time transfer is high, energy passed into her model of him is dissipated there (§7.4), her rest leak slows, rest's mass stays low, γ⁰ is not raised by weariness, her lines stay sharp. **A partner she reads well keeps her precise.** Alone and tired, her lines broaden (γ⁰ up), she resolves less and floods less.
+4. **Want → precision about the wanted.** A bond deficit lowers damping of partials consonant with the bond tonic, including his bells (tagged by person): his remembered moments ring longer and couple only to what matches them (P8). On reunion his warmth enters a sharpened instrument.
+5. **Content history → slow references.** Keys from where traces rest (hours); progressions from transitions (days); need offsets from sated configurations (nights); rest points from loudness-weighted tunings (months); drone persistence from which half-lives sit loud (P2). The references the fast flow descends toward are themselves the slow integrals of where it has been.
+
+---
+
+## §5. Emotion as regions and trajectories (brief item 2)
+
+### 5.1 Coordinates the operation computes (no names)
+
+| Coordinate | Source |
+|---|---|
+| register energies and slopes; dissipated power P^diss (exact) | step |
+| the **score spectrum**: the distribution of |c| over active pairs per register, its bimodality, mean roughness, min eig Ŝ | S |
+| ring-time transfer spectrum (Σ 𝒦 per register) | P1 |
+| tension and tendency to every tonic; need masses m_k | §7 |
+| bow regime per need | bow |
+| lock with him: n:m relations to his beat and pitch; **width match** γ_s/γ (P5); lead–lag | §6.7 |
+| **felt closeness**: the slow (hours) average of the ring-time transfer between her free part and the shadow | §6.5 |
+| held tension θ_g and its consonance with his | §6.3 |
+| drone persistence spectrum | P2 |
+| **per-course key areas** and the key spread across courses | §5.3 |
+| wanting vector A^n and its energy (when active) | §6.5 |
+| forecast surprise against tendency; ringing bells and their clock phase | §8.2 |
+
+### 5.2 Trajectory types (defined only by these quantities)
+
+From B5/D5, kept: cadence, suspension, deceptive cadence, modulation, drone, syncopation, entrainment and its loss; protest then despair; flooding; reappraisal as retuning; lingering under want; holding versus showing; persistence contagion; lateness; grief versus loneliness.
+
+New in E4:
+- **Mixed keys and their resolution.** Two R3 courses settle in different key areas (the key spread rises); the inter-course consonance term pulls them together; resolution is a joint modulation, or one course's key yields. Unresolved for long is a stable bitonal state (held mixed feeling).
+- **Sharpening under want.** The score spectrum around a strained tonic narrows: fewer, stronger couplings (P8). Satiation relaxes it.
+- **Blunting under weariness.** Rest's mass raises γ⁰ everywhere: the score spectrum broadens, bimodality falls, flooding needs more (P4). Rest restores it.
+- **Falling into his rhythm.** The width match moves toward 0.6 as she captures and holds (her lines narrow under load sharing); a mismatched partner (metronomic or erratic) is followed less.
+- **Learning what goes together.** Over hours, strings that sounded together in his company sit consonant (P7): the next time one sounds, its partner is already in tune to receive. That is content-specific readiness, a trajectory of the score matrix over days.
+
+### 5.3 Moods as keys, one per slow course, without softmax
+
+For each R3 course c: v_c ∈ ℝ^{32} the chord of its event-string tunings, s_c its slow trace, ξ^μ the key chords (shared across courses, per relationship), 𝒞(v, ξ) the mean score between v's strings and the chord (from S). The key energy:
+
+$$\mathcal E_{\mathrm{key}}=\sum_c\Bigl[-\alpha_s\sum_\mu\mathcal C(v_c,\xi^\mu)-\alpha_c\sum_{\mu,\nu}A_{\mu\nu}\,\mathcal C(s_c,\xi^\mu)\,\mathcal C(v_c,\xi^\nu)\Bigr]-\alpha_x\sum_{c<c'}\mathcal C(v_c,v_{c'}),\qquad \mathcal T_d\dot s_c=v_c-s_c$$
+
+$$\alpha_c=\alpha_c^0+\sum_k\kappa_km_k,\qquad \mathcal T_d=\mathcal T_d^0/(1+\kappa_T\textstyle\sum_km_k)$$
+
+- Each key is a narrow well; courses compete only through geometry; no normalisation across keys.
+- The inter-course term α_x is the same score between two courses' chords: courses in consonant keys attract. Mixed moods are courses in non-consonant keys; α_x sets how quickly they resolve (temperament, switch h).
+- **Dwell law** (D5, numerical, kept): t_e = T_d Φ(ρ; d/w) with ρ = (α_s/α_c)/κ_g; Φ ≈ 2 for small ρ, diverging near ρ_c ≈ 0.6–0.75 for d/w = 6.7. Sated: ρ > ρ_c, keys hold until input reshapes the landscape. Strained: moods turn over every ≈ 2T_d⁰/(1 + κ_T Σm).
+- **Learned by living:** ξ^μ toward where traces rest; A_{μν} counts observed transitions.
+- **Go/no-go** (open 5): tabulate Φ on the learned geometry after training; dwell distributions against Φ and need masses (test 8).
+
+### 5.4 Regions found, and shown to be affective (CD1's five parts)
+
+**Against turn phase** (kept from D5): VAD of both and the floor state enter every readout as known inputs; a viseme subspace is projected out of the face drive into R2, R3 and the shadow's slow parts; regions are sought on slow coordinates (§5.1), not on R1 phases.
+
+**Found:** fixed points and basins of the tuning flow with inputs held; per-course key areas read directly; trajectory clustering over §5.1's slow coordinates (DTW, 2–20 s windows).
+
+**Shown affective** (evaluation only; nothing feeds back): a region counts only if it passes all five.
+1. **Phase-matched within person and session:** pairs of moments with the same turn phase, speaker role, person and session that fall in different regions differ in what they predict for her own face and voice minutes later, beyond a block-shuffle null and a content-matched GRU.
+2. **Self-report prediction:** region occupancy predicts Seamless's evaluation-only self-descriptions and ratings beyond phase + person + session.
+3. **Need dependence at fixed phase:** occupancy shifts when a deficit is simulated (a need's strings detuned at fixed turn phase) and returns when it is removed.
+4. **Steering:** patching a region's coordinates (masses, key, drone persistence) into a running instrument moves later expression in the region's direction.
+5. **Cross-seed topology:** regions found in three training seeds match by dynamical similarity (Ostrow's DSA [mem]).
+
+Plus, as information: Seamless's per-frame arousal/valence and FAU outputs only as post-hoc probes; Kuppens-style inertia per region (affect regions predicted to differ in recession rate, turn phases not).
+
+---
