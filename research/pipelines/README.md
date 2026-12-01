@@ -17,6 +17,11 @@ Rules used throughout:
 
 ## Version log
 
+- **v11 (2026-12-01, 09:30Z):** data-session findings from five Seamless files (checks.md):
+  - `AU_MAP`'s FUN and LPR map to FAU columns that are constant in the release.
+  - Six FAU channels agree with MediaPipe across people; five do not.
+  - The occlusion flag from hand keypoints works on one file.
+  - A1 gains weight: re-extraction is the only source for the dead channels.
 - **v10 (2026-12-01, 09:22Z):** data-session note on what `gaze_encodings` measure (checks.md). No change in ranking.
 - **v9 (2026-12-01, 09:19Z):** B4 now names a tested gate. Kyutai STT words on the AEC3 output caught the full barge-in where MaAI's `vad` and Silero did not; without AEC, Kyutai transcribed the agent's own speech (checks.md).
 - **v8 (2026-12-01, 09:15Z):** new voice-expressive-tts.md for the voice session (non-verbal tags and quality first, speed not a filter). The "Notes for the other sessions" voice entry is rewritten from it.
@@ -222,6 +227,8 @@ Rules used throughout:
 - **Data preparation (training/, research/data/):**
   - A1 items 1–3 and A2 items 4–5 are the parts of the job that should not be hand-built.
   - **Answers to `engine/dyads/loader.py`'s open notes (six dev files):** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the same signs as `face_map.euler_deg` (yaw and roll r ≥ 0.93 in every file; pitch 0.77–0.97). `is_valid` drops whole 2 s blocks, often with a clear face, and ranges from 7 % to 99 % per file.
+  - **Two mapped channels are dead in Seamless (checks.md):** FAUValue columns LipFunneler, LipTightener and LipPressor have std ≤ 0.001 in all five files checked. `AU_MAP`'s **FUN and LPR are therefore constant** on Seamless (v1 and v4). Only re-extraction (MediaPipe `mouthFunnel`, `mouthPress`) gives them content.
+  - **FAU ↔ MediaPipe across five people:** eyes closed, both brow raisers, smile, jaw and brow lowerer agree (r ≥ 0.46 in every file, mostly 0.75–0.96). Cheek raise, pucker, stretch, dimple and nose wrinkle do not.
   - **`gaze_encodings` (three files):** column 1 is vertical gaze (eye up plus head pitch, R² 0.55–0.62 against MediaPipe channels). Column 0 is probably horizontal, opposite in sign to HG and YAW, but unexplained in one file. Both mix eye and head, so they are not the live VG/HG.
   - Seamless's `head_encodings` and `gaze_encodings` come from Meta's Imitator models. The agent observed a `head_encodings` range of about −45…+31, which looks like degrees, while the paper's units suggest radians **(unverified)**.
   - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
@@ -252,5 +259,5 @@ Rules used throughout:
 - wav2arkit under ONNX Runtime with the CoreML provider.
 
 **Planned here:**
-- A pilot of the MediaPipe re-extraction on more Seamless files: FAU ↔ blendshape correlations across people. The occlusion flag from hand keypoints is checked on one file (checks.md).
+- More Seamless files, if the data session wants the pilot widened. Five people and the occlusion rule are checked (checks.md).
 - A sweep for newer releases in both areas, later today.

@@ -327,3 +327,46 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - The rule catches the visible hand-over-face episodes this file has, at a 1 % flag rate, and MediaPipe needs it because it returns a face regardless.
 - Its recall over all occlusions (hair, objects, turned-away faces) is unknown. One file.
 - v4's own occlusion flag missed these frames.
+
+## FAUValue against MediaPipe blendshapes across five people, and three dead FAU columns (2026-12-01, 09:26–09:30Z)
+
+**Set-up:**
+- Four more dev files: P0947, P1067, P0672 and P0299A. The keypoint-crop MediaPipe pipeline, every 3rd frame. Pearson r on Seamless-valid frames between a FAUValue column (v1) and the mean of the matching blendshapes.
+- Per-column standard deviations over valid frames, for those four files and for P0799 (v1 and v4).
+- For P0799, the FAU column that best matches each blendshape group.
+
+**Results:**
+
+| FAU ~ blendshape | P0947 | P1067 | P0672 | P0299A | P0799 (first entry) |
+|---|---|---|---|---|---|
+| EyesClosed ~ eyeBlink | 0.90 | 0.87 | 0.89 | 0.93 | 0.89 |
+| OuterBrowRaiser ~ browOuterUp | 0.89 | 0.79 | 0.75 | 0.91 | — |
+| LipCornerPuller ~ mouthSmile | 0.92 | 0.84 | 0.95 | 0.92 | 0.80 |
+| InnerBrowRaiser ~ browInnerUp | 0.96 | 0.88 | 0.68 | 0.78 | 0.85 |
+| JawDrop ~ jawOpen | 0.58 | 0.60 | 0.57 | 0.81 | 0.74 |
+| BrowLowerer ~ browDown | 0.56 | 0.47 | 0.46 | 0.77 | 0.62 |
+| ChinRaiser ~ mouthShrugLower | 0.32 | 0.77 | 0.55 | 0.55 | — |
+| LipCornerDepressor ~ mouthFrown | 0.89 | 0.71 | 0.13 | 0.73 | −0.02 |
+| UpperLidRaiser ~ eyeWide | 0.24 | 0.20 | 0.44 | 0.70 | 0.83 |
+| CheekRaiser ~ cheekSquint | 0.14 | −0.25 | 0.61 | 0.18 | 0.05 |
+| LipPuckerer ~ mouthPucker | 0.19 | 0.23 | 0.61 | 0.17 | 0.04 |
+| LipStretcher ~ mouthStretch | 0.17 | 0.34 | −0.09 | 0.26 | — |
+| Dimpler ~ mouthDimple | 0.12 | 0.04 | 0.17 | 0.44 | — |
+| NoseWrinkler ~ noseSneer | −0.37 | −0.33 | −0.09 | −0.18 | — |
+| LipPressor ~ mouthPress | undefined (FAU constant) | undefined | undefined | undefined | undefined |
+
+**Dead columns:**
+- Over valid frames, FAUValue columns **16 LipFunneler, 17 LipTightener and 18 LipPressor have std ≤ 0.001 in every file**: all five v1 files and P0799's v4.
+- Columns 12 (LowerLipDepressor) and 19 (LipsParts) are identical, as `engine/dyads/reduce.py` already notes.
+- LipCornerDepressor (11) varies little: std 0.002–0.084.
+
+**Names:**
+- In P0799, the best-matching FAU column for jawOpen is JawDrop (0.74), for mouthSmile LipCornerPuller (0.80), for eyeWide the brow and lid raisers (0.83–0.90), and for eyeSquint LidTightener (0.65).
+- So the README's column names hold for the robust channels.
+- Mouth-detail groups (pucker, press, stretch, cheekSquint) match no column clearly.
+
+**Reading:**
+- **Agree across people** (r ≥ 0.46 in every file): eyes closed, both brow raisers, smile, jaw, brow lowerer. These are the channels where Seamless's FAUs and the live MediaPipe space can be mapped onto each other.
+- **Vary by person:** corner depressor, chin raiser, lid raiser.
+- **Do not agree:** cheek raise, pucker, stretch, dimple, nose wrinkle.
+- **For the data-preparation session:** the engine's `AU_MAP` maps **FUN (LipFunneler) and LPR (LipPressor)**, which are constant in the released data. Those two channels carry nothing from Seamless (v1 or v4). Re-extraction with MediaPipe (`mouthFunnel`, `mouthPress`) is the only way to get them.
