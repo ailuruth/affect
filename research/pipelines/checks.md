@@ -893,3 +893,37 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - If Chrome's AEC already clears the echo at conversation volume, the server stage is redundant and slightly harmful to barge-in. Keep it behind its switch, off.
   - If Chrome's AEC does not clear it, run the server stage with the page's AEC **off** (`?aec=0`), not both.
 - Two library AEC3 instances are not Chrome's exact processing, and the echo is synthetic. The Mac comparison (echo_check with the switch on) decides.
+
+## A tested reference for the barge-in gate: research/pipelines/snippets/barge_in_gate.py (2026-12-01, 14:18Z–14:20Z)
+
+**Why:** D181 step 1's remaining items, as the build session listed them at 14:17Z, include "the barge-in gate (the BSD backchannel detector as the first signal, confirmed by Kyutai words)".
+
+**What:** `BargeInGate` is pure logic, with no model. It takes events with engine times:
+- her playback on and off;
+- the detector's p(floor) per 20 ms frame while she speaks;
+- Kyutai words at their emission time.
+
+It acts in three ways:
+- **duck:** her voice lowers when p(floor) ≥ threshold holds for 100 ms;
+- **stop:** her reply stops on any recognised word while she speaks, outside a 0.5 s grace after her onset;
+- **resume:** after a duck, if no word follows within 2 s.
+
+**Test:**
+- The 34 s synthetic dialogue with the user's "Mm-hmm" at 5.00–5.49 s (agent speaking) and the barge-in whose speech starts ≈ 18.28 s.
+- The mic passed through livekit AEC3.
+- `pipecat-ai/backchannel-detector` (fp32 ONNX) was streamed over it.
+- Kyutai STT (`stt-1b-en_fr-candle`, PyTorch CPU) was run on the same AEC3 output. It emitted **no word for the "Mm-hmm"**, and "Wait, wait, sorry. Can I ask…" from 19.0 s (emission time).
+
+**Results:**
+
+| floor threshold | agent's first turn (with the "mm-hmm") | agent's second turn before the barge-in | the barge-in |
+|---|---|---|---|
+| 0.70 | nothing | nothing | duck 18.82 s, stop 19.00 s |
+| 0.75 | nothing | nothing | duck 18.90 s, stop 19.00 s |
+| 0.80 | nothing | nothing | stop 19.00 s (no duck) |
+
+**Reading:**
+- On this dialogue the gate never ducked or stopped her for her own echo residue or for the user's "mm-hmm". The 100 ms hold absorbs the detector's single-frame peak of 0.72 seen in the earlier entry.
+- It ducked about 0.55–0.6 s after the user began, and stopped her on Kyutai's first word about 0.7 s after.
+- The stop time is set by Kyutai's 0.5 s delay plus its first word. The duck is the faster signal.
+- One synthetic dialogue: thresholds and timings must be re-set on the Mac with the operator speaking over her, which the build session has listed.

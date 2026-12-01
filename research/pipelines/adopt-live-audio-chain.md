@@ -1,5 +1,7 @@
 # Adoption note: the live audio chain. Echo cancellation, then Kyutai words as the barge-in gate, then MaAI
 
+> **Gate reference (14:20Z):** [snippets/barge_in_gate.py](snippets/barge_in_gate.py) runs the detector-duck / Kyutai-stop / 2 s-resume logic. On the synthetic dialogue after AEC3 it made no false duck or stop and ignored the user's "mm-hmm". It ducked ~0.55 s and stopped ~0.7 s after the barge-in began (checks.md).
+
 > **Update (14:03Z): do not stack two echo cancellers.** The Mac's first measurement (D181 step 1) found Chrome's AEC already clears the echo at 13 % volume.
 > - In the container, a second AEC3 stage after a first added only 0.3 dB of echo removal, but cut the user's voice during barge-in by another ~6 dB. Kyutai then misheard the first two barge-in words, though it still detected the barge-in (checks.md).
 > - **So:** keep Chrome's AEC if it suffices at conversation volume, with the server stage off. Or use the server stage with the page's AEC off (`?aec=0`). Not both.
