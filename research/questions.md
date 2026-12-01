@@ -2,6 +2,13 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Operator decision, 2026-12-02 (from chat; recorded 2026-12-01T15:08:02Z): turn timing uses the published models as they are
+
+- "Turn timing: use the published open models as they are (MaAI/VAP weights, the backchannel detector). No fine-tune. Q60 is closed; keep the MaAI job package but do not run it."
+- "The double-talk run: skipped. The parts are published, tested models; problems will show in real use. Remove it from the open items."
+
+(Recorded as D183.)
+
 ## Operator decisions, 2026-12-02 (from chat; recorded 2026-12-01T15:04:37Z)
 
 - **Q51:** stop the Kyutai lag measurement; the analysis it served is dropped. Keep the numbers already recorded.
@@ -28,7 +35,7 @@ The search session has handed off the agent's internal state: four satiable need
 
 **The build's note on Q57:** the video-trained avatar (D173/D174) is the face work that bears on this. FATE learns her own expression blendshapes from the video, so cheek raise and frowns may read back better than with the template rig. That will be measured when it exists, with the same read-back. Choosing (a) now does not block that.
 
-## Q60. The timing model's fine-tune (D181 step 4): how should the full Open Yap 1K corpus be obtained? (2026-12-01T13:51:32Z)
+## ~~Q60~~ (closed 2026-12-01T15:08:02Z: no fine-tune; turn timing uses the published models as they are, D183). The timing model's fine-tune (D181 step 4): how should the full Open Yap 1K corpus be obtained? (2026-12-01T13:51:32Z)
 
 **Background:**
 - **The sample** (8.9 h, 16 conversations, CC BY 4.0) is public on Hugging Face, and the job uses it as the evaluation set, as you said.

@@ -2106,3 +2106,10 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
   The live MaAI worker is the same model as the load session's, so it is not added again.
 - **The total, about 11.7 GB,** sits under the 12-GB cap with about 0.3 GB to spare. It is a sum, not one run.
 - **The thin margin:** anything added to the live stack from now on must be measured against it first, and a combined run is to be made when the live entry point exists.
+
+## D183. Turn timing uses the published models as they are; no fine-tune (operator, 2026-12-02; recorded 2026-12-01T15:08:02Z)
+
+- **The decision:** turn timing runs on the published open models unchanged: MaAI's VAP weights (vap en_kyoto, MIT, 10 Hz, 2-channel, after AEC3) and pipecat's backchannel detector (BSD-2). There is no fine-tune.
+- **Q60 is closed.**
+- **The package** (assets/timing_maai_upload.tar.gz, training/timing_maai) is kept and not run. It replaces D182's "held until the mechanism is chosen".
+- **The double-talk run** is skipped and removed from the open items, as recorded above.
