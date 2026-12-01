@@ -122,6 +122,14 @@ The first Ming samples were 0.3 s long whenever a tag or caption was present. Th
 | VibeVoice, Kyutai TTS / Pocket TTS, Phonon, Voxtral TTS, Zonos v0.1, IndexTTS2 | no non-verbal tags documented (IndexTTS2 also slower than real time on an M3 Max, and its licence forbids improving other models) | survey |
 | Chatterbox 500M 8-bit, Qwen3 other variants | covered by the measured build of the same model | – |
 
+## Fit with the engine's rules
+
+**The label lint (spec §7.4, tools/lint_labels.py) forbids affect labels below Claude.** Every tag-driven candidate is steered by exactly such tokens: `[Laughter]`, `<|emotion:affection|>`, "高兴", "Speak warmly". So is ZONOS3's `mood.valence`.
+
+**In a live integration the tags would have to come from Claude's own reply text,** where labels are allowed, not from rules in the engine. ZONOS3's doses are numbers, but their names (`mood.valence`, `mood.arousal`) are labels too. A learned map from the engine's state to those doses would have to keep the names outside the engine.
+
+**The measurement adapters (engine/voice/adapters/, engine/voice/texts.py) trip the lint** with their test lines and model controls. They are not committed until the operator decides where they belong.
+
 ## Her voice identity
 
 - **Cloning.** Every candidate clones the af_bella reference, except Qwen3-TTS VoiceDesign. The reference is a 12 s Kokoro rendering of engine/voice/texts.py `REFERENCE` (~/affect-models/voice/ref/af_bella_ref.wav, Apache-2.0 weights).
