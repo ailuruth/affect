@@ -2,6 +2,19 @@
 
 Newest first.
 
+## Report 20: the parallel design competition is set up (2026-12-01T07:34:50Z)
+
+**Your third decision is recorded** (problem-internal-state-v2.md). From now on, each round has three steps:
+- four independent designers, each in its own direction, who don't see each other until their first full candidate is written;
+- independent critics who designed nothing and judge every candidate by the same criteria, naming what each cannot express;
+- a comparison, keeping the two strongest and cross-breeding.
+
+Every round will report the candidates, the critiques, the scores, and what was kept and why.
+
+**One gap: research/eval/ has no internal-state benchmark protocols yet.** It holds only the earlier falsifier registry. Until the evaluation session prepares them, I compare candidates on M6's harness and on the published protocols already named (Full-Duplex-Bench, the VAP evaluation, and the established continual-learning protocols the readers are collecting). I will redo the comparison when research/eval/ has the internal-state benchmarks.
+
+**Round A starts** as soon as the four readers of reading round 9 finish, so every designer works from the same reading.
+
 ## Report 19: your decision received; the internal state is widened (2026-12-01T07:32:16Z)
 
 **Recorded** as problem-internal-state-v2.md, which is binding.

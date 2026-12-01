@@ -81,3 +81,28 @@ Do not treat IS-9 as the design.
   - GPU training costs for models of this size.
 - **New candidates (IS-v2-…)**, critiqued for **expressiveness and goal fit**, not provability.
 - **M6** stays the harness. Its n_t slot takes the new latent state.
+
+## Operator decision, 2026-12-01 (third): design in parallel, then compete (binding; received about 07:40Z, recorded 2026-12-01T07:34:50Z)
+
+**Process from now on:**
+1. **3–4 independent designer subagents in parallel**, each in its own direction, for example:
+   - a large state-space or attention sequence model with learned latent dynamics;
+   - an energy-landscape or homeostatic vector field over a learned latent;
+   - an active-inference / predictive-processing model of the agent's own body, with the partner as a cause;
+   - a test-time-training / fast-weight model in which learning by living is the core.
+
+   Designers do **not** see each other's work until their first full candidate is written. Each follows the second decision (richness over provability; GPU training is cheap; only inference must fit the M1).
+2. **Independent critic subagents that designed nothing** judge every candidate by the same criteria:
+   - what the state can express and learn;
+   - goal fit: emotion emerging from the state, reading the partner through the agent's own body, learning by living;
+   - novelty of the core mechanism, on the level of attention;
+   - trainability and runtime under the compute rules.
+
+   Critics name what a design **cannot express**.
+3. **Comparison on the published benchmarks and protocols prepared by the evaluation session under research/eval/.** This session reads them and never writes there.
+4. **Keep the two strongest, cross-breed where it helps, iterate.**
+5. **Report each round:** the candidates, the critiques, the scores, what was kept and why.
+
+**State of research/eval/ at recording.** It holds the earlier falsifier registry only: F15, F16, F22, F24, and M.couple_pre (protocols, predictions, runs, results). There are **no internal-state benchmark protocols there yet.** Until the evaluation session adds them, candidates are compared on the published protocols named in problem-internal-state-v2.md and in M6's harness (measurements/state-uptake.md v3), and the comparison is redone when research/eval/ has them.
+
+**Round naming:** IS-v2 round A (the first parallel designs), round B, and so on. Each round has a file candidates/is-v2-round-X/ with designer files, critic files, and a scoring summary.
