@@ -76,6 +76,59 @@ None of this was done. Each item is what it would take, with what was measured.
   - **A 4-bit community build** (Reza2kn/Higgs-Audio-v3-TTS-4bit-MLX, 2.06 GB) would cut memory and probably time. That is a guess, not measured.
 - **ZONOS3-Mini.** It is already faster than real time. Its open problem is quality: two of 20 sentences ran on past their end (WER 8.2 %). Its documented `laci` (alignment-guarded decoding) option targets this and is not measured.
 
+## The live path (decision V1)
+
+**The choice.** The operator chose Ming-3.0 with the af_bella clone on 2026-12-01 (research/voice/decisions.md V1). engine/voice/ holds the live path, and engine/voice/README.md is its interface for a window.
+
+**How it is built:**
+- A Ming worker process runs in the MLX environment.
+- The engine-side client splits Claude's reply into sentences and keeps the next sentence synthesising while the current one plays.
+- Mouth timing comes from Kokoro's own G2P, laid over each sentence's voiced time.
+- Each sentence goes to the page as its own reply id.
+
+**Where a sigh or breath tag goes, measured.** These are all probes of the 0.3 s stall pooled, 2–3 seeds per line, mlx-audio port, af_bella clone:
+
+| placement | renders |
+|---|---|
+| opening the line (`[Sigh] It's been…`, `[Breathing] It's been…`) | 0 of 4 |
+| after one short word (`It's [Sigh]`, `It's [Breathing]`, `I'm [Uhm]`, `That [Sigh]`) | 2 of 9 |
+| after a first word ending in punctuation (`Well, [Sigh]`, `Okay. [Sigh] Let's go.`, `Yes, [Sigh]`, `Okay, [Breathing]`) | 6 of 10 |
+| after two words (`It's been [Sigh]`, `Let me [Breathing]`, `I wasn't [Sigh]`) | 9 of 11 |
+| after a whole first sentence (`…a long day. [Sigh] I think…`) | 6 of 6 |
+| at the end of a short line (`Fine. [Sigh]`, `day [Sigh].`) | 0 of 5 |
+
+**The operator's rule ("after the first word") is not enough on its own.** engine/voice/text.py therefore places these tags as follows:
+- after the first word, only when that word ends in punctuation;
+- otherwise after the second word;
+- in a sentence of two words or fewer, which joins the next sentence.
+
+The stall still depends on the sampling seed, so the worker guards it.
+
+**The worker's two guards:**
+- **Stall.** A tagged line that comes back at Ming's minimum output (under 0.36 s) is synthesised again with seeds 1–3, then once without its tags.
+- **Runaway.** One line opening with `[Laughter]` laughed for 23.9 s until the port's 1000-step default. Each line is now capped at 1.5 s + 0.6 s per word + 2 s per tag (12.5 steps per second, measured).
+
+**Measured on 12 Claude-style tagged replies** (tools/voice/live_check.py, research/voice/harness/texts.py `LIVE_REPLIES`):
+
+| | value |
+|---|---|
+| first audio, median / max | 1.42 s / 3.48 s (the max is a line that stalled three times before rendering with its tag) |
+| lines needing a retry / losing their tags | 1 of 23 / 0 |
+| pauses between sentences | 3 replies, at most 0.97 s: a short first sentence followed by a long one |
+| lines without mouth timing | 0 |
+| whole live stack + face page, peak / median | **11.46 GB / 10.0 GB**, under the 12 GB cap (tools/voice/stack_mem.py, adapter `ming_live`) |
+
+**Against a simulated page** (tools/voice/window_check.py, which behaves as web/speech.js):
+- 5 sentences sent and ended, no overlaps;
+- the mouth moves in 72 % of frames inside sentences;
+- one OwnHeard per sentence;
+- hush leaves nothing pending;
+- with the worker unavailable, Kokoro speaks instead.
+
+**Still open:**
+- **Pauses between sentences.** Splitting long sentences at commas would shorten them, at the price of more seams.
+- **The tightest margin to the cap is 0.5 GB at peak.** The stack's own peak varied between 5.8 and 6.4 GB across runs.
+
 ## Ming-3.0: why the first runs failed
 
 The first Ming samples were 0.3 s long whenever a tag or caption was present. There were three causes:

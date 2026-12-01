@@ -3,6 +3,7 @@
 HARVARD: IEEE 1969 Harvard sentences, lists 1 and 2 (public domain), for UTMOS, WER and speed.
 CONVERSATION: short lines of the kind she says, for time to first audio.
 STYLES: the four listening samples. A candidate may add its own tags or instruction to the line, never other words.
+LIVE_REPLIES: Claude-style replies with Ming's sound tags, for the live path (tools/voice/live_check.py).
 """
 
 HARVARD = [
@@ -46,3 +47,18 @@ STYLES = {
 
 REFERENCE = ("Hello. It's good to see you again. How was your walk by the river this morning? "
              "The old railway line was built in the eighteen sixties, mostly by hand.")
+
+LIVE_REPLIES = [
+    "Hello. It's good to see you again.",
+    "[Laughter] Oh no, you didn't! That's the funniest thing I've heard all week.",
+    "[Sigh] It's been a long day. I think I just need to sit quietly for a while.",
+    "Hmm, [Uhm] I'm not sure. Can you tell me more?",
+    "Oh! [Laughter] That's wonderful news. I'm so happy for you.",
+    "[Breathing] Okay. Let's take it one step at a time.",
+    "That sounds hard. Do you want to talk about it?",
+    "Well, [Sigh] I suppose you're right. We can try again tomorrow.",
+    "Wait, really? [Laughter] I didn't see that coming at all.",
+    "[Uhm] Let me think about that for a second. I'll get back to you.",
+    "How was your walk by the river this morning? Did you see the herons?",
+    "I missed you. [Sigh] It's been quiet here without you.",
+]
