@@ -90,7 +90,7 @@ The first Ming samples were 0.3 s long whenever a tag or caption was present. Th
 3. **The model.** A `[Sigh]` or `[Breathing]` tag at the very start of a cloned line stops generation after 0.3 s, with either seed. The reference implementation does the same, so this is the model, not the port. Mid-line, the same tags render, so the tired line carries them mid-line.
    - The reference implementation still stopped early on that line once, where the port rendered it. Ming's tag handling with a cloned voice is fragile and deserves a listen.
 
-**Running the reference code here took one shim.** The released code relies on `torch.autocast(device_type="cuda")` to cast fp32 activations to its bf16 weights. On MPS and CPU the mixed operation fails. The adapter points that autocast at MPS and changes none of Ming's code (engine/voice/adapters/ming3_ref.py).
+**Running the reference code here took one shim.** The released code relies on `torch.autocast(device_type="cuda")` to cast fp32 activations to its bf16 weights. On MPS and CPU the mixed operation fails. The adapter points that autocast at MPS and changes none of Ming's code (research/voice/harness/adapters/ming3_ref.py).
 
 ## Memory: the whole live stack
 
@@ -104,7 +104,7 @@ The first Ming samples were 0.3 s long whenever a tag or caption was present. Th
 **The stack alone peaks at 5.8–6.3 GB, so a TTS has about 4 GB under the 12 GB cap.**
 
 **MLX keeps freed buffers in a cache, and the footprint counts them.** As released this makes the MLX candidates look much larger than their working memory. Vui reached 12.2 GB inside the stack and Higgs 12.3 GB alone.
-- `mx.set_cache_limit` caps that cache. It is one runtime call (`MLX_CACHE_LIMIT_GB` in engine/voice/adapters/_mlx.py).
+- `mx.set_cache_limit` caps that cache. It is one runtime call (`MLX_CACHE_LIMIT_GB` in research/voice/harness/adapters/_mlx.py).
 - The stack figures for Ming, Breeze, Higgs and Vui use a cap of 0.5–1 GB.
 - ZONOS3 runs in its own server, as released.
 
@@ -128,12 +128,12 @@ The first Ming samples were 0.3 s long whenever a tag or caption was present. Th
 
 **In a live integration the tags would have to come from Claude's own reply text,** where labels are allowed, not from rules in the engine. ZONOS3's doses are numbers, but their names (`mood.valence`, `mood.arousal`) are labels too. A learned map from the engine's state to those doses would have to keep the names outside the engine.
 
-**The measurement adapters (engine/voice/adapters/, engine/voice/texts.py) trip the lint** with their test lines and model controls. They are not committed until the operator decides where they belong.
+**The measurement harness lives in research/voice/harness/** (adapters, texts, runner), beside research/harness/, outside the lint's trees: it evaluates outside models and is not part of the engine (operator decision of 2026-12-01, research/voice/decisions.md).
 
 ## Her voice identity
 
-- **Cloning.** Every candidate clones the af_bella reference, except Qwen3-TTS VoiceDesign. The reference is a 12 s Kokoro rendering of engine/voice/texts.py `REFERENCE` (~/affect-models/voice/ref/af_bella_ref.wav, Apache-2.0 weights).
-- **Qwen3.** Its voice is designed from a description of her face's apparent age and manner (engine/voice/adapters/_mlx.py `DESC`). Its documentation also offers "Voice Design then Clone", which fixes the identity, but its Base model then takes no instruction.
+- **Cloning.** Every candidate clones the af_bella reference, except Qwen3-TTS VoiceDesign. The reference is a 12 s Kokoro rendering of research/voice/harness/texts.py `REFERENCE` (~/affect-models/voice/ref/af_bella_ref.wav, Apache-2.0 weights).
+- **Qwen3.** Its voice is designed from a description of her face's apparent age and manner (research/voice/harness/adapters/_mlx.py `DESC`). Its documentation also offers "Voice Design then Clone", which fixes the identity, but its Base model then takes no instruction.
 - **No real person's voice was cloned.**
 
 ## Samples
@@ -142,7 +142,7 @@ Four lines per candidate are in research/voice/samples/: neutral, warm, laughing
 
 ## Method and reproduction
 
-- **Runs.** Each candidate runs in its own environment under ~/affect-models/voice, through one adapter (engine/voice/adapters/<name>.py) and one runner (engine/voice/run.py).
+- **Runs.** Each candidate runs in its own environment under ~/affect-models/voice, through one adapter (research/voice/harness/adapters/<name>.py) and one runner (research/voice/harness/run.py).
 - **One candidate end to end:** `python3 tools/voice/bench.py <adapter> --py <env python>`.
   - It renders samples, quality and speed. Speed runs under tools/voice/memwatch.py, only when no heavy job runs.
   - It then scores UTMOS and WER (tools/voice/metrics.py, in the metrics environment) and deletes the downloaded weights.
@@ -150,5 +150,5 @@ Four lines per candidate are in research/voice/samples/: neutral, warm, laughing
   - The table above: `python3 tools/voice/table.py`.
   - The stack figure: `python3 tools/voice/stack_mem.py <adapter> --py <env python>`.
   - The listening page: `python3 tools/voice/listen_page.py`.
-- **Inputs.** Texts are in engine/voice/texts.py: the 20 IEEE Harvard sentences of lists 1–2, six conversational lines and the four style lines.
+- **Inputs.** Texts are in research/voice/harness/texts.py: the 20 IEEE Harvard sentences of lists 1–2, six conversational lines and the four style lines.
 - **Disk.** Weights live under ~/affect-models/voice only, never in git. Each candidate's weights were deleted after its run. After the stack runs, free disk was 24 GiB, below the 26 GB floor, while other work on this Mac was also writing. Freeing regenerable voice files (the uv cache, finished environments, the scoring ASR weights) brought it back to 29.9 GiB.

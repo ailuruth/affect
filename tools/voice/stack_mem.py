@@ -5,7 +5,7 @@
 Starts the build's own load session without its voice (tools/week0/load_session.py --with-models --with-pool
 --with-timing: the engine core, both recognisers, the idle Claude pool and the MaAI timing model), with its heartbeat
 in ~/affect-models/voice/week0 so the build loop's ~/.affect-week0 is untouched. After 30 s it runs the candidate's
-speed lines (engine/voice/run.py speed) again and again until the session ends. Both process trees are sampled
+speed lines (research/voice/harness/run.py speed) again and again until the session ends. Both process trees are sampled
 together every 0.5 s with the same phys_footprint sampler (tools/voice/memwatch.py); the peak of their sum is the
 stack figure. The page with her face runs in Chrome, outside these trees: its measured peak, 2.22 GB
 (research/build/timing-model.md, 2026-11-30), is added, as that note adds it. Writes
@@ -58,7 +58,7 @@ def main() -> int:
         if tts is None or tts.poll() is not None:
             if time.time() - t0 > 30:
                 runs += tts is not None
-                tts = subprocess.Popen([a.py, "-I", str(ROOT / "engine" / "voice" / "run.py"), a.adapter, "speed",
+                tts = subprocess.Popen([a.py, "-I", str(ROOT / "research" / "voice" / "harness" / "run.py"), a.adapter, "speed",
                                         "--device", a.device, "--out", str(VOICE / "stack" / tag), "--ref",
                                         str(VOICE / "ref" / "af_bella_ref.wav")],
                                        cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)

@@ -1,4 +1,4 @@
-"""UTMOS and WER for the WAVs one run of engine/voice/run.py wrote (research/voice/report.md). Runs in the metrics
+"""UTMOS and WER for the WAVs one run of research/voice/harness/run.py wrote (research/voice/report.md). Runs in the metrics
 environment (~/affect-models/voice/envs/metrics).
 
     python tools/voice/metrics.py DIR

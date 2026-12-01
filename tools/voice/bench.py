@@ -34,7 +34,7 @@ def busy() -> str | None:
     load, names = 0.0, []
     for line in out.splitlines():
         pid, cpu, cmd = line.split(None, 2)
-        if int(pid) == me or "engine/voice" in cmd or "tools/voice" in cmd:
+        if int(pid) == me or "voice/harness" in cmd or "tools/voice" in cmd or "engine/voice" in cmd:
             continue
         if any(h in cmd for h in HEAVY) and "grep" not in cmd:
             names.append(cmd[:80])
@@ -79,7 +79,7 @@ def main() -> int:
     env = os.environ | {"HF_HOME": str(VOICE / "hf"), "TORCH_HOME": str(VOICE / "hf" / "torch")}
     env |= dict(kv.split("=", 1) for kv in a.env)
     before = set((VOICE / "hf" / "hub").glob("models--*"))
-    base = [a.py, "-I", str(ROOT / "engine" / "voice" / "run.py"), a.adapter]
+    base = [a.py, "-I", str(ROOT / "research" / "voice" / "harness" / "run.py"), a.adapter]
     ref = ["--ref", str(VOICE / "ref" / "af_bella_ref.wav")]
     modes = a.modes.split(",")
     for mode in ("samples", "quality"):

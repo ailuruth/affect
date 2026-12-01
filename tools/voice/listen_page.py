@@ -43,7 +43,7 @@ border-bottom:1px solid #ddd;text-align:left;vertical-align:top}}.t{{font-weight
 <h1>Her voice: listening samples</h1>
 <p>Same four lines for every candidate, in the report's rank order (research/voice/report.md). Voices are cloned
 from the af_bella reference, except Qwen3 (designed from a text description). Tags and directions each candidate
-used are in engine/voice/adapters/.</p>
+used are in research/voice/harness/adapters/.</p>
 <table><tr><th>candidate</th>{head}</tr>{''.join(rows)}</table>"""
     (SAMPLES / "listen.html").write_text(page)
     print(SAMPLES / "listen.html")
