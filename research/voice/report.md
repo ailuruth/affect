@@ -1,0 +1,146 @@
+# Her voice: open TTS candidates measured on this Mac
+
+Operator decision of 2026-12-01: find the most human, expressive open TTS that runs on this Mac, near ElevenLabs quality, with laughter, sighs, hesitations and emotion-dependent prosody the engine can drive. Kokoro (af_bella) stays live until the operator has listened.
+
+Report of 2026-12-01. Apple M1 Pro, 16 GB, macOS 27.2. All numbers were measured here unless a source is linked.
+
+## Recommendation
+
+**Listen first to Ming-3.0-tts-0.5B and Vui Nano.** They are the only candidates whose documentation covers all four non-verbal sounds: laughter, sigh, breath and hesitation.
+
+- **Ming-3.0 is the one that fits the 12 GB cap today.**
+  - The whole live stack totals 10.7 GB with it, measured.
+  - UTMOS is 4.11 and WER 0 % on the Harvard set.
+  - It is the fourth open model on Artificial Analysis (Elo 1179, Kokoro is 1061).
+  - Its weights are MIT.
+- **Vui Nano has the best quality of the two:** UTMOS 4.39, WER 1.5 %. It does not fit yet. Each line's first chunk spikes its memory by about 4 GB, so the stack reaches about 14.9 GB.
+- **If laughter and sighs matter less than continuous control:** ZONOS3-Mini is the only candidate with continuous, signed emotion steering (`mood.valence`, `mood.arousal`). It is already faster than real time, and the stack fits at 11.9 GB. It documents no laughter, sigh or breath.
+
+Kokoro stays live. Nothing was switched.
+
+## Ranked table
+
+The ranking follows the operator's decision of 2026-12-01:
+
+1. Expressive features from the published spec come first, and non-verbal tags (laughter, sighs, breaths, hesitations) weigh most.
+2. Quality (UTMOS, WER) comes second.
+
+Speed is reported as information only, and the 12 GB cap applies to the final choice. The features and their sources are in [features.md](features.md).
+
+| rank | candidate (build measured) | non-verbal tags documented (of laugh / sigh / breath / hesitation) | other expressive control | UTMOS | WER | first audio | RTF median / max | peak alone | whole stack + face page | fits 12 GB | weights licence | leaderboard standing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Vui Nano 1.1 (int8, `vui-tts` MLX) | 4 | conditions on the dialogue's own audio | **4.39** | 1.5 % | 1.62 s | 0.94 / 1.27 | 13.1 GB | 14.9 GB (cache capped) | no | Apache-2.0 | TTS Arena V2 #41 (1386, preliminary) |
+| 2 | Ming-3.0-tts-0.5B (8-bit, mlx-audio, with the CAM++ fix) | 4 | emotion (7), speed / pitch / volume (3 levels each), instruction | 4.11 | 0.0 % | 1.53 s | 0.63 / 0.66 | 4.8 GB | **10.7 GB** (cache capped) | **yes** | MIT | AA #27 (1179), 4th open; HF Open TTS #3 |
+| 3 | Dia 1.6B (fp16, mlx-audio) | 3 (no hesitation) | none | 3.72 | 43.6 % | 14.4 s | 6.45 / 10.4 | 12.8 GB | not measured | – | Apache-2.0 | none |
+| 4 | Breeze TTS 2 (4-bit, mlx-audio) | 2 (laugh, sigh) | instruction ("voice direction") | 4.35 | 0.0 % | 2.06 s | 1.35 / 1.47 | 6.7 GB | 12.4 GB (cache capped) | no (+0.4 GB) | research and non-commercial | AA #15 (1231), 3rd open |
+| 5 | Higgs TTS 3 (q6, mlx-audio) | 2 (laugh, sigh) | 21 emotion tokens, speed / pitch / expressive levels, styles | 4.32 | 0.0 % | 4.19 s | 1.39 / 2.05 | 12.3 GB | 13.0 GB (cache capped) | no | research and non-commercial | AA #81 (1034); HF Open TTS #8 (cloning) |
+| 6 | OmniVoice (bf16, mlx-audio) | 2 (laugh, sigh) | voice-design attributes | 4.26 | 4.5 % | 7.16 s | 1.89 / 3.22 | 11.3 GB | not measured | – | CC-BY-NC | HF Open TTS #4 (cloning) |
+| 7 | Chatterbox Turbo 350M (8-bit, mlx-audio) | 1 (laugh) | none | 3.59 | 0.6 % | 0.39 s | 0.84 / 1.17 | 3.6 GB | not measured | – | MIT; retired Aug 2026 | not listed separately |
+| 8 | ZONOS3-Mini (Zyphra MLX server) | 0 | **continuous** steering doses (valence, arousal and more), per character span | 4.35 | 8.2 % | **0.36 s** | **0.27** / 0.30 | 4.1 GB | 11.9 GB | yes | Apache-2.0 | HF Open TTS #23 / #12; streaming #1 |
+| 9 | Qwen3-TTS 1.7B VoiceDesign (6-bit, mlx-audio) | 0 | instruction | 4.28 | 0.0 % | 0.36 s | 0.56 / 0.57 | 4.0 GB | not measured | – | Apache-2.0 | HF Open TTS #13 (CustomVoice) |
+| 10 | Kokoro-82M af_bella (live, CPU) | 0 | `speed`; the engine re-renders pitch, loudness and rate through WORLD | 4.26 | 0.8 % | 0.46 s | 0.15 / 0.18 | 1.8 GB | 9.6 GB | yes | Apache-2.0 | AA #69 (1061); HF Open TTS #1 |
+| 11 | Chatterbox 500M (fp16, mlx-audio) | 0 | continuous `exaggeration`, `cfg_weight` | 4.04 | 5.1 % | 3.96 s | 1.32 / 1.62 | 6.4 GB | not measured | – | MIT; retired Aug 2026 | AA #87 (1023) |
+
+**Reading the columns:**
+- **UTMOS** is the UTMOS22 strong predictor's mean on the 20 Harvard sentences.
+- **WER** is Whisper large-v3-turbo's transcript of the same sentences, scored through Whisper's English normaliser.
+- **First audio** is the median over 12 conversational and Harvard lines, after two warm-up lines.
+- **RTF** is synthesis time over audio duration. Below 1 is faster than real time.
+- **Peak alone** is the TTS process's physical footprint, as released.
+- **Whole stack** is measured with the live stack running (see "Memory").
+- Leaderboard sources and dates are in [survey.md](survey.md).
+- Ming's reference implementation reaches the same quality (UTMOS 4.15, WER 0 %) at RTF 4.7 on MPS.
+
+## How each top candidate could reach real time
+
+None of this was done. Each item is what it would take, with what was measured.
+
+- **Ming-3.0 (port).**
+  - The median RTF is already 0.63. First audio is 1.5 s because the port renders a whole fragment of about 24 words before returning any audio.
+  - **Sentence-level streaming** (render the first sentence, play it, render the next) would bring first audio to the time of one short sentence. That is about 1 s or less at RTF 0.63, a guess from the measured RTF.
+  - **Fewer flow steps** would cut compute further. The port exposes `ddpm_steps`, default 10, at an unmeasured cost to quality.
+  - **Ming-3.0-tts-tiny** is the smaller sibling, with the same tags. Its card lists a paralinguistic task. It is not measured.
+- **Vui Nano.**
+  - It is already faster than real time when the reference is pre-encoded and MLX's cache is capped: first audio 0.66 s, RTF 0.65 (`vui_codes_cap`, measured).
+  - **The blocker is memory.**
+    - Prefill brings live MLX memory to 3.3 GB.
+    - The first chunk of every line then peaks MLX's allocation at 7.46 GB, whatever the line length or `max_secs`. It falls back to 3.4 GB after the line.
+    - Int4 weights do not change it (7.7 GB peak).
+  - **To fit:** find that per-line allocation in Vui's MLX streaming start (likely the codec decoder's first decode, not confirmed). Or measure Vui's pure-C CPU engine (`cpu/` in its repository), which avoids MLX.
+- **Breeze TTS 2.**
+  - RTF is 1.35 at 4-bit, with 4.3 GB in the stack, 0.4 GB over the cap.
+  - **A pruned community build** (mchen04/Vireo-TTS-3B-MLX-mixed4bit, 2.1 GB) reports 1.12–1.21× real time and a 3.0 GB peak on an M2 16 GB. That is the source's claim, not measured here.
+  - **Using tags rather than directions** avoids classifier-free guidance, which runs the model twice. The four listening lines, three of them with a direction, measured a median RTF of 1.63, against 1.35 without.
+- **Higgs TTS 3.**
+  - RTF is 1.39 at q6, with a 5.6 GB peak in the stack.
+  - **A 4-bit community build** (Reza2kn/Higgs-Audio-v3-TTS-4bit-MLX, 2.06 GB) would cut memory and probably time. That is a guess, not measured.
+- **ZONOS3-Mini.** It is already faster than real time. Its open problem is quality: two of 20 sentences ran on past their end (WER 8.2 %). Its documented `laci` (alignment-guarded decoding) option targets this and is not measured.
+
+## Ming-3.0: why the first runs failed
+
+The first Ming samples were 0.3 s long whenever a tag or caption was present. There were three causes:
+
+1. **The MLX port.** mlx-audio's Ming port never computes the CAM++ speaker embedding that Ming's reference code uses for cloning (`use_spk_emb=True`). Without it, every cloned line with a tag stopped after 0.3 s, wherever the tag sat.
+   - `tools/voice/ming_spkemb.py` computes the embedding once with Ming's own extractor and model (`campplus.onnx`).
+   - With it, the same lines render in full.
+2. **The call pattern.** The adapters had combined control captions with the cloned acoustic prompt. Upstream's recipes do not do that:
+   - tags go in the plain TTS task with clip, transcript and embedding;
+   - emotion captions clone through the embedding alone (the README "Emotion" example).
+   - Both adapters now follow the recipes.
+3. **The model.** A `[Sigh]` or `[Breathing]` tag at the very start of a cloned line stops generation after 0.3 s, with either seed. The reference implementation does the same, so this is the model, not the port. Mid-line, the same tags render, so the tired line carries them mid-line.
+   - The reference implementation still stopped early on that line once, where the port rendered it. Ming's tag handling with a cloned voice is fragile and deserves a listen.
+
+**Running the reference code here took one shim.** The released code relies on `torch.autocast(device_type="cuda")` to cast fp32 activations to its bf16 weights. On MPS and CPU the mixed operation fails. The adapter points that autocast at MPS and changes none of Ming's code (engine/voice/adapters/ming3_ref.py).
+
+## Memory: the whole live stack
+
+**Method** (tools/voice/stack_mem.py):
+- The build's own load session runs without its voice: the engine core, both recognisers, the idle Claude pool of 3 and the MaAI timing model.
+- The candidate renders lines continuously beside it.
+- Both process trees are sampled together every 0.5 s.
+- The face page's measured peak, 2.22 GB (research/build/timing-model.md, 2026-11-30), is added.
+- **Check:** with Kokoro on CPU, the method gives 9.58 GB, against 8.90 GB measured by the build on 2026-11-30.
+
+**The stack alone peaks at 5.8–6.3 GB, so a TTS has about 4 GB under the 12 GB cap.**
+
+**MLX keeps freed buffers in a cache, and the footprint counts them.** As released this makes the MLX candidates look much larger than their working memory. Vui reached 12.2 GB inside the stack and Higgs 12.3 GB alone.
+- `mx.set_cache_limit` caps that cache. It is one runtime call (`MLX_CACHE_LIMIT_GB` in engine/voice/adapters/_mlx.py).
+- The stack figures for Ming, Breeze, Higgs and Vui use a cap of 0.5–1 GB.
+- ZONOS3 runs in its own server, as released.
+
+## Not measured, and why
+
+| model | reason | source |
+|---|---|---|
+| Fish Audio S2 Pro | smallest maintained build is 8-bit, 6.7 GB of weights: over the stack's room under 12 GB | [survey](survey.md#fish-audio-s2-pro-openaudio-s1--s1-mini-fish-audio-drama-3) |
+| Fish Audio Drama 3 (top open model on AA) | 35B MoE, at least 19.8 GB at 3-bit | same |
+| Step-Audio-EditX | CUDA only, about 12 GB | [survey](survey.md#step-audio-editx-stepfun) |
+| Resemble Dramabox | needs a 12B text encoder, over 20 GB | survey, "Other 2026 models" |
+| ZONOS2, MOSS-TTS 8B | 15–17 GB | survey |
+| OpenAudio S1-mini | gated: the operator would have to accept its terms on Hugging Face | [survey](survey.md#fish-audio-s2-pro-openaudio-s1--s1-mini-fish-audio-drama-3) |
+| **Maya1, Orpheus 3B, CosyVoice 2 / 3** | **small enough and tag-rich (laugh, sigh, breath), but not run yet:** Maya1's "4-bit" repo carries two weight sets (6.6 GB and 1.9 GB), Orpheus has preset voices only and is unmaintained, CosyVoice has no maintained Apple port. **These are the next to measure.** | [survey](survey.md) |
+| VibeVoice, Kyutai TTS / Pocket TTS, Phonon, Voxtral TTS, Zonos v0.1, IndexTTS2 | no non-verbal tags documented (IndexTTS2 also slower than real time on an M3 Max, and its licence forbids improving other models) | survey |
+| Chatterbox 500M 8-bit, Qwen3 other variants | covered by the measured build of the same model | – |
+
+## Her voice identity
+
+- **Cloning.** Every candidate clones the af_bella reference, except Qwen3-TTS VoiceDesign. The reference is a 12 s Kokoro rendering of engine/voice/texts.py `REFERENCE` (~/affect-models/voice/ref/af_bella_ref.wav, Apache-2.0 weights).
+- **Qwen3.** Its voice is designed from a description of her face's apparent age and manner (engine/voice/adapters/_mlx.py `DESC`). Its documentation also offers "Voice Design then Clone", which fixes the identity, but its Base model then takes no instruction.
+- **No real person's voice was cloned.**
+
+## Samples
+
+Four lines per candidate are in research/voice/samples/: neutral, warm, laughing and tired. Open `samples/listen.html`. The WAVs stay on this Mac; [samples/README.md](samples/README.md) lists them.
+
+## Method and reproduction
+
+- **Runs.** Each candidate runs in its own environment under ~/affect-models/voice, through one adapter (engine/voice/adapters/<name>.py) and one runner (engine/voice/run.py).
+- **One candidate end to end:** `python3 tools/voice/bench.py <adapter> --py <env python>`.
+  - It renders samples, quality and speed. Speed runs under tools/voice/memwatch.py, only when no heavy job runs.
+  - It then scores UTMOS and WER (tools/voice/metrics.py, in the metrics environment) and deletes the downloaded weights.
+- **Tables and pages.**
+  - The table above: `python3 tools/voice/table.py`.
+  - The stack figure: `python3 tools/voice/stack_mem.py <adapter> --py <env python>`.
+  - The listening page: `python3 tools/voice/listen_page.py`.
+- **Inputs.** Texts are in engine/voice/texts.py: the 20 IEEE Harvard sentences of lists 1–2, six conversational lines and the four style lines.
+- **Disk.** Weights live under ~/affect-models/voice only, never in git. Each candidate's weights were deleted after its run. After the stack runs, free disk was 24 GiB, below the 26 GB floor, while other work on this Mac was also writing. Freeing regenerable voice files (the uv cache, finished environments, the scoring ASR weights) brought it back to 29.9 GiB.
