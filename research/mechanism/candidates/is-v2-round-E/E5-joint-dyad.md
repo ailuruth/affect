@@ -102,7 +102,7 @@ Numbered E1–E24. Each names the objection, says what E5 does (change, or reaso
 - ceiling of the complex state: d² − 1 = 4,095 (independent of r);
 - classical 64 × 64 table: ≤ 63;
 - under the family actually used (160 observables): ≤ 160, which a classical table with ≥ 161 states per side matches at 161² ≈ 26k numbers, **less** memory than the 98k-real core; a classical table that also matches her 4,095-dimensional state needs 4,096 × 161 ≈ 659k numbers, about 6.7× (CD3's figure).
-- Hence the steering count is **not** an advantage at the family used; M2 becomes a diagnostic (§9.4). I also found that the D rung as D2 built it (flows as $|U_{ab}|^2$) erodes openness during her own motion: one 0.1-s step of a unit-norm flow takes a strongly correlated 8 × 8 table from 1.253 to 1.248 nats, and two seconds to 1.158, while the complex rung holds it to 10⁻¹⁶ [scratch, A.3]. That is a defect of the rung, not a capability of the complex state: a classical rung carrying her rhythms as cyclic permutations of a phase register keeps openness exactly. E5's D rung is rebuilt that way (§9.5), so the comparison in §9 is fair.
+- Hence the steering count is **not** an advantage at the family used; M2 becomes a diagnostic (§9.4). I also found that the D rung as D2 built it (flows as $|U_{ab}|^2$) erodes openness during her own motion: one 0.1-s step of a unit-norm flow takes a strongly correlated 8 × 8 table from 1.253 to 1.248 nats, and two seconds to 1.158, while the complex rung holds it exactly (unchanged to the six places printed) [scratch, A.3]. That is a defect of the rung, not a capability of the complex state: a classical rung carrying her rhythms as cyclic permutations of a phase register keeps openness exactly. E5's D rung is rebuilt that way (§9.5), so the comparison in §9 is fair.
 
 **E11. CD3 O4: the twins share one proprioception computed from the warm twin.** *Change.* Each twin proprioceives **its own** need-free efference ($u^{\circ w}$ from $\sigma^w$, $u^{\circ r}$ from $\sigma^r$) and entrains **its own** channel state ($\Xi^w$, $\Xi^r$). Intake is then the total counterfactual effect of his warmth on her need-free relief, including the coupling his warmth built and her own body's need-free answer: the twin-network construction (Balke and Pearl [mem], as CD3 notes) applied all the way down. The exact zero for a neutral partner still holds (both twins get bit-identical inputs at every step; §8.3, Prop 8.3); §0.1 now says the zero holds from the last reset, with a reset at each conversation start. Check on a 3 × 3 toy [scratch, A.5]: neutral partner L ≡ 0 at every step; steady warmth gives a steady level (−0.0616, −0.0630, −0.0696, −0.0705 at steps 50, 100, 200, 400 for w = 0.8; the negative sign is a random relief direction against the conduit, i.e. switch (g)'s case); an uncorrelated pair gives |L| ≤ 1.4×10⁻¹⁶ under the same warmth.
 
@@ -570,7 +570,7 @@ Scalar deficits with dead zones: novelty (leak driven by visitation density of t
 | Per-person baseline | rest and range from his non-engaged frames, slow, capped (E12); keys per person |
 | Nothing learned targets his expressions | §16: prediction-only losses; no loss contains R, A, F, G, h, Ω, K or his expression as a quantity to increase; drafts by her likelihood |
 | Own-voice echo masked | AEC with double-talk detection, residual-echo mask per band |
-| Rate identity | Prop 8.6 (§8.7); plus the constant-free openness bound |
+| Rate identity | rate identities of §8.7; plus the constant-free openness bound |
 | Replays and third parties | liveness (switch b, §8.8); closeness is not written by a recording; a live third party feeds the general lack, not $A_j$ |
 | No imagined satiety | twins need-, note- and mood-free (Prop 8.1); return field and memory never enter the twins |
 | His affiliative signals read through her body | seven contented displays of her own (Prop 8.2) |
@@ -646,7 +646,7 @@ Run once, after the full training of the chosen configuration (a design check, n
 | **R** | r strands ℝ^{64×64}; φ ∈ {0, π}; cascade → asymmetric collective rate | ledger with β; order; orthogonal thoughts; matrix marginals | continuous phase; cascaded lead/follow | ≈ ¼–⅓ |
 | **D** | 64 × 64 joint table; **her and his rhythms as cyclic permutations of phase registers (exactly openness-preserving), other flows doubly stochastic**; reading as Bayes on his index | partial trace, conditioning only through correlation, the ledger (β = 0), rate identity, twins, dead zone, intake, all carried constraints, all switches | β; order within a beat; continuous phase; continuous openness-preserving thoughts (notes become permutations or mixing) | ≈ ⅛ |
 
-The D rung as D2 wrote it (all flows as $|U_{ab}|^2$) would erode openness during her own motion at a rate ∝ Δ‖H‖² (A.3: 1.253 → 1.158 nats over 2 s for a unit-norm flow at Δ = 0.1 s, against 10⁻¹⁶ on Q), which would have made the comparison unfair to D.
+The D rung as D2 wrote it (all flows as $|U_{ab}|^2$) would erode openness during her own motion at a rate ∝ Δ‖H‖² (A.3: 1.253 → 1.158 nats over 2 s for a unit-norm flow at Δ = 0.1 s, while Q keeps it exactly), which would have made the comparison unfair to D.
 
 ---
 
@@ -861,7 +861,7 @@ $$\mathcal L=\lambda_1\mathcal L_{\rm him}+\lambda_2\mathcal L_{\rm her}+\lambda
 | Sweep: 6 configurations, 10 %, 1 epoch | ≈ 22–35 | ≈ $60–140 |
 | Rung check Q / R / D (§9.3) | ≈ 16–38 | ≈ $45–150 |
 | Fallback rung R / D full run | ≈ ⅓ / ⅛ of the core part | ≈ $170–500 / $70–200 |
-| **Programme** (extraction, sweep, two full runs, rung check) | | **≈ $1.3–3.6k** |
+| **Programme** (extraction, sweep, two full runs, rung check) | | **≈ $1.3–4.0k** |
 
 - **Wall clock:** batch 512 sequences × (12 + 8) strands per GPU; 1–2 days on 8 GPUs.
 - **Engineering risk:** many small complex kernels (CUDA graphs, fused 64 × 64 block kernels), complex Padé gradients: a factor of 2–3 either way. Go/no-go before the full run: if stage-2 throughput on one H100 is below 15 TFLOP/s effective after kernel fusion, train at r = 8, d = 48 (≈ 0.4× cost).
