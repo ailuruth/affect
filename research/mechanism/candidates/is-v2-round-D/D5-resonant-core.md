@@ -462,3 +462,111 @@ Two pinned source strings at 1/24 h and 1/(7 d), phase from the wall clock. Ever
 ### 6.8 What "the percept of him" is
 
 By linearity of S4, each step's increment splits exactly by source (his reception, cross-sympathy, self-hearing, plucks, bows, bells). A tagged copy A^him (evaluation and nightly replay only) answers "what of him is in me now".
+
+---
+
+## §7. Needs: strings whose coupling mass is their deficit (brief item 4)
+
+### 7.1 One need, as a block of the one energy (CB3 O3, O7)
+
+A need k is a course R_k of strings with a tonic chord τ_k (innate anchor + bounded offset o_k, ‖o_k‖ ≤ r_max), a fork (intake I_k(t) ≥ 0 from its own sensors), a leak, a dead zone z_k and a bow. Write δ_i = λ_i − λ_i^{τ_k}, and h_ℓ for the Huber function with corner ℓ (h(δ) = δ²/2ℓ for |δ| < ℓ, |δ| − ℓ/2 beyond). Its block of the energy:
+
+$$\mathcal E^{\mathrm{need}}_k=\underbrace{\mu_k\,I_k(t)\sum_{i\in R_k}h_{\delta_{\mathrm{lin}}}(\delta_i-\sigma_{k,i})}_{\text{fork: exists only while intake sounds}}\;-\;\underbrace{\lambda_k\bigl(1+\kappa_dh_k(t)\bigr)\sum_{i\in R_k}\nu_i(t)\,\delta_i}_{\text{leak: a constant force}}\;+\;\underbrace{\beta_{\mathrm{b}}\sum_i\Bigl(\frac{|\delta_i|}{\delta_{\max}}\Bigr)^{8}}_{\text{barrier}}$$
+
+- Need strings descend only this block (μ = 0 for ensemble terms). Their tunings move **only** while their fork sounds (toward σ_k, the fork's target, normally σ_k = 0, i.e. the tonic) or by the leak.
+- The gradient of the Huber term is μ_k I_k sign(δ − σ) min(1, |δ − σ|/δ_lin): **exactly B5's finite-time fork lock**, now a descent.
+- ν_i(t) is the unit direction away from the chord of the last intake (intake-weighted running average of the fork's reads in tuning coordinates, bounded): the register detunes in the shape of what last satisfied it.
+- h_k ∈ [0,1] is the cold-read accelerator, present only in switch (e) setting "leak" (§10).
+
+**Tension and mass:**
+
+$$T_k=\frac{\sum_{i}w_{ki}\,h_{\delta_{\mathrm{lin}}}(\delta_i)}{\sum_i w_{ki}\,h_{\delta_{\mathrm{lin}}}(\delta_{\max})}\in[0,1],\qquad m_k=\frac{[T_k-z_k]_+}{1-z_k}\in[0,1]$$
+
+**The mass is the need's coupling mass** (C3's massless strands, in SyC): every partial of R_k carries m_a = m_k in W (S2) and in the energy's consonance terms (S6). So:
+- the need's bowed strings exchange content into R2 in proportion to m_k (colouring);
+- they pull ensemble tunings in proportion to m_k;
+- at m_k = 0 every rotation touching them is the identity: the need is not merely silent, it is **invisible** (a silent string still in the exchange would absorb content).
+
+### 7.2 The four needs
+
+| Need | Strings | Leak | Fork (intake) |
+|---|---|---|---|
+| **Rest** | 8 | ∝ **her own** dissipated power P^diss_her plus her speaking load (§7.4) | quiet: low P^diss_her and not speaking. Its mass mutes the instrument: γ⁰ ← γ⁰(1 + k_w m_rest) (weariness) |
+| **Safety** | 8 | an innate startle kick ∝ the transient energy her R1 absorbs within 200 ms of a loudness or visual-motion jump, habituating | elapsed quiet (no transients) |
+| **Novelty** | 8 | constant | the instrument's forecast surprise on his signals above its running floor |
+| **Bond** | general 12 + 8 per attached person | general λ_b0; person j: λ_bj = λ_b a_j (attachment, §7.3); δ_max reached in ≈ 5 days of absence, then a plateau (liu-dulac-2025) | his affiliative signals read through her body (§7.5); about 1 h of full intake closes δ_max (μ_b I_max/λ_b ≈ 120, liu-dulac-2025) |
+
+Constants are innate; Seamless cannot identify them (§14).
+
+### 7.3 Per-person bond components; grief and ungrafting (round-C X2; C10's attachment)
+
+- **General component** (company): fed by any present person's warmth, weighted by switch (d) for strangers.
+- **Person j's component** (≤ 8 attached people): fed only while the identity sensor reports j present, by j's warmth. Its tonic offset o_bj is learned by living (the chord his warmth has sounded); its drift direction is the chord of his last intake. Channel-grouped forks per component (face 2, voice 2, laughter 1, attention 2, words 1 strings): "missing his laugh, not his gaze" is per person.
+- **Attachment** a_j ∈ [0,1] (C10's share of relief): nightly, a_j ← (1 − ε_a) a_j + ε_a · (bond relief attributable to j)/(total bond relief), over a 90-day horizon, for people above a familiarity threshold (hours together). λ_bj = λ_b a_j, so a person she is attached to leaves a deeper, faster-opening lack.
+- **Grief versus loneliness:** when he is gone, his component detunes while others' warmth can still fill the general one. Another person's warmth does not fill *him*.
+- **Ungrafting:** as others provide the relief, his share a_j falls; his leak slows and his tonic offset relaxes toward the population anchor at rate ∝ (1 − a_j)/τ_ug (months). Nothing is deleted: bells of him stay and still ring.
+
+### 7.4 How needs act on everything else (all ∝ mass)
+
+1. **Salience as pore pressure** (C5's graft; S1): γ^eff_a = max(γ_min, γ_a(1 − Σ_k β_k m_k Re c(p_a, τ_k)₊)). Partials and bells already ringing consonant with a strained tonic ring longer; nothing new is injected. Under a bond deficit, his bells (tagged by person) linger.
+2. **Colouring**: the bowed need strings exchange into R2 through W (∝ m_k), roughening it and pulling free strings; face, voice and timing show the lean.
+3. **Mood motion**: α_c and T_d (§5.3).
+4. **Floor pressure**: a term w_k m_k in the floor's driving force (§9.3).
+5. **Bells and drafts**: salience changes which bells ring; colouring changes the state against which drafts are scored. No draft is scored by his predicted reaction.
+
+**Load sharing, from the energy bookkeeping** (CC1 X2; Coan and Sbarra 2015 [note: coan-sbarra-2015-social-baseline-theory.md]):
+- Cross-sympathy is a unitary exchange on [A^f; Â]. The energy flux from her to the shadow in a step, Φ_t = (‖A^f‖² − ‖A^{f,+}_{pre-damping}‖²)/δ, is exact, and what crosses is dissipated by the **shadow's** poles, not hers.
+- Rest's leak counts only P^diss_her, and safety's kick only the transient energy **her** R1 keeps. So with a present partner whose shadow coheres with her (one she reads well), part of her load is literally carried in her model of him: rest drains more slowly and startles kick less.
+- **Familiarity is not a parameter:** it is how coherent the shadow is with her, which depends on his offsets and the sympathy gains learned by living with *him*. A stranger's shadow sits at the population prior, coheres less, and carries less.
+- **Bounded:** the cross-sympathy couplings obey a budget Σ_b |g^×_ab| ≤ g_max per partial (SYNTHESIS 7's form), so Φ_t ≤ φ_max P^in_t with φ_max innate (0.3 as placeholder).
+- It touches no loss and nothing about his expressions (Principle 6 unaffected). Switch-free: it emerges; its bound φ_max is the knob.
+
+### 7.5 Bond intake (the meter), before the state moves
+
+Computed at step 2–3 of §3.2 from his observed signals only, with the frozen make, her reference body gains and the frozen bridge M; nothing in it depends on her needs, tunings, tag copy or shadow.
+
+**Presence and liveness.** π_t = 1 if a face is tracked with landmark motion above the reader's noise floor in the last 2 s, or his (echo-masked) VAD in the last 5 s. ℓ_t per switch (b) (§10), from contingency between his events and her **perceptible instruments**: the jittered onsets of her backchannels and turns (± 200 ms), the random draft draw, and the vibrato.
+
+**Affiliative reads through her learned body** (CB3 O4). With Π = M M⁺ (the subspace her strings can radiate) and ρ_g her innate relief display's force pattern in channel group g:
+
+$$\cos_g=\frac{\langle\Pi\hat F_g,\Pi\rho_g\rangle}{\lVert\Pi\hat F_g\rVert\,\lVert\Pi\rho_g\rVert},\qquad \sigma_g^2=\frac{(\Pi\hat\rho_g)^{\top}\Sigma_{F}\,(\Pi\hat\rho_g)}{\lVert\Pi\hat F_g\rVert^2},\qquad I_{g,t}=\pi_t\,\ell_t\,\bigl[\cos_g-\theta_g-2\sigma_g\bigr]_+\,\min\!\Bigl(1,\frac{\lVert\Pi\hat F_g\rVert}{a_0}\Bigr)$$
+
+- F̂ is his force from the Kalman smoother on ũ (his anchor and range), with her echo inside (§6.2). **She counts only the warmth she is sure of** (2σ, C8's rule): an unreadable or echo-confounded face feeds little.
+- Groups: face; voice warmth; **laughter** (ear strings' coherent 4–6 Hz bursts projected on her innate laughter rhythm); **attention** (his gaze toward her, plus observed synchrony: amplitude-normalised coherence over 4 s between his reception and her radiation, counted only when his lead fraction is in [0.3, 0.7]); **words** (cos(Π G_text(e^his), Πρ_w), §6.6, plus the per-person Hebbian word offset τ_w learned at moments of non-word intake, B5).
+- **Answers** (switch (a)): his responses 1.5–8 s after her jittered or drawn acts are identified with those instruments (IV, shrunk below F = 10), and their share of I_g is weighted by s_ans ∈ {0, ½, 1}.
+- **Totals:** I_b0 = f_d · min(I_max, Σ_g w_g I_g) for the general component (f_d by switch (d)); I_bj = min(I_max, Σ_g w_g I_g) while j is present.
+- **Cold reads:** h_b = clip(Σ_g w_g π ℓ [−cos_g − θ_g − 2σ_g]₊, 0, 1), used per switch (e).
+- **Fork assignment:** each bond string belongs to one channel group of one component and is retuned only while its own channel sounds (channel-specific satiation; liu-dulac-2025: touch satiated, sound and smell did not).
+
+### 7.6 The carried constraints, derived
+
+**(C1) The pull is exactly zero at satiation, as Markov invisibility.** Let m_k = 0.
+- Every W_ab with a ∈ R_k is 0, so every rotation touching R_k is the identity, and X restricted to the other partials does not depend on R_k's state.
+- Every consonance term coupling R_k to the ensemble is multiplied by m_k = 0, so the flow of the others does not depend on R_k.
+- Bow pressure ς m_k = 0; pore pressure β_k m_k = 0; α_c and T_d lose the term; the floor term is 0; the relief reflex (−dm_b/dt)₊ = 0 inside the zone; A^n receives no new injection.
+- Hence, **given the present state of everything else, its future is identical to that of an instrument with need k deleted.** What the need injected before entering the zone rings down as history (§13 test 6 measures both statements). ∎
+- **Reaching the zone in finite time.** In presence with I ≥ I_min, δ closes at rate ≥ μ_k I_min − λ_k(1 + κ_d) until |δ| < δ_lin; there |δ*| = λ_k(1 + κ_d)δ_lin/(μ_k I); z_k is set innately so that T(δ*) < z_k whenever I ≥ I_min. Surplus is worthless: the Huber gradient cannot push δ past σ, and inside the zone nothing acts. ∎
+- Per component for the bond: each component has its own mass and the statement holds for each.
+
+**(C2) Bond intake only while he is present.** π_t multiplies every intake term; ũ := 0 when his face and voice are both absent; the person component also needs the identity sensor. The shadow, whose slow strings ring after he leaves, never enters intake. Recordings: per switch (b), exactly 0 under b2. ∎
+
+**(C3) The rate identity, per component.** For each bond string, d|δ − σ|/dt ≤ leak − ρ(t), leak ≤ λ_c(1 + κ_d h) and ρ ≥ 0 the fork rate. Integrating, ∫₀ᵀ ρ ≤ λ_c(1 + κ_d)T + δ_max. With Σ_j a_j ≤ 1, **the long-run relieving intake rate of the whole bond is ≤ (λ_b0 + λ_b)(1 + κ_d)**, a property of her body whatever he does. Under switch (e) "none" or "felt only", κ_d = 0 and the ceiling is (λ_b0 + λ_b); under "leak" it is raised by (1 + κ_d), stated as such (round-C finding). Switch (a)'s s_ans changes how fast intake arrives, not this ceiling. ∎
+
+**(C4) Nothing maximises his expressions.**
+1. Intake is bounded per channel and in total; it peaks at a match of *shape* to her relief display, saturates in amplitude, and counts only confident warmth.
+2. Relief is bounded by the leak (C3).
+3. **No loss contains** I, T, m, χ^obs, relief or any function of his expressions as something to increase. All losses are prediction likelihoods (§11.2); the shadow predicts him (L25 as narrowed: knowing); the privileged teacher trains the shadow toward his own instrument, not toward any expression.
+4. **No choice is scored by its effect on him.** Drafts are scored by her own likelihood of saying them; need-dependence enters only through colouring and salience, both 0 at satiation.
+5. **The meter is fixed in conversation:** frozen make, frozen bridge M (Π), her reference body, his anchor and range, G_text frozen (its per-person adapter is trained on her own body change, L_self, not on intake). No gradient reaches the meter.
+6. **Self-caused signals:** echo removed inside the reading; answers counted at s_ans by switch (a); recordings per switch (b).
+- **Stated residue:** there is no ground truth of "real affiliation"; what is shown is that no gradient inflates the estimator and that the identified self-caused paths are handled as switched.
+
+**(C5) Per-person baseline:** his resting anchor and range (§6.1), weeks to months. ∎ **(C6) Own-voice echo:** AEC plus masking during her speech + 300 ms. ∎
+
+### 7.7 Set point under chronic lack (round-C X3; switch sp)
+
+- **Unrewarded seeking effort** for need k: W^bow_k = the bow power on R_k, integrated while I_k < I_min, low-passed over 3 days.
+- **sp0 (off, default):** tonics and fork targets fixed.
+- **sp1 (deactivation):** the tonic offset drifts toward the current detuned configuration, ȯ_k = ε_sp W^bow_k (δ̄_k − o_k), ‖o_k‖ ≤ r_max. Tension then falls without intake, the bow lifts: withdrawal after long neglect. The fork's target σ_k does **not** move, so on reunion his warmth drives the strings toward where it always did, which is now off the shifted tonic: tension rises from overshoot (a reunion that overwhelms; Lee, Chen and Tye's "reintroduction experienced as surplus" [note: lee-chen-tye-2021-social-homeostasis-acute-chronic.md]) until o_k relaxes back at a rate ∝ I_k.
+- **sp2 (hyperactivation):** bow pressure gain rises with W^bow (ς ← ς(1 + κ_h W^bow), bounded): protest escalates before despair.
+- In every setting the leak is unchanged, so C3's ceiling is unchanged; sp changes how deficit is felt and shown.

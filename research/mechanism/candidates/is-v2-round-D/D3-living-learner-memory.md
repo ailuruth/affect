@@ -227,7 +227,7 @@ Z_m=\Lambda_V^{-1/2}\tilde Z^\ast_m\Gamma_m^{1/2},\qquad
 \Pi_m\leftarrow\Pi_m+\Lambda_V^{-1/2}\big(\Delta\tilde\Pi_m+\Delta\tilde\Pi^{\rm cr}_m\big)\Gamma_m^{1/2}.
 $$
 
-7. **Transfer surface: what the level cannot hold flows up.** With Δ = Σ c_m(Π_m + Z_m) and Δ̃ its whitening under Γ_T, apply step 4's return to Δ̃ (power-iteration test first). The excess X̃ = Σ_r κ_τ(σ̃_r − 1) a_r b_rᵀ is mapped back, X = Λ_V^{−1/2} X̃ Γ_T^{1/2}, removed from every slider, Π_m ← Π_m − X (so Δ ← Δ − X because Σ c_m = 1), and emitted as the **upward flux** U = X.
+7. **Transfer surface: what the level cannot hold flows up.** With Δ = Σ c_m(Π_m + Z_m) and Δ̃ its whitening under Γ_T, apply step 4's return to Δ̃ (power-iteration test first). The excess X̃ = Σ_r κ_τ(σ̃_r − 1) a_r b_rᵀ is mapped back, X = Λ_V^{−1/2} X̃ Γ_T^{1/2}, removed from every slider, Π_m ← Π_m − X (so Δ ← Δ − X because Σ c_m = 1), and emitted as the **upward flux** U = X. At a level with no sliders (level 1), the transfer surface is the single element's own guard, and U is that element's returned excess ΔΠ (nothing is kept there).
 
 8. **Guards.** With b̂_r = Γ_m^{1/2} b_r for yielded directions, writing the change into (U, D) by a rank-one update and re-orthonormalisation (a few Householder steps):
    - **hardening (signed):** Γ_m += η_h Σ_r λ_r (1 − ‖Γ_m‖₂/Γ_max) b̂_r b̂_rᵀ, η_h ∈ [−η_max, η_max] (negative = sensitisation; ships with η_h ≥ 0, R14);
