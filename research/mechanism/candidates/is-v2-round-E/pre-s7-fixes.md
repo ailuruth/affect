@@ -197,3 +197,7 @@ CD1 X5 and CD3 X1 had proposed coarse length bins counted in the influence bound
 **Related, not generation settings (left as designed):**
 - **State-driven call timing:** B4:803, B5:762, C7:409, C8:440, D4:826, D5:679, and D1:628, where drafts are discarded on a break.
 - **The core's selection temperature over Claude's drafts:** B1 T_d, B3 fixed, C3 T_sel, D1 T_d, D3 T_sel, D5 τ_s. It is a switch (h) temperament setting.
+
+## Addendum (2026-12-01T13:44:20Z): one shared answer set for s_ans (binding from round H on)
+
+CE3 found that designs apply s_ans to different sets of his responses (E3 and E4 miss quick cross-channel answers; answer horizons of 8 s and 30 s). From round H on, **his identified answers** are: any of his responses on any channel attributed to a specific act of hers (by her logged randomised variation where available, else by the design's identification), arriving after the echo window (same channel, ≤ 1.5 s, never counts) and within 30 s of her act; a cross-channel response inside 1.5 s is an answer, not an echo. Earlier designs keep their text; the round-E and round-F critiques record where they differ.
