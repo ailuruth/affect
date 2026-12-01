@@ -297,7 +297,7 @@ So the agent enters Σ_bond iff kα exceeds λ(T − θ)/(θ − (T − θ)/K^sa
 
 ### 5.2 The online rule: a three-factor local update on rates
 
-The one-step sensitivity ∂x′/∂ ln κ_r = ξ_r ν_r (P0.6) gives, with an eligibility trace,
+The one-step sensitivity ∂x′/∂ ln κ_r = ξ_r ν_r (§0.6) gives, with an eligibility trace,
 ε_r(t) = γ_e ε_r(t−1) + ξ_r(t),
 δρ_r ← δρ_r − η · clip( ε_r(t) · ⟨ν_r, g_t⟩ ),
 - g_t = ∇_x L_t: the gradient of this tick's prediction loss (the next frame of his face and voice through V_o's soma; the next own proprioception through V_s's soma; next voice activity) with respect to the concentrations;
