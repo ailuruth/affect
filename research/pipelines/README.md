@@ -240,8 +240,17 @@ Rules used throughout:
 
 - **Live stack (integration/ailurini/):** items B1–B6 apply unchanged. The view page plays her voice through `web/speech.js`, so B1's playback-timestamp change lands there too.
 
-## Not yet checked (the loop's next steps)
+## Open items (the loop's next steps)
 
-- Install and run, in the container:
-  - WebRTC AEC3 (`pywebrtc-audio` / `livekit`) on the same synthetic echo files as the MaAI check;
-- Re-check newer releases in both areas.
+**Running:** voice tests in the container. Ming-3.0-tts tag rendering on CPU; Qwen3-ForcedAligner and MFA against Kokoro's native timings.
+
+**Only the operator's Mac can settle these:**
+- The real echo through Chrome on the M1 Pro: whether Chrome-wide AEC already cancels the page's WebAudio speech.
+- LAM_WebRender fps and latency in Safari and Chrome.
+- Kokoro time to first audio through mlx-audio.
+- parakeet-mlx against mlx-whisper.
+- wav2arkit under ONNX Runtime with the CoreML provider.
+
+**Planned here:**
+- A pilot of the MediaPipe re-extraction on more Seamless files: occlusion flag from hand keypoints; FAU ↔ blendshape correlations across people.
+- A sweep for newer releases in both areas, later today.
