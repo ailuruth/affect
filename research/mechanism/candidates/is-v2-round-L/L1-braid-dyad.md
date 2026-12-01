@@ -856,3 +856,13 @@ The 32 head tokens (or a 256-d projection) fill M6's n_t slot.
 | Kept from H1: precedence ledger with residualiser and noise floor; matched-exchange ledger; palindromic factors; age-corrected reads; shared MediaPipe pass with parity check; always three snippets; hindsight teacher; person-specific set point; attentive-soothing display; AEC with residual masking; vocal-burst codebook; drafts discarded on floor-take | Gx1, E2, E4, CE2, C8, C10, C5, C7, CD2 | as in H1 §10.3 |
 
 **Declined:** transporting H_μ live as a second state (it changes no behaviour the bound does not already give; §0.2); H5's covering folds and H4's sheet (each would replace the transport, and L1's question is what order buys); the vortex law as a strand generator (as H1).
+
+### 10.4 What L1 cannot express (beyond the open parts)
+
+- Order among moves smaller than the tracker's jitter radius (R-CH2.O7).
+- Content-addressed routing inside a fibre; routing is by topology only.
+- Order effects beyond windings in light strands: by design (the dial), group and whole-body heads mostly count windings.
+- More than one partner at a time; theory of mind beyond body comparison.
+- Learned relationship dynamics beyond the operation's form and priors: the relationship band's behaviour over weeks is not fitted by any data.
+- Graded closeness with no relative motion and no in-step kernel.
+- A distinction between an announced absence and an unexpected one (§10.1 item 18).
