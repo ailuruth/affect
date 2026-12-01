@@ -1,0 +1,125 @@
+# Pipelines: what to adopt instead of building
+
+A survey of released, maintained tooling for the project's plumbing. The core mechanism is out of scope. Two areas:
+
+- [training-data.md](training-data.md): training-data pipelines for dyadic face-to-face interaction (area A). Covers Seamless tooling, dyadic generation pipelines, full-duplex training, audio and face extraction at scale, and sharded storage and jobs.
+- [live-stack.md](live-stack.md): real-time conversational avatar pipelines that run locally (area B). Covers open stacks, echo cancellation and barge-in, streaming TTS, audio → face, browser Gaussian renderers, and Apple Silicon runtimes.
+- [checks.md](checks.md): tools actually run in this session's container, with results.
+
+Rules used throughout:
+- Facts come from primary sources (README, LICENSE, paper, model card, PyPI/npm, the repository's latest commit). Anything unconfirmed is marked **(unverified)**.
+- Speed numbers are each source's own, rarely on an M1 Pro.
+- "Adopt" means use as released. "Adapt" means use with changes or as a reference. "Skip" means no.
+
+## Version log
+
+- **v1 (2026-12-01, ~09:00Z):** first pass of both areas. One container check (Kokoro word timestamps).
+
+## Top recommendations, area A (training data), ranked
+
+1. **Re-extract Seamless faces with MediaPipe FaceLandmarker, the same `.task` file the browser runs.** *Adopt.*
+   - **Why:** Meta's extractors behind FAUValue and the head and gaze encodings are internal and unreleased. As things stand, the engine learns from one extractor (Meta's) and lives on another (MediaPipe). This step puts training data, live input and the avatar's own ARKit-52 output in one space.
+   - **What changes:**
+     - `engine/dyads/reduce.py` gains an ARKit-52 + head-pose + eyeLook stream alongside, or instead of, the 17 mapped FAUValue columns.
+     - The cloud job must download video, not only the feature `.npy` files. The full set is ~27 TB; a subset is the realistic start.
+     - The work is a CPU-heavy pass: MediaPipe has no batch API and its Python GPU path is Ubuntu-only.
+     - GLARE's `visual_reaction_annotation` is a worked example on Seamless (it has no licence file, so use it as a reference).
+     - The operator's own recordings go through the same script on the Mac.
+   - **Alternative if video is too costly:** learn a FAUValue → ARKit map on a subset processed both ways.
+2. **Train the timing model with MaAI's `train/` folder (MIT, last commit 2026-11-28), through a Seamless → MaAI CSV adapter.** *Adopt.*
+   - **Why:** it is the only maintained public VAP trainer, and its input (16 kHz per-speaker channels, VAD segments, 20 s windows) is what Seamless already ships.
+   - **What changes:**
+     - research/build/timing-model.md moves from measuring released weights to fine-tuning.
+     - training/ gains a timing job.
+     - Start from the MIT `*_kyoto` weights. `vap_en` is CC BY-NC-ND and was partly trained on Seamless, so it is neither shareable when fine-tuned nor clean against Seamless test data.
+   - **Not released, so it is project work:** the Mimi-encoder branch, and the backchannel and nod heads. MaAI's inference-side model files serve as the architecture reference.
+3. **Fetch Seamless per feature, and apply its masks.** *Adapt the `seamless_interaction` package.*
+   - **What changes in `training/prepare_manifest.py` and the job:**
+     - Build per-feature S3 URLs and fetch only `movement_v4/*`, `metadata/*` and audio. The agent fetched single `.npy` files from this container.
+     - Filter on `has_imitator_movement==1`. Only 33% of file ids have movement features.
+     - Apply `is_valid` and the v4 `is_occluded` mask. In one sampled file, 34% of frames were valid.
+   - **Check:** whether `reduce.py`'s `valid10` already uses `is_occluded`.
+   - **Known bug:** the package's own WebDataset dataloader example passes an argument its download function does not take. This was read from the code, not run.
+4. **Word timings: Seamless's WhisperX transcripts as released, plus Kyutai STT run on the cloud over the same audio.** *Adopt.*
+   - **Why:** the Kyutai pass records when words arrive in the live stack. It moves Q51(a) (Kyutai lag on Seamless train audio) off the Mac.
+   - **Own recordings:** Parakeet-TDT-0.6b (CC BY 4.0, native word timestamps) or WhisperX.
+5. **Prosody and VAD for own recordings: Silero VAD (MIT) and SwiftF0 (MIT, ONNX), next to pyworld.** *Adopt.*
+   - SwiftF0 can run identically offline and live on the M1.
+   - The agent's own VAD comes from Kokoro's timings.
+   - **Warning:** openSMILE's licence is audEERING's non-commercial research licence, despite PyPI saying MIT. Use it for analysis only.
+6. **Job and storage pattern: a plain idempotent shard script, with Parquet + zstd feature shards.** *Adopt.*
+   - The script writes a temporary file, renames it on completion, and skips finished shards using `done.json`. This makes it restartable on any rented GPU. SkyPilot or Modal around it is optional.
+   - **What changes:** the cloud job's output format. The Mac-side per-file `.npz` under research/data/ can stay.
+   - **Skip:** Ray, NeMo Curator, datatrove, MDS, LitData and Lance. They are more than one operator on one machine needs.
+7. **Evaluation and reference pipelines.** *Adapt.*
+   - **REACT 2025/2026 metric code (MIT)** for appropriateness, diversity and synchrony of listener behaviour.
+   - **UniLS** (Seamless-trained dual-audio → FLAME; its loader `sitalk_data.py` is the best template for paired Seamless windows) as a reference.
+   - **UniLS-Talk** FLAME tracks (657.5 h paired Seamless) only if a FLAME-space target appears.
+
+**Licence boundary for the operator:** everything Seamless-derived is CC BY-NC or carries no licence. Py-Feat v2, UniGaze, FLAME (except FLAME 2023 Open) and LAM weights are non-commercial. MediaPipe is the only clean face extractor.
+
+**Principle check:** Py-Feat's emotion and valence/arousal heads, and Seamless's `emotion_*` fields (the A13 denylist), must stay out. Principle 1 forbids emotion classifiers. If Py-Feat is used at all, take only its AU and pose outputs.
+
+## Top recommendations, area B (live stack), ranked
+
+1. **Measure the browser's echo cancellation, then add server-side WebRTC AEC3 fed with the exact TTS audio if leakage shows.** *Adopt.*
+   - **Why:** users report (Chromium bug 687574) that Chrome's AEC reliably cancels only audio played through an RTCPeerConnection, and the page plays Kokoro through WebAudio. No source measures self-echo into the ASR on a MacBook.
+   - **What changes:**
+     - The page reports playback timestamps.
+     - The server's audio input passes through `pywebrtc-audio` or `livekit.rtc.AudioProcessingModule` (both Apache-2.0, with macOS arm64 wheels). The Kokoro PCM is the reference.
+     - Request `echoCancellation: "all"` where `getCapabilities()` offers it.
+     - Hugging Face speech-to-speech's `echo_canceller.py` is a worked example.
+2. **Run MaAI live with two channels: the mic after AEC, and the TTS signal as the second channel.** *Adopt (research licence).*
+   - **Models:**
+     - `vap` for hold or shift;
+     - the crosstalk-aware `vad` to separate the user from leaked bot voice;
+     - `bc_det` so the user's "mm-hm" does not count as barge-in;
+     - `bc` and `nod` for listener behaviour.
+   - **What changes:** the timing model's input becomes stereo, with the agent's own voice as channel 2.
+   - **Licences:** English VAP/VAD weights are CC BY-NC-ND. `bc_det_en` states no licence.
+3. **Keep Kokoro-82M, synthesised sentence by sentence through mlx-audio's `KokoroPipeline` (MIT, active), reading word timings from its tokens.** *Adopt.*
+   - **Verified here (checks.md):** `kokoro` 0.9.4 yields per-word `start_ts`/`end_ts`.
+   - **What changes in `engine/output/tts.py`:** the backend and the sentence splitter. The viseme code keeps using `pred_dur`.
+   - **Keep `kokoro` pip as the parity reference.** It has had no commits since 2025-08.
+   - **Install trap:** its first run installs spaCy `en_core_web_sm` from GitHub, so an offline Mac needs it supplied in advance.
+4. **Copy proven barge-in mechanics into the own loop.** *Adapt.*
+   - **From Unmute:** an interrupt gate on Kyutai STT's semantic-VAD heads (exposed in moshi-mlx), and VAD interrupts ignored for the first ~3 s while AEC converges.
+   - **From LiveKit:** a false-interruption resume (pause, then resume if no words follow within 2 s), and 1 s windows at the start and end of each bot turn where backchannels are ignored.
+   - **What changes:** the server's speech-output control. No new dependency.
+5. **Evaluate LAM_Audio2Expression (Apache-2.0) against the own phoneme → viseme code.** *Adapt.*
+   - **Why:** it outputs ARKit-52 in LAM's own convention.
+   - **Steps:**
+     - Start with the CPU ONNX export `wav2arkit_cpu` (Apache-2.0) under ONNX Runtime.
+     - Run it per synthesised sentence before playback, so its ~2 s context adds no delay.
+   - **What changes:** `engine/output/visemes.py` gains an optional learned path, kept deterministic as the fallback, or blended (learned co-articulation, phoneme closures for p/b/m).
+   - **Reference wiring:** OpenAvatarChat's LAM handler.
+6. **Pin and benchmark LAM_WebRender; keep Spark (MIT, active) as the fallback renderer.** *Adopt / adapt.*
+   - **Why:** LAM_WebRender is a built-only fork of the unmaintained GaussianSplats3D. Its latest npm release is 0.0.9-alpha.2 (2026-04-02), and no Apple Silicon fps is published.
+   - **What changes:**
+     - `engine/config/models.lock` pins the npm tarball, the bundle and its source map.
+     - An fps and latency benchmark in Safari and Chrome on the M1 Pro.
+7. **Benchmark parakeet-mlx (streaming, word timestamps, CC BY 4.0 weights) against mlx-whisper small for the final transcript.** *Adapt.*
+   - **Why:** mlx-whisper and moshi-mlx have had no PyPI release since 2025-08. Pin both.
+8. **Keep the own websocket server; do not migrate to a framework.** *Skip the frameworks as runtimes.*
+   - **Pipecat (BSD-2):** fully local on Apple Silicon, with external-turn hooks for a learned model. It is the pattern source, and the migration target only if the server becomes the problem.
+   - **Ruled out as runtimes:**
+     - LiveKit Agents: its interruption model runs in the cloud, and its turn-detector weights are licensed only inside LiveKit.
+     - OpenAvatarChat: CUDA and DashScope by default.
+     - Unmute: CUDA only.
+     - TEN: its licence bars hosting on end-user devices.
+
+## Notes for the other sessions
+
+- **Data preparation (training/, research/data/):**
+  - A1 items 1–3 and A2 items 4–5 are the parts of the job that should not be hand-built.
+  - Seamless's `head_encodings` and `gaze_encodings` come from Meta's Imitator models. The agent observed a `head_encodings` range of about −45…+31, which looks like degrees, while the paper's units suggest radians **(unverified)**.
+  - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
+- **Voice:** Kokoro is the only small, Apache-licensed TTS here that returns timings. Of the LLM-codec TTS models with non-verbal tags (CSM, Orpheus, Dia, Chatterbox), several are dormant or retired (live-stack.md, part 2). None returns phoneme timings, so choosing one means taking item B5 (audio → face) as well.
+- **Live stack (integration/ailurini/):** items B1–B6 apply unchanged. The view page plays her voice through `web/speech.js`, so B1's playback-timestamp change lands there too.
+
+## Not yet checked (the loop's next steps)
+
+- Install and run, in the container: MaAI (`maai`) on synthetic stereo audio; `pywebrtc-audio` / `livekit` AEC on a synthetic echo; SwiftF0; Silero VAD; `wav2arkit_cpu` on a Kokoro sentence; MediaPipe FaceLandmarker in Python VIDEO mode on a public test clip.
+- Read MaAI `train/` end to end and write the Seamless → MaAI CSV adapter's exact spec.
+- Confirm Chrome's `echoCancellation: "all"` shipping status, and the LAM_WebRender API for head pose and gaze.
+- Re-check newer releases in both areas.
