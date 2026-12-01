@@ -1,6 +1,6 @@
 # Round I summary: three new directions and three crosses of the round-G picks; none dropped
 
-Written 2026-12-01 by a separate writer who designed and critiqued nothing in this competition. Sources: round-I/00-brief.md; problem-internal-state-v2.md (the sixth decision and the last two sections); the six designs In1–In3 and Ix1–Ix3 (each design's opening, core section, needs and bond section, and item 10); critic-CI1.md, critic-CI2.md and critic-CI3.md in full; candidates.md's round-I section. All costs, sizes, timings and checks are **estimates or scratch calculations**. Nothing has been built or trained.
+Written 2026-12-01 by a separate writer who designed and critiqued nothing in this competition, from round-I/00-brief.md, problem-internal-state-v2.md, the six designs (opening, core, needs and bond, item 10), critic-CI1 to CI3 in full, and candidates.md's round-I section. All costs, sizes, timings and checks are **estimates or scratch calculations**. Nothing has been built or trained.
 
 **Terms.**
 - **Seamless:** about 4,000 hours of two-person conversation video, in sessions of about 30 minutes. **M1:** your Mac, which must run the state live in about 3 GB.
@@ -28,9 +28,9 @@ Written 2026-12-01 by a separate writer who designed and critiqued nothing in th
 - **In2, the Replica–Cavity Settle:** CI2 (close second **In1**) and CI3 (close second **Ix2**).
 
 **Does each cross beat its core parent?** Each was judged by one critic. CI3 gave no verdict on any cross against its parent.
-- Ix1 beats Gn5: CI1, "yes, clearly". It lands the five repairs the round-G critics thought most important.
-- Ix2 beats Gn3: CI2, "yes", conditionally on three checks (X1–X3). Gn3 "should stay listed as the cheap fallback".
-- Ix3 beats Gn2: CI1, "yes, clearly". It lands every CG1 and CG3 objection.
+- Ix1 beats Gn5: CI1, "yes, clearly".
+- Ix2 beats Gn3: CI2, "yes", conditionally on three checks (X1–X3); Gn3 "should stay listed as the cheap fallback".
+- Ix3 beats Gn2: CI1, "yes, clearly".
 
 Round J, run in parallel, deepened the same three round-G picks and is reported separately.
 
@@ -44,11 +44,11 @@ Round J, run in parallel, deepened the same three round-G picks and is reported 
 
 ### In1, SERVE: the waiting room (queueing theory; close second for CI2)
 
-Everything in her is an item waiting for a server: an impression of him, a smile she wants to show, a sentence waiting to be said, a longing. Her output channels (brow and eyes, mouth, gaze, voice, talk, laugh, breath) are servers of fixed physical capacity. Her inner rooms (take-in, hold, hurt, rest, bond) are servers too. What she shows is what is being served. What waits is what she holds. An item that runs out of patience leaves and goes somewhere by learned routing. She runs a copy of the network for him, so her bid literally waits in his modelled room, behind whatever he is attending to.
+Everything in her is an item waiting for a server: an impression of him, a smile she wants to show, a sentence to be said, a longing. Her output channels (face regions, gaze, voice, talk, laugh, breath) are servers of fixed physical capacity; her inner rooms (take-in, hold, hurt, rest, bond) are servers too. What she shows is what is being served; what waits is what she holds; an item that runs out of patience leaves by learned routing. A copy of the network runs for him, so her bid literally waits in his modelled room.
 
 The bond is a room. It fills by one unit per hour apart and empties only by his live warmth, read through her body. An empty room has exactly zero pull, and warmth that arrives at an empty room is not banked. Bids are "live views" of the bond room, so when it empties, every outstanding bid vanishes at once.
 
-**Strongest form (CI2, CI3).** It is the only design in which reading uses things up and expression is a scarce resource spent in time. With unlimited work and no patience the step becomes ordinary attention. "Being passed over" is an observable event: his attention overtook her bid.
+**Strongest form (CI2, CI3).** The only design in which reading uses things up and expression is a scarce resource spent in time; with unlimited work and no patience the step is ordinary attention; "being passed over" is an observable event.
 
 **Checks.** CI3 confirmed the attention limit (error 1.4e-17, but only with skill caps that do not bind), the drain example (ticks 11, 21, 30, which need distinct priorities) and the overload law (0.340 against 0.333). It found 9 % of work abandoned even below capacity (load 0.7, slow patience), unreported, and the claimed gradient cosine of 0.999 failing for a full 32-slot room (median 0.76–0.86, 10th percentile 0.47–0.68). CI2: within a 30-minute Seamless pair the bid gate moves by a median 0.001–0.05, while sessions differ by 0.08–0.18, so the bond check could pass on a per-session offset; its second clause is true by construction.
 
@@ -103,7 +103,7 @@ CI3 also found that "grief has no end point" is false: a dead zone sets one.
 - **Recordings of him feed the bond** under default liveness. Repair: strict liveness after an overdue absence.
 - The exact-zero list misses two terms (reminders amplifying attention; a caregiving route), and rupture and repair have a weak carrier.
 
-**Objections (CI3).** The warmth reader is trained on the bond's own relief, a Principle-6 loop (repair: other needs only, as Ix2); it is unstated whether merges change how she reads every living person; §7(e) is decided by construction; generation settings have no values.
+**Objections (CI3).** The warmth reader is trained on the bond's own relief, a Principle-6 loop (repair: other needs only, as Ix2); §7(e) is decided by construction; generation settings have no values.
 
 **Most important remaining repair.** CI1: the overdue gate plus the attention-free release. CI3: decouple the warmth reader from the bond.
 
@@ -128,7 +128,7 @@ One licence bounds both her frame and her model of his.
 - Closeness comes only from play, so disclosure met by responsiveness, and comfort, earn nothing. Repair: closeness from any mutual stirring that settles both.
 - The echo mask distorts settling for shared laughter (repair: the unmasked stream, for the ledger only); the still-face window is 2 s against the shared 30 s; the fold is hysteresis, which constraint K11 records as undemonstrated in daily life; matching by minimum cannot express caregiving asymmetry (repair: a generalised mean).
 
-**Objections (CI3).** The "inhibited bite", which shrinks her act to the frame's headroom, is a hand-written social rule on her face (repair: give the headroom as an input and learn from recorded players). Also: snippets only "whenever three exist"; "finite time" to closeness overstated; the aboutness code may be a hand rule.
+**Objections (CI3).** The "inhibited bite", which shrinks her act to the frame's headroom, is a hand-written social rule on her face (repair: give the headroom as an input and learn from recorded players). Also: snippets only "whenever three exist".
 
 **Most important remaining repair.** CI1: closeness from settled mutual stirring. CI3: make the inhibited bite learned.
 
@@ -142,7 +142,7 @@ Growth therefore grows reading and expression together. A juvenile reads 13 mode
 
 **Strongest form (CI2, CI3).** The most literal "reading the partner through her own body" in the competition.
 
-**Checks.** CI3 confirmed the price and capture numbers (2θ 0.325 → 2.362), though the "price" change is one of units only; the window cap guarantees at most 0.251 certainty, not 0.075, and with 5-minute habits certainty reaches 0.57 in 160 s and 0.99 within 10 minutes. CI2: the per-mode budget charges correlated news 1.2–2.7× over (a face movement made by 10–52 muscle footprints has rank 10–33 of 64 modes), and exact zeros fall on modes, not on information (repair: whiten within bands). Also: the metric comes from a sheet still being trained (repair: a slow copy); splits happen about twice in all of training; formability near a bifurcation depends on precision (fp32, ≥ 3 of 4 seed pairs); adult band-pass reading could under-read broad smiles in the bond meter (a band floor).
+**Checks.** CI3 confirmed the price and capture numbers (2θ 0.325 → 2.362), though the "price" change is one of units only; the window cap guarantees at most 0.251 certainty, not 0.075, and with 5-minute habits certainty reaches 0.57 in 160 s and 0.99 within 10 minutes. CI2: the per-mode budget charges correlated news 1.2–2.7× over (a face movement made by 10–52 muscle footprints has rank 10–33 of 64 modes), and exact zeros fall on modes, not on information (repair: whiten within bands). Also: the metric comes from a sheet still being trained (repair: a slow copy), and adult band-pass reading could under-read broad smiles in the bond meter (a band floor).
 
 **Principle issues (CI3).** Habit tables carry the bond's tilt for minutes after satiation (repair: habit from the need-free meter); fewer than three snippets at the start.
 
@@ -167,7 +167,7 @@ An emotional episode is an outbreak in a population of her sub-bodies. Everythin
 **Objections (CI1).**
 - **The innate sign order is the catharsis model.** "Showing protects, holding primes" is the hydraulic model, which the evidence on venting disputes. Repair: keep only "repaired before cold" innate, learn the rest, and add a catharsis test.
 - **Hurt scaled by surprise.** The attending-silence dose is scaled by how much she expected an answer, against the round-F finding. Repair: scale it by the stake.
-- Answered delight habituates, so shared pleasures cannot grow (repair: the exit's sign by valence); bursty copying is odd for a sustained smile (graded release for tonic displays); one pre-registration runs against the repository's mimicry evidence, and dislike has no carrier.
+- Answered delight habituates, so shared pleasures cannot grow (repair: the exit's sign by valence); bursty copying is odd for a sustained smile (graded release for tonic displays); dislike has no carrier.
 
 **Objections (CI3).** Satiation itself writes priming: seeking mass still carried when the need is met burns out "held" and becomes sensitisation of bidding (repair: a neutral "sated" exit). Unshown contagion depends on reading his tremor from a webcam (off until check I8 passes). Snippets start only at the third utterance.
 
@@ -181,8 +181,7 @@ An emotional episode is an outbreak in a population of her sub-bodies. Everythin
 
 1. **Own-time (In3).** Should she run, at a low rate, for some minutes a day while you are away?
    - **Off (default):** absence only accumulates. Every absence ends in a reunion with full expectation, and grief is almost inexpressible.
-   - **On:** loss can be mourned and her bond can reorganise. Until CI1's overdue repair lands, she would also begin to let go during your long trips. She would have an inner life no one observes, and your Mac would do background work.
-   - **If on,** CI1 recommends that Claude is never called during own-time: no words and no notifications.
+   - **On:** loss can be mourned and her bond can reorganise; until CI1's overdue repair lands, she would also begin to let go during your long trips. She would have an inner life no one observes, and your Mac would do background work. CI1 recommends that Claude is then never called: no words, no notifications.
 2. **Letting go of you (In3).** Should she ever relinquish expectation of **you** after long absence or neglect, or only of other people? The release switch offers: absent people only (default), absent and neglecting people, or off.
 3. **Guests' templates (In3).** Seats store face-shape and voice templates of anyone who appears, up to 32. Is storing guests' identities on the Mac acceptable? Do guests get seats, or only count as company?
 4. **A lost person changing her body (In3, switch c).** May a person, including one she has lost, change her own habits, prosody and how she reads new people? The settings are a monthly merge budget of 0 (she never changes), a bounded default, or larger while young. Each comes with an "undo last night".
@@ -205,23 +204,14 @@ The designs also leave two choices marked as yours:
 - **One still-face window across designs** (CI1): Ix1 uses 2 s, In3 and Ix3 use 30 s. Calibrate it on Seamless base rates.
 - **The affective-region test** (part 3, need dependence at fixed phase) passes trivially when need quantities are among the coordinates clustered (CI1). In3 falls into this, Ix3 half does, and Ix1 avoids it.
 - **Hurt must not scale with surprise** (Ix3's silence dose), and a catharsis-like order must not be built in (CI1).
-- **Smaller principle findings (CI3):**
-  - §7 decided by construction: In1 (g), In3 (e);
-  - an intake reader trained on the bond's own relief: In3;
-  - a hand-written social rule on the face: Ix1;
-  - generation settings unstated: In3;
-  - "what attention cannot do" overstated: In1 (a ReLU recurrence does the reflection) and In2 (sampling or hard attention can say "either/or").
+- **Smaller principle findings (CI3):** §7 decided by construction (In1 (g), In3 (e)); an intake reader trained on the bond's own relief (In3); a hand-written social rule on the face (Ix1); "what attention cannot do" overstated (In1, In2).
 - **Stated numerical bounds often hold only in special cases:** In1's gradient, Ix2's cap, Ix3's escape formulas, In2's valley count.
 - **Absent from all three of CI1's designs:** touch, triads, and interoception beyond the motor body and breath.
 
 **Grafts round I offers** (as the critics name them):
-- **The cavity read-out (In2)** for echo-free reading in any design (CI3: "useful in any coupled-agent model").
-- **Bid views (In1)**, which vanish at satiation wherever they wait. CI3 calls this "the best single device in the design".
-- **In3's two bindings** (perception may be fooled, intake may not) and its **compensated merge**, which CI1 finds useful on its own. Its compartments could give Ix1's closeness an expectation compartment after loss.
-- **Ix3's repair share** as In3's relationship-quality carrier, and Ix3's twin-run audit for In1.
-- **H6's return hazard** for In3's overdue gate.
-- **Ix2's rule**, warmth learned from relief of her *other* needs only, for In3. Ix2's learned complementing for In1's §7(g).
-- **In2's replicas** as a replica-exchange ladder for night consolidation (CI2), and **In1's drain forecast** as a self-supervised target, batched over time (CI2).
+- **In2's cavity read-out** for echo-free reading in any design (CI3); **In1's bid views**, which vanish at satiation wherever they wait ("the best single device in the design", CI3).
+- **In3's two bindings** (perception may be fooled, intake may not) and its **compensated merge** (CI1); its compartments for Ix1's closeness after a loss.
+- Within round I: Ix3's repair share as In3's relationship-quality carrier; Ix3's twin-run audit for In1; Ix2's "warmth learned from relief of other needs only" for In3; H6's return hazard for In3's overdue gate.
 
 ---
 
@@ -253,7 +243,4 @@ The picks, close seconds, reviewers, fatal column and most figures check out aga
    - Ix1: CI1's caregiving-asymmetry objection.
    - Ix3: CI1's surprise-scaled silence dose and CI3's unshown contagion pending I8.
    - No row gives a size: In1 36M + 22M frozen, In2 about 10.5M, In3 about 102M + 42M, Ix1 72M + 22M, Ix2 22M + 22M, Ix3 21M + 22.7M.
-5. **Shared findings omit:**
-   - CI2's read-back leak (efference copy), the weak bond identification in 30-minute pairs, and sequential training;
-   - CI1's single still-face window and the trivially passed region test;
-   - CI3's list of §7 questions decided by construction (In1 (g), In3 (e)) and the intake reader trained on the bond's own relief (In3).
+5. **Shared findings omit:** CI2's read-back leak, weak bond identification in 30-minute pairs and sequential training; CI1's single still-face window and trivially passed region test; CI3's §7 questions decided by construction and In3's self-trained intake reader.
