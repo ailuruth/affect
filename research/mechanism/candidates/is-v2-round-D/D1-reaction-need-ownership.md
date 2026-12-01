@@ -626,3 +626,172 @@ Startle and orienting (bypassing the reactor; they also convert safety pools); t
 - T_d per temperament (switch h): a high T_d leaves face and timing state-driven while her word choice becomes nearly state-blind ("she seems moved but talks as if not"; CC5's alexithymia point).
 
 ---
+## §7. Training spec (item 7)
+
+### 7.1 Data and preparation
+
+All of Seamless Interaction: 4,065 h, 64,739 interactions, 4,284 people (notes/meta-2025-seamless-interaction.md [read via B1]). Per person and frame at 15 Hz:
+- **MediaPipe blendshapes and head pose, from the live reader run over all Seamless video** (sensor parity, CC2; replaces B1's 200-h bridge);
+- the Imitator 137-d code (auxiliary target);
+- upper-body pose (SMPL-H, about 60-d);
+- Mimi latents (512-d at 12.5 Hz, resampled);
+- F0 and energy;
+- word tokens (a small frozen text encoder, 384-d) and utterance embeddings;
+- **phoneme timing by forced alignment** of the transcripts (for the articulation split, §2.4).
+
+| Preparation | Cost |
+|---|---|
+| Mimi and F0 over about 8,100 stream-hours | 8–15 A100-h |
+| MediaPipe over all video, both streams (CC2's figure for a reader pass) | $400–900 one-time, shared by every design that adopts it |
+| Forced alignment | 3–6 A100-h |
+| Download and storage | $30–80 |
+
+### 7.2 Model and sizes
+
+| Part | Parameters |
+|---|---|
+| Reactor stoichiometry (49,152 → 98,304 reactions; shared genome) | 0.4–0.8 M |
+| Rates, potentials, enzyme incidences, 1,024 sites (32 chiral) with salience keys, 8 heads, membrane | 0.75 M |
+| Satiety ICNNs V_i | 4 × about 50 k |
+| Relief promise R | 1.5 M |
+| Transductions (two frame-local encoders, width 384) | 2 × 4 M |
+| Readouts: face, prosody, timing, B_w, amortised inverse ι, words-to-soma u | 4.5 M |
+| Articulation regressor (phonemes → face) | 0.3 M |
+| Population kernels (echo and answer) and his-history predictor | 0.3 M |
+| Initial-need encoder | 0.5 M |
+| Temperament codes (4,284 × 32, shifting μ° of I_s) | 0.14 M |
+| **Total** | **≈ 17 M** |
+
+Motif-library initialisation, Gumbel top-k wiring within typed slots, a flux-entropy floor, rewiring only in S3 and growth only in S4: all as B1 §7.2.
+
+### 7.3 Losses
+
+No emotion labels and no Claude-written targets anywhere. Nothing scores his expressions as a value.
+1. Next-frame Gaussian NLL of each person's face (MediaPipe space, viseme-free residual on M, articulation on A) and pose at +1 tick and +1 s: V_s for the self person, V_o for the other. The Imitator code is an auxiliary NLL.
+2. Prosody NLL per chunk.
+3. The published VAP objective for both speakers (turn state is also given as a catalytic input, §2.4; the loss stays).
+4. Next-utterance InfoNCE for B_w.
+5. Mimi-latent prediction 4 frames ahead.
+6. Cross-perspective KL (A3's graft, B1 §3.1).
+7. **IV moment loss with the pseudo-instrument** for K_pop, separately for the echo mask and the answer mask (on Seamless, b̃ for person A = A's own innovation given both histories; biased under common drivers, so K_pop is only a shrinkage prior; natural experiments such as unanticipated interruptions weighted up).
+8. **Needs simulated in training:** pools under their innate forms, intake from the pseudo-instrument split at s_ans ∈ {0, 0.5, 1} sampled per batch (so the readouts see all three), ℒ clamped to 1 (recorded sessions are live), inducible titrant on, load sharing off (Seamless partners are mostly strangers); initial deficits from the amortised encoder with a KL to the prior; w_N and per-block gains fitted by the ego's behaviour likelihood; h^N's direction stop-gradient with respect to R.
+9. **Labels in training:** propagated forward with no gradient through their dynamics. Chiral sites get gradients through κ_r with λ̄_r as a stop-gradient input. The readouts that see labels (B_w, timing) get gradients.
+10. Light L1 on stoichiometry; the flux-entropy floor.
+
+Role symmetry: each interaction is used twice, roles swapped.
+
+### 7.4 Stages, hardware, cost (A100-80GB at $1.79/h; notes/gpu-cost-and-mac-inference-2026.md [read])
+
+| Stage | What | A100-h |
+|---|---|---|
+| S0 | features, alignment (GPU part); MediaPipe pass priced separately | 11–21 |
+| S1 | motif reactor: losses 1–6, labels and needs off, 2 epochs | 25–45 |
+| S2 | full: six labels, chiral sites, simulated needs, split IV loss, 3 epochs | 50–95 |
+| S3 | stoichiometric rewiring opened, 1 epoch at a lower learning rate | 10–20 |
+| S4 | rehearsal on Seamless repeat-pair sessions in order with simulated nights (equilibrium propagation, growth, trust region), plus **liveness calibration** on synthetic sources and a **juvenile rehearsal** | 20–40 |
+| **Main run (S1–S4)** | | **105–200 A100-h ≈ $190–360** |
+
+- **Liveness calibration (S4).** This is a grid, not gradient training, over k_c, k_u, u₀, K_M and ℒ_known. Synthetic sources are: (i) the partner's stream from another interaction of the same person (a "video of him"); (ii) the same interaction shifted by minutes (a replay); (iii) the live stream with the ego's pseudo-instrument. Targets: replay T_off ≤ 60 s; false passes ≤ 2.5 % per 5 min; the fraction of the partner's long turns with ℒ = 0 ≤ 5 %.
+- **Optimisation:** truncated BPTT over 20 s windows (5 s in S1); batch 64 dyads; per-tick checkpointing; AdamW 3e-4 for dense weights, separate rates for ρ and μ°; a fused Triton kernel for one Rx† substep including the label and age scatter, and its backward.
+- **Without the fused kernel:** S1–S4 cost × 3–5, about $570–1,800.
+- **H100:** H100 SXM at $3.99/h runs this at roughly 2× A100 throughput for kernel-bound work, so the cost is similar. That ratio is an estimate, not measured.
+- **Sweep:** 8 configurations at 2 epochs each (≈ 45 A100-h each): R₀; heads; chiral on/off; labels on/off for readouts; s_ans training mix; echo mask width (1.5 / 2 / 3 s); growth on/off; articulation block on/off. About 360 A100-h ≈ $645.
+- **Programme:** main run + S0 + MediaPipe pass + storage + sweep ≈ **$1.3–2.0 k**. This is above "tens of dollars" and is argued for the main model under the second decision (R14).
+
+---
+
+## §8. Inference spec, M1 Pro 16 GB (item 8)
+
+| Part (per 15 Hz tick, batch 1) | Estimate |
+|---|---|
+| Reactor: 2 vessels × 4 substeps × 49–98 k reactions, labels (5 fractions + age on ≈ 3,800 species), chiral sites | 5–16 ms with a Metal/MLX kernel; 25–50 ms multithreaded C |
+| Need field ∇E_N (R backward) | 1–2 ms |
+| Port layer: IV-RLS rank-1 updates on the active bin (224² + 32 × 224), predictors, sensors | < 0.5 ms |
+| Correlator and switch | < 0.1 ms |
+| Online rule | 1–3 ms |
+| Encoders and readouts | 1–2 ms |
+| **Total** | **≈ 8–24 ms (Metal); ≤ 55 ms (C)**, against the 66.7 ms budget |
+| Draft scoring | 3 × about 20 ms per turn, off the tick |
+
+**Memory:** parameters about 70 MB fp32; Benna–Fusi chains about 50 MB for both vessels and 8 people; kernels about 1 MB per person; seed bank ≤ 20 MB; snippet store and text encoder about 150 MB. **Total under 0.7 GB**, against the 3 GB allowance. Night snapshots (14 × about 120 MB) live on disk.
+
+**Nightly on the Mac:** equilibrium propagation plus replay over one lived day, growth and the trust region, estimated at 40–80 min. Unmeasured.
+
+**Must be measured:**
+- latency and jitter of the fused substep with labels on the M1;
+- fp16 against fp32 stiffness;
+- whether K = 4 substeps suffices;
+- first-stage F per instrument channel group through today's avatar;
+- T_off and monologue hold on real sessions with consenting testers;
+- the nightly wall time.
+
+---
+
+## §9. Evaluation (item 9; information for after a choice)
+
+### 9.1 Published floors
+
+These are used as published:
+- Full-Duplex-Bench through its harness (pause handling, backchannel, smooth turn-taking, interruption);
+- the VAP protocol (Shift/Hold, shift prediction, backchannel prediction, Short/Long), comparing reactor-conditioned VAP with MaAI alone;
+- listener-response timing (backchannel F1).
+
+### 9.2 Continual learning on Seamless sessions in sequence
+
+- GEM's ACC/BWT/FWT matrix, with the frozen pretrained reactor as the FWT baseline;
+- CLEAR's next-session score;
+- De Lange's continual evaluation (min-ACC, WC-ACC, WF, WP) at partner changes;
+- several orders, plus planted probes (partner swap; a spliced foreign session).
+
+Design-specific:
+- positive BWT on a returning partner through germination;
+- the reference NESS within ε_ref per night;
+- founders reducing persistent port affinity in recurring new contexts;
+- in the juvenile setting, a participation ratio of I_s that rises over lived weeks.
+
+### 9.3 Contingency acceptance tests
+
+Run with simulated partners first, then consenting testers; from research/contingency-causal-synthesis.md §4.9 [read via B1], extended.
+
+| Test | Expected |
+|---|---|
+| (a) autonomous partner | K → 0, ℒ → 0, intake 0 |
+| (b) replay, counterbalanced live–replay–live | ℒ → 0 within T_off; intake 0; recovery on return |
+| (c) a 1 s delay probe | the kernel's lag shifts by 1 s |
+| (d) her following gain changed | K invariant |
+| (e) hidden common driver | K ≈ 0 |
+| (f) crossed channel | a crossed K |
+| (g) **his long warm monologue (new)** | ℒ holds; intake continues from his-labelled warmth |
+| (h) **copier (new)** | ℒ high; signal echo-labelled; intake ≈ 0 |
+| (i) **answers versus echoes (new)** | his laugh 1–3 s after her joke is answer-labelled; a smile returned within 1 s on the same channel is echo-labelled |
+| (j) **a recording of him while he is away (new)** | ℒ → 0; the r-share in I_s rises (she is reminded) but intake stays 0 |
+
+### 9.4 Need checks, inspection, M6
+
+- E_N = ν = h^N = 0 on S;
+- b ≤ b^eq;
+- α = 0 when he is absent;
+- the rate identity over long replays, per (e) setting;
+- the sensor-insulation audit from the stoichiometry (no internal flux into any sensor, P^±, Q^± or the correlator's inputs);
+- label conservation and age monotonicity checks;
+- M6 (v3): V_s log-concentrations, or their top principal components, in the n_t slot;
+- participation ratio of concentrations and of [concentrations; labels; ages].
+
+### 9.5 Ablations with predictions written before building (Principle 5)
+
+1. **s_ans = 0 against 0.5** (CB1's prediction, adopted). With 0, satiation in lively, mutually amused conversation is slower than in quiet conversation where he smiles unprompted; with 0.5 the order reverses. Ceilings and long-run intake are equal.
+2. **s_echo = 0.** Satiation speeds up with her own expressivity: his mirroring feeds her.
+3. **Correlator replaced by B1's lower confidence bound.** The fraction of his long turns with ℒ = 0 rises; intake drops during his stories.
+4. **Liveness removed.** A replay of him feeds at the live rate.
+5. **Sensor insulation broken.** The deficit falls while he is neutral and she is warm.
+6. **Need field allowed on V_o.** Perceived warmth rises with deficit, and so does intake.
+7. **Achiral interior** (chiral sites off). After partner-originated distress, displays no longer differ from those after self-originated distress (approach against withdrawal); ownership steering changes only draft and timing.
+8. **Inducible titrant off.** No after-effect: the pull persists until the pools fill, and no return after a brief reunion.
+9. **Cofactor clamped full.** No drift with session length; the fill/contest separation of fatigue from deficit disappears.
+10. **Load sharing off.** Late-session slowing is the same with a familiar partner as with a stranger.
+11. **Median-centred baseline** (baseline.zero = median). On chained sessions with persistently warm against persistently cool partners, intake converges to the same distribution within a month.
+12. **Articulation block off.** The phase-matched test fails: regions align with turn phase.
+13. **Growth off; seed bank off.** BWT on returning partners falls or turns negative.
+14. **P3's ablations, kept.** Catalytic port removed; V_o replaced by a linear read; membrane closed; fast offsets frozen; fuel removed.
+
+---

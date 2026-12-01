@@ -821,3 +821,227 @@ $$
 **(iv) What remains after satiation is knowledge, not pull.** What was learned during deficit stays in the weights and sets. Retained deficit in the ribbon shapes keys as history. Under f0 nothing anticipatory reaches the outputs; under f1 a bounded anticipatory term does.
 
 **(v) Nothing learned targets his expressions** (Principle 6). Fast memories: the observed future (prediction). Gates and constants: the meta-objective. Readouts: likelihood of the recorded person's own behaviour. Need forms: innate. Synergies: refit on his signal during her relief, inside an angle ball. K_j: identification. Δι̂: a prediction fitted on randomised events, used only within route 5's bound. Replay priority: size and |ΔD̃|. **No Claude-written text is ever a training target.**
+
+---
+
+## 10. Learning by living, built into the core (item 5)
+
+### 10.1 Online, during conversation
+
+| What | Signal | Rate |
+|---|---|---|
+| h, hᵖ, F̂ | inputs; exact retention | tick; tier clocks |
+| level 1: Kalman write, S¹, RLS (elastic; flux up at yield) | protention error 0.1–10 s, masked live; contagion | every 2 ticks |
+| level 2: Kalman write, S², RLS with 4 elements, creep, transfer surface | protention error 16 s – 17 min; U¹ | each event boundary, turn transition, 2-s heartbeat |
+| S³_j accumulation (no weight write) | slow errors above the observation floor; seed events; U² | each 60 s and on events |
+| ghost momenta | his surprise in her coordinates | tick, chunk |
+| u, γ, H | new tokens only; FADE trace, clipped | each update |
+| need fields, facets, relays, ω_j, effort, load sharing | intake, leak | tick |
+| K^echo_j, K^ans_j, liveness L_t | the instrument | tick |
+| caches, 𝒳 writes | size × (1 + D_t) | on write |
+| M³_j, M⁴ | read only | — |
+
+### 10.2 Session end (he leaves)
+
+1. Level 2's MLP part is distilled into a new rank-4 session expert in j's level-3 bank ("LMs need sleep", SYNTHESIS 15); level 2 resets to its anchor.
+2. The conversation's set and ζ_end of its strain go to S³_j with the conservation factor, and are copied into Π^pre_j (§5.4). Each such transfer is stored with **provenance**: its low-rank factors and the ids of the chunks whose yields made it (needed for retelling, quarantine and deletion).
+
+### 10.3 Night: ripen, retell, anneal, replay, set, transfer, keep plastic
+
+Runs on the Mac, idle and charging, on features only (Principle 7). Deterministic given the logs and a stored random seed, so any night can be re-run exactly (needed for switch k).
+
+1. **Ripen.** For every 𝒳 entry whose bands have newly elapsed, fill H_j and φ_j from the p-log. Compute censored-hindsight targets T^cens for the day's logged snapshots at slow scales (§5.3).
+2. **Retell** (C7's retelling, for sets). For each transfer still in quarantine (its own night 1 or 2), replay its source chunks through a scratch level 2 against hindsight targets (the same chunks, now scored by what followed). If the hindsight drive along the transfer's direction has cosine < 0.3 with it, or less than half its size, the transfer is shrunk by that ratio in S³_j (and, if on night 2, in what it already delivered to Π³_j). A moment's meaning is decided again by what came after it.
+3. **Quarantine.** A transfer commits to plastic drive only after two nights of retelling, and only if the source chunks' mean stochasticity s_t stayed below its floor (R13). Until then its share of S³_j drives elastic strain only (the RLS step is run with that share's yield suppressed).
+4. **Heat.** Level-3 and level-4 guards are scaled by (1 − a_ann), a_ann ≈ 0.3.
+5. **Replay mixture** (≈ 20 k chunks): 50 % by size (δw, Kalman write magnitude, D_t, τΣ|ΔD̃|); 30 % uniform in log-age bins over the whole life; 20 % uniform from today; plus 20 k internal-replay keys from the day's key distribution.
+6. **Relationship steps.** For each person j seen today, K_n = 8 RLS steps on level 3, with force = the censored-hindsight replay gradient at slow scales (Kalman-gain form) plus the accumulated S³_j (which decays by β³ per step). Gradients from old-life replay act as **restoring traction**. Creep runs at the level's rate on held strain.
+7. **A-GEM projection** of the night's level-3 and level-4 drives against one averaged constraint from all past weeks' stored chunks (full GEM optional, CB2's 60–100 min).
+8. **Quench.** Guards restored plus tonight's hardening; one night of recovery applied; strain aging applied if switched on; Armstrong–Frederick recovery of Π³ with b₃ (switch, {0, 1/3 mo, 1/yr}).
+9. **Transfer to the self (switch c).** Level 3's flux U³_j (what the relationship could not hold, above Y³_T(age_j)) enters S⁴ with the conservation factor. Level 4 takes 2 RLS steps per night with the **water-filling budget R_self** on released energy (P5). S⁴ persists across nights (β⁴ ≈ 0.9 per night), so a relationship's change reaches the self over about ten nights, each night within budget.
+10. **Capacity, sparsely.** The self's slot memory is written only on the top-t = 2,000 slots by TF-IDF against 1,000 Seamless background batches (SYNTHESIS 16). Per-person adapters and session experts stay per person (R14); the shared Φ³ is trained only on cross-person replay, Fisher-anchored.
+11. **Keepers** on levels 3–4: orthogonal gradients across replay batches, an isometry penalty outside Adam's moments, selective resampling at 10⁻³ per night excluding high-importance weights.
+12. **Own expressive habits, at night only,** mixed 1:1 with Seamless human segments, with an entropy floor (C7 option b/c, via B3).
+13. **Snapshot** of everything written tonight (≈ 15 MB): "undo last night" (switch c), and the base for re-derivation (switch k). Nightly snapshots are kept for 90 days, weekly ones after.
+14. **Reset and carry.** M¹, M² reset; momenta carried by β_night; level-2 strain carried by ζ_night; Π^pre cleared; need fields and facets keep running (absence leaks); seeds keep their clocks.
+15. **Per person:** T_j range and drift report; synergies refit within the angle ball; ω_j; K_j priors; liveness prior L₀ from the day's evidence.
+
+### 10.4 How the learning rule is learned (meta-training on GPUs)
+
+A **life** is one Seamless person's interactions in sequence, with the model playing that person; session order is sampled at random and metrics are averaged over orders. Long lives come from V00 repeat actor pairs and multi-session V02 participants; **pseudo-lives** chain a participant's sessions with gap jumps and time-dilated gaps (10–1,000×); random clock start times.
+
+$$
+J(\theta)=\mathbb E_{\rm life,\ switches}\Big[\mathcal L^{\rm preq}+\lambda_R\,\mathcal L^{\rm BWT}+\lambda_P\,\mathcal L^{\rm partner}+\lambda_N\,\mathcal L^{\rm need}+\lambda_T\,\mathcal L^{\rm beyond\text{-}type}+\lambda_Y\textstyle\sum_\ell\mathrm{KL}(\bar y^\ell\|y^\ell_\star)+\lambda_C\,\mathcal L^{\rm cens}\Big]
+$$
+
+- **L^preq:** prequential protention NLL at fast and conversation scales (forward transfer and within-life plasticity).
+- **L^BWT:** GEM's backward transfer on 30 % probes of earlier interactions in the life.
+- **L^partner:** the other pass's likelihood of his next reader-space move.
+- **L^need:** each channel's error weighted by its deficit (critic-2 O4 via B3), so the need routes cannot switch themselves off.
+- **L^beyond-type:** on repeat-pair lives, the gain on session n + 1 over a nearest-population-type baseline (C7 O5 via B3).
+- **Yield-rate prior:** targets 10 % of chunks at the 1 → 2 boundary, 1 % of sessions crossing 2 → 3, 0.1 % of nights crossing 3 → 4. **Weight floor 0.1 of its initial value, never annealed to zero** (R9, R22).
+- **L^cens:** the censored-hindsight NLL at the relationship scales that fit within chained sessions and pseudo-lives (R11).
+
+Changes from B3:
+- **The live mask is on** (R8).
+- **Switches are randomised per life** (s_ans ∈ {0, 0.5, 1}; liveness b0/b1/b2 on the pseudo-instrument; sp0/sp1; κ_ls; e0/e1), so the learned rule works under every setting the operator might choose and no switch needs retraining.
+- **A temperament code** e_temp ∈ ℝ¹⁶ per life (learned, an input to the gate nets), so the deployed temperament is a choice (switch h), not an average.
+- **Truncation:** full backprop through inner updates within an interaction (chunked parallel forms); stop-gradient on levels 1–2 after two interactions; **one surrogate night** per life (200 chunks, A-GEM averaged constraint, straight-through on the top-t slot mask, 2 relationship RLS steps) (R10).
+- **Night gates** (a_ann, ζ_end, ζ_night, β_night, R_self, quarantine thresholds, K_n) by **evolution strategies** on multi-session lives with full, non-differentiated nights: 24 antithetic pairs × 6 generations, fitness = L^preq + λ_R L^BWT on the next sessions.
+- **Slow-tier constants** (level-3 and level-4 radii scales, creep ε̇₃, ε̇₄, T_rec at 3–4, b₃, b_age) are **fixed by hand and swept on V00 repeat pairs only**; never meta-learned on pseudo-lives (R11).
+- **Phase B uses the block return;** the spectral return is promoted in phase B′ under the finite-gradient criterion (R9).
+
+### 10.5 Juvenile start and the developmental clock (switch J; CC5 X4)
+
+- **J0, adult start:** as above. She starts with the population's knowledge in every level's W⁰ and in the self's P⁴₀.
+- **J1, juvenile start:**
+  - P³ and P⁴ start at zero, the slot memory at its background values, 𝒳 empty except for babble episodes (her own rendered face read back, with innate channels);
+  - guard radii start small, Y_m · y_juv with y_juv ≈ 0.3, so she is easily changed, and the virgin guards Γ⁰ rise with lived time toward the adult radii (Γ⁰(t) = Γ⁰_adult(1 − (1 − y_juv²) e^{−t_lived/τ_dev})): **plasticity closes as she lives**, a critical period read from the material;
+  - the readouts' output is mixed with the innate reflex layer by a maturity weight m_t that follows the developmental clock below;
+  - precision on intake and deficit channels starts at its adult value; precision on body and word channels starts low and rises with m_t. Prediction of intake and deficit (pleasure and displeasure, in Atzil and Gendron's terms) is therefore what she first learns well; detailed body and word structure later. That is a consequence of the precision schedule, stated as a hypothesis.
+- **Developmental clock** A_t ∈ [0, 1]: the share of her protention's explained variance carried by her own lived structure (committed sets Π², Π³, Π⁴; recall of her own episodes at shift σ = 0) against W⁰ and analogy (σ > 0), measured weekly on fixed probes. Its trajectory is a prediction, not a setting.
+- **Open:** readouts trained on adult Seamless people may not support an infant-like start at all; J1's readout mixing is the weakest part of the switch (§16.2).
+
+---
+
+## 11. Outputs (item 6)
+
+All readouts read
+
+$$
+r(\Sigma_t)=\big[\mathbf h_t;\ \boldsymbol\mu^G_t(s_{1..11});\ \text{pooled }\boldsymbol\mu^G_t(s_{12..31});\ \sigma^{\rm p}_t;\ \lambda_t;\ \varphi_Z;\ \varphi_\Pi;\ \text{turn phase};\ \tilde{\mathbf D}\ \text{(FiLM only)}\big],
+$$
+
+with the deficit channels of μ^G removed under switch f0.
+
+### 11.1 Face
+
+**She does what she anticipates of herself** (F3, B3): the next-second plan is the Post–Widder inverse of her own-body near protention, ŷ_{t+τ_r} = Σ_{i≤11} Λ_{ri} μ^G_t(s_i)[own body], plus a 3 M conditional flow-matching head (4-step distilled) trained on the articulation-residual reader-space faces of Seamless people; its noise is part of the logged instrument. Reader-space targets → avatar inverse → controls; innate lip-sync; reflexes (startle, orienting, the relief display ∝ −dD̃_bond/dt); projection onto the control box with rate and jerk limits. Mirroring may emerge from the human likelihood; it is neither encouraged nor blocked.
+
+### 11.2 Voice
+
+A per-phrase head (1 M) sets six prosody targets (F0 level and range, energy level and range, rate, pause scale) from r(Σ) and the phrase embedding, trained on Seamless audio, written into Kokoro af_bella's F0, energy and duration curves (or through WORLD) within the voice limits and checked after rendering. Breath pauses are innate. Run on his words, the same pathway is Say(·) (§9.2).
+
+### 11.3 Timing
+
+A competing-risk discrete hazard at 10 Hz over speak onset, yield, vocal and nod backchannel, laugh, face move and gaze shift; inputs VAP p_now and p_future, r(Σ), and his anticipated voicing as felt in her body (the inverse Laplace of the him-block protention); trained by likelihood on Seamless events. The pull b_o (route 5) is added to timing and gaze logits only. Each decision logs its uniform draw (the instrument and the randomisation for R15). Onset and backchannel times carry ±150 ms instrument jitter within the human timing distribution.
+
+### 11.4 Innate reflexes and physical limits
+
+As §5.8. No hand-written behaviour rules beyond them.
+
+### 11.5 Coupling to Claude (K9)
+
+**Claude's prompt holds exactly:** the transcript (with Claude's own earlier `<expect>` lines verbatim, if the tag is approved); the clock (date, time of day, time since the last conversation: facts about the world); **at most three verbatim lived snippets** from 𝒳, chosen as the **provenance of the present expectation** (the entries with the largest α φ weight in the recall at the slow bands now dominating protention) and, failing that, by B3's need-biased, mood-congruent, size-ranked retrieval. Each is shown as quoted past dialogue with its date and the text that followed. No scores, credences, names of anything or numbers about the state.
+
+**Selection.** Claude writes K = 4 drafts; each draft's sentence embedding is scored by its Gaussian log-likelihood under her own-words protention at the fast scales; a softmax at temperature T_sel picks one (at most log 4 nats per turn). T_sel is a temperament parameter (switch h; CC5's alexithymia point: a high T_sel gives a body that is moved and words that are not). No term values his predicted reaction. Draft length varies by `max_tokens` in the request, never by prompt text (C11).
+
+**Downward channels:** `<say>`; optionally `<expect when spread confidence>` and `<resolve>` (operator-approval item: new fixed text, K9/Q36). Claude has no channel to the face, the prosody or the needs.
+
+---
+
+## 12. Training spec (item 7)
+
+### 12.1 Data and one-off extraction
+
+- **Seamless Interaction, all of it** (4,065 h; 64,739 interactions; 4,284 people), processed on a cloud VM in the dataset's region; raw video never leaves it.
+- **The reader on all video** (CB2 D3): MediaPipe blendshapes, head pose and gaze at 15 fps for every participant (≈ 440 M frames; ≈ 2,500 CPU-h with decoding); prosody, VAP features, transcripts → MiniLM PCA, VAD, laugh events (≈ 30 L40S-h); forced phoneme alignment for the articulation regressor.
+- **Avatar babbling:** ≈ 200 k control vectors rendered headless and read back (≈ 1 L40S-h).
+- **Lives:** one per person (≈ 4,300); long lives from the 195 V00 repeat pairs and multi-session V02 participants; pseudo-lives with gap jumps and time-dilated gaps; random clock starts; a person-disjoint test split.
+- **Simulated needs** run on every Seamless speaker with the §9 forms, his signals from the recorded partner, the ARX pseudo-instrument for K and liveness, randomised initial deficits and randomised switches (§10.4).
+- **Hindsight seeds** for phase E (B3 §7.3): verbatim later segments at true delays, jittered, with decoys that never occur. Seeds are inputs; the only loss is the likelihood of what happened.
+- **Extraction cost:** ≈ $300–600 one-off (VM, ≈ 26 TB storage for a few days, CPU, L40S). The 700-h subset is a 6× cheaper pilot.
+
+### 12.2 Architecture sizes (slow parameters θ)
+
+| Block | Parameters |
+|---|---|
+| input encoders and fusion | 6 M |
+| level 0: 4 Voltic-D layers + 2 SWA, d 512 | 14 M |
+| shared scale-relative keys W_K, W_x, W_Ξ, W_c, σ^G head, compressors | 2.2 M |
+| gate nets (η, β, v, s, δ₀, δ₁, γ, g^c, λ^c, g^rec), G, U, need keys, temperament code input | 4.2 M |
+| W⁰ of every level (MLP parts and P) | 9 M |
+| self-level slot memory (product keys + 65,536 × 198 initial values) | 13 M |
+| RLS constants: Y_m, Y_T, c_m, η_h, T_rec, ε̇, Λ init; Λ_V | < 0.1 M |
+| recall: band compressor, b_shift, recall gate | 0.6 M |
+| seed path | 0.5 M |
+| readouts: face flow 3 M, voice 1 M, timing 1 M, Post–Widder Λ, cache projections 1 M, Δι̂ head 0.3 M | 6.3 M |
+| articulation regressor; body forward and inverse | 3 M |
+| **total θ** | **≈ 59 M** (MiniLM 22 M shared with the live stack) |
+
+### 12.3 Phases, losses, hours
+
+Per-tick FLOP (estimates): forward of both passes ≈ 0.17 GFLOP; with inner updates ≈ 1.1 GFLOP; with meta-gradients ≈ 2.8 GFLOP (block return) and ≈ 3.2 GFLOP (spectral return). One epoch is ≈ 2.93 × 10⁸ agent-ticks. A100 bf16 peak 312 TFLOP/s; the meta-trained phases are small, sequential, partly fp32 work, so I plan at **2–5 % MFU** for them (CB2: 1–4 %) and 10–20 % for phase A.
+
+| Phase | Trains | Loss | Data | A100-h |
+|---|---|---|---|---|
+| D, body | articulation regressor; avatar forward and inverse | MSE | alignment; babbling | ≈ 1 |
+| A, trunk and readouts | encoders, level 0, keys, σ^G, readouts, recall compressor; inner rule with hand-set gates and large radii (mostly elastic) | prequential NLL at fast and medium scales; readout likelihoods; both roles | all of Seamless, 3 epochs | 8–20 |
+| B, meta-train the rule (block return) | gates, W⁰, G, U, radii, c_m, η_h ≥ 0, T_rec, ε̇₂, FADE init, recall gate, b_shift, Δι̂ head | J(θ) without nights; live mask on; switches randomised | all lives, 2 epochs | 30–75 |
+| B′, spectral return (if gradients stay finite) | as B, spectral | as B | 0.5 epoch | 10–25 |
+| C, nights and long lives | surrogate night (gradient) + night gates (ES) + slot memory | J(θ) with one surrogate night per life; L^cens | multi-session, pseudo- and time-dilated lives (≈ 30 % of ticks), 4 epochs | 20–45 (gradient) + 6–10 (ES, forward only) |
+| E, seeds | U_e, seed-key features | protention NLL with hindsight seeds | chained sessions, pseudo-lives | 3–5 |
+| eval | — | §14 | test lives | 5–8 |
+| **per full run** | | | | **≈ 85–190 A100-h** |
+
+### 12.4 GPU and cost
+
+- **GPU:** one 8×A100 80 GB node at about $1.79 per GPU-hour (RunPod-class pricing, notes/gpu-cost-and-mac-inference-2026.md); ≈ 11–24 h wall clock. An H100 node is ≈ 1.7× faster at ≈ 1.5× the price.
+- **Per full run: ≈ $150–340;** with a 2× throughput caution, up to ≈ $700. This sits inside CB2's $200–800.
+- **Memory:** backprop through ≈ 1,100 level-1 inner updates per interaction needs activation checkpointing; ≈ 2–3 GB of fast-weight history per life, ≈ 16 lives per 80 GB GPU (CB2).
+- **Kernels to write** (CB2's "nothing exotic"): a fused chunked Kalman write over new tokens; a batched power-iteration and rank-r low-rank-guard algebra kernel for all elements of a level; the block return; the transfer-surface test. Without them, expect the 2× caution.
+- **Sweep:** 24 phase-B configurations on a 20 % subset (≈ 6–15 A100-h each, ≈ $260–640): element count M ∈ {1, 2, 4}; radii ratio ∈ {2, 3, 5}; transfer surface Y_T/Y_M ∈ {1.5, 3}; creep n ∈ {4, 6, 8}; ε̇₂; dead zone δ₀; β_max ∈ {0.9, 0.99}; κ_ls ∈ {0, 0.25, 0.5}; g_max ∈ {0, 0.1, 0.2}; ω_p ∈ {0, 0.5, 1}. Slow-tier constants swept separately on V00 pairs (≈ 20 A100-h).
+- **Three seeds** of the chosen run: ≈ $450–1,000.
+- **Programme total including extraction: ≈ $1.3–2.6 k.**
+- **Tuning protocol:** Mai et al. 2022 (D^CV on held-out training persons; D^EV single pass with frozen hyperparameters).
+
+---
+
+## 13. Inference spec (item 8; M1 Pro 16 GB, ≈ 3 GB for the state model)
+
+**Memory.**
+
+| Item | Size |
+|---|---|
+| θ in fp16 | ≈ 120 MB |
+| levels 1–2: fast weights, momenta, elements, guards, FADE traces, ghost momenta (fp32) | ≈ 30 MB |
+| present person's level 3 (bank, adapter, experts, S³, Π^pre) + level 4 linear path, guards, S⁴ | ≈ 16 MB |
+| level-4 slot values (fp16) | ≈ 26 MB |
+| retention ribbon, seeds, needs, facets, per-person stats | < 1 MB |
+| 𝒳 hot keys and ripening ribbons in RAM (200 k × (128 + 576) fp16) ; bodies and texts memory-mapped | ≈ 280 MB + mapped |
+| p-log (1 Hz, 7 days) on SSD | ≈ 55 MB per day |
+| nightly snapshots (disk) | ≈ 15 MB per night; ≈ 2 GB over a year with thinning |
+| activations and KV caches, two passes | ≈ 10 MB |
+
+**Day resident ≈ 0.7–1.0 GB; night peak ≈ 1.5–2.5 GB.** The live stack was measured at 8.9 GB without the state, so the whole stays under 12 GB.
+
+**Compute per 100-ms tick (estimates).**
+
+| Item | MFLOP per tick |
+|---|---|
+| level 0, self pass | 60 |
+| level 0, other pass (need-free) | 40 |
+| keys and memory reads, both passes | 20 |
+| level-1 update every 2 ticks (new tokens only; power iteration on one element) | 70 |
+| level-2 update, amortised (≈ 3 s chunks; 4 elements; yield test; subspace iteration only on yields; transfer test) | 10 |
+| recall (once per second, over a 2,048-entry candidate pool from an ANN index; 4 shifts), amortised | 8 |
+| Kalman, FADE, ghost outer products, caches, needs, facets, liveness, kernels | 12 |
+| timing pull (6 counterfactual Δι̂ reads) | 3 |
+| **total** | **≈ 0.22 GFLOP per tick ≈ 2.2 GFLOP/s** |
+
+The 30-Hz face flow head adds ≈ 1–2 ms per frame.
+
+**Latency.** **8–25 ms per tick under MLX** (CB2's estimate, which I adopt), dominated by launches over ≈ 200 small kernels; the Kalman pass can move to the CPU (128-d vectors, microseconds) to cut launches. The level-2 step and S³ accumulation run asynchronously between ticks. Inside the 100-ms budget either way.
+
+**Night.** 20 k replayed chunks plus 20 k internal-replay keys with censored-hindsight targets, × 2 passes on levels 3–4: ≈ 60–150 TFLOP (≈ 5–15 min on the GPU); retelling of ≤ 2 days of transfers (≈ 2–5 min); 8 relationship RLS steps per person seen and 2 self steps (seconds); A-GEM (seconds); ripening from the p-log (≈ 1 min); slot write, keepers, snapshot (≈ 2 min). **≈ 25–45 min in all** (full GEM optional: +40–60 min).
+
+**What must be measured on the Mac before relying on it:**
+1. ms per tick, p50 and p95, with the whole stack live (Kyutai, Kokoro, VAP, avatar), MLX against PyTorch MPS;
+2. jitter of the asynchronous level-2 step;
+3. resident memory against the 12 GB ceiling, with 𝒳 at 200 k entries;
+4. the avatar's row space in reader coordinates (the live mask's rank);
+5. fp32 stability of power and subspace iterations on near-degenerate spectra, and of the low-rank guard updates over 10⁶ steps;
+6. night duration after a 3-hour day;
+7. the instrument's first-stage strength with ±150 ms timing jitter and the draft draw, and the liveness SPRT's time to detect a replay at that strength;
+8. the echo canceller's residual through laptop speakers;
+9. **before training:** whether meta-gradients through the block return and then the spectral return stay finite (R9).

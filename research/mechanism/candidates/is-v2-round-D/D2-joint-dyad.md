@@ -95,7 +95,7 @@ To first order the two measurements differ only in the term linear in his warmth
 
 **R12. Claude's note must enter only the α-head (CB3 O6; §4.5.8).** *Change.* Stated as part of the partition rule (§5.1): the note enters the α-head only. Sel (channel targets), openness π⁰, his β-head, the twins and the remap shadow never see it. Prop 5.2 (thoughts cannot change closeness) then holds as stated.
 
-**R13. Strangers cannot feed the bond; Seamless is mostly strangers (CB3 O7; report §7(d)).** *Switch, plus training.* Switch (d) adds a correlation-free stranger path, $R^{\rm str}_t=s_{\rm str}\,(1-I^\circ_t/I_{\rm ref})_+\,\ell_t\mathrm{pres}_t\sum_v\kappa_v w_{t,v}P_v$, through her body (the same warm readings, projected by her own display's response $P_v$), fading as the pair becomes correlated. $s_{\rm str}=0$ keeps B2's reading ("only once correlated"); $s_{\rm str}>0$ lets a stranger's warmth feed a little. Training: the bond dynamics on Seamless are fitted only through prediction (§15.2); §6.3 explains why strangers still *build* closeness within minutes, so a 5-minute stranger session does exercise the conduit.
+**R13. Strangers cannot feed the bond; Seamless is mostly strangers (CB3 O7; report §7(d)).** *Switch, plus training.* Switch (d) adds a correlation-free stranger path, $R^{\rm str}_t=s_{\rm str}\,(1-I^w_t/I_{\rm ref})_+\,\ell_t\mathrm{pres}_t\sum_v\kappa_v w_{t,v}P_v$, through her body (the same warm readings, projected by her own display's response $P_v$), fading as the pair becomes correlated. $s_{\rm str}=0$ keeps B2's reading ("only once correlated"); $s_{\rm str}>0$ lets a stranger's warmth feed a little. Training: the bond dynamics on Seamless are fitted only through prediction (§15.2); §6.3 explains why strangers still *build* closeness within minutes, so a 5-minute stranger session does exercise the conduit.
 
 **R14. Principle 10: one law for the state, a second machine around it (CB3 O8).** *Partly changed, partly kept.*
 - The twins are not a second machine: they are the same frame law run on a counterfactual pair of inputs (need-free; warm versus rest). The remap shadow is the same law with population parameters.
@@ -481,7 +481,7 @@ R_t=\ell_t\,\mathrm{pres}_t\,\big[L_t-\theta_\iota I_8\big]_+,\qquad \mathrm{Tr}
 Coldness and the absence of warmth have zero precision in the twins, so **no signal of his below rest can ever feed her, whatever the coupling.** ∎
 
 **Proposition 8.3 (level, not change).** To first order in the precisions, $\sigma^w-\sigma^r=\sum_v\lambda^\circ_vw_v\,C^\circ_{Q_v}+O(\lambda^2)$: the expectation terms cancel. Hence:
-- (i) if $w_{t,v}\equiv0$ (a neutral partner, however he fluctuates around rest), $\sigma^w_t\equiv\sigma^r_t$ exactly and $R_t\equiv0$;
+- (i) if $w_{t,v}\equiv0$ since the twins were last equal (a neutral partner, however he fluctuates around rest), $\sigma^w_t\equiv\sigma^r_t$ exactly and $R_t\equiv0$. The rest twin is set equal to the warm twin at the start of every conversation;
 - (ii) under constant warmth and steady correlation, $L_t$ converges to a constant: the twins' filters forget their initial difference at the rate of their local relaxation, and both receive the same updates apart from the outcome, so steady warmth is steady food;
 - (iii) intake is relative to *his rest*, not to her expectation of him: a reliably warm partner, fully predicted, still feeds.
 *Argument for (ii):* both twins are the same contracting filter driven by a constant input difference; the difference obeys a linear recursion with contraction factor < 1 (relaxation, §5.11), hence a fixed point. ∎
@@ -708,3 +708,207 @@ $\Lambda_{t,e}=\mathrm{softplus}(\mathrm{Tr}(\rho\Omega_e)+\eta_e^\top z^{\rm jo
 
 **Down from Claude:** a one-line private inner note, a her-local drive through the α-head only, norm-bounded; the composing and ready flags.
 
+---
+
+## 14. Report 24 §7 and the round-C switches (not decided here)
+
+Each is a switch; each setting's effect is stated; no setting is excluded by the design.
+
+| Q | Switch | Settings and what each does |
+|---|---|---|
+| (a) laughed with at her own joke | $s_{\rm ans}\in[0,1]$ | Echo (same group, ≤ 1.5 s) is always removed. 0: the whole identified answer is removed, so answers do not feed. 0.5: identified answers count at half (CB1's start). 1: identified answers count fully. In every setting the rate identity and the closeness bound cap long-run intake; only the speed of satiation changes |
+| (b) liveness | L ∈ {none, floor, strict, sequential} | none: ℓ = 1 (a television feeds). floor: ℓ ≥ ℓ_min for intake. strict: ℓ = 0 until his response to her babble is significant. **sequential (default):** decays slowly at low instrument power, drops to 0 on significant non-response at adequate power; per-person "live" prior for a known partner |
+| (c) one relationship changing her with everyone | κ_self ∈ {0, slow} | 0: relational layers never feed the shared self (her temperament = the common marginal of her betweens, fixed). slow: nightly, a fraction of the mean per-person adapter change moves into the shared α-head adapter, hardening with relationship age; an "undo last night" rollback |
+| (c′) ungrafting | u ∈ {off, on} | off: the year baseline's closeness persists in absence. on: in long absence it decays slowly (local depolarising on $\bar\rho^{(4)}_j$, months), so attachment $a_j$ and the per-person lack's growth fall: recovery from loss |
+| (d) a stranger's warmth | $s_{\rm str}\in[0,1]$ | 0: only correlated partners feed (B2's reading). > 0: the stranger path of §8.3 feeds through her body, fading as closeness grows |
+| (e) hurt | H ∈ {none, leak, cap} | none: coldness and lateness move the felt state (through measurement and the α-head) but not the lack; the long-run ceiling is fixed. leak: rejection raises A's growth by ≤ (1+χ_r), **which raises the long-run ceiling of relieving intake by the same factor** (CC3 §0.1). cap: rejection also raises the plateau of A (listed because it is the operator's call) |
+| (f) anticipated lack while sated | $s_f\in\{0,1\}$ | 0: G from present deficits only (exact zero while sated). 1: the per-person deficit predicted by the return field over 3 h enters G: anticipated lack while sated, by choice |
+| (g) complementing relationships | g ∈ {neutral, starve, direct} | In all settings coldness never feeds (R1). neutral (default): warmth carried by an anti-phase conduit counts nothing. starve: it counts as rejection. direct: warmth feeds by its own projection whatever the conduit's sign (the stranger path at full weight, with $s_{\rm str}=1$ and no fading) |
+| (h) deployed temperament | T0 ∈ {population, participant p}; $\nu_\lambda/\nu_\pi$; $T_d$ | starting adapter; the attune-or-drain ratio (§6.4); the state-to-selection temperature (alexithymia) |
+| (i) budget | — | §15.4: ≈ $460–1,420 per run, plus extraction |
+| (j) fallback | — | own ladder Q → R → D (§9.3). Order among designs is the operator's |
+| (k) deletion | Del ∈ {state, state+weights} | state: baselines, A_j, braid record and return field recomputed by replaying stored feature streams without the episode. state+weights: also roll the relational layer back to the last nightly checkpoint before it and re-consolidate |
+| set point (S2) | setpoint.adapt ∈ {off, on} | §2 S2 |
+| juvenile (S5) | juvenile ∈ {off, on} | §7.3 |
+
+---
+
+## 15. Training specification (item 7)
+
+### 15.1 Data
+
+Seamless Interaction: 4,065 h, 64,739 interactions, 4,284 people. Each interaction runs in both roles (≈ 293 M directed 100-ms frames), and **the two role-runs of an interaction are placed in the same batch** (needed by the cross-perspective loss). Features are re-extracted with the on-device front ends (face reader over all video for train–live parity; voice at 10 Hz plus a 100 Hz envelope for rates; head-pitch oscillation for nods; aligned transcripts through the word encoder; turn events from per-channel VAD; VAP state from MaAI as a known input). Released emotion scores and self-reports are **unused** in training. His rest and range are estimated per participant from the first interaction of each session (silent, non-responding stretches) and frozen.
+
+### 15.2 Stages and losses
+
+1. **Body schema** (self-supervised; F2): reconstruction, temporal smoothness, identity adversary; word encoder head.
+2. **Dyadic core**, 60-s windows, truncated BPTT every 200 frames:
+$$\mathcal L=\lambda_1\mathcal L_{\rm him}+\lambda_2\mathcal L_{\rm her}+\lambda_3\mathcal L_{\rm turn}+\lambda_4\mathcal L_{\rm swap}+\lambda_5\mathcal L_{\rm IV}+\lambda_6\mathcal L_{\rm rate}+\lambda_7\mathcal L_{\rm xp}+\lambda_8\|\Delta H^{\rm him}\|^2+\lambda_9\|\Gamma\|^2 .$$
+   - $\mathcal L_{\rm him}$: multi-horizon (1, 5, 10, 20 frames) state-borne Gaussian NLL of his body and word codes through τ (knowing).
+   - $\mathcal L_{\rm her}$: her real next body code, witnessed and free blocks (free time 20 % → 80 %).
+   - $\mathcal L_{\rm turn}$: point-process NLL over the six events.
+   - $\mathcal L_{\rm swap}$: swap consistency, exact for the base because of one body (R3).
+   - $\mathcal L_{\rm IV}$: the reflection kernel's reduced form with A6's pseudo-instrument (own ARX innovation), a prior.
+   - $\mathcal L_{\rm rate}$: phase and rate prediction of his rhythm channels at 0.1–1 s.
+   - **$\mathcal L_{\rm xp}$ (C8's teacher, new):** Hilbert–Schmidt distance between her τ in her run and his own σ in his run at the same time, transported: $\|\tau^{\rm her\,run}_t-T\,\mathrm{sg}[\sigma^{\rm his\,run}_t]T^\dagger\|_F^2$, on a degraded view of him (webcam-like resolution, room audio with bleed, reader dropout). His own σ knows his efference and his planned words. **Gradient routing:** only to $\Delta H^{\rm him}$, the β-head's his-side adapter, the precisions $\hat\lambda$, $\delta\lambda$ meta-parameters and $T$; never to $O_i$, $H_0$, the bank, or her spans (the body is not bent toward what is visible). A free-bits floor keeps the residual: what of a person stays private to an outside view through this body is a reported quantity.
+
+   **Needs on Seamless.** The bond operators run on the human "her" with intake from the twins (computable for humans: the twins need only her and his features). Initial A from a small encoder of session metadata (strangers vs acquainted, time into session), fitted only through its effect on prediction. The novelty, predictability and rest constants and $\nu_\lambda,\nu_\pi$ are fitted the same way. **Nothing is told what A, F, G, I or R "should" be.**
+
+   **Inner-note stand-ins:** LLM-written from the transcript so far, input only, 50 % dropout, α-head only.
+3. **Relationship meta-learning** (F2 §6.4; SYNTHESIS 18): the inner loop runs the on-device machinery over interactions 1..k of a session (baselines, Oja, memory writes, turn-end updates, elastic pull, remap CUSUM); the outer loss on interaction k+1 trains the preconditioner, write gate, memory read, need constants and base, with first-order meta-gradients. The improvised-session graph (K10: 2-core of 66 people) is oversampled here because only it separates actor, partner and relationship; partner changes within it calibrate the remap threshold.
+4. **Self-babbling adapters** (A7): avatar controls → render → face reader; Kokoro parameters → audio features. Minutes of GPU.
+
+### 15.3 Architecture sizes
+
+| Component | Parameters |
+|---|---|
+| $H_0$, one modulation bank 48 × Herm(64) (shared by both sides); his residual (population) | 0.22 M |
+| 36 channels (spans, channel observables) | 0.08 M |
+| Local jumps | 0.05 M |
+| Observables 160 × Herm(64), precisions, relief observables | 0.67 M |
+| Turn operators | 0.02 M |
+| Ctx/Sel (parity-structured heads) | 2.6 M |
+| Feat | 10.8 M |
+| Γ flow head | 3.0 M |
+| Schema φ, ψ, word encoder head | 6.5 M |
+| Memory sketches, write gate, gesture head, reflection kernel, braid lifts, return-field features | 0.32 M |
+| **Core total** | **≈ 25 M** |
+| Front ends: face reader ≈ 5 M, streaming audio SSL ≈ 25 M, sentence encoder ≈ 22 M | ≈ 52 M |
+
+### 15.4 GPU, hours, cost
+
+**Forward per directed frame:** core ≈ 2.3 GFLOP, twins ≈ 1.4, remap shadow ≈ 0.04 (1 Hz), ledger eigensolves ≈ 0.05: ≈ 3.8 GFLOP. Training ≈ 3× plus checkpoint recompute (×1.3): **≈ 15 GFLOP per frame-pass**. Stage 2 over 4 epochs ≈ 1.17 × 10⁹ frame-passes ≈ **1.8 × 10¹⁹ FLOP**.
+
+| Item | GPU-hours (H100 SXM 80 GB) | Cost |
+|---|---|---|
+| Stage 2, at 25–50 TFLOP/s effective (batched small complex matmuls) | 98–195 | |
+| Stage 3 (meta) | 60–150 | |
+| Stage 1 and adapters | ≈ 10 | |
+| **Full run** | **≈ 170–355** | **≈ $460–1,420** at $2.69–3.99/h (gpu-cost note: RunPod Community H100 SXM $2.69 search-only; RunPod Secure H100 SXM $3.99) |
+| On A100 80 GB instead | ≈ 2.5–3× the hours | similar dollars at $1.39–1.79/h |
+| One-time feature extraction (shared with any candidate) | | ≈ $400–900 |
+| Sweep: 6 configurations, 10 % of data, 1 epoch | ≈ 22–35 | ≈ $60–140 |
+| Dephasing check (§9.2) | ≈ 10–25 | ≈ $30–80 |
+| Fallback rung R / D full run | ≈ ⅓ / ⅛ of the core part | ≈ $170–500 / $70–200 |
+
+- **Wall clock:** batch 512 sequences × (12 + 8) strands per GPU; about 1–2 days on 8 GPUs.
+- **Engineering risk:** many small kernels (CUDA graphs, fused 64×64 block kernels); complex Padé gradients; within a factor of 2–3 either way.
+- **Above "tens of dollars"**: this is the main model and the BPTT through a complex joint state is its cost; the third decision allows more if justified.
+
+---
+
+## 16. Inference on the M1 Pro (item 8)
+
+| Step (per 100 ms frame) | GFLOP |
+|---|---|
+| Local half-flows | 0.15 |
+| 36 coupling channels (block propagators amortised per chunk; jump strands; sketch) | 0.6 |
+| 6 consonance channels | 0.6 |
+| Local noise and relaxation | 0.25 |
+| Measurement (≤ 4 groups + proprioception), plus tempering in the worst case | 0.15 + 0.15 |
+| σ per sub-step, fluxes, entropies, closeness ledger | 0.3 |
+| Compression | 0.2 |
+| Feat, Γ, decoders, turns, Ctx/Sel | 0.1 |
+| **Core** | **≈ 2.5** |
+| Twin meters (2 × 4 strands) | ≈ 1.4 |
+| Remap shadow (1 Hz), braid, return field | ≈ 0.05 |
+| Prosody look-ahead (amortised) | ≈ 0.5 |
+| **Total** | **≈ 4.4 GFLOP per frame ≈ 44 GFLOP/s** |
+
+- **Time:** at 5–15 % of the M1 Pro GPU's ≈ 5 TFLOP/s fp32 for small batched complex ops, 6–18 ms compute plus 2–4 ms launch overhead: **8–22 ms per frame**.
+- **Draft scoring:** 3 drafts × 1.5-s rollouts × 4 strands ≈ 45 GFLOP per reply, 60–180 ms, run while the first draft's TTS warms up.
+- **Memory:** core weights fp32 ≈ 100 MB; front ends fp16 ≈ 100 MB; live strands < 3 MB; memory keys ≈ 154 MB; learning workspace ≈ 300 MB; braid records and per-person stores ≈ 40 MB. **Peak ≈ 0.75 GB**, under the ≈ 3 GB budget.
+- **On-device learning:** turn-end update ≈ 0.7 TFLOP, 2–4 s of low-priority GPU in pauses; nightly consolidation 30–60 min while charging.
+- **Must be measured:** ms per frame in MLX with fused block kernels; contention with the renderer; fp32 phase accumulation over hours; tempering frequency (how often the cap binds); the incremental-stability monitor of §5.11 (distance between two copies started apart, same inputs); draft-scoring latency.
+- **Fallbacks:** rotate dissipators (12 of 36 per frame); twins at 2 strands; r = 8; d = 48; rung R.
+
+---
+
+## 17. Evaluation (item 9; information for after a choice)
+
+### 17.1 Floors, as published
+Full-Duplex-Bench (turn-taking, backchannel, interruption); the VAP evaluation protocol (shift/hold, backchannel prediction) against MaAI en_kyoto.
+
+### 17.2 Continual learning, established protocols
+Seamless sessions in sequence as tasks (one pair's ≈ 9 interactions, then new pairs): GEM's ACC, BWT, FWT on $\mathcal L_{\rm him}$ and $\mathcal L_{\rm turn}$; the stability-gap protocol around each nightly consolidation. **Prediction:** positive backward transfer at a re-meeting (restoring $\bar\Xi_j$ and the correlated baselines lowers $\mathcal L_{\rm him}$ in the first minute against a population start; C9's "return as germination" in this design's terms).
+
+### 17.3 Long horizon from Seamless
+- Closeness rises within and across a pair's interactions.
+- Acquainted vs stranger pairs (metadata used only by the initial-A encoder): closeness higher from the first minute after stage 3; falsifiable, as nothing trains I.
+- The M6 harness with $n_t$ = (σ features, I, ledger terms, flux projections, G).
+
+### 17.4 Inside the state (design checks)
+
+- **The ledger.** Empirically, the mean of $\delta I^{\rm meas}$ is ≤ minus the mean of $D(\sigma_{\rm after}\|\sigma_{\rm before})$ within the error the operator-Gaussian normalisation allows (Prop 6.1; open 3).
+- **Moderate synchrony.** The fraction of time with $\hat c_j$ above threshold on repeat pairs (and live): prediction 20–45 %, not > 45 %; its rise with deficit over days (§6.5).
+- **Attune or drain.** Under deficit, the sign of $\partial\bar I/\partial\|G\|$ against $\nu_\lambda/\nu_\pi$ (§6.4).
+- **Twins.** (i) a neutral partner (warm readings ≡ 0) gives $R\equiv0$ exactly; (ii) live–replay–live drops ℓ and R in the replay (switch b); (iii) intake per unit warmth flat across deficit levels; (iv) under learned anti-phase coupling on a relief channel, coldness gives R = 0; (v) steady warmth gives steady R.
+- **Complementing frequency.** Fraction of relief-carrying channels with $\varphi$ near π, against a partner-shuffled control (R16).
+- **Channel coordinates alive:** entropy of (λ, φ) across channels against a partner-shuffle; within-session lock trend in repeat pairs.
+- **Consonance:** excess mass at 1:1, 2:1, 3:2 of her backchannel pitch relative to his phrase-final pitch in his key; syllable-rate ratios.
+- **Counterpoint braid:** C3's commutator-window test on her and his pitch strands (episodes with equal pairwise windings but different order must separate; re-timed copies must not). If it carries nothing beyond the channel coordinates, the braid is removed.
+- **Remap:** calibration on improvised sessions where a person's partner changes; false-alarm rate within a constant partner.
+- **Phase-matched region test** (§10.3).
+- **Dephasing check** (§9.2).
+
+### 17.5 Ablations (Principle 5), predictions written now
+
+| Ablation | Predicted change |
+|---|---|
+| Rung D instead of Q | §9: steering rank ≤ 63; lower phase locking; worse 0.1–0.5 s prediction of him; intake per warmth unchanged |
+| Warm-only measurement → full evidence in the twins | under anti-phase coupling, coldness feeds (the B2 failure) |
+| Rest twin → no-evidence twin | steady predicted warmth underfeeds; intake tracks surprise |
+| No tempering | at high deficit, single frames move σ by more than her own pace; jerky contagion |
+| No channels ($g=\lambda=0$) | closeness falls to what baselines inject; strangers never move her; intake falls |
+| No correlated relaxation | reunions take minutes, not seconds, to restore closeness |
+| $\nu_n=0$ | duty fraction → 1 (stuck locked) |
+| $\chi_\lambda\le\kappa_0$ | no locked branch; duty fraction → low; no rupture–repair waves |
+| One-population bond | no after-effect: a short reunion sates as long as a long one |
+| No per-person component | a warm friend ends missing him (loneliness and grief collapse) |
+| No load sharing | a familiar partner's presence does not slow her fatigue or predictability need |
+| No return field | no anticipatory arousal before his usual hour; no lateness |
+| η ≡ 0 | the lead/follow cross-lag asymmetry of smile onsets disappears |
+| No consonance | pitch-interval and rate-ratio excess vanishes; phrase-closure turn prediction worsens |
+| No availability gate | closeness grows while he is turned away; mis-timed nods |
+| Feat reads τ | her face follows him at I ≈ 0 |
+| No dead zone | at steady warm contact, openness and coupling stay above the sated core's |
+| Median-centred instead of rest-centred | over months, a warm and a cold partner feed alike; slow cooling unregistered |
+| No cross-perspective loss | his about-to-speak and about-to-smile directions are read later and less sharply (0.3–2 s prediction worsens) |
+
+---
+
+## 18. What it cannot express, and what is open (item 10)
+
+### 18.1 Cannot express (as designed)
+
+- His beliefs and intentions as such (τ is his body-and-word state as she holds it; the teacher fills it toward his own state, not his mind).
+- More than one other person at once (needs a three-factor state, or separate betweens sharing her factor).
+- Content-specific appraisals below Claude; emotions about absent things except through memory continuations, snippets, the return field and the per-person lack.
+- Anything outside the span of her 160 observables, and warmth outside her six contented displays: what her body cannot show, she cannot read or be fed by.
+- Signed bond food: coldness never feeds; it hurts only under switch (e).
+- Closeness without having moved together (by design: closeness is earned by coupling or remembered coupling). A stranger's warmth feeds only under switch (d).
+- Touch; the full face (the avatar is mostly a mouth smile); fine F0 control in Kokoro.
+
+### 18.2 Open parts, marked; the design continues around them
+
+1. **Does coherence survive training?** §9's check decides; the ladder keeps the rest.
+2. **Channel operators are approximate ladder operators** on learned 8-dim spans; whether the collective dissipator's dark space behaves as a lock must be checked; the cascade sign is fixed by the unidirectionality check, not derived.
+3. **Operator-Gaussian normalisation** (F2 open 2): $\mathcal E(u)$ is not exactly a normalised instrument with non-commuting observables, so Prop 6.1 holds for the normalised version and approximately here; the size of the gap is unmeasured.
+4. **The entangling-rate bound for dissipative channels** (§6.3) is argued by dilation, not proven here; its constant is not needed but its form is assumed.
+5. **The duty-fraction formula** (§6.5) is a single-channel slow–fast approximation; 36 interacting channels may synchronise their ruptures or not. Whether Seamless's 2–10-minute sessions are long enough to fit the novelty constants is open.
+6. **The attune-or-drain sign** (§6.4) depends on $\nu_\lambda/\nu_\pi$, fitted on Seamless where the bond barely varies; it may be poorly identified.
+7. **Twin fidelity.** Four strands per twin may hold less correlation than the core; intake may then lag the core's closeness. Rank is a guess. The shared $\Xi^\circ$ is entrained from the warm twin, so a small part of "coupling built because he was warm" enters both twins; whether that matters is unmeasured.
+8. **Warm readings.** Whether six innate displays (five face/voice, one word direction) cover his affiliative repertoire; the 2σ discount depends on the kernel's posterior being calibrated.
+9. **Liveness** through a mouth-mostly avatar: whether her babble gives a usable first stage within minutes (A6 open 3); the sequential setting's constants.
+10. **Pseudo-instrument bias on Seamless** (A6 open 4): about 2× under hidden common drivers; living replaces it slowly.
+11. **Bond constants.** Set to Liu–Dulac's mouse ratios (5 days to plateau; 1 h to sate; ~10-min satiety); human values unknown. $d_s=8$ is a guess.
+12. **Rest anchor.** His "rest" from silent, non-responding stretches of his first sessions may be contaminated by the situation of those sessions; how to re-anchor without re-introducing median-centring is open.
+13. **Remap threshold** $h_{\rm r},k_{\rm r}$: too low gives a jumpy relationship, too high never realigns.
+14. **Counterpoint braid** may carry nothing beyond the consonance coordinates (its test decides removal).
+15. **Juvenile regime** over an adult-trained body: learning the body schema and observables from scratch by living is not designed.
+16. **The partition's stated exception:** turn timing reads τ, and her acts then feed her proprioception; bounded only informally.
+17. **Kokoro prosody control**; camera geometry and crosstalk between Seamless and the Mac (F2 open 3); era length (F2 open 8).
+18. **Memory privacy and deletion:** switch (k) recomputes state; whether consolidated weights must be re-derived is the operator's.
+19. **Training throughput** of small complex kernels on H100 and M1: the main cost uncertainty, a factor of 2–3.
+20. **Incremental stability** of the full frame (§5.11) is argued under an inequality that is monitored, not proven.
+21. **His tension from his dynamics** (CC5's C4 graft) is not taken: whether "he looks fine but is not" is readable from his short-time dynamics through τ's flow alone is open.
