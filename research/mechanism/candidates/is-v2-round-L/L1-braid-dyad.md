@@ -614,3 +614,245 @@ It contains no numbers and no words about the state. (Unchanged from E1 and H1.)
 
 max_tokens = 400; temperature = 1.0; top_p = 1.0; no extended thinking; no stop sequences beyond the API defaults; the same system text every call; K = 4 drafts per call. **Constants, never functions of the state.** Length variety comes only from the four drafts written under these settings; the core picks among them. When Claude is called and whether drafts are discarded are timing (pre-s7-fixes.md §3), counted in the influence bound above.
 
+---
+
+## §7 Training spec (item 7)
+
+### 7.1 Data
+
+**Seamless Interaction** (4,065 h; 64,739 interactions; 4,284 people). Per participant at 10 Hz (face and voice at 30 Hz): face from the **shared MediaPipe pass** over all video (52 blendshapes, landmarks, head pose, gaze; image mode, unsmoothed; webcam degradations as augmentation of every downstream reader), prosody (f0, energy, voicing, spectral tilt, rate), audio tokens for VAP targets, transcripts through a frozen sentence encoder (≈ 22M). Both slot orders; same-pair interactions chained with episode-band state carried; improvised repeat pairs (V00: 195 pairs, median 27 interactions, up to 12 sessions) for G2; live-mask augmentation (p = 0.5). **Parity check** (kept from H1): a fixed linear map from blendshapes to channel features, R² on 10 minutes of the operator's webcam ≥ 0.8× its Seamless R², else stronger degradations and rerun.
+
+**Pre-aged starts, closed form.** 30 % of training windows start from a slow state built as follows. A synthetic life is a cycle: the pair's chained interactions (median 9 per session), then the participant's other sessions, then matched participants, each followed by a leak-only gap, laid out at 1–3 h per simulated day. One stop-gradient forward pass over one cycle gives, per head, Φ_cycle (n × n, including the gaps' λ^gap and the write gate) and b_cycle; the start is S* = (I − Φ_cycle)⁻¹ b_cycle (relative error 2.7·10⁻¹⁶ against 3,000 iterated days [ran]). Bond totals, leaky windings and J use the same geometric-series form. Starts are cached per participant per epoch (one epoch stale; reads are age-corrected). The cycle's content is repetitive (one pair has ≈ 30 min): a stated limit (§10.1 item 4).
+
+### 7.2 Losses (one objective; no labels)
+
+  L = L_self + L_VAP + L_events + L_utt + β_him L_him + β_teach L_teach + β_inv L_inv + β_sig SIGReg + β_J L_J + β_bar L_barrier + β_μ L_μ-entropy
+
+| Term | Trains |
+|---|---|
+| L_self | her own next 1, 5, 20, 100, 600 steps (10 Hz) of face, prosody, head, gaze (Gaussian-mixture NLL on standardised targets) |
+| L_VAP | the published VAP objective |
+| L_events | her own backchannel, nod, laugh-burst onsets as hazards |
+| L_utt | her own next utterance embedding (vMF) |
+| L_him | latent prediction of his next as-if-me body |
+| L_teach | E_inv's reading of him toward his own b in his run (gradients into E_inv only) |
+| L_inv | E_inv/M_self cycle on her own stream |
+| L_J | next window's windings and J from **frozen G0 lifts and equal light masses**, stop-gradient (dropped if it buys < 0.002 nats/frame) |
+| SIGReg, L_barrier, L_μ-entropy | anti-collapse; strand barrier (soft repulsion in the latent below |w| = 0.05, so bisection rarely runs deep); mass entropy inside the dial ranges |
+
+Needs in pretraining: reservoirs by their innate forms from inputs, initial stores pre-aged; gates and pole masses run; N_m, the twins and pole positions trained only through L_self. **No term contains intake, warmth, attention or any function of his expressions as a target.**
+
+### 7.3 Sizes
+
+| Part | Parameters |
+|---|---|
+| Channel encoders | 4M |
+| E_inv | 6M |
+| M_self + output heads | 8M |
+| H-SCH lifts, masses, values, gates, reads (64 heads), J projections, κ_h | 3M |
+| Body core (set transformer 4 × d384 over 59 tokens; temporal 2 layers) | 11M |
+| Need heads N_m (5 cross-attention layers, d384) | 3M |
+| Need-indexed twins (5 × LoRA 4) | 0.2M |
+| Common-driver residualiser | < 0.1M |
+| **Trainable** | **≈ 35M** |
+| Frozen: sentence encoder; MediaPipe models | 22M; ≈ 5M |
+
+### 7.4 Compute and cost (estimates)
+
+- Frames per epoch: 4,065 h × 3,600 × 10 Hz × 2 orders ≈ 2.9·10⁸.
+- Per frame forward + backward ≈ 3 GFLOP (body core dominates; CH2 re-derived 0.82 GFLOP forward); H-SCH ≈ 0.07 GFLOP with backward and bisection; **closed-form pre-aging ≈ +2 %** (one cycle's forward over the slow heads, ≈ 3.5 MFLOP per frame × ≈ 36k frames per cycle, for 1.45·10⁵ cycles per epoch, plus n × n solves) → ≈ 1·10¹⁸ FLOP per epoch.
+- Scan memory ≈ 150 KB of step matrices per frame with twins: 60-s windows at batch 64 need ≈ 15–20 GB [CH2].
+- **GPU: H100 80 GB** (A100 80 GB at ≈ 1.6× the hours). 3–6 H100-h per epoch.
+- **Main run, 8 epochs: 24–48 H100-h, $70–190** at $2.89–3.99/h; ×3 risk for the custom scan kernel and pipeline: **≤ ≈ $575**.
+- **Before the run:** U1–U9 (CPU, minutes); G0, G0′, G0″ on released V00 features ($10–30, CPU), then on the shared features ($20–60); G1, eight arms at 15 % ≈ 1.2 run-equivalents, **$85–230** (×3: ≤ $690).
+- Sweep: 6 runs at 15 % (ε_w, δ, the dial's upper ends, s_max, d_v, τ_x) ≈ $65–170 (×3: ≤ $510).
+- Preprocessing: shared extraction $300–800; audio tokens $55–70; prosody and text a few dollars.
+- **Programme ≈ $600–1,550 nominal; ≤ ≈ $2.7k with every ×3 risk.** Above "tens of dollars" per run, as the third decision allows for the main model if justified; §7(i) stays the operator's.
+
+### 7.5 Schedule and monitors
+
+Stage 1 (2 epochs): encoders, E_inv, M_self, body core with μ = 0, lifts fixed at G0. Stage 2 (4 epochs): H-SCH on (soft modulus, ε_t 0.3 → 0.02; lifts on ε ≥ 0.1), needs, poles and twins on, pre-aged starts on. Stage 3 (2 epochs): straight-through with the exact form, lifts frozen.
+Monitors, each with its rule: NLL(soft) − NLL(hard) on held-out ≤ 0.005 nats/frame, else one more stage-3 epoch; per-pair lift gradient norms (99.9th percentile > 100× median → backward ε 0.15 for that band); Γ_h per head after every mass update (> 1.2× its value at the start of the stage → that head's dial upper ends lowered by 10 %); fraction of steps with bisection depth ≥ 4 (> 5 % → raise the strand-barrier weight); slow-read RMS ratio (G-sc).
+
+---
+
+## §8 Inference on the M1 Pro (item 8)
+
+**Memory.** Weights ≈ 62M parameters (35M trainable + 22M sentence encoder + ≈ 5M MediaPipe) ≈ 0.13 GB in fp16 (H-SCH fp32; bond totals fp64 on the CPU). State ≈ 0.6 MB (fibres 0.25 MB, invariants and ledgers 0.3 MB). Per-person store ≈ 0.1 MB. Episodic index with ghost contents ≈ 40 MB per month in RAM; trajectories and transcripts on disk ≈ 65 MB per day. **Total ≲ 0.6 GB** against the ≈ 3 GB budget.
+
+**Compute per 10-Hz tick.**
+- Body core ≈ 0.8 GFLOP; temporal block, need heads and outputs ≈ 0.25 GFLOP (MLX, GPU).
+- H-SCH: 26,832 rank-one factors per tick as CH2 counted (48 like heads × 15 pairs; 8 group × 91; 8 whole × 378; ×2 palindrome; ×2 twin; ×3 sub-steps on the fast quarter), plus bisection ≈ +1.07 sub-steps per fast-head step [ran] → **≈ 34k factors per tick**.
+- J ≈ 0.1 MFLOP; write gate O(N) per head.
+- MediaPipe at 30 fps on the CPU/ANE.
+
+**The kernel (R-CH2.O2).** (a) One fused native loop (C with NEON, complex64) on one performance core: CH2 measured 3.1 ms for 26,832 factors on a 2.1-GHz container core [CH2]; scaled, ≈ 4 ms for 34k. (b) Or a batched product tree per head (≈ 10 matmul levels for n = 28), ≈ 0.5 GFLOP per tick on the GPU. Factors dispatched one by one from a framework would take ≈ 170–220 ms and are not an option.
+**Estimated time: ≈ 6–15 ms per tick** (body core and need heads on the GPU in parallel with the transport on a CPU core).
+
+**To measure, before stage 2, with the whole 8.9-GB stack running:** the kernel's p95 (rule: > 10 ms → (a), else either); batch-1 latency of the body core and need heads; MediaPipe at 30 fps beside the stack; fp64 bond totals on the CPU; bisection depth on the operator's webcam stream.
+
+---
+
+## §9 Evaluation (item 9; information for after a choice, except the gates)
+
+### 9.1 Published, as published
+VAP evaluation (Shift/Hold, shift prediction, backchannel prediction, Short/Long; weighted F1, balanced accuracy) on held-out Seamless; Full-Duplex-Bench v1 and v1.5 with the whole stack; GLARE listener-response protocol; the Seamless paper's face metrics as a floor; GEM ACC/BWT/FWT over person-session tasks and De Lange's continual evaluation (min-ACC, WC-ACC, WF, WP) at every step.
+
+### 9.2 Long horizon from Seamless in sequence
+Chained same-pair interactions (episode band carried vs reset); improvised repeat pairs with relationship fibres carried across sessions and to other partners; simulated months (one participant's sessions with gaps): BWT, gain monitor Γ_h, slow-fibre drift under added jitter, bond statistics, rest-anchor drift, slow-read scale; an inertia test per region; **reconsolidation test:** in repeat pairs, does the stored ghost content of a recurring episode type move toward session k+1's outcome only when session k's crossings with the recalled ghosts came after the exchange (J sign), against matched sessions with the other order.
+
+### 9.3 Predictions about real dyads (written now)
+1. **Being in step shows in nearness, not in crossing rate:** real/surrogate nearness > 1 in the smile group; half-turn rates within 0.9–1.1 (§0.3's table says this is what in-step motion does).
+2. **Precedence follows the floor on the face and turns on the voice:** listeners' F3 smiles lag the speaker's; on V1/V3 the sign flips around turn exchanges.
+3. **J is non-trivial and predictive in commutator windows:** windows with zero net windings but large |J| predict her next-minute change beyond matched windows (G0″).
+4. **A pair has a precedence style** stable across chained sessions and changing with the partner.
+5. **Order routes content where pair masses are light:** in held-out data, the Full − Nil-2 gain concentrates in like-channel heads with learned s ≤ 0.4 and in windows with 2πs|windings| ≳ 0.5.
+6. **Memory moves by order** (the reconsolidation test above).
+
+### 9.4 Gates and decision rules (written now; all before the main run except G2, G3)
+
+**Unit gates U1–U9 (CPU, minutes; any failure is a bug to fix before G1).**
+- **U1 exact zero:** with c_m = 0, perturb Δ_m, the pole path, μ̄_m, N_m's weights and twin_m over 10⁴ random steps: outputs **bitwise** equal. Train the twins for one simulated day with needs charged on random frames; outputs at sated frames bitwise equal to the run without those needs. Efference copy: perturb the need term's display; the need-free state is bitwise unchanged given the same his-stream.
+- **U2 gain:** per head at its masses, (i) closed braiding: periodic words of generator loops (≥ 500 repetitions) and random words of 3,000 loops: μ-weighted gain ≤ 1.05 Γ_h, H-norm gain ≤ 1.001; (ii) open motion: 3 × 30,000-step random walks and one held-out session's real lifts: gain from start shows no trend (slope of log gain over the run within ±0.01 per 10⁴ steps) and gated write gain ≤ 8. **Rule:** a failing head gets its dial's upper ends lowered by 10 % and is rerun; a second failure is a bug.
+- **U3 flatness:** contractible-loop defect ≤ 10⁻⁶ at the real sub-step rates on one held-out session's motion; bisection depth histogram reported.
+- **U4 invariance:** joint monotone time warps of ±20 % change windowed J and G of slow heads by ≤ 10⁻⁴ relative between clock passages (leak excluded).
+- **U5 precedence:** planted lagged copies (0.3–1.2 s) on real held-out streams with real noise: sign correct ≥ 0.9.
+- **U6:** the snippet count is 3 in every call of a 1,000-turn simulated conversation.
+- **U7:** a static check that no generation parameter is computed from any state variable.
+- **U8 echo from day one:** in the first simulated session (K_j empty), his same-channel responses within 1.5 s of her act onsets contribute exactly 0 intake.
+- **U9 bond:** on one simulated input stream, long-run kept intake identical (to fp64) with switch (e) at none and at debt; at s_ans = 0 the calm attentive partner of §4.5 satiates on ≥ 90 % of days.
+
+**G0: is there any dyadic structure at the lift? (no training; CPU; V00 first, then the shared features)**
+- Lifts fixed at the top-2 canonical directions per channel against its own 1-s future; standardisation per person; δ = 0.1; exact form.
+- Three statistics per channel, each as a real/surrogate ratio (60–120-s shifted surrogates), person-cluster bootstrap, separately on naturalistic and improvised sessions: (S1) half-turn rate of the unwrapped angle (the transport's own count); (S2) variance of net winding per minute; (S3) nearness (the central kernel's mean).
+- Calibration (synthetic, §R-CH3.O3): independent processes give 1.02 / 0.96 / 1.01 with s.e. 0.01–0.05 at 6 × 30 min; in-step processes move S3 (1.15–4.81); fast following moves S2 (0.74).
+- **Rule:** NO-GO for the braid core only if, on the naturalistic set, all three statistics on all 12 channels are within ±0.05 of 1 with CIs including 1 (no dyadic structure at the lift at all) → the abelian rung (precedence and together ledgers, central term in like heads, diagonal SSM), braid kept as an evaluation probe. Otherwise GO to G0′ and G0″. If S3 passes but S1 and S2 do not anywhere, the central term and nearness are confirmed and order is decided by G0′ and G0″ alone.
+
+**G0′: does the order-dependent part carry anything, untrained? (CPU; $10–30)**
+- Per 10-s window, from the frozen G0 lifts and the dial's lower-end masses: (a) abelian features (windings, half-turn counts, precedence cross block, together); (b) the top 256 J (Re and Im, signed-log) plus per-head J norms; (c) holonomy features: ‖G_W − I‖, χ_W at four roots of unity, the images of 8 fixed random fibre vectors under G_W.
+- Target: her standardised face/prosody change 10–60 s ahead. Person-cluster ridge probe; λ chosen by inner cross-validation on training people only; held-out people.
+- Power at the real feature count [ran, c7_g0p.py]: [G0PTAB].
+- **Rule:** if ΔR²((c) | a, b) ≥ 0.002 with CI > 0 → G1 with all arms. If only ΔR²((b) | a) ≥ 0.002 with CI > 0 → G1 runs, prior rung nilpotent-2. If neither, and the planted-effect power at this window count is ≥ 80 % → skip G1's Full arm, build the abelian rung, report. If power < 80 % → G0′ is **underpowered**, not NO-GO: G1 decides.
+
+**G0″: the order-swap check (new; the decisive data check for layer 2; CPU; $5–15)**
+- **Windows:** commutator windows: 10-s windows in which every pair of a triple (her k, his k, his F6) has net winding 0, and |J| exceeds the median |J|. On OU-like motion there are ≈ 25 zero-winding windows per triple-hour and ≈ 3 commutator windows [ran, c6_swap.py]; with 12 channels and 3 choices of third strand, ≈ 100 per hour pooled, ≈ 1.4·10⁵ on V00's ≈ 1,400 h.
+- **Contrast:** her standardised change on channel k 10–60 s later, J > 0 against J < 0, matched within person on precedence-area quantile, session time and turn phase.
+- **Test:** sign-flip permutation by person; person-cluster CI on the standardised difference d.
+- **Power:** d = 0.1 needs ≈ 3,150 commutator windows for 90 % power (design effect 1.5); d = 0.05 ≈ 12,600 [ran]. Pooled V00 covers d ≈ 0.03–0.05 even if the pooled windows count as 10× fewer independent ones.
+- **Positive control:** a planted d = 0.1 J-sign effect added to real held-out streams must be recovered ≥ 80 % of the time; else report underpowered.
+- **Rule:** layer 2 is **supported** if pooled d ≥ 0.05 with CI excluding 0 on the naturalistic set and the same sign on improvised; **refuted for this data** if the CI lies inside ±0.02 with the control recovered; otherwise **open**, and G1 decides. The result fixes the prior rung for G1 (Nil-2 if supported, Abelian if refuted).
+
+**G1: which rung pays? (15 % data; eight arms of equal state size)**
+- Arms: **Full**; **Nil-2** (windings + J into a diagonal SSM, no transport); **Abelian**; **μ = 0**; **Full, fixed lifts**; **Full, like-only** (no group heads); **Full, heavy pair** (like heads with ghosts dropped, s up to 0.6, Σμ ≤ 0.9; CH3's arm); **Full, time-shuffled needs** (CH2 Y2).
+- Metric: L_self NLL in **nats per frame** at 10–60 s horizons on held-out people, person-cluster bootstrap; the gap Γ = NLL(persistence) − NLL(best arm); NLL on commutator windows. **Mass-stratified analysis:** Full − Nil-2 per head, against the head's learned s and 2πs|windings|.
+- **Rules:**
+  - **Full** if NLL(Nil-2) − NLL(Full) ≥ 0.01 nats/frame with CI excluding 0 and ≥ 5 % of Γ, **or** ≥ 0.03 nats/frame on ≥ 5,000 commutator windows.
+  - else **Nil-2 rung** if NLL(Abelian) − NLL(Nil-2) meets the same thresholds.
+  - else **PARTIAL**: Full only in the episode and relationship bands, if that arm (+$10–30) beats Abelian by ≥ 0.005 nats/frame on the chained-session gain.
+  - else **Abelian rung**.
+  - Lifts frozen for good if Full-fixed is within 0.005 nats/frame of Full; group heads dropped if Full-like-only is within 0.005; like heads switched to the heavy-pair layout if Full-heavy beats Full by ≥ 0.005 and U2 holds for it.
+  - N_m frozen at the innate prior if Full beats Full-time-shuffled by < 0.002 nats/frame (§4.10).
+  - L_J dropped if its removal changes NLL by < 0.002 nats/frame.
+  - If the Full − Nil-2 difference is not concentrated where the dial predicts (prediction 5), the transport's advantage is reported as unexplained, and the rung decision stands on the numbers alone.
+
+**G-sc: slow-read scale.** Per band RMS(S⁰)/RMS_train ∈ [0.5, 2] after one simulated month with pre-aged starts. Rule: outside → RMS-normalised reads for that band with frozen statistics; rerun.
+
+**G2: relationship specificity (after the full run).** On the improvised repeat pairs, carry each person's relationship fibres to (i) the same partner's next session, (ii) a different partner. Rule: keep the per-person band if (i) improves L_self by ≥ 0.005 nats/frame over reset with CI excluding 0 and (ii) does not; if both improve equally, merge into one self band.
+
+**G3: need dependence at fixed phase** (part 3 of §2.3). Simulated deficits shift region occupancy with d ≥ 0.2 and return bitwise at c = 0. No shift → poles carry nothing; reduce to the need heads with Δ removed.
+
+### 9.5 Ablations written before building (Principle 5)
+
+| Ablation | Predicted change |
+|---|---|
+| μ = 0 | L_self beyond 2 s worse; G2 specificity shrinks; commutator windows lose value |
+| Nil-2 instead of Full | routing by order (prediction 5) and reconsolidation by order (prediction 6) vanish; J effects kept |
+| Abelian instead of Nil-2 | the J-sign effect (G0″, prediction 3) vanishes; precedence kept |
+| Σμ = 1 instead of ≤ 0.9 | U2 fails on repeated words (linear growth) |
+| The floor restored | U2's open-motion trend test fails (gain ×10²–10³ over 36k steps) |
+| No write gate | gated write gain 5.6–6.2 → 11–39 [ran]; content sizes swing after in-step stretches |
+| Heavy masses everywhere | routing selectivity → 1 (§0.4); order changes only phases |
+| expm instead of pair factors | bitwise U1 may fail at 10⁻¹⁷; behaviour unchanged |
+| Phase-only increments | U3 fails |
+| No central term | long in-step stretches no longer change like-channel content; mutual co-regulation never engages |
+| No efference copy | U1's efference test fails; a need's display persists in the need-free path after satiation |
+| Twins removed | motivated encoding absent: what she remembers and learns is the same whether she wanted or not |
+| No reconsolidation | recalled memories never change; prediction 6 absent |
+| No presence term | at s_ans = 0 the bond never satiates with a partner whose warmth is all answers; a calm partner never satiates her |
+| Hurt as "leak" (H1) | long-run intake rises with coldness |
+| Precedence not residualised | prediction 2 weakens; shared-cue sessions read as lead |
+| Instrument on raw act onsets | his influence on her reads as hers on him (CH2's +0.42) |
+| Ages not corrected / no pre-aged starts | G-sc fails after weeks |
+| His strands lifted with his own directions | reading through her body removed: L_him slightly better, L_self worse |
+| Ghosts removed | 10–60 s anticipation worse; reconsolidation absent |
+| Exchange ledger replaced by time together | load sharing grows with time alone |
+| Still-face term removed | a present, unanswering partner does nothing to her |
+
+### 9.6 Satiation and Principle 6 checks
+U1 (bitwise, including adapters, twins and the efference copy); U9. Behavioural: with T_x held above F*_x − δ, chosen drafts and the need term are invariant to how affiliative or attentive he is beyond what knowing him changes. Rate identity on simulated months, with the hurt store on and off.
+
+### 9.7 M6 harness
+The 32 head tokens (or a 256-d projection) fill M6's n_t slot.
+
+---
+
+## §10 Open parts, switches, grafts (item 10)
+
+### 10.1 Open parts, each with its check and decision rule
+
+| # | Open part | Check | Decision rule (written now) |
+|---|---|---|---|
+| 1 | Whether dyads carry any structure at the lift | G0 | §9.4 G0 rule; NO-GO → abelian rung |
+| 2 | √cond H_μ for the 28-strand heads; the form in closed form | U2 (numerical, per head); nightly recomputation | U2 rule; if Γ_h > 8 for whole-body heads at Σμ = 0.9, their non-pole share drops 0.7 → 0.6 |
+| 3 | Which order layer real dyads pay for | G0′, G0″, G1 | §9.4 rules |
+| 4 | Slow bands not fitted by Seamless; pre-aged content repetitive | G-sc; simulated months | outside [0.5, 2] → RMS-normalised reads; relationship leaks stay priors (switch h) |
+| 5 | Need-free self adapter learns only on sated frames | fraction of fully sated live frames, first two weeks | < 30 % → the twins carry more (their rank 4 → 8); the need-free adapter keeps its rule |
+| 6 | Bisection at true collisions (identical features, e.g. both at rest with δ too small) | U3 depth histogram on the operator's webcam | depth ≥ 8 on > 0.1 % of steps → raise δ for that channel and rerun U2 |
+| 7 | Whether precedence, residualised, reads lead or shared cues on Seamless | U5; prediction 2; on sessions with scripted prompts compare precedence with the event-locked instrument | sign disagreement on ≥ 30 % of sessions with both → precedence a descriptor only, not in X_j |
+| 8 | Need maps identifiable on Seamless | G1 time-shuffled arm | §4.10 rule |
+| 9 | Prosody to Kokoro beyond speed | a post-TTS pitch/energy stage, unspecified | voice uses speed only until it exists |
+| 10 | The instrument through a mouth-only avatar | liveness power on Seamless with the avatar mask: events to 90 % power | > 10 min for an unknown partner → add the floor-yield probe (pause length) as a third random variation |
+| 11 | More than one partner at a time | none on Seamless | not attempted; a third person adds 12 strands per head (cost ∝ n², form recomputed) |
+| 12 | Words as strands may braid meaninglessly | G1 arm without W in group heads (only if Full passes; +$10–30) | within 0.005 nats/frame → words to the body core only |
+| 13 | Content-addressed routing inside a fibre | — | a limit: H-SCH routes by topology; content matching lives in reads, the body core, the need heads and recall |
+| 14 | Theory of mind beyond body comparison | — | not expressed |
+| 15 | Identifiability of N_m, twins and pole positions | G3; G1's shuffled arm | no shift → poles removed, need heads keep Δ-free reads |
+| 16 | Kernels unbuilt (chunked scan with bisection, fused native loop) | microbenchmarks before stage 2 | §8 rule; scan > 2× the body core's time per frame → bf16-complex transport in the fast band only, U3 rerun |
+| 17 | Rejection sensitivity as a trait | — | per person only (σ̂, K_j, the hurt store); a trait across partners would need the twins or the self adapter to carry it; whether they do is left to living, not set |
+| 18 | Expected against unexpected separations | — | not distinguished: absence leaks the bond at the same rate; a known schedule enters only through the relationship band's day clock. Stated limit |
+| 19 | Escalation together | — | expressible in part: while in step, her load includes his (§4.7), so a rising partner raises her; there is no explicit escalation mechanism |
+| 20 | Citations from memory (Chen, Kohno, Drinfeld–Kohno, Arnold, Gassner, Lauricella, Deligne–Mostow, Chevyrev–Kormilitzin) | the properties used were checked numerically this session | — |
+
+### 10.2 Report 24 §7: switches, each setting's effect
+
+| Q | Switch | Settings and effects |
+|---|---|---|
+| (a) answers to her acts | s_ans ∈ [0, 1] | the convention with the **shared answer set** (any channel, attributed to a specific act of hers by random variation or act residual, after the 1.5-s same-channel echo window, cross-channel from 0 s, within 30 s). 0: none count; 1: all count fully. Echoes never count (ablation only). Higher s_ans speeds satiation; the ceiling stays the leak. Attentive presence is not an answer, so at 0 a partner who attends ≥ ≈ 18 min a day still satiates her; below that, one whose warmth is all answers does not |
+| (b) liveness | L ∈ {none, floor, strict} | none: ℓ = 1 (a recording feeds). floor: ℓ = 0.5 until his reading responds to her random variations (sequential test; 5–10 min for an unknown partner), then 1. strict: ℓ = 0 until then. A known person starts at his stored ℓ. ℓ also gates the presence term, the central term, load sharing and the exchange ledger |
+| (c) one relationship changing her with everyone | κ_self ∈ {0, slow} | 0: per-person adapters never feed the self adapter. slow: nightly, a fraction of the mean per-person change moves into the need-free self adapter, hardening with relationship age; "undo last night" rollback |
+| (d) a stranger's warmth | σ_str ∈ [0, 1] | feeds F_0 only, at σ_str, until a 1-week baseline exists; F_j only for a recognised person; 0: strangers feed nothing |
+| (e) hurt | H ∈ {none, debt} | Cold = negative evidence in answer to her bid only (§4.6). none: cold moves the felt state, not the bond. debt: cold moves amount from felt to a capped hurt store, drained by time (k₀) and by repair as a dose (k_rep); long-run intake exactly unchanged; she misses him while he is cold and present, until repaired |
+| (f) anticipating lack while sated | s_f ∈ {0, 1} | 0: gates from present deficits; Prop. L2 holds whenever c = 0. 1: c_x = max(c_now, c_pred) from the ghosts' projected F_x; **breaks exact zero while sated, by choice**; dead zone still applies |
+| (g) complementing relationships | G ∈ {direct, reweighted, neutral-if-complementing} | direct: his warmth on the innate display set and his attention always feed. reweighted: u_aff^{(j)} refined nightly toward what accompanied her own relief with him, cos ≥ 0.8 to u_aff. neutral-if-complementing: if his lagged response to her affiliative displays along u_aff is reliably negative over ≥ 2 weeks, his warmth counts 0 for F_j (F_0 unchanged); his attention still counts, so she can still be satiated by him |
+| (h) deployed temperament | T0 ∈ {population, participant p}; bond timescales; SP ∈ {off, lived} | self adapter from zero or from a participant; λ_b and the hurt drain k₀ swept inside the innate box; SP as §4.8 |
+| (i) budget | — | §7.4: ≈ $600–1,550, ≤ ≈ $2.7k |
+| (j) fallback | ladder | Full → Nil-2 → PARTIAL → Abelian → μ = 0, by G0, G0′, G0″ and G1's rules. Order among designs is the operator's |
+| (k) deletion | Del ∈ {state, state+weights} | state: recompute person j's fibres, ledgers, J, bond totals and hurt store, h_j, X_j, rest anchor, and every index entry the episode reconsolidated, by replaying stored feature streams without it. state+weights: also roll the per-person adapter, twins and mass offsets back to the last nightly checkpoint before the episode and re-consolidate |
+| other | W0 ∈ {refreshed, frozen}; J ∈ {adult, juvenile}; LS ∈ {on, off} | §4.5, §5.6, §4.7 |
+
+### 10.3 Grafts, and why each earned its place
+
+| Graft | From | What it adds that H1 lacked |
+|---|---|---|
+| Invariant Hermitian form as the bound; Σμ ≤ 0.9; adversarial words in U2 | CH3's repair and next step | a gain bound that holds for any braid, tight, computable per head |
+| Closed-form periodic pre-aging | CH2 O1 | slow state at live scale for ≈ +2 % instead of up to ≈ 5× |
+| Fused native loop or product tree | CH2 O2 | the live kernel within budget |
+| Hurt as a capped debt inside the total | H3's debt (round H), adapted | hurt that brings missing forward without raising long-run intake; repair as a dose |
+| Attentive presence as intake | CH4's repair of H6 (round H) | satiation without smiling; satiable at s_ans = 0 |
+| Efference copy of her own display | CH1's repair of H2 (round H) | exact zero not leaking through her own face |
+| Act-residual instrument | CH2's repair of H5 (round H) | his influence on her not read as hers on him where no random variation exists |
+| Need-indexed twins | CH3 O4 | motivated encoding inside exact zero |
+| Time-shuffled-store arm; session-time token | CH2 Y2 | need maps that cannot pass as session-time codes |
+| Kept from H1: precedence ledger with residualiser and noise floor; matched-exchange ledger; palindromic factors; age-corrected reads; shared MediaPipe pass with parity check; always three snippets; hindsight teacher; person-specific set point; attentive-soothing display; AEC with residual masking; vocal-burst codebook; drafts discarded on floor-take | Gx1, E2, E4, CE2, C8, C10, C5, C7, CD2 | as in H1 §10.3 |
+
+**Declined:** transporting H_μ live as a second state (it changes no behaviour the bound does not already give; §0.2); H5's covering folds and H4's sheet (each would replace the transport, and L1's question is what order buys); the vortex law as a strand generator (as H1).
