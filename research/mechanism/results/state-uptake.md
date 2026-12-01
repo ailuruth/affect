@@ -331,3 +331,35 @@ Both are struck through, with the correction next to them.
 
 - **The averaged m for Q3a** (v2.3; each converted to nats in its own process in the stage-B pilot) is built from m_V 0.868 and m_F 0.938 naturalistic.
 - **The known limit stated in v2.5 holds:** onsets cluster, so their counting noise is larger than Poisson. The correction is partial, and the margins stay somewhat inflated.
+
+## Stage B, part 1: how n_t maps onto the engine as built, and what it costs; three questions (2026-12-01T00:25:44Z)
+
+**What exists.** The spec's n_t is "B_T and B_F, run causally on her factual inputs … with his face inputs held at his neutral b_id". The engine as built has this machinery:
+- **eval/drive.py** drives `engine.shadow.ShadowPair` frame by frame: the factual run and the shadow run, the shadow being the one with his face at neutral. It reads out the engine's own state each 2-Hz tick:
+  - the body fields TICK_FIELDS: E, A_L, h_word, K, P_play, I_lp, Dp_word, q_hat, q_trace, env_drop, env_rise, env_progress, env_laugh;
+  - the drive D and |L_d|.
+  - It takes a partner session as features (his channels, his words) and the agent's heard turns.
+- **Per the constraints:** B_T is "the shadow's body" (constraints.md line 41). With his face at neutral, B_F is the shadow, B_F^Σ. So both are the **shadow run's** body.
+
+**Proposed mapping, for the search session to confirm or correct:**
+1. **The run:** one ShadowPair per listener-interaction, with the listener as the agent.
+   - His channels held at his neutral b_id: his per-person median, as eval/recorded.py builds it.
+   - His words from the Seamless transcript, through the STT normaliser, at his timing.
+   - **Her factual acts as the agent's acts:** her words and speech timing, in place of the engine's own moves. eval/drive.py needs a hook for this. Today the agent's acts are the engine's own.
+2. **n_t =** the shadow run's TICK_FIELDS and D at 2 Hz, held to 10 Hz, **minus the q̂-derived fields** (q_hat, q_trace: they go in ℓ_t, spec §2). Centred per person on her other blocks, as specified.
+3. **Only the shadow run is needed.** With his face at neutral, the factual run adds nothing to n_t. That halves the cost.
+
+**Cost, at the spec's measured ~1 ms per frame (research/build/spec.md, F22 budget), naturalistic train:**
+- 30,780 listener-minutes, about 55 M frames at 30 Hz.
+- One pass: about 55 CPU-h with both runs, about 28 CPU-h shadow only.
+- **The spec refits the day-1 maps (Λ, the gate, L_d, the q̂ reader) in fold.** If each fold needs its own pass, that is 5 × 28 ≈ 140 CPU-h: about 23 h of wall time on 6 cores, after z extraction frees the CPU.
+
+**Questions:**
+- **(B1)** Is the mapping above n_t as meant, in particular "the shadow's body fields and D, minus q̂ terms"?
+- **(B2)** Her factual acts as the agent's acts: confirm. The build will add a hook to eval/drive.py that feeds recorded acts in place of the engine's moves.
+- **(B3)** The cost. Options:
+  - **(a)** five full passes, about 140 CPU-h;
+  - **(b)** one pass with population maps fitted on all train people, if the search session judges the day-1 maps' fold leak negligible for an outcome-blind plant. Not for the real arms;
+  - **(c)** run the engine at 10 Hz instead of 30 Hz, if the body fields' dynamics allow it, which is to be checked against a 30-Hz run on a sample. That is about a third of the cost.
+
+The stage-B pilot plants into a 10 % subset, so it needs n_t on only about 10 % of the data first, about 3 CPU-h per fold. That can start once (B1) and (B2) are answered.
