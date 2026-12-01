@@ -1686,3 +1686,25 @@ M6 (state uptake) is not a copy guard and continues.
 - Session scheduling: the recurring 2-minute job replaces the 10-minute one, and a one-time job at 03:01 KST restores the 10-minute interval.
 
 **The other sessions' measurement windows:** no heavy work while the voice session measures. It times candidates under memwatch (tools/voice/bench.py). Before a heavy step the loop checks for tools/voice/bench.py, engine/voice or the voice memwatch running, and does only light work while they are.
+
+## D177. The Mac's work is the face; the engine as built is stopped; Q51–Q55 answered (operator, 2026-12-01; recorded 2026-12-01T08:20:54Z)
+
+**Stopped:** M6 and all work on the engine as built (training, extraction, tuning, tests of its behaviour). The code and notes stay as they are. This also ends D171's remaining code-removal steps: the net stays off (step 1, done), and the old code stays in place as history until the new design replaces the engine.
+
+**Answers:**
+- **Q55 (a):** FATE's SphereHead completion is used, treated as non-commercial.
+- **Q53 (b):** the LHM package (assets/face_lhm_upload.tar.gz) is ready and runs only when the operator starts it.
+- **Q52:** D170 stays live; no hybrid.
+- **Q51 (a):** Kyutai lag numbers on Seamless train audio, at low priority, only when the Mac is idle and the voice session is not measuring.
+
+**The video:** recording instructions are in research/build/face-recording.md. On arrival, the D173 filter runs on the Mac and the GPU job is prepared; the operator starts it.
+
+**Disk, done this tick** (the voice session was not measuring). About 0.5 GB freed, all regenerable temporary files this session created:
+- the job scratch, 167 MB;
+- leftover temporary Seamless audio from the killed M6 runs, 4 MB;
+- assets/uika_her, 303 MB of byte-identical copies of the installed avatars;
+- the superseded UIKA upload package, 53 MB.
+
+The remaining holdings are listed for the operator's decision; none were removed.
+
+**Left alone:** the voice session's and the integration session's files.

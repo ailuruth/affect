@@ -17,6 +17,22 @@ The search session has handed off the agent's internal state: four satiable need
 
 **The build's note on Q57:** the video-trained avatar (D173/D174) is the face work that bears on this. FATE learns her own expression blendshapes from the video, so cheek raise and frowns may read back better than with the template rig. That will be measured when it exists, with the same read-back. Choosing (a) now does not block that.
 
+## Operator decisions, 2026-12-01 (from chat; recorded 2026-12-01T08:20:43Z): the Mac's work is the face; the engine as built is stopped
+
+- **Direction.** The core is redesigned in the cloud search session. IS-9 is superseded, and the operator chooses the next design from 2–3 candidates; it is trained only after that. Benchmarks are later a floor for the chosen design, not a way to choose. **The Mac's work now is the face and its rendering.** Ailurini will display the avatar (the integration session builds that).
+- **Stopped:** M6, and every piece of work on the engine as built (training, extraction, tuning, tests of its behaviour). It will be replaced; the code and notes are kept as they are. Q56 and Q57 are void.
+- **Answers:**
+  - Q55 (a), SphereHead used as non-commercial;
+  - Q53 (b), the LHM package prepared (ready), nothing runs until he starts it;
+  - Q52: D170 stays live, with no hybrid now;
+  - Q51 (a), at low priority, only when the Mac is idle and the voice session is not measuring, keeping only per-word lags.
+- **Disk:** report this session's holdings; remove only regenerable temporary files it created; list the rest with sizes and ask; only while the voice session is not measuring.
+- **Leave alone:**
+  - engine/voice, research/voice and ~/affect-models/voice belong to the voice session, which will move its audio classifier to tools/voice/;
+  - integration/ailurini and ~/dev/ailurini belong to the Ailurini integration session.
+- **The face video:** recording instructions are in research/build/face-recording.md. When the video arrives, the build runs D173's filter and prepares the GPU job; he starts paid GPU work himself.
+- **The tick:** about 2 minutes until Wednesday 03:00 KST (D176).
+
 ## Q55. Her video avatar: FATE's full-head completion uses SphereHead, whose licence is unclear. Use it? (2026-12-01T07:07:30Z)
 
 **The choice so far (D174):** FATE (zjwfufu/FateAvatar, CVPR 2025, MIT code). It ranks above FlashAvatar on the NeRSemble benchmark, and above GaussianAvatars and FlashAvatar in its paper. It is the only one of the three that completes the unseen sides and back of the head, which is the reason her profile looks wrong today. Its result converts to the page's renderer, and the expression part exactly.
@@ -28,6 +44,8 @@ The search session has handed off the agent's internal state: four satiable need
 - **(b) Skip the completion.** FATE then trains only on what the video shows. The slow head turns in your video still give real side views, but whatever the video never shows stays unfilled or average.
 
 **Default if you don't answer:** the package includes the completion as a separate step that can be switched off with one flag, so nothing waits.
+
+**Answered by the operator (2026-12-01T08:20:43Z, in chat): (a) use SphereHead's completion, treated as non-commercial like CAP4D and FLAME.**
 
 ## Operator decisions, 2026-12-01 (given in chat; recorded 2026-12-01T06:58:15Z): copying is not prevented; Principle 6 rewritten; her face from a video
 
@@ -77,6 +95,8 @@ The search session has handed off the agent's internal state: four satiable need
 
 **Default if you don't answer:** I prepare (b)'s GPU package, so it is ready if you want it. Nothing runs, and nothing leaves the Mac, until you start it.
 
+**Answered by the operator (2026-12-01T08:20:43Z): (b) prepare the LHM GPU package; nothing runs until he starts it.** It is ready: assets/face_lhm_upload.tar.gz (training/face_lhm), with its Mac side tools/face/lhm_layer.py tested. Whether it is still needed after the FATE avatar is his call when that exists.
+
 ## Q52. Her UIKA face: UIKA's own expression model cannot fully blink or move the brows. Which path? (2026-11-30T21:07:59Z)
 
 **What I found.** The engine drives the face with 52 ARKit weights. UIKA animates with FLAME 2023's 100 learned expressions plus jaw and eye rotations. I translated the first into the second in two ways:
@@ -115,6 +135,8 @@ The search session has handed off the agent's internal state: four satiable need
 
 **Default if you don't answer:** the native renderer is built anyway (it is needed for (a) and (c)), with (c) switchable off. D170 stays live until it is measured.
 
+**Answered by the operator (2026-12-01T08:20:43Z): keep D170 live as it is; do not build the hybrid now.** Her face will be rebuilt from his video with FATE, and the rig choice is revisited then.
+
 ## Q51. May the Mac run Kyutai's speech-to-text on Seamless train audio, keeping only per-word lag numbers? (relayed from the search session's question E1-a; 2026-11-30T21:07:59Z)
 
 **The purpose:** E1 shows what each ε_T budget costs (D168 d). It needs to know how late the words arrive in live speech recognition.
@@ -124,6 +146,8 @@ The search session has handed off the agent's internal state: four satiable need
   - Nothing leaves the Mac.
 - **(a) Yes:** run it after M6's extraction frees the CPU.
 - **(b) No:** the lag comes from your own conversation recordings instead, and E1 states that its words-only end (budget 0) is probably optimistic.
+
+**Answered by the operator (2026-12-01T08:20:43Z): (a) yes, at low priority.** It runs only when the Mac is otherwise idle and the voice session is not measuring, and keeps only the per-word lag numbers.
 
 ## Operator decision, 2026-12-01 (written by Claude in chat on the operator's instruction; answers Q50): the face is built with UIKA, and the avatar is ready
 
