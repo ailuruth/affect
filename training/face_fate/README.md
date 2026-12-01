@@ -1,0 +1,40 @@
+# Her video avatar (D173, D174): FATE from the operator's clip
+
+From a 20–60 s image-to-video clip of her (made from REF's front view: plain background, slow head turns left, right,
+up and down, talking, smiling, laughing, blinking), one Ampere GPU builds a per-subject FATE head avatar, the full head
+completed, and exports it in the page's format. On the Mac it is converted (tools/face/uika_to_lam.py topology mode,
+or the FLAME mode), installed, measured by ArcFace CSIM against REF per yaw, and only then may replace D170.
+
+**Runs on:** one Ampere or Hopper GPU, >= 24 GB (A40, A100, H100). FATE's own training uses about 2 GB (its issue
+#8); the completion's SphereHead inversion and the tracker need more. FATE was tested on RTX 3090/3080/V100.
+
+**Inputs:** `assets/face_fate_upload.tar.gz` from `tools/face/pack_fate_job.sh` (these scripts, the frame filter, REF's
+six cleaned views). Add the clip as `inputs/video.mp4`. The operator uploads it himself.
+
+**By hand, once (links that cannot be scripted):**
+- FLAME 2020: set `FLAME_USERNAME` and `FLAME_PWD` in the shell before setup.sh, or put `FLAME2020.zip` (and
+  `TextureSpace.zip`) next to setup.sh. Needed by MICA, metrical-tracker and FATE.
+- For the full-head completion (Q55): `weights_manual/spherehead-ckpt-025000.pkl` from FATE's README link
+  (CUHK SharePoint), and `weights_manual/modnet_webcam_portrait_matting.ckpt` if the script's Google Drive fetch fails.
+  Without them the run trains on the video's own views only and says so.
+
+    tar xzf face_fate_upload.tar.gz && cd face_fate
+    cp /path/to/her_clip.mp4 inputs/video.mp4
+    bash setup.sh          # about 60–90 min: four conda environments, CUDA extensions, about 3 GB of weights
+    bash run.sh            # about 2–3.5 h; run.log; ALL_DONE at the end. COMPLETION=0 bash run.sh skips completion
+
+**Steps and expected times** (FATE's paper: 1.0 h training on INSTA subjects with one A6000; completion ~15 min):
+
+| step | what | expected |
+|---|---|---|
+| 1 | ArcFace frame filter (tools/face/video_filter.py); the longest same-person span is kept, all spans reported | 2–5 min |
+| 2 | MICA identity from the most frontal kept frame | 1–2 min |
+| 3 | metrical-tracker, per-frame FLAME 2020 and camera | 20–60 min (frames) |
+| 4 | INSTA generate.sh: layout, RobustVideoMatting, face parsing (FATE's transforms patch) | 5–15 min |
+| 5 | FATE mono training (10 epochs); completion: pseudo views + full-head training | 1–2 h |
+| 6 | export: avatar.npz + testvectors.npz (FATE's own formula on 3 tracked frames) | 2 min |
+
+**Bring back:** `her_fate.zip` and `run.log`.
+
+**Licences:** FATE code MIT. MICA, metrical-tracker and INSTA: MPI non-commercial research licences; FLAME 2020
+likewise. SphereHead: unclear (Q55), treated as non-commercial if used.

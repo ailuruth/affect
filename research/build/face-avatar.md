@@ -830,3 +830,34 @@ Q52 carries the correction.
 6. an export to avatar.npz with test vectors, as for UIKA.
 
 **Stated costs:** FATE about 1.0 h on INSTA on one A6000; completion about 15 min. Its repository is tested on RTX 3090/3080/V100, so ≥ 24 GB will do, and an A40 (48 GB) is fine.
+
+## Her video-avatar GPU job, packaged (D173/D174; 2026-12-01T07:35:54Z)
+
+**training/face_fate/:** README, setup.sh, run.sh and fate_export.py. tools/face/pack_fate_job.sh packs them with the frame filter and REF's six cleaned views into assets/face_fate_upload.tar.gz (1.6 MB). The operator adds his clip as inputs/video.mp4.
+
+**Pinned commits:** MICA af22e7a, metrical-tracker c2a5172, INSTA 3982701, FATE d6fefa7. Each runs in the conda environment its repository ships.
+
+**Guards for what the code reading found:**
+- FATE's environment pins no CUDA build, so torch 1.12.1 is pinned to cu116, with nvcc 11.6 and gcc 11 in the environment.
+- diff-gaussian-rasterization's missing `#include <cstdint>` is added.
+- metrical-tracker's install.sh has a bare "username and password input" line, so its steps are run directly, non-interactively.
+- INSTA's generate.sh hard-codes /home/$USER/miniconda3, so it is pointed at the machine's conda.
+- FATE's transforms patch is applied as its maintainer gave it (issue #4): params = exp, shape, eyes, jaw, eyelids.
+- FATE reads RGBA images only; INSTA's postprocess writes them.
+- The test frames are 10 % (≥ 10), not the default 350.
+- The tracker's frames are renumbered 00000..N-1 from the longest same-person span.
+
+**The export** (fate_export.py) re-implements FATE's Gaussian position from the checkpoint's own tensors (flame + delta_* blendshapes, the triangle binding and the normal offset; FATE's eye order) and writes the UIKA export's keys:
+- the expression directions by central differences: exact for the barycentric part, linear for the normal offset;
+- test vectors from FATE's full nonlinear formula on 3 tracked frames.
+
+The Mac's check against them (tools/face/uika_anim.py) then measures what the page's format leaves out: FATE's pose correctives, the normal offset's nonlinearity, and the per-frame rotation and scale.
+
+**Tests on this Mac:** tests/test_fate_export.py, on a synthetic FLAME:
+- skinning returns the template when there is no pose;
+- the expression directions equal the barycentric shapedirs exactly when the offset is zero;
+- the jaw moves only the jaw-weighted vertices.
+
+**Not run anywhere.** The first GPU run may need fixes, as LAM's did.
+
+**Expected:** setup 60–90 min. Run 2–3.5 h: tracker 20–60 min; FATE about 1 h, plus completion. One GPU with ≥ 24 GB.
