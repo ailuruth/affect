@@ -185,9 +185,10 @@ def test_a7_at_load_disables_learned_bases():
 
 def test_ledger_trims_an_uncounted_copy_injected_after_assembly():
     """A gain-1 copy of his LP delayed 20 s added to the factual output only: the ledger sees it as partner-caused
-    and attenuates it (never larger, never the other sign)."""
+    and attenuates it (never larger, never the other sign). History since D171 (copying is not prevented; the net is
+    off by default): this checks the ledger module while its code remains, with the old mode selected explicitly."""
     U = _partner(240, 6)
-    pair = ShadowPair(Session(), _b_id(U))
+    pair = ShadowPair(Session(), _b_id(U), net_mode="scaled_rev2_with_floor")
     import engine.shadow.shadow as SH
     orig = SH.assemble
     calls = {"n": 0}

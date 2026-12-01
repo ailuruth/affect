@@ -23,8 +23,8 @@ SWITCHES = {
     "dyad_streams": Switch(frozenset({"FAUValue", "is_valid", "transcript", "head_pose", "gaze", "voice_features"}),
                            "Q30", True, "D70 as it stands (the current approval)", True),
     # Q31 reversed and Q38 answered 2026-11-29 (D108): no own-display mask; the agent may learn its own displays
-    # on BL, LT, LPR, NW, DIM, LS and CHR like any other channel. Copying them from him stays impossible (zero copy
-    # ceilings, safety net). True turns the S46 mask back on.
+    # on BL, LT, LPR, NW, DIM, LS and CHR like any other channel. (The copy ceilings and the safety net that kept
+    # copying them impossible are no longer requirements: D171.) True turns the S46 mask back on.
     "own_display_mask": Switch(False, "Q31 reversed; Q38 (2026-11-29)", True, "built as recommended", True),
     "own_rise_brow": Switch(True, "Q33", True, "built as recommended", True),
     "restore_lost_behaviours": Switch((), "Q32", True, "none", True),
@@ -58,7 +58,9 @@ SWITCHES = {
     "claude_text_approved": Switch("92d88de4df4f2042679e05576efc8a4e3cc585f0f99c158ee48d8cd349e1d1f2",
                                    "Q36 (constant instruction and fork lines)", True, "Claude route off"),
     # Q35 answered (2026-11-28): the scaled safety net, revision 2, with the ledger's one-minute evidence floor.
-    "safety_net": Switch("scaled_rev2_with_floor", "Q35", True, "current ledger only"),
+    # D171 (operator, 2026-12-01): preventing copying is not a goal; the net is off. The other modes stay selectable
+    # for the history's tests until the net's code is removed.
+    "safety_net": Switch("off", "D171 (was Q35)", True, "current ledger only"),
     # Q4 answered I0 (2026-11-28): no hand-written limits on speaking first; it comes from what the agent learns.
     "speak_first_limits": Switch(None, "Q4", True, "none"),
     # Q37 answered U0 (2026-11-28): a weekly usage report for the operator only; the engine never reads it.

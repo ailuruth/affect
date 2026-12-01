@@ -236,8 +236,12 @@ def test_net_modes_and_the_operator_switch():
     from engine.shadow.shadow import ShadowPair
     from engine.state.body import Session
     from engine.config.operator import SWITCHES
-    assert SWITCHES["safety_net"].value == "scaled_rev2_with_floor" and SWITCHES["safety_net"].answered
-    gov, led = build_net(TABLE.c, 30.0, np.zeros(33))
+    # D171 (operator, 2026-12-01): copying is not prevented; the net is off by default and builds nothing
+    assert SWITCHES["safety_net"].value == "off" and SWITCHES["safety_net"].answered
+    assert build_net(TABLE.c, 30.0, np.zeros(33)) == (None, None)
+    assert ShadowPair(Session(), np.zeros(36)).ledger is None
+    # the old modes stay selectable (history) until the net's code is removed
+    gov, led = build_net(TABLE.c, 30.0, np.zeros(33), "scaled_rev2_with_floor")
     assert isinstance(gov, Governor) and led.E0 == evidence_floor(30.0) == pytest.approx(1.62)
     assert np.all(led.E == 1e-9 + led.E0)
     gov, led = build_net(TABLE.c, 10.0, np.zeros(33), "ledger_only")
@@ -247,7 +251,7 @@ def test_net_modes_and_the_operator_switch():
     with pytest.raises(ValueError):
         build_net(TABLE.c, 10.0, np.zeros(33), "monitor")
     b = np.concatenate([np.full(33, 0.2), np.zeros(3)])
-    pair = ShadowPair(Session(), b)
+    pair = ShadowPair(Session(), b, net_mode="scaled_rev2_with_floor")
     assert pair.governor is not None and np.array_equal(pair.governor.u0, b[:33])     # started at b_id, not a mean
     assert ShadowPair(Session(), b, net_mode="ledger_only").governor is None
 

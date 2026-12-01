@@ -272,13 +272,14 @@ class ShadowPair:
         r = y - ybar
         gov = self.governor
         x = gov.step(fr.u, r) if gov is not None else r
-        x2 = self.ledger.step(fr.u, x)
         led = self.ledger
+        x2 = led.step(fr.u, x) if led is not None else x       # D171: with the net off, the partner-caused part passes
         checks = []
         if gov is not None:
             checks.append(("A4g", A.check_a4g_frame(r, x, gov.a, gov.prev_a, gov.ever_latched, ZERO_CEILING)))
-        checks.append(("A3", A.check_a3_frame(ZERO_CEILING, x2, led.S, led.last_active)))
-        checks.append(("A4", A.check_a4_frame(x, x2, led.S, led.E, led.bound, led.last_active, led.last_hold)))
+        if led is not None:
+            checks.append(("A3", A.check_a3_frame(ZERO_CEILING, x2, led.S, led.last_active)))
+            checks.append(("A4", A.check_a4_frame(x, x2, led.S, led.E, led.bound, led.last_active, led.last_hold)))
         for aid, m in checks:
             if m.any():
                 S.fail(t, aid, [TABLE.codes[k] for k in np.nonzero(m & ~S.channel_ybar)[0]])

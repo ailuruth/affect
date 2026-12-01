@@ -234,7 +234,7 @@ class Governor:
 
 
 # ---------------------------------------------------------------------------------------------------- the net
-NET_MODES = ("scaled_rev2_with_floor", "scaled_rev2", "ledger_only")
+NET_MODES = ("off", "scaled_rev2_with_floor", "scaled_rev2", "ledger_only")   # "off": D171, no copy guard
 
 
 def evidence_floor(fs: float) -> float:
@@ -259,13 +259,16 @@ def net_mode(switches: dict | None = None) -> str:
 
 
 def build_net(ceilings, fs: float, u_neutral, mode: str | None = None, **ledger_kw):
-    """The safety net's two stages per the operator switch `safety_net` (D104): (governor or None, ledger).
+    """The safety net's two stages per the operator switch `safety_net` (D104): (governor or None, ledger), or
+    (None, None) for 'off' (D171: copying is not prevented; the output keeps only the innate physical limits).
     'scaled_rev2_with_floor': Governor -> Ledger with the evidence floor (the answer to Q35);
     'scaled_rev2': Governor -> Ledger without it; 'ledger_only': the ledger of revision 9.2 alone (tests, lesions)."""
     from engine.shadow.ledger import Ledger
     mode = net_mode() if mode is None else mode
     if mode not in NET_MODES:
         raise ValueError(mode)
+    if mode == "off":                    # D171 (operator, 2026-12-01): preventing copying is not a goal
+        return None, None
     gov = None if mode == "ledger_only" else Governor(ceilings, fs, u_neutral)
     ledger_kw.setdefault("evidence_floor", ledger_floor_for(fs, mode))
     return gov, Ledger(ceilings, fs, **ledger_kw)

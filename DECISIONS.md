@@ -1646,3 +1646,17 @@ M6 (state uptake) is not a copy guard and continues.
 **Sources:** the NeRSemble leaderboard (kaldir.vc.cit.tum.de/nersemble_benchmark), arXiv 2411.15604v2, and the repositories' code. The reading is recorded in research/build/face-avatar.md.
 
 **Also, M6:** both extraction shards had hung since about 02:10 UTC on a dropped connection (urlretrieve has no timeout); 34 conversations had failed before. A 120-s socket timeout was added and the shards restarted. The run resumes and retries the failed ones.
+
+## D171, step 1 done: the copy guards no longer act on her output (recorded 2026-12-01T07:55:34Z)
+
+**What:**
+- The operator switch `safety_net` is now "off" (citing D171).
+- build_net builds neither governor nor ledger in that mode.
+- ShadowPair passes the partner-caused part through unattenuated, so the rendered output is the factual output within the innate physical limits (the fast loop's own bounds and the muscle filter).
+- The ledger and governor checks (A3, A4, A4g) run only when a net exists.
+
+**Kept for now, selectable explicitly:** the old modes and their code. Their tests select them by name and are labelled as history. The code's removal is D171's steps 2–6.
+
+**Verified:** the full suite, 506 passed. The two failures belong to an untracked engine/voice/ that another session is writing, not to this change.
+
+**To change back:** set `safety_net` to "scaled_rev2_with_floor" in engine/config/operator.py.

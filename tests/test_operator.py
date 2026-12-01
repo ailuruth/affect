@@ -20,11 +20,12 @@ def test_answers_of_2026_11_28():
 
 
 def test_answers_of_2026_11_28_second_set():
-    """D104: Q36 A (text kept, approved by digest), Q35 revision 2 with the floor, Q4 I0, Q37 U0; Q1 still open."""
+    """D104: Q36 A (text kept, approved by digest), Q4 I0, Q37 U0; Q35's net (revision 2 with the floor) is replaced by
+    D171 (2026-12-01): the net is off."""
     from engine.omega import lines as L
     sw = op.require("claude_text_approved", "safety_net", "speak_first_limits", "usage_report")
     assert sw["claude_text_approved"] == L.text_digest()
-    assert sw["safety_net"] == "scaled_rev2_with_floor"
+    assert sw["safety_net"] == "off"
     assert sw["speak_first_limits"] is None and sw["usage_report"] == "weekly_operator_only"
 
 
