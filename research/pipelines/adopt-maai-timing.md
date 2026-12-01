@@ -1,5 +1,11 @@
 # Adoption note: MaAI train/ for the timing model
 
+> **Update (10:25Z, release watch and container check):** non-NC dyadic audio now exists for this trainer:
+> - **Open Yap 1K:** 1,000 h, dual-channel 48 kHz, friends and family. The full corpus is under a DUA that allows training and commercial models; the 8.9 h sample is CC BY 4.0.
+> - **otoSpeech-full-duplex-280h:** CC BY 4.0.
+>
+> Both fit the trainer's input as they are (one track per speaker), so they avoid both Seamless's NC licence and its leakage into `vap_en`. On one Open Yap sample conversation, with a simplified shift/hold protocol (checks.md), the MIT `vap_en_kyoto` scored AUC 0.85 and the NC-ND `vap_en` 0.91. The sample can serve as the public evaluation set this note lacked.
+
 **Summary**
 - MaAI's `train/` (MIT, last change to `train/` 2025-04-28; repo HEAD 2026-11-28) trains one thing: the **2-channel VAP turn-taking model with the frozen CPC encoder** (MaAI `model_type="normal"`). That is the model the project already runs live (`vap` en / en_kyoto, CPC, 10 Hz, about 9 ms per frame on the M1).
 - Feeding it Seamless needs one adapter: pair the two participants' files, mix them to a stereo 16-kHz WAV, and write 20-s windows with per-window VAD lists. The full spec is below.
