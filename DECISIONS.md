@@ -2031,3 +2031,9 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 | **together** | **about 4.3 GB**, against the 12-GB cap |
 
 - **Not in this run:** the Claude pool and the utterance recogniser. The earlier whole-stack run measured 6.68 GB with them (research/build/timing-model.md). Adding the parts measured here gives roughly 7 GB, still under the cap. That figure is a sum, not one run together.
+
+### Correction: the 4.3-GB memory figure of the entry above under-reads (2026-12-01T14:55:52Z)
+
+- **The error:** tools/duplex_check.py summed `ps` RSS, which leaves out the GPU buffers MLX allocates. D111 recorded this same mistake, and the pipelines survey flagged it (README v49). Kyutai runs on MLX, so the engine's 2.01 GB is low, possibly by gigabytes.
+- **The fix:** the tool now samples physical footprint with tools.week0.memory.tree_footprint_kb, the number macOS and Activity Monitor show, children included.
+- **Until it is measured again:** the 4.3-GB total and the "roughly 7 GB" sum are not valid, and are not to be used.

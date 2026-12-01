@@ -27,13 +27,11 @@ OUT = ROOT / "research" / "build" / "duplex"
 RATE = 16000
 
 
-def _rss_gb(pids) -> float:
-    import subprocess
-    pids = [str(p) for p in pids if p]
-    if not pids:
-        return 0.0
-    out = subprocess.run(["ps", "-o", "rss=", "-p", ",".join(pids)], capture_output=True, text=True).stdout
-    return sum(int(x) for x in out.split()) / 1e6
+def _footprint_gb(pids) -> float:
+    """Physical footprint, as macOS counts it (D111: ps RSS misses the GPU buffers MLX allocates), children included."""
+    from tools.week0.memory import tree_footprint_kb
+    pids = [int(p) for p in pids if p]
+    return tree_footprint_kb(pids) / 1e6 if pids else 0.0
 
 
 def _chrome_pids() -> list:
@@ -76,11 +74,11 @@ async def run(port: int, label: str, phases: str, secs: dict) -> dict:
     mem = {"engine": 0.0, "maai_worker": 0.0, "chrome_all_tabs": 0.0}
     watching = [True]
 
-    def watch():                               # resident memory, sampled each second (ps rss)
+    def watch():                               # physical footprint, sampled each second
         while watching[0]:
-            mem["engine"] = max(mem["engine"], _rss_gb([os.getpid()]))
-            mem["maai_worker"] = max(mem["maai_worker"], _rss_gb([turn.p.pid]))
-            mem["chrome_all_tabs"] = max(mem["chrome_all_tabs"], _rss_gb(_chrome_pids()))
+            mem["engine"] = max(mem["engine"], _footprint_gb([os.getpid()]))
+            mem["maai_worker"] = max(mem["maai_worker"], _footprint_gb([turn.p.pid]))
+            mem["chrome_all_tabs"] = max(mem["chrome_all_tabs"], _footprint_gb(_chrome_pids()))
             time.sleep(1.0)
     threading.Thread(target=watch, daemon=True).start()
     gate = None
