@@ -50,6 +50,9 @@ Rules used throughout:
   - Area A's recommendations therefore serve the next engine (the mechanism search's design), not the stopped one.
   - In area B, items B5 (audio → face) and B6 (renderer) bear on the current face work. The audio chain (B1–B4) applies when the live loop resumes.
 - **D173/D174:** her avatar is trained with FATE on a rented GPU, tracked with INSTA's MICA + metrical-tracker. training/face_fate/ already holds that package, so this survey does not revisit it.
+- **D180 (12:10Z):** her face starts over from a new 54 s reference video. The FATE package for RunPod is rebuilt and self-contained, and the old face is obsolete. The new avatar renders in the page's FLAME mode: ARKit RenderFrames mapped to FLAME by `tools/face/arkit_to_flame.py`, in a patched copy of the LAM renderer.
+  - For B5, keep the learned mouth in ARKit (adopt-audio-face.md).
+  - For B6, the fallback renderer must support that FLAME drive too. The open `@myned-ai/gsplat-flame-avatar-renderer` advertises FLAME support; whether it can take the page's per-frame FLAME update is unverified.
 - **D178:** the live turn-taking model is MaAI (runtime/timing). The voice session is benchmarking a "breeze" candidate. Breeze TTS 2's weights are research/non-commercial per voice-expressive-tts.md.
 
 - **Mac disk (D179 addendum, 11:16Z):** the build session's tools stop at a 26 GB free-disk floor, and the Mac is at it; the voice session's candidate weights take ~15 GB. Disk cost of what this survey recommends adding to the Mac:
@@ -84,6 +87,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v31 (2026-12-01, 12:10Z):** D180 noted (new reference video, FATE in the page's FLAME mode). B5 keeps the mouth in ARKit: callable's FLAME 2023 Open output vs FATE's FLAME 2020 is unverified. B6's fallback must also take the FLAME drive.
 - **v30 (2026-12-01, 11:16Z):** D179's first Mac lag result added (not yet parity). The Mac disk floor noted, with the disk cost of each recommended addition.
 - **v29 (2026-12-01, 10:40Z):** A4 updated for D179 (Q51's lag tool on the Mac). Its numbers and the data session's PyTorch lags form the M8 parity check. The tool's WAV reader was checked: it handles Seamless's float32 WAVs.
 - **v28 (2026-12-01, 10:25Z):** A2 checked on non-NC data: the Open Yap sample conversation, MIT vs NC-ND MaAI weights (AUC 0.85 vs 0.91, simplified protocol).

@@ -10,6 +10,10 @@
 > - **Use only its mouth and jaw channels.** It also drives brows, blinks, gaze, smiles and head motion from speech. For this project those must come from the engine (Principle 2; the brief's critique of data-driven avatars), so mask them.
 > - **Caveats:** it is 4 days old; its training data is proprietary; its benchmark is the authors' own.
 > - The rest of this note applies unchanged, with callable-lipsync in place of wav2arkit_cpu in the module and the blend.
+> - **D180 (12:10Z): her new face is a FATE avatar in the page's FLAME mode.**
+>   - The page maps the engine's ARKit RenderFrames to FLAME (`tools/face/arkit_to_flame.py`, a fitted 52 × 109 matrix) inside a patched copy of the LAM renderer.
+>   - Keep the learned mouth in ARKit, through callable's own converter, and merge it in `rig.render_frame` as above. It then reaches the FATE head through the same mapping as every other channel.
+>   - callable-lipsync's native output is FLAME **2023 Open** parameters. FATE uses FLAME **2020** (training/face_fate/README.md). Whether their expression bases are interchangeable is **unverified**, so do not feed its FLAME output to the FATE head directly without checking.
 > - **Two routes, both checked in the container (10:01Z, checks.md):**
 >   - (1) **Server-side,** as below: Python `animate`/`LipSync`, mouth channels into `serve.py`'s blend.
 >   - (2) **In the page:** `LipSyncNode` on the WebAudio graph `web/speech.js` already plays through. The face then follows what is actually heard, and the server is unchanged.
