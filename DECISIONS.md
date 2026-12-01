@@ -1834,3 +1834,30 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
   - **Volume:** the Seamless train side is about 580 dyad-hours (about 800 GB to download), so the job caps it, by default at 200 h.
 
 **Still to write:** setup.sh, run.sh (one command, a log, ALL_DONE), the state-dict export, the released-weights baseline on the same evaluation windows, and the README with time and GPU memory.
+
+### D181 step 1, first measurement: the Mac's echo through Chrome (tools/echo_check.py; 2026-12-01T13:57:34Z)
+
+**Set-up:**
+- Built-in speakers and microphone, system output volume 13 % (the operator's setting, not changed), the room quiet.
+- Five Kokoro sentences through the boundary page.
+- Numbers only, in research/build/echo/.
+
+| | Chrome AEC on (as the page runs) | Chrome AEC off (?aec=0) |
+|---|---|---|
+| Noise floor, dBFS (median, p90) | −51.3, −49.1 | −54.2, −49.0 |
+| Mic while she speaks, dBFS (median, p90) | −60.0, −54.3 | −49.2, −45.7 |
+| Echo above the floor (median) | −8.6 dB (below the floor) | +5.0 dB |
+| Coupling, mic minus her output (median) | −33.0 dB (no delay found: the estimate sat at its 0.5-s edge) | −23.7 dB at a 70-ms delay |
+| Kyutai words while only she spoke | 0 in 5 replies | 0 in 2 replies |
+| False barge-ins | 0 | 0 |
+
+**Reading:**
+- At this volume, Chrome's own echo cancellation already takes her voice below the room's noise, with no false words.
+- Without it, her voice reaches the mic about 5 dB above the floor, still too quiet for Kyutai to transcribe.
+- This confirms on this Mac what the survey read in Chromium's source: Chrome-wide AEC cancels the page's WebAudio playback.
+
+**Limits:**
+- **13 % volume is quiet.** At a conversation level the echo is louder, so the measurement should be repeated at the operator's usual volume.
+- **The run without AEC placed only 2 of its 5 replies.** The page reported no playback start for the other three, and the cause is not found.
+
+**Next:** livekit AEC3 as the operator decided, behind a switch, then this same check with it on.

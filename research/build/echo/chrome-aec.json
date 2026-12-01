@@ -1,0 +1,22 @@
+{
+ "label": "chrome-aec",
+ "measured_utc": "2026-12-01T13:55:48Z",
+ "frames_received": 2075,
+ "frame_gap_ms_p99": 96.3,
+ "noise_floor_dbfs_p50_p90": [
+  -51.3,
+  -49.1
+ ],
+ "mic_while_she_speaks_dbfs_p50_p90": [
+  -60.0,
+  -54.3
+ ],
+ "echo_above_floor_db_p50": -8.6,
+ "coupling_db_p50": -33.0,
+ "bulk_delay_s": 0.5,
+ "active_frames": 582,
+ "words_while_she_speaks": 0,
+ "false_barge_ins": 0,
+ "replies": 5,
+ "words_in_quiet": 0
+}
