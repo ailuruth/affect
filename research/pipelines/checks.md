@@ -287,3 +287,27 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - Without AEC, it transcribes the agent's own voice as the user, and the end-of-turn head collapses during the agent's speech.
 - So the barge-in gate can be "Kyutai words on the AEC3 output", with the end-of-turn head for yielding back, as Unmute does. It still needs AEC in front.
 - On a real MacBook echo path (unmeasured), AEC residue could differ.
+
+## What Seamless's `gaze_encodings` measure, against MediaPipe gaze and head channels (2026-12-01, 09:19–09:22Z)
+
+**Set-up:**
+- Two more dev files: improvised `V00_S0809_I00000307_P0947` and naturalistic `V00_S1045_I00000605_P1067`. For P0799 only correlations were computed (it is the file of the first entry).
+- The same keypoint-crop MediaPipe pipeline, every 3rd frame, through `face_map.p0`.
+- On Seamless-valid frames, each `movement/gaze_encodings` column was fitted by least squares on p0's VG (eye up − down), HG (eye left − right), HP (head pitch) and YAW, with an intercept.
+
+**Results:**
+
+| File | Column | R² | VG | HG | HP | YAW |
+|---|---|---|---|---|---|---|
+| improvised P0947 | `[0]` | 0.54 | 0.04 | **−0.80** | −0.18 | **−0.76** |
+| improvised P0947 | `[1]` | 0.62 | **0.55** | 0.02 | **−0.53** | 0.11 |
+| naturalistic P1067 | `[0]` | **0.02** | 0.35 | −0.25 | 0.13 | −0.62 |
+| naturalistic P1067 | `[1]` | 0.55 | **0.69** | 0.06 | **−0.69** | 0.15 |
+
+- P0799, correlations only: `[0]` with VG 0.44 and HG −0.16; `[1]` with VG 0.53 and HP −0.39.
+
+**Reading (three people, moderate fits):**
+- `gaze_encodings[1]` is a **vertical gaze** signal. It rises with eyes-up (VG) and with head pitch at the opposite sign, in every file. So it looks like gaze direction including the head, not eye-in-head.
+- `gaze_encodings[0]` is a **horizontal** signal, opposite in sign to the project's HG and YAW, in one file. In the naturalistic file it is unexplained (R² 0.02).
+- This partly answers `engine/dyads/loader.py`'s "axes are not yet confirmed": column 1 is vertical, column 0 probably horizontal, and both mix eye and head.
+- Where gaze matters, MediaPipe's eyeLook-based VG/HG (the live definition) is the consistent choice.

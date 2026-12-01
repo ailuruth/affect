@@ -17,6 +17,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v10 (2026-12-01, 09:22Z):** data-session note on what `gaze_encodings` measure (checks.md). No change in ranking.
 - **v9 (2026-12-01, 09:19Z):** B4 now names a tested gate. Kyutai STT words on the AEC3 output caught the full barge-in where MaAI's `vad` and Silero did not; without AEC, Kyutai transcribed the agent's own speech (checks.md).
 - **v8 (2026-12-01, 09:15Z):** new voice-expressive-tts.md for the voice session (non-verbal tags and quality first, speed not a filter). The "Notes for the other sessions" voice entry is rewritten from it.
 - **v7 (2026-12-01, 09:14Z):**
@@ -221,6 +222,7 @@ Rules used throughout:
 - **Data preparation (training/, research/data/):**
   - A1 items 1–3 and A2 items 4–5 are the parts of the job that should not be hand-built.
   - **Answers to `engine/dyads/loader.py`'s open notes (six dev files):** `alignment_head_rotation` is [pitch, yaw, roll] in radians, with the same signs as `face_map.euler_deg` (yaw and roll r ≥ 0.93 in every file; pitch 0.77–0.97). `is_valid` drops whole 2 s blocks, often with a clear face, and ranges from 7 % to 99 % per file.
+  - **`gaze_encodings` (three files):** column 1 is vertical gaze (eye up plus head pitch, R² 0.55–0.62 against MediaPipe channels). Column 0 is probably horizontal, opposite in sign to HG and YAW, but unexplained in one file. Both mix eye and head, so they are not the live VG/HG.
   - Seamless's `head_encodings` and `gaze_encodings` come from Meta's Imitator models. The agent observed a `head_encodings` range of about −45…+31, which looks like degrees, while the paper's units suggest radians **(unverified)**.
   - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
 - **Voice (research/voice/, when it exists), from voice-expressive-tts.md:**
