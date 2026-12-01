@@ -38,7 +38,10 @@ So the engine learns from Meta's unreleased extractors and lives on MediaPipe.
 
 1. **Crop from Seamless's keypoints.** Take a square box of 2.5× the extent of `keypoints[t, 23:91, :2]`, using points with confidence > 0.3, smoothed with an exponential factor of 0.8 across frames. Without the crop, the full-body 1080×1920 frames gave 0 % detection.
 2. **Run FaceLandmarker.** Use VIDEO mode at 30 fps timestamps on the crop. Keep the 52 scores reordered to `ARKIT_52`, the 4×4 matrix, and the 478 landmarks only if gaze from iris points is wanted.
-3. **Add an occlusion flag.** MediaPipe returns a face even with a hand over the mouth (frame 3500 in the check). One option is to flag frames where hand keypoints from the same array (COCO-WholeBody points 91–132) fall inside the face box. It needs a check on a sample.
+3. **Add an occlusion flag.** MediaPipe returns a face even with a hand over the mouth (frame 3500 in the check).
+   - **Rule:** flag a frame when ≥ 3 confident hand keypoints from the same array (COCO-WholeBody points 91–132, confidence > 0.3) fall inside the face-point box.
+   - **Checked on P0799 (checks.md):** it flagged 1 % of frames in three runs, and 5 of 6 viewed flags were a hand over the mouth or chin. v4's `is_occluded` flagged none of them.
+   - Recall over other occluders is unknown.
 4. **Map to the live channels.** Run `face_map.p0` and `euler_deg` per frame. Write Parquet + zstd per shard with:
    - `file_id`, `frame`, `present`, `occluded`;
    - `arkit52` (float16 × 52), `p0` (float16 × 33, of which 23 are filled: the face and head-gaze channels, gaze from eyeLook);

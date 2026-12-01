@@ -252,5 +252,5 @@ Rules used throughout:
 - wav2arkit under ONNX Runtime with the CoreML provider.
 
 **Planned here:**
-- A pilot of the MediaPipe re-extraction on more Seamless files: occlusion flag from hand keypoints; FAU ↔ blendshape correlations across people.
+- A pilot of the MediaPipe re-extraction on more Seamless files: FAU ↔ blendshape correlations across people. The occlusion flag from hand keypoints is checked on one file (checks.md).
 - A sweep for newer releases in both areas, later today.

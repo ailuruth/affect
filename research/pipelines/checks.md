@@ -311,3 +311,19 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - `gaze_encodings[0]` is a **horizontal** signal, opposite in sign to the project's HG and YAW, in one file. In the naturalistic file it is unexplained (R² 0.02).
 - This partly answers `engine/dyads/loader.py`'s "axes are not yet confirmed": column 1 is vertical, column 0 probably horizontal, and both mix eye and head.
 - Where gaze matters, MediaPipe's eyeLook-based VG/HG (the live definition) is the consistent choice.
+
+## An occlusion flag from Seamless's hand keypoints, for the MediaPipe route (2026-12-01, 09:25Z)
+
+**Set-up:**
+- File P0799 (the file of the first MediaPipe entry), `boxes_and_keypoints/keypoints` (COCO-WholeBody, 133 points).
+- A frame is flagged when ≥ 3 hand points (indices 91–132) with confidence > 0.3 fall inside the box of the 68 face points (indices 23–90, confidence > 0.3).
+
+**Results:**
+- 51 of 5,280 frames flagged (1.0 %), in three runs: 3337–3354, 3487–3515 (including frame 3500, the hand-over-mouth frame of the first entry, with 17 hand points inside) and 3814–3817.
+- Of 6 flagged frames viewed, 5 show a hand over the mouth or chin. The 6th (3817) shows a blurred hand rising in front of the chin, a borderline case.
+- `movement_v4/is_occluded` flags 0 frames in this file.
+
+**Reading:**
+- The rule catches the visible hand-over-face episodes this file has, at a 1 % flag rate, and MediaPipe needs it because it returns a face regardless.
+- Its recall over all occlusions (hair, objects, turned-away faces) is unknown. One file.
+- v4's own occlusion flag missed these frames.
