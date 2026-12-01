@@ -219,8 +219,9 @@ def onsets(P, theta):
     for t in range(1, T):
         if inside >= 0:
             if P[t, inside] < theta:
-                inside = -1
-            continue
+                inside = -1               # at risk again from this frame (spec §1), so this frame is checked too
+            else:
+                continue
         for g in range(G):
             if P[t - 1, g] < theta <= P[t, g]:
                 fr.append(t); gr.append(g); inside = g

@@ -68,3 +68,14 @@ def test_robust_standardise_ignores_her_own_excursions():
     z = H.robust_standardise(base, ref)
     plain = (base - ref.mean()) / ref.std()        # her excursions would set her scale: about 0.3 here
     assert 0.85 < np.std(z) < 1.15 and np.std(z) > 2.5 * np.std(plain)
+
+
+def test_event_streams_risk_and_marks():
+    from tools.mech import m6_events as E
+    P = np.zeros((12, 2))
+    P[3:6, 0] = 0.9
+    fr, gr, risk = E.face_onsets(P, 0.5, np.array([True, True]))
+    assert fr.tolist() == [3] and gr.tolist() == [0]
+    assert risk.tolist() == [True] * 4 + [False] * 2 + [True] * 6          # inside frames 4-5; back at risk at 6
+    fr2, _, _ = E.face_onsets(P, 0.5, np.array([False, True]))            # a guarded group triggers nothing
+    assert fr2.tolist() == []

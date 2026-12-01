@@ -229,3 +229,28 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 - **Gaze dominates.** About half of all F onsets, with excursions of 0.8 s on average and a share of 0.27–0.34. So F at about 25 per minute is mostly short gaze shifts. That makes F about 30 times as frequent as V (0.82 per minute).
 - **m for F**, if wanted by the same method as V's m: 10 % of the within-person range is about 1.0 onset per minute in both strata.
 - **Stage B** waits only for naturalistic z (1,004 of 4,552 at this time; about 11:00 UTC) and for any further word from the search session on F.
+
+## Stage A, part 9: two corrections to part 8, and stage B's event streams (2026-12-01T00:03:02Z)
+
+**Correction 1: F is about 2.4 times as frequent as V, not 30 times.** Part 8 compared F's rate with m (0.82 per minute), not with V's rate. As part 3 reports, V's rate is a median 10.8 per minute naturalistic, 12.4 improvised. Measured again below: 10.6 per minute over all naturalistic minutes.
+
+**Correction 2: the exit frame of an excursion.** Part 8's onset rule skipped the frame on which the triggering group's posterior falls below θ_F. By §1's at-risk rule she is at risk again on that frame, so another group's crossing there is an onset. The rule is fixed in tools/mech/m6_face_hmm.py and matches the stage-B extractor; the HMM fits are unchanged.
+
+| | naturalistic | improvised |
+|---|---|---|
+| F per minute, θ 0.5 (part 8 → corrected) | 24.8 → **25.5** | 22.9 → **23.4** |
+| θ 0.3 / 0.7 | 24.1 / 26.4 | 21.9 / 24.6 |
+| within-person p10–p90 range of F rates, median over people | 9.86 → **9.94** per min | 10.44 → **10.64** per min |
+| 10 % of it | 0.99 per min | 1.06 per min |
+| guarded groups | none | none |
+
+**Stage B groundwork: the event streams** (tools/mech/m6_events.py; tests/test_m6_face_hmm.py, 8 passing). Per listener file, at 100-ms frames:
+- **V:** onsets, marks (log segment duration) and the at-risk mask.
+- **F, once per fold** (the HMM is refitted in fold) and per θ_F: onsets, group marks and peak marks (the triggering group's standardised peak over the next 2 s), and the at-risk mask.
+- **Stored** in research/data/m6/events/, outside git: naturalistic 9,104 files in 2 min.
+- **Checks:** V 10.6 per minute; F with each person's own held-out fold at θ 0.5, 25.5 per minute, matching the corrected HMM counts.
+
+**Next for stage B,** when naturalistic z completes (1,055 of 4,552 at this time):
+- the arms' inputs (τ splines, h_t, c_t, f_t, ℓ_t, n_t);
+- the A2 hazard fit;
+- the planted pilot.
