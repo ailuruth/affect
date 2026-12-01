@@ -9,6 +9,9 @@
 >   - Replace that call with the learned mouth on `s["audio"]` (24 kHz, resampled to 16 kHz), masked to mouth and jaw.
 >   - The rest of the queue (`_mouth`, `render_frame`) is unchanged.
 >   - Measured: `lay_words` misplaces words by 104 ms on average (checks.md).
+> - **Reference implementation (13:47Z):** [snippets/mouth_from_audio.py](snippets/mouth_from_audio.py), tested against the engine's `ARKIT_52`, `visemes.track` (same shape) and `rig.render_frame` (checks.md).
+>   - In `engine/voice/live.py`: `mouth = LearnedMouth(ARKIT_52)(s["audio"], s["fs"])` in place of `track(s["phones"], len(s["audio"]) / s["fs"])`.
+>   - It needs `callable-lipsync` and `onnxruntime` in the engine's environment, not Ming's.
 
 > **Update (09:59Z, release watch and container check):** try **callable-lipsync** first (github.com/callabledev/callable-lipsync; PyPI/npm `callable-lipsync`; Apache-2.0 code and weights; first release 2026-11-28).
 > - **Same Kokoro speech (checks.md):**

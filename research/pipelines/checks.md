@@ -784,3 +784,23 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - **callable-lipsync** (B5): the mouth from the audio itself, streaming, 13× real time on one CPU thread. It opens during Ming's laughs and sighs, with no alignment step.
   - **MFA**, if word times are needed, for instance for OwnHeard's word ends. Its speed inside a live per-sentence loop is unmeasured.
 - Kokoro speech only; the method's error on Ming speech is not measured.
+
+## A tested reference for D181 step 3: research/pipelines/snippets/mouth_from_audio.py (2026-12-01, 13:47–13:47Z)
+
+**What:** `LearnedMouth(ARKIT_52)(audio, fs)` turns one sentence's audio into a mouth track shaped like the engine's viseme track. It runs callable-lipsync `tiny` (ahead 0.16 s, seed 0) and its ARKit converter, resamples from 25 fps to 30 Hz, and keeps only 21 mouth and jaw channels. It leaves out smile, frown and dimple, and every brow, eye, blink and head channel.
+
+**Test:**
+- One Kokoro af_bella sentence (24 kHz).
+- The engine's own `engine.boundary.face_map.ARKIT_52`, `engine.output.visemes.track`/`FPS` and `engine.output.rig.render_frame`, imported read-only.
+
+**Results:**
+- `FPS` equal (30).
+- Output shape (130, 52), identical to `track`'s for the same sentence.
+- 21 channels move, all in the mouth/jaw list; no other channel moves.
+- `render_frame(rendered, t, viseme=frame)` accepts a frame and returns its usual keys (`bs`, `head`, `eyes`, `blink`, `t_display`).
+
+**Dependencies:**
+- `callable-lipsync` (it pulls `onnxruntime>=1.17` and `numpy`).
+- `scipy` is already in pyproject.toml (1.18.1 in uv.lock).
+- `onnxruntime` is not yet in pyproject.toml.
+- It runs in the engine's environment, not Ming's MLX one: no MLX, no torch.
