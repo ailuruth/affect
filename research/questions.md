@@ -17,6 +17,20 @@ The search session has handed off the agent's internal state: four satiable need
 
 **The build's note on Q57:** the video-trained avatar (D173/D174) is the face work that bears on this. FATE learns her own expression blendshapes from the video, so cheek raise and frowns may read back better than with the template rig. That will be measured when it exists, with the same read-back. Choosing (a) now does not block that.
 
+## Q59. The disk is 5 GB below the 26-GB floor, and it is the voice session's folder. What should give? (2026-12-01T12:30:31Z)
+
+**Now:** 21 GB free, against the 26-GB floor.
+- **~/affect-models/voice:** 20 GB and growing while it runs: hf 7.2 GB, uv-cache 3.5 GB, src 3.3 GB, vui-cache 2.8 GB, envs 2.8 GB.
+- **~/.cache/huggingface:** 5.3 GB, probably also the voice session's.
+- **This session holds:** assets/ 1.6 GB (the ready FATE job, 0.7 GB, and her video) and research/data/ 6.5 GB (the Seamless features of the stopped old engine).
+- **Nothing of this session's is writing.** It leaves the voice folder alone, as you instructed.
+
+**Options:**
+- **(a) The voice session clears its caches** (uv-cache, vui-cache: 6.3 GB) and the weights of candidates already measured. Recommended.
+- **(b) Remove research/data/seamless** (6.5 GB): the old engine's Seamless features. That engine is stopped and will be replaced, but this is the dataset it was fitted on.
+- **(c) Both.**
+- **(d) Lower the floor for now.**
+
 ## Operator decision, 2026-12-01 (from chat; recorded 2026-12-01T12:07:26Z): her face starts over from a new reference video
 
 - **The only reference** is assets/face-reference/avatar_54s_reference.mp4 (54 s, 1280×704, 24 fps, one continuous take, both full profiles, many expressions).
