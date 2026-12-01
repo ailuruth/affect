@@ -203,7 +203,7 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
 - [PersonaPlex](notes/personaplex-2026.md): a role and voice prompt forced once per session; data alone shifts its Full-Duplex-Bench timing.
 - [BayLing-Duplex](notes/bayling-duplex-2026.md) and [DuplexOmni](notes/duplexomni-2026.md): timing from data and state tokens; no external modulation.
 - [Full-duplex survey](notes/full-duplex-survey-2026.md): decision layers L0–L3. L3 (a shared latent decides) is empty. Emotion, face and personalisation are not on its open-problem list.
-- [Thinking Machines' interaction models](notes/thinking-machines-interaction-models.md): **the post itself was not read** (host blocked at the time; now allowed).
+- [Thinking Machines' interaction models](notes/thinking-machines-interaction-models.md): **read in the original (2026-12-01).** 200-ms micro-turns, encoder-free, trained from scratch, an async background model sharing context; 276B MoE (12B active). Its "FD-bench" is Full-Duplex-Bench: v1 turn-taking latency 0.40 s (Gemini-minimal 0.57, GPT-realtime-2 minimal 1.18): published anchors for BC1. Nothing on internal state, affect or face.
 
 **Benchmarks (protocols to run as published)**
 - [Full-Duplex-Bench v1–v3](notes/full-duplex-bench.md): TOR, backchannel frequency and JSD, latency; v1.5 overlap handling. MiniCPM-o 4.5 on v1: pause TOR 0.27/0.46, backchannel JSD 0.90, smooth-turn latency 1.22 s, interruption latency 1.41 s.

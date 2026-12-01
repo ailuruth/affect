@@ -41,3 +41,11 @@ Nothing automatically. The operator chooses ε_T, and how to split it between vo
 - **Naturalistic only** (about 4.7 GB) is acceptable if the room is tighter by then. The result states it.
 
 **Update (2026-11-30T23:16:11Z):** M6's z is 0.9 MB per conversation as measured, about 10 GB for both strata, against the 13.8 GB estimated. On the same scale, BC1's single-channel features for naturalistic are about 4 GB. So **BC1's naturalistic extraction may fit beside M6's z** (about 9 GB of room). Check the room when Q51 is answered.
+
+**Context for the result (2026-12-01T02:02:21Z).** Published Full-Duplex-Bench v1 turn-taking latencies (Thinking Machines, 2026-05; notes/thinking-machines-interaction-models.md):
+- TML-Interaction-Small 0.40 s;
+- Gemini-3.1-flash-live (minimal) 0.57 s;
+- GPT-realtime-1.5 0.59 s;
+- GPT-realtime-2.0 (minimal) 1.18 s.
+
+BC1's result should print its median latency at each ε_T beside these anchors, as **context only**. BC1 is an open-loop Seamless measurement, not Full-Duplex-Bench, so the numbers are not comparable as scores. The live system's Full-Duplex-Bench run is separate.
