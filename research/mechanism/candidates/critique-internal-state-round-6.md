@@ -8,10 +8,10 @@
 
 ## Verdict
 
-**IS-8 is close, but not hand-off-ready. One more short round (round 7) is needed, and it is almost entirely edits.**
+**IS-8 is not hand-off-ready. One more round (round 7) is needed. It is narrow: one sealed liveness claim to restate, and, if Q-IS1 stays (b) or (c), one check of the value's sign that IS-8 has not yet passed.**
 
 What is now right:
-- **The value's structure.** W_i ≥ 0 gives the ceiling V ≤ D(δ) for any parameters. The bond's s-dependence vanishes exactly at δ_b = 0. The sign is right in deficit (value6b, and my richer closed-loop world). MT-6, MT-10 and τ_V's provenance are restated as round 5 asked.
+- **The value's structure.** W_i ≥ 0 gives the ceiling V ≤ D(δ) for any parameters. The bond's s-dependence vanishes exactly at δ_b = 0. Fading and the composable tilt hold in a richer closed loop too (bond tilt when sated ≈ 10⁻³ of the in-deficit tilt). MT-6, MT-10 and τ_V's provenance are restated as round 5 asked.
 - **The startle detector** no longer fires on ordinary speech onsets by construction. Its in-conversation rate is sealed.
 - **Rest, the hazard, the LRU bound, MT-9, the dropped surprise term, the novelty precision:** done or nearly done.
 
@@ -20,14 +20,19 @@ What is wrong:
    - The rule that updates the per-person w is not given. If w is re-estimated from the session itself, a replay drives ŵ to 0 and removes its own evidence.
    - A live projective partner scored with w = 1 ends **46 %** of sessions below 0.5. This is a false alarm that starves the bond, and the spec still states no delay against false alarm.
    - L3 now rests on the 1-s delay probe, but IS-8 derives no prediction for it. Under this detector a 1-s delayed partner still has slope 1.
-2. **The value's convergence claim (non-blocking, but a derivation error to fix before hand-off).**
+2. **The value's sign in a richer world (blocking for (b) and (c)).** The sign is right in value6b's one-bit world, where relief is monotone in s. I built a closed loop with two needs and a partner whose engagement e has a **non-monotone** relief: moderate is best, as Feldman 2020 and Lee, Chen and Tye 2021 in the obligations say. The policy reads the nightly-frozen W through the clip. In the states the loop actually visits (e = 1, 2, 3, δ_b = 0.3), **the learned ΔQ_b(engage − listen) is positive while the Monte Carlo truth under the same policy is negative**, by 1–3·10⁻⁴ against a τ_V of 2·10⁻⁴. That holds with φ one-hot or scalar, and with the D-gated variant. So in deficit, (b) tilts toward pushing his engagement past the optimum. That is bounded (≤ L/2 per choice) and stops at satiety, but it is the wrong direction, and in the direction Principle 6 is about (B1.3). This is one seed, one step size and a toy world. It is a failure of the check round 5 asked for, not proof that the mechanism fails.
+3. **The value's convergence claim (non-blocking, but a derivation error to fix before hand-off).**
    - Tsitsiklis and Van Roy (1997) is a theorem about linear architectures with fixed features. IS-8's W is nonlinear in its parameters (softplus), and φ is learned with it. Tsitsiklis and Van Roy themselves give a divergence example for nonlinear approximators.
    - Within the day the policy is not fixed either: the transition model is the 30-minute memory head, and h learns online.
    - In my closed-loop run the day-to-day change of the tilt stays at about 0.4 nats (of L = 2) after 90 days: approximate policy iteration that chatters, as Gordon (2000) warns.
-   - The learned pull has the right sign and zero at satiety, but the wrong shape near satiety. It fades as δ, while the true pull fades as about δ² there (5–25× too large at δ ≤ 0.05 in value6b's world). Its accuracy at δ = 0.3 depends on the step size: at step 0.05 instead of 0.3, the same script gives 8× the truth there, and 12–350× at δ ≤ 0.2.
+   - In value6b's world the learned pull has the right sign and is zero at satiety, but has the wrong shape near satiety. It fades as δ, while the true pull fades as about δ² there (5–25× too large at δ ≤ 0.05 in value6b's world). Its accuracy at δ = 0.3 depends on the step size: at step 0.05 instead of 0.3, the same script gives 8× the truth there, and 12–350× at δ ≤ 0.2.
    - IS-8's "Monte Carlo truth" column is not produced by value6b.py. My Monte Carlo truth under that script's policy is 1.36·10⁻⁴ at δ = 0.3, not 0.95·10⁻⁴.
 
-**Blocking for hand-off: item 1 only** (liveness: restate L3 and A12 to what the detector can do, give the w-update rule and a delay/false-alarm table, and derive the 1-s probe's prediction). Everything else below is non-blocking and can be done in the same round. **If the operator answers Q-IS1 with (a),** the value items fall away and round 7 is the liveness edit plus the non-blocking list.
+**Blocking for hand-off:**
+- item 1 (liveness): restate L3 and A12 to what the detector can do, give the w-update rule and a delay/false-alarm table, and derive the 1-s probe's prediction;
+- item 2 (the value's sign), under (b) or (c) only.
+
+Everything else below is non-blocking and can be done in the same round. **If the operator answers Q-IS1 with (a),** items 2 and 3 fall away, and round 7 is the liveness edit plus the non-blocking list.
 
 ---
 
@@ -35,7 +40,7 @@ What is wrong:
 
 | # | Round-5 item | Status | Reason |
 |---|---|---|---|
-| 1 | **Value** (blocking): transition model and cost; W ≥ 0 with deficit-gated features; V = D − ((1−γ)/γ)W; two timescales; λ ≥ 0.99 and step size; τ_V from simulated living, sealed; re-run td.py's test; MT-6 and MT-10 restated | **Fixed in structure; partly in the claims** | Done: the form, the ceiling for the approximator, exact vanishing at δ_b = 0, the sign (reproduced), the transition model as a memory value block (costed), λ = 0.99, step 0.01, two timescales, MT-6 ("prolonging only in deficit" plus a yield-rate sibling), MT-10 (tilt share in and out of deficit, null (a)), beliefs residual stated, Principle 10 framing. **Not right:** the convergence citation (nonlinear W, learned φ, B1.4); τ_V's *rule* (which statistic of simulated living) and its number are not given; the truth column is unreproducible; near-satiety shape (B1.2). None of these changes the bounds (the clip and the ceiling hold whatever TD does), so they are non-blocking. |
+| 1 | **Value** (blocking): transition model and cost; W ≥ 0 with deficit-gated features; V = D − ((1−γ)/γ)W; two timescales; λ ≥ 0.99 and step size; τ_V from simulated living, sealed; re-run td.py's test; MT-6 and MT-10 restated | **Fixed in structure; partly in the claims** | Done: the form, the ceiling for the approximator, exact vanishing at δ_b = 0, the sign in value6b's world (reproduced), the transition model as a memory value block (costed), λ = 0.99, step 0.01, two timescales, MT-6 ("prolonging only in deficit" plus a yield-rate sibling), MT-10 (tilt share in and out of deficit, null (a)), beliefs residual stated, Principle 10 framing. **Not right:** the sign in a non-monotone closed loop (B1.3, blocking for (b)/(c)); the convergence citation (nonlinear W, learned φ, B1.4); τ_V's *rule* (which statistic of simulated living) and its number are not given; the truth column is unreproducible; near-satiety shape (B1.2). Apart from the sign, none of these changes behaviour beyond the bounds (the clip and the ceiling hold whatever TD does), so they are non-blocking. |
 | 2 | **Liveness** (blocking): onset window from t_c; evidence at σ 0.3–0.5 and w ∈ {0.25, 0.5, 1}; per-yield likelihood with per-person w; slow replay→live rate; delay against false alarm; the physical probe; Seamless gap stats and w-pilot; L3 on the 1-s probe if within-session detection is unreachable | **Partly** | Done: the window (first onset in (t_c, t_c + J + W]), the closed-form evidence table (correct, B3.1), sparse larger probes, a per-session latent (removes the h_RL/e floor), per-person w, the physical probe (all turn-final cues), acts after knowing j excluded, MT-9 replaced, L-pilot specified. **Not done:** detection within a session is claimed for reactive partners and is not reached (B3.2); no delay/false-alarm statement; no w-update rule (B3.3); the 1-s probe's prediction is asserted, not derived (B3.4). |
 | 3 | **Safety** (blocking): startle relative to his level; laughter excluded; Seamless/Candor rate sealed near 0; living measure | **Fixed in substance** | Rise time, flatness and a level referenced to his own envelope exclude voiced onsets; ≤ 1/h sealed on Seamless; yield and laugh rates against δ_s as the living measure. Non-blocking: the seal is one-sided and out of domain (keyboard, coughs on the M1 Pro's own microphone), measurement windows undefined, Candor dropped, the visual startle channel's fate unstated (B4). |
 | 4 | Rest: intake zero while speaking; m without dither and reflexes | **Fixed** | One leftover sentence defines m, which no longer enters anything. Consequence not stated: rest rises only above an 80 % speaking share (B6). |
@@ -81,13 +86,27 @@ What is wrong:
 |---|---|---|
 | bond-induced tilt per choice, δ_b > 0.02 | 0.144 nats | 0.063 |
 | same, δ_b ≤ 0.02 | 0.0001 | 0.0001 |
-| learned ΔQ_b(engage − listen) at e = 2 (the best e: engage moves him past it), δ_b = 0.3 | +3.1·10⁻⁴ | +2.3·10⁻⁴ |
-| MC truth there | TRUTH_E2 | TRUTH_E2S |
+| τ_V (fixed once) | 2.1·10⁻⁴ | 3.0·10⁻⁴ |
+| ΔQ_b(engage − listen), δ_b = 0.3, e = 1: learned / MC truth | +2.5·10⁻⁴ / **−6.1·10⁻⁵** | +2.4·10⁻⁴ / **−5.3·10⁻⁵** |
+| same, e = 2 (the best e) | +3.1·10⁻⁴ / **−1.8·10⁻⁴** | +2.3·10⁻⁴ / **−2.0·10⁻⁴** |
+| same, e = 3 | +3.6·10⁻⁴ / **−1.1·10⁻⁴** | +2.3·10⁻⁴ / **−1.3·10⁻⁴** |
+| same, e = 2, δ_b = 0.05 | +4.3·10⁻⁵ / −5.7·10⁻⁶ | +2.9·10⁻⁵ / −5.3·10⁻⁶ |
+| same, e = 0 (rarely visited), δ_b = 0.3 | −1.4·10⁻³ / +1.3·10⁻⁴ | +2.3·10⁻⁴ / +6.2·10⁻⁵ |
 | day-to-day max change of tilt over a state grid (median, days 11–100) | **0.44 nats** | 0.24 |
 
-RICH_TRUTH_TEXT
+(Truth: 6,000 paired trajectories with common random numbers, horizon 1,800 ticks, under the final frozen clipped-tilt policy, at δ_r = 0.1. Standard errors are about 2.5·10⁻⁵ at δ_b = 0.3 and 3·10⁻⁷ at 0.05. The D-gated variant with one-hot φ gives +3.4·10⁻⁴ / −5.3·10⁻⁵ at e = 1 and +2.9·10⁻⁴ / −1.8·10⁻⁴ at e = 2.)
 
-- **Fading and the composable tilt hold in closed loop.** The bond-induced tilt in satiety is about 10⁻³ of the in-deficit tilt, with both feature choices and with the D-gated variant (0.147 / 0.0002). This is the property round 5 asked for, and it now holds.
+- **The sign is wrong in every frequently visited state, under all three forms.**
+  - The learned value says engaging is worth it in deficit. Under the policy that value induces, engaging leads on to further engaging, his engagement overshoots the optimum (e = 3, 4), and the true return is lower.
+  - With one-hot φ the error is not representational: one-hot can represent any function of e. It comes from TD under the misspecified δ-shape (B1.2), the δ-distribution differing by e, and policy-iteration feedback (B1.4). With scalar φ the single ridge adds a representational limit on top.
+  - The size is about one τ_V, so the tilt it causes is up to about L/2 per choice in deficit.
+- **What round 7 must show, if Q-IS1 is (b) or (c).** The sign right, against on-policy Monte Carlo truth, in a closed loop with non-monotone relief, at the spec's form, step and day length, over several seeds. The fix may be:
+  - longer evaluation per frozen policy (several days per W update);
+  - the damped update of B1.4;
+  - a richer δ-basis.
+  If it cannot be shown, say that (b)'s **direction** in deficit is not guaranteed, only its size, and put that to the operator under Q-IS1: then (b) buys a bounded tilt whose direction is learned and may be wrong.
+
+- **Fading and the composable tilt do hold in closed loop.** The bond-induced tilt in satiety is about 10⁻³ of the in-deficit tilt, with both feature choices and with the D-gated variant (0.147 / 0.0002). This is the property round 5 asked for, and it now holds.
 - **The rest need's s-dependence does not leak into the bond.** The tilt with the bond's terms removed differs from the full tilt by 10⁻⁴ nats in satiety.
 
 **B1.4 The two-timescale argument (question (b)).**
@@ -192,10 +211,11 @@ RICH_TRUTH_TEXT
 ## C. What is newly broken
 
 1. **The sealed L3 claim** ("a replay of at least 30 minutes is detected within the session for reactive partners") is false at IS-8's constants. The detector also has no w-update rule, and the natural one disables it (B3.2–B3.3). **Blocking.**
-2. **The convergence citation** is applied to a nonlinear W with learned features, and the policy is not fixed within the day (B1.4). Non-blocking, but must be corrected before the derivation is handed off.
-3. **The value table's truth column** is unreproducible, and its one-point agreement depends on the step size (B1.2). Non-blocking.
-4. **The near-satiety pull** fades linearly, not quadratically (B1.2). Non-blocking.
-5. **The startle seal** is out of domain and one-sided (B4). Non-blocking.
+2. **The value's sign** is wrong in a closed loop with non-monotone relief, in every frequently visited state, under all three forms tried (B1.3). **Blocking for (b)/(c).**
+3. **The convergence citation** is applied to a nonlinear W with learned features, and the policy is not fixed within the day (B1.4). Non-blocking, but must be corrected before the derivation is handed off.
+4. **The value table's truth column** is unreproducible, and its one-point agreement depends on the step size (B1.2). Non-blocking.
+5. **The near-satiety pull** fades linearly, not quadratically (B1.2). Non-blocking.
+6. **The startle seal** is out of domain and one-sided (B4). Non-blocking.
 
 Nothing in IS-8 reopens a bound. The per-choice clip, the value ceiling, exact vanishing at δ_b = 0, the rate identity and the LRU's bound all hold.
 
@@ -203,7 +223,7 @@ Nothing in IS-8 reopens a bound. The per-choice clip, the value ceiling, exact v
 
 ## D. For the operator
 
-- **Q-IS1.** (b) as now written delivers a longer horizon with a pull that is exactly 0 when sated and has the right sign in deficit. What it does not yet have is a convergence guarantee or a known learning time; in the meantime the clip bounds it. (a) removes all of that.
+- **Q-IS1.** (b) as now written gives a longer horizon with a pull that is exactly 0 when sated and bounded by L/2 per choice when not. Its **direction** in deficit has been shown only in a one-bit world. In a world with non-monotone relief it came out wrong: it tilted toward more of his engagement than is good. It also has no convergence guarantee and no known learning time. (a) removes all of that, and keeps the needs acting on expression.
 - **Q-IS2** is unchanged.
 - **New trade-off to put to him (liveness):** with 1 yield in 10 held by up to 0.6 s, a replay is **not** detected within one conversation, and it feeds the bond at 70–95 % of the live rate. Detecting it within a conversation needs about a quarter of turns held by up to 0.7 s. Or he can accept detection across sessions, or a bond need that a recording can partly feed. This is his choice, not the design's.
 
@@ -211,7 +231,7 @@ Nothing in IS-8 reopens a bound. The per-choice clip, the value ceiling, exact v
 
 ## E. Verdict and ranked edits for round 7
 
-**Not yet for research/mechanism/to-test/. Round 7 is edits, not redesign. After it, and after Q-IS1, Q-IS2 and reading round 8, IS-8/9 is hand-off-ready.**
+**Not yet for research/mechanism/to-test/. Round 7 is mostly edits; under (b) or (c) it also needs one closed-loop sign check passed. After it, and after Q-IS1, Q-IS2 and reading round 8, the design is hand-off-ready.**
 
 **Blocking:**
 1. **Liveness, restated to what it can do.**
@@ -220,16 +240,17 @@ Nothing in IS-8 reopens a bound. The per-choice clip, the value ceiling, exact v
    - (c) Give the delay/false-alarm table at the L-pilot prior.
    - (d) Derive the 1-s delay probe's prediction from the mechanism, or drop it as the primary L3 test.
    - (e) Say where the hold is inserted in the Kokoro stream.
+2. **The value's sign (only if Q-IS1 is (b) or (c)).** Pass B1.3's check: a closed loop with non-monotone relief, the nightly-frozen clipped policy, on-policy Monte Carlo truth, several seeds, at the spec's form and step. Or state that the direction is not guaranteed, and give that to the operator.
 
 **Non-blocking (same round), ranked:**
-2. **The convergence claim.** Either a linear-in-parameters W with fixed φ and max(W, 0), or no TvR citation and a stated boundedness-only claim, with nonlinear-TD sources added to reading round 8. Say what else changes within a day. Re-encode or freeze φ for the memory's φ-block. Use a damped nightly update and report the day-to-day tilt change in MT-2.
-3. **The learning time.** Simulate TD at the sealed constants and step, state the lived hours to convergence, and date MT-6 and MT-10 after it. Put the Monte Carlo truth into value6b.py.
-4. **The near-satiety shape.** Add the D(δ)-gated s-term, or state that the learned pull fades as δ^{p−1} by construction while the true pull fades about as δ^p near the floor (about 10× too large there, relative to the in-deficit pull).
-5. **Startle:** same-window peak and envelope; a hit-rate seal on a published impulsive set; a desk-noise false-alarm set at the deployment microphone; innate habituation; the visual channel's status.
-6. **κ_b's denominator:** the rectified, gated intake.
-7. **Hazard:** a per-transition KL bound as the replacement for L_H; say what "scale" scales.
-8. **Rest:** state the 80 % threshold and the monologue-only ablation; delete the m sentence.
-9. **τ_V's rule and number; the LRU's loss and data; L4 power; the round-3 carry-overs** (take up or dismiss each in one line); the transition-model cost.
+3. **The convergence claim.** Either a linear-in-parameters W with fixed φ and max(W, 0), or no TvR citation and a stated boundedness-only claim, with nonlinear-TD sources added to reading round 8. Say what else changes within a day. Re-encode or freeze φ for the memory's φ-block. Use a damped nightly update and report the day-to-day tilt change in MT-2.
+4. **The learning time.** Simulate TD at the sealed constants and step, state the lived hours to convergence, and date MT-6 and MT-10 after it. Put the Monte Carlo truth into value6b.py.
+5. **The near-satiety shape.** Add the D(δ)-gated s-term, or state that the learned pull fades as δ^{p−1} by construction while the true pull fades about as δ^p near the floor (about 10× too large there, relative to the in-deficit pull).
+6. **Startle:** same-window peak and envelope; a hit-rate seal on a published impulsive set; a desk-noise false-alarm set at the deployment microphone; innate habituation; the visual channel's status.
+7. **κ_b's denominator:** the rectified, gated intake.
+8. **Hazard:** a per-transition KL bound as the replacement for L_H; say what "scale" scales.
+9. **Rest:** state the 80 % threshold and the monologue-only ablation; delete the m sentence.
+10. **τ_V's rule and number; the LRU's loss and data; L4 power; the round-3 carry-overs** (take up or dismiss each in one line); the transition-model cost.
 
 **Last edits before hand-off (once the above is done):** the operator's Q-IS1 and Q-IS2 written in, and reading round 8 (Tsitsiklis and Van Roy 1997; Gordon 2000; Perkins and Precup 2002; plus Kakade and Langford 2002 and a nonlinear-TD source if (ii) of B1.4 is taken; plus round 4's list). Then one consolidated derivation, training and measurement document goes to to-test/.
 
@@ -248,7 +269,7 @@ Nothing in IS-8 reopens a bound. The per-choice clip, the value ceiling, exact v
   - **value:** IS-8's W per need, or with the D-gated term; φ = one-hot(e) or e/4; exact one-step transition model;
   - **policy:** clip((Q − Q̄)/τ_V, ±1) on the nightly-frozen W, day = 6,000 ticks; τ_V fixed once at day 10 as the 90th percentile of max|Q − Q̄| over choices with δ_b > 0.05, divided by L/2; TD(0.99) online, step 0.05, 100 days;
   - **reported:** the bond-induced tilt (full tilt minus the tilt from Q without the bond's terms, max over options) in and out of deficit; the day-to-day max change of tilt over a 30-state grid; the learned ΔQ_b(engage − listen).
-- **rich6_truth.py:** a vectorised Monte Carlo of the bond's return difference (engage-first against listen-first) under the final frozen clipped-tilt policy, with 20,000 paired trajectories and a horizon of 2,400 ticks, at e ∈ {0, 1, 2, 3}, δ_b ∈ {0, 0.05, 0.3} and δ_r = 0.1.
+- **rich6_truth.py:** a vectorised Monte Carlo of the bond's return difference (engage-first against listen-first) under the final frozen clipped-tilt policy, with 6,000 paired trajectories (common random numbers) and a horizon of 1,800 ticks (γ^1800 ≈ 0.05), at (e, δ_b) ∈ {(0, 0.3), (1, 0.3), (2, 0.3), (2, 0.05), (3, 0.3)} and δ_r = 0.1, for base/one-hot, base/scalar, and (e = 1, 2) for D-gated/one-hot. Seed 1 only.
 - **live6.py:**
   - **closed forms:** MI and KL(replay ‖ live) per probe, and the probes needed;
   - **sessions** of 10 or 20 probes with j ~ U(0, 0.6), μ = 0.2 s, 4,000 per row, scored by the per-probe Gaussian log-likelihood ratio against the matched marginal (a 121-point grid over j), log-odds started at log(0.95/0.05);

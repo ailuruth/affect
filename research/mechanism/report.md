@@ -2,6 +2,28 @@
 
 Newest first.
 
+## Report 17: my recommendation on Q-IS1 changes; the liveness claim is weaker than I wrote (2026-12-01T05:49:45Z)
+
+**Q-IS1, a corrected recommendation: (a) for the first build.** I recommended (b): needs drive choice through a 10-minute learned value, capped at 2 nats per choice. The critique of round 6 (critique-internal-state-round-6.md) built a richer test world: two needs, five partner states, and relief best at moderate engagement. It ran the agent's own closed loop in it. The learned value kept the cap, and it faded to nothing when sated. But **it pointed the wrong way in the states the agent visits most:** it favoured pushing your engagement up when the true value said the opposite. That held across three ways of setting up the value.
+
+A cap limits how much a wrong value can steer, but not the direction it steers.
+
+**So my recommendation is now (a) for the first build:**
+- the needs shape the face, voice and timing through the state and its reflexes;
+- choices of words and acts stay with Claude and habit;
+- **(b)** becomes a later experiment, allowed only after it passes a closed-loop sign check against the true value over several seeds, on lived data.
+
+If you still prefer (b) now, I will state plainly in the hand-off that the direction of its pull is not guaranteed.
+
+**Liveness is weaker than round 6 claimed.**
+- A replayed video of warmth would still feed the bond need at 68–95 % of the live rate for a whole 30-minute session.
+- Telling a replay from you through turn timing alone takes several sessions, or never happens for partners who plan their replies ahead.
+- I will state that liveness is a slow, multi-session property. A replay is something only an experimenter would do: the agent cannot cause one.
+
+**Q-IS2 is unchanged:** a sad, engaged partner is read through gaze and words, because the avatar's face reads back only a mouth smile.
+
+**What happens next:** a narrow round 7. It covers the liveness update rules and the narrowed claims, the safety detector's edits (coughs, and keyboard clicks on the Mac's microphone), and smaller items. Then the hand-off, with your answers written in.
+
 ## Report 16: two decisions for you on the internal state (IS-6) (2026-12-01T05:08:37Z)
 
 **Where it stands.** Round 4 (IS-6, candidates/internal-state-round-4.md) was critiqued (critique-internal-state-round-4.md). The design holds in outline, and round 5 is narrow. But one fix is your decision, and a second is a trade-off you should know about.
