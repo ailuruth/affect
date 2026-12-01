@@ -8,6 +8,7 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 - [adopt-maai-timing.md](adopt-maai-timing.md): adoption note, MaAI `train/` for the timing model on Seamless.
 - [adopt-mediapipe-seamless.md](adopt-mediapipe-seamless.md): adoption note, re-extracting Seamless faces with MediaPipe into the live channel space.
 - [adopt-renderer-aec.md](adopt-renderer-aec.md): adoption notes, LAM_WebRender pinning, browser echo cancellation, server-side AEC3.
+- [adopt-live-audio-chain.md](adopt-live-audio-chain.md): adoption note joining B1, B2 and B4: AEC3 → Kyutai words as the barge-in gate → MaAI, with the files to change.
 - [voice-expressive-tts.md](voice-expressive-tts.md): for the voice session. Expressive local TTS with non-verbal tags, quality evidence, Mac paths, aligners for timings, WORLD conflicts, evaluation tools.
 
 Rules used throughout:
@@ -17,6 +18,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v13 (2026-12-01, 09:40Z):** new adopt-live-audio-chain.md, which joins B1, B2 and B4 into one chain with file-level changes. Found: the pinned Kyutai `-mlx` checkpoint lacks the end-of-turn heads (they are in `-candle`).
 - **v12 (2026-12-01, 09:36Z):** B3 parity checked: mlx-audio's Kokoro gives the same word timings as `kokoro` pip. No change in ranking.
 - **v11 (2026-12-01, 09:30Z):** data-session findings from five Seamless files (checks.md):
   - `AU_MAP`'s FUN and LPR map to FAU columns that are constant in the release.
@@ -182,6 +184,8 @@ Rules used throughout:
      - Its end-of-turn head read 0.25 during and 0.85 after, as on clean audio.
      - Without AEC it transcribed the agent's own speech as the user.
      - So the project's live recogniser, after AEC, is the barge-in detector. MaAI supplies the hold/shift and backchannel predictions around it.
+   - **Checkpoint detail:** the pinned `kyutai/stt-1b-en_fr-mlx` weights (models.lock `7c21d5ad…`) have **no** end-of-turn heads. Kyutai's MLX script loads `kyutai/stt-1b-en_fr-candle` for `--vad`. Words alone need no change; using the end-of-turn head means re-pinning.
+   - **Adoption note: [adopt-live-audio-chain.md](adopt-live-audio-chain.md).**
    - **From Unmute:** an interrupt gate on Kyutai STT's semantic-VAD heads (exposed in moshi-mlx), and VAD interrupts ignored for the first ~3 s while AEC converges.
    - **From LiveKit:** a false-interruption resume (pause, then resume if no words follow within 2 s), and 1 s windows at the start and end of each bot turn where backchannels are ignored.
    - **What changes:** the server's speech-output control. No new dependency.
