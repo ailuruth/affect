@@ -260,3 +260,30 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - Kyutai STT's semantic VAD on the AEC output (as Unmute does);
   - LiveKit-style "pause, then resume if no words follow".
 - Synthetic echo; the real MacBook path is unmeasured.
+
+## Kyutai STT words and end-of-turn head as the barge-in signal, with and without AEC3 (2026-12-01, 09:16–09:19Z)
+
+**Set-up:**
+- PyPI `moshi==0.2.13` (PyTorch, CPU, float32), checkpoint `kyutai/stt-1b-en_fr-candle` (CC-BY-4.0). This is the repo that carries the extra VAD heads; its `stt_config` reads `audio_delay_seconds` 0.5, `audio_silence_prefix_seconds` 0.0.
+- `LMGen(temp=0)`, `step_with_extra_heads` per 80 ms Mimi frame, as in Kyutai's `stt_from_file_pytorch.py`. `heads[2]` is the end-of-turn probability their scripts threshold at 0.5.
+- Same 34 s synthetic files as the MaAI and AEC3 checks:
+  - user's clean voice alone;
+  - mic with the agent's echo (40 ms, reverberant);
+  - that mic after livekit AEC3.
+- Word times below are emission time minus the model's 0.5 s delay. The barge-in starts at 17.9 s (Kokoro adds ~0.4 s of leading silence).
+- Speed: 53–75 s per 34 s file on 4 container CPU threads. The project runs the MLX build on the Mac, so this is not its speed.
+
+**Results:**
+
+| Mic | Words emitted | End-of-turn head: during barge-in / 0.5 s after it ends |
+|---|---|---|
+| user clean | "Really, I always thought it was just the moon pulling the water around." (10.8–13.7 s) and "Wait, wait, sorry, can I ask something about the bathtub?" (18.4–20.9 s) | 0.26 / 0.88 |
+| mic with echo, no AEC | **the agent's whole speech as user words** ("I was reading about tides this morning …", 1.1–9.1 s, 15.7–25.2 s), interleaved with the user's words | 0.02 / 0.00 |
+| mic after AEC3 | exactly the user's words, at the same times as clean (barge-in "Wait, wait, sorry. Can I ask something about the bathtub?" 18.5–20.9 s); no agent words | 0.25 / 0.85 |
+
+**Reading:**
+- After AEC3, Kyutai STT recovered the barge-in completely, even though AEC3 attenuated the user's voice there by ~14 dB. MaAI's `vad` fell to 0.44 there, and Silero saw only fragments.
+- Its end-of-turn head behaves as on clean audio.
+- Without AEC, it transcribes the agent's own voice as the user, and the end-of-turn head collapses during the agent's speech.
+- So the barge-in gate can be "Kyutai words on the AEC3 output", with the end-of-turn head for yielding back, as Unmute does. It still needs AEC in front.
+- On a real MacBook echo path (unmeasured), AEC residue could differ.

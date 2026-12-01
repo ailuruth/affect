@@ -17,6 +17,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v9 (2026-12-01, 09:19Z):** B4 now names a tested gate. Kyutai STT words on the AEC3 output caught the full barge-in where MaAI's `vad` and Silero did not; without AEC, Kyutai transcribed the agent's own speech (checks.md).
 - **v8 (2026-12-01, 09:15Z):** new voice-expressive-tts.md for the voice session (non-verbal tags and quality first, speed not a filter). The "Notes for the other sessions" voice entry is rewritten from it.
 - **v7 (2026-12-01, 09:14Z):**
   - **B1 rewritten** with the renderer/AEC note (adopt-renderer-aec.md) and a composite check:
@@ -168,6 +169,11 @@ Rules used throughout:
    - **Install trap:** its first run installs spaCy `en_core_web_sm` from GitHub, so an offline Mac needs it supplied in advance.
 4. **Copy proven barge-in mechanics into the own loop.** *Adapt.*
    - **Why this matters more after the checks:** after AEC3, the user's barge-in reaches MaAI's `vad` at 0.44 (0.74 on a clean mic), and Silero sees only fragments, because AEC3 attenuates the user during double-talk. Barge-in therefore needs a gate built for it, not only a VAD threshold.
+   - **The gate the checks support:** Kyutai STT words on the AEC3 output.
+     - After AEC3, Kyutai STT (`stt-1b-en_fr-candle`, the checkpoint with VAD heads) transcribed the barge-in word for word, at the clean-mic times, with no agent words.
+     - Its end-of-turn head read 0.25 during and 0.85 after, as on clean audio.
+     - Without AEC it transcribed the agent's own speech as the user.
+     - So the project's live recogniser, after AEC, is the barge-in detector. MaAI supplies the hold/shift and backchannel predictions around it.
    - **From Unmute:** an interrupt gate on Kyutai STT's semantic-VAD heads (exposed in moshi-mlx), and VAD interrupts ignored for the first ~3 s while AEC converges.
    - **From LiveKit:** a false-interruption resume (pause, then resume if no words follow within 2 s), and 1 s windows at the start and end of each bot turn where backchannels are ignored.
    - **What changes:** the server's speech-output control. No new dependency.
