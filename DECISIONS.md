@@ -1721,3 +1721,17 @@ The remaining holdings are listed for the operator's decision; none were removed
 
 **When:** only while the voice session is not measuring. At recording time it was running bench.py on its "breeze" candidate; the removal waits for the first gap.
 - **Done (2026-12-01T08:36:32Z),** in a gap of the voice session's measuring: research/data/m6 and runtime/vap are removed. Free disk is 39 GB.
+
+## D179. Q51's lag measurement built; its first run failed and is fixed (recorded 2026-12-01T10:38:00Z)
+
+**Tool:** tools/kyutai_seamless_lag.py.
+- It feeds the live Kyutai recogniser (the engine's Kyutai class) one naturalistic train channel at a time.
+- A word's arrival is the end of the 80-ms frame holding its last piece; its lag is arrival minus the word's end in Seamless's own alignment, over the monotonically matched words only.
+- Only the lags and counts are kept (research/data/kyutai_lag/, outside git), and the audio is streamed and deleted.
+- It runs only in gaps: before each file it checks that no voice measurement runs, each call is bounded (--minutes), and it resumes where it stopped.
+
+**The first run failed:**
+- The repository's environment has no soundfile, and the per-file error handler caught it, so the loop fetched hundreds of audio files (each deleted at once) and failed on each, until it stopped because the voice session began measuring.
+- Nothing was kept, but downloads and load were wasted.
+- **Fixed:** WAV is read with scipy (scaled by its integer type), and three consecutive failures stop the run, so a systematic error cannot loop again.
+- The next run, in a gap, starts with one file.
