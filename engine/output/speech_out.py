@@ -51,6 +51,7 @@ class SpeechOut:
         self.pending = {}               # id -> {"words", "template", "sent_at", "t_start", "duration_s"}
         self.next_id = 1
         self.heard = []
+        self.holds = []                 # [t_pause, t_resume or None] on the engine clock, from pause()/resume()
 
     def say(self, reply: dict) -> int:
         """reply: Speech.speak's dict. Returns its id."""
@@ -69,11 +70,27 @@ class SpeechOut:
 
     def pause(self) -> None:
         import json
+        if not self.holds or self.holds[-1][1] is not None:
+            self.holds.append([self.clock(), None])
         self.send(json.dumps({"pause": True}))
 
     def resume(self) -> None:
         import json
+        if self.holds and self.holds[-1][1] is None:
+            self.holds[-1][1] = self.clock()
         self.send(json.dumps({"resume": True}))
+
+    def position(self, rid: int, now: float | None = None):
+        """Seconds into reply rid's audio at `now` (pauses taken out), or None before its start is known: what the
+        mouth follows. Loopback carries the pause and resume in well under a millisecond, so the engine's own times of
+        pause() and resume() stand for the page's."""
+        p = self.pending.get(rid)
+        if p is None or p["t_start"] is None:
+            return None
+        now = self.clock() if now is None else now
+        t0 = p["t_start"]
+        held = sum(max(0.0, min(now, b if b is not None else now) - max(t0, a)) for a, b in self.holds)
+        return now - t0 - held
 
     def report(self, msg: dict):
         """A playback report from the page; returns the OwnHeard it completes, if any."""

@@ -1,5 +1,5 @@
---- a/integration/ailurini/serve.py	2026-12-01 22:47:07
-+++ b/integration/ailurini/serve.py	2026-12-01 22:47:07
+--- a/integration/ailurini/serve.py	2026-12-01 23:35:20
++++ b/integration/ailurini/serve.py	2026-12-01 23:35:20
 @@ -6,7 +6,7 @@
  
  Ailurini starts this as a child process and talks to it only through the pipe:
@@ -28,3 +28,17 @@
          self.hush()
          rid = self.current = self.out.say(reply)
          await self._move_mouth(rid, mouth, FPS)
+@@ -90,10 +92,10 @@
+         from engine.output.rig import render_frame
+         deadline = time.monotonic() + len(mouth) / fps + 10.0
+         while rid in self.out.pending and time.monotonic() < deadline:
+-            t_start = self.out.pending[rid]["t_start"]
++            pos = self.out.position(rid)                # seconds into her audio, pauses taken out (D181)
+             v = None
+-            if t_start is not None:
+-                k = int((time.monotonic() - t_start) * fps)
++            if pos is not None:
++                k = int(pos * fps)
+                 v = mouth[k] if 0 <= k < len(mouth) else None
+             self.hub.push(render_frame(self.rest, time.time(), viseme=v))
+             await asyncio.sleep(1 / fps)

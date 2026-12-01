@@ -1,5 +1,5 @@
---- a/engine/voice/live.py	2026-12-01 22:47:07
-+++ b/engine/voice/live.py	2026-12-01 22:47:07
+--- a/engine/voice/live.py	2026-12-01 23:35:20
++++ b/engine/voice/live.py	2026-12-01 23:35:20
 @@ -60,7 +60,7 @@
              yield self.tts.speak(text)
  
@@ -25,3 +25,17 @@
          finally:
              await queue.put(None)
              await mouth
+@@ -88,10 +93,10 @@
+             rid, mouth = item
+             deadline = time.monotonic() + len(mouth) / FPS + 10.0
+             while rid in self.out.pending and time.monotonic() < deadline:
+-                t_start = self.out.pending[rid]["t_start"]
++                pos = self.out.position(rid)            # seconds into her audio, pauses taken out (D181)
+                 v = None
+-                if t_start is not None:
+-                    k = int((time.monotonic() - t_start) * FPS)
++                if pos is not None:
++                    k = int(pos * FPS)
+                     v = mouth[k] if 0 <= k < len(mouth) else None
+                 self.hub.push(render_frame(self.rest, time.time(), viseme=v))
+                 await asyncio.sleep(1 / FPS)

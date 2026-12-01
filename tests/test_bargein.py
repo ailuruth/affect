@@ -50,8 +50,7 @@ def test_speech_out_shifts_words_by_pauses():
     import numpy as np
     from engine.output.speech_out import SpeechOut
     sent = []
-    clock = iter([100.0])
-    out = SpeechOut(sent.append, clock=lambda: next(clock))
+    out = SpeechOut(sent.append, clock=lambda: 100.0)
     rid = out.say({"audio": np.zeros(24000 * 3), "fs": 24000, "words": [("one", 0.5), ("two", 1.5), ("three", 2.5)]})
     out.pause()
     assert sent[-1] == '{"pause": true}'
@@ -60,3 +59,21 @@ def test_speech_out_shifts_words_by_pauses():
     oh = out.report({"id": rid, "event": "end", "played_s": 3.0})
     assert [round(t, 3) for t in oh.t_word_end] == [100.5, 102.3, 103.3]
     assert not oh.interrupted
+
+
+def test_position_takes_pauses_out():
+    import numpy as np
+    from engine.output.speech_out import SpeechOut
+    now = [100.0]
+    out = SpeechOut(lambda m: None, clock=lambda: now[0])
+    rid = out.say({"audio": np.zeros(24000 * 4), "fs": 24000, "words": [("a", 1.0)]})
+    assert out.position(rid) is None
+    out.report({"id": rid, "event": "start", "lag_ms": 0})
+    now[0] = 101.0
+    assert abs(out.position(rid) - 1.0) < 1e-9
+    out.pause()
+    now[0] = 102.5
+    assert abs(out.position(rid) - 1.0) < 1e-9                    # frozen while paused
+    out.resume()
+    now[0] = 103.0
+    assert abs(out.position(rid) - 1.5) < 1e-9

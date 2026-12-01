@@ -10,6 +10,13 @@ Neither patch changes anything else in its file.
 | `voice-live.patch` | the voice session (`engine/voice/live.py`) | `StreamingVoice.say` builds each sentence's mouth with `lipsync.mouth` instead of `visemes.track`, before the sentence is sent. Ming lines have no phonemes, so they get the learned mouth; Kokoro fallback lines get the blend. |
 | `ailurini-serve.patch` | the Ailurini session (`integration/ailurini/serve.py`) | `Voice.say` builds the reply's mouth with `lipsync.mouth` (the blend, Kokoro). The docstring names the new module. |
 
+**Also in both patches (added 2026-12-01, with the barge-in gate):** the mouth loop indexes her mouth by
+`SpeechOut.position(rid)`, which gives seconds into her audio with pauses taken out, instead of wall time since her
+start. When the gate pauses her playback, her mouth then holds still and picks up where her voice resumes.
+- **Verified:** both patched paths ran from a clean checkout with a 1-s pause. The mouth frames changed by 0.0 during
+  the pause, against up to 0.33 per frame while she spoke.
+- **Needs:** engine/output/speech_out.py as of D181 step 1 (`position`, `pause`, `resume`), already on main.
+
 Apply from the repository root, after pulling:
 
 ```
@@ -56,7 +63,8 @@ The values are each channel's maximum over the frames.
 
 - **The voice session:** "D181 step 3: please apply research/build/patches/d181-learned-mouth/voice-live.patch to
   engine/voice/live.py. Ming lines then get callable-lipsync's mouth and jaw from engine/output/lipsync.py
-  (AFFECT_MOUTH=viseme restores today's mouth). It was checked with Kokoro only; please check one Ming reply."
+  (AFFECT_MOUTH=viseme restores today's mouth), and the mouth holds still while the barge-in gate pauses her. It was
+  checked with Kokoro only; please check one Ming reply."
 - **The Ailurini session:** "D181 step 3: please apply research/build/patches/d181-learned-mouth/ailurini-serve.patch
   to integration/ailurini/serve.py. Her mouth in the window becomes the viseme track blended with the learned mouth
-  (AFFECT_MOUTH=viseme restores today's)."
+  (AFFECT_MOUTH=viseme restores today's), and it holds still while her playback is paused."
