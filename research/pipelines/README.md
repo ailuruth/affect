@@ -11,6 +11,7 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 - [adopt-live-audio-chain.md](adopt-live-audio-chain.md): adoption note joining B1, B2 and B4: AEC3 → Kyutai words as the barge-in gate → MaAI, with the files to change.
 - [adopt-voice-path.md](adopt-voice-path.md): adoption note for B3, Kokoro through mlx-audio with per-sentence output.
 - [adopt-audio-face.md](adopt-audio-face.md): adoption note for B5, a learned audio → ARKit mouth blended with the viseme track in `integration/ailurini/serve.py`.
+- [adopt-extraction-job.md](adopt-extraction-job.md): adoption note for A4–A6, one restartable cloud job for Seamless words, VAD, pitch and face into Parquet shards, prototyped on two files.
 - [voice-expressive-tts.md](voice-expressive-tts.md): for the voice session. Expressive local TTS with non-verbal tags, quality evidence, Mac paths, aligners for timings, WORLD conflicts, evaluation tools.
 
 Rules used throughout:
@@ -28,6 +29,7 @@ Rules used throughout:
 
 ## Version log
 
+- **v20 (2026-12-01, 09:51Z):** new adopt-extraction-job.md (A4–A6) with a two-file prototype run. Every top pick in both areas now has an adoption note.
 - **v19 (2026-12-01, 09:47Z):** A4 corrected: Q51 is moot (research/questions.md), so the Kyutai cloud pass is justified by the timing model's inputs only.
 - **v18 (2026-12-01, 09:46Z):** new adopt-audio-face.md (B5). Every top pick in area B now has an adoption note.
 - **v17 (2026-12-01, 09:46Z):** new adopt-voice-path.md (B3). Found: `Speech.speak` returns only after the whole reply is rendered, so per-sentence yielding is the main latency step, independent of the backend.
@@ -143,6 +145,11 @@ Rules used throughout:
 6. **Job and storage pattern: a plain idempotent shard script, with Parquet + zstd feature shards.** *Adopt.*
    - The script writes a temporary file, renames it on completion, and skips finished shards using `done.json`. This makes it restartable on any rented GPU. SkyPilot or Modal around it is optional.
    - **What changes:** the cloud job's output format. The Mac-side per-file `.npz` under research/data/ can stay.
+   - **Prototyped (checks.md):** two Seamless files through the adopted pieces (requests + Retry, PyAV, MediaPipe, `face_map`, SwiftF0, pyarrow).
+     - Speed: 1.8× real time per CPU process.
+     - Output: ~18 MB of Parquet per participant-hour; read-back in 0.06 s.
+     - A rerun skipped the finished shard.
+   - **Adoption note: [adopt-extraction-job.md](adopt-extraction-job.md).**
    - **Skip:** Ray, NeMo Curator, datatrove, MDS, LitData and Lance. They are more than one operator on one machine needs.
    - **Downloads need timeouts and retries.** D174 records the M6 extraction hanging for hours on a dropped connection, because `urllib.request.urlretrieve` has no timeout; a 120 s socket timeout was added afterwards.
      - Use a client with explicit timeouts and retry with backoff, e.g. `requests` with `urllib3.util.Retry`, or `huggingface_hub`'s downloader for the HF shards.

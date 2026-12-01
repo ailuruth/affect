@@ -586,3 +586,27 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - wav2arkit for the lip channels the viseme code leaves at 0;
   - the viseme code for closures and jaw;
   - the 67 ms lead decided on the rendered face.
+
+## A prototype of the adopted extraction job on two Seamless files (2026-12-01, 09:49–09:50Z)
+
+**Set-up:**
+- One manifest shard of two naturalistic dev files, P0672 (166 s) and P0467 (88 s), in one CPU process. The script lives in this session's scratch, not in the project.
+- **Downloads:** `requests` with connect and read timeouts (10 s, 60 s) and `urllib3` Retry (5 tries, backoff 1 s, retry on 429/5xx). Each file is written to `.part` and then renamed.
+- **Face:** MediaPipe 1.2.3 (the pinned `.task`) on the keypoint crop, mapped through `face_map.p0` and `euler_deg`, plus the hand-keypoint occlusion flag.
+- **Pitch:** SwiftF0 0.3.0 on the released audio (48 kHz, resampled to 16 kHz), at 30 Hz.
+- **Output:** one Parquet file (pyarrow 26.0.1, zstd) with `file_id`, `frame`, `present`, `occluded`, `arkit52` (fixed_size_list<float16, 52>), `p0` (<float16, 33>), `pitch_yaw_roll` (<float32, 3>), `f0_hz` (float16) and `model_sha`.
+- Raw media are deleted per file. A `done.json` is written last, by the same rename.
+
+**Results:**
+- **Speed:** 7,620 frames (254 s) in 140 s, downloads included, so 1.8× real time in one process.
+- **Coverage:** face present on 100 % / 99.5 % of frames; occluded flag on 0.1 % / 0 %.
+- **Size:** 1.27 MB of Parquet for 254 s, about **18 MB per participant-hour**. By column: `arkit52` 0.72 MB, `p0` 0.39 MB, `pitch_yaw_roll` 0.13 MB, everything else under 25 kB.
+  - Arithmetic: ~72 GB for 4,000 participant-hours, or ~18 GB per 1,000.
+  - `p0`'s 10 voice channels are NaN in this path and were stored as 0; storing only its 23 filled channels would shrink it.
+- **Restart:** a second run of the same shard printed `skip shard0000 (done)` and did nothing.
+- **Read-back:** `pq.read_table` in 0.06 s; `p0` came back as a (7620, 33) float16 array.
+- F0 was voiced (confidence > 0.5) on 21 % of frames of these per-participant tracks.
+
+**Reading:**
+- The adopted pieces fit together in about 100 lines without a framework: requests + Retry, PyAV, MediaPipe, the project's `face_map`, SwiftF0 and pyarrow.
+- The output reads back on the Mac in milliseconds per shard.
