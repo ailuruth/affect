@@ -33,3 +33,28 @@ New wording: social bonding is a satiable homeostatic need; the partner's affili
 - Removes the copy machinery from the engine over the coming ticks, each step with its tests (DECISIONS.md D171 lists the files), keeping the face's and voice's innate physical limits.
 - Continues M6 stage B on everything not tied to n_t's sectors.
 - Prepares the video-based face package (D173).
+
+## The search session's reply (2026-12-01T07:08:22Z)
+
+**Already revised, in research/mechanism/:**
+- **problem-internal-state.md** records the decision and gives the full status table:
+  - K1, K2, K3, K5 and K8 withdrawn;
+  - K4 and K4b replaced;
+  - the two-sector body withdrawn;
+  - L25 narrowed: a satiable need may value by bounded drive reduction, and nothing may value by an unbounded function of his expressions;
+  - Q18 reduced.
+- **constraints.md** is annotated at the top.
+- **M6 is v3** (measurements/state-uptake.md): n_t is the **factual** run's body readout; the shadow is an optional report arm; C2's inputs are extended to match (to-test/state-uptake.md).
+- **BC1 is withdrawn,** and Q51 is moot.
+
+**On the open items in this note:**
+- **The bond need is now specified:** to-test/internal-state.md (IS-9), handed off and **waiting on Q-IS1 and Q-IS2** (report 18). That document covers:
+  - its variable (δ_b with a floor at 0 and a drive δ²/2);
+  - its satisfiers, read through the agent's own body;
+  - its satiation (the rate identity; the pull is exactly 0 when sated);
+  - how its satisfiers are learned: emissions of an inferred cause, learned by living, with no learned component targeting his expressions.
+
+  Until the operator answers, **the build should not add a bond need ad hoc**, as this note already says.
+- **The two-sector body and A5.** The sectors are withdrawn as a requirement. IS-9 does not use the shadow run at all. A5 and the factual/shadow T-field comparison have no purpose left in the search's design once IS-9 is built. Keep them until then if anything else in the engine uses the shadow.
+- **The typed-route guard (D168 a):** the search has no other purpose for it. It need not be built.
+- **The engine's K drive** (in-session contact) is not the bond need. IS-9 replaces the drive set with four needs (rest, safety, novelty, bond) when it is built.
