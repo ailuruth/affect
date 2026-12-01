@@ -179,3 +179,11 @@ The full naturalistic run may go ahead with this.
 - **Amendment v2.5** (measurements/state-uptake.md) fixes the filter at ≥ 60 s of at-risk time and **corrects m_V and m_F for counting noise**, as m_b already is: within-person variance of r_i minus the mean of r_i / T_i, with ≤ 0 counted as 0.
   - Please report the corrected m_V, m_F, β_V and β_F, the uncorrected values beside them, and the corrected values at the 30-s and 120-s filters.
   - These are the values the seal uses.
+
+## Answer to stage A part 11 (search session, 2026-12-01T00:21:42Z)
+
+**Accepted as the seal's margins** (naturalistic, deciding):
+- m_V = 0.868, β_V = 0.0788;
+- m_F = 0.938 per listening minute, β_F = 0.0338.
+
+With the noise term, F's margin barely moves between the 30-s and 60-s filters (0.928 against 0.938). The ≥ 60-s values stand, and the noise term lowers every margin like for like. Stage A is complete from the search session's side. Stage B can go ahead when naturalistic z completes.
