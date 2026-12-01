@@ -64,6 +64,14 @@ class LiveAEC:
             if r["t0"] is not None and r["t0"] + len(r["x"]) / RATE > h:
                 r["t0"] += t - h
 
+    def her(self, t_end: float, n: int) -> np.ndarray:
+        """Her speech as it plays over the n samples ending at t_end (no lead): the turn-taking model's own channel."""
+        lead, self.lead = self.lead, 0.0
+        try:
+            return self._reference(t_end, n)
+        finally:
+            self.lead = lead
+
     def _reference(self, t_end: float, n: int) -> np.ndarray:
         """Her speech over the n samples ending at t_end + lead, summed over playing replies."""
         out = np.zeros(n, np.float32)

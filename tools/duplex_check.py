@@ -1,6 +1,7 @@
 """D181 step 1, the live check of the whole audio chain with the barge-in gate: the page's mic (Chrome's own echo
-cancellation on), the engine's AEC3 with her PCM as the reference (engine/boundary/aec.py), Kyutai's words and the
-backchannel detector on its output, the gate (engine/boundary/bargein.py) pausing, resuming or stopping her playback
+cancellation on), the engine's AEC3 with her PCM as the reference (engine/boundary/aec.py), Kyutai's words, the
+backchannel detector and the turn-taking model (engine/boundary/turn.py) on its output, the gate
+(engine/boundary/bargein.py) pausing, resuming or stopping her playback
 (engine/output/speech_out.py, web/speech.js). Numbers only are kept (Principle 7); no audio is written.
 
 She talks in a steady stream of replies through three timed phases; the operator follows the printed cue:
@@ -24,6 +25,23 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "build" / "duplex"
 RATE = 16000
+
+
+def _rss_gb(pids) -> float:
+    import subprocess
+    pids = [str(p) for p in pids if p]
+    if not pids:
+        return 0.0
+    out = subprocess.run(["ps", "-o", "rss=", "-p", ",".join(pids)], capture_output=True, text=True).stdout
+    return sum(int(x) for x in out.split()) / 1e6
+
+
+def _chrome_pids() -> list:
+    import subprocess
+    out = subprocess.run(["pgrep", "-f", "Google Chrome"], capture_output=True, text=True).stdout
+    return [int(x) for x in out.split()]
+
+
 STORY = (
     "Last summer I spent a few weeks by the sea, in a small town where the bakery opened before sunrise.",
     "Every morning I walked along the harbour and watched the fishing boats come back with their nets.",
@@ -42,6 +60,7 @@ async def run(port: int, label: str, phases: str, secs: dict) -> dict:
     from engine.boundary.asr.live import LiveWords
     from engine.boundary.backchannel import BackchannelDetector, HerTimeline
     from engine.boundary.bargein import BargeInGate
+    from engine.boundary.turn import TurnModel
     from engine.boundary.server import SpeechHub, make_server
     from engine.output.speech_out import SpeechOut
     from engine.output.tts import Speech
@@ -49,6 +68,21 @@ async def run(port: int, label: str, phases: str, secs: dict) -> dict:
     speech, hub = Speech(), SpeechHub()
     out = SpeechOut(hub.send)
     aec, tl, det = LiveAEC(), HerTimeline(), BackchannelDetector()
+    maai_t = []                                # (time a MaAI frame came back)
+    turn = TurnModel(on_frame=lambda f: maai_t.append(time.monotonic()))
+    pushed = [0]
+    import os
+    import threading
+    mem = {"engine": 0.0, "maai_worker": 0.0, "chrome_all_tabs": 0.0}
+    watching = [True]
+
+    def watch():                               # resident memory, sampled each second (ps rss)
+        while watching[0]:
+            mem["engine"] = max(mem["engine"], _rss_gb([os.getpid()]))
+            mem["maai_worker"] = max(mem["maai_worker"], _rss_gb([turn.p.pid]))
+            mem["chrome_all_tabs"] = max(mem["chrome_all_tabs"], _rss_gb(_chrome_pids()))
+            time.sleep(1.0)
+    threading.Thread(target=watch, daemon=True).start()
     gate = None
     phase = {"name": None}
     events, vad = [], []                       # (phase, kind, rid, t); (t, person vad)
@@ -97,6 +131,8 @@ async def run(port: int, label: str, phases: str, secs: dict) -> dict:
             gate = BargeInGate(t)
         y = aec.process(pcm, t)
         live.push(y, t)
+        turn.push(y, aec.her(t, len(y)))
+        pushed[0] += len(y)
         for tf, r in det.feed(y, t, tl):
             vad.append((tf, r["vad"]))
             act(gate.on_detector(tf, r["p_floor"], r["p_backchannel"]))
@@ -126,6 +162,9 @@ async def run(port: int, label: str, phases: str, secs: dict) -> dict:
         print("DONE: you may stop talking", flush=True)
         await asyncio.sleep(2.0)
     live.close()
+    watching[0] = False
+    turn.close()
+    mem = {k: round(v, 2) for k, v in mem.items()}
 
     def onset_before(t):
         """Start of the person-vad >= 0.5 run that holds t (or ends within 0.3 s before it)."""
@@ -140,7 +179,12 @@ async def run(port: int, label: str, phases: str, secs: dict) -> dict:
         return vs[i][0]
 
     res = {"label": label, "measured_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "phases": {},
-           "replies_played": len(out.heard), "her_seconds_played": round(sum(h.t_end - h.t_start for h in out.heard), 1)}
+           "replies_played": len(out.heard),
+           "her_seconds_played": round(sum(h.t_end - h.t_start for h in out.heard), 1),
+           "maai": {"frames": len(turn.frames), "expected_frames": pushed[0] // 1600,
+                    "frame_gap_s_p50_p99": [round(float(np.percentile(np.diff(maai_t), q)), 3) for q in (50, 99)]
+                    if len(maai_t) > 2 else None},
+           "peak_memory_gb": mem}
     for ph in phases:
         ev = [e for e in events if e[0] == ph]
         stops = [e for e in ev if e[1] == "stop"]

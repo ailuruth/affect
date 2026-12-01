@@ -2013,3 +2013,21 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
   - no false barge-in.
 - **A slip found on the way:** Chrome's microphone permission is per origin, port included. On a new port the page waited on a permission prompt and sent no audio, so the tool hung. The tool now prints every thread's stack on SIGUSR1. The runs use port 8792, which the operator had already allowed.
 - **Still needed:** phases B and C, a person speaking, to measure false barge-ins on backchannels and caught interruptions with their latency. The command is in the report.
+
+### D181 step 1: MaAI runs live in the chain; the memory of the new parts measured (2026-12-01T14:48:22Z)
+
+- **tools/duplex_check.py now feeds MaAI live,** 2-channel en_kyoto, 10 Hz. Channel 1 is the AEC3 output; channel 2 is her own speech as it plays (LiveAEC.her: the reference without its lead).
+- **Silent phase on this Mac,** 45 s, built-in speakers at 13 %, nobody speaking (research/build/duplex/silent-A-maai.json):
+  - she played 8 replies, 40.2 s of speech;
+  - 0 pauses, 0 stops, 0 words.
+- **MaAI kept up:** it returned 693 of the 693 frames due, at a median gap of 0.099 s (p99 0.158 s) against its 0.1-s frame.
+- **Peak resident memory** (ps rss, sampled each second):
+
+| Process | Peak |
+|---|---|
+| the engine's process (Kokoro, Kyutai, AEC3, the backchannel detector, the page server) | 2.01 GB |
+| the MaAI worker | 0.32 GB |
+| Chrome, every process of it (the operator's other tabs included) | 2.01 GB |
+| **together** | **about 4.3 GB**, against the 12-GB cap |
+
+- **Not in this run:** the Claude pool and the utterance recogniser. The earlier whole-stack run measured 6.68 GB with them (research/build/timing-model.md). Adding the parts measured here gives roughly 7 GB, still under the cap. That figure is a sum, not one run together.
