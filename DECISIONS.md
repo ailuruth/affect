@@ -1919,3 +1919,24 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - MaAI fed live, beside the server, rather than after the run;
 - the barge-in gate (the BSD backchannel detector as the first signal, confirmed by Kyutai words);
 - false barge-ins and latency with the operator speaking over her.
+
+### D181 step 4: the MaAI timing fine-tune job is packaged (assets/timing_maai_upload.tar.gz, 81 KB; 2026-12-01T14:19:52Z)
+
+- **What it does:**
+  - fine-tunes MaAI's 2-channel VAP (CPC, 10 Hz, the live model) from the MIT vap_en_kyoto weights;
+  - trains on the Seamless splits_v3 train side (up to HOURS dyad-hours, default 200) and validates on its val side. The test side is never read;
+  - with OPENYAP_FULL set, also trains on the full Open Yap 1K, without the sample's conversations and speakers (Q60);
+  - scores the fine-tuned and the released weights with MaAI's own evaluation.py (hs2 balanced accuracy, precision, recall, F1; test_loss) on the same Open Yap sample windows (CC BY 4.0), as the operator set.
+- **The commands:** `bash setup.sh`, then `bash run.sh`. The log is run.log, with ALL_DONE at the end. `SMOKE=1` runs 2 h and 1 epoch first.
+- **Pins:** every download is pinned and checked by sha256:
+  - MaAI 22d585a4 plus the patch;
+  - the CPC checkpoint d0f474de…;
+  - vap_en_kyoto f2d716b2… at revision 8450d1d8;
+  - Seamless filelist.csv at b61b0324;
+  - the Open Yap sample tar d750c310… at cae5c061.
+- **Estimates (README; no source states them):**
+  - roughly 5–12 hours for 200 h (data 1–3 h, training 3–8 GPU-hours);
+  - GPU memory well under 16 GB, so any Ampere or Hopper card of 24 GB or more;
+  - about 80 GB of disk.
+- **Not yet run anywhere:** the job is checked only by the adapter's tests, a syntax check, and the four download URLs resolving. The pieces are MaAI's own code, which the survey ran on CPU end to end. The smoke mode is the first real check.
+- **Licence of the result:** trained on Seamless, the weights carry its non-commercial terms.

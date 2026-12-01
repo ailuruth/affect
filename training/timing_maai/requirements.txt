@@ -1,0 +1,8 @@
+# MaAI train/ at 22d585a4 (adopt-maai-timing.md §1.4): Python 3.11; torch/torchaudio from the CUDA 12.1 index (setup.sh)
+numpy==1.23.5
+einops==0.7.0
+pytorch-lightning==2.6.6
+torchmetrics==1.9.0
+soundfile==0.14.0
+pandas==2.0.3
+silero-vad==6.3
