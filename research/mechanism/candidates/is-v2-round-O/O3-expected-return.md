@@ -264,7 +264,7 @@ Here:
 
 - The rivalry and release are functions of the world stream (his cues, the return band, the clock), seeded noise and her need-free attention only.
 - The deficit reaches attention only through the overlay's orienting term, which has no state.
-- **[scratch, twin.py]** A 16-variable wiring toy. Twins differ only in contact at the start (deficit history) and live one world stream: he leaves, becomes overdue and never returns; 120 days.
+- **[scratch, twin.py]** A wiring toy with five carried variables (one e, the searching and world populations with their adaptations). Twins differ only in contact at the start (deficit history) and live one world stream: he leaves, becomes overdue and never returns; 120 days.
   - O3 form: carried (e, u_S, y_S, u_W, y_W) bitwise equal throughout, with max difference 0.
   - L6 form: differences of 0.013 in e and up to 0.89 in the rivalry.
 - **Cost, stated:** longing no longer deepens search. A twin who was lonelier before he left mourns at the same rate.
