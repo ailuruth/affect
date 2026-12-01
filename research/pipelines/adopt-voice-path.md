@@ -1,5 +1,16 @@
 # Adoption note: Kokoro through mlx-audio, one sentence at a time
 
+> **Update (09:59Z, release watch):**
+> - **mlx-audio cannot join the current environment.**
+>   - mlx-audio 0.6.9 requires `mlx>=0.32.4`.
+>   - moshi-mlx 0.3.0 (the live Kyutai STT runtime) requires `mlx<0.27,>=0.26.0`, and uv.lock pins mlx 0.26.5. All three were read from PyPI metadata and uv.lock.
+>   - mlx-audio 0.4.2 (2026-03-30) is the last release that accepts mlx 0.26 (`mlx>=0.25.2`), and its Kokoro timing parity is unchecked.
+> - **Options:**
+>   - (a) mlx-audio in a separate TTS process with its own environment;
+>   - (b) pin mlx-audio 0.4.2 and re-check parity;
+>   - (c) keep `kokoro` (PyTorch MPS) and do only the per-sentence change, which needs no new dependency.
+> - **(c) is the low-risk first step.**
+
 Live-stack recommendation B3 of README.md. Written 2026-12-01 (09:45Z) from `engine/output/tts.py` (read-only) and two container checks (checks.md: the `kokoro` 0.9.4 entry and the mlx-audio parity entry). Effort figures are estimates and say so. This note does not choose the voice: that is the voice session's (voice-expressive-tts.md).
 
 ## What the code does today

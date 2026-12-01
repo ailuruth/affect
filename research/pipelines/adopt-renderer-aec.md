@@ -1,5 +1,9 @@
 # Adoption notes: face renderer (LAM_WebRender), browser echo cancellation, server-side AEC
 
+> **Update (09:59Z, release watch):** `@myned-ai/gsplat-flame-avatar-renderer` (MIT, npm 1.4.0, 2026-07-10, open repository github.com/myned-ai/gsplat-flame-avatar-renderer) is an open-source renderer derived from `gaussian-splat-renderer-for-lam`, with ARKit-52 and LAM avatar support.
+> - Where this note says the source map is the only place the library's source exists, that holds for the LAM package itself. A maintained open derivative also exists.
+> - It is the better fallback than Spark, which has no blendshapes.
+
 Checked 2026-12-01 from npm tarballs, shallow clones, Chromium and WebKit source, and a synthetic AEC run in this container (Linux x86-64, 4 CPU threads). Container work is under `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d2/`.
 
 **Summary**

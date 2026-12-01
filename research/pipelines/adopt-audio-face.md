@@ -1,5 +1,16 @@
 # Adoption note: a learned audio → ARKit mouth (wav2arkit_cpu, from LAM Audio2Expression), blended with the viseme track
 
+> **Update (09:59Z, release watch and container check):** try **callable-lipsync** first (github.com/callabledev/callable-lipsync; PyPI/npm `callable-lipsync`; Apache-2.0 code and weights; first release 2026-11-28).
+> - **Same Kokoro speech (checks.md):**
+>   - p/b/m closed on 79 % against wav2arkit_cpu's 14 %;
+>   - jaw in phase with the sound (wav2arkit leads by 67 ms);
+>   - 17.7 MB against 0.4 GB;
+>   - streaming in any chunk size, 13× real time on one thread;
+>   - a Web Audio node (`LipSyncNode`) that could run in the page on the WebAudio playback itself.
+> - **Use only its mouth and jaw channels.** It also drives brows, blinks, gaze, smiles and head motion from speech. For this project those must come from the engine (Principle 2; the brief's critique of data-driven avatars), so mask them.
+> - **Caveats:** it is 4 days old; its training data is proprietary; its benchmark is the authors' own.
+> - The rest of this note applies unchanged, with callable-lipsync in place of wav2arkit_cpu in the module and the blend.
+
 Live-stack recommendation B5 of README.md. Written 2026-12-01 (09:46Z) from `integration/ailurini/serve.py`, `engine/output/visemes.py` and `engine/output/rig.py` (read-only), and from two container checks in checks.md (the wav2arkit entry; the viseme-against-wav2arkit entry). Under D177 the Mac's work is the face, and today her face in Ailurini's window moves only with her mouth while she speaks (integration/ailurini/README.md). So this is the item of the survey closest to current work. Effort figures are estimates and say so.
 
 ## What happens today

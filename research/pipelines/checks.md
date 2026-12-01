@@ -632,3 +632,32 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - This file's audio and video are in sync to within one 40 ms frame. That agrees with the data session's one-frame agreement with Meta's Imitator stream.
 - A per-file SyncNet offset and confidence is a ready QC column for their open question 6: flag |offset| > 1 frame or low confidence. Their file whose released JawDrop does not match its video (P0116) is the obvious first test.
 - One file only. The confidence threshold needs a sample.
+
+## Three mouths on the same Kokoro speech: the project's visemes, wav2arkit_cpu, callable-lipsync tiny (2026-12-01, 09:57–09:59Z)
+
+**Why:** the release watch found **callable-lipsync**. It was first released 2026-11-28; PyPI 0.3.1 was uploaded 2026-11-30. Code and weights are Apache-2.0, and it was trained on "Callable's proprietary dataset". It is a streaming audio → FLAME 2023 Open model with a converter to 51 ARKit weights. Its own benchmark reports lips closing on p/b/m 93 % of the time for `tiny`, against 18 % for LAM-A2E, the base of wav2arkit_cpu.
+
+**Set-up:**
+- Speech: four sentences synthesised with `kokoro` 0.9.4, voice af_bella: 17.6 s, 29 p/b/m phonemes. One sentence is bilabial-heavy ("Bob bought a big map of Boston, but the bus was bumpy.").
+- **visemes:** `engine/output/visemes.track`, read-only.
+- **wav2arkit_cpu:** ONNX Runtime, as in the earlier entries.
+- **callable-lipsync:** `animate(a16, model="tiny", ahead=0.16, seed=0)` at 25 fps, then `Arkit("tiny")` to 51 weights, linearly resampled to 30 Hz.
+- **Closure measure:** at each p/b/m, the minimum `jawOpen` over ±1 frame, relative to the 85th percentile of `jawOpen` in speech. "Closed" means ≤ 30 % of open. The phoneme's time is placed evenly inside its word, as `visemes.py` does, so the test favours the viseme code.
+
+**Results:**
+
+| Track | Channels > 0.05 | `jawOpen` vs sound: best lag (r) | p/b/m with the jaw closed | `mouthClose` at p/b/m (mean max) |
+|---|---|---|---|---|
+| project visemes | 7 | 0 ms (0.41) | 100 % (by construction) | 0.54 |
+| wav2arkit_cpu | 17 | +67 ms lead (0.41) | **14 %** | 0.04 |
+| callable-lipsync tiny | **44** | 0 ms (0.28) | **79 %** | 0.04 |
+
+- **Speed:** callable-lipsync tiny ran 17.6 s of audio in 1.38 s on one container thread (13× real time). Its README states 36× on a Ryzen 7 9700X.
+- **Size:** `tiny` is 17.7 MB (8-bit ONNX), against wav2arkit_cpu's 0.4 GB.
+
+**Callable's 44 channels include the whole face:** `browInnerUp`, `browOuterUp*`, `eyeBlink*`, all `eyeLook*`, `eyeSquint*`, `eyeWide*`, `cheekPuff`, `mouthSmile*`, `noseSneerLeft` and `jaw*`, besides the lips. Its README says `tiny` makes "new head and eye motion on every run" (seeded here).
+
+**Reading:**
+- On these sentences, callable-lipsync closes the mouth for bilabials far more often than wav2arkit (79 % vs 14 %), with no timing lead, at a fraction of the size.
+- For this project its brows, blinks, gaze, smiles and head motion must **not** reach the face. They are speech-driven statistics, which the brief's critique of data-driven avatars (and Principle 2) rules out for expression. Only its mouth and jaw channels are admissible, as for wav2arkit.
+- Both learned models leave `mouthClose` near 0 and close through the jaw. Whether the LAM head's lips meet is a rendering question, untested.

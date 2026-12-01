@@ -19,10 +19,10 @@ A survey of released, maintained tooling for the project's plumbing. The core me
 |---|---|---|---|---|
 | B1 | Measure the Mac's echo; if it leaks, AEC3 from `livekit` with the agent's PCM as reference | session `on_audio`, `SpeechOut` reference | AEC3 removed 29–31 dB of a synthetic echo; without it every detector took the agent for the user | [adopt-live-audio-chain.md](adopt-live-audio-chain.md), [adopt-renderer-aec.md](adopt-renderer-aec.md) |
 | B2 | MaAI 2-channel models after AEC | timing-model input becomes stereo | after AEC3, `vad` back to clean-mic levels | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
-| B3 | Kokoro kept; per-sentence output; optional mlx-audio backend | `Speech.speak` yields per sentence | mlx-audio timings identical to `kokoro` pip | [adopt-voice-path.md](adopt-voice-path.md) |
+| B3 | Kokoro kept; per-sentence output. The mlx-audio backend only in its own process: mlx-audio 0.6.9 needs mlx ≥ 0.32.4, moshi-mlx 0.3.0 needs mlx < 0.27 (uv.lock: 0.26.5) | `Speech.speak` yields per sentence | mlx-audio timings identical to `kokoro` pip | [adopt-voice-path.md](adopt-voice-path.md) |
 | B4 | Barge-in = Kyutai STT words on the AEC output | `LiveWords` input, stop rule | caught the whole barge-in that MaAI's `vad` and Silero missed | [adopt-live-audio-chain.md](adopt-live-audio-chain.md) |
-| B5 | Learned mouth (`wav2arkit_cpu`) blended with the viseme code | `integration/ailurini/serve.py` `say()` | ~25× real time on CPU; adds lip channels the visemes leave at 0 | [adopt-audio-face.md](adopt-audio-face.md) |
-| B6 | Keep LAM_WebRender at the pinned version; archive its source map | models.lock entry | sha matches; Spark lacks blendshapes | [adopt-renderer-aec.md](adopt-renderer-aec.md) |
+| B5 | Learned mouth blended with the viseme code: **callable-lipsync** (Apache-2.0, released 2026-11-28; mouth and jaw channels only) first, wav2arkit_cpu second | `integration/ailurini/serve.py` `say()` | callable closes on 79 % of p/b/m, wav2arkit on 14 %; callable is 17.7 MB at 13× real time on one thread | [adopt-audio-face.md](adopt-audio-face.md) |
+| B6 | Keep LAM_WebRender at the pinned version; archive its source map. Fallback: **`@myned-ai/gsplat-flame-avatar-renderer`** (MIT, open source, derived from the LAM renderer, ARKit-52), not Spark | models.lock entry | sha matches; Spark lacks blendshapes | [adopt-renderer-aec.md](adopt-renderer-aec.md) |
 
 Files:
 
@@ -36,6 +36,7 @@ Files:
 - [adopt-voice-path.md](adopt-voice-path.md): adoption note for B3, Kokoro through mlx-audio with per-sentence output.
 - [adopt-audio-face.md](adopt-audio-face.md): adoption note for B5, a learned audio → ARKit mouth blended with the viseme track in `integration/ailurini/serve.py`.
 - [adopt-extraction-job.md](adopt-extraction-job.md): adoption note for A4–A6, one restartable cloud job for Seamless words, VAD, pitch and face into Parquet shards, prototyped on two files.
+- [releases.md](releases.md): release watch, current versions of every adopted tool and new releases since 2026-10-01.
 - [voice-expressive-tts.md](voice-expressive-tts.md): for the voice session. Expressive local TTS with non-verbal tags, quality evidence, Mac paths, aligners for timings, WORLD conflicts, evaluation tools.
 
 Rules used throughout:
@@ -51,8 +52,37 @@ Rules used throughout:
 - **D173/D174:** her avatar is trained with FATE on a rented GPU, tracked with INSTA's MICA + metrical-tracker. training/face_fate/ already holds that package, so this survey does not revisit it.
 - **D178:** the live turn-taking model is MaAI (runtime/timing). The voice session is benchmarking a "breeze" candidate. Breeze TTS 2's weights are research/non-commercial per voice-expressive-tts.md.
 
+## Release watch (09:59Z; full table in releases.md)
+
+These change a verdict:
+- **B5:** callable-lipsync (2026-11-28, Apache-2.0) is now the first learned mouth to try, tested here (checks.md).
+- **B3:** mlx-audio and moshi-mlx cannot share an environment. mlx-audio 0.4.2 (2026-03-30) is the last that accepts mlx 0.26, and its Kokoro parity is unchecked.
+- **B4/B2:** `pipecat-ai/backchannel-detector`.
+  - 734k parameters; ONNX weights under BSD-2, released 2026-10-28.
+  - Input: 40 ms chunks of the AEC'd mic plus the bot's state. Output: backchannel vs floor-take, VAD and VAP.
+  - Trained on data that is not non-commercial (Open Yap 1K, otoSpeech).
+  - It is a permissively licensed candidate for the `bc_det` role, where MaAI's English weights are NC-ND. Its code repository was not reachable (unverified).
+- **B6:** an open-source fallback renderer exists (above). This corrects "the source map is the only source" in adopt-renderer-aec.md: that holds for the LAM renderer's own package only.
+- **A2:** two dyadic audio corpora without NC terms, for the timing model:
+  - Open Yap 1K: 1,000 h of dual-channel audio; its DUA allows training and commercial models.
+  - otoSpeech-full-duplex-280h: CC BY 4.0.
+
+Watch, no verdict change:
+- Silero VAD 6.3 has new weights.
+- MaAI deprecated its `vap_mc` / `vap_mono` modes.
+- mlx main dropped its macOS 14 build.
+- parakeet-mlx 0.8.0 changed its mel features.
+
+No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Expression / LAM_WebRender, Spark, Ming-3.0-tts, MediaPipe (the hosted `.task` still matches the pin), UniLS, REACT, Py-Feat. No Smart Turn v4, no new learned echo canceller, no LAM successor.
+
 ## Version log
 
+- **v24 (2026-12-01, 09:59Z):** release watch (releases.md). Changed:
+  - B5: callable-lipsync first, tested.
+  - B3: mlx dependency conflict.
+  - B6: open fallback renderer.
+  - B4/B2: a BSD backchannel detector.
+  - A2: non-NC corpora.
 - **v23 (2026-12-01, 09:56Z):** A1 and A4–A6 marked implemented by the data session (training/data/). Their adoption notes now point there.
 - **v22 (2026-12-01, 09:56Z):** replies to the data session's open items (research/data/README.md): SyncNet lip-sync check run, Kyutai's stated batch throughput, the `is_occluded` correction.
 - **v21 (2026-12-01, 09:51Z):** an "In one minute" summary table at the top. No change in ranking.
