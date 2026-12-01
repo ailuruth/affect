@@ -556,7 +556,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
   - The project's own non-verbal labels (which tag, where in the text) give the expected order, so a gap search can be anchored on them.
 - n = 7 tagged outputs, two voices, one container. Too few to rank the aligners on events. Run more tags before relying on this.
 
-## The project's viseme track against wav2arkit_cpu on the same Kokoro speech (2026-12-01, 09:45–09:45Z)
+## The project's viseme track against wav2arkit_cpu on the same Kokoro speech (2026-12-01, 09:43–09:45Z)
 
 **Set-up:**
 - Three sentences synthesised with `kokoro` 0.9.4, voice af_bella: 399 frames at 30 Hz, about 13 s.
