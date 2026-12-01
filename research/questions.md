@@ -17,6 +17,23 @@ The search session has handed off the agent's internal state: four satiable need
 
 **The build's note on Q57:** the video-trained avatar (D173/D174) is the face work that bears on this. FATE learns her own expression blendshapes from the video, so cheek raise and frowns may read back better than with the template rig. That will be measured when it exists, with the same read-back. Choosing (a) now does not block that.
 
+## Q60. The timing model's fine-tune (D181 step 4): how should the full Open Yap 1K corpus be obtained? (2026-12-01T13:51:32Z)
+
+**Background:**
+- **The sample** (8.9 h, 16 conversations, CC BY 4.0) is public on Hugging Face, and the job uses it as the evaluation set, as you said.
+- **The full 1,000 h** is available only on request (theagenticdatacompany.com/open-yap-1k), under the Open Yap 1K Data Use Agreement v1:
+  - training and commercial models allowed;
+  - no redistribution;
+  - no single-speaker voice cloning.
+- **Leakage guard:** the job excludes the sample's 16 conversations and its 8 speakers from training, so the evaluation stays clean.
+
+**Options:**
+- **(a) You request the full corpus and accept the agreement yourself.** The job then reads it from a path or link set on the GPU machine (OPENYAP_FULL=...), and trains on Seamless train plus Open Yap. Recommended.
+- **(b) Seamless train only for now.** The job runs without the full corpus, and Open Yap joins in a second run later. The weights then carry Seamless's non-commercial terms.
+- **(c) Also otoSpeech-full-duplex-280h** (CC BY 4.0, gated on Hugging Face: your login on the GPU machine).
+
+The package is built so that (b) runs as-is, and (a) or (c) only add data.
+
 ## Q59. The disk is 5 GB below the 26-GB floor, and it is the voice session's folder. What should give? (2026-12-01T12:30:31Z)
 
 **Now:** 21 GB free, against the 26-GB floor.

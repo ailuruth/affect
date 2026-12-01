@@ -1,0 +1,44 @@
+diff --git a/train/evaluation.py b/train/evaluation.py
+index bc16353..1267255 100644
+--- a/train/evaluation.py
++++ b/train/evaluation.py
+@@ -158,6 +158,7 @@ def evaluate() -> None:
+         horizon=2,
+         batch_size=dconf.batch_size,
+         num_workers=dconf.num_workers,
++        frame_hz=model.conf.frame_hz,  # affect: the labels at the model's own rate (fails at 10 Hz without it)
+     )
+     dm.prepare_data()
+     dm.setup("test")
+diff --git a/train/train.py b/train/train.py
+index 3209def..74b1b1c 100644
+--- a/train/train.py
++++ b/train/train.py
+@@ -176,6 +176,15 @@ def train() -> None:
+     model = VAPModel(
+         configs["model"], opt_conf=configs["opt"], event_conf=configs["event"]
+     )
++    # affect (D181 step 4): start from released weights, e.g. MaAI's MIT vap_en_kyoto 10-Hz state dict
++    init_sd = environ.get("VAP_INIT_STATE_DICT")
++    if init_sd:
++        sd = torch.load(init_sd, map_location="cpu")
++        missing, unexpected = model.load_state_dict(sd, strict=False)
++        print(f"VAP_INIT_STATE_DICT {init_sd}: {len(sd)} tensors, missing {list(missing)}, unexpected {list(unexpected)}",
++              flush=True)
++        if any(k.startswith(("encoder.", "ar", "va_classifier", "vap_head")) for k in missing):
++            raise SystemExit("the initial state dict does not cover the model")
+ 
+     name = get_run_name(configs)
+ 
+@@ -216,8 +225,9 @@ def train() -> None:
+ 
+     oconf = configs["opt"]
+ 
+-    # Callbacks & Logger
+-    logger = None
++    # Callbacks & Logger (affect: CSV logs in the run's own folder, not in the clone)
++    from pytorch_lightning.loggers import CSVLogger
++    logger = CSVLogger(save_dir=oconf.saved_dir, name="logs")
+ 
+     # Crate save dir
+     if path.exists(oconf.saved_dir) == False:

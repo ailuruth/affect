@@ -1820,3 +1820,17 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
   - the cost is about 0.4–0.5 s before a sentence is sent (6× real time on one thread, measured under the voice session's load).
 - **Tests:** tests/test_lipsync.py runs the real model. It checks the mask, the frame count, and that the blend is the per-channel maximum.
 - **Not yet:** a Ming reply through the patched live path (the voice session's check), and the operator's comparison on the rendered head.
+
+### D181 step 4 in progress: the MaAI timing fine-tune package (training/timing_maai) (2026-12-01T13:53:45Z)
+
+**Done so far:**
+- **The patch to MaAI train/ at its pinned commit 22d585a4** (patches/maai-22d585a4.patch). It makes three changes:
+  - VAP_INIT_STATE_DICT starts training from released weights. The base is MaAI's MIT vap_en_kyoto, 10 Hz (vap_state_dict_en_kyoto_10hz_20000msec.pt, sha256 f2d716b2…), and the patch stops the run if those weights leave the model uncovered.
+  - Logs go to the run's own folder.
+  - evaluation.py builds its labels at the model's frame rate. It fails at 10 Hz otherwise.
+- **The data adapter** (build_csv.py), with tests/test_timing_maai_csv.py:
+  - **Seamless:** the splits_v3 train side for training, its val side for validation. The test side is never read: it belongs to the paused held-out programme.
+  - **Open Yap:** the CC BY 4.0 sample as the evaluation set, with Silero VAD 6.3 for speech activity. The full corpus is excluded until the operator obtains it (Q60). When it joins, the sample's conversations and speakers are excluded from training.
+  - **Volume:** the Seamless train side is about 580 dyad-hours (about 800 GB to download), so the job caps it, by default at 200 h.
+
+**Still to write:** setup.sh, run.sh (one command, a log, ALL_DONE), the state-dict export, the released-weights baseline on the same evaluation windows, and the README with time and GPU memory.
