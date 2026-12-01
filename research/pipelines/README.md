@@ -8,14 +8,7 @@ The operator adopted these recommendations on 2026-12-01 (DECISIONS.md D181). Th
 
 | D181 step | Survey items | Status | Record |
 |---|---|---|---|
-| 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress.** On the Mac at 13 % volume (14:06Z):
-- **Chrome AEC alone:** her voice 8.6 dB below the noise floor, 0 false words.
-- **Server AEC3 alone** (`engine/boundary/aec.py`, the survey's `LiveAEC` logic unchanged): median 14.6 dB removed, her voice 1.8 dB below the floor, 0 false words.
-- A page bug was fixed: reply starts were lost while the page was hidden.
-- **Two notes from the container checks:**
-  - at this volume the raw echo is only ~4.5 dB above the floor, so any canceller's measured reduction is floor-limited. Compare the two at conversation volume;
-  - the planned "both together" run should expect a barge-in cost: two AEC3 stages cut the user ~6 dB more in double-talk, for +0.3 dB of echo removal (checks.md). Pick one.
-| D181 step 1 |
+| 1. The live audio chain | B1, B2, B4 ([adopt-live-audio-chain.md](adopt-live-audio-chain.md)) | **in progress.** On the Mac at 13 % volume (14:06Z): Chrome AEC alone took her voice 8.6 dB below the noise floor (0 false words); server AEC3 alone (`engine/boundary/aec.py`, the survey's `LiveAEC` logic unchanged) removed a median 14.6 dB, 1.8 dB below the floor (0 false words); a page bug that lost reply starts while hidden was fixed. Container notes: at this volume the raw echo is only ~4.5 dB above the floor, so each canceller's measured reduction is floor-limited (compare at conversation volume); two AEC3 stages together cut the user ~6 dB more in double-talk for +0.3 dB of echo removal, so pick one (checks.md) | D181 step 1 |
 | 2. The renderer pin | B6 ([adopt-renderer-aec.md](adopt-renderer-aec.md)) | **done:** tarball, module and source-map hashes verified equal to the survey's; open fallback recorded, not installed | D181 step 2 |
 | 3. The learned mouth | B5 ([adopt-audio-face.md](adopt-audio-face.md)) | planned, as a patch for the voice and Ailurini sessions. A tested reference is ready: [snippets/mouth_from_audio.py](snippets/mouth_from_audio.py) | — |
 | 4. The MaAI fine-tune job | A2 ([adopt-maai-timing.md](adopt-maai-timing.md)) | planned. A tested reference adapter is ready: [snippets/seamless_to_maai.py](snippets/seamless_to_maai.py), validated with MaAI's own loader | — |
