@@ -369,3 +369,31 @@ Reader's synthesis: no recent paper solves the core problem, but every part a ca
   - several session orders;
   - planted change probes.
   - **The data constraint:** Seamless has no session dates. Each person has 1–7.5 h (median 56–90 min); pairs recur up to 12 sessions. So "weeks to months" is simulated with compressed time and consolidation nights, and the reports say so.
+
+## Literature sweep 2026-12 (parallel session; eighth decision) (indexed 2026-12-01T08:48:53Z)
+
+- **Where:** notes/sweep-2026-12/. It holds 99 notes, seven screening files (_screening-topic-1…7.md), a README and **SYNTHESIS.md**. They were written by a parallel session; this session only reads them.
+- **SYNTHESIS.md** lists 25 operations as equations, each with what it does, its sources, its goal (S rich state, L learning by living, P reading him through its own body) and its inference cost:
+  - **A. Fast-memory writes (1–5):**
+    1. uncertainty-weighted Kalman delta write (Voltic), separating "he has changed" from "this frame is noisy";
+    2. precision as a state with inertia;
+    3. exact online ridge / RLS maps (MesaNet, World-T3);
+    4. a surprise-ranked exact episodic cache (HOLA);
+    5. a fixed slot table for discrete modes, which persist where stable linear recurrences provably forget.
+  - **B. State dynamics (6–11):**
+    6. damped oscillator banks (D-LinOSS, Mamba-3 rotations);
+    7. availability-gated coupling between banks (CAMOS), stable whatever streams drop out;
+    8. power-law forgetting from a log-spaced leaky bank;
+    9. salience-warped HiPPO memory;
+    10. a level-dependent, contracting Riccati unit ("hard to cheer up when low");
+    11. metastable Hopfield sequences with a closed-form dwell time.
+  - **C. Online learning from one stream (12–18):** Stream-X and intentional updates; per-weight learned memory length; a Kalman filter over the weights (HiLoFi); two-clock elastic consolidation and "sleep"; sparse slot writing (11 % vs 71 % forgetting); plasticity keepers; a meta-learned start for test-time learning.
+  - **D. Latents without collapse (19–20):** SIGReg in temporally centred and local forms; a configuration/motion split; the RHG sufficiency probe.
+  - **E. Reading him through its own body (21–23):** one generative prior for self and partner (DyaPlex, MAGNet) with a shuffled-partner test; own dynamics first, with the partner as a modulation (UniLS, Learn2Chat); listening-time latent prediction (FLAIR) and a synchrony probe.
+  - **F. Body, need and modulation (24–25):** noradrenergic gain and gated Hebbian plasticity; a need-weighted multi-timescale value bank (Masset); two routes to interoception (Grimbly).
+- **Negative results it records:**
+  - a homeostatic field governor never beat a matched GRU (arrabal-campos-2026);
+  - a persistence baseline is hard to beat;
+  - duplex models collapse over long conversations unless the first cache entry is pinned.
+- **Its caveat:** no paper runs on one person's live face-and-voice stream over months.
+- **Used by:** round B (candidates/is-v2-round-B/00-brief.md §3).

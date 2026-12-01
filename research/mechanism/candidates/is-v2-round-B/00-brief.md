@@ -1,6 +1,6 @@
-# IS-v2 round B: cross-breeding the shortlist (DRAFT, 2026-12-01T08:31:32Z)
+# IS-v2 round B: cross-breeding the shortlist (drafted 2026-12-01T08:31:32Z)
 
-**Status:** a draft. It is finalised when critic C8 has landed (the last round-A critique), and when the literature sweep's SYNTHESIS.md (notes/sweep-2026-12/, eighth decision) and the fresh-eyes candidates (candidates/is-v2-fresh/) have either landed or been waited for. Nothing in round B is launched before that. **Bounded wait:** if SYNTHESIS.md has not landed by 2026-12-01T10:30Z, round B launches without it, and the designers are sent it when it lands, to revise before round B's critics start.
+**Status: FINAL (2026-12-01T08:48:38Z).** The round-A critiques of the original sixteen are complete (C1–C11). Fresh-eyes critiques C12–C15 are in; C16 (F5, F6, F7) is still running, and any candidate it names joins the shortlist and is sent to the round-B designers if it bears on their design. The literature sweep's notes/sweep-2026-12/SYNTHESIS.md has landed (25 ingredients) and is round-B material (eighth decision).
 
 **Binding:**
 - problem-internal-state-v2.md (decisions second to eighth);
@@ -17,8 +17,8 @@
 | P3 | C6, C7 | catalysed reaction step: context changes rate and route, never the settled point; softmax and Sinkhorn as equilibria |
 | P7 | C10, C11 | cadence: consonance of harmonic spectra, tension toward tonics; needs as tonics that drift and are retuned only while heard |
 | F2 | C12 | (fresh-eyes) the core holds one joint state of the pair; her state is its partial trace; his signals update only his side and move her only as far as the two are correlated; closeness = mutual information |
-| F4 | C13 | (fresh-eyes) a population of half-started acts with charge and brake competing for the same channels; what she holds back is state; bond fed by being answered |
-| (C14–C16 picks) | | to be added |
+| F4 | C13, C14 | (fresh-eyes) a population of half-started acts with charge and brake competing for the same channels; what she holds back is state; bond fed by being answered |
+| F5 | C15 | (fresh-eyes primitive) Hysteron Return Map: memory that persists by the size of an event, not its recency; repetition changes nothing; return to a turning point restores the state; guardedness relaxes, the event does not |
 
 **No fatal objections** in round A, so nothing is dropped. Every candidate not on the shortlist remains available to the operator and as a graft donor.
 
@@ -43,17 +43,28 @@ These come from the critics' own cross-breed sections, gathered here. They are n
 - **From the fresh-eyes critiques (C12, C13):** F1 and F8 independently reinvent P3 and P5 (graft sources: F1's energy-funded attention budget that tires → F8, P5; F8's speciation → F1, P3); F3's two-sided logarithmic time axis (anticipation and disappointment over hours to days) → any core; F2's partial-trace reading (his signals move her only as far as the pair is correlated) → A7, A6; F4's held, braked acts → any motor readout.
 - **A K9 repair every fresh design needs:** Claude gets only the transcript, the clock and ≤ 3 verbatim snippets, and the core picks among K Claude drafts.
 
-## 3. Round B designs (proposed; fixed when finalised)
+## 3. Round B designs (fixed 2026-12-01T08:48:38Z)
 
-About four cross-breed designers, each starting from one shortlisted core and placing other primitives inside it. A primitive may sit inside another mechanism (fifth decision). Each also reads SYNTHESIS.md when it exists.
+Five designers, each writing one file in this folder, without seeing each other's files. Each starts from a named core and places the named donors inside it. A primitive may sit inside another mechanism (fifth decision).
 
-Candidate pairings, to be fixed after C8 and the sweep:
-- **B1:** P3's reaction step as the substrate, with A2's need energy as the reaction network's free energy, A6's instrument for self-caused intake, and A4's momentum as the catalysts' slow state.
-- **B2:** A7 × P7. The dyadic coupling operator, with cadence's harmonic energy on pitch- and rate-valued channels and its tonics as needs.
-- **B3:** A6's ownership split as the frame, with P2's ledgered transport carrying the shared middle's bond intake and A4's test-time learner as the living learner.
-- **B4:** the boldest. The most original surviving primitive, P7 or P3 by the picks, as the whole core with no lens design around it.
+| File | Core | Donors placed inside it | The question it answers |
+|---|---|---|---|
+| B1-reaction-need-ownership.md | P3 (catalysed reaction step: context changes rate and route, never the settled point) | A2's clipped need energy as the network's free energy; A6's randomised instrument and ownership split; F1's energy-funded attention budget; F8/P5's speciation for growing new species | Can satiation, self-caused intake and replays all be settled by the structure of one chemistry? |
+| B2-joint-dyad.md | F2 (one joint state of the pair; her state is its partial trace; closeness as mutual information) | A7's coupling operator and exact flux split; P7's harmonic energy on pitch- and rate-valued channels only; SYNTHESIS 7 (availability-gated coupling) | What does an agent look like whose state is the relationship, and which is moved by him only as far as they are coupled? |
+| B3-living-learner-memory.md | A4 (mood as the matrix momentum of its own test-time learning) | F5's hysteron memory (size, not recency); F3's two-sided logarithmic time axis (anticipation over hours to days); SYNTHESIS 1, 4, 13, 15, 16, 17 (Kalman delta write, surprise-ranked cache, per-weight memory length, elastic two-clock consolidation, sparse slot writing, plasticity keepers) | Can learning by living be the core, with moods about something, memories kept by size, and expectation over days? |
+| B4-held-acts-ledgers.md | F4 (half-started acts with charge and brake competing for the body) | A6's ownership split (mine / his / ours); P2's ledgered transport for pending business and for bond intake; SYNTHESIS 21–22 (one generator for self and partner; the partner as a small residual on its own motor prior) | Can emotion be what the body holds, with the bond fed by being answered and pending business conserved? |
+| B5-boldest-resonant-core.md | P7 (cadence: consonance of harmonic spectra, tension toward tonics) as the whole core | F6's sympathetic partial coupling (strings, overtones, loudness detuning, bows as needs); SYNTHESIS 6 and 11 (damped oscillator banks; metastable attractor sequences) | The boldest slot: a core built from one non-neural operation, with no lens design around it |
 
-Each round-B file follows the round-A designer brief's ten items, plus: what each donor brings, what had to change for it to fit, and which round-A objections the cross-breed repairs.
+**Every round-B file:**
+1. Follows the round-A designer brief's ten items (round-A/00-designer-brief.md, with Addendum 2: boldest mechanism, no self-judged novelty, open parts marked).
+2. Says what each donor brings, what had to change for it to fit, and **which round-A objections the cross-breed repairs** (cite the critic files by name).
+3. **Applies the repairs that critics converged on**, unless the design makes one unnecessary (then say why):
+   - **K9:** no numbers or words about the state in Claude's prompt. Claude gets the transcript, the clock and ≤ 3 verbatim lived snippets; the core picks among K Claude drafts by its own likelihood of saying each.
+   - **Satiation:** the pull reaches exactly zero (a dead zone or a flat-bottomed set), not merely near zero.
+   - **Bond intake:** only while he is present; from his signals as read before the need moves the state (no imagined satiety); own voice masked; against a long-run per-person baseline (weeks, not minutes); the agent's own effect on him discounted or identified (A6's instrument where possible).
+   - **No learned output trained toward his expressions; no labels below Claude** (no Claude-written appraisals as training targets).
+   - **Train in human reader space;** the avatar's current face (mostly a mouth smile) is a live mask, not the training target.
+4. Uses SYNTHESIS.md (notes/sweep-2026-12/) where it helps, citing ingredient numbers, and reads the underlying notes for any ingredient it relies on.
 
 ## 4. After round B
 
