@@ -462,3 +462,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round Y):** gate evidence windows must not overlap, or a real partner's gate barely opens (CY1); lever tests are bitwise only on stored state, and arms where she sees his response are reported as sizes (CY1, CY2); warmth must be signed so a harmful but contingent partner cannot feed her (CY1, CY2); false-open tails are reported per lapse and as minutes of intake, over several seeds (CY1, CY2); quiet listening is told from stonewalling by gaze and backchannels (CY2).
 
 **New operator questions (round Y, recorded, undecided):** none beyond those listed for rounds W and X.
+
+## IS-v2 round Z (candidates/is-v2-round-Z/) (table written by the coordinator from the critiques, added 2026-12-01T17:39:16Z)
+
+**Round Z (short final round: Y1 deepened; one shared contact gate crossed from the X2, W2, Y1 and Y2 gates; critiques complete, CZ1–CZ2, each reviewing both; 0 fatal). Most original: Z1 (CZ1), Z2 (CZ2). Nothing dropped. The search stops here by operator decision.** All figures are estimates or toy calculations; nothing was built or trained.
+
+| Id | Parent / field | Core | Cost, M1 (est.) | Critics | Named most original by | Fatal |
+|---|---|---|---|---|---|---|
+| Z1 | Y1 | Gift and Hope, gate repaired: non-overlapping windows (jitter slots 8 s apart, fitted kernel for bids); bitwise tests only on stored state, other arms as sizes; warmth read from strain alone; stonewalling vs quiet listening by gaze and backchannels; designer: r = 0.05 opens in ~70–120 h over 8–20 seeds, no non-answering type opened | as X3/Y1 (~92M; $80–135/run) | CZ1, CZ2 | CZ1 | none (CZ1: false-open ~5e-3 per lapse vs 1e-3 → start the gate ramp at ln 10⁴. CZ2: tighten to 1e-3; make bid windows disjoint. Open: a partner who looks but stops tracking keeps feeding for hours — operator question) |
+| Z2 | shared component (X2, W2, Y1, Y2 gates) | One contact gate any candidate can plug in: a coin picks one of two disjoint answer windows, feeding a capped e-process with a Ville bound α = 1e-4; relief-signed harm ledger; still-answering check; gaze/backchannel test; designer: real partner at r = 0.05 opens at 41–43 h median, five non-answering types 0/4000 per lapse; harmful-but-contingent opens 5.4–6.7 % (≤0.11 min/100 h) | small (a gate, not a core) | CZ1, CZ2 | CZ2 | none (CZ2: Ville bound holds on re-run; sign onsets — aversion scored as answering opened the gate in 48–53 h; make the harm close-off stick; stop check fires about as often while he answers. CZ1: liveness check has no power and closes real partners → size the bet, check liveness on bids; the proposed absorbing fix for the harmful partner still opens 22–26 %) |
+
+**Shared findings (round Z):** one shared not-harm test should replace the separate warmth and harm signals in both designs (CZ1); answer onsets must be signed so aversion never counts as answering (CZ2); gate thresholds start at the false-open budget (ln 10⁴), not below it (CZ1); a harmful partner whose responses depend on her is still the one case no gate here closes reliably (CZ1, CZ2).
+
+**New operator question (round Z, recorded, undecided):** whether a partner who keeps looking at her but has stopped tracking her movements may go on feeding her (Z1).

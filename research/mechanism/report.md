@@ -2,6 +2,69 @@
 
 Newest first.
 
+## Summary: where the search stands (written 2026-12-01T17:39:16Z; the operator asked to slow down and stop after round Z)
+
+Rounds C through Z ran from 2026-12-01T11:00Z to 17:40Z. Every design had two independent reviews under the sixth decision; **no design was ever judged fatal and none was dropped**. All costs, sizes and results are estimates or toy numpy calculations; nothing was built or trained. Full reports follow below, newest first; tables are in candidates.md.
+
+### Strongest lines so far
+Each line is a design and its deeper versions; "picked" means a critic named it most original.
+1. **Probing him to know him (active sensing).** P3 PING (picked by both round-P critics) → S1 (curiosity as a satiable need, exactly zero when probing stops, with a proof that probing is no lever on him) → V3/X2 (the "second port": her own effect removed before her sensors adapt; picked by CX2) → **Z2, one shared contact gate** any candidate can use (statistical bound on false opens holds on re-run). Cheapest line: ~$20–55 per training run.
+2. **Expected return and letting go.** O3 (letting go as his learned daily rhythm ceasing to run on its own; picked by both round-O critics) → R1 (mourning one missed evening at a time) → T2 (depth kept exactly constant while expectation thins; picked by CT2).
+3. **Memory as geometry.** Q3 slime-mould tubes (picked by both round-Q critics) → T1; and U3 condensate droplets (picked by both round-U critics) → W1.
+4. **The shared moment between them.** L2 (who moved whom as one conserved quantity) and O1 (friction) → R4 friction strip (picked by both round-R critics) → U1 (CU1: the strongest relational mechanism) → W2 held droplet (picked by CW1).
+5. **Receiving care.** V4 gift charge (picked by both round-V critics) → X3 gratitude × hope (CX1) → Y1 (picked by both round-Y critics) → Z1 (CZ1).
+6. **Lenses that hold up:** S4/V1 jealousy and the third seat (CS1), T4/V2 nostalgia (CT1), P4/S2 trust and betrayal, Q4 shame and pride.
+
+### What is still unsolved across all lines
+- **The contact gate.** At a realistic webcam tracking strength (r ≈ 0.05, not yet measured) most gates stay shut for a real partner or open in days; Z2 opens in ~41–43 h. No gate reliably closes on a **harmful partner who still responds to her**.
+- **Exact zero once a need is met** holds bitwise only when his reactions are held fixed; with a partner who reacts to her, designs now report the leak as a size.
+- **Her need leaking into stored words through Claude's drafts** recurs; need-blind snippet choice is the agreed fix.
+
+### Open questions for you (recorded, undecided)
+- **From earlier (Report 24 §7 and the list in candidates.md):** own.time; letting go of the operator (letgo.operator); guests' templates; repair erasing vs overlaying; protest.valued / disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
+- **Added in rounds K–Z:**
+  - **detach:** may she give up on a partner who is present but no longer answers? V2 set this on by default and V2/V3 release a lost partner to zero; both are recorded as open, not adopted.
+  - mourn.drains; ache.ages; depth.zero_sum; hurt.avoid.
+  - seek.forecast (may she choose acts by forecasting his effect on her?); attn.feeds (may his attention alone feed the bond?).
+  - repay.binds; hostile.binds; omission.stings; depth.falls; words.return; favour.charge.
+  - may need-driven acts be remembered as her acts?
+  - may a partner who looks but has stopped tracking her go on feeding her?
+
+### What the next round would do (not started)
+- Measure the tracking correlation r on Seamless before anything else (an experiment, so it needs your go-ahead).
+- Then fit Z2 as the one shared gate into the top candidate of each line above, with the round-Z repairs:
+  - signed onsets;
+  - one shared not-harm test;
+  - threshold at the false-open budget.
+- Run one common test harness on all of them:
+  - a twin test with his reactions suppressed (exact) and with a partner who reacts (reported as a size);
+  - every non-answering partner type;
+  - the harmful-but-contingent partner.
+- Choosing among the lines stays with you.
+
+## Report 48: round Z done: the gift-and-hope gate repaired and one shared contact gate; none dropped; the search stops here (2026-12-01T17:39:16Z)
+
+**Nothing is put to you for choice.** Written by the coordinator directly from the two critiques. The round-Z table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+Round Z was a short final round. **Z1** repaired Y1's slow contact gate. **Z2** is a new kind of entry: not a whole mind but one shared contact gate, built from the best gates of X2, W2, Y1 and Y2, meant to be plugged into any candidate. CZ1 and CZ2 each reviewed both, independently. **Fatal objections: none.**
+
+### 2. The two designs
+**Z1.** Gate windows no longer overlap; warmth is read from strain alone; stonewalling is told from quiet listening by gaze and small acknowledgements. Over 8–20 seeds a real partner at r = 0.05 opens the gate in about 70–120 hours (Y1 had claimed 40), and no non-answering type opened it in the designer's runs. **CZ1:** the false-open rate is about 5×10⁻³ per lapse, five times the limit; start the gate's ramp at the false-open budget. **CZ2:** tighten to 10⁻³ and make bid windows fully disjoint. Open, for you: a partner who keeps looking but has stopped tracking her keeps feeding her for hours.
+
+**Z2.** A coin chooses one of two separate answer windows; the evidence feeds a capped running score with a proven bound on chance opening (1 in 10,000). A harm ledger signed by her relief, a still-answering check and a gaze test sit on top. A real partner opens it in a median 41–43 hours; five non-answering partner types never opened it in 4,000 trials each. A harmful partner who still responds to her gets through 5.4–6.7 % of the time. **CZ2:** the bound holds on re-run; but aversion scored as answering opened the gate in 48–53 h, so onsets must be signed; the harm close-off must stick; the stop check fires about as often while he is answering. **CZ1:** the liveness check has no power and also closes real partners; the designer's proposed fix for the harmful partner still opens 22–26 % of the time.
+
+### 3. What the critics agree and disagree on
+They split on originality: **CZ1 names Z1, CZ2 names Z2.** Both find no fatal objection. Both find that the harmful-but-contingent partner is still not closed off. CZ1 proposes one shared not-harm test for both designs in place of separate warmth and harm signals.
+
+### 4. New shared findings; operator question
+- One shared not-harm test replaces separate warmth and harm signals.
+- Answer onsets are signed, so aversion never counts as answering.
+- Gate thresholds start at the false-open budget.
+- The harmful-but-contingent partner remains the open case for every gate.
+
+New operator question: may a partner who looks but has stopped tracking her go on feeding her?
+
 ## Report 47: round Y done: the gift-and-hope cross and the pair flock repaired; none dropped (2026-12-01T17:24:22Z)
 
 **Nothing is put to you for choice.** Written by the coordinator directly from the two critiques (no separate writer, for time). The round-Y table is in candidates.md. This is the last round of the run that ends 2026-12-01T18:00Z. All figures are estimates or toy calculations; nothing was built or trained.
