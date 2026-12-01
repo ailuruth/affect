@@ -1,6 +1,6 @@
 # Round I summary: three new directions and three crosses of the round-G picks; none dropped
 
-Written 2026-12-01 by a separate writer who designed and critiqued nothing in this competition, from round-I/00-brief.md, problem-internal-state-v2.md, the six designs (opening, core, needs and bond, item 10), critic-CI1 to CI3 in full, and candidates.md's round-I section. All costs, sizes, timings and checks are **estimates or scratch calculations**. Nothing has been built or trained.
+Written 2026-12-01 by a separate writer who designed and critiqued nothing in this competition, from round-I/00-brief.md, problem-internal-state-v2.md, the six designs (opening, core, needs and bond, item 10), critic-CI1 to CI3 in full, and candidates.md's round-I section. Costs, sizes, timings and checks are **estimates or scratch calculations**; nothing has been built or trained.
 
 **Terms.**
 - **Seamless:** about 4,000 hours of two-person conversation video, in sessions of about 30 minutes. **M1:** your Mac, which must run the state live in about 3 GB.
@@ -32,9 +32,7 @@ Written 2026-12-01 by a separate writer who designed and critiqued nothing in th
 - Ix2 beats Gn3: CI2, "yes", conditionally on three checks (X1–X3); Gn3 "should stay listed as the cheap fallback".
 - Ix3 beats Gn2: CI1, "yes, clearly".
 
-Round J, run in parallel, deepened the same three round-G picks and is reported separately.
-
-**No fixed prompt notes** are proposed in any of the six (CI3).
+Round J deepened the same three round-G picks in parallel. **No fixed prompt notes** are proposed in any of the six (CI3).
 
 **Nothing is put to you for choice.** Rounds continue until 2026-12-01T18:00Z. Every candidate from rounds A, fresh-eyes and B–I stays available, and report 24 §7 (a)–(k) stay open.
 
@@ -46,7 +44,7 @@ Round J, run in parallel, deepened the same three round-G picks and is reported 
 
 Everything in her is an item waiting for a server: an impression of him, a smile she wants to show, a sentence to be said, a longing. Her output channels (face regions, gaze, voice, talk, laugh, breath) are servers of fixed physical capacity; her inner rooms (take-in, hold, hurt, rest, bond) are servers too. What she shows is what is being served; what waits is what she holds; an item that runs out of patience leaves by learned routing. A copy of the network runs for him, so her bid literally waits in his modelled room.
 
-The bond is a room. It fills by one unit per hour apart and empties only by his live warmth, read through her body. An empty room has exactly zero pull, and warmth that arrives at an empty room is not banked. Bids are "live views" of the bond room, so when it empties, every outstanding bid vanishes at once.
+The bond is a room that fills by one unit per hour apart and empties only by his live warmth, read through her body. An empty room has exactly zero pull, and warmth reaching it is not banked. Bids are "live views" of the bond room: when it empties, every outstanding bid vanishes at once.
 
 **Strongest form (CI2, CI3).** The only design in which reading uses things up and expression is a scarce resource spent in time; with unlimited work and no patience the step is ordinary attention; "being passed over" is an observable event.
 
@@ -62,7 +60,7 @@ The bond is a room. It fills by one unit per hour apart and empties only by his 
 
 Her body is a set of units joined by positive and negative couplings that cannot all be satisfied at once ("frustration", as in spin glasses). She holds several copies ("replicas", 8 live), each settled into a different consistent solution and weighted by fit. Mixed feelings are incompatible states held at once, never their average: in the design's check the replicas sat at (+1, −1) and (−1, +1), and their average, (0.002, 0.000), is a state no replica is in. The "cavity" step removes from what she reads of him the part she caused herself, by her own linear response, from the first day. A state that sits long in a valley relaxes more slowly ("ageing"), a clock outside the weights. Needs act only through products with the deficit, the cheapest literal exact zero in the round (CI2).
 
-**Strongest form.** CI3: a general, reusable operation, "what he did, minus what I made him do". CI2: two new operations in one step.
+**Strongest form.** CI3: a reusable operation, "what he did, minus what I made him do".
 
 **Checks.** CI3 confirmed the cavity correction (24×, 15×, 17× better than the naive field; the block reaction matches the true cavity, rms 0.0032 → 0.0000 and 0.0296 → 0.0004) and the collapse on random couplings; the "1 → 6" valleys on cooling is one draw (3 to 24 across four constructions). CI2: training starts where all replicas are the same state (commitment 0.001), so nothing pushes them apart; deep in a valley she barely responds to his input (sensitivity 2.6 → 0.10); three solver steps from a cold start leave a residual of 0.16–1.04.
 
@@ -105,7 +103,7 @@ Each act is read twice: seriously, and inside a play frame where its meaning is 
 
 **Strongest form (CI1).** The first closeness rule in the competition that matches the repository's own definition of coregulation: mutual settling, not escalation.
 
-**Checks (CI3).** CI3 reproduced the fold threshold (0.56364), the settle-share law and the pathwise identity (2.7e-12). The identity, however, is bookkeeping: its content is the matching by minimum.
+**Checks (CI3).** Reproduced: the fold threshold (0.56364), the settle-share law and the pathwise identity (2.7e-12), though the identity is bookkeeping.
 
 **Objections (CI1).**
 - Closeness comes only from play, so disclosure met by responsiveness, and comfort, earn nothing. Repair: closeness from any mutual stirring that settles both.
@@ -113,7 +111,7 @@ Each act is read twice: seriously, and inside a play frame where its meaning is 
 
 **Objections (CI3).** The "inhibited bite", which shrinks her act to the frame's headroom, is a hand-written social rule on her face (repair: give the headroom as an input and learn from recorded players). Also: snippets only "whenever three exist".
 
-**Most important remaining repair.** CI1: closeness from settled mutual stirring. CI3: make the inhibited bite learned.
+**Most important remaining repair.** CI1: closeness from settled mutual stirring; CI3: a learned bite.
 
 **Cost.** 72M trainable + 22M frozen; $150–260 per run; programme $0.9–1.8k. M1: about 0.65 GB, 5–12 ms per 100-ms step. The training risk is the SVD gradient at near-equal singular values.
 
@@ -129,17 +127,17 @@ She reads his face under a hard information budget per tick, in nats (a unit of 
 
 **Most important remaining repair.** CI2: block-whitened water-filling within bands. CI3: habit from need-free posteriors, with the cap's bound stated.
 
-**Cost.** 22M trainable + 22M frozen. Designer $350–900 per run (≤ $1,800), programme $1.25–3.0k; CI2 $600–1,500 (≤ $3k), programme $1.5–4k. M1 ≤ 0.7 GB, 6–15 ms per 40-ms frame (CI2: 8–20 ms, the least margin of its three); nights 1.5–2 h (CI2: 1.5–3 h).
+**Cost.** 22M trainable + 22M frozen. Designer $350–900 per run (≤ $1,800), programme $1.25–3.0k; CI2 $600–1,500 (≤ $3k), programme $1.5–4k. M1 ≤ 0.7 GB, 6–15 ms per 40-ms frame (CI2: 8–20 ms, least margin of its three); nights 1.5–2 h (CI2: 1.5–3 h).
 
 ### Ix3, Held Contagion (Gn2 × Fx1)
 
-An emotional episode is an outbreak in a population of her sub-bodies. Everything she catches from him is first **carried**, held, before it is shown. What is shown spreads outward, to her face and to him, who can answer it. What is held spreads inward, to slow reservoirs, as mood or as latent business.
+An emotional episode is an outbreak among her sub-bodies. What she catches from him is first **carried** (held) before it is shown. Shown, it spreads outward to her face and to him, who can answer; held, it spreads inward to slow reservoirs, as mood or latent business.
 
 **How an episode ends writes its memory.** Shown and answered warmly, it protects: repaired rebuffs fade, 0.649 → 0.006. Burnt out held, or met by coldness or attending silence, it primes: 0.649 → 0.791 at the higher priming setting, and small doses take off more often (0.106 → 0.162–0.186).
 
-**A closed-form brooding threshold.** Held below a critical release rate, an episode that would have passed ignites in her reservoirs. Copying comes in bursts with refractory gaps, and its rate falls 36–49 % over ten minutes. Insecure-like regimes emerge from three answer regimes, with no style switch.
+**A closed-form brooding threshold:** held below a critical release rate, an episode that would have passed ignites in her reservoirs. Copying comes in bursts whose rate falls 36–49 % over ten minutes. Insecure-like regimes emerge from answer regimes alone.
 
-**Strongest form.** CI1: habituation and sensitisation from one law, with the sign set by him, giving all three parts of rejection sensitivity. CI3: the one closed-form condition under which suppression becomes mood.
+**Strongest form.** CI1: habituation and sensitisation from one law, the sign set by him. CI3: the one closed-form condition under which suppression becomes mood.
 
 **Checks (CI3).** Final size with carriers matches the ODE to 6.3e-14; the minor-branch formula is correct asymptotically; the escape formulas are exact only for one stage (0.412 against 0.443).
 
@@ -150,7 +148,7 @@ An emotional episode is an outbreak in a population of her sub-bodies. Everythin
 
 **Objections (CI3).** Satiation itself writes priming: seeking mass still carried when the need is met burns out "held" and becomes sensitisation of bidding (repair: a neutral "sated" exit). Unshown contagion depends on reading his tremor from a webcam (off until check I8 passes). Snippets start only at the third utterance.
 
-**Most important remaining repair.** CI1: the sign order. CI3: the sated exit and exact phase-type formulas.
+**Most important remaining repair.** CI1: the sign order. CI3: the sated exit and exact formulas.
 
 **Cost.** 21M trainable + 22.7M frozen. $90–350 per run (≤ $520 with contingency; ≤ $1,050 without the fused kernel); programme $650–2,000. M1: under 0.3 GB, 7–16 ms per 100-ms tick fused (15–35 ms unfused).
 
@@ -164,12 +162,10 @@ An emotional episode is an outbreak in a population of her sub-bodies. Everythin
 2. **Letting go of you (In3).** Should she ever relinquish expectation of **you** after long absence or neglect, or only of other people? (Release switch: absent people only, the default; absent and neglecting people; off.)
 3. **Guests' templates (In3).** Seats store face-shape and voice templates of anyone who appears, up to 32. Is that acceptable on the Mac, and do guests get seats or only count as company?
 4. **A lost person changing her body (In3, switch c).** May a person, including one she has lost, change her own habits, prosody and how she reads new people? The settings are a monthly merge budget of 0 (she never changes), a bounded default, or larger while young. Each comes with an "undo last night".
-5. **The fold default (Ix1).** Should the licence that collapses and stays broken be off by default until the design's own test shows that hysteresis in Seamless? If off, the licence shrinks smoothly instead.
+5. **The fold default (Ix1).** Should the collapsing licence be off by default until the design's own test finds that hysteresis in Seamless? Off, the licence shrinks smoothly.
 6. **Holding-back priming, built in or learned (Ix3).** Should "held alone primes; shown alone protects" be an innate learning bias, or be learned from data, with only "repaired before cold" innate? This decides whether she embodies a catharsis model.
 
-The designs also leave two choices marked as yours:
-- In1's off-by-default switch that would let longing give up (despair and detachment);
-- Ix2's option to run nights on a cloud GPU from uploaded features (Principle 7).
+The designs also mark two smaller choices as yours: In1's off-by-default switch letting longing give up (despair, detachment), and Ix2's option of nights on a cloud GPU from uploaded features (Principle 7).
 
 ---
 
@@ -193,7 +189,7 @@ The designs also leave two choices marked as yours:
 
 ## 5. The map after rounds A–I
 
-Neutral; no choice implied. Each line is listed with the next step its critics name.
+Neutral; each line with its critics' next step.
 
 - **New in round I:**
   - **queues (In1):** the bid-view leak; an exact backward pass; the check of the queue against its attention limit;
