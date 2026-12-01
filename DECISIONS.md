@@ -1861,3 +1861,28 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
 - **The run without AEC placed only 2 of its 5 replies.** The page reported no playback start for the other three, and the cause is not found.
 
 **Next:** livekit AEC3 as the operator decided, behind a switch, then this same check with it on.
+
+### D181 step 1: server-side AEC3 built and measured on this Mac; a page bug found and fixed (2026-12-01T14:05:34Z)
+
+**AEC3, engine/boundary/aec.py:**
+- **What it is:** livekit 1.3.0 (Apache-2.0; wheel sha256 2028e2c9…, as the survey recorded). It is the survey's tested LiveAEC reference, unchanged in its logic: her reply PCM is the reference, placed on the engine clock 50 ms early and advanced on the sample clock.
+- **Tests:** tests/test_aec.py, on a synthetic reverberant 40-ms echo with jittered arrival. It checks more than 20 dB removed, and the near-end talker kept.
+- **The switch:** tools/echo_check.py --server-aec. Kyutai then hears the AEC3 output, as in the D181 chain.
+
+**Measured on the Mac** (built-in speakers at 13 %, Chrome's AEC off so the raw echo reaches the server; research/build/echo/chrome-noaec-serveraec.json):
+- **Before AEC3:** her voice reaches the mic 4.5 dB above the noise floor, coupling −22.6 dB at a 70-ms delay.
+- **After AEC3:**
+  - median echo reduction 14.6 dB (10th percentile 5.0 dB);
+  - her voice 1.8 dB below the floor;
+  - 0 Kyutai words in 5 replies, 0 false barge-ins.
+- **Compared with Chrome's own AEC alone** (the earlier entry): Chrome took her voice 8.6 dB below the floor. At this volume, the browser already does more than the server canceller. The two together are the next run.
+
+**The page bug, web/speech.js:**
+- **The cause:** the start of each reply was detected with requestAnimationFrame, which Chrome stops on a hidden page. Every reply that played while the page was hidden sent an "end" but no "start". The engine then had no OwnHeard for it, and the mouth of a hidden window (Ailurini's, behind other windows) would not move. The page's own log in a probe run showed this: replies 4 and 5 played in full while it was hidden, with no start.
+- **The fix:**
+  - timers instead of requestAnimationFrame;
+  - lag_ms corrected by the audio clock (by how far past the due sample the check ran), so a slowed timer does not make the start late;
+  - an end is never sent before its start.
+- **Verified on the Mac:** with the page hidden behind another tab for the whole run, all 5 starts arrived (before the fix, 2 of 5 and 0 of 5). The measured echo delay was unchanged at 70 ms, so the corrected starts are on time.
+
+**Dependencies:** livekit added to pyproject.toml's engine extras and to uv.lock.

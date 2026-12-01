@@ -13,9 +13,20 @@ export function startSpeech(port, stats) {
   addEventListener("keydown", resume);
   resume();
 
+  function reportStart(id, r) {
+    // The audio clock says how long ago the first sample was due, so a late check does not make the start late:
+    // a hidden page's timers run as rarely as once a second (D181: requestAnimationFrame stops there altogether,
+    // which lost the start of every reply played while the page was hidden).
+    r.started = true;
+    const lat = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
+    const late_ms = 1000 * Math.max(0, ctx.currentTime - r.t0);
+    send({ id, event: "start", lag_ms: performance.now() - r.arrival - late_ms + 1000 * lat });
+  }
+
   function finish(id, played) {
     const r = replies.get(id);
     if (!r || r.done) return;
+    if (!r.started && played > 0) reportStart(id, r);    // never an end without its start
     r.done = true;
     send({ id, event: "end", played_s: Math.max(0, played) });
     replies.delete(id);
@@ -25,12 +36,10 @@ export function startSpeech(port, stats) {
     const r = replies.get(id);
     if (!r || r.started) return;
     if (ctx.state === "running" && ctx.currentTime >= r.t0) {
-      r.started = true;
-      const lat = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
-      send({ id, event: "start", lag_ms: performance.now() - r.arrival + 1000 * lat });
+      reportStart(id, r);
       return;
     }
-    requestAnimationFrame(() => watchStart(id));
+    setTimeout(() => watchStart(id), 5);
   }
 
   ws.onmessage = (ev) => {
@@ -52,7 +61,7 @@ export function startSpeech(port, stats) {
       nextT = Math.max(nextT, ctx.currentTime + 0.05);
       r = { t0: nextT, sources: [], arrival: performance.now(), started: false, total: 0, done: false };
       replies.set(id, r);
-      requestAnimationFrame(() => watchStart(id));
+      setTimeout(() => watchStart(id), 0);
     }
     if (pcm.length) {
       const buf = ctx.createBuffer(1, pcm.length, 24000);

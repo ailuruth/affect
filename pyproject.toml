@@ -25,6 +25,8 @@ engine = [
     # the learned mouth (D181 step 3): Apache-2.0 code and weights; wheel sha256 0f52d31e…
     "callable-lipsync==0.3.1",
     "onnxruntime>=1.17",
+    # server-side echo cancellation (D181 step 1): WebRTC AEC3, Apache-2.0; macOS arm64 wheel sha256 2028e2c9…
+    "livekit==1.3.0",
 ]
 # macOS-only (Apple silicon).
 mac = [

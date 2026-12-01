@@ -12,6 +12,9 @@ to /audio as it does in a session. After a quiet stretch (the noise floor), she 
   within 0.5 s after: each would be a false barge-in under the gate D181 adopts.
     uv run python -m tools.echo_check --label chrome-aec      # page URL printed; press Microphone on it
     uv run python -m tools.echo_check --label chrome-noaec    # the same page with ?aec=0
+With --server-aec, every /audio frame also goes through the engine's AEC3 (engine/boundary/aec.py, her PCM as the
+reference) and Kyutai hears the AEC3 output, as the D181 chain does; both signals are analysed, and the echo
+return loss enhancement (ERLE: mic level minus AEC3 output level on her active frames) is reported.
 """
 from __future__ import annotations
 
@@ -98,7 +101,7 @@ def analyse(mic: np.ndarray, t0: float, ref: np.ndarray, quiet: tuple, plays: li
     }
 
 
-async def run(port: int, label: str, quiet_s: float, wait_s: float) -> dict:
+async def run(port: int, label: str, quiet_s: float, wait_s: float, server_aec: bool = False) -> dict:
     from scipy.signal import resample_poly
     from engine.boundary.asr.kyutai import Kyutai
     from engine.boundary.asr.live import LiveWords
@@ -107,6 +110,10 @@ async def run(port: int, label: str, quiet_s: float, wait_s: float) -> dict:
     from engine.output.tts import Speech
 
     speech = Speech()
+    aec = None
+    if server_aec:
+        from engine.boundary.aec import LiveAEC
+        aec = LiveAEC()
     hub = SpeechHub()
     out = SpeechOut(hub.send)
     starts = {}
@@ -115,16 +122,24 @@ async def run(port: int, label: str, quiet_s: float, wait_s: float) -> dict:
         if msg.get("event") == "start" and int(msg.get("id", -1)) in out.pending:
             p = out.pending[int(msg["id"])]
             starts[int(msg["id"])] = p["sent_at"] + max(0.0, float(msg.get("lag_ms", 0.0))) / 1000.0
+            if aec is not None:
+                aec.start(int(msg["id"]), starts[int(msg["id"])])
         out.report(msg)
     hub.on_report = report
-    frames, words = [], []
-    live = LiveWords(Kyutai().session(int((quiet_s + 120) / 0.08) + 100), on_word=lambda w, ta, td: words.append((w, ta)))
+    frames, frames_aec, words = [], [], []
+    live = LiveWords(Kyutai().session(int((quiet_s + 120) / 0.08) + 100),
+                     on_word=lambda w, ta, td: words.append((w, ta)))
 
     def on_audio(pcm: bytes):
         t = time.monotonic()
         x = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
         frames.append((t, x))
-        live.push(x, t)
+        if aec is not None:
+            y = aec.process(pcm, t)
+            frames_aec.append((t, y))
+            live.push(y, t)
+        else:
+            live.push(x, t)
 
     async with make_server(None, port, on_audio=on_audio, speech=hub):
         q = "?aec=0" if "noaec" in label else ""
@@ -142,6 +157,8 @@ async def run(port: int, label: str, quiet_s: float, wait_s: float) -> dict:
         for text in SENTENCES:
             r = await asyncio.to_thread(speech.speak, text)
             rid = out.say(r)
+            if aec is not None:
+                aec.add(rid, r["audio"], r["fs"])
             replies.append((rid, r))
             await asyncio.sleep(len(r["audio"]) / r["fs"] + 1.2)
         await asyncio.sleep(1.0)
@@ -162,10 +179,23 @@ async def run(port: int, label: str, quiet_s: float, wait_s: float) -> dict:
     if not plays:
         raise SystemExit("no playback start reported by the page")
     res = analyse(mic, t0, ref, quiet, plays, words)
+    extra = {}
+    if aec is not None:
+        y = np.concatenate([v for _, v in frames_aec])[:len(mic)]
+        ra = analyse(np.pad(y, (0, len(mic) - len(y))), t0, ref, quiet, plays, words)
+        k = int(round(res["bulk_delay_s"] * RATE))
+        act = [i for s0, s1 in plays for i in range(int((s0 - t0) * RATE), int((s1 - t0) * RATE) - FRAME + 1, FRAME)
+               if db(ref[i:i + FRAME]) >= -40.0]
+        erle = [db(mic[i + k:i + k + FRAME]) - db(y[i + k:i + k + FRAME]) for i in act if i + k + FRAME <= len(y)]
+        keep = ("noise_floor_dbfs_p50_p90", "mic_while_she_speaks_dbfs_p50_p90", "echo_above_floor_db_p50")
+        extra = {"after_server_aec": {kk: ra[kk] for kk in keep},
+                 "erle_db_p50_p10": [round(float(np.median(erle)), 1), round(float(np.percentile(erle, 10)), 1)]
+                 if erle else None,
+                 "kyutai_heard": "the AEC3 output"}
     gaps = np.diff([t for t, _ in frames])
     return {"label": label, "measured_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "frames_received": len(frames), "frame_gap_ms_p99": round(float(np.percentile(gaps, 99)) * 1000, 1),
-            **res}
+            **res, **extra}
 
 
 def main(argv=None) -> int:
@@ -176,9 +206,11 @@ def main(argv=None) -> int:
     a.add_argument("--port", type=int, default=PORT)
     a.add_argument("--quiet-s", type=float, default=5.0)
     a.add_argument("--wait-s", type=float, default=300.0)
+    a.add_argument("--server-aec", action="store_true",
+                   help="run the engine's AEC3 on /audio (Kyutai hears its output)")
     x = a.parse_args(argv)
     op.require("downloads_approved", "conversation_language", "hub_offline_after_download")
-    res = asyncio.run(run(x.port, x.label, x.quiet_s, x.wait_s))
+    res = asyncio.run(run(x.port, x.label, x.quiet_s, x.wait_s, x.server_aec))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{x.label}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res))
