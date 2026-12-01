@@ -46,3 +46,11 @@ Note (2026-11-30T11:30Z): before any measurement result, design-responses.md fix
 Note (2026-12-01): A′'s build-time design is ready (candidates/cascade-a-prime-addendum.md, version 2.1, after a critique and a spot-check): "sound for a build hand-off once M6 passes". M6 (to-test/state-uptake.md) waits on the operator (report 11).
 
 **2026-12-01 (operator decision, second; problem-internal-state.md):** the cascade coupling candidates are reduced: all anti-copy parts are withdrawn. The open problem moves to the engine's **internal state itself**. A new table for internal-state candidates (IS-…) follows when the first ones exist.
+
+## Internal-state candidates (problem-internal-state.md)
+
+| Id | Structure | Reading the partner | Bond need | Learning | Status |
+|---|---|---|---|---|---|
+| IS-1 | needs δ (superlinear drives, floor at 0) + an H-head gated-delta memory of felt consequence (key = situation, value = the change in its own needs) + nightly consolidated W; posture z in its own motor coordinates | by inverting its own render–read loop (Q trained on self-renders); no copy gain, so mirroring emerges only through felt consequence | intake = his posture projected on its own satiety display, with the mirror return removed; value ceiling, rate ceiling = leak, fading pull derived | online per-head ridge limit; nightly two-timescale / Benna–Fusi | round 1, **for critique** |
+| IS-2 | a Hopfield energy landscape of lived episodes, tilted by ∇D(δ); basins = emergent categories | as IS-1 | as IS-1 | append online, merge nightly | round 1, contrast |
+| IS-3 | active-inference self-model | own generative model | prior preference with falling precision | variational | baseline |
