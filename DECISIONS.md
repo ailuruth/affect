@@ -2094,3 +2094,15 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
   - the silent phase live: no false barge-in, MaAI keeping up;
   - the whole stack estimated at about 8.4 GB of 12.
 - **tools/duplex_check.py stays** for any later check, but is no longer an open item.
+
+### Correction: with Ming as her voice, the live stack is about 11.7 GB, not 8.4 (2026-12-01T15:07:48Z)
+
+- **What was wrong:** the 8.4-GB sum above counted Kokoro's load session, but her live voice is Ming-3.0-tts (V1). The pipelines survey flagged this (README v52).
+- **The right base:** the voice session measured the whole live stack with Ming and the face page at **11.46 GB peak** (median 10.0; research/voice/report.md, tools/voice/stack_mem.py). That run already holds the core, both recognisers, the idle Claude pool, the MaAI timing model, Ming and the page.
+- **D181's additions on top,** each measured as physical footprint:
+  - AEC3 and the backchannel detector: +0.09 GB;
+  - the learned mouth (callable-lipsync and onnxruntime): +0.14 GB.
+
+  The live MaAI worker is the same model as the load session's, so it is not added again.
+- **The total, about 11.7 GB,** sits under the 12-GB cap with about 0.3 GB to spare. It is a sum, not one run.
+- **The thin margin:** anything added to the live stack from now on must be measured against it first, and a combined run is to be made when the live entry point exists.
