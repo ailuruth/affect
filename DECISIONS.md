@@ -1788,3 +1788,18 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
 **Where step 1 lands:** the microphone path is the boundary page's /audio (engine/boundary/server.py, session.py, asr/live.py, output/speech_out.py). Those are the build's own files. Ailurini's view (integration/ailurini) has no microphone.
 
 **Recording:** each adoption gets its own entry below, with what it replaced and its measured effect.
+
+### D181 step 2 done: the renderer is pinned with its source map; the open fallback is recorded (2026-12-01T13:43:58Z)
+
+- **What replaced what:** nothing in the live path changed. The renderer stays at gaussian-splat-renderer-for-lam 0.0.9-alpha.1, which the page already served.
+- **New records in engine/config/models.lock:**
+  - **The pinned package:** the npm tarball's sha1 (f88099fb…) and sha512 integrity.
+  - **The source map,** archived next to the module in ~/affect-models/lam_webrender_0.0.9a1/ (sha256 5d402495…, 8.5 MB). It is the only place the library's readable source exists.
+  - **The tarball** itself (sha256 db73b179…).
+  - **0.0.9-alpha.2,** checked and not adopted, with its module's sha256.
+- **The open fallback,** recorded under `packages.renderer_fallback` but not installed: @myned-ai/gsplat-flame-avatar-renderer 1.4.0 (MIT, 2026-07-10). It has the same avatar zip and the same ARKit-52 names. It brings a `three` ≥ 0.150 peer dependency.
+- **Verified on this Mac:**
+  - the downloaded tarball's sha1 and integrity, the module's sha256 and the map's sha256 all equal the survey's;
+  - the page server serves the module with the pinned sha256 (7eb00f12…);
+  - the tests on the server and the lock pass.
+- **Measured effect:** none on the live path, by design. Archiving the map lets DevTools show render.ts, Viewer.js and SplatMesh.js. Patches can now be written against readable source.
