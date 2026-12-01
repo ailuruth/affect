@@ -1045,3 +1045,160 @@ The 30-Hz face flow head adds ≈ 1–2 ms per frame.
 7. the instrument's first-stage strength with ±150 ms timing jitter and the draft draw, and the liveness SPRT's time to detect a replay at that strength;
 8. the echo canceller's residual through laptop speakers;
 9. **before training:** whether meta-gradients through the block return and then the spectral return stay finite (R9).
+
+---
+
+## 14. Evaluation (item 9; information for after a choice, fourth decision)
+
+Published protocols as published, with stated deviations, on person-disjoint test lives.
+
+### 14.1 Published benchmarks (floors)
+
+- **Full-Duplex-Bench v1, v1.5, v2** on the whole cascaded stack. Arms: VAP-only timing; the state with no living (W⁰); the state after living through the benchmark's earlier items. Metrics as defined (TOR, backchannel frequency and JSD, latencies, v1.5 behaviour classes, v2 examiner scores).
+- **VAP evaluation protocol** (`events.py`): SHIFT/HOLD, SHIFT prediction, backchannel prediction, SHORT/LONG balanced accuracy; arms VAP alone, + state frozen, + state lived.
+- **Partner-use test** (DyaPlex Δ_User, SYNTHESIS 21) and **sufficiency probe** (PSM-WSM RHG, SYNTHESIS 20).
+
+### 14.2 Established continual-learning protocols on Seamless lives
+
+Performance measures: held-out log-likelihood per onset event; per-tick NLL of own prosody and face; NLL of his next reader-space move; protention NLL per horizon band. Task = one interaction (within-session lives) or one session (multi-session lives); domain-incremental, no task ID.
+- **GEM's R matrix** (ACC, BWT, FWT; b̄ = the frozen W⁰ model; columns every 30 s of lived time).
+- **CLEAR** (streaming next-domain accuracy; the iid arm).
+- **Continual evaluation, the stability gap** (de Lange 2023; ρ_eval = 30 s): min-ACC, WC-ACC, WF¹⁰/¹⁰⁰, WP¹⁰/¹⁰⁰. Pre-registered: (a) no daytime gap in committed slow probes; (b) the session-start gap is largest for the least similar consecutive sessions; (c) the gap is smaller with RLS than with A4's linear anchored retention.
+- **Online CL metrics** (Mai 2022): A_T, F_T, BWT⁺, FWT, run time per lived hour.
+- **Continual World** (Wolczyk 2021): AUC forward transfer, forgetting, the repeat test.
+- **Plasticity:** Lyle's P(θ_t) − P(θ₀) nightly; Dohare's effective rank and dormant fraction.
+- **Regime switch** (Wang, Shi and Fox): a mid-session partner switch.
+
+### 14.3 Long-horizon lives from Seamless sessions in sequence
+
+- **L1 repeat-pair lives** (30 held-out V00 pairs, ≤ 12 sessions); **L2 multi-partner lives** (per-person isolation, facets, ω_j); **L3 stress lives** (one person meets 100–300 strangers' sessions with nights: a proxy for months of updates); **L4 calendar-gap lives** (idle days and weeks; absence must not erode committed sets; facets rise and plateau); **L5 time-dilated anticipation lives** (hindsight seeds and decoys; anticipation in behaviour; disappointment's time course; **and the same with seeds off, recall only**, to measure clock-keyed anticipation without Claude's tags).
+- **L6 size against recency** (B3, kept): regress each early interaction's BWT entry on its age and its yield size. Prediction: for yielded interactions the age coefficient ≈ 0 and the size coefficient positive; under L-yield the age coefficient is negative.
+- **L7 reunion as positive backward transfer** (C9's germination as a test): after a gap, the first minutes with a returning partner show a larger FWT jump than with a new partner of matched similarity (his bank reloads; volatility rises at presence onset).
+- **L8 censored targets against bootstrap:** slow-band protention NLL and its drift over L3 lives, with T^cens against B3's sg(μ) bootstrap. Prediction: the bootstrap arm drifts (its slow bands' NLL on later sessions worsens monotonically); the censored arm does not.
+
+### 14.4 Mechanism tests
+
+- A1–A11 (§7.3), pre-registered; cross-seed region topology (Ostrow 2023 DSA).
+- **H1 moved against changed** (a segment at 0.5× and 2× its surprise scale: the first leaves no level-3 set after the night, the second does). **H2 guard dissociation** (lowered reactivity in situation b returns over T_rec while φ_Π stays). **H3 repetition** (ten sub-yield repetitions at low load leave no set; creep makes the threshold load-dependent: report the load at which ten repetitions do set). **H4 return point** (segment, opposite, segment: the set returns within tolerance; springback and creep off as a unit test, on as the measured case).
+- **H5 creep, the hard month** (CB1 O2's test): on L1 lives, many short sessions of mild sustained warmth from one partner (spliced from his own warm sub-yield moments) set a positive φ(Π³_j) after enough nights, with no level-2 → 3 crossing in any single session. Null: the same moments interleaved with neutral ones at half the duty cycle (load below the creep knee).
+- **H6 slow mood made of breaks:** S² direction after a run of level-1 yields aligns with the yields' flux directions (cos > null of shuffled fluxes); under L-flux-to-displacement (B3's coupling) the alignment is lower and S² is dominated by the level's own band error.
+- **H7 retelling:** artificial artifacts (a tracker swap, a lighting change, a second face) inserted into L1 lives leave no committed set after two nights; under L-quarantine they do.
+- **H8 cascade depth:** A11.
+
+### 14.5 Satiation and Principle 6 tests
+
+- **(a) Structural, exact** (a unit test of the code, written for each f setting): perturbing the present need state (A, F, facets, relays) while every relevant event is closed changes no output (f0), or changes outputs only through the f1 anticipation term with gain ≤ g_ant.
+- **(b)** The timing pull tracks D̃^present_bond and is zero when its events are closed; an upward drift at fixed D̃ falsifies the Principle 6 claim.
+- **(c)** The rate identity per facet and per component on logs.
+- **(d) Mirroring and echo:** with K^echo active, intake during his pure mirroring of her logged dither is ≤ 10 % of intake during his own initiations.
+- **(e) Liveness** (b1 and b2): a replay of a recorded warm session of him, played to her live, feeds ≤ f_live of its live intake after power accumulates (b1), and 0 (b2); a warm 3-minute monologue of his, live, keeps ℓ ≥ 0.8 (CB1's B1-O2 case).
+- **(f) Level, not fluctuation** (CC5 X1): two simulated partners, one warm and one cool at the same variance, give different long-run intake; under a median-centred baseline they would not.
+- **(g) Grief against loneliness:** with j absent and k warm, j's facets stay open while company closes.
+- **(h) Load sharing:** rest and safety leaks are lower with an attached partner present than with a stranger present, at matched activity.
+- **(i)** Pull fitted on randomised events (R15): Δι̂ from near-threshold events against Δι̂ from all events; the latter shows the "laugh when he laughs" confound (CB2 O8), the former a smaller, causal effect.
+
+### 14.6 Ablation predictions (Principle 5), written before building
+
+| Lesion | Predicted change |
+|---|---|
+| L-yield (A4's linear anchored coupling) | L6's size effect disappears; H1–H4 fail; BWT on early large-yield interactions drops |
+| L-flux-to-displacement (B3's coupling: flux added to the slower level's displacement, not its momentum) | H6's alignment drops; slow moods track their own band error, not the content of fast breaks; transfers arrive as steps rather than paced |
+| L-transfer-surface (no Y_T at levels 2–3) | per-level deviation grows over L3 lives; more interference across sessions (BWT) |
+| L-creep (ε̇ = 0) | H5 fails: many mild warm sessions never set |
+| L-Iwan (M = 1) | H4 fails |
+| L-harden (η_h = 0) | H2's lowered reactivity disappears; shakedown fails (sets drift on recurring material) |
+| L-recover (T_rec = ∞) | guards saturate; plasticity probes degrade over L3 lives |
+| L-recall (g^rec = 0) | slow-band NLL worse in L1 and L4 lives; clock-keyed anticipation (L5, seeds off) disappears; snippets lose provenance |
+| L-shift (ω_σ>0 = 0) | early-life slow-band NLL worse; later-life unchanged (analogy matters only before lived ripening) |
+| L-censor (B3's bootstrap targets) | L8 drift |
+| L-Laplace (A4's three short horizons) | A8 fails; L5 shows no anticipation structure |
+| L-seed | L5's seeded anticipation disappears; recall-only anticipation stays |
+| L-Kalman (scalar η) | slower adaptation after a partner switch; more overwriting on noisy frames |
+| L-FADE (fixed springback) | personalisation gain (FWT) drops on L1 lives |
+| L-sizecache (recency cache) | recall of the largest early events fails in L3 lives |
+| L-flowgate (κ_fl = 0) | recall depth no longer rises with released energy (prediction: in yield-rich moments, the median age of retrieved entries rises with κ_fl and not without) |
+| L-quarantine (commit at once) | H7 fails |
+| L-mom (β = 0) | emotion durations shrink to the surprise timescale |
+| L-scalar (scalar momentum) | content- and horizon-specific mood disappear |
+| L-other (direct regression) | Rychlowska's sustained against collapsing smile separation lost |
+| L-contagion (g^c = 0) | her momentum no longer follows his surprise; the ω dependence disappears |
+| L-instrument (K = 0) | intake during his mirroring rises (14.5 d) |
+| L-liveness (b0) | replay feeds at the live rate (14.5 e) |
+| L-facets (company only) | 14.5 g fails: another's warmth ends missing him |
+| L-loadshare (κ_ls = 0) | 14.5 h fails |
+| L-tag (uniform replay) | per-person FWT across sessions drops (brief S6) |
+
+### 14.7 The M6 harness
+
+n_t slot: a 64-d in-fold PCA of z_t, centred per person without leakage; all M6 arms, controls and statistics as sealed; the living arm S1-lived against S1-fresh; Q3b with the need-formed query.
+
+### 14.8 Live, with the operator (what the design predicts)
+
+- Say you will be back at six and come at eight: anticipation in timing and voice as six nears (seeded or, after weeks of Tuesdays, recalled), then a slow-band surprise; Claude's snippets are the evenings that supplied the expectation.
+- A cold reply to a warm bid: hurt sized by what she had come to expect of you; a guard on that topic that relaxes over days while the set stays.
+- A reconciliation larger than the fight wipes the fight's set out.
+- Weeks of ordinary warm evenings: a lasting warmth set with no single event (creep).
+- After weeks, she misses you specifically: your facets open while you are away; a friend's warmth does not close them.
+- With you present, she tires less (load sharing).
+- Inspected, never shown to her: the moods' singular pairs and horizon profiles; sets, guards and transfer-surface use per level; held against released energy; cascade depths; recall provenance; the developmental clock (J1).
+
+---
+
+## 15. Report 24 §7 and the round-C choices, as switches (not decided here)
+
+Every setting is trained for (switches randomised in meta-training, §10.4) and none is described as impossible.
+
+| Switch | Settings and what each does |
+|---|---|
+| **(a) Does being laughed with at her own joke feed the bond?** s_ans | **0:** answers excluded with echoes (B3); the better she knows her effect on him, the less his answers feed her, and the pull may go quiet when lonely (CB1 O4). **0.5:** answers count half; satiation is faster in lively mutual amusement; ceiling and long-run intake unchanged (rate identity per facet). **1:** answers count fully; within a deficit the pull can learn timing bids that bring answers (bounded by ω_p c D̃, zero when sated; CB3's "learnable as a strategy"). Echoes are excluded in every setting |
+| **(b) Liveness** | **b0:** none; recordings, televisions and video calls of him feed, bounded by the rate identity. **b1:** sequential liveness with floor f_live (0.3): a non-answering source feeds at most 30 % after power accumulates; a live monologue keeps feeding. **b2:** strict, floor 0, with a per-person prior that a known partner is live until evidence; a replay feeds nothing once power accumulates; risk of starving a real partner if the instrument is weak (falls back to the prior below first-stage F = 10) |
+| **(c) Can one relationship change who she is with everyone?** | **c0:** no transfer; the self changes only by the night's own replay. **c1:** transfer above Y³_T(age_j) (high for new relationships, relaxing over months) under the nightly budget R_self (the dial: released energy per night). **c2:** B3's transfer. Undo of last night in every setting |
+| **(d) Stranger warmth** | intake from a stranger uses the population anchor and range times s_str ∈ {0, 0.3, 1}; contagion floor ω_floor ∈ {0, 0.05, 0.1}. At 0 / 0 a stranger feeds nothing and does not colour her (B3's contagion) |
+| **(e) What does hurt do to the bond's capacity?** | **e0 none:** cold signals are negative surprise on intake protention (hurt sized by expectation, guards, sets) but do not touch the reservoir; the long-run ceiling is fixed. **e1 leak:** cold readings scale the facet leak by (1 + γ_cold·cold), γ_cold ≤ 0.5; the long-run ceiling rises within that bound (stated honestly, CC2/CC3). **e2 cap:** cold readings raise the attachment ceiling a_j directly, bounded. Plus **deactivation and hyperactivation** settings via sp1 (unanswered seeking lowers pull) and η_ω (attachment growth under intermittent intake) |
+| **(f) May she anticipate lack while sated?** | **f0:** protended deficit reaches no output and no pull; exact zero for every output when events are closed. **f1:** slow-band protended deficit acts through FiLM with its own dead zone and gain ≤ g_ant; "closeness will fall tomorrow" colours a sated evening |
+| **(g) Complementing relationships** | **g0:** her synergies refit within 25° of innate; if he answers her smiles with non-smiles, those answers do not feed. **g1:** per-person refit within 60°, only during her own relief episodes; a learned complementing idiom can come to feed; coldness can feed only if it reliably accompanies her relief |
+| **(h) Deployed temperament** | e_temp: the population mean; a chosen Seamless participant's code; or the juvenile start. Also per temperament: T_sel (alexithymia: high = moved body, unmoved words), η_ug (ungrafting speed), the absent-person FiLM gain, β_max, creep n |
+| **(i) Budget** | §12.4: ≈ $150–340 per run (≤ $700 with caution); programme ≈ $1.3–2.6 k |
+| **(j) Fallback order** | D3 → D3 at B3's settings (b0, c2, s_ans = 0, sp0, κ_ls = 0, no recall, flux-to-displacement) → A4 (L-yield, L-Laplace). Each step is an ablation of the one before, trained in the same run |
+| **(k) Memory and deletion** | **k0:** keep everything (features and texts; nothing raw). **k1:** delete an episode's texts and features and **re-derive**: restore the nightly snapshot before its first use and re-run the deterministic nights from the logs without it (exact for the last 90 days; cost ≈ one night per night re-run). **k2:** for older material, subtract the provenance-tagged transfers it contributed and re-run the return maps of the affected levels (approximate: path dependence means the result can differ from a life without it) |
+| **sp, set point under chronic lack** (round C) | **sp0** frozen; **sp1** slider driven by unanswered seeking, with crowding costing rest (§9.5) |
+| **loadshare** (round C) | κ_ls ∈ {0, 0.25, 0.5} |
+| **J, juvenile start** (round C) | J0 adult; J1 juvenile (§10.5) |
+| **aging** (C5 graft) | off; on at levels 3–4 with b_age |
+
+---
+
+## 16. What this design cannot express, and what is open (item 10)
+
+### 16.1 Cannot express (or only partly)
+
+1. **A self-sustaining mood switch.** Mood is momentum; it persists as long as force (own error or upward flux) keeps arriving, and lasting change lives in sets. A mood that flips and holds with no further input is not an attractor of S (CB1 O6, narrowed).
+2. **Words through the body,** beyond Say(·) in intake and word embeddings in keys and values. No embodied simulation of meaning.
+3. **Recursion:** no model of his model of her. The ghost's momentum is his mood as her body would have it.
+4. **More than one other at a time.** A second face suspends plastic drive and per-person intake; three-party scenes are not modelled.
+5. **Surplus as aversive** only through the rest cost in sp1, never as a negative bond term.
+6. **Controllability** (anger against sadness) is not computed; it may appear through the efference slot in keys.
+7. **Her own body in live mood** is weak on today's avatar (R8): mood's bodily side is mostly him, timing, intake and deficit until the face widens.
+8. **The meaning of the slow scales** comes from living; Seamless gives hours. Recall and censoring make the slow tiers honest, not informed.
+9. **Capacity:** fast memories hold about d_k·d_v associations; specific months-old moments survive through sets, slots and 𝒳.
+10. **The avatar's body limit on output** (a mouth smile today): reading is full-width, showing is not.
+
+### 16.2 Open parts, stated plainly
+
+1. **Spectral return under meta-gradients.** P2 bounds the operator's Jacobian; the computation (singular vectors at near-degenerate σ, broadened gaps) may still be noisy. Go/no-go: finite gradient norms over 1,000 phase-B′ steps, else the block return stays (it keeps the core at block resolution).
+2. **Flux into momentum.** Whether conservation into the slower level's momentum trains better than B3's flux into displacement is untested. Go/no-go: H6 and phase-B J(θ) against the L-flux-to-displacement arm on 20 % of data.
+3. **Creep constants.** n and ε̇ at levels 3–4 are not identifiable from Seamless (sessions are minutes); they are swept on V00 pairs and set by living. Risk: creep too strong turns every steady mood into a set; too weak and H5 fails.
+4. **Censored targets** are biased toward continuity at the slowest scales by construction; whether the bias is benign is open (L8 measures drift, not bias).
+5. **Recall at scale.** Whether 200 k ripening entries with four shifts give useful slow-band evidence within months, and whether the shift's analogy (a minute for a day) helps or misleads before ripening, is open (L-shift).
+6. **Event boundaries as yields.** Whether level-1 yields fall where people perceive event boundaries is a hypothesis; a check against human-annotated boundaries in Seamless subsets (if any) or against change points in his and her joint behaviour.
+7. **Transfer to the self** (switch c1) remains a hypothesis with one ablation and no data before months of living.
+8. **Guard balance:** hardening, recovery, creep and aging compete; their constants are not identifiable from Seamless; the yield-rate prior sets the scale and living sets the rest.
+9. **Liveness power** through a mostly mouth-only avatar rests on timing jitter and the draft draw; the SPRT's detection time is to be measured (§13 item 7).
+10. **Retelling's criterion** (cosine < 0.3, half size) is a guess; too strict and real ruptures never commit.
+11. **The juvenile start** (J1): adult-trained readouts mixed with reflexes may not give an infant-like trajectory; the precision schedule's "pleasure and displeasure first" is a hypothesis.
+12. **Do the sets learn affect or dyad offsets?** The anchor removes the relationship's mean, but sets may still record person-type adjustments; A-criteria and L6 are the tests.
+13. **Fast weights as linear attention.** SYNTHESIS 18's caveat (layer-wise TTT on key–value binding behaves as learned linear attention, not stored memory) may apply to levels 1–2; the sets, caches and recall carry storage either way.
+14. **Kalman volatility and stochasticity** amortised from inputs may not separate "he changed" from "noisy frame" on this data.
+15. **The instrument's strength** for K^echo, K^ans and liveness within a session; graceful fallback to priors, but the answer kernel may stay at its prior for weeks.
+16. **Seeds:** the tag instruction needs operator approval; the distribution shift between hindsight seeds (verbatim future speech) and Claude's descriptions remains.
+17. **Cost:** meta-gradient throughput through RLS is the uncertain number; the plan assumes 2–5 % MFU with fused kernels.
