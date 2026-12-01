@@ -18,6 +18,9 @@ Rules used throughout:
 
 ## Version log
 
+- **v14 (2026-12-01, 09:43Z):** voice tests (checks.md):
+  - Ming-3.0-tts tags render as measurable events, but voice cloning failed often on CPU.
+  - Recommended aligner changed from Qwen3-ForcedAligner to MFA, or to wav2vec2 with a −58 ms offset, for mouth timing.
 - **v13 (2026-12-01, 09:40Z):** new adopt-live-audio-chain.md, which joins B1, B2 and B4 into one chain with file-level changes. Found: the pinned Kyutai `-mlx` checkpoint lacks the end-of-turn heads (they are in `-candle`).
 - **v12 (2026-12-01, 09:36Z):** B3 parity checked: mlx-audio's Kokoro gives the same word timings as `kokoro` pip. No change in ranking.
 - **v11 (2026-12-01, 09:30Z):** data-session findings from five Seamless files (checks.md):
@@ -240,13 +243,23 @@ Rules used throughout:
   - In one sampled file, FAUValue columns 16–18 had zero variance; check across files.
 - **Voice (research/voice/, when it exists), from voice-expressive-tts.md:**
   - **Try first:** Ming-3.0-tts-0.5B (MIT, released 2026-10).
+    - **Container test:**
+      - `[Laughter]` gave ~0.6 s of aspiration plus voiced "ha" pulses at ~6 Hz.
+      - `[Sigh]` gave a 0.16–0.32 s falling voiced exhale.
+      - `[Breathing]` gave 0.2–0.4 s of noise ~30 dB below speech.
+      - Whisper and Silero do not mark these events.
+      - Cloning the af_bella clip failed 11 of 16 times on CPU (silence). The built-in voice was fine.
+      - CPU needs a workaround for its CUDA autocast. RTF ~3, peak 3.6 GB.
     - 14 inline event tags (`[Laughter]`, `[Sigh]`, `[Breathing]`, `[Uhm]` …) plus emotion, pitch and speed controls.
     - Artificial Analysis arena Elo 1179, the best permissively licensed model listed.
     - It runs in mlx-audio (8-bit: RTF 0.39, 2.2 GB on an M4 Pro, per its port).
   - **Higher arena rank, non-commercial weights:** Breeze TTS 2 (Elo 1231) and Fish Audio S2 Pro (Elo 1105).
   - **Richest tag set:** Higgs Audio v3 (NC).
-  - **No tag-capable model returns phoneme timings.** Words come from Qwen3-ForcedAligner-0.6B (Apache-2.0; 37.5 ms mean error per its card), phonemes from MFA (MIT).
-  - **Aligner offset (container check):** MMS_FA's word starts on Kokoro audio were 38–137 ms later than Kokoro's own timings. An aligner needs offset calibration before it drives the mouth, or audio → face (B5) can drive it instead.
+  - **No tag-capable model returns phoneme timings,** so an aligner or audio → face (B5) must supply them.
+  - **Aligners, container test against Kokoro's own timings (47 words):**
+    - MFA is best as it stands: +23 ms mean, 74 % of word starts within one 30 Hz frame. MFA is MIT and its english_us_arpa model is CC-BY-4.0.
+    - wav2vec2-espeak and MMS_FA are ~58–60 ms late; corrected, they reach 15–16 ms.
+    - Qwen3-ForcedAligner is quantised to 80 ms (27.5 ms after correction), so it is **not** the pick for mouth timing, despite its card's figures.
   - **Kokoro** (no tags, Elo 1061, native timings) stays the timing-safe baseline.
   - **Project-rule flag:** emotion and style tags are label-driven controls of the kind `chatterbox.md` and `cosyvoice2-2024.md` judged inadmissible. Event tags (laugh, breath) are a separate decision for the voice session.
   - **WORLD:** re-rendering pitch over laughs and breaths is untested (inference only).
@@ -254,8 +267,6 @@ Rules used throughout:
 - **Live stack (integration/ailurini/):** items B1–B6 apply unchanged. The view page plays her voice through `web/speech.js`, so B1's playback-timestamp change lands there too.
 
 ## Open items (the loop's next steps)
-
-**Running:** voice tests in the container. Ming-3.0-tts tag rendering on CPU; Qwen3-ForcedAligner and MFA against Kokoro's native timings.
 
 **Only the operator's Mac can settle these:**
 - The real echo through Chrome on the M1 Pro: whether Chrome-wide AEC already cancels the page's WebAudio speech.

@@ -385,3 +385,173 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 **Reading:**
 - Swapping `engine/output/tts.py`'s backend to mlx-audio keeps the timings the viseme code relies on.
 - The Mac install must add `misaki[en]` and pre-supply the spaCy model.
+
+## Ming-3.0-tts-0.5B on CPU: three sentences, `[Laughter]`, `[Sigh]`, `[Breathing]` (2026-12-01, 09:23–09:41Z)
+
+**Set-up:**
+- Code: `git clone --depth 1 https://github.com/inclusionAI/Ming-3.0-tts`, commit `c88c023` (2026-11-19T17:30+08:00). Weights: HF `inclusionAI/Ming-3.0-tts-0.5B` (lastModified 2026-11-19). `model.safetensors` is 2.8 GB; `campplus.onnx` (the speaker-embedding model) is 27 MB.
+- Environment: uv venv, Python 3.12, the repo's `requirements.txt` pins:
+  - torch 2.6.0 / torchaudio 2.6.0. The PyPI wheel is the CUDA 12.4 build, run here on CPU.
+  - transformers 4.46.3, accelerate 1.3.0, diffusers 0.33.0, x_transformers 2.9.2, onnxruntime 1.32.0, soundfile 0.12.1.
+  - No `pynini`, so `text_normalization=False`. No flash-attn: the repo falls back to SDPA itself.
+- 4 CPU threads, no GPU.
+- **CPU blocker (checked):**
+  - `MingTTS(..., device="cpu")` is accepted. But `modeling_bailingmm.py` hard-codes `torch.autocast(device_type='cuda', dtype=torch.bfloat16)` at lines 406, 496 and 530. On a machine without CUDA that autocast is switched off.
+  - The first `generate` then fails with `RuntimeError: mat1 and mat2 must have the same dtype, but got Float and BFloat16`.
+  - Workaround: my script replaces `torch.autocast` so that `'cuda'` becomes CPU bf16 autocast. No repository file was edited.
+  - With the workaround, the first audio came about 3 minutes after the clone.
+- Calls (the card's Python API):
+  - Cloning: `MingTTS(model_dir, device="cpu", text_normalization=False).synthesize(task="TTS", language_id="English", text=…, prompt_wav_path=<Kokoro af_bella clip, 6.275 s>, prompt_text=<its transcript>, use_spk_emb=True)`. Defaults: `cfg=2.0`, `sigma=0.25`, `temperature=0.0`. Seed set with `torch.manual_seed`.
+  - Second voice: the README's built-in voice, `task="IP", controls={"ip": "US_Emma"}, use_zero_spk_emb=True`.
+- Tag syntax per the repo cookbook (`cookbooks/instruction_en.md`): inline, case-sensitive, brackets included, "routed around text normalization".
+- Analysis of the outputs (16 kHz):
+  - faster-whisper 1.2.1 `small.en` (int8) with word timestamps;
+  - Silero VAD 6.3 (defaults);
+  - SwiftF0 0.3.0 (60–600 Hz);
+  - RMS in 40 ms bins, in dB relative to the median speech level;
+  - Qwen3-ForcedAligner word times on the transcript with the tags removed (next entry).
+- Scripts:
+  - `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/scripts/ming_run.py`
+  - `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/scripts/analyze_nv.py`
+  - `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/scripts/gap_profile.py`
+- WAVs (not committed):
+  - `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/out/ming_*.wav` (cloned voice);
+  - `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/out/ip/ming_*.wav` (US_Emma).
+
+**Results: speed and format**
+- Output: 44.1 kHz mono. One decode step is 80 ms of audio (hop 882 × patch 4 in `config.json`).
+- Load: 0.93–1.26 s, with the weights already in the page cache. Peak RSS during load plus one sentence: **3.6 GB**.
+- Timings on an idle CPU:
+
+| Sentence | Audio | Synthesis | RTF |
+|---|---|---|---|
+| plain, "I was just thinking about what you said this morning." | 2.40 s | 7.87 s | **3.28** |
+| "Oh no, [Laughter] that is the funniest thing I have heard all week." | 4.10 s | 12.41 s | **3.03** |
+| US_Emma, five sentences | 3.3–4.3 s | — | 2.96–3.24 |
+
+- The first run shared the CPU with another process and gave RTF 23.6–25.5. Its WAVs were **bit-identical** to the idle-CPU run, so a fixed seed gives deterministic output.
+- This is x86 CPU through PyTorch, not the M1/MLX path.
+
+**Results: reliability with the cloned prompt**
+- With the Kokoro af_bella clip as the cloning reference, **11 of 16 generations stopped after 4 steps**. Each returned 0.3 s of digital silence (−95 dB; Whisper hallucinated "You").
+- The rule is `stop_head` probability > 0.5 and `step > 3` (`modeling_bailingmm.py:440`).
+
+| Text (cloned af_bella voice) | Seeds | Result |
+|---|---|---|
+| plain | 0 | ok |
+| `Oh no, [Laughter] that is…` | 0 | ok |
+| `Well, [Sigh] I suppose we will have to start all over again.` | 0 / 1 | fail / ok |
+| same text, no tag | 0 | ok |
+| `Okay. [Breathing] Let me try to explain it one more time.` | 0–4 | 5 × fail |
+| `Okay, [Breathing] let me…` (comma) | 0 | fail |
+| `Okay. Let me try…` (**no tag**) | 0 | fail |
+| `Let me try to [Breathing] explain it one more time.` | 0 | ok |
+| `I know, I know. [Sigh] We will have to start all over again.` | 0–2 | 3 × fail |
+| `I know, I know, [Sigh] we will…` (comma) | 0 | fail |
+
+- With the built-in voice `US_Emma`, **all five texts produced full sentences**. That includes `Okay. [Breathing] …`, `I know, I know. [Sigh] …` and `Well, [Sigh] …`, all of which failed with the cloned prompt.
+- A float32 trial (my own patch) stopped early on every text, the plain one included. So it tests my patch, not the model, and is not evidence either way.
+- The cause is unresolved. It is either this prompt (a Kokoro clip as the reference) or the bf16-on-CPU path.
+
+**Results: did the tag produce a non-speech event?** All times are in seconds within each file. "Gap" means the span between the Qwen-aligned words on either side of the tag.
+
+| Output | Gap (Qwen) | What is in the gap (energy / pitch) | Silero VAD | Whisper |
+|---|---|---|---|---|
+| cloned, `[Laughter]` | no → that, 0.56–1.76 (1.20 s) | **Event 0.92–1.52 (0.60 s).** 0.16 s of unvoiced aspiration (centroid 2.7–3.0 kHz), then two voiced pulses at 1.12–1.16 and 1.28–1.32 (f0 ≈ 210–250 Hz, up to +6.7 dB above speech), then a breathy tail. Envelope modulation peaks at 5.8 Hz. About 0.36 s of silence before it and 0.24 s after. | counts it as speech (0.9–1.6) | exact words; the laugh is omitted |
+| cloned, `[Sigh]` (seed 1) | Well → I, 0.56–1.20 (0.64 s) | **Event 0.88–1.04 (0.16 s)**: loud (+5.6 dB), voiced at f0 ≈ 180–195 Hz, then a high-centroid tail. Silence on both sides. | misses it | exact words |
+| cloned, same text without tag | Well → I, 0.40–0.72 (0.32 s) | no bin above −35 dB; decay only | — | exact words |
+| cloned, `[Breathing]` (mid-sentence) | to → explain, 0.64–1.52 (0.88 s) | **Event 1.08–1.28 (0.20 s)**: unvoiced noise at −30 to −34 dB below speech, centroid ≈ 3 kHz, no f0 | misses it | stretches "explain" over 0.64–1.78 |
+| US_Emma, `[Laughter]` | no → that, 0.72–1.60 | **Event 0.92–1.52 (0.60 s)**: aspirated onset, one voiced pulse at 1.08–1.16 (f0 230–310 Hz), unvoiced breathy part 1.28–1.48. Envelope modulation 5.7 Hz. | merged into speech (0.9–4.0) | laugh omitted |
+| US_Emma, `Well, [Sigh] I suppose` | Qwen: Well 0.08–0.48, **"I" 0.72–1.12**, gap 1.12–1.44 | **Event 0.72–1.04 (0.32 s)**: voiced, f0 **falling 234 → 173 Hz**, +4 dB. The real "I" is the voiced stretch at about 1.30–1.42 (227 Hz). | speech | **"Well, hi. I suppose"**: the sigh heard as "hi" |
+| US_Emma, `I know, I know. [Sigh] We…` | know → We, 1.28–2.08 (0.80 s) | **Event 1.68–1.96 (0.28 s)**: voiced onset (f0 ≈ 255 → 223 Hz), then unvoiced decay (centroid 2.1–2.4 kHz) | speech | exact words |
+| US_Emma, `Okay. [Breathing] Let me` | Okay → Let, 0.64–1.04 (0.40 s) | **The whole gap is unvoiced noise** at −27 to −33 dB below speech. The same text without the tag has the same 0.64–1.04 gap at −40 to −50 dB, so the tag adds about 0.35 s of breath noise 12–15 dB above the pause. | not speech | exact words |
+
+**Licence:**
+- Code: MIT (repo `LICENSE`, "Copyright (c) 2025 inclusionAI"). `LEGAL.md` only says the Chinese code comments govern.
+- Weights: MIT (HF card metadata `license: mit`; the HF repo carries the same MIT `LICENSE`).
+- `campplus.onnx` (CAM++, credited in the card's acknowledgements) has no separate licence statement in the repo **(unverified)**.
+
+**Reading:**
+- **Each tag that ran produced a measurable non-speech event at the tag position:**
+  - `[Laughter]`: about 0.6 s of aspiration plus voiced "ha" pulses at about 6 Hz.
+  - `[Sigh]`: a 0.16–0.32 s voiced exhale. In US_Emma it has a falling pitch. It is short and voiced, not a long breathy sigh. Whether it *sounds* like a sigh was not judged here **(unverified)**.
+  - `[Breathing]`: a quiet unvoiced burst, 30 dB below speech.
+- **No single off-the-shelf detector marks these events.** Whisper ignores laughs, once heard a sigh as "hi", and stretches a word over a breath. Silero counts laughs as speech and misses breaths and short sighs. Aligner gaps plus energy and voicing locate them (see the next entry), but telling laugh from sigh from breath still needs a classifier.
+- **Cloning the project's own af_bella clip failed 11 of 16 times on this CPU path.** It failed even on one text without a tag. The built-in voice did not fail. Before adopting Ming, test cloning on the Mac's MLX port with the real reference clip.
+- Speed here is RTF about 3 on x86 PyTorch CPU, which says little about MLX on the M1. The mlx-community card states RTF 0.39 (8-bit, M4 Pro).
+
+## Word aligners on Kokoro audio against Kokoro's own word timings: Qwen3-ForcedAligner, MFA, wav2vec2-espeak CTC, MMS_FA (2026-12-01, 09:28–09:41Z)
+
+**Set-up:**
+- Reference: Kokoro 0.9.4 (`KPipeline(lang_code='a')`, voice `af_bella`, `split_pattern=r'\n+'`), word `start_ts`/`end_ts` from `Result.tokens`. Three sentences, 47 words:
+  - k1, the d3 file: "Well, I suppose that is one way to look at it. Honestly, I didn't expect you to say that!" (6.275 s);
+  - k2: "The weather turned cold last night, so we stayed inside and read a book." (4.8 s);
+  - k3: "Do you remember the little cafe near the station? It closed in March, sadly." (5.3 s).
+- **Qwen3-ForcedAligner-0.6B:**
+  - PyPI `qwen-asr==0.0.6` (Apache-2.0, uploaded 2026-01-30). It pins `transformers==4.57.6` and `accelerate==1.12.0`, which clash with Ming's `transformers==4.46.3`, so it needs its own venv.
+  - torch 2.9.1+cpu.
+  - Call: `Qwen3ForcedAligner.from_pretrained(<HF Qwen/Qwen3-ForcedAligner-0.6B>, dtype=torch.float32, device_map="cpu").align(audio=(array, sr), text=…, language="English")`, as on the model card except for CPU and float32.
+- **Montreal Forced Aligner 3.4.5** (MIT):
+  - micromamba 2.10.0, `micromamba create -c conda-forge montreal-forced-aligner=3.4.5 python=3.12`, which pulls kaldi 5.5.1172 and kalpy 0.10.6.
+  - `mfa model download acoustic english_us_arpa` failed in this container: it fetches from GitHub, which is blocked here, not on the Mac.
+  - The same model is on HF as `MontrealCorpusTools/english_us_arpa` (`acoustic/` and `dictionary/` folders; card licence **CC-BY-4.0**, lastModified 2026-06-09). MFA accepted the folder paths.
+  - Command: `mfa align --clean -j 4 --output_format json <corpus of 16 kHz wav + .lab> <…/dictionary/english_us_arpa.dict> <…/acoustic> <out>`.
+- **wav2vec2 espeak CTC:**
+  - `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (Apache-2.0), transformers `Wav2Vec2ForCTC`.
+  - Per-word espeak-ng `en-us` phonemes via `phonemizer-fork` 3.3.2 and `espeakng_loader` 0.2.4 (GPL; phonemizer's exact licence not checked **(unverified)**).
+  - `torchaudio.functional.forced_align` and `merge_tokens` (torchaudio 2.9.1). A word runs from its first phone's start to its last phone's end.
+- **MMS_FA:** `torchaudio.pipelines.MMS_FA` (CC-BY-NC 4.0), the same method as the d3 check. It reproduced d3's k1 numbers exactly: mean start offset 68.2 ms.
+- Scripts: `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/scripts/{kokoro_gen,align_qwen,align_w2v,align_mmsfa,mfa_convert,summarize}.py`.
+- Outputs: `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/out/{qwen,mfa,w2v,mmsfa}_kokoro.json`.
+
+**Results:** all four aligners matched all 47 words. Offsets are aligner minus Kokoro, in ms.
+
+| Aligner | Start: mean (signed) | mean \|·\| | median \|·\| | max \|·\| | late / early / equal | within 33 ms (one 30 Hz frame) | After subtracting its median offset: mean \|·\|, max, within 33 ms | Interior word ends (n = 38, words not before punctuation): mean, mean \|·\|, max |
+|---|---|---|---|---|---|---|---|---|
+| **MFA 3.4.5, english_us_arpa** | **+23.4** | **26.1** | 25 | **70** | 40 / 4 / 3 | **74 %** | 25 ms → 15.5, 57, 85 % | +22.1, 23.2, 60 |
+| Qwen3-ForcedAligner-0.6B | +29.6 | 35.2 | 33 | 100 | 33 / 10 / 4 | 51 % | 33 ms → **27.5**, 67, 68 % | +29.5, 36.3, 100 |
+| wav2vec2-xlsr-53-espeak + forced_align | +63.5 | 63.5 | 58 | 116 | **47 / 0** / 0 | 2 % | 58 ms → 15.0, 58, 91 % | +0.1, 25.8, 104 |
+| MMS_FA | +63.1 | 63.1 | 60 | 137 | **47 / 0** / 0 | 4 % | 60 ms → 16.0, 77, 89 % | +11.7, 23.9, 104 |
+
+- **Word ends including phrase-final words:** mean |·| 55–68 ms for every aligner, max 275–445 ms. Kokoro's word end includes the following pause; for "it", Kokoro ends at 3.150 s and the aligners end between 2.83 and 2.88 s.
+- **Qwen's output grid:** every timestamp is a multiple of **80 ms**. `config.json` has `timestamp_segment_time: 80`, and the code multiplies the predicted class by it. Two words came out with zero length ("to" 5.12–5.12, "a" 3.84–3.84).
+- **Speed and memory (CPU, 4 threads):**
+  - Qwen: load 4.3 s; 0.45–1.04 s per 5–6 s sentence warm (the first call took 8.0 s); peak RSS **5.9 GB** in float32. bf16 on CPU was not tried.
+  - MFA: 22.5 s for all eight files, set-up included. It used one job, because the corpus has one speaker.
+  - wav2vec2-espeak: 4.1–4.4 s per sentence.
+
+**Reading:**
+- **On Kokoro audio, MFA is the most accurate as it stands.** Three quarters of word starts fall within one 30 Hz frame, with a +23 ms bias.
+- **The two CTC aligners lag by a nearly constant 58–60 ms.** Every start was late. After subtracting that offset they are as tight as MFA (15–16 ms), and their interior word ends need no correction. A fixed offset calibrated on Kokoro, as the survey suggested, does work.
+- **Qwen3-ForcedAligner is limited by its 80 ms grid.** Even after offset correction it is the least precise here (27.5 ms mean, 68 % within a frame). Its stated 37.5 ms English AAS is about what an 80 ms grid allows **(inference)**.
+- **Consequence for the survey:** for a 30 Hz viseme track on TTS audio, Qwen should not be the default word-timing source. MFA, or wav2vec2-espeak with a −58 ms correction (Apache weights, phone-level, inside the PyTorch stack), is tighter. Qwen's advantage shows on audio with non-speech events (next entry).
+- Three sentences, one voice, 47 words.
+
+## The aligners around Ming's non-speech events (2026-12-01, 09:32–09:40Z)
+
+**Set-up:**
+- Ming outputs from the first entry, resampled to 16 kHz, with tags removed from the transcript. Same aligner settings as above.
+- Event spans are from the energy and voicing profile in the first entry. MFA and wav2vec2 were run on the cloned-voice outputs only; Qwen also on US_Emma.
+- Outputs: `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/out/{qwen,mfa,w2v}_ming.json` and `/tmp/claude-0/-home-user-affect/3443ee08-43ea-5e80-ad29-ac6991ffc234/scratchpad/d4/out/qwen_ip.json`.
+
+**Results** (the word before the event and the word after it, in seconds):
+
+| Output, event span | Qwen3-ForcedAligner | MFA | wav2vec2-espeak |
+|---|---|---|---|
+| cloned laughter, event 0.92–1.52 | no –0.56 · that 1.76– | no –0.56 · **"that" 1.13–1.39 (on the two laugh pulses)**, "is" stretched to 1.79–2.06 | no –0.34 · that 1.79– |
+| cloned sigh, event 0.88–1.04 | Well –0.56 · I 1.20– | Well –0.55 · I 1.22– | well –0.46 · i 1.25– |
+| cloned breathing, event 1.08–1.28 | to –0.64 · explain 1.52– | to –0.68 · explain 1.49– | to –0.58 · explain 1.51– |
+| US_Emma laughter, event 0.92–1.52 | no –0.72 · that 1.60– | not run | not run |
+| US_Emma sigh, event 0.72–1.04 | **"I" 0.72–1.12 (on the sigh)**, real "I" about 1.30 | not run | not run |
+| US_Emma sigh2 and breathing | event left in the gap | not run | not run |
+
+**Reading:**
+- **Mostly, the aligners leave a tagged event in the gap between words.** The pattern "gap ≥ ~0.3 s + energy above the pause floor = event" found every event here.
+- **Two failure cases:**
+  - MFA put a word onto a voiced laugh. The CTC aligner and Qwen did not.
+  - Qwen put a short word ("I") onto a voiced, falling-pitch sigh that Whisper also heard as "hi".
+- **What this means for the viseme track:**
+  - Expect occasional mouth shapes for a word drawn over a laugh or sigh.
+  - A check that each aligned word's span contains voicing at a plausible duration would catch both cases here **(inference)**.
+  - The project's own non-verbal labels (which tag, where in the text) give the expected order, so a gap search can be anchored on them.
+- n = 7 tagged outputs, two voices, one container. Too few to rank the aligners on events. Run more tags before relying on this.

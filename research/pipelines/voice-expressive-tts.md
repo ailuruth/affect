@@ -1,5 +1,14 @@
 # Expressive TTS for the agent's voice: non-verbal tags, quality, Mac path, timings
 
+> **Update 09:43Z (container tests, checks.md):**
+> - **Aligners:** on Kokoro audio (3 sentences, 47 words), MFA was most accurate as is: word starts +23 ms mean, 74 % within one 30 Hz frame. Its english_us_arpa model is on Hugging Face under CC-BY-4.0; `mfa model download` fails without GitHub access.
+> - wav2vec2-espeak CTC and MMS_FA start every word ~58–60 ms late. Corrected, they match MFA (15–16 ms).
+> - Qwen3-ForcedAligner emits times on an 80 ms grid and stays least precise (27.5 ms after correction). **For mouth timing, prefer MFA or wav2vec2 with an offset over Qwen3-ForcedAligner**, which revises the recommendation below.
+> - **Ming-3.0-tts-0.5B:**
+>   - It runs on CPU only with a workaround for its hard-coded CUDA autocast.
+>   - `[Laughter]`, `[Sigh]` and `[Breathing]` each produced a measurable event where placed.
+>   - Cloning the project's af_bella clip failed 11 of 16 times (0.3 s of silence). The built-in voice never failed. Cloning should be retested on the Mac's MLX port.
+
 Written 2026-12-01 (timestamps from `date -u`, 08:59 to 09:11 UTC). Speed is deliberately NOT a filter here. Ranking order: non-verbal control, then quality evidence, then whether it can run on the M1 Pro 16 GB at all, then licence. Facts come only from the READMEs, model cards, papers and leaderboards listed under Sources. Anything not confirmed is marked **(unverified)**. Lines marked **(inference)** are my reasoning, not a source claim.
 
 **Summary.**
