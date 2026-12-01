@@ -661,3 +661,28 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 - On these sentences, callable-lipsync closes the mouth for bilabials far more often than wav2arkit (79 % vs 14 %), with no timing lead, at a fraction of the size.
 - For this project its brows, blinks, gaze, smiles and head motion must **not** reach the face. They are speech-driven statistics, which the brief's critique of data-driven avatars (and Principle 2) rules out for expression. Only its mouth and jaw channels are admissible, as for wav2arkit.
 - Both learned models leave `mouthClose` near 0 and close through the jaw. Whether the LAM head's lips meet is a rendering question, untested.
+
+## pipecat-ai/backchannel-detector on the synthetic dialogue, with and without AEC3 (2026-12-01, 10:00–10:00Z)
+
+**Set-up:**
+- `pipecat-ai/backchannel-detector`: `backchannel-fp32.onnx`, BSD-2-Clause, uploaded 2026-10-28. ONNX Runtime on CPU, streamed in 40 ms chunks with its state tensors fed back, as its card specifies.
+- **Bot state per 20 ms frame:** speaking, time since onset, time since stop, all from the true agent spans. "Time since last ≥ 200 ms pause" was set equal to time since onset, an approximation.
+- **Audio:** the 34 s dialogue of the earlier checks (40 ms reverberant synthetic echo), plus a user "Mm-hmm" (Kokoro am_adam, 5.00–5.49 s) during the agent's first turn.
+  - The barge-in span starts at 17.9 s. Its speech starts ≈ 18.28 s, after Kokoro's ~0.375 s leading silence.
+  - Three variants: the user's voice alone (no echo); mic with echo; mic after livekit AEC3.
+- **Card's rule:** p(backchannel) = continuer + assessment, p(floor) = negative + floor_take, floor threshold 0.7.
+
+**Results:**
+
+| Input | "Mm-hmm": max p(bc) / max p(floor) | agent-only stretches: max p(floor) | barge-in: first p(floor) > 0.7 | VAD mean: barge-in / agent-only |
+|---|---|---|---|---|
+| user alone, no echo | 0.76 / 0.71 | 0.59 | 18.30 s (~20 ms after speech starts) | 0.74 / 0.00 |
+| mic with echo, no AEC | 0.11 / 0.91 | **0.91** | 18.20 s | 1.00 / 0.83 |
+| mic after AEC3 | 0.58 / 0.72 | **0.72** | 18.72 s (~440 ms after speech starts) | 0.59 / 0.01 |
+
+**Reading:**
+- Without AEC the detector reads the agent's own echo as a floor-take (0.91), so the bot would stop itself. AEC first, as for every detector tested here.
+- After AEC3 it catches the barge-in at 18.72 s. Kyutai STT's first barge-in word was emitted around 19.0 s (its 0.5 s delay).
+- But after AEC3 its false floor-take peak (0.72) sits just above the card's 0.7 threshold, and it leaned toward floor (0.72) over backchannel (0.58) on the "mm-hmm". The card warns that its training echo was "the partner's channel mixed back in, not real echo cancellation residue".
+- **Usable as:** a fast first signal, with a threshold above 0.72 or confirmed by Kyutai words. Not alone.
+- Synthetic echo, synthetic voices, approximated bot state. The real test is the Mac.

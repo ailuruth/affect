@@ -62,6 +62,7 @@ These change a verdict:
   - Input: 40 ms chunks of the AEC'd mic plus the bot's state. Output: backchannel vs floor-take, VAD and VAP.
   - Trained on data that is not non-commercial (Open Yap 1K, otoSpeech).
   - It is a permissively licensed candidate for the `bc_det` role, where MaAI's English weights are NC-ND. Its code repository was not reachable (unverified).
+  - **Tested here (checks.md):** without AEC it took the agent's echo for a floor-take (0.91). After AEC3 it caught the barge-in about 440 ms after speech began, before Kyutai's first word. But its false floor-take peaked at 0.72, just over its 0.7 threshold, and it leaned to floor on a "mm-hmm". Use it as a fast first signal confirmed by Kyutai words, not alone.
 - **B6:** an open-source fallback renderer exists (above). This corrects "the source map is the only source" in adopt-renderer-aec.md: that holds for the LAM renderer's own package only.
 - **A2:** two dyadic audio corpora without NC terms, for the timing model:
   - Open Yap 1K: 1,000 h of dual-channel audio; its DUA allows training and commercial models.
@@ -77,6 +78,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Version log
 
+- **v25 (2026-12-01, 10:00Z):** the BSD backchannel detector tested on the synthetic dialogue: fast after AEC, but near-threshold false floor-takes. It becomes a first signal for B4, confirmed by Kyutai words.
 - **v24 (2026-12-01, 09:59Z):** release watch (releases.md). Changed:
   - B5: callable-lipsync first, tested.
   - B3: mlx dependency conflict.
