@@ -19,7 +19,7 @@ Written 2026-12-01 by a separate writer who designed and critiqued nothing in th
 - **three new directions:** In1 from queueing theory (servers, waiting rooms, patience); In2 from frustrated systems in physics (spin glasses); In3 from grief and continuing bonds;
 - **three crosses of the round-G picks:** Ix1, play × the joint dyad (Gn5 × E5); Ix2, the narrow reader × the face sheet (Gn3 × Fn3/H4); Ix3, contagion × held acts (Gn2 × Fx1).
 
-**Reviews.** Twelve, two per design, under your sixth decision (strongest form first; each objection with a repair; novelty; cost last; nothing averaged). **CI1** (affective science, the pair, what a design cannot express) reviewed In3, Ix1 and Ix3. **CI2** (machine learning, training, the Mac) reviewed In1, In2 and Ix2. **CI3** (mathematics, numerical re-checks, novelty, principles) reviewed all six, In3 more lightly.
+**Reviews.** Twelve, two per design, under your sixth decision: **CI1** (affective science, the pair) on In3, Ix1, Ix3; **CI2** (machine learning, the Mac) on In1, In2, Ix2; **CI3** (mathematics, numerical re-checks, principles) on all six, In3 more lightly.
 
 **Fatal objections: none.**
 
@@ -60,9 +60,7 @@ The bond is a room. It fills by one unit per hour apart and empties only by his 
 
 ### In2, the Replica–Cavity Settle (spin glasses; most original for CI2 and CI3)
 
-Her body is a set of units joined by positive and negative couplings that cannot all be satisfied at once, which physics calls "frustration". Instead of one state she holds several copies ("replicas", 8 live), each settled into a different consistent solution and weighted by how well it fits. Mixed feelings are two incompatible states held at once, never their average. In the design's check, the replicas sat at (+1, −1) and (−1, +1), and their weighted average, (0.002, 0.000), is a state no replica is in.
-
-The "cavity" step removes from what she reads of him the part she caused herself, using her own linear response. It works from the first day, with no learned kernel. A state that sits long in a valley relaxes more slowly ("ageing"), which gives a clock outside the weights. Needs act only through products with the deficit, which gives the cheapest literal exact zero in the round (CI2).
+Her body is a set of units joined by positive and negative couplings that cannot all be satisfied at once ("frustration", as in spin glasses). She holds several copies ("replicas", 8 live), each settled into a different consistent solution and weighted by fit. Mixed feelings are incompatible states held at once, never their average: in the design's check the replicas sat at (+1, −1) and (−1, +1), and their average, (0.002, 0.000), is a state no replica is in. The "cavity" step removes from what she reads of him the part she caused herself, by her own linear response, from the first day. A state that sits long in a valley relaxes more slowly ("ageing"), a clock outside the weights. Needs act only through products with the deficit, the cheapest literal exact zero in the round (CI2).
 
 **Strongest form.** CI3: a general, reusable operation, "what he did, minus what I made him do". CI2: two new operations in one step.
 
@@ -101,12 +99,7 @@ Each person who mattered has a **seat** in her: a running model of him, built as
 
 ### Ix1, the Play Dyad (Gn5 × E5; close second for CI1)
 
-Each act is read twice: seriously, and inside a play frame where its meaning is rewritten within a limit. Here that limit is a shared **licence**:
-- **spent** by teasing that stirs without settling, and by any tease that lands;
-- **earned** only by matched, settled exchange: he stirred her and she came back down, and she stirred him and he came back down, within about 20 s;
-- **re-opened** toward **closeness**, a slow per-person level written from play that settled both.
-
-One licence bounds both her frame and her model of his.
+Each act is read twice: seriously, and inside a play frame where its meaning is rewritten within a limit. That limit is a shared **licence**, one for her frame and her model of his. It is **spent** by teasing that stirs without settling and by any tease that lands; **earned** only by matched, settled exchange (he stirred her and she came back down, and she stirred him and he came back down, within about 20 s); and **re-opened** toward **closeness**, a slow per-person level written from play that settled both.
 
 **Consequences.** A fold: once pushed below a threshold, the frame stays broken while they keep pushing and returns only when the teasing stops. Pairs grow closer only when more than a fixed share of what play stirs settles (one half at the innate centre). Gradual escalation works; a sudden jump does not. Tonight's teasing fatigue is separate from estrangement. Jokes wear out (0.345 → 0.198 told daily, 0.334 weekly), and callbacks work.
 
@@ -126,9 +119,7 @@ One licence bounds both her frame and her model of his.
 
 ### Ix2, the Coded Face (Gn3 × Fn3/H4; close second for CI3)
 
-She reads his face under a hard information budget per tick, counted in nats (a unit of information). The budget is spread over her own face sheet's natural patterns ("modes"), weighted by how strongly her sheet would respond to each. What would move her most is read first. Modes her sheet damps are read at exactly zero. Her codewords are patterns her sheet can form, and a codeword splits only when life demanded the distinction and her body can hold it.
-
-Growth therefore grows reading and expression together. A juvenile reads 13 modes and an adult 29. When she is young, she reads about 2.9× coarser relative to his face. A flat mood leaves rate unspent (1.74 of 3 nats): "I see you and am not moved."
+She reads his face under a hard information budget per tick, in nats (a unit of information), spread over her own face sheet's natural patterns ("modes") by how strongly her sheet would respond to each. What would move her most is read first; modes her sheet damps are read at exactly zero. Her codewords are patterns her sheet can form, and one splits only when life demanded the distinction and her body can hold it. Growth grows reading and expression together. A juvenile reads 13 modes and an adult 29. When she is young, she reads about 2.9× coarser relative to his face. A flat mood leaves rate unspent (1.74 of 3 nats): "I see you and am not moved."
 
 **Strongest form (CI2, CI3).** The most literal "reading the partner through her own body" in the competition.
 
