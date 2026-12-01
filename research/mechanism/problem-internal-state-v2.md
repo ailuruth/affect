@@ -106,3 +106,27 @@ Do not treat IS-9 as the design.
 **State of research/eval/ at recording.** It holds the earlier falsifier registry only: F15, F16, F22, F24, and M.couple_pre (protocols, predictions, runs, results). There are **no internal-state benchmark protocols there yet.** Until the evaluation session adds them, candidates are compared on the published protocols named in problem-internal-state-v2.md and in M6's harness (measurements/state-uptake.md v3), and the comparison is redone when research/eval/ has them.
 
 **Round naming:** IS-v2 round A (the first parallel designs), round B, and so on. Each round has a file candidates/is-v2-round-X/ with designer files, critic files, and a scoring summary.
+
+## Operator decision, 2026-12-01 (fourth): design is the main work; no benchmark selection, no small trial training (binding; recorded 2026-12-01T07:47:37Z)
+
+1. **Candidates are not compared** on benchmarks or on M6's harness, and are not trained at reduced scale to choose between them. Those steps are dropped from the competition. This supersedes step 3 of the third decision. research/eval/ is not used for selection.
+2. **Each round:**
+   - the four independent designers;
+   - then the independent critics, who judge:
+     - what each design can express and learn;
+     - how well it serves the goal;
+     - the novelty of the core mechanism, on the level of attention;
+     - whether it can be trained on cloud GPUs and run live on the M1;
+   - then cross-breeding and the next round.
+
+   **The effort goes into the designs themselves.**
+3. **When the strongest two or three candidates have stabilised,** they go to the operator **side by side, in plain language, with their critiques.** The operator chooses one.
+4. **Only the chosen design is trained,** on the whole of Seamless on cloud GPUs, with a full training spec (GPU type, hours, cost). It is judged:
+   - **first by the operator talking to it live,** and by what appears inside its learned state;
+   - **then by published benchmarks,** used only as a **floor** (no worse than published models on basic timing and listener-response skills) and for outside comparison.
+5. **If the chosen design fails in training,** return to the next candidate. That risk is accepted.
+
+**Consequences for the search:**
+- Critics do not score candidates on benchmark predictions or on M6.
+- Each designer's evaluation section is kept as information for after the choice.
+- M6 continues as a measurement of the present engine only if the build session wants it. It is not a selection tool.

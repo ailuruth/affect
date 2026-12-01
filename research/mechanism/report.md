@@ -2,6 +2,25 @@
 
 Newest first.
 
+## Report 21: your fourth decision recorded; the competition is now design and critique only (2026-12-01T07:47:37Z)
+
+**Recorded** in problem-internal-state-v2.md. No benchmark selection, no M6 comparison, no small trial training.
+
+**Each round from now on:**
+- four independent designers;
+- then independent critics, judging what each design can express and learn, goal fit, novelty, and whether it trains on cloud GPUs and runs live on the Mac;
+- then cross-breeding and the next round.
+
+When two or three have stabilised, you get them side by side in plain language, with their critiques, and you choose one. Only that one is trained, on all of Seamless. You judge it first by talking to it, and by what appears inside its learned state. Benchmarks are a floor afterwards.
+
+**Round A is running** with four designers:
+- a dyadic sequence world model;
+- a homeostatic energy landscape;
+- a deep active-inference self-model;
+- a test-time-learning core.
+
+Their evaluation sections stay as information for after your choice. Critics will not use them to choose.
+
 ## Report 20: the parallel design competition is set up (2026-12-01T07:34:50Z)
 
 **Your third decision is recorded** (problem-internal-state-v2.md). From now on, each round has three steps:
