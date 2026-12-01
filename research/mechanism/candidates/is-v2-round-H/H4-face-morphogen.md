@@ -8,6 +8,8 @@ Designer H4, written 2026-12-01. A full rewrite of Fn3 (candidates/is-v2-round-F
 
 **What changed from Fn3, in one paragraph.** The need now acts only through a separate seek stratum whose production and every output are multiplied by the gland's dead-zoned deficit gate, with no noise and no production on need species; my literal A/B check gives bitwise-identical outputs after satiation, where the parent's form held a seeking display indefinitely. Bids, answers, the still face ("attending, not answering"), rupture and repair now have carriers: a located hurt stratum R, written only by negative evidence answering her bid and erased in place by repair. Hurt no longer speeds the leak by default (my check: an alternating warm–cold partner then gives exactly the steady partner's intake; with the leak setting, 1.9×). The 1-D claims are re-run with stated parameters and checked in 2-D: path dependence of the adult layout holds in 2-D (5 spots grown against 26 direct), but **holds only far from pattern onset**, and a transient experience during growth is kept only in the large-amplitude regime; near onset it leaves no trace, and very near onset the layout is re-selected, as CF3 warned. That result now constrains the design (§0.6). Mood-as-band is checked in 2-D and turns out to have four regimes, not two. Development is tied to a developmental clock; the imprint ungrafts in long absence; turn phase and articulation are kept out of the affect strata; aboutness gets a content patch and a keyed store; the shared MediaPipe reader with an amortised FLAME fit replaces separate FLAME extraction.
 
+**The ten required items:** 1 state §1; 2 emotion §2; 3 reading him §3; 4 needs §4; 5 learning by living §5 (development §6); 6 outputs and Claude §7; 7 GPU training §8; 8 M1 inference §9; 9 evaluation §10; 10 what it cannot express and the open parts with go/no-go checks §13. Switches §11, grafts §12.
+
 ---
 
 ## §A. Every objection, numbered, with the response
@@ -173,7 +175,7 @@ No band (D_h ≈ D_a learned); frozen labyrinth (input-insensitive Π); aliasing
 | P, positional | 6 | weeks–months | addresses; rescale with growth |
 | F, fate | 16 | hours to commit; months to undo | cell fate laid down by living |
 
-97 numbers per node: **≈ 236k floats live.** Per person j: imprint ψ_j ∈ R^{M×8} on H with its graft gain γ_ψ,j, not-with-her rest anchor r_j and range ρ_j in her coordinates, deficit d_j (fp64), trust q_j, answer kernel K_j, expected-answer model p̂_j. Episodic store: D, H, R spectra (64 modes × 28 species, fp16), transcript spans, feature summaries; 20k episodes ≈ 70–140 MB. Keyed store (§2.4): ≤ 4k keys.
+99 numbers per node: **≈ 241k floats live.** Per person j: imprint ψ_j ∈ R^{M×8} on H with its graft gain γ_ψ,j, not-with-her rest anchor r_j and range ρ_j in her coordinates, deficit d_j (fp64), trust q_j, answer kernel K_j, expected-answer model p̂_j. Episodic store: D, H, R spectra (64 modes × 28 species, fp16), transcript spans, feature summaries; 20k episodes ≈ 70–140 MB. Keyed store (§2.4): ≤ 4k keys.
 
 ### 1.3 One frame (25 Hz)
 
@@ -195,13 +197,15 @@ k = 2 sub-steps for S, S′ (τ = 20 ms); one step for D, D′, Q_fast, R_fast, 
 
 The affective state is the pattern on D, H, Q and R, summarised by Π_t (64 modes × 38 species of those strata). Regions are basins of the sheet's stationary and travelling patterns; trajectories are how patterns change. Nothing is named.
 
-**Mood as the band, checked.** H enters D's reaction through the node code, so H moves D's dispersion relation. In mood2.py (2-D, 96 × 96 nodes, L = 12, D_a = 0.02, D_h = 0.6, ρ = 1, ν = 1.5, b = 0.01; the mood scalar s, a saturation, stands for what H does to D's Jacobian; a local transient drive at one site, sd 0.3, for 10 time units, then nothing) the same medium showed **four regimes**:
+**Mood as the band, checked.** H enters D's reaction through the node code, so H moves D's dispersion relation. In mood2.py (2-D, 96 × 96 nodes, L = 12, D_a = 0.02, D_h = 0.6, ρ = 1, ν = 1.5, b = 0.01; the mood scalar s, a saturation, stands for what H does to D's Jacobian; a local transient drive at one site, sd 0.3, for 10 time units, then nothing) the same medium showed **four regimes** (extent = farthest point from the drive site above 20 % of the peak deviation; the sheet's half-diagonal is 8.5 and its far corner from the site 10.7):
 
 | Mood (s) | Unstable modes | Weak evidence (amp 1) | Strong evidence (amp 3) | What it is for her |
 |---|---|---|---|---|
-| 0.12 | 198 | a pattern that invades the whole sheet, fine (8 domains) | same (7 domains) | restless, differentiated, everything moves her everywhere |
-| 0.16–0.18 | 103–0 | held, then a slow front over the whole sheet (extent 3.1 → 6.6 → 10.7 by t = 40, 150, 400) | same | a feeling that spreads through the body |
-| 0.20–0.22 | 0 | decays (amplitude 0 by t = 150–400) | **held locally**: at s = 0.22 extent 3.82 fixed from t = 400 to 1,000, one domain | only strong evidence is kept, and kept where it landed: room for mixed feelings in different places |
+| 0.12 | 198 | pattern over the whole sheet by t = 150, 8 domains | same, 7 domains | restless, differentiated: anything moves her everywhere |
+| 0.16 | 103 | whole sheet by t = 150, 2 domains | same | the same, coarser |
+| 0.18 | 0 (bistable) | held, then a slow front: extent 3.1 → 6.6 → 10.7 at t = 40, 150, 400 | same | a feeling that spreads through the body |
+| 0.20 | 0 | decays (amplitude 0 by t = 400) | held, slower front: 3.2 → 5.5 → 7.8 → 10.7 at t = 40, 150, 400, 1,000 | only strong evidence is kept; it spreads slowly |
+| 0.22 | 0 | decays (0 by t = 150) | **held where it landed**: extent 3.8 at t = 400 and 1,000, one domain | strong evidence kept locally: room for mixed feelings in different places |
 | 0.25 | 0 | decays | decays (0 by t = 150) | flat: nothing she sees is held |
 
 So "mixed feelings held in different places" (Fn3 §2.1) holds only in the localized regime; in the supercritical and bistable regimes a local feeling invades the whole sheet. That is a stronger and more specific claim than the parent's: **mood sets whether a feeling stays where it landed, spreads, or is not held at all.** Fronts can also be pinned by heterogeneity of the node code (fate boundaries, organisers); not checked here.
@@ -438,7 +442,7 @@ Core θ ≈ 0.7M (reaction MLP width 512, two hidden layers, monotone; diffusion
 ## §9. M1 inference
 
 - Parameters 31M + 22M frozen (fp16) ≈ 0.11 GB; MediaPipe FaceLandmarker and the FLAME regressor on CPU/ANE in their own thread (≈ 5–10 ms per frame [mem], not in the state budget's GPU time).
-- State ≈ 236k floats (fp32 for slow strata and P; fp64 for deficits and gates), per-person tables, episodic store 70–140 MB.
+- State ≈ 241k floats (fp32 for slow strata and P; fp64 for deficits and gates), per-person tables, episodic store 70–140 MB.
 - Compute ≈ 3.2 GMAC per frame × 25 Hz ≈ 160 GFLOP/s, a few per cent of the M1 Pro GPU. Short-range species by explicit stencils; long-range by the lowest 256 eigenmodes.
 - **Estimate: 5–12 ms per frame** (MLX; about 25 kernels per sub-step unless fused).
 - **Memory ≤ 0.6 GB by day; 1.5–2.5 GB at night** (replay with checkpointed BPTT; eigenbasis of 2,432² in seconds). Night ≈ 60–90 min for 2 h of conversation with 1:1 rehearsal.
