@@ -16,6 +16,9 @@ Clock: everything is time.monotonic(), as in the engine.
   continuous signal whatever the arrival jitter (cutting it at each frame's own arrival time breaks AEC3's linear
   model: checks.md). Arrival times only anchor it at the first frame and re-anchor it if it drifts more than
   `resync_s` from them (a median over recent frames, so single late frames do not move it).
+- `pause(rid, t)` / `resume(rid, t)` when the page pauses and resumes her playback (D181's barge-in gate). The
+  reference must pause with her: a reference that runs on over silence made AEC3 suppress the user's first 0.5 s of
+  speech by 30.8 dB in the container check, against 9.2 dB with the reference paused (checks.md).
 - Returns float32 [-1, 1] at 16 kHz, delayed by AEC3's own 8 ms (not compensated here).
 """
 from __future__ import annotations
@@ -42,11 +45,29 @@ class LiveAEC:
         if fs != RATE:
             g = np.gcd(RATE, int(fs))
             x = resample_poly(x, RATE // g, int(fs) // g).astype(np.float32)
-        self.replies[rid] = {"x": x, "t0": None, "t_stop": np.inf}
+        self.replies[rid] = {"x": x, "t0": None, "t_stop": np.inf, "pauses": []}   # pauses: [t_pause, t_resume|inf]
 
     def start(self, rid: int, t_start: float) -> None:
         if rid in self.replies:
             self.replies[rid]["t0"] = t_start
+
+    def pause(self, rid: int, t: float) -> None:
+        if rid in self.replies:
+            self.replies[rid]["pauses"].append([t, np.inf])
+
+    def resume(self, rid: int, t: float) -> None:
+        if rid in self.replies and self.replies[rid]["pauses"] and self.replies[rid]["pauses"][-1][1] == np.inf:
+            self.replies[rid]["pauses"][-1][1] = t
+
+    @staticmethod
+    def _played_s(r: dict, tau: np.ndarray) -> np.ndarray:
+        """Seconds of her audio played by engine time tau; NaN while paused."""
+        el = tau - r["t0"]
+        for tp, tr in r["pauses"]:
+            inside = (tau >= tp) & (tau < tr)
+            el = np.where(tau >= tr, el - (tr - tp), el)
+            el = np.where(inside, np.nan, el)
+        return el
 
     def stop(self, rid: int, t: float) -> None:
         if rid in self.replies:
@@ -59,9 +80,10 @@ class LiveAEC:
         for rid, r in list(self.replies.items()):
             if r["t0"] is None:
                 continue
-            k0 = int(round((t_first - r["t0"]) * RATE))
-            ks = np.arange(k0, k0 + n)
-            ok = (ks >= 0) & (ks < len(r["x"])) & (r["t0"] + ks / RATE < r["t_stop"])
+            tau = t_first + np.arange(n) / RATE
+            el = self._played_s(r, tau)
+            ks = np.where(np.isnan(el), -1, np.round(np.nan_to_num(el, nan=-1.0) * RATE)).astype(int)
+            ok = (ks >= 0) & (ks < len(r["x"])) & (tau < r["t_stop"])
             out[ok] += r["x"][ks[ok]]
             if t_first - r["t0"] > len(r["x"]) / RATE + 1.0 or t_first > r["t_stop"] + 1.0:
                 del self.replies[rid]            # finished well over a second ago

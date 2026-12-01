@@ -927,3 +927,30 @@ It acts in three ways:
 - It ducked about 0.55–0.6 s after the user began, and stopped her on Kyutai's first word about 0.7 s after.
 - The stop time is set by Kyutai's 0.5 s delay plus its first word. The duck is the faster signal.
 - One synthetic dialogue: thresholds and timings must be re-set on the Mac with the operator speaking over her, which the build session has listed.
+
+## AEC3 during the barge-in gate's pause: the reference must pause with her (2026-12-01, 14:35Z–14:38Z)
+
+**Why:** D181 step 1's gate (engine/boundary/bargein.py, commit 29f799a) pauses her playback on the detector's first signal. Its record notes: "The server's AEC3 reference also runs on during a pause; LiveAEC does not yet pause with her." During a pause, the user is exactly the one speaking.
+
+**Set-up:**
+- The 34 s dialogue. Her second reply plays from 14.9 s and is **paused at 17.9 s**: the echo in the mic stops there, and the user speaks 17.9–21.6 s (speech from ≈ 18.28 s).
+- livekit 1.3.0 AEC3, with two references:
+  - (a) her speech continuing through the pause, as the reference does now;
+  - (b) her speech paused with her playback.
+- User retention is the output projected on the clean user signal.
+
+**Results:**
+
+| AEC3 reference during the pause | user retained, whole pause | user retained, first 0.5 s of speech (18.28–18.78 s) | Kyutai STT on the output |
+|---|---|---|---|
+| (a) runs on | −14.7 dB | **−30.8 dB** | "Wait, wait, sorry. Can I ask…", first word emitted 18.5 s (+0.5 s delay) |
+| (b) paused with her | −8.6 dB | −9.2 dB | "Wait, wait, sorry, can I…", first word emitted 18.4 s |
+
+**Fix in the reference:** `LiveAEC.pause(rid, t)` and `resume(rid, t)` map engine time to her played seconds net of pauses, so the reference falls silent during a pause and continues from the exact sample afterwards.
+- Unit check: a ramp reference gave the expected sample indices at 10.5, 10.999, 12.5 and 13.0 s, and silence at 11.2 and 12.4 s, for a pause from 11.0 to 12.5 s.
+- The timing regression of the earlier entry is unchanged (29–31 dB).
+
+**Reading:**
+- A reference that keeps playing over a real silence makes AEC3's suppressor treat the user's voice as double-talk: −30.8 dB on the very first half-second of the barge-in.
+- On this synthetic case Kyutai still caught the words, 0.1 s later. But the user's signal into the detector, MaAI and the voice features is nearly gone in exactly the window the gate's confirmation depends on.
+- So the build should pause the reference with her playback, using the same pause and resume events the page reports.
