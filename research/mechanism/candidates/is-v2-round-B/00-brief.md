@@ -66,7 +66,35 @@ Five designers, each writing one file in this folder, without seeing each other'
    - **Train in human reader space;** the avatar's current face (mostly a mouth smile) is a live mask, not the training target.
 4. Uses SYNTHESIS.md (notes/sweep-2026-12/) where it helps, citing ingredient numbers, and reads the underlying notes for any ingredient it relies on.
 
-## 4. After round B
+## 4. After round B (fixed 2026-12-01T08:56:44Z)
 
-1. Critics who designed nothing review the shortlist's repaired forms and the cross-breeds: two reviews each, the same procedure.
-2. The 2–3 strongest, with a "boldest" slot, go to the operator alongside all round-A candidates, one paragraph each (report.md).
+**1. Round-B critics.** Three critics who designed and critiqued nothing so far. Each follows round-A/00-critic-brief.md's REPLACEMENT PROCEDURE:
+- strongest form, then objections with repairs, then novelty, then cost last;
+- fatal only if no repair keeps the core;
+- each names a single most original design.
+
+| Critic | Reviews | Angle, in addition to the procedure |
+|---|---|---|
+| CB1 | B1, B2, B3 | affective science and the dyad: are the regions affective; is he read through her own body |
+| CB2 | B3, B4, B5 | ML, training and the Mac: will it train on Seamless; does it run in ≤ ~3 GB in real time; do online learning and nightly consolidation hold over months |
+| CB3 | B1, B2, B4, B5 | novelty and principles: is the cross-breed more than its parent, or a parent with parts bolted on; are the converged repairs (§3 item 3) actually applied |
+
+So every B file gets two reviews.
+
+Each critic also answers, per design: **does the cross-breed beat its core parent as critiqued in round A?** It reads the parent's file and its two round-A critiques for that.
+
+**2. Narrowing (sixth decision):**
+- every critic's most-original pick stays;
+- a design is dropped only for a fatal objection that survives a second critic's repair;
+- no averaging.
+
+**3. Comparison for the operator.** A separate writer, who designed and critiqued nothing, picks the **2–3 strongest, at least one in a "boldest" slot**, from the round-B designs and the round-A shortlist. The writer may name a round-A candidate if no cross-breed beats it. For each it writes:
+- plain words;
+- key equations;
+- what it can and cannot express;
+- the strongest objection and its repair;
+- training cost (GPU-hours, dollars) and M1 runtime.
+
+The writer justifies the choice from the critiques, not from scores. That text goes into report.md beside one paragraph for every round-B design. Round A is already in reports 22–23.
+
+**4. The operator chooses.** Nothing is trained before that. If training the choice fails, fall back to the next (fourth decision).
