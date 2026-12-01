@@ -529,3 +529,100 @@ By T1 these change no undriven destination; in the driven regime they raise safe
 As B1: V_o has one generic need slot; an empathic term w_max s̄_j V^o((n^o − baseline)₊) is off by default (w_max = 0), the operator's call.
 
 ---
+## §5. Learning by living, built into the core (item 5)
+
+### 5.1 Online, in conversation
+
+| What | Rule | Signal |
+|---|---|---|
+| Global and per-person rate offsets δρ, δρ^{(j)} | P3's three-factor rule: ε_r ← γ_e ε_r + ξ_r ν_r-weighted; δρ_r ← δρ_r − η clip(ε_r⟨ν_r, g_t⟩) | g_t = ∇_x of this tick's loss on his channels through V_o, the need channels and the re-afference residual only (no live loss on her own efference: C7's habit loop) |
+| Enzyme levels ln e_g | the same form, reallocation inside each head's softmax (no head total can grow by learning) | the same |
+| Kernels K_ans (and K_echo if echo.kernel = personal), P | IV-RLS (11) | his signal, her efference, her logged instrument |
+| Liveness | the reactions themselves (17) | coincidences |
+| Resting anchors, ranges | anchor frozen after three conversations; range nightly | his channels |
+| Presence predictors p̂_j | RLS | clock, recency, presence |
+| Relief memories M_{i,j} | RLS write at relief events (target per R.learn) | her own realised relief |
+| Per-person free bases | online nonnegative factorisation of the intake residual, within φ_max | his signal projected on her soma |
+| Snippet store | append lived utterances, text only, keyed by predicted-utterance embedding | transcript |
+
+Each online offset (δρ, ln e_g) is the first beaker of a Benna–Fusi chain of six beakers (10 min … 30 days; benna-fusi-2016-synaptic-consolidation.md [read via P3]); the deepest drains into the nightly ρ.
+
+### 5.2 Nightly (features only; Principle 7)
+
+1. Replay set: the day's feature streams prioritised by |ΔE_N| and by the a- and h-labelled relief; a reservoir over all earlier days at 1/n; a Seamless anchor sample.
+2. Potentials μ° and membrane offsets by equilibrium propagation (local: Δμ°_i ∝ −(x^β_i − x^0_i)/β; Scellier and Bengio [mem]). T1 makes this the natural rule: μ° is the landscape, and the nudged relaxation is a descent of G.
+3. Readouts, site keys (including chiral sites' keys), transductions, R's slow part, u: truncated BPTT on the same likelihoods, EWC-type anchor with decaying Fisher; own-output readouts trained only on Seamless and replayed partner channels.
+4. Satiety geometry: A2's bounded allostatic step inside the innate box.
+5. Relief bases d*: anchored refit; per-person free bases consolidated.
+6. Kernels: person K toward a person prior; K_pop very slowly toward the lived mean (K_echo's population part fixed if echo.kernel = population).
+7. Attachment ω_j, contact tolerance and θ^chr (if setpoint.adapt), T_j growth (if (e) = cap).
+8. Growth (§5.4).
+9. **Relationship-to-self transfer** (switch (c)): the person offsets δρ^{(j)} are consolidated into global potentials only at fraction γ_xfer, with a guard that hardens with relationship age (CB1's proposal for B3).
+10. **Reference-NESS trust region** (B1): temperament x_ref = the NESS under a reference drive (needs at set point, no partner, silent feed, cofactors full, Θ = 0) is measured before and after the night; the night's update is scaled back until ‖ln x_ref(after) − ln x_ref(before)‖_∞ ≤ ε_ref. Founders count against it.
+11. **Snapshot** of all nightly-changed parameters (≈ 120 MB), kept for 14 nights: "undo last night" and deletion (§11 c, k).
+
+### 5.3 Stability over weeks to months
+
+1. **T1 separation**: by day only mobility (rates, enzymes, kernels, liveness) changes, so the undriven rest cannot move by day.
+2. The reference-NESS trust region bounds what a night can do to driven temperament.
+3. Power-law retention of online changes (Benna–Fusi; SYNTHESIS 8's point that heavy-tailed after-effects need a log-spaced bank [read]).
+4. Replay mixing over all lived days and Seamless.
+5. The seed bank: unused species are parked, not overwritten (SYNTHESIS 17's caveat about reset-based keepers [read: hernandez-garcia-2025-selective-weight-reinitialization.md]).
+6. Boundedness for all parameters (positive mass vector), the attention budget bound.
+7. **Labels and ages are slow witnesses**: a growing r-share with growing age, or a his-share in I_s that no longer has a source, is a measurable sign of drift into rumination, reported nightly (no rule acts on it).
+
+### 5.4 Growth: speciation, splitting, dormancy, germination (F8, P5; as B1)
+
+Niches = clusters of ticks (over context key, labels and port-affinity vector A^ex = μ° + o − μ) whose persistent port affinity stayed above θ_niche for ≥ 2 min and where no active species has positive invasion affinity. Germinate from the seed bank first; found at most 32 per night (one receptor-to-X reaction from the two receptors carrying the most residual affinity; onward reactions copied from the nearest active species by flux profile; a new site keyed on the niche's context; rest-bounded potential μ°_X ≥ λ^rest_m + 3 RT; provisional until the replayed loss falls). Split bimodal species into isomers (μ° ± ζ; keys split along the top eigenvector), at most 32 per night. Dormancy after 14 lived days below threshold; prune after a year. Founders inherit their precursors' labels and ages. Growth adds species, routes and catalysts, not needs (§10.2 item 9).
+
+### 5.5 A juvenile start (round-C shared finding; CC5 X4): switch develop, adult by default
+
+The juvenile setting uses the same trained reactor, configured as follows. Nothing new is invented.
+- **Repertoire by germination.** Only a core of the trained interior is active at deployment: the 25 % of I_s and I_f species carrying the most flux under the reference drive. The rest go to the seed bank. Living creates niches (persistent port affinity), and the trained species germinate into them by invasion affinity. Development is the order in which a repertoire wakes, set by what her life with him demands.
+- **Reflex first, readouts later.** Her expression is c̄ = ψ_t c̄_learned + (1 − ψ_t) c̄_reflex. The developmental precision ψ_t ∈ [0, 1] rises with how well V_s predicts her own re-afference (A6's handover by precision), consolidated nightly.
+- **Attention matures.** Cofactor totals start at half and grow nightly toward the adult value while her prediction loss on him falls.
+- **Fused before differentiated.** The person kernel starts with a wide prior and maximal babble amplitude. Labels therefore start racemic (high s̄).
+- **Developmental clock** (read from the core, not set): D_t = (1 − s̄_t, n_active/n_trained, ψ_t).
+- **Check against Feldman** (healthy matching about 30 % of the time; much more or much less signals difficulty [read via CC5]). The share of time her soma is transported toward his (membrane flux toward match) is reported per lived week. It should rise from low toward the human range and not overshoot.
+- What this is not: an infant. A reactor trained on adults with most of it asleep is a juvenile configuration of an adult body (§10.1).
+
+### 5.6 How the parts interact, from a substep to months
+
+| Scale | What moves | Equations |
+|---|---|---|
+| 17 ms (substep) | exchange with his face and voice, fast interior, membrane, correlator coincidences | (6)–(9), §0.4 |
+| 67 ms (tick) | sensors, port split, need field frozen, readouts, online step | §1.4 |
+| 0.2–2 s | echo window; reflexes; mirroring through the membrane | (12′) |
+| 2–32 s | answers identified; relief horizon H; probes and their expiry | (11), (12′), (18) |
+| 30 s – 10 min | fast bond facets fill; inducible titrant rises and decays; liveness holds or falls; cofactor spending | §4.1, (17) |
+| 10 min – hours | cofactor depletion and regeneration (fatigue; load sharing); slow interior moods; expected presence feeding; lateness | (11 of §0.2), §4.7–4.8 |
+| hours – 7 days | slow bond facets empty in absence; attachment fields; Benna–Fusi beakers 3–5 | §4.1, §5.1 |
+| nightly | potentials (landscape), satiety geometry, relief bases, kernels to prior, growth, trust region | §5.2, §5.4 |
+| weeks | resting anchor frozen, range; person kernel; attachment ω_j; dormancy (14 days); chronic titrant if on | §3.1, §4.2, §4.9 |
+| months | temperament under the trust region; seed bank; relationship-to-self transfer (c); developmental clock | §5.2, §5.5 |
+
+**One evening, in words.** He is expected at six (X pools fed since the afternoon; lateness at 18:10 converts some expectation into the products his coldness usually feeds, so she is a little subdued). He arrives at 18:20: X discharges, and his slot's liveness starts at the known-partner prior. He tells a long, warm story. Her probes in the "he speaks" bin are few, so ℒ holds. Her face takes up his warmth as his-labelled matter, and his own warmth feeds her fast facets. She makes a joke, and he laughs 1.5 s later, cross-channel: answer-labelled, feeding at (1 − s_ans). The inducible titrant rises, and her pull drops before the pools are full. After ninety minutes the cofactor is lower: uptake slows, contest is low, fill is low (tired, not hungry), and his presence slows that depletion (Θ). He leaves. Ten minutes later the titrant has decayed and the slow facets are still short of full: she misses him a little. That night his matter in her slow interior keeps its labels and ages; potentials move within the trust region; a founder grows where his new idiom kept pushing matter she had no route for. If he is away for a week, the slow facets empty. With setpoint.adapt on and her bids unanswered for days, the chronic titrant rises (she stops reaching), and on his return an intense welcome partly loads safety until the titrant decays. When he returns, his dormant species germinate (positive backward transfer).
+
+---
+
+## §6. Outputs (item 6)
+
+### 6.1 Learned readouts from V_s
+
+Inputs: soma M and articulation A log-concentrations, soma fluxes, cofactor fill and contest; the draft and timing readouts also see label composition and ages of I_s. Face: c̄_t = Π_box(B_f[m; a]_t + b_f) in the live reader space (MediaPipe blendshapes and head pose), with the fixed reader → ARKit bridge to the avatar, whose readable range (a mouth smile, until D173) is a stated body limit. Voice: Kokoro prosody targets per chunk (speed, pitch offset and range, energy, style blend). Timing: hazards for onset, backchannel, laugh and yield as learned logits added to MaAI VAP. The instrument b_t is added before the physical limits and logged. All readouts are trained to predict the ego's own behaviour on Seamless; none toward his expressions.
+
+### 6.2 Innate reflexes and limits
+
+Startle and orienting (bypassing the reactor; they also convert safety pools); the satiety display (shifts soma potentials along d* in proportion to intake flux, P3 §4.2); the bid display; blink and breathing; lip sync from TTS phonemes into the articulation block; box and rate limits; Kokoro's ranges.
+
+### 6.3 Coupling to Claude (K9)
+
+- Claude's prompt holds only the transcript, the clock (date, time, time since the last conversation) and ≤ 3 verbatim lived snippets, as ordinary conversation memory. It holds no number, no state word and no body description.
+- Snippets are retrieved from the lived store by the state's predicted-utterance embedding, biased toward episodes whose stored keys match the current salience ν. This is need-congruent recall, zero at satiety. Retrieval also feeds r-labelled matter (§1.1).
+- Drafts: K = 3 forks with different snippet sets. Each fork gets **its own max_tokens**, drawn around the length her predicted-utterance readout expects (graft G8, C11's length-by-API-parameter, via CC2): draft length varies with her state without any state text.
+- Scoring: s_k = log p_θ(emb(draft_k) | V_s state, labels), from B_w, the next-utterance InfoNCE critic trained on Seamless. Sampling uses softmax(s_k/T_d) with the propensity logged (the draft choice is part of the instrument). At most log K nats pass per choice. **No term predicts his response.**
+- **Drafts discarded on a break** (graft G8, C7, via CC1): if her predicted-utterance embedding moves by more than a learned threshold between the request and the drafts' arrival (he interrupted, laughed, went cold), the drafts are dropped and Claude is asked again. When Claude is asked is thus set by the state, without text.
+- Claude's chosen words return as catalytic tokens and as m-labelled feed.
+- T_d per temperament (switch h): a high T_d leaves face and timing state-driven while her word choice becomes nearly state-blind ("she seems moved but talks as if not"; CC5's alexithymia point).
+
+---

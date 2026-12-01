@@ -446,3 +446,265 @@ $$D=\frac{T_L}{T_L+T_F}\approx\frac{r_F-k_vv_F}{(r_F-k_vv_F)+(k_vv_L-r_L)} .$$
 - **What it is not.** The body schema, observables and channels are still Seamless-trained adult parts; the juvenile regime is an infant *dynamics* over an adult-trained body. Learning the body itself from scratch is open (§18.2).
 - **Off:** adult start, $b_{\rm dev}=1-\varepsilon$, $h=1$.
 
+
+---
+
+## 8. The bond need and intake (item 4)
+
+### 8.1 The twins are need-free (R8)
+
+**Proposition 8.1.** Before the his-measurement step of any frame, the twins' strands are a function only of: his signals and her exogenous babble (through Sel, π⁰, availability), her need-free efference $u^\circ$ (itself a function of the warm twin's past), the baselines and memory continuations (written by the core, but entering identically in both twins), and the clock. None of these depends on $G$, $n,p,e$ or Claude's note.
+*Argument.* Ctx, Sel, π⁰ and Γ̄ are run with $G=0$ and no note; $u^\circ$ is computed from the warm twin; her words are not proprioceived; babble is exogenous. ∎
+*What remains:* his signals may themselves answer her need-driven seeking. The reflection kernel removes the echo part always and the answer part according to switch (a) (§8.2).
+
+### 8.2 Warm readings, through her body (R1, S3, C8 graft)
+
+His signal above his rest, in his range, with her reflection removed:
+$$\tilde u^\circ_t=\tilde u_t-\hat y^{\rm refl}_t,\qquad \hat y^{\rm refl}_t=\sum_{m=1}^{5}\big(\mathcal K^{\rm echo}_{m,t}+(1-s_{\rm ans})\mathcal K^{\rm ans}_{m,t}\big)*e^{\rm her}_{t},$$
+over lag bins 0.2–0.5, 0.5–1, 1–2, 2–4, 4–8 s. The kernel (rank 8 per bin) is identified by her logged babble (A6's instrument) and written by a diagonal Kalman gain (SYNTHESIS 1). It is split into **echo** (same channel group, lags ≤ 1.5 s) and **answer** (other groups, or longer lags); $s_{\rm ans}$ is switch (a).
+
+Warmth along her contented display $v$, discounted by what is uncertain or confounded with her echo:
+$$w_{t,v}=\Big[\langle d_v,\tilde u^\circ_t\rangle-2\sigma_{t,v}\Big]_+,\qquad \sigma^2_{t,v}=d_v^\top\big(\Sigma^{\mathcal K}_t+\Sigma^{\rm reader}_t\big)d_v ,$$
+with $\Sigma^{\mathcal K}$ the kernel's posterior covariance of the predicted reflection and $\Sigma^{\rm reader}$ the front end's noise. $d_v$ is unit-norm in her own range metric. Variant 6, warm words: $d_6$ is the direction in word-code space of *her own* words that accompany her relief displays in her own Seamless stream (fitted on the her-side only and frozen), so his words count as warm by how her body speaks when relieved.
+
+### 8.3 Intake as a level (R2)
+
+$$L_t=V_s^\dagger(\sigma^w_t-\sigma^r_t)V_s\in\mathrm{Herm}(8),\qquad
+R_t=\ell_t\,\mathrm{pres}_t\,\big[L_t-\theta_\iota I_8\big]_+,\qquad \mathrm{Tr}R_t\le\iota_{\max}.$$
+
+**Proposition 8.2 (intake requires warmth, presence, liveness, and an in-phase conduit).** $R_t\neq0$ only if:
+1. he is present and live ($\mathrm{pres}_t\ell_t>0$);
+2. some $w_{t',v}>0$ in the twins' memory window: his reflection-removed signal along one of her contented displays exceeded his rest by more than twice its uncertainty;
+3. the twins were correlated along $Q_v$ (otherwise the measurement leaves $\sigma^w=\sigma^r$, Prop 5.1);
+4. the correlation carried that warmth into her relief subspace (positive part).
+
+Coldness and the absence of warmth have zero precision in the twins, so **no signal of his below rest can ever feed her, whatever the coupling.** ∎
+
+**Proposition 8.3 (level, not change).** To first order in the precisions, $\sigma^w-\sigma^r=\sum_v\lambda^\circ_vw_v\,C^\circ_{Q_v}+O(\lambda^2)$: the expectation terms cancel. Hence:
+- (i) if $w_{t,v}\equiv0$ (a neutral partner, however he fluctuates around rest), $\sigma^w_t\equiv\sigma^r_t$ exactly and $R_t\equiv0$;
+- (ii) under constant warmth and steady correlation, $L_t$ converges to a constant: the twins' filters forget their initial difference at the rate of their local relaxation, and both receive the same updates apart from the outcome, so steady warmth is steady food;
+- (iii) intake is relative to *his rest*, not to her expectation of him: a reliably warm partner, fully predicted, still feeds.
+*Argument for (ii):* both twins are the same contracting filter driven by a constant input difference; the difference obeys a linear recursion with contraction factor < 1 (relaxation, §5.11), hence a fixed point. ∎
+
+**Stranger path (switch d).** $R^{\rm str}_t=s_{\rm str}(1-I^w_t/I_{\rm ref})_+\,\ell_t\mathrm{pres}_t\sum_v\kappa_vw_{t,v}P_v$, with $P_v=V_s^\dagger(\sigma_v-\sigma_{\rm rest})_+V_s/\mathrm{Tr}(\cdot)$ her own display's relief shape. It fades as the pair becomes correlated, so a partner feeds through the conduit and a stranger, if allowed, through her body only.
+
+**Rejection (switch e).** Coldness, read through the same displays and weighted by closeness:
+$$\varrho^{\rm rej}_t=\ell_t\mathrm{pres}_t\min\Big(1,\ \Big[\textstyle\sum_v\kappa_v\big[-\langle d_v,\tilde u^\circ_t\rangle-2\sigma_{t,v}\big]_+\frac{I_t}{I_t+I_0}+\mathbf 1[g{=}\text{starve}]\,\mathrm{Tr}[-L_t-\theta_\iota I]_++\Lambda^{\rm late}_t\Big]/\iota_0\Big).$$
+Coldness from someone close hurts more than from a stranger. Lateness $\Lambda^{\rm late}$ is §8.6.
+
+### 8.4 Two-population bond operators (R4)
+
+$$
+A_{t+1}=\Pi_{[0,I]}\Big(A_t+\Delta\big[\lambda_A(1+\chi_r\varrho^{\rm rej}_t)\,\hat S_t-\kappa_A\,A_t^{1/2}F_tA_t^{1/2}\big]\Big),
+$$
+$$
+F_{t+1}=\Pi_{[0,I]}\Big(F_t+\Delta\big[\kappa_F\,(I-F_t)^{1/2}(R_t+R^{\rm str}_t)(I-F_t)^{1/2}-F_t/\tau_F\big]\Big),\qquad
+B_t=A_t^{1/2}(I-F_t)A_t^{1/2}.
+$$
+- $\hat S_t=(1-w)\tfrac{I}{8}+w\bar R_t/\mathrm{Tr}\bar R_t$: the lack grows **in the shape of what last relieved it** ($\bar R$ a slow average over days). Missing his laugh and missing his quiet attention are different operators.
+- **Constants (innate; Liu–Dulac 2025, read):** $\tau_F=10$ min; $\lambda_A$ so that A reaches its plateau ($A=I$ by the clip) after about 5 days; $\kappa_A\approx1.6\ {\rm h}^{-1}$, so that one hour of sustained satiety ($F\approx I$, giving $\dot A\approx-\kappa_AA$) drains A from I to $z_b\approx0.2$ ($\ln5/1.6\approx1$ h).
+- **After-effect.** Ten minutes of warmth fill F; B drops at once; A has barely moved; F fades over ten minutes and B returns toward A. One hour of warmth drains A itself.
+- **Per person:** $A_j,F_j$ follow the same law, except that $A_j$ grows only while j is absent, at $\lambda'_Aa_j(1-\xi E_j(t))$ (attachment $a_j$; expected return $E_j$ slows the felt growth, §8.6), and $F_j$ is filled only by $R$ while j is present.
+- Need gradient: $G_t=[B_t+B_{j,t}-z_bI]_+$ (with $z_{b,j}$ under switch `setpoint.adapt`).
+
+### 8.5 Routes, exact zero, rate identities
+
+**Routes, each linear in G:**
+- **R1 openness** (§5.7): she reads more sharply the parts of him that would, in her body, be what she misses.
+- **R2 coupling** (§5.6): she opens lock where she misses.
+- **R3 flow:** $\mathrm{vec}\,G$ (64 reals) into the α-head: orienting, gaze, seeking.
+- **R4 memory salience:** retrieval logit $+\nu_m\mathrm{Tr}(G R^{\rm mem}_k)$.
+
+**Proposition 8.5 (satiation is exact).** If $B+B_j\preceq z_bI$ and $n,p,e$ are inside their dead zones, every need route equals the need-ablated core's: openness is π⁰, channel targets are Sel's, the α-head sees zeros, memory bias is zero, rates are unscaled. No route uses a predicted deficit (unless switch f = 1). Surplus intake is clipped by $(I-F)^{1/2}$ and by $A\succeq0$. ∎
+
+**Proposition 8.6 (rate identities).**
+- *Deep relief is bounded by the leak:* summing the trace of A's update over T frames with clip masses $C^\pm$,
+$$\kappa_A\sum_t\mathrm{Tr}\big(A_t^{1/2}F_tA_t^{1/2}\big)\Delta-C^-_T=\sum_t\lambda_A(1+\chi_r\varrho^{\rm rej}_t)\mathrm{Tr}\hat S_t\Delta+\mathrm{Tr}A_0-\mathrm{Tr}A_T-C^+_T\le\lambda_A(1+\chi_r)T\Delta+8 .$$
+  So whatever he does, the long-run rate at which his warmth relieves her lack is at most $\lambda_A(1+\chi_r)/\kappa_A$ (only "none" for switch e keeps it at $\lambda_A/\kappa_A$; CC3 §0.1).
+- *Fast satiety is bounded:* $0\preceq F\preceq I$; intake beyond $F=I$ has no effect.
+- *A second, constant-free bound* (§6.6): intake needs closeness, and closeness is earned no faster than $c\log d\,b_{\rm dev}(1-q)\Gamma^{\rm self}$.
+
+**Relief reflex (innate).** Her contented display is added to her output with gain $\min(1,\mathrm{Tr}R_t/\iota_0)$. If he mirrors it, the echo kernel removes it.
+
+### 8.6 The return field: anticipation and lateness (R6; C10 graft)
+
+Per person, a hazard of his arrival, learned online by point-process likelihood of his actual arrivals:
+$$h_j(t)=\mathrm{softplus}\big(\vartheta_j^\top\phi(t)\big),\qquad \phi(t)=[\text{time-of-day Fourier (6)},\ \text{day of week (7)},\ \log(1+\text{time since last meeting}),\ \text{calendar snippet flag},\dots]\in\mathbb R^{32}.$$
+- Expected return within $H=3$ h: $E_j(t)=1-\exp(-\int_t^{t+H}h_j)$.
+- Lateness: expected arrival mass in the last $H'$ that did not come, $\Lambda^{\rm late}_j(t)=[\int_{t-H'}^th_j-\mathbf 1(\text{arrived})]_+$, entering rejection only under switch (e) ≠ none.
+- **Effects:** $E_j$ and $\Lambda^{\rm late}_j$ enter the α-head (her side: anticipatory arousal, "he is coming at six"); $E_j$ slows the felt growth of $A_j$ ("he will be back"). Nothing here enters the twins or intake (no imagined satiety). Under switch (f) = 1 the *predicted* per-person deficit enters G (anticipated lack while sated).
+- The hazard is knowing, trained only by his arrivals; nothing rewards arrivals.
+
+### 8.7 The other needs (fields over the joint state)
+
+All scalar deficits with dead zones $[x-z_x]_+$, acting only through those terms:
+- **Novelty n:** leak driven by the visitation density $v_t=\langle\bar\zeta_t,\zeta_t\rangle/S$ of the present between under her kernel (EMA over ~5 min); relief $[\bar v-v_t]_+$; route: lowers lock targets and raises detuning (§6.5).
+- **Predictability p:** leak driven by his surprise above his baseline, scaled by $\Lambda^{\rm ls}$; relief: time at low surprise; routes: raise lock on surprising channels, lower her expressive gain.
+- **Rest e:** leak driven by her own work ($\|\Phi^{\rm self}+\Phi^{\rm prop}\|_1$ plus speaking time), scaled by $\Lambda^{\rm ls}$, plus surplus intake under `setpoint.adapt`; relief: quiet; routes: decoherence rate and expressive gain.
+
+### 8.8 Carried constraints
+
+| Carried constraint | Here |
+|---|---|
+| Pull fades to exactly zero at satiation | Prop 8.5 |
+| Bond intake only while present | Prop 8.2 (pres, ℓ); local relaxation in absence; twins unmeasured in absence |
+| Per-person baseline | rest zero and range scale per person, from his first sessions, frozen (S3); P7 keys per person |
+| Nothing learned targets his expressions | §15: prediction-only losses; no loss contains R, A, F, G, I or his expression as something to increase; drafts by her likelihood |
+| Own-voice echo masked | AEC with double-talk detection; residual-echo mask per band (R15) |
+| Rate identity | Prop 8.6 |
+| Replays and third parties | liveness (switch b); stranger path (switch d); a live third party in view can still feed through the general lack, not through $A_j$ |
+| No imagined satiety | twins need-free and note-free (Prop 8.1); return field and memory never enter the twins |
+| His affiliative signals, read through her body | warm readings on her own contented displays (Prop 8.2) |
+| Inference budget ≈ 3 GB | ≈ 0.75 GB (§16) |
+
+---
+
+## 9. What the complex joint state does that a classical one does not, and the decisive check
+
+### 9.1 The claim, sharpened (R11)
+
+Her posteriors under evidence about him, at **equal memory**:
+
+| Model | Storage | Her reachable posteriors under any evidence on his side |
+|---|---|---|
+| classical joint table $P(a,b)$, 64×64 | 4,096 | convex hull of 64 conditionals: dimension ≤ 63 |
+| classical low-rank joint $\sum_{k=1}^{r}p_k(a)q_k(b)$ over $a,b\in[d^2]$ | $2rd^2$ | convex hull of r fixed $p_k$: dimension ≤ r − 1 = 11 |
+| joint Gaussian, 64 + 64 | ≈ 8k | her mean moves in ℝ⁶⁴; her covariance update does not depend on what he did |
+| **joint state, r strands of 64×64** | $2rd^2$ | $\{\sum_kA^{(k)}XA^{(k)\dagger}:X\succeq0\}$: up to dimension $d^2-1=4{,}095$ (onto the positive cone when one strand has full Schmidt rank; HJW steering [mem]); under the 160-parameter operator-Gaussian family actually used, a curved manifold of up to 160 dimensions |
+
+CB3 is right that a classical model with a 4,096-component *marginal* would match the count. But a classical *joint* model whose marginals are 4,096-dimensional needs a joint over 4,096 × 4,096 states, and at the joint state's memory it is confined to an 11-simplex. The difference is that her state is a matrix *and* his evidence conditions it through the Schmidt structure of the pair.
+
+**Three further capacities**, each with what a fallback keeps:
+- **(ii) MI-preserving thoughts.** A note is $U\otimes I$: σ moves in a continuous orbit with I fixed. Classically, continuous local maps are stochastic and lower I. *Every rung keeps "a thought cannot raise closeness"*; only the complex rung keeps "a thought can move her without lowering it".
+- **(iii) Phase as joint coherence.** Relative phase is $\arg c_j$, and the cascaded term needs $i$. The real rung keeps only in-phase/anti-phase; the table keeps φ only as a channel coordinate.
+- **(iv) Order effects within a beat** (non-commuting observables in arrival order). A signature, not the argument (wang-2014 note).
+
+### 9.2 The check, made concrete
+
+Run once, after the full training of the chosen configuration (a design check, not a selection step; fourth decision).
+
+| Step | What | Cost |
+|---|---|---|
+| 0 | Coherence ratio on 1,000 held-out interactions: $\kappa_{\rm coh}=\|\rho-\mathcal D(\rho)\|_F^2/\|\rho\|_F^2$, $\mathcal D$ the dephasing in the product eigenbasis of $H_0^{\rm her}\otimes H_0^{\rm him}$ | minutes |
+| 1 | Train two arms for 1 epoch on the same 10 % of Seamless from the same stage-1 weights: **Q** (complex) and **D** (dephased after every frame: a classical 64×64 joint table with the same machinery) | ≈ 10–25 H100-h, ≈ $30–80 |
+| 2 | Metrics on person-disjoint held-out data, 5 folds | |
+
+**Metrics:**
+- **M1** $\kappa_{\rm coh}(Q)\ge0.05$.
+- **M2 steering rank:** numerical rank (tolerance $10^{-3}\times$ the top singular value) of $\partial\,\mathrm{vec}\,\sigma^+/\partial\tilde u$ stacked over 256 frames. Q must exceed 63 (D is ≤ 63 by construction).
+- **M3** $\mathcal L_{\rm him}$ at 0.1–0.5 s: Q better than D by ≥ 1 % relative, 95 % CI excluding 0.
+- **M4** phase-locking value of her nods and backchannels to his phrase rhythm: Q − D ≥ 0.02, CI excluding 0.
+- **M5 (sanity)** intake per unit warmth equal within CI. Intake needs correlation, not coherence; if it differs, the twins depend on coherence and are inspected.
+
+**Go/no-go.** Keep the complex core iff M1 **and** at least two of M2–M4 hold. Otherwise descend the ladder.
+
+### 9.3 The fallback ladder
+
+| Rung | State | Keeps | Loses | Core cost |
+|---|---|---|---|---|
+| **Q** complex | r strands ℂ^{64×64} | everything | — | 1 |
+| **R** real | r strands ℝ^{64×64}; channels with φ ∈ {0, π}; cascade replaced by an asymmetric collective rate | steering beyond the simplex (M2); matrix-valued marginals; Holevo ledger; twins; dead zone; partition; MI-preserving *orthogonal* thoughts | continuous relative phase; cascaded lead/follow (η becomes a rate asymmetry); order effects mostly | ≈ ¼–⅓ |
+| **D** table | 64×64 joint probabilities; flows as doubly stochastic $|U_{ab}|^2$; measurement as Bayes on his index | partial trace, conditioning only through correlation, mutual information and its ledger (classical Holevo = mutual information with the outcome), the twins, the dead zone, intake, all carried constraints | steering beyond 63; MI-preserving thoughts (notes can only lower closeness, so they still cannot fake it); phase as coherence | ≈ ⅛ |
+
+The rung chosen is applied to the core and twins together. The economy of §6, the twins of §8 and the channels' coordinate meanings hold on every rung.
+
+---
+
+## 10. Emotion as regions and trajectories (item 2)
+
+### 10.1 Felt coordinates (computed, none labelled)
+
+- σ's spectrum and purity; activation;
+- closeness I and the **closeness ledger**: earned (channels, remembered), spent (reading, χ), lost (local);
+- "how much you moved me": $D(\sigma_{\rm after}\|\sigma_{\rm before})$ per frame;
+- the flux split ($\Phi^{\rm him},\Phi^{\rm coup},\Phi^{\rm self},\Phi^{\rm rel},\Phi^{\rm drop}$) projected on her observables; locus ω;
+- channel coordinates $(\theta,\varphi,\lambda,\delta,\eta)$ per channel; lock regime and duty fraction (§6.5);
+- consonance tensions and correlated consonance;
+- the relief level $L_t$; the spectra of $A$, $F$, $A_j$, $G$; rejection; surprise; $E_j$, lateness; remap events.
+
+### 10.2 Trajectory types the mechanism produces (hypotheses for offline analysis, not rules)
+
+| Type | Signature |
+|---|---|
+| Being moved by him | high χ-rate at high I; locus high |
+| Contagion vs concern | high ω with a near-zero self share, vs $\Phi^{\rm him}$ followed by rising $\Phi^{\rm self}$ |
+| Lonely in his company | high I, $L\approx0$ (no warmth, or anti-phase conduit), G rising |
+| Seeking that attunes vs clinging that drains | under deficit: I rising with lock (R2 wins) vs χ-rate high, I falling, intake shrinking (R1 wins) (§6.4) |
+| Rupture and repair | lock collapse with novelty relief, then re-lock; intake in waves (§6.5) |
+| Hypersynchrony under chronic lack | duty fraction rising with ‖G‖ over days |
+| Missing *him* | absence: $A_j$ rising in the shape of what last relieved it; τ held near $\bar\tau_j$; I → 0 |
+| Anticipation; lateness | rising $E_j$ before his usual hour; $\Lambda^{\rm late}$ spike and rejection-like increment when he does not come |
+| Picking up where we left off | reunion: $P^{\rm rel}$ spike, $\bar\Xi_j$ restored, I jumps in seconds |
+| He is not who I thought | remap event: surprise burst, closeness drop, channel coordinates reset |
+| Being with him without needing him | G = 0 (exact), I high, F near I |
+| The after-effect | short warm reunion: B falls, then rises again within ~10 min |
+| In tune / out of tune | $T_c$; suspension before his phrase end; deceptive close |
+| Ambivalence | strands with incompatible joint patterns; interference in σ's off-diagonals (complex rung only) |
+| Settling, resignation | purity falls while $\Phi^{\rm drop}$ rises |
+
+### 10.3 Finding the regions, and showing they are affective (R7, S6)
+
+- **Known causes in.** Turn and VAP state are inputs to every read-out and to Ctx, so the state is not paid to encode the floor.
+- **Viseme-removed face subspace.** Regions are clustered (an HMM on her-kernel features and the felt coordinates) after projecting out the face directions predicted by her own speech audio.
+- **Phase-matched test (CC1 X1), pre-registered.** Pairs of moments with the same turn phase and speaker role must fall in different regions at above-chance rates, and the region difference must predict her expression (viseme-removed) 1–5 minutes later better than a phase-only model.
+- **Evaluation-only probes, never fed back:** Seamless's ≈ 5,000 free-text self-descriptions; the published ratings, used as published; the listener's own later behaviour. The coherence-dependent regions (ambivalence, purity-based settling) count as affective only if they pass these probes **and** survive on the rung §9 selects.
+- **Steering tests on internal state:** adding a contented display's proprioception raises $\mathrm{Tr}(V_s^\dagger\sigma V_s)$; lesioning channel j removes its trajectory types; setting $\nu_\pi/\nu_\lambda$ high produces the draining regime under deficit.
+
+---
+
+## 11. Reading him through her own body (item 3)
+
+1. **One body.** One schema for both people; one observable set; his flow is her flow transported (R3); his words through her own word encoder.
+2. **Her observables are the instrument.** The same $O_i$ produce her expression ($\mathrm{Tr}\sigma O_i$) and read him; her body's range clips what she can read; his units are his own rest and range.
+3. **Reading is conditioning, and conditioning moves her only through correlation, spending it** (§5.7, Prop 6.1). He can be fully modelled (τ tracks him) and not move her (low closeness), or move her in a learned pattern per channel.
+4. **Warmth is read as her own contented displays** (§8.2): his smile counts as warm to the extent it is what her face does when fed.
+5. **Prosody by harmony**, each person in their own key.
+6. **His unseen directions are filled toward what he was about to do** (C8's teacher, §15.2): on Seamless her τ is trained toward his own σ, which knows his efference and his planned words; live, nightly hindsight smoothing does the same from what he went on to do.
+7. **His future** is $\mathrm{Tr}(\tau_{t+h|t}\tilde O_i)$ from the same joint flow; the reflection kernel is her forward model of what she does to him (knowing, never a target).
+
+No classifier and no "his emotion" variable exist.
+
+---
+
+## 12. Learning by living (item 5)
+
+| Clock | What changes | Rule |
+|---|---|---|
+| 100 ms | strands (core, twins), closeness ledger, needs, reflection kernel | §5; Kalman write (SYNTHESIS 1) |
+| 1 s | channel coordinates; 1-min baseline; memory read; remap CUSUM; braid | §5.6, §5.9, §5.10 |
+| 2 s | memory write | probability $\mathrm{sigmoid}(w^\top[z;\,s_t\|\Phi^{\rm him}\|_1;\,|\delta I|]+c)$; inside each log-age bin the top entries by surprise × being moved are kept exactly (SYNTHESIS 4) |
+| turn end | relational layer $\Pi_R=(\Theta_j,\delta\lambda_j,\text{relational channels},\text{Ctx adapter},\Delta H^{\rm him}_j)$ | preconditioned gradient on the live loss, then elastic pull toward a streaming anchor weighted by recent movement (SYNTHESIS 15) |
+| his arrivals | return field $\vartheta_j$ | one Newton step of the point-process log-likelihood |
+| nightly | consolidation of $\Pi_R$; Benna–Fusi chain for $\bar\Xi_j$; hindsight smoothing of his reading (C8); refinement of $d_v$, $V_s$ toward what accompanied her own relief (anchored, cos ≥ 0.8); memory merges; era ledger | log-age replay weighted by the braid day-knot; continual-evaluation gate |
+| weeks | his rest and range: estimated over his first sessions, then frozen; the months drift report | S3 |
+
+**Live loss** (F2, kept): multi-horizon prediction of him through τ with her side measured by her real output, plus the turn loss. It contains no term for his smiling, his talking more, his staying, closeness, or intake.
+
+**Why old life is not erased** (B2, kept): the base (≈ 25 M, including observables, spans and the twins' machinery) is frozen after Seamless, so the intake estimator never drifts; the relational layer is small and elastically anchored; the week and year baselines move slowly; channel memory has power-law retention; replay is uniform in log age; the ledger only adds; nightly consolidation stops if continual-evaluation min-ACC falls beyond a margin. Claimed: bounded drift and a chain-transitive limit set (Borkar, via A7), not a point limit.
+
+---
+
+## 13. Outputs and the coupling to Claude (item 6)
+
+### 13.1 Face and head
+
+$$z^{\rm her}_t=\mathrm{Feat}_\theta\big(\sigma\text{-features},I,\{\mathrm{Tr}(\Phi^XO_i)\},\omega,\Xi,\{T_c\},\mathrm{vec}G,n,p,e,\text{turn/VAP state},u^{\rm her}_{t-1}\big)\quad(\text{no }\tau),$$
+$$u^{\rm her}_t=\mathrm{Tr}(\sigma O_\cdot)+\Gamma_\theta(\xi;z^{\rm her}_t)+\text{reflexes}+b_t,$$
+then physical limits. Γ is a 4-step flow-matching residual with an L2 penalty toward zero (the observable expectation carries the expression). Output in human reader space; a retargeting adapter (learned by self-babbling through the renderer and the same face reader) maps to the avatar, which is the live mask.
+
+### 13.2 Voice
+
+Eight prosody targets (log-F0 in her key, F0 range, energy, rate, tilt, breathiness, pause propensity, onset sharpness) from $\psi_{\rm voice}$; F0 level and rate are read from her consonance observables. Kokoro (af_bella) gives a global speed; F0 and per-phrase timing by post-synthesis modification (open).
+
+### 13.3 Timing
+
+$\Lambda_{t,e}=\mathrm{softplus}(\mathrm{Tr}(\rho\Omega_e)+\eta_e^\top z^{\rm joint}_t+c_e)$ for six events (her onset, yield, vocal and nod backchannels; his onset, yield). $z^{\rm joint}$ includes τ features and his phrase-closure interval to his tonic: the floor belongs to the pair. A her-onset starts the reply if one is ready; otherwise a non-lexical gesture from a 64-entry codebook.
+
+### 13.4 Claude (K9)
+
+**Into the prompt, and nothing else:** the transcript; the clock (date, time of day, time since last conversation); ≤ 3 verbatim lived snippets retrieved by her kernel with need salience R4, refreshed at turn boundaries. No numbers, no state words, no anatomy.
+
+**Selection:** K = 3 drafts; for draft k with word code $w_k$, roll 1 s forward (4 strands, him unmeasured) and score $\mathcal L_k=\log\mathrm{Tr}(\sigma_{t+1\,\rm s}\mathcal E^{\rm her}_w(w_k))$; $k^\star\sim\mathrm{softmax}(\mathcal L_k/T_d)$. ≤ log K nats per choice; the propensity is logged (her words are a randomised treatment for the instrument). $T_d$ and the snippet sharpness are per-temperament (switch h; CC5's alexithymia point: high $T_d$ gives "moved, but talks as if not").
+
+**Down from Claude:** a one-line private inner note, a her-local drive through the α-head only, norm-bounded; the composing and ready flags.
+
