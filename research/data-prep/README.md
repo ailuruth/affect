@@ -1,6 +1,6 @@
 # Seamless data preparation: report
 
-Data-preparation session, 2026-12-01. Spec: research/data/seamless-spec.md. Code and job package: training/data/
+Data-preparation session, 2026-12-01. Spec: research/data-prep/seamless-spec.md. Code and job package: training/data/
 (training/data/README.md has the run instructions).
 
 **Rules kept:**
@@ -22,7 +22,7 @@ Every case where the survey's advice was not followed is listed with its reason 
 
 | Piece | Status |
 |---|---|
-| Spec: what the dataset ships, every feature with its model, version, licence and cost, the live counterpart, the 12 flagged mismatches, format, splits | research/data/seamless-spec.md |
+| Spec: what the dataset ships, every feature with its model, version, licence and cost, the live counterpart, the 12 flagged mismatches, format, splits | research/data-prep/seamless-spec.md |
 | Index of all 64,619 two-person interactions with metadata and splits (official, the project's v3 rule, and the recommended `eval_disjoint`) | `training/data/index.py`; built and counted here from the released CSVs |
 | Downloads that cannot hang (per-read timeout, per-file deadline, Range resume, size check, retries; 403 → "missing"); the denylist on every URL | `fetch.py`, tested on synthetic stalls, short reads, ignored Range, 403 and the deadline |
 | Face: MediaPipe 0.10.35 with the live model file (sha256 checked), CPU, VIDEO mode, after a per-video face search and a live-like 640×480 crop; 52 ARKit blendshapes, the 4×4 head transform, 14 eye points | `face.py`; run on 10 real participant-files |

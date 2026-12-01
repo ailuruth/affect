@@ -2,6 +2,19 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q61. Disk clean-up, the items left to your call: keep or remove each? (2026-12-01T15:38:41Z)
+
+Group A of the clean-up is done. These six were not clearly covered by your instruction. Answer each with keep or remove.
+
+| # | Item | Size | What it is | Recommendation |
+|---|---|---|---|---|
+| 1 | ~/affect-models/voice/out | 81 MB | the voice session's candidate audio; the listening page plays its samples from here | **remove** once you no longer need to listen to the candidates (Ming is chosen) |
+| 2 | ~/.cache/huggingface/hub: Qwen2.5-1.5B-Instruct and faster-whisper-large-v3-turbo | 2.9 GB + 1.5 GB | dated 13 November, before this work; not the voice session's; nothing in the repository uses them except tools/voice/metrics.py, whose scoring is finished | **remove**, unless another project of yours uses them |
+| 3 | ~/.cache/torch/hub: checkpoints/model.pt and torchaudio's hdemucs | 1.26 GB + 0.32 GB | dated 13 November, origin unknown; not the voice session's | **ask yourself first:** if you do not recognise them, remove |
+| 4 | ~/affect-models/fitted | 136 MB | the stopped engine's fitted parameters (word trigram, gates, readers) | **keep** while the engine's code is kept (D177); refitting would need the Seamless data again |
+| 5 | ~/affect-models/runtime/face/webrender | 128 MB | a copy of LAM's demo repository; tools/face_check.py reads one demo file from it; not the live renderer | **keep** until her FATE face is measured; then remove |
+| 6 | ~/.cache/hyperframes and ~/.cache/node | 194 MB + 53 MB | probably other projects | **keep** (not this project's) |
+
 ## Operator decision, 2026-12-02 (from chat; recorded 2026-12-01T15:08:02Z): turn timing uses the published models as they are
 
 - "Turn timing: use the published open models as they are (MaAI/VAP weights, the backchannel detector). No fine-tune. Q60 is closed; keep the MaAI job package but do not run it."

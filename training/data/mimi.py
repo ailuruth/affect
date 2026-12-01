@@ -22,7 +22,7 @@ from training.data.common import MIMI_FILE, MIMI_SHA256, STT_REPO
 RATE = 24000
 FRAME = 1920
 N_Q = 32
-# One 80-ms frame per streaming step, as the live encoder runs. Measured on Seamless audio (research/data/README.md):
+# One 80-ms frame per streaming step, as the live encoder runs. Measured on Seamless audio (research/data-prep/README.md):
 # larger steps agree with 80-ms steps only until Mimi's 10-s transformer context fills (frame ~125), then diverge
 # (2-s steps: 78 % of codes equal over 20 s); 80-ms steps are deterministic. So larger steps are not used.
 CHUNK_FRAMES = 1

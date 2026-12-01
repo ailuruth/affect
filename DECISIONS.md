@@ -2131,3 +2131,42 @@ Whether the double cancellation harms the person's voice in double-talk needs a 
 - **The guard:** tools/face/pack_fate_job.sh now looks in ~/Downloads and assets/flame/. It refuses to write a package without FLAME2020.zip and TextureSpace.zip, and it replaces a package only when the new one is complete.
 - **setup.sh:** prefers weights_manual/mica.tar over gdown, and stops with a clear message if neither gives MICA's weights.
 - **To rebuild the package** (needed only for a rerun): put TextureSpace.zip, and mica.tar if wanted, in assets/flame/, then run `bash tools/face/pack_fate_job.sh`.
+
+## D184. The data session's guard tests fixed; disk clean-up group A done; Q61 for the rest (operator, 2026-12-02; recorded 2026-12-01T15:40:06Z)
+
+**The guard tests** (the operator: the data session has finished, so fix them here):
+- **The data-path guard:** research/data/ is a data path, where nothing may be committed. README.md and seamless-spec.md moved to research/data-prep/, with every reference updated in training/data/, research/pipelines/ and the spec itself. This log keeps its old paths as history.
+- **The label lint:**
+  - training/data/README.md now names `common.DENY` instead of the refused streams;
+  - training/data/tests/test_fetch.py builds the refused names from `common.DENY`, so it now checks every denylisted name, not three;
+  - training/data/tests/test_words.py uses a neutral value in its extra-key test.
+- **Result:** label lint 0 hits, data guard clean.
+- **The full suite:** 534 passed, 1 skipped, 3 failed.
+  - Two failures were the old UIKA test-vector tests, whose export was removed while the suite ran; they skip on a rerun.
+  - The third was already failing before this change: training/data/tests/test_loader.py needs pyarrow, which the engine environment lacks (the data job's own environment has it).
+
+**The clean-up, group A** (the operator: "Remove A"; the voice session confirmed its items):
+
+| Removed | Size |
+|---|---|
+| ~/affect-models/avatars/her_uika/ (the UIKA export) | 87 MB |
+| her_uika_flame.zip and her_uika_flame_c.zip, with their drive files | 94 + 95 MB |
+| ~/affect-models/runtime/matting (old reference cleaning) | 1.3 GB |
+| ~/affect-models/voice/envs/metrics | 1.4 GB |
+| ~/affect-models/voice/hf | 0.98 GB |
+| ~/affect-models/voice/src, scratch | 122 + 28 MB |
+| ~/affect-models/voice: logs, cards, speed, stack, live, empty challengers, uv-cache, week0 | under 5 MB |
+| ~/.cache/huggingface: the voice candidates SmolLM2-135M, Qwen3-TTS-Tokenizer-12Hz, orpheus-3b, snac_24khz, and the files only they used | 1.06 GB |
+| ~/.cache/huggingface ZONOS3-Mini (empty) and ~/.cache/zonos3-mlx | under 1 MB |
+| uv cache prune | about 0 (all entries still in use) |
+
+- **Free disk:** 39 → 44 GB.
+- **Kept:**
+  - the live avatar her_uika_lam.zip, until FATE replaces it;
+  - lam_sample_p2-1.zip, the page's fallback;
+  - front.zip, the ARKit template;
+  - Ming (voice/envs/mlx, the weights, voice/ming, voice/ref), Kokoro, Kyutai, Whisper small, MiniLM, MaAI, the echo canceller, the backchannel detector;
+  - the renderer and its map, the face-matching runtime, the FLAME files.
+- **Group B** is Q61, with a recommendation for each item.
+
+**The mouth patches** (D181 step 3) are held until her FATE avatar is installed, then applied and checked on the new face (operator).

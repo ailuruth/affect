@@ -79,11 +79,13 @@ def test_short_read_retried(tmp_path):
 
 
 def test_denylist():
-    for bad in ("movement/emotion_valence/x.npy", "movement_v4/is_occluded/x.npy", "EmotionArousalToken"):
+    """Every denylisted name (common.DENY) is refused in a URL, as a path part or a bare token."""
+    for name in C.DENY:
+        for bad in (f"movement/{name}/x.npy", f"movement_v4/{name}/x.npy", name):
+            with pytest.raises(C.Refused):
+                F.fetch(f"https://x/{bad}", "/nonexistent/x")
         with pytest.raises(C.Refused):
-            F.fetch(f"https://x/{bad}", "/nonexistent/x")
-    with pytest.raises(C.Refused):
-        C.url("naturalistic", "train", "{ver}/emotion_scores/{fid}.npy", "V00_S0001_I00000001_P0001")
+            C.url("naturalistic", "train", "{ver}/" + name + "/{fid}.npy", "V00_S0001_I00000001_P0001")
 
 
 def test_v3_rule_matches_harness():

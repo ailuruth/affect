@@ -1,7 +1,7 @@
 # Seamless features for training the core: the cloud job
 
 One archive up, one command per pod, Parquet shards out. It computes, for both people of every Seamless Interaction
-conversation, the features the live system computes on the Mac (research/data/seamless-spec.md): the face (MediaPipe,
+conversation, the features the live system computes on the Mac (research/data-prep/seamless-spec.md): the face (MediaPipe,
 the live model file), head and gaze, the live voice features, SwiftF0 pitch, the live recogniser's Mimi codes and
 words, utterance embeddings, the released words and VAD, turn structure in the loader, and per-session metadata.
 **Nothing here uploads anything, and nothing starts paid work:** accounts, logins, payment and starting the pods are
@@ -49,7 +49,7 @@ the operator's. No data, recordings, features or weights are in git.
 
 ## Machines, time and cost
 
-The measurements behind these numbers are in research/data/README.md §3.
+The measurements behind these numbers are in research/data-prep/README.md §3.
 
 - **The job is CPU-bound.** MediaPipe runs on CPU, as live; 4K decoding of V03 video is the largest single cost.
   - Use **RTX 3090 pods on RunPod Secure Cloud**: $0.50/h, ≥ 32 vCPU, 125 GB RAM, one GPU for the STT and Mimi pass.
@@ -66,7 +66,7 @@ The measurements behind these numbers are in research/data/README.md §3.
 
 - **Fetched:** only the allow-listed public streams (common.py).
   - Video and audio are deleted as soon as their features exist.
-  - The emotion streams and `is_occluded` are refused by name on every URL.
+  - The streams named in `common.DENY` (the A13 denylist) are refused by name on every URL.
 - **Not fetched:** body and keypoint streams.
 - **Pickled arrays:** never loaded (`allow_pickle=False` everywhere).
-- **The operator's recordings:** never touched by this job. The same face and voice code can run on the Mac for his own clips (the parity check in research/data/README.md, open question 3).
+- **The operator's recordings:** never touched by this job. The same face and voice code can run on the Mac for his own clips (the parity check in research/data-prep/README.md, open question 3).

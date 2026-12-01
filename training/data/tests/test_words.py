@@ -8,7 +8,7 @@ from training.data import words as W
 def test_vad_guard():
     assert W.parse_vad('{"start": 0.5, "end": 1.25}\n') == [(0.5, 1.25)]
     with pytest.raises(PermissionError):
-        W.parse_vad('{"start": 0.5, "end": 1.0, "label": "happy"}')
+        W.parse_vad('{"start": 0.5, "end": 1.0, "label": "x"}')
     with pytest.raises(PermissionError):
         W.parse_vad('{"start": "0.5", "end": 1.0}')
 

@@ -1,4 +1,4 @@
-"""The Seamless feature extraction, resumable and unable to hang (research/data/seamless-spec.md).
+"""The Seamless feature extraction, resumable and unable to hang (research/data-prep/seamless-spec.md).
 
 Three commands, run side by side on one pod (job/run.sh starts them):
 

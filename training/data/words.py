@@ -1,4 +1,4 @@
-"""Words, speech and turns at the live clock, from released timings (research/data/seamless-spec.md §words).
+"""Words, speech and turns at the live clock, from released timings (research/data-prep/seamless-spec.md §words).
 
 - Released transcript (.jsonl segments with timed words) and released VAD (.jsonl {start, end}) are parsed with the
   same guards as engine/dyads/loader.py: a VAD row with any key other than start and end, or a non-number, is

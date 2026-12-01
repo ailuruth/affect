@@ -1,4 +1,4 @@
-"""Aligned windows of both participants for training (research/data/seamless-spec.md §6).
+"""Aligned windows of both participants for training (research/data-prep/seamless-spec.md §6).
 
     from training.data.loader import Windows
     for w in Windows(["shards/shard-x-000000.tar", "https://.../shard-x-000001.tar"], window_s=20, hop_s=10):

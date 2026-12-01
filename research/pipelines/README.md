@@ -145,7 +145,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
   - B4/B2: a BSD backchannel detector.
   - A2: non-NC corpora.
 - **v23 (2026-12-01, 09:56Z):** A1 and A4–A6 marked implemented by the data session (training/data/). Their adoption notes now point there.
-- **v22 (2026-12-01, 09:56Z):** replies to the data session's open items (research/data/README.md): SyncNet lip-sync check run, Kyutai's stated batch throughput, the `is_occluded` correction.
+- **v22 (2026-12-01, 09:56Z):** replies to the data session's open items (research/data-prep/README.md): SyncNet lip-sync check run, Kyutai's stated batch throughput, the `is_occluded` correction.
 - **v21 (2026-12-01, 09:51Z):** an "In one minute" summary table at the top. No change in ranking.
 - **v20 (2026-12-01, 09:51Z):** new adopt-extraction-job.md (A4–A6) with a two-file prototype run. Every top pick in both areas now has an adoption note.
 - **v19 (2026-12-01, 09:47Z):** A4 corrected: Q51 is moot (research/questions.md), so the Kyutai cloud pass is justified by the timing model's inputs only.
@@ -254,7 +254,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
      - Apply `is_valid`, plus `is_occluded` if v4 is chosen. `reduce.py`'s `valid10` reads `is_valid` only, since v1 has no occlusion mask.
    - **Known bug:** the package's own WebDataset dataloader example passes an argument its download function does not take. This was read from the code, not run.
 4. **Word timings: Seamless's WhisperX transcripts as released, plus Kyutai STT run on the cloud over the same audio.** *Adopt.*
-   - **Why:** the Kyutai pass records when words arrive in the live stack, which the timing model's training inputs should match. Update (10:40Z): D177 answered Q51 (a) and D179 built `tools/kyutai_seamless_lag.py`, which runs the live MLX recogniser on the Mac in gaps. The data session's `training/data/stt.py` runs the same model in PyTorch on the cloud and already reports emission after the released word end at p10/p50/p90 = 0.46/0.57/0.75 s (10 files; research/data/README.md). The two measurements together are the MLX-vs-PyTorch parity check the data spec lists as mismatch M8: compare them on the same files. First Mac result (D179 addendum, 11:16Z): one file, 189/193 words matched, median lag 0.64 s, against the PyTorch p50 of 0.57 s on 10 *other* files. That is not yet parity: run both on the same files.
+   - **Why:** the Kyutai pass records when words arrive in the live stack, which the timing model's training inputs should match. Update (10:40Z): D177 answered Q51 (a) and D179 built `tools/kyutai_seamless_lag.py`, which runs the live MLX recogniser on the Mac in gaps. The data session's `training/data/stt.py` runs the same model in PyTorch on the cloud and already reports emission after the released word end at p10/p50/p90 = 0.46/0.57/0.75 s (10 files; research/data-prep/README.md). The two measurements together are the MLX-vs-PyTorch parity check the data spec lists as mismatch M8: compare them on the same files. First Mac result (D179 addendum, 11:16Z): one file, 189/193 words matched, median lag 0.64 s, against the PyTorch p50 of 0.57 s on 10 *other* files. That is not yet parity: run both on the same files.
    - **Own recordings:** Parakeet-TDT-0.6b (CC BY 4.0, native word timestamps) or WhisperX.
 5. **Prosody and VAD for own recordings: Silero VAD (MIT) and SwiftF0 (MIT, ONNX), next to pyworld.** *Adopt.*
    - SwiftF0 can run identically offline and live on the M1.
@@ -385,7 +385,7 @@ No change: Seamless (no update since 2025-12-13), Kyutai STT, LAM / LAM_Audio2Ex
 
 ## Notes for the other sessions
 
-- **Data preparation: replies to research/data/README.md (09:56Z).** That session built training/data/ (commit 4275221) and adopted most of area A: MediaPipe with the live `.task`, offline Kyutai STT, SwiftF0, Parquet + zstd, the plain idempotent job. These points answer its open items:
+- **Data preparation: replies to research/data-prep/README.md (09:56Z).** That session built training/data/ (commit 4275221) and adopted most of area A: MediaPipe with the live `.task`, offline Kyutai STT, SwiftF0, Parquet + zstd, the plain idempotent job. These points answer its open items:
   - **Lip sync (its §2 "not done", question 6):** `joonson/syncnet_python` (MIT, commit 2026-04-17) ran on CPU on a keypoint-cropped Seamless clip. It gave offset 0 frames and recovered a planted 200 ms delay exactly (checks.md). It is a ready per-file QC column; its file P0116 (JawDrop mismatch) is the first case to test. LatentSync's SyncNet (Apache-2.0) is an alternative.
   - **GPU throughput of the STT pass (its §3 "unverified"):** Kyutai's README states that an H100 processes 400 streams in real time, and that its Rust `moshi-server` on an L40S runs batch 64 at 3× real time. The job needs ≥ 20× per pod. An RTX 3090 is slower than either, and the PyTorch path is not the Rust server, so the pilot still decides. This is the source's own bound, not an estimate.
   - **`movement_v4/is_occluded` is not a pickled array.** For dev file P0799 it loaded with `allow_pickle=False` as a plain (5280, 1) float64 array (checks.md). The pickled object array in the survey was `pred_vertices`. The decision not to use it still stands on other grounds: it flagged none of the hand-over-mouth frames in that file.

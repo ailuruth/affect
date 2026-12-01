@@ -8,7 +8,7 @@ an undocumented offline aligner and are non-causal. So the training side gets th
 - pieces: (frame index, piece) as emitted; words: (word, frame of its last piece) as join_words makes them.
 A word emitted at frame i is known at t = 0.08 (i + 1) s; the model's audio delay is 0.5 s (config stt_config), so the
 word was spoken about 0.5 s before. Live runs MLX (bf16) on the Mac; here PyTorch (bf16 on GPU, fp32 on CPU): greedy
-decoding is the same rule, numerics differ slightly (parity to be checked on the Mac; research/data/README.md).
+decoding is the same rule, numerics differ slightly (parity to be checked on the Mac; research/data-prep/README.md).
 Licence: CC-BY 4.0 (model card).
 """
 from __future__ import annotations

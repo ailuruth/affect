@@ -613,7 +613,7 @@ The live-stack survey suggested feeding MaAI the mic as channel 1 and the TTS si
 
 ## SyncNet audio-video offset on a Seamless participant video, with a known-shift control (2026-12-01, 09:53–09:56Z)
 
-**Why:** research/data/README.md (data-preparation session) lists "a true lip-sync check (for example SyncNet) is **not done**" and open question 6, on filtering flagged files.
+**Why:** research/data-prep/README.md (data-preparation session) lists "a true lip-sync check (for example SyncNet) is **not done**" and open question 6, on filtering flagged files.
 
 **Set-up:**
 - `joonson/syncnet_python`: MIT (LICENSE.md), latest commit 2026-04-17. Weights `syncnet_v2.model` from its `download_model.sh` URL (54.6 MB, sha256 961e8696…). Torch CPU, its own `SyncNetInstance.evaluate` (vshift 15, batch 20).

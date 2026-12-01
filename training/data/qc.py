@@ -7,7 +7,7 @@ face that may not belong to the voice (a swapped or misaligned file). Between pa
 duration differences. Where the released Imitator reference exists: its frame count against our face frames, and the
 lag and r that best align its JawDrop with our jawOpen (it flags a released stream that does not match its video).
 
-Tried and dropped (research/data/README.md §2): a lip-sync lag from jawOpen against the energy envelope, and an A/B
+Tried and dropped (research/data-prep/README.md §2): a lip-sync lag from jawOpen against the energy envelope, and an A/B
 clock lag from the cross-correlation of the two energy envelopes. On the test sessions both gave r < 0.4 with lags at
 the window edges: the released audio is bleed-suppressed, and jaw movement while listening swamps the speech signal.
 """

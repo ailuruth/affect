@@ -1,6 +1,6 @@
 # Adoption note: one restartable cloud job for Seamless features (words, VAD, pitch, face) in Parquet shards
 
-> **Status (09:56Z): implemented by the data-preparation session in `training/data/`** (commit 4275221; report in research/data/README.md, spec in research/data/seamless-spec.md). Read those first. Where they differ from this note, their choice is the measured one:
+> **Status (09:56Z): implemented by the data-preparation session in `training/data/`** (commit 4275221; report in research/data-prep/README.md, spec in research/data-prep/seamless-spec.md). Read those first. Where they differ from this note, their choice is the measured one:
 > - MediaPipe **0.10.35** (the live version) rather than 1.2.3;
 > - a per-video face search (`face.locate`) and a live-like 640×480 crop, rather than Seamless's keypoints;
 > - all four vendors, not V00 only;

@@ -1,6 +1,6 @@
 # Seamless Interaction: the data spec for training the core
 
-Written 2026-12-01 by the data-preparation session. Code: training/data/. Report and verification: research/data/README.md.
+Written 2026-12-01 by the data-preparation session. Code: training/data/. Report and verification: research/data-prep/README.md.
 
 **Purpose.** Make training on the full Seamless Interaction dataset start-ready, whichever core design the operator picks. Every candidate core needs both people's face, voice, words and timing, on the live clock, computed so that what the core sees in training is what it sees on the Mac.
 
@@ -90,7 +90,7 @@ Sources:
 | V03 naturalistic | 20,036 | 237 | 1.20 |
 | **All** | **64,619** | — | — |
 
-- **Video resolution** (ffprobe on 8 random files per vendor and label): V00 and V02 1080×1920 at 30 fps (all 32); V03 2160×3840 at 29.97 fps (all 16); V01 mixed, 13 of 16 at 1080×1920 (30, 29.97 or 29.98 fps) and 3 at 2160×2160. Decoding cost scales with pixels, so V03 dominates the CPU cost (research/data/README.md §3).
+- **Video resolution** (ffprobe on 8 random files per vendor and label): V00 and V02 1080×1920 at 30 fps (all 32); V03 2160×3840 at 29.97 fps (all 16); V01 mixed, 13 of 16 at 1080×1920 (30, 29.97 or 29.98 fps) and 3 at 2160×2160. Decoding cost scales with pixels, so V03 dominates the CPU cost (research/data-prep/README.md §3).
 - **Totals:**
   - about **4,016 dyad-hours** (8,032 participant-stream hours; the README's "4,000+ hours" counts interactions);
   - video 17.5 TB and audio 5.6 TB to download.
@@ -145,7 +145,7 @@ Sources:
 
 **Not measured.**
 - A lip-sync offset and an A/B clock offset.
-- The energy-based versions of both were tried and dropped (research/data/README.md §2). A SyncNet-style check is not built.
+- The energy-based versions of both were tried and dropped (research/data-prep/README.md §2). A SyncNet-style check is not built.
 
 Every shard carries the per-interaction values (meta.json → qc), so a training run can filter on them.
 
@@ -206,7 +206,7 @@ The project's splits_v3 rule stays available as `v3_split` in every row. It is i
 
 ## 8. Size and cost
 
-Measured per participant-hour and extrapolated to the full set: see research/data/README.md §3. That section holds the measured numbers this spec relies on, so they are written in one place.
+Measured per participant-hour and extrapolated to the full set: see research/data-prep/README.md §3. That section holds the measured numbers this spec relies on, so they are written in one place.
 
 ## 9. What was reused from the project's earlier reading of Seamless, and what changed
 

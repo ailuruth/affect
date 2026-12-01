@@ -1,4 +1,4 @@
-"""Shared constants for the Seamless feature pipeline (research/data/seamless-spec.md).
+"""Shared constants for the Seamless feature pipeline (research/data-prep/seamless-spec.md).
 
 Everything that names a Seamless stream, a model file or a version lives here, so the spec, the extractor and the
 loader cannot drift apart. The A13 denylist (research/build/spec.md, D154) is enforced on every URL built here.
