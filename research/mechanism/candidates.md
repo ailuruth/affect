@@ -100,3 +100,9 @@ Under the sixth decision there are **no averaged scores**. Each critic names one
 **Fresh-eyes shortlist additions:** F2 (C12), F4 (C13, C14), F5 (C15, C16). **Fresh-eyes critiques complete (C12–C16; each F has two reviews; 0 fatal).**
 
 **Round A critiques complete (11 critics; every candidate reviewed at least twice). Automatic shortlist: A2, A4, A6, P2, P3, P7.** No fatal objections. **Shared fix (C11):** in A4, P7 and P8 the pull nears zero but never reaches it; A7's dead-zone construction fixes all three (P4 has the same issue, per C6 and C7). **Fatal objections so far:** none.
+
+## IS-v2 round B cross-breeds (candidates/is-v2-round-B/; brief 00-brief.md) (table started 2026-12-01T09:03:44Z)
+
+| Id | Core × donors | One law / core idea | Size, cost, M1 | Critics | Named most original by | Fatal |
+|---|---|---|---|---|---|---|
+| B1 | P3 × A2 × A6 × F1 × F8/P5 | Context (catalysis, attention, fatigue, salience, ownership) changes route and speed; only potentials, conserved totals and the need energy change where the state settles. Ownership as labels on molecules that reactions ignore (exact provenance), assigned at input by A6's randomised instrument (recursive IV). Bond intake catalysed only by his-handed evidence plus a liveness co-catalyst; intake catalysts are sensor species no internal reaction can make (no imagined satiety). A2's flat-bottomed energy as potential and as attention share, both exactly zero when sated. F1's tiring cofactors; nightly founding, isomer splitting, seed bank | 6,680 species + 13,360 label fractions; 49k→98k reactions per vessel; ~16M params; $180–340/run (100–190 A100-h, needs a fused Triton kernel, else 3–5×); ~$850–1,100 programme; 7–20 ms/tick at 15 Hz, < 0.6 GB (est.) | (CB1, CB3 pending) | — | — |
