@@ -34,10 +34,10 @@ MODELS = (
 )
 # The Kokoro voice samples for Q1 (M5; D114): the operator listens before choosing; not the engine's TTS choice.
 VOICE_SAMPLE_MODELS = (("kokoro_82m", "hub", "hexgrad/Kokoro-82M", 0.37),)
-# The real-time timing model beside the conversation (operator decision of 2026-12-01, D161): none locked yet; the
-# published candidates (VAP first) are measured before one is chosen. MiniCPM-o 4.5 (D155-D156) was withdrawn by D161
-# and its files removed.
-INTERACTION_MODELS = ()
+# The real-time interaction models beside the conversation (D161; D181): the barge-in gate's first signal, pipecat's
+# backchannel detector (BSD-2-Clause weights, adopted by D181 step 1). The MaAI timing model runs from its own runtime
+# (~/affect-models/runtime/timing). MiniCPM-o 4.5 (D155-D156) was withdrawn by D161 and its files removed.
+INTERACTION_MODELS = (("backchannel_detector", "hub", "pipecat-ai/backchannel-detector", 0.004),)
 # The agent's face (operator decision of 2026-12-01, D164): LAM's MIT WebGL renderer (npm gaussian-splat-renderer-for-lam
 # 0.0.9-alpha.1, the build module only) and avatar zips. The sample avatar comes from github.com/aigc3d/LAM_WebRender at
 # 12174e94 (asset/arkit/p2-1.zip) and only builds and measures the pipeline; the agent's own avatar is added when the
@@ -51,6 +51,8 @@ HUB_FILES = {
                                 ["config.json", "model.safetensors", "mimi-pytorch-e351c8d8@125.safetensors",
                                  "tokenizer_en_fr_audio_8000.model"]),
     "mlx-community/whisper-small-mlx": ("45f3915923c7a79a5a5b5a7d909d39aeb0e5630e", ["config.json", "weights.npz"]),
+    "pipecat-ai/backchannel-detector": ("4896f4774cdf1a9c5b581b0cd4a0c4000e8bb854",
+                                        ["backchannel-fp32.onnx", "model.json", "README.md"]),
     "hexgrad/Kokoro-82M": ("f3ff3571791e39611d31c381e3a41a3af07b4987",
                            ["config.json", "kokoro-v1_0.pth", "voices/a*.pt", "voices/b*.pt"]),
     "sentence-transformers/all-MiniLM-L6-v2": ("1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
