@@ -1774,3 +1774,17 @@ metrical-tracker fixes its crop from the first frame, so the face would occupy a
   - **Fixed:** this FLAME2020.zip keeps its files in a FLAME2020/ folder, which would have failed setup.sh's check and the copies into MICA and metrical-tracker. setup.sh now flattens it; checked on this zip.
   - **Still needed on the GPU machine:** FLAME's TextureSpace.zip (metrical-tracker uses it) or FLAME_USERNAME/FLAME_PWD. setup.sh now stops at once, with that message, if neither is there. MODNet is fetched from its Google Drive folder; if that fails, the completion is skipped and the log says so.
 - **Complete (2026-12-01T13:25:16Z).** TextureSpace.zip (1.16 GB, FLAME_texture.npz at its top level; the zip tests clean) arrived in ~/Downloads and is bundled. assets/face_fate_upload.tar.gz is now 1.86 GB and needs no login or manual step. Only MODNet is still fetched at setup from its Google Drive folder; if that fails, the completion is skipped and the log says so.
+
+## D181. The engineering survey's recommendations are adopted, in four steps (operator, 2026-12-01; recorded 2026-12-01T13:40:51Z)
+
+**The decision:** the operator's words are in research/questions.md. The survey's recommendations are plumbing, independent of the mechanism search. Each adoption note's file-level steps are followed, and each change is verified on this Mac before the next.
+
+**The steps, in order:**
+1. **The live audio chain** (B1, B2, B4).
+2. **The renderer pin** (B6).
+3. **The learned mouth** (B5), as a patch for the voice and Ailurini sessions.
+4. **The MaAI timing fine-tune job** (A2).
+
+**Where step 1 lands:** the microphone path is the boundary page's /audio (engine/boundary/server.py, session.py, asr/live.py, output/speech_out.py). Those are the build's own files. Ailurini's view (integration/ailurini) has no microphone.
+
+**Recording:** each adoption gets its own entry below, with what it replaced and its measured effect.

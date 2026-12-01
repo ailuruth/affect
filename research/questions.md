@@ -31,6 +31,24 @@ The search session has handed off the agent's internal state: four satiable need
 - **(c) Both.**
 - **(d) Lower the floor for now.**
 
+## Operator decision, 2026-12-01 (from chat; recorded 2026-12-01T13:40:51Z): adopt the engineering survey's recommendations now
+
+"Adopt the engineering survey's recommendations now (research/pipelines/README.md and its adopt-*.md notes). They are plumbing, independent of the mechanism search. Follow each adoption note's file-level steps and verify each change on this Mac before the next."
+
+**Order:**
+1. **Live audio chain** (adopt-live-audio-chain.md, adopt-renderer-aec.md; B1, B2, B4):
+   - measure the Mac's echo;
+   - add livekit AEC3 with her output PCM as the reference;
+   - switch MaAI to its 2-channel models after AEC;
+   - gate barge-in on Kyutai STT words from the AEC output, with the BSD backchannel detector as a fast first signal confirmed by Kyutai.
+
+   Measure false barge-ins and latency with her voice playing.
+2. **Renderer** (B6): pin LAM_WebRender with its source map archived, and record the open fallback renderer in models.lock.
+3. **Learned mouth** (adopt-audio-face.md, B5): blend callable-lipsync's mouth and jaw channels with the viseme track at the insertion point the note names (engine/voice/live.py, integration/ailurini/serve.py). These files belong to the voice and Ailurini sessions: write the change as a patch with its test, and say what to send them, unless they are idle.
+4. **Timing model** (adopt-maai-timing.md, A2): prepare a GPU job package that fine-tunes MaAI's MIT vap_en_kyoto weights on Seamless and Open Yap 1K, with Open Yap's sample as the public non-NC evaluation set. No paid GPU work; Claude in chat runs it.
+
+Keep the live stack ≤12 GB and the disk floor. Record each adoption as a decision, with what it replaced and its measured effect. (Recorded as D181.)
+
 ## Operator decision, 2026-12-01 (from chat; recorded 2026-12-01T12:07:26Z): her face starts over from a new reference video
 
 - **The only reference** is assets/face-reference/avatar_54s_reference.mp4 (54 s, 1280×704, 24 fps, one continuous take, both full profiles, many expressions).
