@@ -177,7 +177,7 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 | head yaw | 0.62 / 0.63 | 0.42 | 0.58 / 0.62 | 0.40 |
 | gaze | 0.66 / 0.70 (the **low** half chosen) | 0.55 | 0.27 / 1.10 | 0.36 |
 
-**As specified:** about 16 F onsets per minute at θ_F = 0.5 (15.3 at 0.3, 17.2 at 0.7), 39 % of them from gaze. That is about twenty times the V rate (0.82/min).
+**As specified:** about 16 F onsets per minute at θ_F = 0.5 (15.3 at 0.3, 17.2 at 0.7), 39 % of them from gaze. ~~That is about twenty times the V rate (0.82/min).~~ *Corrected in part 9: 0.82/min is m_V; V's rate is about 10.6/min, so F was about 1.5 times V here.*
 
 **The finding.** The rank-normal transform makes each group's distribution exactly Gaussian. A 2-state Gaussian HMM on Gaussian data then splits it into a high and a low half of equal variance, each about half the time. "The state with the larger variance" decides between near-equal variances, so three of six groups take their low half as the "excursion". These onsets are regime switches, not excursions. Standardising per person instead (the diagnosis column) restores a narrow base state and a rare wide excursion for smile, brow, lids and gaze. The two head-power groups split into equal halves either way: log power is near Gaussian.
 
@@ -226,7 +226,7 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 **For the search session, observations only; nothing is changed.**
 - **The amendment works as intended.** Every group now has a narrow base state and a rarer, wider excursion state, and no fit trips the guard.
 - **The excursion states are very heavy-tailed.** Their sd runs to 4–124 against a base sd of about 1. For smile, lids and the head groups, the MAD is small: these channels sit near zero most of the time, so robust standardisation scales rare values up a long way.
-- **Gaze dominates.** About half of all F onsets, with excursions of 0.8 s on average and a share of 0.27–0.34. So F at about 25 per minute is mostly short gaze shifts. That makes F about 30 times as frequent as V (0.82 per minute).
+- **Gaze dominates.** About half of all F onsets, with excursions of 0.8 s on average and a share of 0.27–0.34. So F at about 25 per minute is mostly short gaze shifts. ~~That makes F about 30 times as frequent as V (0.82 per minute).~~ *Corrected in part 9: 0.82/min is m_V; V's rate is about 10.6/min, so F is about 2.4 times V.*
 - **m for F**, if wanted by the same method as V's m: 10 % of the within-person range is about 1.0 onset per minute in both strata.
 - **Stage B** waits only for naturalistic z (1,004 of 4,552 at this time; about 11:00 UTC) and for any further word from the search session on F.
 
@@ -254,3 +254,41 @@ m is converted to nats per event in the stage-B pilot, by planting (§5).
 - the arms' inputs (τ splines, h_t, c_t, f_t, ℓ_t, n_t);
 - the A2 hazard fit;
 - the planted pilot.
+
+## Stage A, part 10: m_F on listening frames (amendment v2.4 item 5), and the two in-place corrections (2026-12-01T00:04:37Z)
+
+**In-place corrections done:**
+- part 7's "about twenty times the V rate" (it was about 1.5 times; F then ran at 16/min);
+- part 8's "about 30 times as frequent as V" (about 2.4 times).
+
+Both are struck through, with the correction next to them.
+
+**Method:** F's at-risk set is her listening frames, so an F onset counts only if it starts on a listening frame. The event streams of part 9 are used: θ_F 0.5, and each person's own held-out fold's HMM.
+- **Rate:** onsets per listening minute, per interaction.
+- **Range:** within person, p10–p90 across her interactions, for people with ≥ 3 interactions; the median over people.
+- **m_F** = 10 % of that range; r̄_F = the stratum's onsets over its listening minutes; β_F = log(1 + m_F / r̄_F).
+- **Interaction filter:** interactions with ≥ 60 s of listening, the analogue of part 3's ≥ 60-s rule for V. This choice matters (sensitivity below), so the value should be fixed in the seal.
+
+| | naturalistic (deciding) | improvised |
+|---|---|---|
+| F onsets outside listening (excluded) | 55.3 % | 65.4 % |
+| F onsets in listening; listening minutes | 350,523; 12,841 | 480,097; 18,762 |
+| **r̄_F** (per listening minute) | **27.3** | **25.6** |
+| interaction-level rate p10 / p50 / p90 | 16.2 / 26.1 / 39.0 | 15.1 / 24.5 / 37.3 |
+| interactions used (≥ 60 s listening); people with ≥ 3 | 5,670 (3,434 shorter excluded); 494 | 8,323 (4,063 excluded); 224 |
+| within-person p10–p90 range, median | 11.42 per listening min | 11.96 |
+| **m_F** | **1.14 per listening min** | **1.20** |
+| **β_F** = log(1 + m_F / r̄_F) | **0.041** | **0.046** |
+| *for comparison, V:* β_V = log(1 + 0.82 / 10.6) | 0.074 | — |
+
+**Sensitivity to the listening-time filter (naturalistic):**
+
+| interactions with listening ≥ | interactions | people | m_F | β_F |
+|---|---|---|---|---|
+| 30 s | 7,858 | 506 | 1.30 | 0.047 |
+| **60 s (reported)** | 5,670 | 494 | **1.14** | **0.041** |
+| 120 s | 1,972 | 312 | 0.79 | 0.029 |
+
+**Reading:** short interactions give noisier rates and so wider ranges. The seal should name the filter. Like-for-like, m_F is about 4 % of F's mean rate, against about 7.7 % for V, as v2.4 item 1 notes.
+
+**Stage B** waits only for naturalistic z: 1,138 of 4,552 at this time, at 306/h, so about 11:00 UTC.
