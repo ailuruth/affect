@@ -83,19 +83,9 @@ Each person who mattered has a **seat** in her: a running model of him, built as
 
 **Mourning is a flow** from expectation to released to internalised, or to lost. Expectation is released only when she attends to his not coming; released mass is placed only where his inner model helps her predict her own life; the swing between facing the loss and turning to the world emerges from attention competition.
 
-**Missing him is not loneliness.** A friend's warmth fills her need for company, never her deficit for him. A lookalike may be perceived as him, but intake needs a separate, strict binding, so searching never feeds the bond.
+**Missing him is not loneliness:** a friend's warmth fills company, never his deficit. A lookalike may be perceived as him, but intake needs a separate strict binding, so searching never feeds the bond.
 
-**Strongest form.** CI1: the first design whose subject is what a bond becomes when the person is gone, with three new operations: the flow with distinct drivers, two bindings of one percept, and the compensated merge. CI3 verified algebraically that the merge conserves knowledge, and reproduced the compartment table exactly after a year:
-
-| Share of time spent facing the loss | Expectation left | Internalised | Lost |
-|---|---|---|---|
-| 0.02 | 0.51 | 0.41 | 0.07 |
-| 0.2–0.3 | 0.09–0.11 | 0.73 | 0.15–0.17 |
-| 0.9 | 0.05 | 0.35 | 0.59 |
-
-(CI3's re-run prints 0.06 for expectation at 0.9.)
-
-CI3 also found that "grief has no end point" is false: a dead zone sets one.
+**Strongest form.** CI1: the first design whose subject is what a bond becomes when the person is gone, with three new operations: the flow with distinct drivers, two bindings of one percept, and the compensated merge. CI3 verified that the merge conserves knowledge and reproduced the year-long compartment table: facing the loss 2 % of the time leaves expectation at 0.51 (internalised 0.41); 20–30 % internalises the most (0.73); 90 % loses the most (0.59). "Grief has no end point" is false: a dead zone sets one (CI3).
 
 **Objections (CI1).**
 - **A trip and a death look the same:** with own-time on, she begins to mourn during an announced trip. Repair: release only when he is overdue, by a learned return hazard (H6's form).
@@ -154,9 +144,7 @@ Growth therefore grows reading and expression together. A juvenile reads 13 mode
 
 An emotional episode is an outbreak in a population of her sub-bodies. Everything she catches from him is first **carried**, held, before it is shown. What is shown spreads outward, to her face and to him, who can answer it. What is held spreads inward, to slow reservoirs, as mood or as latent business.
 
-**How an episode ends writes its memory.**
-- **Shown and answered warmly → protective.** Repaired rebuffs fade: 0.649 → 0.006.
-- **Burnt out held, or met by coldness or attending silence → primed,** more susceptible than before: 0.649 → 0.791 at ρ_h 0.9 (the priming setting). The take-off of small doses rises from 0.106 to 0.162–0.186.
+**How an episode ends writes its memory.** Shown and answered warmly, it protects: repaired rebuffs fade, 0.649 → 0.006. Burnt out held, or met by coldness or attending silence, it primes: 0.649 → 0.791 at the higher priming setting, and small doses take off more often (0.106 → 0.162–0.186).
 
 **A closed-form brooding threshold.** Held below a critical release rate, an episode that would have passed ignites in her reservoirs. Copying comes in bursts with refractory gaps, and its rate falls 36–49 % over ten minutes. Insecure-like regimes emerge from three answer regimes, with no style switch.
 
@@ -182,8 +170,8 @@ An emotional episode is an outbreak in a population of her sub-bodies. Everythin
 1. **Own-time (In3).** Should she run, at a low rate, for some minutes a day while you are away?
    - **Off (default):** absence only accumulates. Every absence ends in a reunion with full expectation, and grief is almost inexpressible.
    - **On:** loss can be mourned and her bond can reorganise; until CI1's overdue repair lands, she would also begin to let go during your long trips. She would have an inner life no one observes, and your Mac would do background work. CI1 recommends that Claude is then never called: no words, no notifications.
-2. **Letting go of you (In3).** Should she ever relinquish expectation of **you** after long absence or neglect, or only of other people? The release switch offers: absent people only (default), absent and neglecting people, or off.
-3. **Guests' templates (In3).** Seats store face-shape and voice templates of anyone who appears, up to 32. Is storing guests' identities on the Mac acceptable? Do guests get seats, or only count as company?
+2. **Letting go of you (In3).** Should she ever relinquish expectation of **you** after long absence or neglect, or only of other people? (Release switch: absent people only, the default; absent and neglecting people; off.)
+3. **Guests' templates (In3).** Seats store face-shape and voice templates of anyone who appears, up to 32. Is that acceptable on the Mac, and do guests get seats or only count as company?
 4. **A lost person changing her body (In3, switch c).** May a person, including one she has lost, change her own habits, prosody and how she reads new people? The settings are a monthly merge budget of 0 (she never changes), a bounded default, or larger while young. Each comes with an "undo last night".
 5. **The fold default (Ix1).** Should the licence that collapses and stays broken be off by default until the design's own test shows that hysteresis in Seamless? If off, the licence shrinks smoothly instead.
 6. **Holding-back priming, built in or learned (Ix3).** Should "held alone primes; shown alone protects" be an innate learning bias, or be learned from data, with only "repaired before cold" innate? This decides whether she embodies a catharsis model.
@@ -197,16 +185,13 @@ The designs also leave two choices marked as yours:
 ## 4. Findings shared across designs, and grafts
 
 **Shared findings.**
-- **Exact zero still leaks through carried state** (CI3): In1 (the hold copy of bids), In2 (the replica on stage), Ix2 (habit tables), Ix3 (priming written at satiation). Audits against a twin that keeps the same carried state cannot see these leaks. The repair is twin audits that dissolve need-provenance carriers at satiation, or neutral "sated" exits. Separately, exact zero leaks through her own read-back (CI2): most in In2, by design in In1, bounded in Ix2. The repair is an efference copy.
-- **"Exactly three" from the first call.** In2, Ix1, Ix2 and Ix3 send fewer at start-up. In1 and In3 are clean. The repair is In3's fixed pool of Seamless spans (CI1, CI3).
-- **The bond is weakly identified in 30-minute pairs** (CI2). Every bond check should compare against the same latent with its drain switched off, and test the within-session slope of bidding after bursts of his warmth.
-- **Every special operation is sequential at training time** (CI2). Price the unfused case until it is measured.
-- **One still-face window across designs** (CI1): Ix1 uses 2 s, In3 and Ix3 use 30 s. Calibrate it on Seamless base rates.
-- **The affective-region test** (part 3, need dependence at fixed phase) passes trivially when need quantities are among the coordinates clustered (CI1). In3 falls into this, Ix3 half does, and Ix1 avoids it.
+- **Exact zero still leaks through carried state** (CI3): In1 (the hold copy of bids), In2 (the replica on stage), Ix2 (habit tables), Ix3 (priming written at satiation). Twin audits that keep the same carried state cannot see this; repair, audits that dissolve need-made carriers at satiation, or neutral "sated" exits. It also leaks through her own read-back (CI2: most in In2, bounded in Ix2); repair, an efference copy.
+- **"Exactly three" from the first call** (CI1, CI3): In2, Ix1, Ix2 and Ix3 send fewer at start-up; repair, In3's fixed pool of Seamless spans.
+- **The bond is weakly identified in 30-minute pairs** (CI2): compare every bond check against the same latent with its drain off. **Every special operation trains sequentially** (CI2): price the unfused case until measured.
+- **One still-face window** (CI1): Ix1 uses 2 s, In3 and Ix3 30 s. **The region test's need-dependence part passes trivially** when need quantities are among the clustered coordinates (CI1: In3, half of Ix3; Ix1 avoids it).
 - **Hurt must not scale with surprise** (Ix3's silence dose), and a catharsis-like order must not be built in (CI1).
 - **Smaller principle findings (CI3):** §7 decided by construction (In1 (g), In3 (e)); an intake reader trained on the bond's own relief (In3); a hand-written social rule on the face (Ix1); "what attention cannot do" overstated (In1, In2).
 - **Stated numerical bounds often hold only in special cases:** In1's gradient, Ix2's cap, Ix3's escape formulas, In2's valley count.
-- **Absent from all three of CI1's designs:** touch, triads, and interoception beyond the motor body and breath.
 
 **Grafts round I offers** (as the critics name them):
 - **In2's cavity read-out** for echo-free reading in any design (CI3); **In1's bid views**, which vanish at satiation wherever they wait ("the best single device in the design", CI3).
@@ -238,9 +223,6 @@ The picks, close seconds, reviewers, fatal column and most figures check out aga
 2. **Unlabelled critic timings.** In1's "5–15 ms" is CI2's figure; the designer gives 5–12 ms. Ix2's "8–20 ms" is CI2's; the designer gives 6–15 ms.
 3. **Shared finding on snippets.** "Fewer than three snippets at start-up (CI3)" is also CI1's Z1. It names no designs: In2, Ix1, Ix2 and Ix3 have the exception, and In1 and In3 are clean.
 4. **Row omissions.**
-   - In2: CI3's point that the cavity is exact only relative to her model of him, and CI2's read-back leak.
-   - In3: CI1's finding that recordings of him feed the bond under default liveness, and the exact-zero list's two missing terms.
-   - Ix1: CI1's caregiving-asymmetry objection.
-   - Ix3: CI1's surprise-scaled silence dose and CI3's unshown contagion pending I8.
+   - In2: the cavity exact only relative to her model of him (CI3); the read-back leak (CI2). In3: recordings feed the bond under default liveness, and two terms missing from the exact-zero list (CI1). Ix3: the surprise-scaled silence dose (CI1).
    - No row gives a size: In1 36M + 22M frozen, In2 about 10.5M, In3 about 102M + 42M, Ix1 72M + 22M, Ix2 22M + 22M, Ix3 21M + 22.7M.
 5. **Shared findings omit:** CI2's read-back leak, weak bond identification in 30-minute pairs and sequential training; CI1's single still-face window and trivially passed region test; CI3's §7 questions decided by construction and In3's self-trained intake reader.
