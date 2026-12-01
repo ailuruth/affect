@@ -16,8 +16,17 @@ Rules used throughout:
 - Speed numbers are each source's own, rarely on an M1 Pro.
 - "Adopt" means use as released. "Adapt" means use with changes or as a reference. "Skip" means no.
 
+## Project context these recommendations sit in (DECISIONS.md, read 09:43Z)
+
+- **D177:** the engine as built is stopped, and the Mac's work is the face.
+  - Area A's recommendations therefore serve the next engine (the mechanism search's design), not the stopped one.
+  - In area B, items B5 (audio → face) and B6 (renderer) bear on the current face work. The audio chain (B1–B4) applies when the live loop resumes.
+- **D173/D174:** her avatar is trained with FATE on a rented GPU, tracked with INSTA's MICA + metrical-tracker. training/face_fate/ already holds that package, so this survey does not revisit it.
+- **D178:** the live turn-taking model is MaAI (runtime/timing). The voice session is benchmarking a "breeze" candidate. Breeze TTS 2's weights are research/non-commercial per voice-expressive-tts.md.
+
 ## Version log
 
+- **v15 (2026-12-01, 09:43Z):** project context from D173–D178 added at the top: the engine is stopped and the face is the Mac's work. A6 gains the timeout-and-retry requirement after the M6 hang.
 - **v14 (2026-12-01, 09:43Z):** voice tests (checks.md):
   - Ming-3.0-tts tags render as measurable events, but voice cloning failed often on CPU.
   - Recommended aligner changed from Qwen3-ForcedAligner to MFA, or to wav2vec2 with a −58 ms offset, for mouth timing.
@@ -129,6 +138,9 @@ Rules used throughout:
    - The script writes a temporary file, renames it on completion, and skips finished shards using `done.json`. This makes it restartable on any rented GPU. SkyPilot or Modal around it is optional.
    - **What changes:** the cloud job's output format. The Mac-side per-file `.npz` under research/data/ can stay.
    - **Skip:** Ray, NeMo Curator, datatrove, MDS, LitData and Lance. They are more than one operator on one machine needs.
+   - **Downloads need timeouts and retries.** D174 records the M6 extraction hanging for hours on a dropped connection, because `urllib.request.urlretrieve` has no timeout; a 120 s socket timeout was added afterwards.
+     - Use a client with explicit timeouts and retry with backoff, e.g. `requests` with `urllib3.util.Retry`, or `huggingface_hub`'s downloader for the HF shards.
+     - Write to a temporary name and rename, so a killed shard restarts cleanly.
 7. **Evaluation and reference pipelines.** *Adapt.*
    - **REACT 2025/2026 metric code (MIT)** for appropriateness, diversity and synchrony of listener behaviour.
    - **UniLS** (Seamless-trained dual-audio → FLAME; its loader `sitalk_data.py` is the best template for paired Seamless windows) as a reference.
