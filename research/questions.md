@@ -17,6 +17,25 @@ The search session has handed off the agent's internal state: four satiable need
 
 **The build's note on Q57:** the video-trained avatar (D173/D174) is the face work that bears on this. FATE learns her own expression blendshapes from the video, so cheek raise and frowns may read back better than with the template rig. That will be measured when it exists, with the same read-back. Choosing (a) now does not block that.
 
+## Q58. The new reference set (avatar_3d_reference_set.tar.gz): her new look, or meant to match REF? (2026-12-01T11:32:59Z)
+
+**What arrived in ~/Downloads (20:31 KST):** 12 AI-generated portraits on white, 832 × 1248.
+- A long-haired blonde woman in white (blouse, blazer, scarf; one with a shirt, tie and vest), hoop earrings.
+- Angles: front, three-quarter (±20–32°) and one profile.
+- Expressions: neutral, smiles, open mouth, closed eyes.
+- Unpacked only into a scratch folder; nothing is in assets/ or git.
+
+**Identity against REF** (ArcFace, best cosine over REF's six cleaned views; D173's same-person line is 0.56, the lowest among the 25 references accepted for D167):
+- 4 of 12 reach 0.56 (0.56–0.64). The other 8 score 0.48–0.55, and the profile 0.49.
+- So by ArcFace she is close to REF but mostly below the line: a slightly different face, or a looser match than the earlier references.
+
+**Options:**
+- **(a) She is the new look.** This set replaces REF as the reference, and the D173 filter's line is re-derived from it.
+- **(b) She should be REF.** Use only the 4 that pass, and regenerate the rest closer to REF.
+- **(c) Something else** (e.g. for a multi-image reconstruction such as UIKA or LHM++ rather than the video; say which).
+
+Nothing runs on them until you answer. The video plan (FATE, D173/D174) is unchanged.
+
 ## Operator decisions, 2026-12-01 (from chat; recorded 2026-12-01T08:20:43Z): the Mac's work is the face; the engine as built is stopped
 
 - **Direction.** The core is redesigned in the cloud search session. IS-9 is superseded, and the operator chooses the next design from 2–3 candidates; it is trained only after that. Benchmarks are later a floor for the chosen design, not a way to choose. **The Mac's work now is the face and its rendering.** Ailurini will display the avatar (the integration session builds that).
