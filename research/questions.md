@@ -51,6 +51,36 @@ Group A of the clean-up is done. These six were not clearly covered by your inst
 | 5 | ~/affect-models/runtime/face/webrender | 128 MB | a copy of LAM's demo repository; tools/face_check.py reads one demo file from it; not the live renderer | **keep** until her FATE face is measured; then remove |
 | 6 | ~/.cache/hyperframes and ~/.cache/node | 194 MB + 53 MB | probably other projects | **keep** (not this project's) |
 
+## Operator decision, 2026-12-02 (from chat; recorded 2026-12-02T04:05:22Z): the face may move to a 2D neural talking head; evaluate the open ones (Q63 to follow)
+
+**Why:** her FATE Gaussian head looks wrong live:
+- her hair is cut off in straight edges and blurred;
+- there is a skin-coloured smear beside her neck and a dark patch under her chin;
+- the canvas is small and soft.
+
+These limits come from rebuilding a 3D head from one 54-s video. The face is engineering, not research, so it follows what the commercial real-time avatars do (HeyGen LiveAvatar, Tavus, Anam, Synthesia, D-ID): a neural network generates photoreal 2D frames from footage of the real person.
+
+**What to evaluate,** on this Mac, with the assets already here (front.png, frame 22; avatar_54s_reference.mp4 and video_stabilized.mp4; her smile at frame 995 and laugh at frame 592; the old REF stays ignored):
+- **LivePortrait,** with its Apple Silicon path, and the real-time variants its README lists;
+- **Ditto** (PyTorch);
+- **MuseTalk 1.5,** over a calm stretch of her video;
+- **a maintained successor,** or a clearly better open real-time method, if there is one.
+
+Each is used as published, in its own environment under ~/affect-models.
+
+**What to report for each:**
+- the disk it takes;
+- clips to assets/screens/: neutral → smile → back; blink; brows; jaw; 10 s of Ming af_bella speech; a slow head turn;
+- one side-by-side with her FATE face doing the same;
+- speed: fps at native size, first-frame latency and peak memory, and whether it fits the 12-GB stack without the FATE page;
+- quality: ArcFace CSIM to front.png, and SyncNet Sync-C / Sync-D for speech;
+- drive: whether it takes the ARKit-52 stream and the voice audio, and which controls it exposes;
+- licences: of the code and of every weight it downloads.
+
+**If none runs near real time:** say what each needs (e.g. one cloud GPU with WebRTC) and its likely hourly cost. Do not spend; ask first.
+
+**Constraints:** her FATE face stays live and installed until the operator chooses, and nothing of it is removed before he answers Q63.
+
 ## Operator decision, 2026-12-02 (from chat; recorded 2026-12-01T15:08:02Z): turn timing uses the published models as they are
 
 - "Turn timing: use the published open models as they are (MaAI/VAP weights, the backchannel detector). No fine-tune. Q60 is closed; keep the MaAI job package but do not run it."
