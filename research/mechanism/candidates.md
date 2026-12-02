@@ -708,3 +708,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AO6 | all (boldest) | one running mind under J | 3/≈34/13; 3/≈34/16; 3/≈34/14 | boldest (all) | none (poor worlds 3.3–7.1×; contaminated seeds; 1 Hz) |
 
 **Shared findings (round AO):** one combined mind with each job once; gates before the audit; switches from a neutral row; continuous hazard prior; harm-debt ledger and forgiveness; 1 Hz on the M1.
+
+## IS-v2 round AP (candidates/is-v2-round-AP/) (table written by the coordinator from the critiques, added 2026-12-02T21:11:03Z)
+
+**Round AP (deepening; critiques complete, CAP1–CAP3; 0 fatal). Most original: AP6 (CAP1, CAP2), AP5 (CAP3). Boldest: AP1 (CAP1, CAP2), AP6 (CAP3). Finding: the harm-then-rescue pull is lawful relief-seeking; learned guarded staying beats the tuned rule; forgiveness as a forecast; the depressed man recognised. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAP1; CAP2; CAP3).
+
+| Id | Parents | Core | Hand-coding (CAP1; CAP2; CAP3) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AP1 | AO6 + AO1–AO5 | combined mind, each job once; distilled value head | 3/34/15; 2/34/17; 2/36/15 | boldest (CAP1, CAP2) | none (depressed gate → AP2 heads; rollouts at 5 Hz) |
+| AP2 | AO1 | yes/no timing, event-conditioned channels, slow mood gate | 0/11/10; 0/11/10; 0/12/10 | — | none (paraphraser late passes at the prior) |
+| AP3 | AM5 + AO6 | exact audit identity, blind builder, twins, switch table | 0/2/9; 0/2/13; 0/3/10 | — | none (harm-then-rescue passes → derived harm test) |
+| AP4 | AO4 + AO3 | semi-Markov phase head; learned fatigue | 2/≈26/12; 2/≈26/13; 2/28/13 | — | none (cycler, phantom phases, fatigue edge) |
+| AP5 | AO6 ∇J | attention as value of information over percepts | 1/10/8; 1/8/9; 1/11/9 | original (CAP3) | none (no win in poor worlds; needs replay) |
+| AP6 | AO2 (boldest slot) | forgiveness as forecast harm debt | 0/13/10; 0/13/12; 0/13/11 | original (CAP1, CAP2); boldest (CAP3) | none (1:1 rate → hostile.binds; slow forgiveness) |
+
+**Shared findings (round AP):** one harm forecaster; one definition per switch; relief-seeking reported as a cost; rollouts at 5 Hz with an ensemble flag; learn the fatigue edge.

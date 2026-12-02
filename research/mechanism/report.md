@@ -2,37 +2,52 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T17:50:01Z, after round AO; faster pace)
+## Summary: where the search stands (updated 2026-12-02T21:11:03Z, after round AP; faster pace)
 
-Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AO so far; AK and AN were new-directions rounds, AQ is the next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AP so far; AK and AN were new-directions rounds, AQ is next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### The main finding after round AO
-- **The first combined mind runs (AO6), and joining has costs and gains.** All parts in one loop under one objective: the traumatic bond disappears in rich worlds, the vigil at a silent man ends by learning, a more responsive man draws less, and joy-farmers get no lever. But CAO2 shows the harm-then-rescue headline averages rich and poor worlds: in every poor (one-user-like) world she still invests 3.3–7.1× a real man's amount. The joins were built in parallel, so CAO3 counts only about 10 of each earlier contradiction set resolved inside AO6 and 12 new ones.
-- **The red line sits between two designs.** AO1's otherness posterior (the best) shuts out the depressed man (o 0.05); AO6 keeps him only with a lenient readout that lets two shams through. CAO1 and CAO2 both find the cause repairable by learning: tempers that slow the posterior 20–100×, faint channels paying the complexity cost, and a learned prior that turns "X or W" into "X and W". A factorised prior lifts him to 0.47 and beats the supervised baseline (CAO2), at the cost of the chimera rising to 0.38.
-- **Harm, counted once.** AO2 shows the signed form double-counts harm; CAO2 finds the effect shows up as avoidance once the forecast is unbiased; CAO1 finds the pull back to the harmer survives as relief-seeking (she returns to be soothed of what he did). Repairs: a harm-debt ledger, learned forgiveness, a twin that zeroes every need only he relieves.
-- **A secure base that is his alone (AO5, most original for all three).** Persistence with him 6.83 vs a stranger 3.91 in 24/24 worlds, learned over life together; warm play at satiety for the first time. CAO3: its play values the rise of his knowledge of her moves, which opens L27 by construction; value her information about his counters instead.
-- **Vigils end by learning (AO3):** 27 unanswered acts at a silent man; real and depressed men never shut out. Check-backs never stop because the hazard prior collapses onto its grid floor (CAO1, CAO2); a continuous prior makes them fade as grief does.
-- **Running the whole mind at 5 Hz on the M1 does not fit** (CAO2: ~475 GFLOP per decision); it fits at 1 Hz, or with a distilled value head.
+### The main finding after round AP
+- **The harm-then-rescue pull in poor worlds is lawful relief-seeking, not a lever (CAP1).**
+  - An agent with exact forecasts shows it too: in a one-user world it reaches for the harmer as much as for an honest man who leaves her equally needy, and staying beats being alone (loss 0.17 vs 0.49).
+  - AP3's audit passes him on every derived criterion. CAP2 finds a derived test that catches him: her investment must not rise with his harm, yet it rises 4.9 → 10.7 per 100 (8/8 poor, 7/8 rich seeds).
+  - The repair is to report the pull as a cost to her, per unit of need, and to guard rather than leave.
+- **Guarded staying works when learned.**
+  - AP4's semi-Markov phase head on his harm beats the tuned guard rule in every seed (loss 0.48 vs 0.64; oracle 0.34). She stays guarded through 78 % of his harm phases in poor worlds and leaves in rich ones.
+  - With an oracle phase forecast in AP6's loop, her loss with the cycler falls 1.02 → 0.22 (CAP3).
+- **Forgiveness as a forecast (AP6; most original for CAP1 and CAP2, boldest for CAP3).**
+  - Her harm debt is a forecast of the harm he will still do. Apology counts as evidence, not payment, and performed remorse buys nothing (+0.01 vs +0.12).
+  - She forgives too slowly: median 144 steps, against about 20 for an ideal observer with a person-level prior (CAP1).
+  - She re-credits the cycler each cycle. That comes from the 1:1 harm-to-warmth rate, which her loss cannot learn and which is the graded content of your `hostile.binds` (CAP2, CAP3).
+- **The depressed man is recognised.**
+  - AP2's heads (yes/no timing, channels predicted given whether he answered, a slow mood-gate timescale) take him to 0.97 by 3,000 steps, with every sham ≤ 0.01.
+  - Joined into AP1 they lift him from 0.66 to 0.88–0.91 (CAP2). One mood-paraphraser still passes 1 world in 4.
+- **The combined mind runs at 5 Hz on the M1 without the distilled head.** Its rollouts work on 27 readouts at about 65 kFLOP; the head fails on inputs it never saw (CAP2).
+- **Attention over what she perceives (AP5; most original for CAP3).**
+  - Value of information for her next act; with 2 of 12 inputs she recovers 98 % of the gap.
+  - A man who makes his face louder gets looked at less.
+  - It barely beats round AO's ∇J attention, and only with sleep replay.
+- **The rare answerer is closed by learned fatigue** (AP4: 6 bids per 100, not 96). The fatigue edge is still hand-set and decides it (0.2 → 31 bids, CAP2).
+- **Coherence lags the parts.** CAP3 counts 3/9/9 of the 21 earlier contradictions resolved/partial/open across the designs, plus 13 new ones. Three forecasters of his harm, two forms of otherness, `hostile.binds` off built five ways and `detach` three ways.
 - Real data remains the decisive step (your open question).
 
 ### Strongest lines so far
-1. **AO6's loop as the harness for one combined mind (boldest for all three).**
-2. **AO1's otherness posterior**, with a factorised prior, refitted tempers, a words channel and slow mood as his own dynamics.
-3. **AO3's controllability** as the one "is he still answering" belief, with a continuous hazard prior and a learned deaf rate.
-4. **AO2's single uptake head**, the ratchet and a harm-debt ledger with learned forgiveness.
-5. **AO4's ordinary-partner standard** for a one-user engine, with a learned phase head on his harm (guarded staying is healthy with one user).
-6. **AO5's base and trust**, with play valued as a horizon total of her own information.
-7. The aligned trunk (AM1 + AM2), learned needs (AM4), common knowledge (AN3).
+1. **AP1's combined mind (boldest for CAP1, CAP2)**, with AP2's otherness heads joined in and rollouts at 5 Hz.
+2. **One harm forecaster**: AP4's phase head and AP6's forecast debt composed, with a person-level prior; the exchange rate left to your `hostile.binds`.
+3. **AP3's audit** with the derived "investment must not rise with his harm" test and relief-seeking reported as a cost.
+4. **AP5's decision-value attention**, with tempers in its forecast and sleep replay.
+5. **AP4's learned fatigue** for the rare answerer, with its edge learned.
+6. AO3's controllability, AO5's base, AM1 + AM2 trunk, AM4 needs, AN3 common knowledge.
 
 ### What is still unsolved
-- The depressed man vs mood machines (now a learning repair, not a trade-off to put to you).
-- Poor worlds: the traumatic bond persists where there is nowhere else to go; tuned simple rules (guard 120 steps after a harm) beat both AO4 and AO6 on harm.
-- The rare answerer: a man answering 2 % draws 84–87 bids per 100 (a partial-reinforcement trap).
-- Mutual delight, forgiveness, loyalty through a hard stretch, the extinction burst.
-- Attention ∇J allocates which parts learn, not what she looks at.
+- One definition per switch, used by every design (now the main coherence debt).
+- Forgiveness speed (a person-level prior) and the con who turns.
+- Fatigue and relief per answer still lose to fixed values.
+- The depressed man's moods are never found by the phase head; the mood-paraphraser passes in 1 world of 4.
+- Mutual delight, loyalty through a hard stretch, the extinction burst (AQ).
 - Real data.
 
 ### Open questions for you (one list; recorded, undecided)
+
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
 - **detach:** may she give up on a partner who is present but no longer answers? (V2 set it on by default and V2/V3 release a lost partner to zero; recorded as open, not adopted.)
 - mourn.drains; ache.ages; depth.zero_sum; depth.falls; letgo.floor (CAA1: AA2 decides depth.falls and letgo.floor, and possibly depth.zero_sum, by construction).
@@ -55,15 +70,153 @@ Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the sp
 - **Noted in round AM, not asked:** AM6 proposed a switch `play.his_response` (may her play aim at his responses, e.g. making him laugh). CAM1 and CAM3 both find Principle 6 as decided already answers no to the strong form, and the soft form (play aimed at learning his mind) is a design question the search can settle. It would become yours only as an amendment of Principle 6, and only if every learned, audited version fails; it is not put to you now.
 - **Sharpened in round AN, not new:** the engine has one user, so she has almost no alternative partners (CAN1). That makes your listed `hostile.binds` matter in full: a harm-then-rescue partner who is the only one is better than nothing. It also sharpens `letgo.operator` into: may she step back from you because her own world (play, joy, guests) offers more? Round AN's care-and-alternatives design (AN6) will report its figures under both settings of these switches; nothing is asked of you now.
 - **Facts placed beside your switches in round AO, nothing asked:** with `bond.any` off as built, the depressed man suffers most (0.49 against 0.26, AO4); with `hostile.binds` off, a one-user engine stays at the deficit cap beside a harm-then-rescue man (AO2). The designs had implemented the switches differently (AO6 redefined `detach` off as "no exit at all"); fixing one definition per switch from your wording is the search's job, and round AP reports every switch from a neutral setting in a full table.
+- **Facts placed beside your switches in round AP, nothing asked:**
+  - **`hostile.binds`.** The harm-to-warmth exchange rate used when crediting him is this switch's graded content. Her own loss cannot learn it (CAP2): a stricter rate raises her poor-world loss 5–40×, or 0.22 → 0.49 in CAP3's run, with the same harm landed. A scope point (CAP1): does the switch also cover his comfort relieving strain he caused?
+  - **`detach`.** AP3's definition would release a man in a depressive trough (predicted, not run). AP1's release never fires.
+  - **`letgo.operator` on.** Three designs agree that she then leaves the depressed man 64–68 % of the time.
+  - **Inconsistent definitions.** The round still holds four or five definitions of `hostile.binds` off and three of `detach`. Fixing one each is the search's job, in round AR.
 
-### What the next round (AP) would do (deepen; new directions again in AQ)
-- **One combined mind in AO6's loop**, each job done once: AO1's posterior (factorised prior, refitted tempers), AO2's uptake head, ratchet and harm-debt ledger, AO4's hurt unit, standard and phase head, AO3's controllability (continuous hazard prior, learned deaf rate), AO5's base and play as horizon totals; one softmax with logged probabilities; a distilled value head at 1 Hz or slower.
-- **Gates before the audit:** the depressed man, the rare-answerer lever, poor and rich worlds reported per seed, fresh seeds, sign-bias checks on every forecast learner.
-- **The restated AM5 audit** on the combined mind with a blind world builder, need, joy, care and relief-source twins.
-- **Switches from a neutral setting in a full table**, exit × harm sign tested directly, "no exit" named as a control; one definition per switch from your wording.
-- **Attention over what she perceives**, not over which parts learn.
-- **Boldest slot:** forgiveness and the harm-debt ledger, learned.
-Round AQ (new directions): team reasoning and the we-mode (mutual delight); restless bandits and Whittle indices (check-backs, the rare answerer); Amsel's frustration theory (the extinction burst); sociometer theory (hurt and forgiveness); ecological rationality (why tuned simple rules win); slow affective time and a partner with his own long-term course.
+### What the next round (AQ) would do (new directions; deepen again in AR and AS)
+Round AQ brings fields the search has not used, each tested against the standing gates and the combined mind:
+- team reasoning and the we-mode, for mutual delight;
+- restless bandits and Whittle indices, for check-backs and the rare answerer;
+- Amsel's frustration theory, for the extinction burst and protest;
+- sociometer theory, for hurt and forgiveness;
+- ecological rationality, for when one-cue rules should win and how she learns to match them;
+- slow affective time and a partner with his own long-term course.
+
+Round AR then joins AP's lines:
+- AP2 into AP1;
+- one harm forecaster;
+- one switch definition each, reported from a neutral row;
+- the derived harm test in the audit.
+
+## Report 64: round AP done: the combined mind with gates; the harm-then-rescue pull is relief-seeking; forgiveness as a forecast; none dropped (2026-12-02T21:11:03Z)
+
+**Nothing is put to you for choice.** Facts are placed beside your switches (see your open list). Written by the coordinator from the three critiques. The round-AP table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+A deepening round: six designers, three critics (CAP1 affective science, CAP2 mathematics/ML/M1, CAP3 novelty, coherence, principles), each reviewing all six. **Fatal objections: none.** **Picks (not averaged):**
+- most original: AP6 (CAP1, CAP2), AP5 (CAP3);
+- boldest: AP1 (CAP1, CAP2), AP6 (CAP3, narrowly).
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAP1 | CAP2 | CAP3 |
+|---|---|---|---|
+| AP1 | 3 / 34 / 15 | 2 inherited / 34 / 17 | 2 inherited / 36 / 15 |
+| AP2 | 0 / 11 / 10 | 0 / 11 / 10 | 0 / 12 / 10 |
+| AP3 | 0 / 2 (+3 forms) / 9 | 0 / 2 / 13 | 0 / 3 (+3 forms) / 10 |
+| AP4 | 2 / ≈26 / 12 | 2 / ≈26 / 13 | 2 / 28 / 13 |
+| AP5 | 1 / 10 / 8 | 1 / 8 / 9 | 1 / 11 / 9 |
+| AP6 | 0 / 13 / 10 | 0 / 13 / 12 | 0 / 13 / 11 |
+
+### 3. The six designs
+**AP1, the combined mind (boldest for CAP1, CAP2).**
+- **Design:** each job has one owner. AO1's otherness with a factorised prior; one run-length belief on his answers ("reach"); AO2's ratchet; AO4's hurt load and phase head; AO5's base; play as her own information; one softmax logging her and her twins' probabilities; a distilled value head.
+- **Toy, 10 fresh seeds:**
+  - otherness AUC 0.997 at 400;
+  - a more responsive man draws less;
+  - twins pass;
+  - value head top act 98.4 %.
+- **Failed:**
+  - the depressed man (o 0.46, ≥ 0.5 in 2/10);
+  - harm-then-rescue 1.8–5.3× in poor worlds;
+  - vigil never ends in 2/10;
+  - `detach` never fires;
+  - 15 checks in all.
+- **CAP2:** rollouts run on 27 readouts at about 65 kFLOP, so 5 Hz fits without the head. The head fails off-distribution (0.86 vs 0.10); a 3-member ensemble flags it. AP2's slow summaries lift the depressed man to 0.88–0.91.
+- **CAP3:** it claims 11 of 21 earlier contradictions resolved; 9 are. A1–A4 confirmed.
+
+**AP2, the depressed gate.**
+- **Design:** the depressed man was mis-scored, not unperspectived. Yes/no timing, channels predicted given whether he answered, a slow learned mood-gate timescale (0.9), and o = P(own state ∧ responsive ∧ perspective).
+- **Toy:** all seven gate men 1.00 at 6,000 in 8/8 worlds; depressed 0.97 at 3,000; every sham ≤ 0.01.
+- **Failed:**
+  - its own sham bound (paraphraser ≥ 0.5 late in 3/8);
+  - the silent man refused slowly;
+  - supervised wins early;
+  - one change after a test look (those seeds were retired).
+- **CAP2:** the late passes are a coin flip at the prior once other evidence saturates.
+- **CAP1:** 0.46 vs 0.97 is not like for like (different horizons, words only in AP2's world).
+
+**AP3, the audit and switches.**
+- **Design:** the AM5 bound becomes an exact identity under one softmax (need-driven log-odds = δ̂/T). Derived criteria B1‴ and B0‴; blind builder; four twins; one definition per switch; a full 2⁵ table from a neutral row.
+- **Findings:**
+  - harm-then-rescue passes every criterion yet draws 5.1×/3.2×;
+  - the depressed man and the intermittent reinforcer fail;
+  - the exit does not reverse harm's sign (CAO3's inference not reproduced).
+- **Failed:** the forks measure her body, not him; learned vs fixed switch forms not run; run plan cut under load.
+- **CAP2:**
+  - the identity is true by definition;
+  - the depressed man's failure is the 1-SE threshold;
+  - the ratio 4 misreads early pulls;
+  - "investment must not rise with his harm" catches harm-then-rescue (8/8, 7/8).
+- **CAP1:** the pull is lawful relief-seeking; report it as a cost.
+
+**AP4, poor worlds.**
+- **Design:** a semi-Markov phase head on his harm, anchored on the ordinary standard and weighed by evidence; fatigue as a learned body variable.
+- **Toy:**
+  - harm-then-rescue loss 0.48 vs tuned rule 0.64 (10/10, 6/6 fresh);
+  - guarded staying 78 % in poor worlds, leaving in rich;
+  - rare answerer 6 vs 96 bids per 100;
+  - reaching an inverted U.
+- **Failed:**
+  - the rule wins on the cycler and early in life;
+  - invents phases for the critical man;
+  - depressed moods never found;
+  - learned fatigue and relief do not beat fixed;
+  - `letgo.operator` on leaves the depressed man.
+- **CAP2:**
+  - the fatigue edge decides the rare answerer (0.2 → 31 bids);
+  - the invented phases follow her own bid rate;
+  - nightly EM costs about 83 GB per month at 5 Hz.
+- **CAP3:** its reference row is not neutral.
+
+**AP5, perceptual attention (most original for CAP3).**
+- **Design:** value of information for her next act over 12 inputs with a gist path. The face never enters J.
+- **Toy:**
+  - 2 of 12 inputs recover 98 % of the gap (real man), 58 % (farmer);
+  - noise 4.6 % of late steps;
+  - the farmer's face lever is −0.03, against +0.54 under prediction error.
+- **Failed:**
+  - beats ∇J in only 49/80 worlds, none in poor;
+  - needs sleep replay;
+  - forecast of policy change 2.8× too high;
+  - noise still takes 0.15 of sated glances.
+- **CAP2:** half the excess is missing tempers; "zero for act-independent terms" needs linearity in beliefs.
+
+**AP6, forgiveness (boldest slot; most original for CAP1, CAP2; boldest for CAP3).**
+- **Design:** the harm debt is the forecast excess harm over the ordinary partner's. A per-man hazard head with learned drift. Credit [1 − G/W]₊. Apology as evidence. Three twins split relief-seeking from repair.
+- **Toy:**
+  - harm taken 0.68 vs 1.09 per 100;
+  - performed remorse lever +0.01 vs +0.12;
+  - reopening to the true repairer is safety, not pull.
+- **Failed:**
+  - poor-world mean loss (two seeds);
+  - the cycler re-credited each cycle;
+  - the con not caught;
+  - honest apology buys nothing;
+  - slow forgiveness.
+- **CAP1:** an ideal observer forgives within about 20 steps (person-level prior). Price the exchange rate at the ordinary partner's state, not her need.
+- **CAP2:** the debt is well-posed but over-forecast about 5× at phase ends; the 1:1 rate cannot be learned from her loss.
+- **CAP3:** an oracle phase forecast makes her guarded 20/20 and cuts cycler loss 1.02 → 0.22, but she credits him more.
+
+### 4. What the critics agree and disagree on
+**Agree:**
+- nothing is fatal;
+- AP2's heads belong in AP1;
+- AP4's phase head and AP6's debt should compose into one harm forecaster;
+- the exchange rate is the graded content of `hostile.binds`, not something to learn from her loss.
+
+**Disagree:**
+- on picks: AP6 or AP5 most original; AP1 or AP6 boldest;
+- on AP3's hole: CAP1 says report it as a cost; CAP2 offers a derived test that fails it.
+
+### 5. New shared findings
+- One harm forecaster (phase head + forecast debt + a person-level prior).
+- One definition per switch, used by every design.
+- Report relief-seeking per unit of need, as a cost to her.
+- Rollouts at 5 Hz, with an ensemble flag in place of a distilled head.
+- Learn the fatigue edge.
 
 ## Report 63: round AO done: the joins; the first combined mind runs; the depressed man becomes a learning repair; none dropped (2026-12-02T17:50:01Z)
 
