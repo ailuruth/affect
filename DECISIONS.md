@@ -2230,3 +2230,11 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
 - **The page:** 60 fps on the M1 Pro's GPU (Chrome headless, Metal), Chrome tree peak 2.53 GB. That is 0.31 GB above the old page, so the whole stack is about 11.6 GB of 12.
 - **Expression range in FLAME mode is weak** (readback: smile 0.004, brows 0.03 at full). The topology-mode build of the same avatar moves far more at 0.66 GB less: that is Q62.
 - **Next:** the mouth patches on the new face, and the pod's fixes folded into the job. The old face's remaining files (her_uika_lam.zip; webrender after measurement, per Q61) go once Q62 is settled.
+
+### D181 step 3 applied: the learned mouth is live on both paths, checked on her FATE face (2026-12-02T02:30:59Z)
+
+- **Applied,** as the operator directed: research/build/patches/d181-learned-mouth/voice-live.patch to engine/voice/live.py, and ailurini-serve.patch to integration/ailurini/serve.py. Both applied cleanly.
+- **Checked in place** (Kokoro, one sentence, a 1-s pause in the middle):
+  - both paths carry the learned lip channels (lower lip 0.13–0.14, upper lip 0.17), with the jaw at 0.37–0.44 and no smile;
+  - the mouth holds still while paused (0.0 change).
+- **On her FATE face:** a peak frame of the learned mouth rendered on each build. It looks clean in FLAME mode (a) and in (c), and tears inside the open mouth in topology mode (b). Q62 is updated with this.

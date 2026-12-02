@@ -60,7 +60,7 @@ class StreamingVoice:
             yield self.tts.speak(text)
 
     async def say(self, text: str) -> None:
-        from engine.output.visemes import track
+        from engine.output.lipsync import mouth as mouth_track
         await self._load()
         self.hush()
         gen = self.gen
@@ -73,9 +73,14 @@ class StreamingVoice:
                 if s is None or gen != self.gen:
                     break
                 if len(s["audio"]):
+                    # the learned mouth on the sentence's own audio, blended with the viseme track when phonemes
+                    # exist (D181 step 3, engine/output/lipsync.py; AFFECT_MOUTH = viseme | blend | learned)
+                    m = await asyncio.to_thread(mouth_track, s.get("phones") or [], s["audio"], s["fs"])
+                    if gen != self.gen:
+                        break
                     rid = self.out.say(s)
                     self.rids.append(rid)
-                    await queue.put((rid, track(s["phones"], len(s["audio"]) / s["fs"])))
+                    await queue.put((rid, m))
         finally:
             await queue.put(None)
             await mouth
@@ -88,10 +93,10 @@ class StreamingVoice:
             rid, mouth = item
             deadline = time.monotonic() + len(mouth) / FPS + 10.0
             while rid in self.out.pending and time.monotonic() < deadline:
-                t_start = self.out.pending[rid]["t_start"]
+                pos = self.out.position(rid)            # seconds into her audio, pauses taken out (D181)
                 v = None
-                if t_start is not None:
-                    k = int((time.monotonic() - t_start) * FPS)
+                if pos is not None:
+                    k = int(pos * FPS)
                     v = mouth[k] if 0 <= k < len(mouth) else None
                 self.hub.push(render_frame(self.rest, time.time(), viseme=v))
                 await asyncio.sleep(1 / FPS)

@@ -2,30 +2,29 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Q62. Her FATE face: drive its expressions through FATE's own model (FLAME mode, installed) or through the published ARKit blendshapes (topology mode, as D170)? (2026-12-02T02:27:18Z)
+## Q62. Her FATE face: which expression route goes live? (updated 2026-12-02T02:30:59Z)
 
-**Same identity either way:** both are built from the same 112,070 Gaussians, and their ArcFace CSIM to front.png is equal within 0.01 at every yaw.
+**Same identity in every build:** all three are built from the same 112,070 Gaussians, and their ArcFace CSIM to front.png is equal within 0.01 at every yaw.
 
-**What differs is how her face moves.** The page's own readback (MediaPipe on the rendered canvas) of each target asked at full strength:
+**What differs is how her face moves.** The page's own readback (MediaPipe on the canvas) of each target asked at full strength, plus a look at her face speaking (a learned-mouth frame) and smiling:
 
-| Target at 1.0 | FLAME mode (installed, as instructed) | Topology mode |
-|---|---|---|
-| smile | 0.004 | 0.13 |
-| jaw open | 0.49 | 0.71 |
-| brows up | 0.03 | 0.26 |
-| blink | 0.13 | 0.27 |
-| brows down | (not reached) | 0.47 |
-| pucker | (not reached) | 0.99 |
-| Chrome peak memory | 2.53 GB | 1.87 GB |
-| avatar zip | 84 MB | 25 MB |
-
-**Why FLAME mode is weak:** it can express only what FATE learned from her 54-s video. The ARKit-to-expression fit's median relative residual is 0.76, so most targets fall outside her video's range.
+| | (a) FLAME mode: FATE's model only (installed, as instructed) | (b) topology mode: the published ARKit blendshapes (as D170) | (c) FLAME mode plus the template residual (\`--residual\`) |
+|---|---|---|---|
+| smile at 1.0 | 0.004 (no smile) | 0.13 | 0.13 |
+| jaw open | 0.49 | 0.71 | 0.53 |
+| brows up / down | 0.03 / — | 0.26 / 0.47 | 0.25 / 0.45 |
+| blink | 0.13 | 0.27 | 0.27 |
+| speaking mouth | clean | **torn** (dark, ragged patches inside the open mouth) | clean |
+| Chrome peak | 2.53 GB | 1.87 GB | 2.52 GB |
 
 **Options:**
-- **(a) Keep FLAME mode** (FATE's own model, as instructed).
-- **(b) Topology mode,** the published ARKit blendshapes carried on her Gaussians, as D170 did. **Recommended:** it moves more and costs 0.66 GB less.
+- **(a)** Keep FLAME mode: a clean speaking mouth, but almost no smile, brows or blink.
+- **(b)** Topology mode: the widest range and the least memory, but her open mouth tears.
+- **(c) Recommended:** FATE's own model where it reaches (clean mouth), plus the template's part for what it cannot hold (smile, brows, blink).
+  - (c) is the "hybrid" that Q52 declined for the UIKA face; asked again here because FATE's own expression range is much narrower.
+  - It leaves the whole stack at about 11.6 GB of 12.
 
-Either is one command: tools/install_avatar.py with her_fate_flame.zip or her_fate_lam.zip.
+Each is one command: tools/install_avatar.py with her_fate_flame.zip, her_fate_lam.zip or her_fate_flame_c.zip.
 
 ## ~~Q61~~ (answered 2026-12-01T15:42:45Z: 1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face is measured, 6 keep; D185). Disk clean-up, the items left to your call: keep or remove each? (2026-12-01T15:38:41Z)
 

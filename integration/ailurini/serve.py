@@ -6,7 +6,7 @@ file, the same /render and /speech protocols. Two things differ from the boundar
 
 Ailurini starts this as a child process and talks to it only through the pipe:
 - stdin, one JSON object per line: {"say": text} speaks a reply (Kokoro, engine/output/tts.py) with the mouth moving
-  to it (engine/output/visemes.py); {"hush": true} cuts the current reply short. stdin closing ends the process, so it
+  to it (engine/output/lipsync.py: the viseme track and the learned mouth, D181); {"hush": true} cuts the current reply short. stdin closing ends the process, so it
   never outlives the Ailurini process that started it.
 - stdout, one JSON object per line: {"event": "ready", "url"} once the page is served; {"event": "error", "error"}.
 Nothing about the engine's state is written to stdout.
@@ -74,14 +74,16 @@ class Voice:
         self.rest = np.zeros(len(TABLE.codes))
 
     async def say(self, text: str) -> None:
+        from engine.output.lipsync import mouth as mouth_track
         from engine.output.tts import Speech
-        from engine.output.visemes import FPS, track
+        from engine.output.visemes import FPS
         if self.tts is None:
             self.tts = await asyncio.to_thread(Speech)
         reply = await asyncio.to_thread(self.tts.speak, text)
         if not len(reply["audio"]):
             return
-        mouth = track(reply["phones"], len(reply["audio"]) / reply["fs"])
+        # the learned mouth blended with the viseme track (D181 step 3; AFFECT_MOUTH = viseme | blend | learned)
+        mouth = await asyncio.to_thread(mouth_track, reply["phones"], reply["audio"], reply["fs"])
         self.hush()
         rid = self.current = self.out.say(reply)
         await self._move_mouth(rid, mouth, FPS)
@@ -90,10 +92,10 @@ class Voice:
         from engine.output.rig import render_frame
         deadline = time.monotonic() + len(mouth) / fps + 10.0
         while rid in self.out.pending and time.monotonic() < deadline:
-            t_start = self.out.pending[rid]["t_start"]
+            pos = self.out.position(rid)                # seconds into her audio, pauses taken out (D181)
             v = None
-            if t_start is not None:
-                k = int((time.monotonic() - t_start) * fps)
+            if pos is not None:
+                k = int(pos * fps)
                 v = mouth[k] if 0 <= k < len(mouth) else None
             self.hub.push(render_frame(self.rest, time.time(), viseme=v))
             await asyncio.sleep(1 / fps)
