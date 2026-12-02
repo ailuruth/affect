@@ -8,7 +8,7 @@ Decisions that are yours (visual identity, data leaving this Mac, new paid servi
 
 **What differs is how her face moves.** The page's own readback (MediaPipe on the canvas) of each target asked at full strength, plus a look at her face speaking (a learned-mouth frame) and smiling:
 
-| | (a) FLAME mode: FATE's model only (installed, as instructed) | (b) topology mode: the published ARKit blendshapes (as D170) | (c) FLAME mode plus the template residual (\`--residual\`) |
+| | (a) FLAME mode: FATE's model only (installed, as instructed) | (b) topology mode: the published ARKit blendshapes (as D170) | (c) FLAME mode plus the template residual (`--residual`) |
 |---|---|---|---|
 | smile at 1.0 | 0.004 (no smile) | 0.13 | 0.13 |
 | jaw open | 0.49 | 0.71 | 0.53 |
