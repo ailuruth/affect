@@ -2373,3 +2373,16 @@ She smiles and laughs with her teeth showing. So the template-fitted mapping, no
 - **The question:** Q53 now asks whether LHM is still needed, recommending (a), keep FATE's hair. Nothing runs either way until the operator starts it.
 - **Also seen at 45°:** the back of her head is blurry and an earring shows twice, from FATE's completion of the unseen side. That is recorded, not fixed.
 - **Housekeeping:** a stale .git/ORIG_HEAD.lock (empty, 12:01 KST, no git process running) blocked the pull and was removed.
+
+## D188. Q53 answered: (a), FATE's own hair is kept; the LHM long-hair package is removed (operator, 2026-12-02; recorded 2026-12-02T03:20:14Z)
+
+- **The decision:** her hair stays as FATE reconstructed it from her video. The LHM package is not run: it was built from the old references, which are no longer used.
+- **Removed** (from git; recoverable from history):
+  - training/face_lhm/ (README.md, setup.sh, run.sh);
+  - tools/face/pack_lhm_job.sh;
+  - tools/face/lhm_layer.py and tests/test_lhm_layer.py.
+
+  Nothing else used them: a search of the code, scripts and page found no other reference. The test went with the tool it tested.
+- **assets/face_lhm_upload.tar.gz** was already gone, taken in an earlier clean-up.
+- **research/build/face-avatar.md** keeps its LHM notes as history, with a line saying they were removed.
+- **Tests:** the face, lock and install tests pass (44).

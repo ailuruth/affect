@@ -861,3 +861,6 @@ The Mac's check against them (tools/face/uika_anim.py) then measures what the pa
 **Not run anywhere.** The first GPU run may need fixes, as LAM's did.
 
 **Expected:** setup 60–90 min. Run 2–3.5 h: tracker 20–60 min; FATE about 1 h, plus completion. One GPU with ≥ 24 GB.
+
+
+**Removed (2026-12-02T03:20:14Z, D188):** the LHM long-hair job (training/face_lhm/, tools/face/pack_lhm_job.sh, tools/face/lhm_layer.py and its test). The operator kept FATE's own hair (Q53 (a)); the job was built from the old references, which are no longer used. The notes above are kept as history; the files are in git history.
