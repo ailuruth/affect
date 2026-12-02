@@ -60,14 +60,20 @@ def main() -> int:
     stamps = []
     orig_setup = sdk.setup
 
-    def setup(*a, **k):                                  # stamp each written frame (writer is looked up per frame)
-        orig_setup(*a, **k)
-        w = sdk.writer
+    class Stamped:                                       # stamp each written frame; everything else is the writer's
+        def __init__(self, w):
+            self._w = w
 
-        def wr(img, fmt="rgb"):
+        def __call__(self, img, fmt="rgb"):
             stamps.append(time.time())
-            return w(img, fmt=fmt)
-        sdk.writer = wr
+            return self._w(img, fmt=fmt)
+
+        def __getattr__(self, k):
+            return getattr(self._w, k)
+
+    def setup(*a, **k):                                  # the writer is looked up per frame, so it can be wrapped here
+        orig_setup(*a, **k)
+        sdk.writer = Stamped(sdk.writer)
     sdk.setup = setup
     tr = measure.tracks()
     OUT.mkdir(parents=True, exist_ok=True)
