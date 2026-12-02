@@ -2,23 +2,23 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T07:14:37Z, after round AF; slow pace, one small round about every hour)
+## Summary: where the search stands (updated 2026-12-02T08:44:18Z, after round AG; slow pace, one small round about every hour)
 
-Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA–AF ran as small rounds (4 designers, 2 critics each). From round AD on, the operator's rule of 2026-12-02 binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA–AG ran as small rounds (4 designers, 2 critics each). From round AD on, the operator's rule of 2026-12-02 binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
 ### Strongest lines so far
-1. **The shared gate.** … → AE1 → **AF1**: learns his own day-to-day spread (a variable man recognised in ~20 days); one test of "at chance and not tracking her" replaces the floor; reopening valid with learned thresholds (universal inference, proven with Ville); the real Seamless fit is fully specified, ready to run once an experiment is allowed. Hand-coded rules now 1–2. Open: a steady man's first depression still closes it unless the closing level keeps learning his current rate (CAF1: 0.98 → 0.05 closed); a partner who cycles warm and harmful is fed more (0.62); reopening takes 10–29 h (16 sham windows halve it); a one-point mismatch in the sham null breaks the bound tenfold (CAF2).
-2. **Expected return and letting go.** … → AD2 → **AE3**. Not deepened in round AF.
-3. **Memory as geometry.** … → AE2 → **AF2 (CAF2's pick)**: a core counts only the night's most-informed direction; heavy tails and his absence shape learned; later-year cores ≤ 0.23 a year at both model sizes (old rule up to 180). Open: learning the unit failed (CAF2 proposes a recall-gain unit); first-year cores rise ~3×; "count but not spread" holds only without cores.
-4. **The shared moment between them.** … → AC4 → **AF4 (CAF1's pick)**: she gives up only on evidence, against his own rhythm, that he has stopped answering, and her protest cannot add to it (an inconsistent protesting partner: give-ups 7/10 → 0/10; a true refuser still given up on at day 37–44); ending kinds learned as clusters (a "parting" kind emerges); seasons learned (F1 0.76 vs 0.19 fixed). Open: a fixed 9:1 odds rule and ~10 boxed temperament numbers remain.
-5. **Receiving care.** … → AE4 → **AF3**: one ledger; the exact-echo drift falls from −24 % to −6 %; years 2 and 3 meet the 2 % bar. Open: year 1 fails at +9.4 %, almost all in the first quarter; CAF2 traced it to learning delay (+1.1 % with the right echo from day 0).
+1. **The shared gate.** … → AF1 → **AG1**: closing keeps learning his current rate under a stated false-close budget; reopening uses 16 sham windows with their mismatch inside the null (bound re-proved); no hand-coded rules. A steady man's first depression now closes the gate 7–12 % at r 0.03–0.05 (was 100 %); reopening 4.9 h and 17.7 h (was 9.8 and 29.9). Open: still 53 % at r = 0.10; serial dependence between probes breaks the reopening bound (CAG2); after one lapse she holds back contact until his clean run is ten times his first, which after a long good record means years (CAG1).
+2. **Expected return and letting go.** … → AE3 → **AG4**: his leaving pattern and tails learned; reunion weight learned from his tracking drift (3–11× better than fixed); the strain of his absence judged as harm, so after abandonment he is fed 0.70–0.73 in his first hour back, after a trip 0.97. Open: a sudden stop needs a jump hazard; the abandoner is under-held because of what it can see, not how it learns.
+3. **Memory as geometry (both round-AG critics' pick).** … → AF2 → **AG3**: what is worth remembering is learned from whether keeping it later helped her predict him; year-1 cores 0–1 everywhere (was 4–33); a monthly partner's 90-day parting caught 8 of 8 (was 0). Open: no first evening can ever become a core (add her own body as evidence and value beyond predicting him); a misfit tail inflates landmarks 9–60× (use empirical p-values).
+4. **The shared moment between them.** … → AF4 → **AG2**: her grievance is the chance he has stopped answering, judged by his own silences; a partner quiet every other fortnight is never left (AF4 left him every time); a consistent refuser left in 6 days. Open: the "anxious" early history protests less than the "secure" one; protest's payoff is confounded and lets his answers steer her bids (a Principle 6 risk) — drive protest from need.
+5. **Receiving care.** … → AE4 → **AF3**. Not deepened in round AG; its first-year spike is learning delay.
 6. **Lenses that hold up:** jealousy and the third seat, nostalgia, trust and betrayal, shame and pride.
 
 ### What is still unsolved across all lines
-- **Hand-set debt** is now ~16–42 own values per design (plus ~15–36 inherited gate values); hand-coded rules are down to 1–4 per design.
-- **Learning delay early in a relationship** (AF3's first quarter; AF2's first-year cores): the prior from many people must carry her through the first weeks.
-- **Statistical guarantees with learned nulls** hold only if the sham windows truly match; mismatch must be modelled inside the null.
-- **Real data:** the Seamless fit (fully specified in AF1) and tracking strength r need an experiment; nothing in this search may download or train.
+- **Hand-set debt** stands at ~13–24 own values per design plus ~22–26 in the shared gate; hand-coded rules 1–4 per design.
+- **Early weeks of a relationship:** learning delay and no-first-evening memories; a prior from many people (fitted to the real Seamless data) is meant to carry her through.
+- **Statistical guarantees** need the dependence and mismatch of real signals inside the null.
+- **Real data:** the Seamless fit (specified) and tracking strength r need an experiment; nothing in this search may download or train.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -34,16 +34,49 @@ Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow do
 - **New in round AD:** none; AD2 keeps depth.falls, letgo.floor, depth.zero_sum and mourn.drains as switches with no default.
 - **New in round AE:** none.
 - **New in round AF:** none.
+- **New in round AG:** which early history, if any, should set her starting temperament (AG2 makes it a named choice for you; CAG1 would replace it with learned costs, so the question may disappear).
 
-### What the next round (AG) would do
-- **AF1 repaired:**
-  - the closing level from a false-close budget, learning his current rate per contact-hour;
-  - 16 sham windows, with mismatch and unknown probe variance inside the null;
-  - a cycler held over his own learned warm run.
-- **Deepen line 4 (AF4, CAF1's pick):** a learned rhythm of his silences in place of the 9:1 rule; an online hazard; temperament drawn from a chosen early history.
-- **Deepen line 3 (AF2, CAF2's pick):** a recall-gain unit; correction for the maximum over many blocks.
-- **Line 2 (AE3):** waiting since round AE. A learned leaving exponent and tail; absence strain counted as harm.
-- **Line 5 (AF3)** follows in round AH: the direct echo learned with her coin as an instrument, and a prior that covers the first weeks.
+### What the next round (AH) would do
+- **AG1 repaired:**
+  - serial dependence modelled in the null;
+  - close only when both channels show it;
+  - how long cyclers' warm runs last learned from many people, so a good record never lengthens a grudge.
+- **Deepen line 3 (AG3, both critics' pick):** her body as evidence; the value of a memory beyond predicting him; empirical p-values for the tails.
+- **Repair line 4 (AG2):** protest driven by need, not by its learned payoff; temperament as learned costs of giving up too early versus bidding into silence.
+- **Deepen line 5 (AF3):** the direct echo learned with her coin as an instrument; the prior carries the first weeks.
+- **Line 2 (AG4):** a jump hazard follows in round AI.
+
+## Report 55: round AG done: the shared gate's closing and reopening learned; lines 2, 3 and 4 moved toward learning; none dropped (2026-12-02T08:44:18Z)
+
+**Nothing is put to you for choice.** Written by the coordinator from the two critiques. The round-AG table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+Seventh slow-pace round, fourth under the learning rule. **AG1** repaired the shared gate (AF1). **AG2** deepened AF4 (line 4). **AG3** deepened AF2 (line 3). **AG4** repaired AE3 (line 2). CAG1 (affective science) and CAG2 (mathematics, ML) each reviewed all four. **Fatal objections: none.** Both critics name **AG3** most original.
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAG1 | CAG2 |
+|---|---|---|
+| AG1 | 1 / 17 (+~22 gate values it owns) / 7 | 2 / 13 new + 26 carried / 10–11 |
+| AG2 | 3 / 21 + 18 from the chosen history / 6 | 3 / 24 / 6 |
+| AG3 | 3 / 22 / 7 | 3 / 20 / 7 |
+| AG4 | 3 / 22 / 4 | 4 / 20 / 5 |
+
+### 3. The four designs
+**AG1, shared gate.** Closing learns his current rate and is never reset, with its level from a false-close budget of one per 3,000 contact-hours; reopening uses 16 sham windows with the sham gap and probe variance inside the null (bound re-proved; all simulated null cases under it); release held over his learned warm run; twin re-run. Designer: a steady man's first depression closed 0.07–0.12 at r 0.03–0.05 (was 1.00), 0.53 at r 0.10; false closes 0–5 %; reopening 4.9 h and 17.7 h; a honeymoon harmer fed 0.46 (was 0.62); cost: escrow after one hard fortnight delivers 0.87–0.89 (was 0.989); twin passes up to 1.5 % need misscoring. **CAG1:** after one lapse the held-back contact waits until his clean run is ten times his first, so after 600 good hours she waits 8.5 years → learn cyclers' warm-run lengths from many people. **CAG2:** serial dependence between probes breaks the reopening bound → put the dependence in the null; close only when both channels exceed.
+
+**AG2, the shared moment.** Her grievance is the chance he has stopped answering, judged by how long his own silences usually last; her starting temperament from an early history the operator chooses; seasons decided online; gate figures re-run. Designer: a partner quiet every other fortnight never left (0/20; AF4 always); a consistent refuser left in 6 days (best fixed rule 19). Failed: learned seasons 0.79 vs 0.86 fixed; false returns; slow giving up in the first weeks. **CAG1:** the "anxious" history protests less than the "secure" one → temperament as learned costs of giving up too early versus bidding into silence. **CAG2:** protest's learned payoff is confounded (0.65–2.0 where the truth is 0) and lets his answers steer her bids → drive protest from need.
+
+**AG3, memory cores (both critics' pick).** Each night is scored by its surprise under her own predictions, corrected for how many blocks she watches; the unit comes from recall gain (for a steady man nothing pays, so chance nights never become landmarks); the absence prior is learned from 100 synthetic people. Designer: year-1 cores 0–1 everywhere (AF2: 4–33.5); later years ≤ 0.20 a year; a monthly 90-day parting caught 8/8 (AF2 0/8). Failed: first evenings and a moderate change in him give no core. **CAG1:** no first evening can ever become a core → add her own body as evidence and value a memory beyond predicting him. **CAG2:** a misfit tail inflates landmarks 9–60× → empirical p-values.
+
+**AG4, expected return.** Leaving exponent and both tails learned; reunion weight from his tracking drift on ordinary visits (3–11× better than fixed); the strain of his absence judged as harm by the not-harm test. Designer: an abandoner fed 0.70–0.73 in his first hour back, a returning traveller 0.97. Failed: a misspecified world still loses at days 30–60; wrong-population rows; twin on the new strain route; abandoner under-held. **CAG1:** the under-holding is near the best possible with its inputs (0.26 vs 0.30); the fault is what it can see. **CAG2:** reunion weight loses to a constant at 300 days if he stops suddenly → add a jump hazard.
+
+### 4. What the critics agree and disagree on
+Both name **AG3** most original and find nothing fatal; their counts differ mainly in how the shared gate's values are carried. They agree on the main faults above. AG2's chosen early history is the one item that touches an operator choice; CAG1's repair would replace it with learned costs.
+
+### 5. New shared findings
+- A learned value must never make a better record cost her more (no grudge that grows with his good history).
+- Protest and other bids must be driven by her need, never by a learned payoff from his answers (Principle 6).
+- Dependence between successive signals belongs inside every null.
 
 ## Report 54: round AF done: the shared gate's reopening made valid, lines 3, 4 and 5 moved toward learning; none dropped (2026-12-02T07:14:37Z)
 

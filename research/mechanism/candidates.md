@@ -565,3 +565,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AF):** early learning delay drives the failed checks; learned nulls must model their own mismatch; closing levels from a stated false-close budget.
 
 **New operator questions (round AF):** none.
+
+## IS-v2 round AG (candidates/is-v2-round-AG/) (table written by the coordinator from the critiques, added 2026-12-02T08:44:38Z)
+
+**Round AG (fourth round under the learning rule; critiques complete, CAG1–CAG2, each reviewing all four with hand-coding counts; 0 fatal). Both critics name AG3 most original. Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained. Counts are rules / own hand-set values / failed checks.
+
+| Id | Parent / field | Core | Hand-coding (CAG1; CAG2) | Named most original by | Fatal |
+|---|---|---|---|---|---|
+| AG1 | AF1 (shared gate) | closing learns his current rate, level from a false-close budget (1 per 3,000 contact-h); reopening with 16 sham windows, mismatch and probe variance in the null; release over his warm run; steady man's first depression closed 0.07–0.12 at r 0.03–0.05 (0.53 at 0.10); reopening 4.9 / 17.7 h; honeymoon harmer 0.46 | 1/17 (+~22 owned)/7; 2/13 new + 26 carried/10–11 | — | none (one lapse → escrow until clean run is 10× his first, 8.5 years after 600 good hours → learn cyclers' warm runs from many people; serial dependence breaks the bound → into the null; close only when both channels exceed) |
+| AG2 | AF4 (line 4) | grievance = chance he stopped answering, by his own silence lengths; online seasons; temperament from an operator-chosen early history; partner quiet every other fortnight never left; refuser left in 6 d | 3/21 + 18/6; 3/24/6 | — | none (anxious history protests less than secure → temperament as learned costs; protest payoff confounded (0.65–2.0, true 0), his answers steer her bids → protest from need; learned seasons 0.79 vs 0.86 fixed) |
+| AG3 | AF2 (line 3) | night scored by surprise under her own predictions, block-count corrected; recall-gain unit; absence prior from 100 synthetic people; year-1 cores 0–1; monthly parting 8/8 | 3/22/7; 3/20/7 | CAG1, CAG2 | none (no first evening can become a core → her body as evidence, value beyond predicting him; tail misfit inflates landmarks 9–60× → empirical p-values) |
+| AG4 | AE3 (line 2) | leaving exponent and tails learned; reunion weight from his tracking drift (3–11× better than fixed); absence strain judged as harm (abandoner 0.70–0.73 fed in hour 1, trip 0.97) | 3/22/4; 4/20/5 | — | none (abandoner under-held by its inputs (0.26 vs 0.30); sudden stop → jump hazard; misspecified world loses at days 30–60) |
+
+**Shared findings (round AG):** no learned value may make a better record cost her more; bids and protest driven by need, never by a learned payoff from his answers; dependence between signals inside every null.
+
+**New operator question (round AG):** which early history, if any, sets her starting temperament (AG2).
