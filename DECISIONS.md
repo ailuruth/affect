@@ -2262,3 +2262,9 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
 **Not checked:** the scripts have not run end to end on a GPU.
 
 **The package:** not rebuilt. TextureSpace.zip is not on the Mac (D180), so the guarded pack script refuses.
+
+### Q61 item 5 done: LAM's demo repository removed after her FATE face was measured (2026-12-02T02:33:52Z)
+
+- **Removed:** ~/affect-models/runtime/face/webrender (128 MB), as Q61 answered once her FATE face was measured (D186).
+- **Kept:** the one file tools/face_check.py read from it, LAM_WebRender's asset/test_expression_1s.json (1.4 MB, 973 frames, 52 names). It is now ~/affect-models/runtime/face/lam_demo_expression_1s.json, and the tool reads it there.
+- **Q62 is open,** so the old face's last file, her_uika_lam.zip (26 MB), stays until her FATE face's route is settled.

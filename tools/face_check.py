@@ -130,9 +130,9 @@ async def main(headed: bool, seconds: float) -> int:
             print("poses:", [n for n, _, _ in POSES])
             errs = await js("JSON.stringify(window.__glerr || null)")      # ?glerr diagnosis (web/face_lam.js)
             print("glerr:", errs if errs else "null")
-            # the release's own expression data (LAM_WebRender asset/test_expression_1s.json), frames as its demo plays
-            demo = json.loads((Path.home() / "affect-models" / "runtime" / "face" / "webrender" / "asset" /
-                               "test_expression_1s.json").read_text())
+            # the release's own expression data (LAM_WebRender's asset/test_expression_1s.json), as its demo plays
+            demo = json.loads((Path.home() / "affect-models" / "runtime" / "face" /
+                               "lam_demo_expression_1s.json").read_text())       # copied out of the demo repo (Q61)
             ji = demo["names"].index("jawOpen")
             order = sorted(range(len(demo["frames"])), key=lambda k: demo["frames"][k]["weights"][ji])
             for tag, k in (("demo_jaw_median", order[len(order) // 2]), ("demo_jaw_max", order[-1])):
