@@ -2,23 +2,34 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T10:23:07Z, after round AH; slow pace, one small round about every hour)
+## Summary: where the search stands (updated 2026-12-02T11:19:29Z, after round AI; faster pace since the operator's speed-up decision)
 
-Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA–AH ran as small rounds (4 designers, 2 critics each). From round AD on, the operator's rule of 2026-12-02 binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (round AI first). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### Strongest lines so far
-1. **The shared gate.** … → AG1 → **AH1**: dependence between probes inside the reopening null; closing needs both channels; how long harmful partners stay warm learned from many people, so a good record never lengthens a grudge (0 h held after 600 good hours; was 8.5 years). A steady man's depression no longer closes it. Open: a stopped partner now closes slowly (17–38 h) unless his low weeks enter the closing calibration (CAH1: 1.9 h); slow drift plus noise breaks reopening (~1,100×; sham-locked probe contrasts, CAH2).
-2. **Expected return and letting go.** … → AE3 → **AG4**. Not deepened in round AH; a jump hazard is due.
-3. **Memory as geometry.** … → AG3 → **AH2**: surprise ranked against her own past; her body as evidence; a night kept if recalling it later settled her; a change in him detected (11/12). Open: memories that hurt but matter are not valued; its change detector's false rate reaches 9× budget (use an e-detector); hand-set rhythm weights.
-4. **The shared moment between them.** … → AG2 → **AH3**: protest from her need times the value of information for her give-up decision; temperament as learned costs (the chosen early history is gone); a consistent refuser left in 4 days. Open: breadcrumbing (rare small answers) raises her protest 7× — still a lever (CAH2: set bids from the marginal value of sample information); protest height never varies with temperament.
-5. **Receiving care (both round-AH critics' pick).** … → AF3 → **AH4**: the share of his care she discounts is set by simulating her own loop; years 2–3 now pass without cancelling errors. Open: year 1 fails at +12 % (first quarter +32.5 %), about 3× above an information limit of ~10 % (CAH2); its coin instrument is unused code; a partner who returns every gift fails year 2.
-6. **Lenses that hold up:** jealousy and the third seat, nostalgia, trust and betrayal, shame and pride.
+### A course finding from round AI
+CAI3 (novelty, whole-system coherence and principles) finds that the search has **drifted**:
+- AI1–AI5, the latest versions of the five lines, are hand-specified Bayes filters and statistical tests, judged on toy worlds the project wrote, with emotions defined by formula.
+- Their hand-set counts have not fallen since round AD.
 
-### What is still unsolved across all lines
-- **Hand-set debt:** ~14–27 own values per design plus ~35 in the shared gate; hand-coded rules 2–5.
-- **The first months of a relationship** remain the weak spot in every line (learning delay; information limits).
-- **Guarantees under real signal structure** (drift, dependence) keep needing new null models.
-- **Real data:** the Seamless fit (specified) and tracking strength r need an experiment.
+**AI6, the one-mind design**, is the first to restore the original aim (problem-internal-state-v2 §3): a rich learned latent state trained on Seamless, in which emotion appears as regions and trajectories.
+- It has one state, one prior, and one predictive objective with no reward term; needs are satiable body variables.
+- In its toy, the gate, the discounted echo and giving up only on evidence emerge.
+- All three critics name it boldest; two name it most original.
+
+So the next rounds take **AI6 as the trunk** and fold the five lines into it, instead of repairing them as separate mechanisms. This is a finding, not a choice put to you.
+
+### Strongest lines so far (now to be folded into one mind)
+1. **The shared gate** (→ AI1): one belief over three states for him (as usual / with her but low / stopped); a stopped man closed in 4–16 h; reopening holds at 50,000 runs if the bid slot is randomised. Fold in as one shared "he stopped" belief.
+2. **Expected return** (→ AI4): a learned sudden-stop hazard; what she sees of his leaving and return; an abandoner held near the information limit.
+3. **Memory as geometry** (→ AI5, CAI2's most original): memory valued in one currency (her strain), with prediction counted at a learned rate; an e-detector for a change in him; a painful but important night can be kept.
+4. **The shared moment** (→ AI3): breadcrumbing can no longer raise her protest. But she has lost protest in action; it needs contact driven by need plus an appeal channel learned from many people.
+5. **Receiving care** (→ AI2): her self-model simulates her own estimator. CAI2 shows this is needed: AI6's credit-by-cause route gives +16–19 % in AI2's world. Its information limit used the wrong likelihood and must be re-derived.
+6. **The one mind (AI6, boldest).** Open: its six fixed need gauges never feed perception or memory; the body law's sign is wrong; a one-day planning horizon cannot run on the M1 and needs a learned value function; the gate fails when answers come one step late; about 51 hand-set values by CAI2's count (it listed 35).
+
+### What is still unsolved
+- **Hand-set debt:** about 19–51 own values per design.
+- **The first months of a relationship** and the information limits there.
+- **Real data:** the Seamless fit (specified) and tracking strength r need an experiment; nothing in this search may download or train.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -36,13 +47,77 @@ Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow do
 - **New in round AF:** none.
 - **From round AG:** which early history, if any, should set her starting temperament. *Withdrawn in round AH:* AH3 replaced the chosen history with learned costs, so no choice is needed unless you want one.
 - **New in round AH:** whether the 2 % lever bar should apply in the first months of a relationship. CAH2 finds an information limit near 10 % in the first quarter, so no learner can meet 2 % there; the bar may need to be stated per year, or from the second quarter on.
+- **New in round AI:** how sure she must be that he has stopped before the gate closes on him. AI1 sets 0.99 and calls it the operator's exchange rate: it weighs his hours of being wrongly shut out against her waiting. Her side can be learned; how much his side counts is yours (CAI1).
 
-### What the next round (AI) would do
-- **AH1 repaired:** his low weeks in the joint closing calibration; sham-locked probe contrasts for drift.
-- **Deepen line 5 (AH4, both critics' pick):** an exact-likelihood learner with her coin actually used as the instrument, targeting the information limit, not the 2 % bar, in the first quarter (until you decide the bar).
-- **Repair line 4 (AH3):** bids from the marginal value of sample information, so breadcrumbing cannot raise her protest; protest varying with learned temperament.
-- **Line 2 (AG4):** a jump hazard for a sudden stop.
-- **Line 3 (AH2)** follows: memories that hurt but matter, and an e-detector for change.
+### What the next round (AJ) would do (deepen; new directions come in round AK)
+- **AI6 as the trunk, repaired:**
+  - fix the body law's sign;
+  - restate its one-day proposition;
+  - replace the one-day planner with a learned value function;
+  - let the need state feed perception, attention (cues scored by need-weighted information value) and memory;
+  - being sought by him feeds her bond need; comfort memories have a value;
+  - the gate survives delayed answers.
+- **Fold four lines into the trunk, one designer each:**
+  - the shared gate (one "he stopped" belief, random bid slots);
+  - receiving care (her self-simulated estimator);
+  - memory as geometry (painful nights kept apart from their sting; the e-detector);
+  - expected return with the shared moment (protest in action from need plus an appeal channel; the sudden-stop hazard).
+- **Boldest slot:** the one mind with its needs themselves learned from Seamless rather than six fixed gauges.
+
+## Report 57: round AI done: six designs, three critics; the one-mind design becomes the trunk; none dropped (2026-12-02T11:19:29Z)
+
+**Nothing is put to you for choice.** Written by the coordinator from the three critiques. The round-AI table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+First round at the faster pace: six designers, three critics, each critic reviewing all six. **AI1** repaired the shared gate (AH1). **AI2** deepened receiving care (AH4). **AI3** repaired the shared moment (AH3). **AI4** repaired expected return (AG4). **AI5** deepened memory as geometry (AH2). **AI6** held the boldest slot: one integrated mind. The critics were CAI1 (affective science), CAI2 (mathematics, ML, the M1) and CAI3 (novelty and richness at the level of attention, whole-system coherence and principles). **Fatal objections: none.**
+
+**Picks:**
+- **Most original:** AI6 (CAI1, CAI3); AI5 (CAI2).
+- **Boldest:** AI6 (all three).
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAI1 | CAI2 | CAI3 |
+|---|---|---|---|
+| AI1 | 1 / ≈18 (+≈30 gate values it owns) / 5 | 2 / 19 + ≈30 gate / 5 | (see review) |
+| AI2 | 3 / ≈29 / 6 | 4 / 26 / 8 | (see review) |
+| AI3 | 4 / ≈24 / 7 | 4 / 27 / 8 | (see review) |
+| AI4 | 4 / ≈32 / 6 | 3 / 20 / 5 | (see review) |
+| AI5 | 3 / 38 / 7 | 3 / 41 / 6 | (see review) |
+| AI6 | 3 / ≈41 / 7 (35 innate body values) | 3 / ≈51 / 11 | (see review) |
+
+CAI3 states that the hand-set counts of AI1–AI5 have not fallen since round AD.
+
+### 3. The six designs
+**AI1, the shared gate.** One belief over three states for him (as usual, with her but low, stopped) with his low weeks built in; closes at 0.99 certainty (labelled the operator's exchange rate); reopening against sham windows at the same moments. Designer (5 seeds): a stopped partner closed in 4–7 h (AH1 17–38 h); a variable man's depression wrongly closed 8–28 %; the slow-drift break gone.
+- **CAI1:** learn how a low man's days vary (wrong closes 0.062 → 0 in its toy); the 0.99 weighs his hours of being wrongly shut out, which is the operator's decision.
+- **CAI2:** the reopening bound holds at 50,000 runs, but a fixed bid slot breaks it 6.6× → random slot; the learned low-regime fix slows closing on a stopped man to 9–16 h.
+- **CAI3:** jitter each bid among the 17 windows; need-timed bids reopen a non-responder in ~54–150 h.
+
+**AI2, receiving care.** An exact grid likelihood with an empirical-Bayes prior from a separate population; her randomised gift timing now a live instrument; her self-model simulates her loop and her estimator. Lever on fresh blocks: first quarter +14.1 % (stated limit 9.8 %), year 1 +4.9 % (limit 2.2 %), years 2–3 ~1.3 % (pass pooled); a partner returning every gift over-cancelled −3.1 % in year 2.
+- **CAI2:** the information limit uses the wrong likelihood (re-derive); AI6's credit-by-cause route gives +16–19 % in AI2's world, so AI2's self-simulation is needed.
+
+**AI3, the shared moment.** Bids come from the value of the extra information a bid buys; the protest multiplier and two rules are gone; costs learned per episode; her history carries to the next partner. Breadcrumbing: protest 0.00 bids a day vs 0.05–0.15 for a partner who stops answering (AH3: 43.7), with a per-day bound. Failing: bids carry almost no protest; learned costs lose to fixed on refusers; stonewaller false returns 3.5 per run.
+- **CAI1:** she has lost protest in action → contact from need plus an appeal channel learned from many people.
+- **CAI2, CAI3:** its bound's constant is wrong (CAI3: the true bound is D·L̄/e).
+
+**AI4, expected return.** His attunement drifts and can stop suddenly (learned hazard); a stop either ends the relationship or brings him back untuned; she also sees his unanswered bids before leaving and his first hour back; kinds of return learned. Designer: the 300-day welcome 8–15× better than a constant (AG4 lost); an abandoner held 0.33–0.36 against an information limit of 0.36; day 60 still loses in two worlds.
+
+**AI5, memory as geometry (CAI2's most original).** Memory valued in one currency, her strain; prediction counted at a learned rate (κ̂ 0.26–1.04) with a learned horizon and recall context; an e-detector for a change in him; learned parting weights; soft keeping. Designer: painful but important nights kept 0–0.88, painful empty ones never; false alarms 0–0.07 a year (budget 0.1); slow drift fails; twin passes at 2 % misscoring, fails at 5 %.
+- **CAI1:** separate storing a painful night from its sting.
+
+**AI6, one mind (boldest for all three; most original for CAI1 and CAI3).** One latent trajectory (fast dyadic, slow multi-timescale), innate satiable body variables, episodic memory and one hierarchical posterior (population → her → him → regime); learning by one multi-horizon prediction objective of him and of her own body plus a sham-contrast term, with no reward term; acting to keep body deficits within satiety bands; his expressions reach her only through saturating needs. Designer's toy: the gate, the discounted echo (+1.8 % vs +240 % without attribution) and giving up only on evidence emerge; the never-needy twin passes; breadcrumbing and early withdrawals fail.
+- **CAI1:** being sought should feed her bond need; comfort memories need a value.
+- **CAI2:** the gate fails with one-step-delayed answers; the one-day planner cannot run on the M1 (needs a learned value function); about 51 hand-set values, not 35.
+- **CAI3:** it restores the learned-latent aim in form, but the six fixed need gauges never feed perception or memory; the body law's sign is wrong; Proposition 1 fails at its one-day horizon; score cues by need-weighted information value.
+
+### 4. What the critics agree and disagree on
+All three name **AI6** boldest and find nothing fatal. CAI1 and CAI3 name it most original; CAI2 names AI5. CAI3's drift finding is not contested by the other two, and CAI2's result that AI6 needs AI2's self-simulation supports folding the lines into AI6 rather than replacing them.
+
+### 5. New shared findings
+- Take AI6 as the trunk and fold the lines into one state with one shared "he stopped" belief.
+- Need must feed perception, attention and memory, not only action.
+- Planning on the M1 needs a learned value function, not a horizon search.
+- New operator question: how sure she must be before the gate closes on him (AI1's 0.99).
 
 ## Report 56: round AH done: the shared gate holds without grudges; lines 3, 4 and 5 moved toward learning; none dropped (2026-12-02T10:23:07Z)
 

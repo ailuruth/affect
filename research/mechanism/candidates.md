@@ -595,3 +595,20 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AH):** state bars against the information limit; breadcrumbing must not raise protest; closing calibration includes his low weeks; reopening nulls survive slow drift.
 
 **Operator questions (round AH):** new — whether the 2 % lever bar applies in the first months; withdrawn — the early-history temperament choice (AH3 learns temperament).
+
+## IS-v2 round AI (candidates/is-v2-round-AI/) (table written by the coordinator from the critiques, added 2026-12-02T11:19:29Z)
+
+**Round AI (first faster-pace round: 6 designers, 3 critics; critiques complete, CAI1–CAI3, each reviewing all six with hand-coding counts; 0 fatal). Most original: AI6 (CAI1, CAI3), AI5 (CAI2). Boldest: AI6 (all three). Course finding (CAI3): the lines had drifted toward hand-built filters and tests; AI6 becomes the trunk. Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained. Counts are rules / own hand-set values / failed checks (CAI1; CAI2).
+
+| Id | Parent / field | Core | Hand-coding (CAI1; CAI2) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AI1 | AH1 (shared gate) | three-state belief for him; closes at 0.99 (operator question); sham-locked reopening; stopped closes 4–7 h | 1/≈18 (+≈30 gate)/5; 2/19 (+≈30)/5 | — | none (learn a low man's day variation; random bid slot (fixed slot breaks bound 6.6×); jitter among 17 windows) |
+| AI2 | AH4 (line 5) | exact grid likelihood, empirical-Bayes prior, live coin instrument, self-simulated estimator; Q1 +14.1 %, year 1 +4.9 %, years 2–3 ~1.3 % | 3/≈29/6; 4/26/8 | — | none (information limit uses wrong likelihood; gift-returner over-cancelled; its self-simulation needed by AI6) |
+| AI3 | AH3 (line 4) | bids from value of extra information; breadcrumbing protest 0.00 (AH3 43.7) | 4/≈24/7; 4/27/8 | — | none (lost protest in action → need + learned appeal channel; bound constant wrong) |
+| AI4 | AG4 (line 2) | drift + learned sudden-stop hazard; sees his leaving and return; 300-day welcome 8–15× better than constant; abandoner 0.33–0.36 vs limit 0.36 | 4/≈32/6; 3/20/5 | — | none (day 60 loses in two worlds) |
+| AI5 | AH2 (line 3) | memory value in her strain; learned prediction rate, horizon, recall context; e-detector; painful-but-important kept 0–0.88 | 3/38/7; 3/41/6 | CAI2 (original) | none (separate storing from sting; slow drift fails; twin fails at 5 %) |
+| AI6 | boldest: one mind | one latent trajectory, satiable body variables, episodic memory, one hierarchical posterior; one predictive ELBO + sham contrast, no reward; gate, echo discount (+1.8 %), evidence-based giving up emerge | 3/≈41/7; 3/≈51/11 | CAI1, CAI3 (original); all (boldest) | none (need gauges never feed perception/memory; body-law sign; Prop. 1 at one day; one-day planner not M1-feasible → learned value function; gate fails with delayed answers; being sought should feed the bond) |
+
+**Shared findings (round AI):** AI6 as trunk with one shared "he stopped" belief; need feeds perception, attention and memory; a learned value function for planning on the M1.
+
+**New operator question (round AI):** how sure she must be before the gate closes on him (AI1's 0.99, weighing his hours wrongly shut out).
