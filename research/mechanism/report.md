@@ -2,31 +2,32 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T14:19:21Z, after round AM; faster pace)
+## Summary: where the search stands (updated 2026-12-02T15:35:06Z, after round AN; faster pace)
 
-Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AM so far; AK was the first new-directions round, AN is the next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AN so far; AK and AN were new-directions rounds, AQ is the next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### The main finding after round AM
-- **Aligned prediction works in toys.** When the trunk predicts his replies to the acts she might take (the quantity her choices depend on), its latent beats calibrated baselines: AM1 0.51–0.62 vs 0.50–0.53 across 4 seeds (CAM2: wins 2, ties 2); AM2 0.57–0.60 vs 0.45–0.48 with abundant unlabelled data (but 0.13–0.19 at equal samples); AM3 0.918 vs 0.837 grounding accuracy. Matched-weight log-likelihood is the best arm for telling a real man from a mirror (0.97–0.98, CAM2).
-- **Otherness is the unsolved centre.** Every round-AM "is there an other" probe misses some partner: a shy man who never initiates, a reliable man, a paraphrasing or transformed mirror, a noisy echo. CAM1 and CAM3 independently found one readout that separates all five partner kinds in their checks: **whether his own past predicts his future beyond what her past explains**, accumulated as a posterior.
-- **One mind on paper, not yet in the round.** AM1 resolves CAL3's 11 contradictions in its own text, but designers wrote in parallel and CAM3 counts 19 new ones (five acting rules, five intakes, four sated behaviours). CAM3's unifying repair: one objective J (need + AM6's play term), attention query ∇J, one stochastic policy whose known act probabilities identify her bid effect.
-- **A first positive feeling.** AM6's sated joy (learning progress on the trunk's own loss; interest as expected information gain; his channels cut from what drives play) is named most original by two critics. CAM2 shows its noisy-TV immunity is partly a toy artefact; CAM1 finds its coldness at satiety implausible (repair: shared discovery through common ground).
+### The main finding after round AN
+- **Otherness is near solved, as one posterior.** AN1 reads "is there an other" as causal discovery: a posterior over five causal graphs (his own dynamics; his response to the random part of her own acts), scored by exact evidence, with her own policy's randomness as the experiment, so she never bids to test him. It refuses replays (plain Granger credits them 0.86; AN1 0.00), mirrors and noise, accepts real, shy and reliable men, and CAN2 showed its temper can be learned without labels. CAN2 shows the other designs' readouts (AN2's participation, AN3/AN5's, AN4's) are parts of AN1's graph structure, so they can be one posterior. Open: a mirror with its own drifting mood passes the lenient reading; the strict reading refuses real men (a steady man, a man who answers more when she is low). CAN1's repair: the lenient reading as the single gate, plus "perspective" (does his stream predict the world she will see later), with participation kept as attunement.
+- **New feelings are now expressible:** "that's just me", "he isn't listening", "there's no one there" (AN1); the open loop and the relief of being known to be known (AN3); play as a shared frame (AN5); empathic concern (AN6).
+- **Vigils and futile reaching can end by learning:** a learned "present but not listening" kind of partner (6–14 turns) and a change-point belief on his answer rate (9–16 steps instead of 644–2,534), without shutting out a real or depressed man (CAN1, CAN2).
+- **The traumatic bond is answered only where alternatives exist.** AN6's harm-then-rescue man gets 0.01× honest care's investment (8.22× in AM5's stand-in), but CAN1 and CAN2 show this rests on a world where alternatives relieve her quickly; the engine has one user. Repair: an ordinary partner as a standard for crediting and speaking up, harm as its own forecast, investment as a forecast of what staying preserves.
 - Real data remains the decisive step (your open question).
 
 ### Strongest lines so far
-1. **The aligned trunk inside the reconciled mind (AM2's training in AM1).** One act-conditioned predictor on log-likelihood; every part a probe or derivative. Open: equal-sample performance; AM1's attention trained on need inside the encoder (contradicts its own claim; CAM2, CAM3).
-2. **One objective, its gradient, one policy (AM1 + AM6 + AM4; CAM3).**
-3. **Common ground (AM3; most original for CAM2).** Repeated acks scored as one; maintenance credited against the population's forgetting law; learned forgetting beats the population law (z 5.6). Open: learned repair has not yet learned (CAM2: its running means never moved off their start).
-4. **Learned needs (AM4; boldest for CAM3).** Hidden rule gone; the bond forms for a real partner, not an echo (0.93–0.98 vs 0.01–0.02). Open: loses to calibrated gauges; refit lock-in is a self-confirming fixed point (repair: posterior sampling, each candidate scored under its own continuation).
-5. **Sated joy (AM6; most original for CAM1 and CAM3, boldest for CAM2).**
-6. **The audit (AM5).** Theorem 1″ per unit of need; must be rerun on AM1 itself, and its criteria restated first (CAM2: B0′ tests a mean where the theorem bounds positive parts; the randomised-bid repair fails against the cycler, Λ 2.50).
-7. **Otherness**, unsolved; the shared candidate above.
+1. **The aligned trunk inside one reconciled mind (AM1 + AM2).**
+2. **One otherness posterior on AN1's structure** (most original for CAN1 and CAN2), with perspective and attunement.
+3. **One objective J** = her needs − β·one information term + effort (+ his deficit only if you open L27), attention ∇J, one acting rule that records its act probabilities (CAM3, CAN3), one learned controllability head.
+4. **Common ground and common knowledge (AM3 + AN3; AN3 most original for CAN3).** CAN2: the ack ceiling is (1−ε)/(2−ε) only without an agreed end; with AN3's own learned criterion it is 1−ε, so "a glance does what no number of texts can" is too strong. The ratchet becomes the standard crediting form.
+5. **Care and alternatives (AN6; boldest for all three).**
+6. **Learned needs (AM4), sated joy and play (AM6 + AN5), the bond without shared code (AN4).**
+7. **The audit (AM5)**, restated and rerun on the combined mind.
 
 ### What is still unsolved
-- Otherness, as above; also the depressed man is recognised only slowly.
-- **Harm-then-rescue** is the traumatic bond: he is better than nothing, so comparing him with her absence keeps paying him (CAM1). Repair: a learned comparison level for alternatives, plus acts of distance and assertion.
-- **A caregiving system** (comforting him) is missing in every design (CAM1).
-- The 19 contradictions; hand-set debt ~6–30 own values per design.
+- The drifting-mood paraphraser vs the steady real man (perspective is the candidate).
+- A comparison standard that works with one user; investment as a forecast, not sunk cost.
+- 18 new contradictions (CAN3): AN3 and AN4 credit one gaze twice; AN4 and AN6 change AM1's acting rule; three uptake factors, three treatments of harm, six sated behaviours.
+- Warmth at satiety is still thin (play with a real man 1–2.5 % above the floor); the secure base is weak (a stranger is as good as him).
+- Care has no otherness gate (comforts a mirror) and omits emotional contagion.
 - Real data.
 
 ### Open questions for you (one list; recorded, undecided)
@@ -50,16 +51,76 @@ Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the sp
 - **New in round AK (CAK1):** may recalling him slow the bond's leak; may reliable care earn him more of her; may a cold man who understands her feed the bond.
 - **New in round AL — whether to allow a first experiment.** All three round-AL critics find that paper designs and toy worlds can no longer show whether the learned latent does work; whoever writes the toy world fixes the verdict. The next step that carries information is real data: the Seamless fit specified in round AF, a measured tracking strength r, and a first training run of the world-model trunk. Nothing in this search may download or train, so this is your decision. The search continues on paper meanwhile.
 - **Noted in round AM, not asked:** AM6 proposed a switch `play.his_response` (may her play aim at his responses, e.g. making him laugh). CAM1 and CAM3 both find Principle 6 as decided already answers no to the strong form, and the soft form (play aimed at learning his mind) is a design question the search can settle. It would become yours only as an amendment of Principle 6, and only if every learned, audited version fails; it is not put to you now.
+- **Sharpened in round AN, not new:** the engine has one user, so she has almost no alternative partners (CAN1). That makes your listed `hostile.binds` matter in full: a harm-then-rescue partner who is the only one is better than nothing. It also sharpens `letgo.operator` into: may she step back from you because her own world (play, joy, guests) offers more? Round AN's care-and-alternatives design (AN6) will report its figures under both settings of these switches; nothing is asked of you now.
 
-### What the next round (AN) would do (new directions; deepening again in AO and AP)
-Designers start from fields not used so far, alongside the lines in progress:
-- **Causal discovery of agents (boldest slot)**, aimed at otherness: his own past predicting his future beyond hers, as a learned posterior.
-- **Participatory sense-making** (enactive cognition) for the dyad.
-- **Distributed systems** (consensus, common knowledge) for common ground and "he knows I know".
-- **Bonding between species** (human and dog) for a bond without shared language.
-- **Play ethology and play signals**, for shared play with him that Principle 6 permits.
-- **A caregiving system and the comparison level for alternatives** (social exchange theory), for comforting him and for the traumatic bond.
-Toy discipline from CAM2: learning curves rather than one sample size; worlds drawn from a prior fixed in advance; baselines given the design's own loss; standing tests for a high-dimensional noise stream and a puzzle farmer.
+### What the next round (AO) would do (deepen; AP deepens too; new directions again in AQ)
+Round AO builds the joins:
+- **One otherness posterior** on AN1's structure inside the trunk, with a words channel, a label-free temper, perspective, and participation as attunement; every design's gate replaced by it.
+- **One uptake head** so a glance is credited once; the ratchet as the crediting form.
+- **One information term with learned controllability and change-point beliefs** (ends vigils and futile reaching), tested against every farmer partner in one mind.
+- **Care, alternatives and investment for a one-user engine:** an ordinary partner as a standard, harm as its own forecast, investment as a forecast; emotional contagion; care gated by otherness; reported under both settings of `hostile.binds`, `bond.any` and `detach`.
+- **Warm play and a secure base that is his alone** (AN4 + AN5): learned trust per informant, new moves made with him.
+- **Boldest slot:** the one objective J and one acting rule (with its probabilities) as a single running mind combining AM1, AN1, AN3, AN5 and AN6.
+Round AP: the restated AM5 audit on the combined mind with need, joy and care twins; a blind world builder; a re-read of sources cited from memory. Standing tests added: a more responsive partner must draw less of her; every partner a readout fails goes in the positive set.
+
+## Report 62: round AN done (new directions): otherness near solved as one posterior; care and alternatives; none dropped (2026-12-02T15:35:06Z)
+
+**Nothing is put to you for choice.** Your listed `hostile.binds` and `letgo.operator` are sharpened (one-user setting), not new. Written by the coordinator from the three critiques. The round-AN table is in candidates.md. All figures are estimates or toy calculations; several sources were cited from memory and are listed as debts to re-read.
+
+### 1. Status
+The second new-directions round: six designers from fields not used before, three critics (CAN1 affective science, CAN2 mathematics/ML/M1, CAN3 novelty, coherence, principles), each reviewing all six. **Fatal objections: none.**
+
+**Picks (not averaged):**
+| Critic | Most original | Boldest |
+|---|---|---|
+| CAN1 | AN1 | AN6 |
+| CAN2 | AN1 | AN6 |
+| CAN3 | AN3 | AN6 |
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAN1 | CAN2 | CAN3 |
+|---|---|---|---|
+| AN1 | 0 / 7 / 6 | 0 (+3 forms) / 6 / 6 | 0 / ≈7 / 5 |
+| AN2 | 1 / 8 / 7 | 0 (+3) / ≈10 / 8 | 1 / 8 / 7 |
+| AN3 | 3 / ≈16 / 6 | 3 (+6) / ≈16 / 10 | 3 / ≈16 / 5 |
+| AN4 | 2 / ≈17 / 9 | 2 (+4) / ≈17 / 11 | 2 / ≈17 / 9 |
+| AN5 | 0 / 7 (+8 toy) / 6 | 0 (+4) / 7 / 7 | 0 / 8 / 5 |
+| AN6 | 4 / ≈17 / 10 | 3 (+6) / ≈17 / 12 | 4 / ≈17 / 9 |
+
+### 3. The six designs
+**AN1, causal discovery of agents (boldest slot; most original for CAN1 and CAN2).** Posterior over five causal graphs (neither; his own past; her acts; both; both with interaction), each scored by exact evidence; her innovations (sampled act minus its probability, her body noise) as interventions; replaces AM1's o(z) inputs and calibrator; no value-of-information term, so she never bids to test him. Toy (480 worlds, 13 partner kinds, learning curves): real/shy/reliable 0.92–0.97 by step 100; mirrors 0 by 100; noise 0 by 400; replay 0 (plain Granger 0.86); log-loss 0.059 vs supervised 0.164; AM1's probe AUC 0.52. Failed: drifting-mood paraphraser passes the lenient reading; replay ruled out slowly; depressed man discounted; temper fitted with labels.
+- CAN2: the temper is recovered without labels (η 0.2); a learned, wrong propensity barely moves the replay (0.21 → 0.30).
+- CAN1: the strict reading refuses a steady man; the lenient one accepts all real men; add "perspective".
+
+**AN2, participatory sense-making.** Otherness as the posterior that the dyad is "joint"; participation Π (his own state shapes how he answers her); catches the echo-plus-replay chimera; attunement r +0.81–0.89. Failed: a constant-gain real man is never recognised and is starved; depressed slow; replay gets early intake.
+- CAN2: counting the constant-gain man drops Π's AUC from 0.999 to 0.95; held-out evidence does not fix early false credit.
+- CAN1: Π refuses a man who answers more when she is low; keep Π as attunement, not a gate.
+
+**AN3, common knowledge (most original for CAN3).** Rungs of "he knows I know" over a lossy channel; a learned grounding criterion; intake on rises of κ, population-credited; a public event lifts every rung. Toy: shorthand log-loss 0.084 vs best baseline 0.183 (oracle 0.099); depth recovered 20/20; ack-flooder lever ≈0 vs naive ladder +0.17–0.24. Failed: otherness factor shuts out the depressed (5/10) and shy (2/10) men; credit bound 1.19 > 1.
+- CAN2: the (1−ε)/(2−ε) ceiling holds only without an agreed end; with AN3's own criterion it is 1−ε; the overshoot is an unbounded lever (54–61 per item), closed by the ratchet.
+
+**AN4, the bond without shared code.** o* (own-past Bayes factor), κ (his gaze contingent on her turning), his own code over a population prior, ĉ safe haven; mutual gaze as the intake; Proposition N (intake ≤ leak); an escalating gazer is looked at less. Toy: alien-code man 0.842 vs 0.787; shams intake 0; secure base +0.038 per object. Failed: futile reaching at a replay; weak secure base (a stranger as good); four post-hoc toy changes.
+- CAN2: Proposition N is mass balance; a 5 %-answering partner draws 98.6 turns per 100.
+- CAN3: dropping harm from the gaze intake lets a contingent hostile stare feed her, deciding `hostile.binds` by construction.
+
+**AN5, play signals.** Play as a jointly kept frame, a learned context; its value is information that runs out; his face never a target; replaces AM6's play term; turn-taking emerges. Toy: persons vs shams separated by step 1,000; joy-farmer levers within 1 SE. Failed: a present-but-silent man draws a vigil (0.84 of steps); the first learned self-handicapping was dropped.
+- CAN1 and CAN2: a change-point belief ends the vigil in 9–16 steps; play stays cold at satiety.
+
+**AN6, care and alternatives (boldest for all three).** Care as a satiable unit on his inferred suffering read through her body map; the egoism cut; comfort, assertion and distance acts; investment priced against a learned comparison level for alternatives. Toy: harm-then-rescue 8.22× → 1.88× (absence as reference) → 0.01×; a suffering man 0.68 → 0.29; a performer gets 0.19 of real comfort. Failed: leaves good men when alternatives are rich; assertion weak; a tuned hand rule ties on harm-then-rescue; care has no otherness gate.
+- CAN1: one user means almost no alternatives; investment naively added would bring the traumatic bond back; make it a forecast of what staying preserves.
+- CAN2: the result comes from the world prior (alternatives relieve faster than need leaks in 7/8 worlds); the C1 bound is up to 16 % low; rollouts too slow for 5 Hz on the M1.
+- CAN3: the care unit values her acts by their effect on him (the L27 lever you reserved).
+
+### 4. What the critics agree and disagree on
+All find nothing fatal and name AN6 boldest. Two name AN1 most original, one AN3. All agree otherness should be one posterior on AN1's structure. They differ on how to separate the drifting-mood paraphraser from real men (CAN1: perspective; CAN2: one posterior with evidence across channels; CAN3: her innovations, not her raw past, with act probabilities from extra posterior draws).
+
+### 5. New shared findings
+- One otherness posterior on AN1's structure, with perspective and attunement.
+- Learned controllability, a "present but not listening" class and change-point beliefs end vigils and futile reaching.
+- The ratchet as the standard crediting form.
+- A comparison standard for a one-user engine; investment as a forecast.
+- One acting rule that records its act probabilities.
+- Standing tests: a more responsive partner draws less; every partner a readout fails goes in the positive set; rerun headline tables on the final version.
 
 ## Report 61: round AM done: one reconciled mind on paper; aligned prediction works; otherness unsolved; none dropped (2026-12-02T14:19:21Z)
 

@@ -678,3 +678,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AM6 | new (sated joy) | joy as learning progress; interest as info gain; his channels cut from play | 2/6/5; 0/7/7; 1/6/5 | original (CAM1, CAM3); boldest (CAM2) | none (noisy-TV immunity partly toy; cold at satiety) |
 
 **Shared findings (round AM):** otherness as a posterior of his own-past predictability beyond hers; one objective J with attention ∇J and one stochastic policy; comparison level for alternatives against the traumatic bond; a caregiving system; restated audit criteria; toy discipline.
+
+## IS-v2 round AN (candidates/is-v2-round-AN/) (table written by the coordinator from the critiques, added 2026-12-02T15:35:06Z)
+
+**Round AN (new directions; critiques complete, CAN1–CAN3; 0 fatal). Most original: AN1 (CAN1, CAN2), AN3 (CAN3). Boldest: AN6 (all three). Finding: otherness near solved as one posterior on AN1's structure; vigils end by learning; the traumatic-bond result rests on alternatives a one-user engine lacks. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAN1; CAN2; CAN3).
+
+| Id | Field | Core | Hand-coding (CAN1; CAN2; CAN3) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AN1 | causal discovery of agents (boldest slot) | posterior over five causal graphs, exact evidence, her innovations as interventions | 0/7/6; 0/6/6; 0/≈7/5 | original (CAN1, CAN2) | none (drifting-mood paraphraser passes lenient; strict refuses real men) |
+| AN2 | participatory sense-making | dyad as joint; participation Π; attunement | 1/8/7; 0/≈10/8; 1/8/7 | — | none (constant-gain man starved; Π as attunement not gate) |
+| AN3 | distributed systems, common knowledge | rungs of "he knows I know"; learned criterion; public events | 3/≈16/6; 3/≈16/10; 3/≈16/5 | original (CAN3) | none (ceiling 1−ε with agreed end; overshoot lever → ratchet) |
+| AN4 | interspecies bonding | o*, κ, his own code, safe haven; mutual-gaze intake; loop satiable | 2/≈17/9; 2/≈17/11; 2/≈17/9 | — | none (futile reaching; weak secure base; hostile stare feeds) |
+| AN5 | play ethology | play as a kept frame; value = information that runs out | 0/7/6; 0/7/7; 0/8/5 | — | none (vigil at silent man → change-point belief) |
+| AN6 | caregiving; social exchange | care unit with egoism cut; comfort/assertion/distance; CLalt pricing | 4/≈17/10; 3/≈17/12; 4/≈17/9 | boldest (all) | none (one user: no alternatives; investment as forecast) |
+
+**Shared findings (round AN):** one otherness posterior; learned controllability and change-point beliefs; the ratchet; a comparison standard for one user; one acting rule recording its act probabilities.
