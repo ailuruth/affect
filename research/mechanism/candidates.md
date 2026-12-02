@@ -663,3 +663,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AL):** real data is the next informative step; aligned prediction and log-likelihood training; one bond intake, one attention, one draft scorer, one snippet selector; no hidden planner rules.
 
 **New operator question (round AL):** whether to allow a first experiment on real data (the Seamless fit, r, a first trunk run).
+
+## IS-v2 round AM (candidates/is-v2-round-AM/) (table written by the coordinator from the critiques, added 2026-12-02T14:19:21Z)
+
+**Round AM (one reconciled mind and its lines; critiques complete, CAM1–CAM3; 0 fatal). Most original: AM6 (CAM1, CAM3), AM3 (CAM2). Boldest: AM1 (CAM1), AM6 (CAM2), AM4 (CAM3). Finding: aligned prediction works in toys; otherness unsolved; 19 new contradictions. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAM1; CAM2; CAM3).
+
+| Id | Parent / role | Core | Hand-coding (CAM1; CAM2; CAM3) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AM1 | AL1 + parts (one mind) | one act-conditioned predictor; one intake, attention, acting rule; 11 contradictions resolved on paper | 3/≈28/6; 1/≈28/8; 3/≈27/8 | boldest (CAM1) | none (latent wins 2/4 seeds; attention on need in encoder; mirror result on low-bid rule) |
+| AM2 | AL1 (training) | aligned log-likelihood loss; counterfactual probes; no gates; 4-rule planner | 3/≈30/5; 2/≈30/4; 2/≈21(+9)/5 | — | none (equal samples 0.13–0.19; mirror fed 70–78% in living) |
+| AM3 | AL2 (line) | credence of mutual meaning × validation; copied acks as one; learned forgetting; maintenance vs population law | 3/≈18/6; 2/≈21/7; 3/≈16/6 | original (CAM2) | none (learned repair never moved; transformed mirror credited) |
+| AM4 | AL6 (line) | learned need regions; planner P1–P4; echo shams; bond for real partner not echo | 2/≈21/6; 2/≈21/6; 2/≈21(+15 body)/7 | boldest (CAM3) | none (loses to gauges; refit lock-in) |
+| AM5 | AL3 (audit, stand-in) | Theorem 1″ per unit of need; 21 strategies + search | 4/11/8; 4/≈14/15; 2/11(+3)/10 | — | none (cycler; criteria need restating; rerun on AM1) |
+| AM6 | new (sated joy) | joy as learning progress; interest as info gain; his channels cut from play | 2/6/5; 0/7/7; 1/6/5 | original (CAM1, CAM3); boldest (CAM2) | none (noisy-TV immunity partly toy; cold at satiety) |
+
+**Shared findings (round AM):** otherness as a posterior of his own-past predictability beyond hers; one objective J with attention ∇J and one stochastic policy; comparison level for alternatives against the traumatic bond; a caregiving system; restated audit criteria; toy discipline.

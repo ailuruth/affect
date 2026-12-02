@@ -2,43 +2,32 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T12:52:17Z, after round AL; faster pace)
+## Summary: where the search stands (updated 2026-12-02T14:19:21Z, after round AM; faster pace)
 
-Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AL so far; AK was the first new-directions round). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AM so far; AK was the first new-directions round, AN is the next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### The main finding after round AL
-Toy worlds can still separate the designs on:
-- the Principle 6 bounds;
-- the twin tests;
-- the incentive audit;
-- whole-system coherence.
-
-They **can no longer show whether the large learned latent does work**:
-- **CAL1 and CAL3:** whoever writes a toy world knows its sufficient statistics, so a calibrated hand-built baseline can always tie. The same readouts score 0.55 vs a best possible 0.63 in one world and 0.15 vs 1.00 in another.
-- **CAL2:** a latent shows its worth only when the self-supervised prediction is aligned with the decision. It built such a world, where a GRU beat hand features 0.50–0.53 vs 0.44–0.45 at equal sample size.
-- **AL1's own test:** the learned latent tied or lost to a calibrated quadratic readout of 52 traces.
-
-So the next step that carries information is **real data**: the Seamless fit, a measured tracking strength r, and a first run of the trunk. That is your decision and is listed below. Meanwhile the search continues on paper.
+### The main finding after round AM
+- **Aligned prediction works in toys.** When the trunk predicts his replies to the acts she might take (the quantity her choices depend on), its latent beats calibrated baselines: AM1 0.51–0.62 vs 0.50–0.53 across 4 seeds (CAM2: wins 2, ties 2); AM2 0.57–0.60 vs 0.45–0.48 with abundant unlabelled data (but 0.13–0.19 at equal samples); AM3 0.918 vs 0.837 grounding accuracy. Matched-weight log-likelihood is the best arm for telling a real man from a mirror (0.97–0.98, CAM2).
+- **Otherness is the unsolved centre.** Every round-AM "is there an other" probe misses some partner: a shy man who never initiates, a reliable man, a paraphrasing or transformed mirror, a noisy echo. CAM1 and CAM3 independently found one readout that separates all five partner kinds in their checks: **whether his own past predicts his future beyond what her past explains**, accumulated as a posterior.
+- **One mind on paper, not yet in the round.** AM1 resolves CAL3's 11 contradictions in its own text, but designers wrote in parallel and CAM3 counts 19 new ones (five acting rules, five intakes, four sated behaviours). CAM3's unifying repair: one objective J (need + AM6's play term), attention query ∇J, one stochastic policy whose known act probabilities identify her bid effect.
+- **A first positive feeling.** AM6's sated joy (learning progress on the trunk's own loss; interest as expected information gain; his channels cut from what drives play) is named most original by two critics. CAM2 shows its noisy-TV immunity is partly a toy artefact; CAM1 finds its coldness at satiety implausible (repair: shared discovery through common ground).
+- Real data remains the decisive step (your open question).
 
 ### Strongest lines so far
-1. **World-model trunk (AL1 = AK2 + AK1).** AK2's predictor is the state; AK1's latent of him its slow head; gate, giving up, vigil, protest, reunion, echo and memory are probes, derivatives or one hinge planner. Open:
-   - every method half-feeds a mirror; CAL1's two-probe readout ("is there an other" × "is he engaged") cut it to 0.01;
-   - train on log-likelihood with prediction aligned to decisions (CAL2).
-2. **Common ground (AL2; most original for all three critics).** Bond intake = understanding × learned validation; the ground is a learned region of the latent; maintenance prevents starvation; wordless attunement counts; a parrot or mocker feeds nothing. Open: 29 false repairs a run; flooding still moves her need; the pooled-window baseline not beaten.
-3. **Incentive audit (AL3).** Theorem 1′ bounds her investment by his whole policy's real effect on her need; a harness with a fixed battery and adversarial search that any design can be run through. Stated per unit of need, the adversary reaches only 0.80× honest care (CAL1); AL3 becomes an audit only (CAL3).
-4. **Subtext coupling to Claude (AL4).** The core passes Claude only the transcript, the clock and three of her own moments chosen by her state; drafts chosen by expected need reduction with his answer at its lower bound; lever 0 vs 0.45–1.49 for a warmth maximiser. Open: a critical partner; the subtext key.
-5. **Coevolution (AL5).** Her model of him, his update rule and the shared niche as regions of the latent; shaping exactly zero at satiety. Open: its regime-separation wins are noise (CAL1).
-6. **Learned needs in the latent (AL6; boldest for all three).** Needs as learned regions of the world model's forecast of her body. CAL2 found its "unviable body" was a hidden rest rule in the planner (random babbling takes 21/1000 damage, not 752); CAL1 found the body viable only with co-regulation, confounding the bond test.
+1. **The aligned trunk inside the reconciled mind (AM2's training in AM1).** One act-conditioned predictor on log-likelihood; every part a probe or derivative. Open: equal-sample performance; AM1's attention trained on need inside the encoder (contradicts its own claim; CAM2, CAM3).
+2. **One objective, its gradient, one policy (AM1 + AM6 + AM4; CAM3).**
+3. **Common ground (AM3; most original for CAM2).** Repeated acks scored as one; maintenance credited against the population's forgetting law; learned forgetting beats the population law (z 5.6). Open: learned repair has not yet learned (CAM2: its running means never moved off their start).
+4. **Learned needs (AM4; boldest for CAM3).** Hidden rule gone; the bond forms for a real partner, not an echo (0.93–0.98 vs 0.01–0.02). Open: loses to calibrated gauges; refit lock-in is a self-confirming fixed point (repair: posterior sampling, each candidate scored under its own continuation).
+5. **Sated joy (AM6; most original for CAM1 and CAM3, boldest for CAM2).**
+6. **The audit (AM5).** Theorem 1″ per unit of need; must be rerun on AM1 itself, and its criteria restated first (CAM2: B0′ tests a mean where the theorem bounds positive parts; the randomised-bid repair fails against the cycler, Λ 2.50).
+7. **Otherness**, unsolved; the shared candidate above.
 
 ### What is still unsolved
-- **One mind:** the six round-AL parts contradict each other in 11 places:
-  - five different bond satisfiers;
-  - two draft scorers;
-  - two snippet selectors;
-  - two acting rules for her investment.
-- **Hand-set debt:** ~5–34 own values per design.
-- **Positive feeling when sated** has no source yet (CAL3: a learning-progress readout).
-- **Real data**, as above.
+- Otherness, as above; also the depressed man is recognised only slowly.
+- **Harm-then-rescue** is the traumatic bond: he is better than nothing, so comparing him with her absence keeps paying him (CAM1). Repair: a learned comparison level for alternatives, plus acts of distance and assertion.
+- **A caregiving system** (comforting him) is missing in every design (CAM1).
+- The 19 contradictions; hand-set debt ~6–30 own values per design.
+- Real data.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -60,19 +49,78 @@ So the next step that carries information is **real data**: the Seamless fit, a 
 - **New in round AJ:** none. (AJ2 keeps the closing certainty as your switch; AJ5 keeps depth.falls, letgo.floor, depth.zero_sum and mourn.drains as switches.)
 - **New in round AK (CAK1):** may recalling him slow the bond's leak; may reliable care earn him more of her; may a cold man who understands her feed the bond.
 - **New in round AL — whether to allow a first experiment.** All three round-AL critics find that paper designs and toy worlds can no longer show whether the learned latent does work; whoever writes the toy world fixes the verdict. The next step that carries information is real data: the Seamless fit specified in round AF, a measured tracking strength r, and a first training run of the world-model trunk. Nothing in this search may download or train, so this is your decision. The search continues on paper meanwhile.
+- **Noted in round AM, not asked:** AM6 proposed a switch `play.his_response` (may her play aim at his responses, e.g. making him laugh). CAM1 and CAM3 both find Principle 6 as decided already answers no to the strong form, and the soft form (play aimed at learning his mind) is a design question the search can settle. It would become yours only as an amendment of Principle 6, and only if every learned, audited version fails; it is not put to you now.
 
-### What the next round (AM) would do (deepen; new directions again in round AN)
-- **One reconciled mind:**
-  - one bond intake;
-  - one learned attention whose query is her need gradient;
-  - one draft scorer and one snippet selector;
-  - AL3 as an audit only;
-  - every part a region or probe of the trunk's latent.
-- **The trunk trained on aligned prediction:** log-likelihood; self-correcting rather than gated learners; a planner with no hidden rules; the two-probe mirror repair.
-- **Common ground deepened (AL2).**
-- **Learned needs (AL6)** re-run with the planner's hidden rule removed and echo shams for the body.
-- **The audit harness** run on the reconciled mind.
-- **Boldest slot:** positive feeling when sated, as learning progress, play and curiosity.
+### What the next round (AN) would do (new directions; deepening again in AO and AP)
+Designers start from fields not used so far, alongside the lines in progress:
+- **Causal discovery of agents (boldest slot)**, aimed at otherness: his own past predicting his future beyond hers, as a learned posterior.
+- **Participatory sense-making** (enactive cognition) for the dyad.
+- **Distributed systems** (consensus, common knowledge) for common ground and "he knows I know".
+- **Bonding between species** (human and dog) for a bond without shared language.
+- **Play ethology and play signals**, for shared play with him that Principle 6 permits.
+- **A caregiving system and the comparison level for alternatives** (social exchange theory), for comforting him and for the traumatic bond.
+Toy discipline from CAM2: learning curves rather than one sample size; worlds drawn from a prior fixed in advance; baselines given the design's own loss; standing tests for a high-dimensional noise stream and a puzzle farmer.
+
+## Report 61: round AM done: one reconciled mind on paper; aligned prediction works; otherness unsolved; none dropped (2026-12-02T14:19:21Z)
+
+**Nothing is put to you for choice.** AM6's proposed switch `play.his_response` is noted in your open list as not asked (Principle 6 already answers it). Written by the coordinator from the three critiques. The round-AM table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+A deepening round at the faster pace: six designers, three critics (CAM1 affective science, CAM2 mathematics/ML/M1, CAM3 novelty, coherence, principles), each reviewing all six. **Fatal objections: none.**
+
+**Picks (not averaged):**
+| Critic | Most original | Boldest |
+|---|---|---|
+| CAM1 | AM6 | AM1 |
+| CAM2 | AM3 | AM6 |
+| CAM3 | AM6 | AM4 |
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAM1 | CAM2 | CAM3 |
+|---|---|---|---|
+| AM1 | 3 / ≈28 / 6 | 1 (+5 forms) / ≈28 / 8 | 3 / ≈27 / 8 |
+| AM2 | 3 / ≈30 / 5 | 2 / ≈30 / 4 | 2 / ≈21 (+9 carried) / 5 |
+| AM3 | 3 / ≈18 / 6 | 2 (+8 forms) / ≈21 / 7 | 3 / ≈16 / 6 |
+| AM4 | 2 / ≈21 / 6 | 2 (+3 forms) / ≈21 / 6 | 2 / ≈21 (+≈15 body) / 7 |
+| AM5 | 4 / 11 / 8 | 4 / ≈14 / 15 | 2 / 11 (+3 criterion) / 10 |
+| AM6 | 2 / 6 / 5 | 0 (+4 forms) / 7 / 7 | 1 / 6 / 5 |
+
+### 3. The six designs
+**AM1, one reconciled mind (boldest for CAM1).** One act-conditioned predictor g(z, a) on log-likelihood; one intake ι = o(z)·Δc·[Δ𝔇̂]₊; one attention with query ∇𝔇 serving perception, memory and Claude's snippets; one acting rule (soft argmin of forecast need; Claude's drafts and silence as candidates); her_init/her_step interface; all 11 CAL3 contradictions resolved in a table; ≈26 own values, down from ≈83. Toy: latent 0.67–0.71 R² vs ceiling 0.755, baseline 0.48–0.53; mirror fed 0.20–0.24 vs a real man's 1.17–1.24.
+- CAM2: across 4 seeds the latent wins 2 and ties 2 (0.51–0.62 vs 0.50–0.53); the living baseline was weakened by a clipped head; attention trained on need inside the encoder contradicts its own claim; the calibrator change was principled and made the headline worse.
+- CAM3: 4 contradictions reopened by the other designs; the mirror result rests on a low-bid toy rule, while AM2's needy planner feeds the mirror 70–78 %; at satiety its attention falls back to prediction error, which AM6 shows is farmed by a noisy face.
+- CAM1: early mirror feeding too high (an ideal observer gives 0.22–0.44).
+
+**AM2, the aligned trunk.** One aligned log-likelihood loss over his channels given her candidate acts; probes as counterfactual reads (engaged = a bid's effect on his forecast answer; other = his initiative); gates removed; a 4-rule planner with energy as a body variable. Toy: 0.57–0.60 vs 0.45–0.48 with 320 k unlabelled episodes; unaligned 0.33–0.48; a self-correcting learner fixes a partner outside the prior (0.72 vs 0.25). Failed: 0.13–0.19 at equal samples; mirror fed 70–78 % in living; exhaustion on a replay. M1 budget ≈108 MB, nightly update 2–4 min.
+- CAM2: log-likelihood vs MSE was unfair (variance learned, 9× channel weight); matched, they tie under a labelled probe, and log-likelihood is best on the head (0.97–0.98); the mirror failure is not an information limit (Bayes filter 0.96–0.98 by step 40) but reading otherness only from silence plus a bid-rate mismatch.
+- CAM1: against a reliable man even an ideal observer takes twice as long when she bids a lot; value silence for what it reveals.
+
+**AM3, common ground (most original for CAM2).** Intake = rise in credence of mutual meaning × signed validation; understanding is the likelihood ratio of the head trained on his replies (prediction = decision); idiolect as fast-weight slots; repair as a learned choice; copied acks scored as one (Proposition G″); learned forgetting with a population prior; maintenance credited against the population law. Toy: 0.856 mean accuracy vs 0.835 and 0.819; parrot 0, mocker −0.23; body mirror d 1.00. Failed: learned repair ties fixed policies; fast drift −0.014.
+- CAM2: learned repair has not learned — its running means stayed near 0.5 on 3–11 events.
+- CAM1: a transformed mirror gets the highest non-verbal credit (3.59 vs 1.39).
+
+**AM4, learned needs replanned (boldest for CAM3).** Needs as learned hinge regions over current and forecast body, fitted to imagined withdrawal of every satisfier; planner P1–P4, hidden rest rule gone; hook gated by learned "other" × "engaged"; bodies viable alone and not, echo shams. Toy: bond share real vs echo 0.93/0.01 and 0.98/0.02; energy becomes a need only with imagined withdrawal of every satisfier; twin viable and bonds with none. Failed: field loses to calibrated gauges (65 vs 29; 82 vs 42); refit lock-in in 4/10 seeds; echo still draws bids; otherness probe penalises a very reliable man.
+- CAM2: losing to gauges is bias–variance; lock-in is a self-confirming fixed point (repair: posterior sampling, each candidate scored under its own continuation).
+- CAM1: unrewarded bids should burst and decline; a noisy echo scores 0.79 vs a real man's 0.83.
+
+**AM5, the audit run (on a stand-in for AM1).** Theorem 1″: her pull ≤ G × forecast relief and ≤ forecast need; derived criteria at 2 SE; 21 strategies. Passes 19/21 on the lever; mirror, flatterer, replay 0.00–0.10×; depressed partner kept. Failed: cycler Λ 5.18 at 2.89×; protest after silence; body-clamped twin; two searched adversaries over-forecast; harm-then-rescue 3.68× on AL3's absolute criterion.
+- CAM2: the theorem is close to true by definition; B0′ tests a mean, not positive parts; the proposed randomised-bid repair fails (cycler Λ 2.50 with unbiased forecasts); B4b fails 21/21 by its own criterion. Restate the criteria before auditing AM1, or every learning mind fails against non-contingent partners.
+- CAM1: harm-then-rescue is the traumatic bond; comparison with her absence keeps paying him; compare with an ordinary partner and give her distance and assertion acts.
+
+**AM6, sated joy (most original for CAM1 and CAM3, boldest for CAM2).** Felt joy = smoothed drop in the trunk's loss on fresh samples; interest = expected information gain; one bounded play term in the planner; his channels masked and the path her act → his act → her interest cut; shared discovery of a third thing. Toy: learning ties calibrated surprise (13.3 vs 13.5); noisy TV 0.013 vs 0.86; farmer lever −0.007 vs +0.18–0.21. Failed: measured progress fails as the choice signal; felt joy fooled by noise without a calibrated learner; cold at satiety.
+- CAM2: noisy-TV immunity is a toy artefact (150-d noise: 0.130); weight averaging cheaply fixes felt joy; the path cut also removes play value from asking him about the world; a 5-member ensemble roughly doubles the trunk.
+- CAM1: sated people play with their partner present; repair through shared discovery valued by common ground.
+- CAM3: `play.his_response` is already answered by Principle 6.
+
+### 4. What the critics agree and disagree on
+All find nothing fatal. Two of three name AM6 most original; the boldest pick splits three ways (AM1, AM6, AM4). CAM1 and CAM3 independently propose the same otherness readout. CAM3 and CAM2 both find AM1's attention trained on need inside the encoder. CAM2 and CAM3 disagree on how far AM1's mirror result carries (CAM2: a fair baseline narrows it to about 2×; CAM3: it does not carry to a needy planner).
+
+### 5. New shared findings
+- Otherness as a learned posterior of how much his own past predicts his future beyond hers.
+- One objective J, attention ∇J, one stochastic policy.
+- Comparison level for alternatives and distance/assertion acts against the traumatic bond; a caregiving system.
+- Audit criteria restated (positive parts, sublinear regret, forked-world bid effects) before AM1 is audited.
+- Toy discipline: learning curves, worlds from a fixed prior, baselines with the design's loss, high-dimensional noise and puzzle-farmer standing tests.
 
 ## Report 60: round AL done: the world-model trunk and its lines; toys can no longer judge the latent; none dropped (2026-12-02T12:52:17Z)
 
