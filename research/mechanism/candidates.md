@@ -693,3 +693,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AN6 | caregiving; social exchange | care unit with egoism cut; comfort/assertion/distance; CLalt pricing | 4/≈17/10; 3/≈17/12; 4/≈17/9 | boldest (all) | none (one user: no alternatives; investment as forecast) |
 
 **Shared findings (round AN):** one otherness posterior; learned controllability and change-point beliefs; the ratchet; a comparison standard for one user; one acting rule recording its act probabilities.
+
+## IS-v2 round AO (candidates/is-v2-round-AO/) (table written by the coordinator from the critiques, added 2026-12-02T17:50:01Z)
+
+**Round AO (the joins; critiques complete, CAO1–CAO3; 0 fatal). Most original: AO5 (all three). Boldest: AO6 (all three). Finding: the first combined mind runs; the depressed man becomes a learning repair; poor worlds keep the traumatic bond. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAO1; CAO2; CAO3).
+
+| Id | Parents | Core | Hand-coding (CAO1; CAO2; CAO3) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AO1 | AN1 + readouts | 10-cell otherness posterior with perspective W | 0/8/9; 0/8/9; 0/8/9 | — | none (depressed shut out → factorised prior, refitted tempers) |
+| AO2 | AN3 + AN4 + AM3 | one uptake head; ratchet; harm once | 2/11/10; 2+2/11/9; 2+2/11/8 | — | none (relief-seeking pull; unbiased forecast) |
+| AO3 | AN5 + AN4 + AM6 | one information term; controllability; change-point beliefs | 0/9/5; 0/9/8; 0/9/5 | — | none (rare answerer; hazard floor) |
+| AO4 | AN6 | ordinary partner as standard; harm forecast; one user | 5/≈22/13; 4/≈22/13; 4/≈22/13 | — | none (tuned guard rule wins; phase head) |
+| AO5 | AN4 + AN5 | his own base; trust per informant; warm play | 1/≈20/7; 1/≈20/10; 0+1/≈20/8 | original (all) | none (faster learner draws more; L27 by construction) |
+| AO6 | all (boldest) | one running mind under J | 3/≈34/13; 3/≈34/16; 3/≈34/14 | boldest (all) | none (poor worlds 3.3–7.1×; contaminated seeds; 1 Hz) |
+
+**Shared findings (round AO):** one combined mind with each job once; gates before the audit; switches from a neutral row; continuous hazard prior; harm-debt ledger and forgiveness; 1 Hz on the M1.

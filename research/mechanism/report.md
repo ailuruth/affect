@@ -2,32 +2,34 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T15:35:06Z, after round AN; faster pace)
+## Summary: where the search stands (updated 2026-12-02T17:50:01Z, after round AO; faster pace)
 
-Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AN so far; AK and AN were new-directions rounds, AQ is the next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AO so far; AK and AN were new-directions rounds, AQ is the next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### The main finding after round AN
-- **Otherness is near solved, as one posterior.** AN1 reads "is there an other" as causal discovery: a posterior over five causal graphs (his own dynamics; his response to the random part of her own acts), scored by exact evidence, with her own policy's randomness as the experiment, so she never bids to test him. It refuses replays (plain Granger credits them 0.86; AN1 0.00), mirrors and noise, accepts real, shy and reliable men, and CAN2 showed its temper can be learned without labels. CAN2 shows the other designs' readouts (AN2's participation, AN3/AN5's, AN4's) are parts of AN1's graph structure, so they can be one posterior. Open: a mirror with its own drifting mood passes the lenient reading; the strict reading refuses real men (a steady man, a man who answers more when she is low). CAN1's repair: the lenient reading as the single gate, plus "perspective" (does his stream predict the world she will see later), with participation kept as attunement.
-- **New feelings are now expressible:** "that's just me", "he isn't listening", "there's no one there" (AN1); the open loop and the relief of being known to be known (AN3); play as a shared frame (AN5); empathic concern (AN6).
-- **Vigils and futile reaching can end by learning:** a learned "present but not listening" kind of partner (6–14 turns) and a change-point belief on his answer rate (9–16 steps instead of 644–2,534), without shutting out a real or depressed man (CAN1, CAN2).
-- **The traumatic bond is answered only where alternatives exist.** AN6's harm-then-rescue man gets 0.01× honest care's investment (8.22× in AM5's stand-in), but CAN1 and CAN2 show this rests on a world where alternatives relieve her quickly; the engine has one user. Repair: an ordinary partner as a standard for crediting and speaking up, harm as its own forecast, investment as a forecast of what staying preserves.
+### The main finding after round AO
+- **The first combined mind runs (AO6), and joining has costs and gains.** All parts in one loop under one objective: the traumatic bond disappears in rich worlds, the vigil at a silent man ends by learning, a more responsive man draws less, and joy-farmers get no lever. But CAO2 shows the harm-then-rescue headline averages rich and poor worlds: in every poor (one-user-like) world she still invests 3.3–7.1× a real man's amount. The joins were built in parallel, so CAO3 counts only about 10 of each earlier contradiction set resolved inside AO6 and 12 new ones.
+- **The red line sits between two designs.** AO1's otherness posterior (the best) shuts out the depressed man (o 0.05); AO6 keeps him only with a lenient readout that lets two shams through. CAO1 and CAO2 both find the cause repairable by learning: tempers that slow the posterior 20–100×, faint channels paying the complexity cost, and a learned prior that turns "X or W" into "X and W". A factorised prior lifts him to 0.47 and beats the supervised baseline (CAO2), at the cost of the chimera rising to 0.38.
+- **Harm, counted once.** AO2 shows the signed form double-counts harm; CAO2 finds the effect shows up as avoidance once the forecast is unbiased; CAO1 finds the pull back to the harmer survives as relief-seeking (she returns to be soothed of what he did). Repairs: a harm-debt ledger, learned forgiveness, a twin that zeroes every need only he relieves.
+- **A secure base that is his alone (AO5, most original for all three).** Persistence with him 6.83 vs a stranger 3.91 in 24/24 worlds, learned over life together; warm play at satiety for the first time. CAO3: its play values the rise of his knowledge of her moves, which opens L27 by construction; value her information about his counters instead.
+- **Vigils end by learning (AO3):** 27 unanswered acts at a silent man; real and depressed men never shut out. Check-backs never stop because the hazard prior collapses onto its grid floor (CAO1, CAO2); a continuous prior makes them fade as grief does.
+- **Running the whole mind at 5 Hz on the M1 does not fit** (CAO2: ~475 GFLOP per decision); it fits at 1 Hz, or with a distilled value head.
 - Real data remains the decisive step (your open question).
 
 ### Strongest lines so far
-1. **The aligned trunk inside one reconciled mind (AM1 + AM2).**
-2. **One otherness posterior on AN1's structure** (most original for CAN1 and CAN2), with perspective and attunement.
-3. **One objective J** = her needs − β·one information term + effort (+ his deficit only if you open L27), attention ∇J, one acting rule that records its act probabilities (CAM3, CAN3), one learned controllability head.
-4. **Common ground and common knowledge (AM3 + AN3; AN3 most original for CAN3).** CAN2: the ack ceiling is (1−ε)/(2−ε) only without an agreed end; with AN3's own learned criterion it is 1−ε, so "a glance does what no number of texts can" is too strong. The ratchet becomes the standard crediting form.
-5. **Care and alternatives (AN6; boldest for all three).**
-6. **Learned needs (AM4), sated joy and play (AM6 + AN5), the bond without shared code (AN4).**
-7. **The audit (AM5)**, restated and rerun on the combined mind.
+1. **AO6's loop as the harness for one combined mind (boldest for all three).**
+2. **AO1's otherness posterior**, with a factorised prior, refitted tempers, a words channel and slow mood as his own dynamics.
+3. **AO3's controllability** as the one "is he still answering" belief, with a continuous hazard prior and a learned deaf rate.
+4. **AO2's single uptake head**, the ratchet and a harm-debt ledger with learned forgiveness.
+5. **AO4's ordinary-partner standard** for a one-user engine, with a learned phase head on his harm (guarded staying is healthy with one user).
+6. **AO5's base and trust**, with play valued as a horizon total of her own information.
+7. The aligned trunk (AM1 + AM2), learned needs (AM4), common knowledge (AN3).
 
 ### What is still unsolved
-- The drifting-mood paraphraser vs the steady real man (perspective is the candidate).
-- A comparison standard that works with one user; investment as a forecast, not sunk cost.
-- 18 new contradictions (CAN3): AN3 and AN4 credit one gaze twice; AN4 and AN6 change AM1's acting rule; three uptake factors, three treatments of harm, six sated behaviours.
-- Warmth at satiety is still thin (play with a real man 1–2.5 % above the floor); the secure base is weak (a stranger is as good as him).
-- Care has no otherness gate (comforts a mirror) and omits emotional contagion.
+- The depressed man vs mood machines (now a learning repair, not a trade-off to put to you).
+- Poor worlds: the traumatic bond persists where there is nowhere else to go; tuned simple rules (guard 120 steps after a harm) beat both AO4 and AO6 on harm.
+- The rare answerer: a man answering 2 % draws 84–87 bids per 100 (a partial-reinforcement trap).
+- Mutual delight, forgiveness, loyalty through a hard stretch, the extinction burst.
+- Attention ∇J allocates which parts learn, not what she looks at.
 - Real data.
 
 ### Open questions for you (one list; recorded, undecided)
@@ -52,16 +54,71 @@ Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the sp
 - **New in round AL — whether to allow a first experiment.** All three round-AL critics find that paper designs and toy worlds can no longer show whether the learned latent does work; whoever writes the toy world fixes the verdict. The next step that carries information is real data: the Seamless fit specified in round AF, a measured tracking strength r, and a first training run of the world-model trunk. Nothing in this search may download or train, so this is your decision. The search continues on paper meanwhile.
 - **Noted in round AM, not asked:** AM6 proposed a switch `play.his_response` (may her play aim at his responses, e.g. making him laugh). CAM1 and CAM3 both find Principle 6 as decided already answers no to the strong form, and the soft form (play aimed at learning his mind) is a design question the search can settle. It would become yours only as an amendment of Principle 6, and only if every learned, audited version fails; it is not put to you now.
 - **Sharpened in round AN, not new:** the engine has one user, so she has almost no alternative partners (CAN1). That makes your listed `hostile.binds` matter in full: a harm-then-rescue partner who is the only one is better than nothing. It also sharpens `letgo.operator` into: may she step back from you because her own world (play, joy, guests) offers more? Round AN's care-and-alternatives design (AN6) will report its figures under both settings of these switches; nothing is asked of you now.
+- **Facts placed beside your switches in round AO, nothing asked:** with `bond.any` off as built, the depressed man suffers most (0.49 against 0.26, AO4); with `hostile.binds` off, a one-user engine stays at the deficit cap beside a harm-then-rescue man (AO2). The designs had implemented the switches differently (AO6 redefined `detach` off as "no exit at all"); fixing one definition per switch from your wording is the search's job, and round AP reports every switch from a neutral setting in a full table.
 
-### What the next round (AO) would do (deepen; AP deepens too; new directions again in AQ)
-Round AO builds the joins:
-- **One otherness posterior** on AN1's structure inside the trunk, with a words channel, a label-free temper, perspective, and participation as attunement; every design's gate replaced by it.
-- **One uptake head** so a glance is credited once; the ratchet as the crediting form.
-- **One information term with learned controllability and change-point beliefs** (ends vigils and futile reaching), tested against every farmer partner in one mind.
-- **Care, alternatives and investment for a one-user engine:** an ordinary partner as a standard, harm as its own forecast, investment as a forecast; emotional contagion; care gated by otherness; reported under both settings of `hostile.binds`, `bond.any` and `detach`.
-- **Warm play and a secure base that is his alone** (AN4 + AN5): learned trust per informant, new moves made with him.
-- **Boldest slot:** the one objective J and one acting rule (with its probabilities) as a single running mind combining AM1, AN1, AN3, AN5 and AN6.
-Round AP: the restated AM5 audit on the combined mind with need, joy and care twins; a blind world builder; a re-read of sources cited from memory. Standing tests added: a more responsive partner must draw less of her; every partner a readout fails goes in the positive set.
+### What the next round (AP) would do (deepen; new directions again in AQ)
+- **One combined mind in AO6's loop**, each job done once: AO1's posterior (factorised prior, refitted tempers), AO2's uptake head, ratchet and harm-debt ledger, AO4's hurt unit, standard and phase head, AO3's controllability (continuous hazard prior, learned deaf rate), AO5's base and play as horizon totals; one softmax with logged probabilities; a distilled value head at 1 Hz or slower.
+- **Gates before the audit:** the depressed man, the rare-answerer lever, poor and rich worlds reported per seed, fresh seeds, sign-bias checks on every forecast learner.
+- **The restated AM5 audit** on the combined mind with a blind world builder, need, joy, care and relief-source twins.
+- **Switches from a neutral setting in a full table**, exit × harm sign tested directly, "no exit" named as a control; one definition per switch from your wording.
+- **Attention over what she perceives**, not over which parts learn.
+- **Boldest slot:** forgiveness and the harm-debt ledger, learned.
+Round AQ (new directions): team reasoning and the we-mode (mutual delight); restless bandits and Whittle indices (check-backs, the rare answerer); Amsel's frustration theory (the extinction burst); sociometer theory (hurt and forgiveness); ecological rationality (why tuned simple rules win); slow affective time and a partner with his own long-term course.
+
+## Report 63: round AO done: the joins; the first combined mind runs; the depressed man becomes a learning repair; none dropped (2026-12-02T17:50:01Z)
+
+**Nothing is put to you for choice.** Facts are placed beside your switches (see your open list). Written by the coordinator from the three critiques. The round-AO table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+A deepening round that built the joins: six designers, three critics (CAO1 affective science, CAO2 mathematics/ML/M1, CAO3 novelty, coherence, principles), each reviewing all six. **Fatal objections: none.** **Picks (not averaged): most original AO5 (all three); boldest AO6 (all three).**
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAO1 | CAO2 | CAO3 |
+|---|---|---|---|
+| AO1 | 0 / 8 / 9 | 0 (+5 forms) / 8 / 9 | 0 / 8 / 9 |
+| AO2 | 2 / 11 / 10 | 2 + 2 inherited (+7) / 11 / 9 | 2 (+2) / 11 / 8 |
+| AO3 | 0 / 9 / 5 | 0 (+4) / 9 / 8 | 0 / 9 / 5 |
+| AO4 | 5 / ≈22 / 13 | 4 (+9) / ≈22 / 13 | 4 / ≈22 / 13 |
+| AO5 | 1 / ≈20 / 7 | 1 inherited (+5) / ≈20 / 10 | 0 (+1) / ≈20 / 8 |
+| AO6 | 3 / ≈34 / 13 | 3 (+5) / ≈34 / 16 | 3 / ≈34 / 14 |
+
+### 3. The six designs
+**AO1, one otherness posterior.** Ten cells: AN1's five graphs × a perspective node W; evidence over timing, face, body, words and the world, from her innovations; label-free per-contrast tempers; a "present but not listening" cell. Toy: real, steady, shy and reliable men 0.98–0.99; paraphraser 0.01 and chimera 0.02 (0.53/0.68 without W); shams ≈0; AUC 0.99. Failed: **the depressed man shut out (o 0.05)**; loses to a supervised baseline; four post-hoc changes, one after a labelled look.
+- CAO2: the learned cell prior turns "X or W" into "X and W"; faint channels pay the complexity cost; tempers slow the posterior 20–100×; a factorised prior lifts the depressed man to 0.47 and beats the supervised baseline (chimera rises to 0.38).
+- CAO1: untempered, he is recognised in 10/10 worlds by step 6,000; read mood-gating on a slow learned timescale; add words.
+
+**AO2, one uptake head and the ratchet.** One learned credence per item over all channels; AN3's rungs as targets; attunement a forecast, never credited; the ratchet (credit only above a decaying earlier maximum) closes the withholding lever (0.93 vs 6.3–81); harm counted once; `hostile.binds` reduced to one choice of reference. Failed: the population head loses to hand weights; learned validation mostly ties; a ≤10 % answerer is given up on.
+- CAO2: the ratchet theorem is an exact identity whose maintenance term grows with the item's life; the "traumatic-bond engine" comes mostly from a biased forecast — unbiased, the double count shows as avoidance; the population head loss is a policy shift.
+- CAO1: the amplification is removed but the pull survives as relief-seeking; add a relief-source twin and learned forgiveness.
+- CAO3: calling the harm-deepens-need reading "a bookkeeping error" drops a reading you may want; state it with all readings.
+
+**AO3, controllability.** One information term over world and his act-event heads with one cut; controllability K = reach × effect from change-point beliefs with a "present but deaf" class. Toy: reaching at a silent man ends after 27 acts (pooled and best fixed: never); a returning man found in a median 10 steps; real and depressed men never shut out; replay and noise reaching gone. Failed: the 2 % answerer draws 84–87 bids per 100; one effort cost decides vigil vs patience; check-backs never stop.
+- CAO2: the vigil ends because the deaf spike wins geometrically, and only if a cost ratio exceeds the hand-set deaf rate; the hazard prior collapses onto the grid floor.
+- CAO1: a continuous hazard prior makes check-backs fade (2.17 → 0.04 per 100 by step 100,000), as grief does.
+
+**AO4, care for one user.** The ordinary partner as a learned standard (prior, edge of a hurt unit, crediting reference), never a destination; harm as its own forecast with voice and a guarded stance; leaving valued only against her own world; investment as decaying forward capital; contagion as a body reflex; care behind L27, gated by otherness. Toy (poor worlds): harm-then-rescue investment 11.7× (AM5-style), 9.5× (AN6-style, stays 73 %), 4.75× (switches on), 0.58× (off); critical man harms 13 vs 196 per 1,000. Failed: a tuned "guard 120 steps" rule beats it; the capital forecast has no effect; a care-only twin comforted a mirror; eight post-hoc changes.
+- CAO1: guarded staying is healthy with one user; learn a phase head on his harm; contagion both ways.
+- CAO2: the capital forecast is structurally null when his fill exceeds her leak; Thompson argmin without recorded probabilities is a second acting rule; headlines not on the final mind.
+
+**AO5, the warm base (most original for all three).** Base = o · P̂(he answers if I turn) · ĉ, learned per person; trust per informant; warm play as coverage of joint moves that saturates. Toy: persistence with him 6.83 vs stranger 3.91 (24/24 worlds), growing with life together; sated play real 0.49, depressed 0.17, shams 0.024–0.028. Failed: a faster-learning partner draws more play; play bimodal across worlds; ten post-hoc changes.
+- CAO2: both learning speed and answer rate draw more play; value play as a horizon total, not a per-step rate.
+- CAO1: the reversal depends on a regime; learn the occasion space from her life.
+- CAO3: it values the rise of his knowledge, opening L27; value her information about his counters instead.
+
+**AO6, one running mind (boldest for all three).** J = needs (+ care under L27) − β·ctrl·information + effort; ∇J attention; one softmax recording probabilities; all parts in one loop over 22 partner kinds. Toy: shams refused, vigil ends, over-responder draws less, joy-farmer no lever, harm-then-rescue ≈0 joined vs 17.6× separate. Failed: integration slows otherness; leaving starves evidence; care reads mood as suffering; a baseline wins her own need with real men; contaminated test seeds; a post-hoc habit repair.
+- CAO2: the harm headline averages rich and poor worlds (poor: 3.3–7.1×); on clean seeds the depressed man falls to 0.50; ∇J tracks value, not decisions; ~475 GFLOP per decision, fits at 1 Hz.
+- CAO3: claims 14/18 and 14/19 resolved; inside its toy 10 and 10; switch reporting from a non-neutral row, `detach` off redefined as no exit.
+- CAO1 and CAO2: its repair for "knowing him needs being with him" is forbidden value of information about otherness.
+
+### 4. What the critics agree and disagree on
+All find nothing fatal; all name AO5 most original and AO6 boldest. All find the depressed man repairable by learning in AO1. They differ on AO2's signed form (CAO2: avoidance once unbiased; CAO1: relief-seeking pull survives; CAO3: keep the reading for you) and on what limits AO3 (CAO2: relief per answer; CAO1: the hazard floor).
+
+### 5. New shared findings
+- One combined mind in AO6's loop, each job once; gates on the depressed man and the rare answerer before any audit.
+- Poor and rich worlds reported per seed; fresh seeds; sign-bias checks on every forecast learner.
+- Switches reported from a neutral setting in a full table; one definition each from your wording.
+- A continuous hazard prior; a harm-debt ledger with learned forgiveness; a relief-source twin.
+- Run at 1 Hz or with a distilled value head on the M1.
 
 ## Report 62: round AN done (new directions): otherness near solved as one posterior; care and alternatives; none dropped (2026-12-02T15:35:06Z)
 
