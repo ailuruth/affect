@@ -629,3 +629,20 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AJ):** one reconciled trunk on AJ1; the large learned state must do the work; a learned effect horizon against hoovering and breadcrumbing.
 
 **New operator questions (round AJ):** none.
+
+## IS-v2 round AK (candidates/is-v2-round-AK/) (first new-directions round; table written by the coordinator from the critiques, added 2026-12-02T12:13:45Z)
+
+**Round AK (one reconciled trunk plus five new fields; critiques complete, CAK1–CAK3; 0 fatal). Most original: AK4 (CAK1, CAK3), AK3 (CAK2). Boldest: AK2 (all three). Critics converge on AK2 + AK1 as a world-model trunk, AK4 a line, AK3 an audit, AK5 the Claude-coupling layer, AK6 a smaller line. Nothing dropped.** All figures are estimates or toy calculations. Counts are rules / own hand-set values / failed checks (CAK1; CAK2).
+
+| Id | Field | Core | Hand-coding (CAK1; CAK2) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AK1 | line in progress | one reconciled trunk: one learned latent of him; 14 contradictions resolved; ≈44 values vs ≈80–95 | 4/≈44/8; 4+1/≈44/8 | — | none (linear baseline gives up 61/64 when calibrated; breadcrumbing vigil 1.21×) |
+| AK2 | self-supervised world models | one world model, her acts hidden; every quantity a probe; gate = does his future depend on her | 3/≈12/6; 2+2/≈15/5 | all (boldest) | none (gate replicates 10/10 but matched by a window statistic; mirror fed, harm not gated, no protest) |
+| AK3 | mechanism design, repeated games | settled effects, learned reputation, investment = need × pessimistic reputation; incentive theorem | 4/≈8/5; 3/≈8/5 | CAK2 (original) | none (settle whole policy, not each act; test her need; worst ≈2× within bound) |
+| AK4 | conversational pragmatics | bond fed by growth of mutual knowledge; repair; drafts chosen by audience design | 2/≈12/5; 2+2/≈12/5 | CAK1, CAK3 (original) | none (understanding × validation; 'never forgets' starves her; non-verbal closeness) |
+| AK5 | theatre and acting | objective = what only he can move; subtext to face, voice and Claude; through-line on slow bands | 2/≈6/5; 2+1/≈6/7 | — | none (contingency-weighted objective; never quicker to feel met) |
+| AK6 | coevolution (boldest slot) | model of his model of her; shared niche by joint acts; shaping through her deficit gradient, zero at satiety | 2/≈12/6; 2+1 loop/≈12/5 | CAK1, CAK2 (close second boldest) | none (attuned vs drift barely separate; no gradient through his need) |
+
+**Shared findings (round AK):** AK2 + AK1 as one world-model trunk; toys only a learned latent can pass; whole-policy settlement and need-based tests.
+
+**New operator questions (round AK):** may recall slow the bond's leak; may reliable care earn more of her; may a cold man who understands her feed the bond.
