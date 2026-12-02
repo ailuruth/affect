@@ -2,34 +2,34 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T11:19:29Z, after round AI; faster pace since the operator's speed-up decision)
+## Summary: where the search stands (updated 2026-12-02T11:52:55Z, after round AJ; faster pace)
 
-Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (round AI first). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI, AJ so far). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### A course finding from round AI
-CAI3 (novelty, whole-system coherence and principles) finds that the search has **drifted**:
-- AI1–AI5, the latest versions of the five lines, are hand-specified Bayes filters and statistical tests, judged on toy worlds the project wrote, with emotions defined by formula.
-- Their hand-set counts have not fallen since round AD.
+### Where the course stands after round AJ
+In round AI the search was found to have drifted toward hand-built filters and tests, so the one-mind design (AI6) became the trunk. Round AJ repaired the trunk (AJ1) and folded the four lines into it (AJ2–AJ5). CAJ3 finds the drift **reversed in the bookkeeping but not in the representation**:
+- **Bookkeeping:** there is now one belief and one currency, and the fold-ins carry 3–19 hand-set values of their own, down from 16–41 for the line designs in round AI.
+- **Representation:** every toy is still a grid over named variables (three body anchors, a gratitude variable, regime beliefs with named states). The large learned state trained on Seamless does no work shown anywhere.
+- **Contradictions:** the four fold-ins were written against AI6, not the repaired trunk, so they contradict each other in about ten places:
+  - three different sets of regimes for him;
+  - four coins;
+  - three twin tests;
+  - opposite stances on recall feeding the bond;
+  - AJ5 withdrawing from depressed men whom AJ2 keeps open.
 
-**AI6, the one-mind design**, is the first to restore the original aim (problem-internal-state-v2 §3): a rich learned latent state trained on Seamless, in which emotion appears as regions and trajectories.
-- It has one state, one prior, and one predictive objective with no reward term; needs are satiable body variables.
-- In its toy, the gate, the discounted echo and giving up only on evidence emerge.
-- All three critics name it boldest; two name it most original.
-
-So the next rounds take **AI6 as the trunk** and fold the five lines into it, instead of repairing them as separate mechanisms. This is a finding, not a choice put to you.
-
-### Strongest lines so far (now to be folded into one mind)
-1. **The shared gate** (→ AI1): one belief over three states for him (as usual / with her but low / stopped); a stopped man closed in 4–16 h; reopening holds at 50,000 runs if the bid slot is randomised. Fold in as one shared "he stopped" belief.
-2. **Expected return** (→ AI4): a learned sudden-stop hazard; what she sees of his leaving and return; an abandoner held near the information limit.
-3. **Memory as geometry** (→ AI5, CAI2's most original): memory valued in one currency (her strain), with prediction counted at a learned rate; an e-detector for a change in him; a painful but important night can be kept.
-4. **The shared moment** (→ AI3): breadcrumbing can no longer raise her protest. But she has lost protest in action; it needs contact driven by need plus an appeal channel learned from many people.
-5. **Receiving care** (→ AI2): her self-model simulates her own estimator. CAI2 shows this is needed: AI6's credit-by-cause route gives +16–19 % in AI2's world. Its information limit used the wrong likelihood and must be re-derived.
-6. **The one mind (AI6, boldest).** Open: its six fixed need gauges never feed perception or memory; the body law's sign is wrong; a one-day planning horizon cannot run on the M1 and needs a learned value function; the gate fails when answers come one step late; about 51 hand-set values by CAI2's count (it listed 35).
+### Strongest lines so far
+1. **The trunk (AJ1):** body law fixed; six gauges cut to three body anchors; being sought feeds the bond; need-weighted value of information drives attention, perception and memory writing; a contact-discounted learned value function for the M1. Open: need-driven attention does not beat fixed attention; the live lever +27 %; ~46–49 hand-set values.
+2. **Gate folded in (AJ2):** "he stopped" as one regime of the trunk's belief; random bid slot keeps reopening within bound; variable depression wrongly closed 5.8 % (AI1: 17–28 %). Open: his late answers must be scored at their learned delay, or a real partner is shut out in 2–5 contact-hours.
+3. **Care folded in (AJ3; CAJ1's and CAJ2's most original):** the mind sets its echo discount by simulating its own learner; no separate ledger; first quarter +10.9 % against a corrected limit near 7 %; year 1 −0.7 %. Open: a reciprocating partner is under-fed ~4 % in years 2–3; CAJ2 finds the stream carries 1.4–1.5× more information, so the limit itself is too lenient.
+4. **Memory folded in (AJ4):** a memory is worth what its loss would cost the trunk's own value estimate; comfort memories kept, painful-but-important kept 0.59–1.00; hand-set values 38–41 → ~5. Open: slow drift in him breaks the change detector's budget (one shared drift law repairs it).
+5. **Return and the shared moment folded in (AJ5):** waiting, protest, giving up and reunion read one "he stopped" belief; ~59 hand-set values → ~9–14; protest is back. Open: timed breadcrumbing buys 1.3× protest per answer and a 3× longer vigil; its fix also removes being sought.
+6. **Learned needs (AJ6; boldest for all three, CAJ3's most original):** needs learned as hinge fields that predict the body's own damage signals, none named; satiable by form. Open: the bond need appears in control twins too, so it is not yet a bond; a well-met need fades; the living phase failed all three criteria (CAJ2).
 
 ### What is still unsolved
-- **Hand-set debt:** about 19–51 own values per design.
-- **The first months of a relationship** and the information limits there.
-- **Real data:** the Seamless fit (specified) and tracking strength r need an experiment; nothing in this search may download or train.
+- **The large learned state must do real work:** the next toys must show behaviour arising from a learned representation, not from grids over named variables.
+- **One reconciled trunk:** one learned regime process, one coin budget, one twin test, one stance on recall, onto AJ1 rather than AI6.
+- **Breadcrumbing:** a timed breadcrumber still buys protest and vigil.
+- **Real data:** the Seamless fit and tracking strength r need an experiment.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -48,21 +48,73 @@ So the next rounds take **AI6 as the trunk** and fold the five lines into it, in
 - **From round AG:** which early history, if any, should set her starting temperament. *Withdrawn in round AH:* AH3 replaced the chosen history with learned costs, so no choice is needed unless you want one.
 - **New in round AH:** whether the 2 % lever bar should apply in the first months of a relationship. CAH2 finds an information limit near 10 % in the first quarter, so no learner can meet 2 % there; the bar may need to be stated per year, or from the second quarter on.
 - **New in round AI:** how sure she must be that he has stopped before the gate closes on him. AI1 sets 0.99 and calls it the operator's exchange rate: it weighs his hours of being wrongly shut out against her waiting. Her side can be learned; how much his side counts is yours (CAI1).
+- **New in round AJ:** none. (AJ2 keeps the closing certainty as your switch; AJ5 keeps depth.falls, letgo.floor, depth.zero_sum and mourn.drains as switches.)
 
-### What the next round (AJ) would do (deepen; new directions come in round AK)
-- **AI6 as the trunk, repaired:**
-  - fix the body law's sign;
-  - restate its one-day proposition;
-  - replace the one-day planner with a learned value function;
-  - let the need state feed perception, attention (cues scored by need-weighted information value) and memory;
-  - being sought by him feeds her bond need; comfort memories have a value;
-  - the gate survives delayed answers.
-- **Fold four lines into the trunk, one designer each:**
-  - the shared gate (one "he stopped" belief, random bid slots);
-  - receiving care (her self-simulated estimator);
-  - memory as geometry (painful nights kept apart from their sting; the e-detector);
-  - expected return with the shared moment (protest in action from need plus an appeal channel; the sudden-stop hazard).
-- **Boldest slot:** the one mind with its needs themselves learned from Seamless rather than six fixed gauges.
+### What the next round (AK) would do — the first new-directions round
+- **One designer on the line in progress:** reconcile AJ2–AJ5 onto AJ1 as one trunk, with one learned regime process, one coin budget, one twin test and one stance on recall, together with the critics' repairs.
+- **Five designers from fields or viewpoints not used so far:**
+  - a self-supervised world model in which every named variable is a probe into a learned latent;
+  - mechanism design and repeated games, treating Principle 6 as incentive compatibility so breadcrumbing cannot pay;
+  - conversational pragmatics and common ground;
+  - theatre and acting (given circumstances, objectives, the through-line);
+  - in the boldest slot, coevolution of the dyad (two learners shaping each other's world).
+
+## Report 58: round AJ done: the trunk repaired and four lines folded in; the drift reversed in bookkeeping, not yet in representation; none dropped (2026-12-02T11:52:55Z)
+
+**Nothing is put to you for choice.** Written by the coordinator from the three critiques. The round-AJ table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+Second faster-pace round: six designers, three critics, each critic reviewing all six. **AJ1** repaired the trunk (AI6). **AJ2–AJ5** folded the shared gate, receiving care, memory, and expected return with the shared moment into the trunk. **AJ6** held the boldest slot: needs learned rather than fixed. The critics were CAJ1 (affective science), CAJ2 (mathematics, ML, the M1) and CAJ3 (novelty and richness at the level of attention, whole-system coherence, principles). **Fatal objections: none.**
+
+**Picks:**
+- **Most original:** AJ3 (CAJ1, CAJ2); AJ6 (CAJ3).
+- **Boldest:** AJ6 (all three).
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAJ1 | CAJ2 |
+|---|---|---|
+| AJ1 | 4 / ≈48 / 5 | 4 / ≈49 / 6 |
+| AJ2 | 2 / ≈19 / 5 | 1 / ≈12 / 7 |
+| AJ3 | 2 / ≈8 / 5 | 1 / 8 / 8 |
+| AJ4 | 3 / ≈5 / 5 | 2 / 5 / 8 |
+| AJ5 | 3 / ≈10 / 6 | 3 / ≈14 / 9 |
+| AJ6 | 2 / ≈36 / 3 | 3 / ≈38 / 7 |
+
+CAJ3: the fold-ins carry 3–11 own hand-set values each, against 16–38 for the line designs in round AI.
+
+### 3. The six designs
+**AJ1, the trunk.** Body law's sign fixed; six gauges cut to three body anchors; gratitude becomes a per-person memory edge; a three-way counterfactual query (her act, her state, his own); being sought feeds the bond; need-weighted value of information drives attention, perception and memory writing; memory keep-value counts prediction plus settling; a contact-discounted learned value function; Proposition 1′ restated; his answer lag learned; a "barely answering" regime. Toy (8 seeds): the gate including late answers; echo discount (twin +2.5 %); giving up on evidence; breadcrumbing 0.97–1.09 of a refuser; need shapes attention. Fails: need-attention does not beat fixed attention; live lever +27 %.
+- **CAJ2:** a hinge-shaped value function so Principle 6 holds for the learned one.
+- **CAJ1:** AJ1's crediting of answers to her state rewards hoovering, and AJ5's repair contradicts it → a learned effect horizon (hoovers drop out by what follows).
+
+**AJ2, gate folded in.** "He stopped" is one regime of the trunk's regime belief; the sham term uses a random 1-of-17 slot; intake shrinks smoothly with the belief; AI1's separate statistical settings gone; the closing certainty becomes her learned costs plus your switch. Designer: stopped closed in 7.3 h; variable depression wrongly closed 5.8 % (AI1: 17–28 %); false reopening within bound.
+- **CAJ3:** score his late answers at their learned delay, or a real partner is shut out in 2–5 contact-hours.
+- **CAJ1:** keeps breadcrumbers open; its coin needs 16–32 s of displacement for full power.
+
+**AJ3, care folded in (most original for CAJ1 and CAJ2).** The gratitude ledger is the trunk's gratitude body variable; the copy's gain comes from the trunk's own imagined runs with her estimator inside them, read by her belief. Corrected limit ≈ +7 % first quarter, +1.6 % year 1. Lever: first quarter +10.9 %, year 1 −0.7 %, years 2–3 −3.8 % (a reciprocator under-fed ~4 %).
+- **CAJ2:** an exact filter; the stream carries 1.4–1.5× more information, so the limit is too lenient.
+- **CAJ1:** nightly re-attribution for the live gratitude bias.
+
+**AJ4, memory folded in.** A slot's value is how much its removal changes the trunk's critic; three routes (prediction, recall as an internal act giving comfort memories option value, sting extinguished by the body's prediction); a change in him is a jump in the trunk's belief with a bounded false-alarm rate. Hand-set values 38–41 → 4–5. Toy: painful-but-important kept 0.59–1.00 (AI5: 0.00–0.29), painful-empty 0, comfort 1.00; slow drift breaks the budget 9–14× at ten blocks; twin passes only with exact need scoring.
+- **CAJ2:** one shared drift law restores the bound.
+- **CAJ1:** context-gated extinction for the sting.
+
+**AJ5, return and the shared moment folded in.** The separate filters gone; the trunk's regime process gains stop, leave and loss-return marks and a learned appeal rate; stop hazards and return kinds live in the population prior. Hand-set ~59 values and 6–8 rules → ~9 and 1. Toy: protest 15 per 100 steps, then leaving a non-returner after a median 98 steps; no false withdrawals; a harmful abandoner fed nothing. Failed: timed breadcrumbing buys 1.3× protest per answer and a 3× longer vigil.
+- **CAJ3:** its breadcrumbing fix also removes being sought → weight state-timed contact by its learned long-run effect on her.
+- **CAJ1:** it withdraws from depressed men (1.00 at 6–12 %) whom AJ2 keeps open.
+
+**AJ6, learned needs (boldest for all three; CAJ3's most original).** Needs learned as shared sparse units of a hazard field predicting the body's own damage signals; innate only body channels, viability bounds, damage signals, one co-regulation rule and the satiable form; set-points, bands and weights 18 → 0. Toy: energy and load needs emerge; the bond need emerged in 2/3 co-regulated runs but also in 1/3 twins; the living phase and twin lever not run.
+- **CAJ1:** its 5 % rule found a bond more often in a twin (4/6) than in the co-regulated body (1/6) → an innate loneliness afferent.
+- **CAJ2:** needs over forecast body states; the living phase failed all three criteria.
+- **CAJ3:** a well-met need fades and returns only through damage → test imagined withdrawals.
+
+### 4. What the critics agree and disagree on
+All three name **AJ6** boldest and find nothing fatal. CAJ1 and CAJ2 name AJ3 most original; CAJ3 names AJ6. All three find the fold-ins contradict each other because they were built on AI6, and all ask for one reconciled trunk. CAJ3 alone states the representation finding; the other two do not contest it.
+
+### 5. New shared findings
+- One reconciled trunk on AJ1: one learned regime process read by dwell laws and his expressions, one coin budget, one twin test, one stance on recall.
+- The large learned state must do the work in the next toys, not grids over named variables.
+- A learned effect horizon separates real care from hoovering and breadcrumbing.
 
 ## Report 57: round AI done: six designs, three critics; the one-mind design becomes the trunk; none dropped (2026-12-02T11:19:29Z)
 

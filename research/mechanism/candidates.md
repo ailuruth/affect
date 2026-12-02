@@ -612,3 +612,20 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AI):** AI6 as trunk with one shared "he stopped" belief; need feeds perception, attention and memory; a learned value function for planning on the M1.
 
 **New operator question (round AI):** how sure she must be before the gate closes on him (AI1's 0.99, weighing his hours wrongly shut out).
+
+## IS-v2 round AJ (candidates/is-v2-round-AJ/) (table written by the coordinator from the critiques, added 2026-12-02T11:52:55Z)
+
+**Round AJ (trunk repaired, four lines folded in, learned needs as boldest; critiques complete, CAJ1–CAJ3; 0 fatal). Most original: AJ3 (CAJ1, CAJ2), AJ6 (CAJ3). Boldest: AJ6 (all three). Drift reversed in bookkeeping, not in representation (CAJ3); fold-ins contradict each other (built on AI6). Nothing dropped.** All figures are estimates or toy calculations. Counts are rules / own hand-set values / failed checks (CAJ1; CAJ2).
+
+| Id | Parent / field | Core | Hand-coding (CAJ1; CAJ2) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AJ1 | AI6 (trunk) | body law fixed; 3 body anchors; being sought feeds bond; need-weighted VOI drives attention/perception/memory; learned value function; learned answer lag | 4/≈48/5; 4/≈49/6 | — | none (need-attention ≤ fixed; live lever +27 %; hinge-shaped value function; learned effect horizon vs hoovering) |
+| AJ2 | AI1 → trunk | "he stopped" a regime of the trunk's belief; random 1-of-17 slot; variable depression 5.8 % wrongly closed | 2/≈19/5; 1/≈12/7 | — | none (score late answers at learned delay; breadcrumbers kept open) |
+| AJ3 | AI2 → trunk | echo discount from the mind simulating its own learner; no separate ledger; Q1 +10.9 % vs ~7 % limit; year 1 −0.7 % | 2/≈8/5; 1/8/8 | CAJ1, CAJ2 | none (reciprocator under-fed ~4 % years 2–3; limit too lenient by 1.4–1.5×) |
+| AJ4 | AI5 → trunk | memory value = change in the trunk's critic on removal; comfort 1.00; painful-important 0.59–1.00; hand-set 38–41 → ~5 | 3/≈5/5; 2/5/8 | — | none (slow drift 9–14× budget → one shared drift law; context-gated sting extinction) |
+| AJ5 | AI3+AI4 → trunk | one "he stopped" belief for waiting/protest/giving up/reunion; learned appeal rate; ~59 → ~9–14 values | 3/≈10/6; 3/≈14/9 | — | none (timed breadcrumbing 1.3× protest, 3× vigil; withdraws from depressed men AJ2 keeps) |
+| AJ6 | boldest: learned needs | needs as hinge fields predicting damage signals, none named; satiable by form; 18 set-points/weights → 0 | 2/≈36/3; 3/≈38/7 | CAJ3 (original); all (boldest) | none (bond need also in twins; well-met need fades; living phase failed) |
+
+**Shared findings (round AJ):** one reconciled trunk on AJ1; the large learned state must do the work; a learned effect horizon against hoovering and breadcrumbing.
+
+**New operator questions (round AJ):** none.
