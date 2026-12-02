@@ -51,7 +51,7 @@ Group A of the clean-up is done. These six were not clearly covered by your inst
 | 5 | ~/affect-models/runtime/face/webrender | 128 MB | a copy of LAM's demo repository; tools/face_check.py reads one demo file from it; not the live renderer | **keep** until her FATE face is measured; then remove |
 | 6 | ~/.cache/hyperframes and ~/.cache/node | 194 MB + 53 MB | probably other projects | **keep** (not this project's) |
 
-## Q63. Her face: keep her FATE 3D head, or move to a 2D neural talking head on a cloud GPU? (2026-12-02T06:10:44Z)
+## ~~Q63~~ (answered 2026-12-02T08:23:17Z: the 2D talking head is the target, on the home desktop (RTX PRO 4000 Blackwell); no cloud GPU; FATE stays live on the Mac until then; D189). Her face: keep her FATE 3D head, or move to a 2D neural talking head on a cloud GPU? (2026-12-02T06:10:44Z)
 
 **The comparison by eye:** open `assets/screens/face2d/compare/index.html` (local, git-ignored) and press "Play all".
 - **What it shows:** each row is one clip, with her live FATE face beside each candidate, all from the same controls.
@@ -99,8 +99,8 @@ Group A of the clean-up is done. These six were not clearly covered by your inst
   - MuseTalk: 30+ fps on a V100;
   - Ditto: real-time online mode with TensorRT on Ampere GPUs.
 - **Prices:**
-  - RunPod: RTX 4090 /bin/zsh.89/h (/bin/zsh.34/h on community cloud), L4 /bin/zsh.69/h.
-  - Modal: L4 /bin/zsh.74/h, A10 /bin/zsh.99/h.
+  - RunPod: RTX 4090 $0.89/h ($0.34/h on community cloud), L4 $0.69/h.
+  - Modal: L4 $0.74/h, A10 $0.99/h.
 - **What would leave the Mac:** the engine's expression stream (and, for Ditto or MuseTalk, the agent's synthesised voice) and her reference image. None of your own data would leave. It is still a paid service with data leaving the Mac, so it is your decision.
 - **Nothing has been started or spent.**
 

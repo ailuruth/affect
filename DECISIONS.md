@@ -2420,3 +2420,31 @@ She smiles and laughs with her teeth showing. So the template-fitted mapping, no
 **The recommendation:** (b) Ditto on one cloud GPU (TensorRT online path), with a short paid test first. That is the operator's call: paid, and data leaves the Mac. Nothing was started or spent, and FATE stays live and installed.
 
 **Disk:** free disk is 32 GB. pip's cache was purged; uv's cache was left alone, locked by another uv process.
+
+## D189. Q63 answered: the 2D neural talking head on the home desktop; no cloud GPU; FATE stays live on the Mac meanwhile; the build loop stops until the desktop arrives (operator, 2026-12-02; recorded 2026-12-02T08:23:17Z)
+
+**The decision:**
+- **The target:** the face becomes a 2D neural talking head.
+- **Where:** the home desktop that is coming: NVIDIA RTX PRO 4000 Blackwell (24 GB GDDR7, about 75% of an RTX 4090; CUDA 12.8+, PyTorch 2.7+), 64 GB RAM, 2 TB SSD.
+- **No cloud GPU** for the live face.
+- **Until the desktop arrives:** her FATE face (D187) stays live on the Mac, with no more time spent improving it.
+
+**Written for the restart:**
+- **research/build/face-desktop-plan.md:**
+  - **Main candidate:** Ditto on its TensorRT online path. Its engines are rebuilt from ditto_onnx with TensorRT ≥ 10.8 for Blackwell, and its 3-D grid-sample plugin is rebuilt (its source is not named in Ditto's README; fallback: the PyTorch warp on cu128). Its wrapper already uses TensorRT 10's tensor API.
+  - **Alternative:** LivePortrait, for direct expression control.
+  - **How the engine feeds it:** voice audio for the mouth, rendered ahead of each sentence. The ARKit stream maps to keypoint offsets through ctrl_info: smile, brows and gaze via LivePortrait's published edits; head pose via delta_pitch/yaw/roll; blink via Ditto's eye input. emo stays fixed at its default, per Principle 1.
+  - **How frames reach the page:** one WebRTC session from the desktop (aiortc, H.264 512² at 25 fps, LAN), carrying video and voice as two tracks so they stay in sync.
+  - **Which pins move:** Ditto's torch 2.5.1 cu121 / TensorRT 8.6.1 / cuda-python 12.6 / cuDNN 9.6, LivePortrait's torch 2.3 / onnxruntime-silicon, and the engine's torch, all go to cu128 / torch ≥ 2.7 / TensorRT ≥ 10.8 / onnxruntime-gpu ≥ 1.21. Kyutai STT moves from moshi-mlx to PyTorch moshi. Ming moves from MLX to PyTorch (the voice session's call).
+- **research/build/desktop-budget.md:** what runs on which machine, VRAM and RAM per component (estimates to measure on arrival), and the proposed limits:
+  - live stack ≤ 18 GB VRAM (≥ 6 GB headroom);
+  - live stack ≤ 32 GB RAM;
+  - engine files ≤ 400 GB, with ≥ 300 GB of disk kept free.
+
+  **The Mac's limits stay in force until the desktop is in use:** 12 GB, 26 GB free, 40 GB of engine files.
+- **research/build/00-where-the-build-stands.md:** the restart note. It also lists what to confirm then: Principle 7's reading for the desktop (the user's features computed on the home machines, LAN only), the desktop's operating system, and Ming on CUDA.
+
+**Also done:**
+- Q63's prices fixed: the shell had expanded the dollar signs to "/bin/zsh".
+- Q63 closed.
+- The build loop's cron job (0dfcaf75) cancelled, until the operator restarts it.
