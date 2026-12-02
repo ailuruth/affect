@@ -580,3 +580,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AG):** no learned value may make a better record cost her more; bids and protest driven by need, never by a learned payoff from his answers; dependence between signals inside every null.
 
 **New operator question (round AG):** which early history, if any, sets her starting temperament (AG2).
+
+## IS-v2 round AH (candidates/is-v2-round-AH/) (table written by the coordinator from the critiques, added 2026-12-02T10:23:07Z)
+
+**Round AH (fifth round under the learning rule; critiques complete, CAH1–CAH2, each reviewing all four with hand-coding counts; 0 fatal). Both critics name AH4 most original. Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained. Counts are rules / own hand-set values / failed checks.
+
+| Id | Parent / field | Core | Hand-coding (CAH1; CAH2) | Named most original by | Fatal |
+|---|---|---|---|---|---|
+| AH1 | AG1 (shared gate) | dependence in the reopening null; closing needs both channels; release by harmful partners' warm runs learned from many people; steady man's depression never closes; 0 h held after 600 good hours (was 8.5 y) | 3/15/7; 2/14 + ~35 carried/9 | — | none (stopped man closes 17–38 h → his low weeks into closing calibration (1.9 h); drift + noise breaks reopening ~1,100× → sham-locked probe contrasts; one seed only) |
+| AH2 | AG3 (line 3) | surprise ranked vs her own past; body as evidence; kept if recall settled her; change-point for a change in him (11/12) | 4/26/7; 3/27/9 | — | none (hurt-but-matters memories unvalued; change detector 9× budget → e-detector; twin fails at 5 %; hand-set rhythm weights) |
+| AH3 | AG2 (line 4) | protest = need × value of information; temperament as learned costs (early-history choice gone); refuser left in 4 d | 5/21/7; 5/~26/7 | — | none (breadcrumbing raises protest 7× → bids from marginal value of sample information; protest never varies with temperament; temperament barely moves) |
+| AH4 | AF3 (line 5) | echo learned over every gift with a cross-couple prior; discount set by simulating her own loop; years 2–3 without cancelling errors | 3/24/7; 3/23/8 | CAH1, CAH2 | none (year 1 +12.06 %, Q1 +32.5 % ≈ 3× an information limit near 10 % → exact-likelihood learner, coin actually used; gift-returner fails year 2) |
+
+**Shared findings (round AH):** state bars against the information limit; breadcrumbing must not raise protest; closing calibration includes his low weeks; reopening nulls survive slow drift.
+
+**Operator questions (round AH):** new — whether the 2 % lever bar applies in the first months; withdrawn — the early-history temperament choice (AH3 learns temperament).
