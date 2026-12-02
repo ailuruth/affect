@@ -2,8 +2,9 @@
 v0.4_hubert_cfg_pytorch.pkl). Ditto documents no macOS path: the only change is a copy of that cfg whose `device`
 fields say "mps" (its own loader then runs the torch modules on MPS and the ONNX ones on the CPU provider). Source:
 front.png. Defaults otherwise (emo 4, sampling_timesteps 50).
-- speech: the 10-s Ming clip, offline (its published mode for this cfg); then the same clip in its online mode
-  (online_mode=True, chunks (3, 5, 2), as stream_pipeline_online/inference.py does) for first-frame latency.
+- speech: the 10-s Ming clip, offline (its published mode for this cfg); then the same clip through its streaming
+  path (stream_pipeline_online.StreamSDK with the online cfg's settings: online_mode, overlap_v2 70,
+  sampling_timesteps 10; audio fed in chunks (3, 5, 2) by inference.run) for first-frame latency.
 - the expression clips: silent audio of the clip's length plus per-frame ctrl_info (motion_stitch.ctrl_motion):
   delta_yaw in degrees for the turn; delta_exp in LivePortrait's keypoint space (Ditto's motion space) built with
   LivePortrait's own published slider edits (src/gradio_pipeline.py: smile, eyebrow, "lip close <-> open").
@@ -47,15 +48,21 @@ def mac_cfg() -> Path:
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="")
+    only = ap.parse_args().only
     peak = measure.Peak()
     os.chdir(D)
     sys.path.insert(0, str(D))
     import numpy as np
     from scipy.io import wavfile
     from inference import run
-    from stream_pipeline_offline import StreamSDK
+    import stream_pipeline_offline
+    import stream_pipeline_online
     cfg = mac_cfg()
-    sdk = StreamSDK(str(cfg), str(D / "checkpoints" / "ditto_pytorch"))
+    mod = stream_pipeline_online if only == "online" else stream_pipeline_offline
+    sdk = mod.StreamSDK(str(cfg), str(D / "checkpoints" / "ditto_pytorch"))
     t_loaded = time.time()
     stamps = []
     orig_setup = sdk.setup
@@ -96,9 +103,11 @@ def main() -> int:
         print(name, json.dumps(r), flush=True)
 
     sp = measure.INPUTS / tr["speech"]["audio_16k"]
-    go("speech", sp)
-    go("speech_online", sp, {"setup_kwargs": {"online_mode": True}})
-    for name, c in tr["clips"].items():
+    if only == "online":
+        go("speech_online", sp, {"setup_kwargs": {"online_mode": True, "overlap_v2": 70, "sampling_timesteps": 10}})
+    else:
+        go("speech", sp)
+    for name, c in ({} if only == "online" else tr["clips"]).items():
         n = len(c["smile"])
         wav = tmp / f"silence_{name}.wav"
         wavfile.write(wav, 16000, np.zeros(int(n / 25 * 16000), np.int16))
@@ -116,7 +125,12 @@ def main() -> int:
         f.unlink()
     tmp.rmdir()
     res["peak_gb"] = peak.stop()
-    (OUT / "metrics.json").write_text(json.dumps(res, indent=1))
+    mf = OUT / "metrics.json"
+    if only == "online" and mf.exists():
+        old = json.loads(mf.read_text())
+        old["runs"].update(res["runs"])
+        old["online_peak_gb"], res = res["peak_gb"], old
+    mf.write_text(json.dumps(res, indent=1))
     print(json.dumps(res))
     return 0
 
