@@ -221,7 +221,7 @@ Nothing runs on them until you answer. The video plan (FATE, D173/D174) is uncha
 - **Q51** (Kyutai lag numbers for BC1, the ε_T cost) is **moot**, since the route budgets were BC1's subject. **Q52** and **Q53** stand, but Q53 (long hair) may be superseded by the video-trained avatar.
 - **The ArcFace exception** in tests/test_imports.py, which lets the asset tools import insightface, is covered by decision 3 (ArcFace frame filtering) and by D167.
 
-## ~~Q53~~ (answered 2026-12-02T03:20:14Z: (a), keep FATE's hair; the LHM package removed; D188) — reopened 2026-12-02T03:16:23Z for her FATE face). Her long hair: is the LHM package still needed?
+## ~~Q53~~ (answered 2026-12-02T03:20:14Z: (a), keep FATE's hair; the LHM package removed; D188) — reopened 2026-12-02T03:16:23Z for her FATE face. Her long hair: is the LHM package still needed?
 
 **What her live FATE face (D187) already has:** looked at front-on, at 45° and at the rig's 45° limit:
 - **Hair:** on her right side it falls past the shoulder onto the chest; on her left side it ends at the shoulder.
