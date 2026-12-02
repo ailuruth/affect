@@ -41,8 +41,6 @@ async def main() -> int:
     import time
     import urllib.request
 
-    import cv2
-    import numpy as np
     from websockets.asyncio.client import connect
     chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
     prof = tempfile.mkdtemp(prefix="affect-fate-clips-")
@@ -84,7 +82,19 @@ async def main() -> int:
             box = await js("(() => { const r = document.getElementById('avatarBox').getBoundingClientRect(); "
                            "return [r.x, r.y, r.width, r.height]; })()")
 
-            async def shot(w, yaw=0.0):
+            tmp = Path(tempfile.mkdtemp(prefix="affect-fate-frames-"))
+
+            def to_mp4(pngs, path, audio=None):        # PNG frames -> H.264 at 25 fps (no image library needed)
+                cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", "25", "-i", str(tmp / "%05d.png")]
+                if audio:
+                    cmd += ["-i", str(audio), "-c:a", "aac", "-shortest"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run(cmd + ["-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264",
+                                      "-pix_fmt", "yuv420p", "-crf", "18", str(path)], check=True)
+                for f in pngs:
+                    f.unlink()
+
+            async def shot(w, k, yaw=0.0):
                 head = [0.0, math.radians(yaw), 0.0]
                 await js(f"(() => {{ const v = new Array(52).fill(0); const set = {json.dumps(w)};"
                          " for (const k in set) { const i = window.__ark.indexOf(k); if (i >= 0) v[i] = set[k]; }"
@@ -92,16 +102,18 @@ async def main() -> int:
                 await asyncio.sleep(0.12)
                 r = await call("Page.captureScreenshot", format="png",
                                clip={"x": box[0], "y": box[1], "width": box[2], "height": box[3], "scale": 1})
-                a = np.frombuffer(base64.b64decode(r["result"]["data"]), np.uint8)
-                return cv2.cvtColor(cv2.imdecode(a, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+                f = tmp / f"{k:05d}.png"
+                f.write_bytes(base64.b64decode(r["result"]["data"]))
+                return f
             tr = measure.tracks()
             for name, c in tr["clips"].items():
-                frames = [await shot(arkit(c, i), c["yaw"][i]) for i in range(len(c["smile"]))]
-                measure.write_mp4(frames, OUT / f"{name}.mp4")
+                frames = [await shot(arkit(c, i), i, c["yaw"][i]) for i in range(len(c["smile"]))]
+                to_mp4(frames, OUT / f"{name}.mp4")
                 print(name, len(frames), flush=True)
             sp = tr["speech"]
-            frames = [await shot(dict(zip(sp["arkit_names"], row))) for row in sp["arkit"]]
-            measure.write_mp4(frames, OUT / "speech.mp4", audio=measure.INPUTS / sp["audio"])
+            frames = [await shot(dict(zip(sp["arkit_names"], row)), i) for i, row in enumerate(sp["arkit"])]
+            to_mp4(frames, OUT / "speech.mp4", audio=measure.INPUTS / sp["audio"])
+            shutil.rmtree(tmp, ignore_errors=True)
             print("speech", len(frames), "box", box)
     finally:
         pr.terminate()
