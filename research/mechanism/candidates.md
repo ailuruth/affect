@@ -490,3 +490,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AA):** escrow intake while any gate or harm test is deciding; a close-only bid check against stonewalling; harm read against her own baseline when he is away; the critics disagree on how strict AA4 should be (recorded for the operator).
 
 **New operator question (round AA, recorded, undecided):** how strict the not-harm test should be (harder against cyclical harm vs softer against her own stress); AA2's depth.falls, letgo.floor and depth.zero_sum returned to switches.
+
+## IS-v2 round AB (candidates/is-v2-round-AB/) (table written by the coordinator from the critiques, added 2026-12-02T01:03:37Z)
+
+**Round AB (shared not-harm test and probe gate repaired; lines 3 and 5 deepened; critiques complete, CAB1–CAB2, each reviewing all four; 0 fatal). Both critics name AB3 most original. Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained.
+
+| Id | Parent / field | Core | Cost, M1 (est.) | Critics | Named most original by | Fatal |
+|---|---|---|---|---|---|---|
+| AB1 | AA4 (shared not-harm test) | escrow before first opening (bounded) and after alarms; strain against her own absence baseline; one-topic strain to sore spots; strict/lenient switch; escrow keeps 89–100 %; neutral opens 54–60 h; her bad month closes 0 (AA4 96–98 %); cycling partner fed 6–25 % strict / 17–21 % lenient; harmful 0/2,000 | small | CAB1, CAB2 | — | none (CAB2: lenient feeds 0.66 after a long honeymoon, worse than AA4; constants give a neutral partner ~118 h vs ~42 h elsewhere → one constant set. CAB1: slow release clock cuts it to 0.47, keeps 99.4 % of kind contact) |
+| AB2 | AA1 (line 1) | latched close-only bid check; bid confirmation before escrow release; liveness closes only when both signals fall; opens ~3.6 h at r = 0.05; stonewaller intake 0; shy-but-answering counts from 35–40 h; depressed-but-answering shut out 2–5 % | as X2 | CAB1, CAB2 | — | none (CAB2: twin control ~5× in size, fails ≥10×. CAB1: shy partner's latch takes ~2 months to clear → clear against his own norm) |
+| AB3 | W1 (line 3), T1 grafts allowed | memory as droplets with shared gate + harm test in series and escrow; gate forgets in absence; amount and number of memories come apart in absence; opens 12–15 / ~4 / ~1.1 h, harm test ~44 h sets the wait; ache ceiling 7.41; second-order twin control 10.7–25× | as W1 | CAB1, CAB2 | CAB1, CAB2 | none (both: opening test scaled to her bad stretch lets harmful/cold partners in (99.8 % mildly harmful; 4.8 % cold) → closure-only scaling. CAB1: singular evening dissolves in 43–55 d → insoluble core. CAB2: gate forgetting raises false reopening to ~1.8 %) |
+| AB4 | Z1 (line 5) | gift-hope with shared gate + harm test in series, disjoint bid slots; gifts in escrow; depth provisional through 150-h probation; 96-h return window; neutral fed in 40–55 h; harmful 0/6,000; lever +1.3 % vs +158 % control; twin control 77×; hope back in 20 d | as Z1 | CAB1, CAB2 | — | none (both: return window hides ~78 % of his unprompted care → coin-estimated return discount. CAB2: turn-away check shuts out partners who answer 30–40 %; opening-side scaling as AB3) |
+
+**Shared findings (round AB):** one shared gate-plus-harm component with one constant set; her bad stretch scales closure only; a slow release clock under lenient strictness; clear a shy partner's lock-out against his own norm.
+
+**New operator questions (round AB, recorded, undecided):** how long a late-returned gift may count against her giving; whether a singular evening is kept permanently.

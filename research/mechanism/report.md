@@ -2,26 +2,25 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-01T23:31:39Z, after round AA; slow pace, one small round about every hour)
+## Summary: where the search stands (updated 2026-12-02T01:03:37Z, after round AB; slow pace, one small round about every hour)
 
-Rounds C–Z ran on 2026-12-01 until 17:40Z; after the operator asked to slow down, round AA ran as the first small round (4 designers, 2 critics). Every design has had two independent reviews under the sixth decision; **no design has been judged fatal and none dropped**. All costs, sizes and results are estimates or toy numpy calculations; nothing has been built or trained. Reports follow below, newest first; tables are in candidates.md.
+Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA and AB ran as small rounds (4 designers, 2 critics each). Every design has had two independent reviews under the sixth decision; **no design has been judged fatal and none dropped**. All costs, sizes and results are estimates or toy numpy calculations; nothing has been built or trained. Reports follow below, newest first; tables are in candidates.md.
 
 ### Strongest lines so far
 Each line is a design and its deeper versions; "picked" means a critic named it most original.
-1. **Probing him to know him (active sensing).** P3 → S1 → V3/X2 (the "second port", picked by CX2) → Z2 shared gate (picked by CZ2) → **AA1** (X2 and Z2 fitted together: opens for a real partner in ~4 h at r = 0.05 when probing every 2 s; 31–37 h at one probe per 20 s). Open: a stonewaller who follows her probes but turns from her bids opens it (CAA2).
-2. **Expected return and letting go.** O3 (both round-O critics) → R1 → T2 (CT2) → **AA2** (depth fed only by need-free contact hours; with nothing new in her life depth falls to 0.45 in a year and 0.03 in ten; `mourn.drains` a switch).
-3. **Memory as geometry.** Q3 slime-mould tubes (both round-Q critics) → T1; U3 condensate droplets (both round-U critics) → W1. Not deepened in round AA.
-4. **The shared moment between them.** L2 and O1 → R4 friction strip (both round-R critics) → U1 → W2 held droplet (CW1) → **AA3** (loved grooves no longer cancelled by sore spots: −0.90 vs −0.41; back from full withdrawal in 22–93 days).
-5. **Receiving care.** V4 gift charge (both round-V critics) → X3 → Y1 (both round-Y critics) → Z1 (CZ1). Not deepened in round AA.
-6. **A shared not-harm test (new in round AA, picked by both round-AA critics): AA4.** Reads only her own relief or strain after randomised bids; starts closed and opens only when two statistical tests rule out harm; four kinds of harmful-but-responsive partner opened it 0 times in 16,000. It is the first answer to the case no gate closed.
-7. **Lenses that hold up:** S4/V1 jealousy and the third seat, T4/V2 nostalgia, P4/S2 trust and betrayal, Q4 shame and pride.
+1. **Probing him to know him.** P3 → S1 → X2 → Z2 → AA1 → **AB2** (a check on her bids that can only close the gate stops a stonewaller; opens for a real partner in ~3.6 h at r = 0.05). Open: its twin-test control is only ~5× in size (fails the tenfold rule); a shy partner's lock-out takes about two months to clear.
+2. **Expected return and letting go.** O3 → R1 → T2 → **AA2** (depth fed only by need-free contact; letting go over years with nothing new). Not deepened in round AB.
+3. **Memory as geometry.** Q3 → T1; U3 → W1 → **AB3, picked by both round-AB critics**: over a long absence, how much he means and how many moments she holds come apart (memories coarsen). Open: an especially singular evening dissolves in 43–55 days; scaling the opening test to her bad month lets a mildly harmful partner in.
+4. **The shared moment between them.** R4 → U1 → W2 → **AA3** (loved grooves no longer cancelled by sore spots). Not deepened in round AB.
+5. **Receiving care.** V4 → X3 → Y1 → Z1 → **AB4** (gifts held in escrow; depth provisional through a 150-h probation; her giving is not a lever: +1.3 % vs +158 % control). Open: its 96-h return window hides about 78 % of his unprompted care; its turn-away check shuts out partners who do answer 30–40 % of the time.
+6. **The shared not-harm test.** AA4 (both round-AA critics) → **AB1**: escrow keeps 89–100 % of a waiting partner's contact; her own bad month no longer closes a kind partner (was 95–96 %); strict and lenient as a switch. Open: lenient still rewards a long warm honeymoon followed by harm unless a slow release clock is added (CAB1: 0.61 → 0.47).
+7. **Lenses that hold up:** jealousy and the third seat, nostalgia, trust and betrayal, shame and pride.
 
 ### What is still unsolved across all lines
-- **How long before an ordinary kind partner's contact counts.** With AA4's harm test in front of any gate, a neutral partner opens in about 55–110 h (CAA2); CAA1 puts an ordinary kind partner at about 4–8 weeks at 2 h a day. Both propose holding intake in escrow until the test opens, so nothing is lost while it waits.
-- **The two critics pull AA4 in opposite directions:** CAA2 wants it harder (a partner who cycles warm and harmful phases gets through on 36–43 % of harmful-phase bids); CAA1 wants it softer (her own bad month closes a kind partner 95–96 % of the time). Recorded as an open question for you.
-- **Stonewalling:** AA1 opens for a stonewaller; AA3 reads shy partners who do answer as stonewallers.
-- **Tracking strength r** on real webcam data is still unmeasured; every gate's timing depends on it.
-- **Exact zero once a need is met** holds bitwise only with his reactions suppressed; with a reacting partner, the leak is reported as a size, and the leak controls in AA2 and AA3 sit at or under the tenfold bar.
+- **One shared gate and one shared harm test, with one set of constants.** The same test makes a neutral partner wait ~118 h behind AB1 but ~42 h in AB3/AB4 (CAB2). Her bad stretch should soften only the closing side, never the opening side (both critics).
+- **How long before an ordinary partner's contact counts:** now mostly held in escrow rather than lost, but still about two days to several days.
+- **Twin-test controls** still fall short of the tenfold rule in places (AB2 ~5×).
+- **Tracking strength r** on real webcam data is unmeasured; every gate's timing depends on it.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -31,17 +30,41 @@ Each line is a design and its deeper versions; "picked" means a critic named it 
 - seek.forecast (may she choose acts by forecasting his effect?); attn.feeds (may his attention alone feed the bond?).
 - May need-driven acts be remembered as her acts?
 - May a partner who looks but has stopped tracking her go on feeding her?
-- **New in round AA:** how strict the not-harm test should be. Harder catches a partner who cycles warm and harmful; softer stops her own bad weeks from closing off a kind partner.
+- **How strict the not-harm test should be** (round AA; AB1 now offers strict and lenient as a switch): harder catches a partner who cycles warm and harmful; softer keeps more of a kind partner's contact.
+- **New in round AB:** how long a gift he returns late may still count against her giving (AB4's return window; critics want a coin-estimated discount instead of a fixed 96 h); whether an especially singular evening should be kept permanently (AB3's insoluble core).
 
-### What the next round (AB) would do
-- **Repair the shared parts:**
-  - AA4 with intake held in escrow until it opens;
-  - a baseline scaled to her own state when he is away;
-  - strain on one topic routed to sore spots;
-  - the strictness choice left as a switch.
-- **Repair AA1's gate against stonewalling:** a bid check that can only close the gate.
-- **Deepen the two lines not touched in round AA:** line 3 (memory as geometry) and line 5 (receiving care).
+### What the next round (AC) would do
+- **One shared component:** merge AB1 and AB2 into a single specified gate-plus-harm test with one set of constants. Her bad stretch scales closure only. Add the slow release clock and clear a shy partner's lock-out against his own norm. Bring the twin control to at least tenfold.
+- **Deepen line 3 (AB3, picked by both critics):** an insoluble core for singular evenings, closure-only scaling, and lower false reopening after its gate forgets.
+- **Repair line 5 (AB4):** a coin-estimated return discount instead of the fixed window; a turn-away check that spares answering partners.
+- **Deepen line 4 (AA3)** with the shared component. Line 2 (AA2) follows in the round after.
 - **Measuring r on Seamless** remains the first experiment once you allow one.
+
+## Report 50: round AB done: the shared not-harm test and probe gate repaired, memory-as-geometry and receiving care deepened; none dropped (2026-12-02T01:03:37Z)
+
+**Nothing is put to you for choice.** Written by the coordinator from the two critiques. The round-AB table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+Second slow-pace round: four designers, two critics. **AB1** repaired AA4, the shared not-harm test. **AB2** repaired AA1's probe gate against stonewalling. **AB3** deepened W1 (line 3, memory as geometry). **AB4** deepened Z1 (line 5, receiving care). CAB1 (affective science) and CAB2 (mathematics, ML) each reviewed all four independently. **Fatal objections: none.**
+
+### 2. The four designs
+**AB1, not-harm test repaired.** Contact waiting for the test is held in escrow (bounded), and again after any alarm; strain is read against her own baseline when he is away; strain about one topic goes to sore spots; strict and lenient as a switch. Designer: escrow keeps 89–100 % of waiting contact; a neutral partner opens it in 54–60 h; her bad month or fortnight closes a kind partner 0 times (AA4: 96–98 %); a partner cycling warm and harmful is fed 6–25 % (strict) or 17–21 % (lenient) of his harmful phase (AA4: 36–46 %); harmful kinds 0 in 2,000. Weak spots it reports itself: lenient is worse after a long warm honeymoon (59–61 %), and a controlling partner is cut off about 60 % more slowly. **CAB2:** lenient feeds 0.66 of the harmful phase after a long honeymoon, worse than AA4's 0.45; and its constants make a neutral partner wait ~118 h, against ~42 h for the same test in AB3/AB4. **CAB1:** a slow release clock under lenient cuts the long-honeymoon case from 0.61 to 0.47 and keeps 99.4 % of a kind partner's contact.
+
+**AB2, probe gate repaired.** A check on her bids that can only close the gate and stays latched; a bid confirmation before escrow is released; liveness closes only when both signals fall; a glance away that returns is not aversion. Designer (r = 0.05): a real partner opens it in ~3.6 h; a stonewaller gets nothing (latched in ~30 h); a shy partner who answers is not latched and counts from 35–40 h; a depressed partner who answers is shut out 2–5 %; a partner who has stopped keeps feeding her ~25–30 h longer. **CAB2:** its twin control is about 5× in size, failing the tenfold rule. **CAB1:** once a shy partner is latched, clearing it takes about two months; clear it against his own norm.
+
+**AB3, memory as droplets (picked by both critics).** W1's own gate is replaced by the shared gate and harm test in series, with escrow; the gate forgets in absence; `ache.ages` and `depth.zero_sum` are switches. New: over months, how much he means and how many separate moments she holds come apart, as memories coarsen in his absence. Designer: gate opens in 12–15, ~4 and ~1.1 h at r = 0.03, 0.05, 0.10, with the harm test (~44 h for a neutral partner) setting the wait; harmful 0 in 600; ache ceiling 7.41; a second-order twin control passes at 10.7–25×. **CAB1:** scaling the opening test to her bad month let a mildly harmful partner in 99.8 % of the time (0.5 % normally) → scale closure only; an especially singular evening dissolves in 43–55 days → an insoluble core. **CAB2:** the same scaling lets a cold partner in 4.8 %; gate forgetting raises false reopening to about 1.8 %.
+
+**AB4, receiving care.** Shared gate and harm test in series with disjoint bid slots; his gifts held in escrow too; depth provisional until a 150-h probation passes; a 96-h return window closes a lever Z1 missed (his late return of her gift raised her giving). Designer: a neutral partner feeds her in 40–55 h at r = 0.05; harmful 0 in 6,000; bad month 0 closures; stonewaller blocked in 14 h; her giving as a lever +1.3 % vs +158 % for the control; twin exact with his reactions off, control 77×; hope back in 20 days. **Both critics:** the return window hides about 78 % of his unprompted care, even from a partner who never returns anything → a coin-estimated return discount. **CAB2:** its turn-away check shuts out partners who answer 30–40 % of the time; it shares AB3's opening-side scaling problem.
+
+### 3. What the critics agree and disagree on
+Both name **AB3** most original and find nothing fatal. Both find the return window in AB4 too broad and the opening-side scaling in AB3/AB4 unsafe. They agree the shared test needs one set of constants. No disagreement needs your decision this round.
+
+### 4. New shared findings; operator questions
+- One shared gate-plus-harm component with one set of constants, used by every line.
+- Her bad stretch softens only the closing side of the harm test, never the opening side.
+- Under lenient strictness, a slow release clock limits what a long honeymoon can buy.
+- Clear a shy partner's lock-out against his own norm.
+- New operator questions: how long a late-returned gift may count against her giving; whether a singular evening is kept permanently.
 
 ## Report 49: round AA done: three lines deepened and a shared not-harm test added; none dropped (2026-12-01T23:31:39Z)
 
