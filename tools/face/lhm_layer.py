@@ -1,6 +1,6 @@
 """Her long hair (Q53 option b): add what LHM++ reconstructs below her head to the live avatar zip.
 Input: LHM++'s canonical T-pose Gaussians as a standard 3DGS .ply (training/face_lhm run.sh), and a LAM-format avatar
-zip (the live her_uika_lam.zip, D170). Steps:
+zip (written for D170's her_uika_lam.zip, since removed; the live face is FLAME mode, D187). Steps:
   1. align LHM++'s cloud to the avatar's Gaussians: a coarse start (both are y-up and face +z; LHM++'s top part is
      scaled and moved onto the avatar's extent), then a trimmed similarity ICP (Umeyama) on the avatar's head;
   2. keep LHM++'s Gaussians the avatar lacks: farther than --keep-mm from every avatar Gaussian (the long hair below
@@ -8,7 +8,7 @@ zip (the live her_uika_lam.zip, D170). Steps:
   3. append them to the zip as Gaussians on their own vertices (offset 0, no expression motion), skinned as the
      nearest avatar Gaussian is, so they turn with her as the neck and shoulders already do.
 Colours: 3DGS stores degree-0 spherical harmonics; LAM's offset.ply stores RGB in [0, 1]: rgb = 0.5 + C0 * f_dc.
-    uv run python -m tools.face.lhm_layer --lhm her_lhm_tpose.ply --avatar ~/affect-models/avatars/her_uika_lam.zip \
+    uv run python -m tools.face.lhm_layer --lhm her_lhm_tpose.ply --avatar <a LAM-format avatar zip> \
         --out assets/uika_her/her_uika_lhm.zip
 """
 from __future__ import annotations

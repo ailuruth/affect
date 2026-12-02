@@ -2317,3 +2317,49 @@ She smiles and laughs with her teeth showing. So the template-fitted mapping, no
 **Removed:** the probe build (her_fate_probe.zip).
 
 **Unpacked for the fit:** ~/affect-models/face/her_fate_work holds INSTA's images and flame folders from the tar (370 MB), plus the blendshape and mapping npz files.
+
+## D187. Q62 answered: (d) live, her FATE face in FLAME mode with her own ARKit-to-FLAME mapping; the old face and the unchosen builds removed (operator, 2026-12-02; recorded 2026-12-02T03:14:46Z)
+
+**Installed:** tools/install_avatar.py ~/affect-models/avatars/her_fate_flame_d.zip. engine/config/avatar.txt now names her_fate_flame_d.zip (sha256 2defb129…, locked).
+
+**Checked on the default page, with no override:**
+- mode "flame (d …)", 60 fps;
+- smile read back 0.47 at 1.0;
+- Chrome tree peak 2.44 GB.
+
+**Removed (with their models.lock entries):**
+
+| File | Size | What it was |
+|---|---|---|
+| her_uika_lam.zip | 26 MB | the old face (D170) |
+| her_fate_flame.zip + .drive.json | 88 MB | build (a) |
+| her_fate_flame_c.zip + .drive.json | 89 MB | build (c) |
+| her_fate_lam.zip | 24 MB | build (b) |
+
+- **Comparison:** none of the builds is needed for it. Their numbers stand in Q62 and the entries above, and each rebuilds with one command from ~/affect-models/avatars/her_fate/her.
+- **Kept:**
+  - front.zip, the ARKit template every converter needs, (d) included;
+  - lam_sample_p2-1.zip (4 MB), LAM's sample: engine/boundary/server.py falls back to it when avatar.txt is missing;
+  - her_fate/her, the FATE export;
+  - ~/affect-models/face/her_fate_work(.tar), (d)'s inputs.
+- **No other old-face files were found** under ~/affect-models or ~/.cache. The webrender demo went under Q61, and the UIKA exports earlier.
+- **Docs:** lhm_layer.py's docstring no longer names the removed zip. uika_to_flame_zip.py's shows the (d) command.
+
+**Tests:** 523 passed, 3 skipped, 2 xfailed.
+
+### The whole live stack measured concurrently with her FATE page: at most 11.71 GB of 12 (2026-12-02T03:14:46Z)
+
+**The run:** for 240 s these ran at the same time, with no voice measurement under way:
+- tools/voice/stack_mem.py ming_live (the load session: core, both recognisers, the idle Claude pool of 3 and MaAI; plus Ming's speed runs);
+- tools/d181_load.py;
+- the FATE page held in headless Chrome by tools/face_check.py, with build (a) still the default when the run began.
+
+| Part, peak while all ran | GB |
+|---|---|
+| load session + Ming, summed per sample (stack_mem) | 8.95 |
+| Chrome tree with her FATE page | 2.53 |
+| D181's parts (AEC3, backchannel detector, learned mouth) | 0.23 |
+| **sum of the peaks (an upper bound)** | **11.71** |
+
+- **The method:** a per-sample sum over all four failed. My sampler's Chrome pattern began with "--", so pgrep read it as an option and never matched Chrome. The figure is therefore the sum of separate peaks, which is no lower than any per-sample total.
+- **The result:** about 0.3 GB under the cap, replacing the composed 11.6. (d)'s page measured 2.44–2.50 GB, at or below (a)'s 2.53, so the bound holds for the live face.

@@ -18,6 +18,9 @@ Everything here derives from FLAME 2023 (academic licence): written under ~/affe
 For her FATE avatar (D180), whose expression basis is FLAME 2020's: the mapping is fitted here on the avatar given,
 so it is in that avatar's own basis.
     uv run python -m tools.face.uika_to_flame_zip --avatar <her_fate>/her --out <avatars>/her_fate_flame.zip
+With her own mapping (path d, live since D187; tools/face/own_mapping.py writes the npz):
+    uv run python -m tools.face.uika_to_flame_zip --avatar <her_fate>/her --mapping <own_mapping.npz> \
+        --max-template-residual-mm 15 --out <avatars>/her_fate_flame_d.zip
 """
 from __future__ import annotations
 

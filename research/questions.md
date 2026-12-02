@@ -2,7 +2,7 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Q62. Her FATE face: which expression route goes live? (updated 2026-12-02 with (d), her own mapping)
+## ~~Q62~~ (answered 2026-12-02T03:14:46Z: (d), FLAME mode with her own mapping; D187). Her FATE face: which expression route goes live? (updated 2026-12-02 with (d), her own mapping)
 
 **Your check first: the weak smile was the mapping, not the training.**
 - **The test:** her avatar was driven directly with the tracker's FLAME expression from two frames of her video, a full smile (frame 995) and a laugh (frame 592).
