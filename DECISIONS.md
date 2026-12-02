@@ -2363,3 +2363,13 @@ She smiles and laughs with her teeth showing. So the template-fitted mapping, no
 
 - **The method:** a per-sample sum over all four failed. My sampler's Chrome pattern began with "--", so pgrep read it as an option and never matched Chrome. The figure is therefore the sum of separate peaks, which is no lower than any per-sample total.
 - **The result:** about 0.3 GB under the cap, replacing the composed 11.6. (d)'s page measured 2.44–2.50 GB, at or below (a)'s 2.53, so the bound holds for the live face.
+
+### Q53 reopened for her FATE face: FATE already carries her long hair on one side; keeping it is recommended (2026-12-02T03:16:23Z)
+
+- **What FATE has:** with her FATE face live (D187), front-on and at 45°:
+  - her hair falls past the shoulder on her right side and stops at the shoulder on her left;
+  - her top is black, as in her video.
+- **What LHM would add:** the prepared package (Q53 (b), assets/face_lhm_upload.tar.gz) would add hair and shoulders from the reference images. Those wear a white T-shirt, so the result would clash with FATE's black top.
+- **The question:** Q53 now asks whether LHM is still needed, recommending (a), keep FATE's hair. Nothing runs either way until the operator starts it.
+- **Also seen at 45°:** the back of her head is blurry and an earring shows twice, from FATE's completion of the unseen side. That is recorded, not fixed.
+- **Housekeeping:** a stale .git/ORIG_HEAD.lock (empty, 12:01 KST, no git process running) blocked the pull and was removed.

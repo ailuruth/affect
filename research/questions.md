@@ -221,6 +221,22 @@ Nothing runs on them until you answer. The video plan (FATE, D173/D174) is uncha
 - **Q51** (Kyutai lag numbers for BC1, the ε_T cost) is **moot**, since the route budgets were BC1's subject. **Q52** and **Q53** stand, but Q53 (long hair) may be superseded by the video-trained avatar.
 - **The ArcFace exception** in tests/test_imports.py, which lets the asset tools import insightface, is covered by decision 3 (ArcFace frame filtering) and by D167.
 
+## Q53 (reopened 2026-12-02T03:16:23Z for her FATE face). Her long hair: is the LHM package still needed?
+
+**What her live FATE face (D187) already has:** looked at front-on, at 45° and at the rig's 45° limit:
+- **Hair:** on her right side it falls past the shoulder onto the chest; on her left side it ends at the shoulder.
+- **Clothing:** her top is black, as in her video, not the white T-shirt of the reference images.
+- **At 45°:** the back of her head is blurry, and an earring shows twice (FATE's completion of the unseen side).
+
+**Options:**
+- **(a) Recommended: keep FATE's hair as it is.** It comes from her own video and matches her black top.
+- **(b) Run the prepared LHM package** (assets/face_lhm_upload.tar.gz, one GPU run you start).
+  - It adds hair and shoulders reconstructed from the reference images. Those show a white T-shirt, so they would not match FATE's black top.
+  - Its Mac-side merge (tools/face/lhm_layer.py) was tested on the old face's zip and needs a retest on the FLAME-mode zip.
+- **(c) Wait** for a long-hair method with released code.
+
+**Default if you don't answer:** (a). Nothing runs.
+
 ## Q53. Her long hair: the references show it past the shoulders, UIKA stops at the shoulders. How to add it? (2026-11-30T22:15:44Z)
 
 **The gap:**
