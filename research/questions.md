@@ -51,6 +51,69 @@ Group A of the clean-up is done. These six were not clearly covered by your inst
 | 5 | ~/affect-models/runtime/face/webrender | 128 MB | a copy of LAM's demo repository; tools/face_check.py reads one demo file from it; not the live renderer | **keep** until her FATE face is measured; then remove |
 | 6 | ~/.cache/hyperframes and ~/.cache/node | 194 MB + 53 MB | probably other projects | **keep** (not this project's) |
 
+## Q63. Her face: keep her FATE 3D head, or move to a 2D neural talking head on a cloud GPU? (2026-12-02T06:10:44Z)
+
+**The comparison by eye:** open `assets/screens/face2d/compare/index.html` (local, git-ignored) and press "Play all".
+- **What it shows:** each row is one clip, with her live FATE face beside each candidate, all from the same controls.
+- **The clips:** neutral → full smile → back; two blinks; brows up then down; jaw open; a slow head turn of ±25°; and 10 s of Ming af_bella speech, whose sound plays from the first video.
+- **The same rows as single videos:** `compare/<clip>.mp4`.
+
+**What was run:** each candidate with its own code, weights and settings, from front.png, on this M1 Pro (16 GB).
+
+| | Speed (fps, 512 px; 25 needed) | First frame | Peak memory | Identity (CSIM to front.png, mean over clips) | Lip sync (Sync-C ↑ / Sync-D ↓) | Disk |
+|---|---|---|---|---|---|---|
+| **Her FATE face (live now)** | 60 on the page | — | Chrome 2.5 GB | 0.61 | 4.38 / 10.08 | — |
+| **LivePortrait** (its Apple Silicon path) | 0.9 | 7.4 s | 5.3 GB | 0.94 | 1.27 / 13.04 | 1.8 GB |
+| **LivePortrait-MLX** (FasterLivePortrait's MLX port) | 2.3; its fastest "ultra" mode 4.7, but its slowest frames still take 0.44 s | 2.1 s | 5.6 GB | 0.89 | 1.61 / 12.73 | 2.8 GB |
+| **Ditto** (PyTorch; its streaming mode) | 0.76 | 10.2 s | 5.8–6.1 GB | 0.93 | 6.24 / 8.60 offline; 5.61 / 9.21 streaming | 3.3 GB |
+| **MuseTalk 1.5** | did not run: 17.8 GB at its published batch 20 (swapping); 11.6 GB before the first frame at batch 4 | — | — | — | — | 5.7 GB |
+
+**What the numbers say:**
+- **Look:** all three 2D methods look like her real photo. Hair, skin, the white shirt and the teeth are all intact, with none of FATE's cut-off hair, smears or dark patches. Their identity scores (0.89–0.94) are far above FATE's (0.61).
+- **Speed:** none runs near real time on this Mac. The best clean figure is 2.3 fps, a tenth of what is needed. The reason is compute: LivePortrait needs about 15 ms per frame on an RTX 4090 (its own speed table), and this Mac's GPU is roughly 15× slower.
+- **Memory:** none fits beside the live stack under the 12-GB cap. Without the FATE page the stack uses about 9.2 GB, leaving 2.8 GB; each candidate needs 5.3–6.1 GB.
+- **Lip sync** (SyncNet, the reference implementation, as the lip-sync papers report it; on the 10-s Ming clip):
+  - **Ditto is best (Sync-C 6.2):** it takes its mouth from the voice audio itself.
+  - **Her FATE face is next (4.4),** with the engine's full learned mouth.
+  - **LivePortrait and its MLX port barely sync (1.3–1.6).** They are driven by my mapping of the engine's mouth onto LivePortrait's controls, which carries only the jaw opening and pucker, not the lip shapes. This low score measures that mapping, not the renderer. A fuller mapping, or an audio-to-motion model such as JoyVASA (which FasterLivePortrait supports), would be needed.
+  - **For scale:** real talking-face video typically scores about 7–8.
+
+**How the engine would drive them:**
+
+| | Drive from the engine | Controls exposed |
+|---|---|---|
+| **LivePortrait and its MLX port** | The ARKit-52 stream maps onto its published edits:<br>• smile and eyebrow sliders;<br>• its eye- and lip-retargeting networks for blink and jaw;<br>• pouting;<br>• gaze;<br>• head pitch, yaw and roll directly. | All listed in the cell on the left. It takes no audio itself: the mouth comes from the engine's learned mouth (ARKit), as in these clips. |
+| **Ditto** | Its mouth comes from the voice audio itself. | • head-pose offsets;<br>• expression keypoint offsets (the same space as LivePortrait);<br>• an "emo" input that is an 8-way emotion category. Under the brief's principles that input would stay fixed at its default. |
+| **MuseTalk** | The voice audio. | None: lips only, over a looping base video. |
+
+**Licences** (details and URLs in research/face2d/sources.md):
+- **LivePortrait:** code and weights MIT. Its bundled InsightFace detector models are non-commercial research only.
+- **The MLX port:** MIT; it uses OpenCV plus its own landmark model, not InsightFace.
+- **Ditto:** code and weights Apache-2.0. It also bundles the InsightFace detectors (non-commercial) and a HuBERT ONNX model of unstated origin.
+- **MuseTalk:** code and weights MIT, but trained on HDTF, whose owner must be asked about commercial use. Two of its helper models (face parsing, S3FD) state no licence.
+
+**What real time would need: one cloud GPU, as the commercial products use, streaming video to the page over WebRTC.**
+- **Published speeds:**
+  - LivePortrait: about 60 fps on an RTX 4090;
+  - FasterLivePortrait (TensorRT): 30+ fps on an RTX 3090;
+  - MuseTalk: 30+ fps on a V100;
+  - Ditto: real-time online mode with TensorRT on Ampere GPUs.
+- **Prices:**
+  - RunPod: RTX 4090 /bin/zsh.89/h (/bin/zsh.34/h on community cloud), L4 /bin/zsh.69/h.
+  - Modal: L4 /bin/zsh.74/h, A10 /bin/zsh.99/h.
+- **What would leave the Mac:** the engine's expression stream (and, for Ditto or MuseTalk, the agent's synthesised voice) and her reference image. None of your own data would leave. It is still a paid service with data leaving the Mac, so it is your decision.
+- **Nothing has been started or spent.**
+
+**Options:**
+- **(a) Keep her FATE face live.** It runs locally at 60 fps, with its known flaws.
+- **(b) Recommended: Ditto on one cloud GPU,** using its published streaming path (TensorRT online config for Ampere-or-newer GPUs).
+  - Its mouth comes from the agent's voice audio: the best lip sync measured here (Sync-C 6.2), with identity 0.93.
+  - Its renderer is LivePortrait's, so the engine's smile, brows, gaze and head pose go in as keypoint offsets, as in these clips. Its "emo" category input stays fixed at the default. It adds natural blinks and small head motion of its own.
+  - **GPU and cost:** its authors tested on an A100; an RTX 4090 or A40 should also work (TensorRT on Ampere or newer). That is $0.34–0.89 an hour on RunPod for a 4090, or $2.09 for an A100.
+  - **First step, with your yes:** one short paid test, about an hour on one GPU and a few dollars at most, measuring real fps and the delay to the page over WebRTC. FATE stays live until then.
+- **(c) LivePortrait on one cloud GPU,** driven only by the engine's ARKit stream. It has the best identity (0.94) and the most direct control, but weak lip sync with the engine's mouth (1.3) unless an audio-to-motion model is added.
+- **(d) Wait** for a faster Apple Silicon method. None exists today: the successors (SoulX-FlashHead, IMTalker, PersonaLive) are CUDA-only.
+
 ## Operator decision, 2026-12-02 (from chat; recorded 2026-12-02T04:05:22Z): the face may move to a 2D neural talking head; evaluate the open ones (Q63 to follow)
 
 **Why:** her FATE Gaussian head looks wrong live:

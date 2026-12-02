@@ -2386,3 +2386,37 @@ She smiles and laughs with her teeth showing. So the template-fitted mapping, no
 - **assets/face_lhm_upload.tar.gz** was already gone, taken in an earlier clean-up.
 - **research/build/face-avatar.md** keeps its LHM notes as history, with a line saying they were removed.
 - **Tests:** the face, lock and install tests pass (44).
+
+### Q63 put to the operator: the open 2D neural talking heads measured on this Mac; none runs near real time locally; Ditto on a cloud GPU recommended (2026-12-02T06:26:31Z)
+
+**The setup** (the operator's 2026-12-02 face direction):
+- **Harness:** research/face2d/ (README, sources.md).
+- **Environments:** ~/affect-models/face2d/: LivePortrait 1.8 GB, flp_mlx 2.8, ditto 3.3, MuseTalk 5.7, eval (SyncNet) 0.7. All outside git.
+- **Clips, metrics and the side-by-side page:** assets/screens/face2d/, git-ignored.
+- **Inputs:** front.png; the calmest 8 s of her video, frames 381–572, as MuseTalk's base; 10 s of Ming af_bella speech; the engine's learned mouth.
+- **Clips:** smile, blink, brows, jaw, turn ±25° and speech.
+- **Each method as published,** with these recorded changes:
+  - Ditto: device fields set to mps in a copy of its PyTorch config; one loader line passing the device to modules that take one.
+  - MuseTalk: device set to mps, and fp32, since torch 2.0.1's MPS fails on its fp16 group norm.
+  - LivePortrait: none (its macOS requirements and MPS fallback).
+  - The MLX port: none (its quality profile; the speed, turbo and ultra profiles timed on speech).
+
+**Results** (M1 Pro 16 GB; CSIM = ArcFace buffalo_l to front.png; Sync = SyncNet reference implementation, syncnet_v2):
+
+| | fps (512 px) | First frame | Peak memory | CSIM | Sync-C / Sync-D |
+|---|---|---|---|---|---|
+| FATE (live) | 60 page | — | Chrome 2.5 GB | 0.61 | 4.38 / 10.08 |
+| LivePortrait (MPS) | 0.9 | 7.4 s | 5.3 GB | 0.94 | 1.27 / 13.04 |
+| LivePortrait-MLX, quality | 2.3 | 2.1 s | 5.6 GB | 0.89 | 1.61 / 12.73 |
+| LivePortrait-MLX, ultra | 4.7 (p95 frame 0.44 s) | 0.6 s | 5.8 GB | 0.90 | 0.68 / 13.49 |
+| Ditto, offline | 0.85 | — | 6.1 GB | 0.93 | 6.24 / 8.60 |
+| Ditto, streaming | 0.76 | 10.2 s | 5.8 GB | — | 5.61 / 9.21 |
+| MuseTalk 1.5 | no run | — | 17.8 GB at batch 20 (swapping); 11.6 GB before the first frame at batch 4; 13.7 GB preparing a 4-s base | — | — |
+
+- **Why LivePortrait is slow on MPS:** its 3-D grid_sample has no MPS kernel in torch 2.3, so it falls back to the CPU.
+- **LivePortrait's low Sync:** it reflects my ARKit-to-LivePortrait mouth mapping (jaw and pucker only).
+- **Memory:** none fits beside the stack under 12 GB (about 9.2 GB without the FATE page).
+
+**The recommendation:** (b) Ditto on one cloud GPU (TensorRT online path), with a short paid test first. That is the operator's call: paid, and data leaves the Mac. Nothing was started or spent, and FATE stays live and installed.
+
+**Disk:** free disk is 32 GB. pip's cache was purged; uv's cache was left alone, locked by another uv process.
