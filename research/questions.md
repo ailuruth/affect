@@ -2,29 +2,41 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
-## Q62. Her FATE face: which expression route goes live? (updated 2026-12-02T02:30:59Z)
+## Q62. Her FATE face: which expression route goes live? (updated 2026-12-02 with (d), her own mapping)
 
-**Same identity in every build:** all three are built from the same 112,070 Gaussians, and their ArcFace CSIM to front.png is equal within 0.01 at every yaw.
+**Your check first: the weak smile was the mapping, not the training.**
+- **The test:** her avatar was driven directly with the tracker's FLAME expression from two frames of her video, a full smile (frame 995) and a laugh (frame 592).
+- **The result:** she smiles and laughs with her teeth showing. FATE learned her smile; the template-fitted ARKit-to-FLAME mapping does not reach it.
 
-**What differs is how her face moves.** The page's own readback (MediaPipe on the canvas) of each target asked at full strength, plus a look at her face speaking (a learned-mouth frame) and smiling:
+**(d) is new: her own mapping.** It is fitted on her 1,215 frames where MediaPipe found a face:
+- input: the 52 blendshapes MediaPipe reads from each frame, with the page's own model file;
+- target: the tracker's FLAME expression, jaw and eyes for the same frame.
 
-| | (a) FLAME mode: FATE's model only (installed, as instructed) | (b) topology mode: the published ARKit blendshapes (as D170) | (c) FLAME mode plus the template residual (`--residual`) |
-|---|---|---|---|
-| smile at 1.0 | 0.004 (no smile) | 0.13 | 0.13 |
-| jaw open | 0.49 | 0.71 | 0.53 |
-| brows up / down | 0.03 / — | 0.26 / 0.47 | 0.25 / 0.45 |
-| blink | 0.13 | 0.27 | 0.27 |
-| speaking mouth | clean | **torn** (dark, ragged patches inside the open mouth) | clean |
-| Chrome peak | 2.53 GB | 1.87 GB | 2.52 GB |
+On the held-out fifth of frames its error is 0.055, against 0.190 for predicting her average face. The fit keeps every FLAME coefficient within ±3, the same rule as the template fit. All four builds have the same identity (CSIM equal within 0.01 at every yaw).
+
+The page's own readback (MediaPipe on the canvas), each target asked at full strength:
+
+| | (a) FLAME mode, template mapping (installed now) | (b) topology mode (as D170) | (c) FLAME mode plus template residual | **(d) FLAME mode, her own mapping** |
+|---|---|---|---|---|
+| smile at 1.0 | 0.004 | 0.13 | 0.13 | **0.47** |
+| jaw open | 0.49 | 0.71 | 0.53 | **0.74** |
+| brows up / down | 0.03 / — | 0.26 / 0.47 | 0.25 / 0.45 | **0.34 / 0.56** |
+| blink | 0.13 | 0.27 | 0.27 | **0.48** |
+| speaking mouth | clean | **torn** | clean | clean |
+| jaw fully open | dark inside | torn | torn at the corners, dark inside | dark inside, no tearing |
+| Chrome peak | 2.53 GB | 1.87 GB | 2.52 GB | 2.50 GB |
+
+**What (d) does less well:**
+- **Cross-talk:** blink and brows-up also move her mouth a little, because in her video those came together with other expressions.
+- **Mouth interior:** with the jaw fully open, the inside of the mouth is dark and rough. It is the same in (a) and (c), so it is FATE's own mouth, not the mapping. Speech rarely opens the jaw that far.
 
 **Options:**
-- **(a)** Keep FLAME mode: a clean speaking mouth, but almost no smile, brows or blink.
-- **(b)** Topology mode: the widest range and the least memory, but her open mouth tears.
-- **(c) Recommended:** FATE's own model where it reaches (clean mouth), plus the template's part for what it cannot hold (smile, brows, blink).
-  - (c) is the "hybrid" that Q52 declined for the UIKA face; asked again here because FATE's own expression range is much narrower.
-  - It leaves the whole stack at about 11.6 GB of 12.
+- **(a)** Keep as is: clean mouth, almost no smile, brows or blink.
+- **(b)** Topology mode: the widest range of the old three, but her open mouth tears.
+- **(c)** FLAME plus the template's residual: the "hybrid" Q52 declined; smile 0.13.
+- **(d) Recommended:** FLAME mode only, with her own mapping. It has the widest range of all four, a clean mouth, and no template hybrid. Its one cost is the cross-talk above. It leaves the stack at about 11.6 GB of 12.
 
-Each is one command: tools/install_avatar.py with her_fate_flame.zip, her_fate_lam.zip or her_fate_flame_c.zip.
+Each is one command: tools/install_avatar.py with her_fate_flame.zip, her_fate_lam.zip, her_fate_flame_c.zip or her_fate_flame_d.zip.
 
 ## ~~Q61~~ (answered 2026-12-01T15:42:45Z: 1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face is measured, 6 keep; D185). Disk clean-up, the items left to your call: keep or remove each? (2026-12-01T15:38:41Z)
 

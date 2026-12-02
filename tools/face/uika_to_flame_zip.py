@@ -54,9 +54,14 @@ def ridge_by_rule(avatar: Path, template: Path, limit: float = SD_LIMIT) -> tupl
 
 
 def build(out: Path, residual: bool, avatar: Path = HER, template: Path = TEMPLATE,
-          max_template_residual_mm: float = 5.0) -> dict:
+          max_template_residual_mm: float = 5.0, mapping=None, mapping_source: str | None = None) -> dict:
+    """mapping: a given ARKit-to-FLAME matrix [52, 109] (rows in ARKIT_52 order: 100 expression, jaw, two eyes as
+    axis-angle) instead of the template fit, e.g. one fitted on the subject's own frames (tools/face/own_mapping.py)."""
     d = np.load(avatar / "avatar.npz", allow_pickle=False)
-    ridge, M, res = ridge_by_rule(avatar, template)
+    if mapping is None:
+        ridge, M, res = ridge_by_rule(avatar, template)
+    else:
+        ridge, M, res = None, np.asarray(mapping, np.float64), None
     E = d["expr_dirs"].astype(np.float64)                 # [N, 3, 100]
     W = d["lbs_weights"].astype(np.float64)
     Jr = d["J_rest"].astype(np.float64)
@@ -106,16 +111,17 @@ def build(out: Path, residual: bool, avatar: Path = HER, template: Path = TEMPLA
     t = np.array(stats["frame_translation_m"], np.float64)
     Jx = d["J_expr_dirs"].astype(np.float64)              # [5, 3, 100]
     drive = {"source": "UIKA export (her/avatar.npz) + ARKit-to-FLAME fit (tools/face/arkit_to_flame.py)",
-             "path": "c (UIKA + template residual)" if residual else "a (UIKA's own expression model)",
+             "path": mapping_source or ("c (UIKA + template residual)" if residual
+                                        else "a (UIKA's own expression model)"),
              "ridge": ridge, "sd_limit": SD_LIMIT, "names": list(ARKIT_52),
              "parents": d["parents"].astype(int).tolist(), "J_rest": (Jr + t).tolist(),
              "J_shift": [(Jx @ M[k, :100]).tolist() for k in range(len(ARKIT_52))],
              "jaw_eyes": [M[k, 100:109].tolist() for k in range(len(ARKIT_52))]}
     side = out.with_suffix(".drive.json")
     side.write_text(json.dumps(drive))
-    vals = [v for v in res.values() if v]
+    vals = [v for v in res.values() if v] if res else []
     stats.update({"path": drive["path"], "ridge": ridge, "max_coef": round(float(np.abs(M[:, :100]).max()), 2),
-                  "fit_residual_median": round(float(np.median(vals)), 3), "targets": len(names),
+                  "fit_residual_median": round(float(np.median(vals)), 3) if vals else None, "targets": len(names),
                   "drive": str(side)})
     return stats
 
@@ -127,7 +133,14 @@ if __name__ == "__main__":
     a.add_argument("--avatar", type=Path, default=HER,
                    help="the export folder holding avatar.npz and arkit_to_flame.npz (FATE's her/ from fate_export.py)")
     a.add_argument("--max-template-residual-mm", type=float, default=5.0,
-                   help="the template-geometry guard; raise it only for an avatar of another identity than the template's")
+                   help="the template-geometry guard; raise it only for an avatar of another identity "
+                        "than the template's")
+    a.add_argument("--mapping", type=Path,
+                   help="path (d): an ARKit-to-FLAME mapping fitted on the subject's own frames "
+                        "(tools/face/own_mapping.py's npz) instead of the template fit")
     x = a.parse_args()
+    M = np.load(x.mapping.expanduser())["mapping"] if x.mapping else None
     print(json.dumps(build(x.out.expanduser(), x.residual, avatar=x.avatar.expanduser(),
-                           max_template_residual_mm=x.max_template_residual_mm)))
+                           max_template_residual_mm=x.max_template_residual_mm, mapping=M,
+                           mapping_source="d (the subject's own ARKit-to-FLAME mapping, tools/face/own_mapping.py)"
+                           if x.mapping else None)))

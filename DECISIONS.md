@@ -2283,3 +2283,37 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
   - it skips each training step whose checkpoint exists.
 
   So: unpack it into a set-up job folder, delete the checkpoints to redo, and run run.sh. This is written in training/face_fate/README.md.
+
+### Her FATE face's weak smile was the mapping; (d), her own ARKit-to-FLAME mapping, built and measured; Q62 reopened with four options (operator, 2026-12-02; 2026-12-02T02:55:07Z)
+
+**The check:** her FATE avatar was driven directly with the tracker's FLAME vectors (exp, jaw and eyes) from her video. The vectors came from ~/affect-models/face/her_fate_work.tar, and the frames were picked by MediaPipe:
+- frame 995: smile 0.98, jaw 0.08;
+- frame 592: smile 0.94, jaw 0.36.
+
+She smiles and laughs with her teeth showing. So the template-fitted mapping, not FATE's training, caused (a)'s 0.004 smile.
+
+**The fit (d):**
+- **Input:** MediaPipe FaceLandmarker's 52 blendshapes for each of her 1,299 INSTA frames (tools/face/frame_blendshapes.py, the page's own face_landmarker.task, mediapipe 1.2.3 Apache-2.0 in the ArcFace environment). A face was found in 1,215.
+- **Target:** the tracker's FLAME vector per frame (tools/face/flame_tracked.py: 100 exp, plus jaw and eyes from 6D to axis-angle).
+- **Method:** linear least squares with an intercept that is dropped, and a ridge (tools/face/own_mapping.py). The ridge was raised from the held-out best (0.01) to 1.0, so every coefficient stays within ±3 SD, the template fit's rule.
+- **Held-out error** on every 5th frame: 0.055, against 0.190 for the mean alone. R² for jaw pitch is 0.94.
+
+**The build:** uika_to_flame_zip.py now takes `--mapping` and wrote ~/affect-models/avatars/her_fate_flame_d.zip (84 MB, locked).
+
+**Readback at 1.0 (tools/face_check.py):**
+- smile 0.47 (c: 0.13; a: 0.004);
+- jaw 0.74;
+- brows up 0.34, down 0.56;
+- blink 0.48;
+- Chrome peak 2.50 GB, 60 fps.
+
+**Visual checks:**
+- The speaking mouth is clean.
+- With the jaw fully open, the inside of the mouth is dark in all FLAME builds; (c) also tears at the corners there, (d) does not.
+- (d) has cross-talk: blink and brows-up move the mouth a little.
+
+**Q62 now holds (a) to (d), with (d) recommended.** (a) stays installed until you answer.
+
+**Removed:** the probe build (her_fate_probe.zip).
+
+**Unpacked for the fit:** ~/affect-models/face/her_fate_work holds INSTA's images and flame folders from the tar (370 MB), plus the blendshape and mapping npz files.
