@@ -28,6 +28,12 @@ mkdir -p "$OUT"
 ls "$IN"/ref/front.png >/dev/null 2>&1 || fail "inputs/ref/front.png (REF's cleaned front view) is missing"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 
+# Retraining from a saved layout (e.g. ~/affect-models/face/her_fate_work.tar unpacked here): FATE reads only step 4's
+# output, so with it present steps 1-4 are skipped whole.
+if [ -f "FateAvatar/data/insta/$SUBJ/transforms_train.json" ]; then
+  step "1-4. skipped: FateAvatar/data/insta/$SUBJ already holds FATE's input layout"
+  NF=$(ls "FateAvatar/data/insta/$SUBJ/images" 2>/dev/null | wc -l)
+else
 step "1. frame filter (ArcFace against REF's views)"
 if [ -f "metrical-tracker/input/$SUBJ/front_frame.txt" ] && [ -f "$OUT/filter/report.json" ]; then echo "done before: skipped"; else
 conda activate MICA
@@ -96,6 +102,7 @@ if [ -d "$D/matted" ] && [ -z "$(ls "$D/matted"/*.png 2>/dev/null | head -1)" ];
 fi
 [ -f "$D/transforms_train.json" ] || fail "INSTA layout: no transforms_train.json"
 fi
+fi                                                                         # end of steps 1-4
 
 step "5a. FATE mono training"
 conda activate FateAvatar

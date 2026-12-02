@@ -2268,3 +2268,18 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
 - **Removed:** ~/affect-models/runtime/face/webrender (128 MB), as Q61 answered once her FATE face was measured (D186).
 - **Kept:** the one file tools/face_check.py read from it, LAM_WebRender's asset/test_expression_1s.json (1.4 MB, 973 frames, 52 names). It is now ~/affect-models/runtime/face/lam_demo_expression_1s.json, and the tool reads it there.
 - **Q62 is open,** so the old face's last file, her_uika_lam.zip (26 MB), stays until her FATE face's route is settled.
+
+### Her FATE run's working files kept on the Mac: ~/affect-models/face/her_fate_work.tar (operator, 2026-12-02; 2026-12-02T02:35:55Z)
+
+- **Where:** moved from ~/Downloads to **~/affect-models/face/her_fate_work.tar** (2.09 GB, sha256 6df5965b…). Never in git.
+- **What it holds,** in the job folder's own layout:
+  - FATE's input, FateAvatar/data/insta/her: transforms_train/val/test.json, and images, matted, seg_mask, depth and meshes for 1,300 frames;
+  - the tracker's checkpoints, metrical-tracker/output/her;
+  - the trained checkpoints, FateAvatar/workspace/insta/her: mono, and checkpoints_fullhead/fullhead.pth;
+  - the export, out/her (the her_fate.zip contents);
+  - the scripts as patched on the pod (setup.sh, run.sh, resume*.sh, fate_export.py), and all logs.
+- **To retrain without tracking:**
+  - run.sh now skips steps 1–4 whole when FateAvatar/data/insta/her/transforms_train.json exists;
+  - it skips each training step whose checkpoint exists.
+
+  So: unpack it into a set-up job folder, delete the checkpoints to redo, and run run.sh. This is written in training/face_fate/README.md.

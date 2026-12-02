@@ -53,3 +53,15 @@ likewise. SphereHead: unclear (Q55), treated as non-commercial if used.
 - **fate_export.py:** no `dict |=` (Python 3.8).
 - **Weights:** mica.tar, InsightFace's antelopev2 and buffalo_l, and MODNet are taken from weights_manual/ before Google Drive. The pack script bundles them from ~/Downloads or assets/flame/.
 - **run.sh is resumable:** every step whose output exists is skipped. Tracking is complete when checkpoint/ holds one .frame per source frame.
+
+## Retraining without tracking
+
+`~/affect-models/face/her_fate_work.tar` (2.1 GB, saved from the first run's pod) holds everything up to the trained
+avatar, in this folder's own layout:
+- FATE's input (FateAvatar/data/insta/her) and the tracker's checkpoints (metrical-tracker/output/her);
+- the trained checkpoints (FateAvatar/workspace/insta/her: mono, and checkpoints_fullhead/fullhead.pth);
+- the export (out/her), the scripts as patched on the pod, and every log.
+
+To retrain from it: after setup.sh, unpack it into this folder (`tar xf her_fate_work.tar`), delete the checkpoints you
+want redone, and run run.sh. With FateAvatar/data/insta/her/transforms_train.json present it skips steps 1-4 (the
+filter, MICA, the 7-hour tracking and the INSTA layout), and it skips any training step whose checkpoint is present.
