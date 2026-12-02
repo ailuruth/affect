@@ -33,7 +33,26 @@ STAMPS: list = []
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--batch", type=int, default=20, help="its --batch_size (published realtime default 20)")
+    ap.add_argument("--limit-gb", type=float, default=11.0, help="stop and record if the footprint passes this")
+    x = ap.parse_args()
     peak = measure.Peak()
+
+    def guard():                                         # a 16-GB Mac swaps hard past ~11 GB; record and stop
+        while True:
+            time.sleep(1.0)
+            if peak.peak > x.limit_gb:
+                OUT.mkdir(parents=True, exist_ok=True)
+                (OUT / f"metrics_batch{x.batch}.json").write_text(json.dumps({
+                    "method": "MuseTalk 1.5", "batch_size": x.batch, "aborted": True,
+                    "reason": f"physical footprint passed {x.limit_gb} GB", "peak_gb": round(peak.peak, 2),
+                    "frames_done": len(STAMPS), "after_s": round(time.time() - T0, 1)}, indent=1))
+                print(f"ABORTED: footprint {peak.peak:.2f} GB > {x.limit_gb} GB after {len(STAMPS)} frames", flush=True)
+                os._exit(3)
+    import threading
+    threading.Thread(target=guard, daemon=True).start()
     os.chdir(M)
     sys.path.insert(0, str(M))
     OUT.mkdir(parents=True, exist_ok=True)
@@ -60,7 +79,7 @@ def main() -> int:
     sys.argv = ["realtime_inference.py", "--version", "v15", "--inference_config", str(cfg),
                 "--unet_model_path", "./models/musetalkV15/unet.pth",
                 "--unet_config", "./models/musetalkV15/musetalk.json",
-                "--result_dir", "./results/q63", "--fps", "25", "--batch_size", "20"]
+                "--result_dir", "./results/q63", "--fps", "25", "--batch_size", str(x.batch)]
     g = {"__name__": "__main__", "__file__": str(M / "scripts" / "realtime_inference.py"), "Q63_STAMPS": STAMPS}
     t_exec = time.time()
     exec(compile(src, "realtime_inference.py", "exec"), g)            # loads, prepares the avatar, infers
@@ -70,13 +89,14 @@ def main() -> int:
         shutil.copy(out_vid, OUT / "speech.mp4")
     import numpy as np
     st = np.array(STAMPS)
-    res = {"method": "MuseTalk 1.5", "commit": os.popen(f"git -C {M} rev-parse --short HEAD").read().strip(),
+    res = {"method": "MuseTalk 1.5", "batch_size": x.batch,
+           "commit": os.popen(f"git -C {M} rev-parse --short HEAD").read().strip(),
            "device": "mps fp32 (UNet, VAE, whisper) + CPU (preparation)", "avatar_prepared_this_run": prep,
            "native_size": "256x256 face crop, pasted into the 1280x704 base frame",
            "frames": int(len(st)), "script_wall_s": round(t_done - t_exec, 2),
            "generation_fps": round(float((len(st) - 1) / (st[-1] - st[0])), 2) if len(st) > 2 else None,
            "first_batch_s_after_start": None, "peak_gb": peak.stop(), "output": str(out_vid)}
-    (OUT / "metrics.json").write_text(json.dumps(res, indent=1))
+    (OUT / f"metrics_batch{x.batch}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res))
     return 0
 
