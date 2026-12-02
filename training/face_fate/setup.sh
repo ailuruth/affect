@@ -7,7 +7,11 @@
 # never written anywhere), or put FLAME2020.zip next to this script.
 # The two completion weights behind interactive links are placed by hand (README): weights/spherehead-ckpt-025000.pkl
 # and weights/modnet_webcam_portrait_matting.ckpt. Without them run.sh skips the completion step and says so.
-set -euo pipefail
+# Fixes from the first RunPod run (2026-12-02) are folded in: conda found on the machine before any install, the
+# Anaconda ToS accepted, no `set -u` (conda's deactivate scripts fail under it), pins for packages that moved, the
+# missing FateAvatar README steps, onnxruntime-gpu for InsightFace, and every weight Google Drive refused taken from
+# weights_manual/ first.
+set -eo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 MICA_SHA=af22e7a5810d474bc28a1433db533723d6bd2b07
 MT_SHA=c2a517244759d7eeaa0e84893d6748e75293f81a
@@ -16,12 +20,20 @@ FATE_SHA=d6fefa788d34761a6c0245358633327419a19b3a
 SUDO=$([ "$(id -u)" = 0 ] && echo "" || echo sudo)
 $SUDO apt-get update -qq && $SUDO apt-get install -y -qq git wget unzip ffmpeg cmake build-essential libgl1 \
   libglib2.0-0 libegl1 >/dev/null
+# conda already on the machine (RunPod images keep it in /opt/conda, off PATH) is used; only none at all installs one
+for c in "${CONDA_EXE:-}" /opt/conda/bin/conda "$HOME/miniconda3/bin/conda" "$HOME/anaconda3/bin/conda" /root/miniconda3/bin/conda; do
+  if [ -n "$c" ] && [ -x "$c" ]; then export PATH="$(dirname "$c"):$PATH"; break; fi
+done
 if ! command -v conda >/dev/null; then
   wget -q https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/mc.sh
   bash /tmp/mc.sh -b -p "$HOME/miniconda3"
+  export PATH="$HOME/miniconda3/bin:$PATH"
 fi
-CONDA_BASE=$("${CONDA_EXE:-$HOME/miniconda3/bin/conda}" info --base)
+CONDA_BASE=$(conda info --base)
 eval "$("$CONDA_BASE/bin/conda" shell.bash hook)"
+# newer conda refuses the default channels until their terms are accepted
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main >/dev/null 2>&1 || true
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r >/dev/null 2>&1 || true
 cd "$HERE"
 log() { echo; echo "== $(date -u +%H:%M:%SZ) $*"; }
 envexists() { conda env list | awk '{print $1}' | grep -qx "$1"; }
@@ -69,6 +81,11 @@ for pack in antelopev2:16PWKI_RjjbE4_kqpElG-YFqe8FpXjads buffalo_l:1navJMy0DTr1_
   fi
 done
 pip install -q opencv-python                      # the frame filter (tools/face/video_filter.py) runs here, with buffalo_l
+# InsightFace runs on the CPU with plain onnxruntime: the GPU build instead
+pip uninstall -y -q onnxruntime >/dev/null 2>&1 || true
+pip install -q onnxruntime-gpu
+python -c "import onnxruntime as o; p = o.get_available_providers(); print('onnxruntime providers:', p); \
+assert 'CUDAExecutionProvider' in p, 'no CUDA provider: InsightFace will run on the CPU'" || echo "WARNING: InsightFace on the CPU"
 conda deactivate
 
 log "metrical-tracker, as its install.sh does (its bare 'username and password input' line skipped)"
@@ -81,13 +98,26 @@ if [ ! -f metrical-tracker/data/head_template_mesh.obj ] && [ ! -d metrical-trac
   wget -q -O mesh.zip "https://keeper.mpdl.mpg.de/f/f158a430ef754edba5ec/?dl=1" && unzip -o -q mesh.zip -d metrical-tracker/data/ \
     && cp -r metrical-tracker/data/mesh/* metrical-tracker/data/ && rm -rf metrical-tracker/data/mesh && mkdir -p metrical-tracker/data/mesh_done
 fi
+sed -i 's/mediapipe==0\.10\.0\b/mediapipe==0.10.5/' metrical-tracker/environment.yml      # 0.10.0 left PyPI
 envexists tracker || conda env create -q -f metrical-tracker/environment.yml
 
 log "INSTA (data layout, matting, parsing), as its scripts/install.sh does"
 [ -d INSTA ] || git clone -q https://github.com/Zielon/INSTA.git
 (cd INSTA && git checkout -q "$INSTA_SHA")
+# pin torch and torchvision in INSTA's environment (unpinned, pip backtracked for hours)
+python3 - INSTA/scripts/environment.yml <<'PY'
+import re, sys
+p = sys.argv[1]; lines = open(p).read().splitlines(); pins = {"torch": "2.0.0", "torchvision": "0.15.1"}; seen = set()
+for i, l in enumerate(lines):
+    m = re.match(r"^(\s*-\s*)(torch|torchvision)(\b[^#]*)?$", l)
+    if m:
+        lines[i] = f"{m.group(1)}{m.group(2)}=={pins[m.group(2)]}"; seen.add(m.group(2))
+open(p, "w").write("\n".join(lines) + "\n")
+print("INSTA environment.yml pinned:", sorted(seen), "missing:", sorted(set(pins) - seen))
+PY
 (cd INSTA/scripts && { envexists rta || conda env create -q -f environment.yml; } \
   && if [ ! -d dependencies/RobustVideoMatting ]; then sed -i 's/^conda env create -f environment.yml$/true/' install.sh && bash install.sh; fi)
+conda run -n rta pip install -q --only-binary=:all: av==12.3.0          # RobustVideoMatting needs PyAV
 # FATE's patch (its README; the maintainer's answer in FateAvatar issue #4): dump the FLAME attributes its loader reads
 sed -i "s/^    params = \['exp'\]$/    params = ['exp', 'shape', 'eyes', 'jaw', 'eyelids']/" INSTA/scripts/transforms.py
 grep -q "params = \['exp', 'shape', 'eyes', 'jaw', 'eyelids'\]" INSTA/scripts/transforms.py || { echo "transforms.py patch failed"; exit 1; }
@@ -104,6 +134,12 @@ pip install -q torch==1.12.1+cu116 torchvision==0.13.1+cu116 torchaudio==0.12.1 
 conda install -y -q -c "nvidia/label/cuda-11.6.2" cuda-nvcc cuda-toolkit >/dev/null
 conda install -y -q -c conda-forge "gxx_linux-64=11" >/dev/null               # CUDA 11.6 accepts gcc <= 11
 export CUDA_HOME=$CONDA_PREFIX
+# the CUDA extensions include crypt.h, which the conda toolchain's sysroot lacks
+[ -f /usr/include/crypt.h ] && cp -n /usr/include/crypt.h "$CONDA_PREFIX/include/" || true
+# FateAvatar's README steps the environment.yml leaves out
+pip install -q functorch==0.2.1 libigl smplx pybind11 packaging
+conda install -y -q -c conda-forge eigen >/dev/null
+export CPATH=$CONDA_PREFIX/include/eigen3${CPATH:+:$CPATH}
 cd FateAvatar/submodules
 grep -q "<cstdint>" diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.h || \
   sed -i '1i #include <cstdint>' diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.h
@@ -113,6 +149,7 @@ pip install -q ./diff-gaussian-rasterization ./simple-knn
 pip install -q cmake dlib
 (cd 3DDFA_V2 && bash build.sh)
 (cd nvdiffrast && pip install -q .)
+if [ -d simple_phongsurf ]; then (cd simple_phongsurf && pip install -q .); else echo "WARNING: submodules/simple_phongsurf not found"; fi
 cd "$HERE/FateAvatar"
 mkdir -p weights
 cp ../flame2020/generic_model.pkl weights/
@@ -123,6 +160,10 @@ W shape_predictor_68_face_landmarks.dat \
   https://github.com/italojs/facial-landmarks-recognition/raw/master/shape_predictor_68_face_landmarks.dat
 W parsing_parsenet.pth https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/parsing_parsenet.pth
 W 79999_iter.pth "https://keeper.mpdl.mpg.de/f/a3c400dc55b84b10a7d1/?dl=1"     # the same face-parsing weights, INSTA's mirror
+for f in ../weights_manual/*; do                 # the bundled weights first (Google Drive refused them on quota)
+  case "$(basename "$f")" in mica.tar|antelopev2.zip|buffalo_l.zip) continue ;; esac     # placed above, not FATE's
+  [ -f "$f" ] && cp -n "$f" weights/
+done 2>/dev/null || true
 if [ ! -f weights/modnet_webcam_portrait_matting.ckpt ]; then
   if gdown -q --folder 1umYmlCulvIFNaqPjwod1SayFmSRHziyR -O /tmp/modnet && [ -f /tmp/modnet/modnet_webcam_portrait_matting.ckpt ]; then
     cp /tmp/modnet/modnet_webcam_portrait_matting.ckpt weights/
@@ -130,10 +171,6 @@ if [ ! -f weights/modnet_webcam_portrait_matting.ckpt ]; then
     echo "MODNet: place weights/modnet_webcam_portrait_matting.ckpt by hand (README)"
   fi
 fi
-for f in ../weights_manual/*; do
-  case "$(basename "$f")" in mica.tar|antelopev2.zip|buffalo_l.zip) continue ;; esac     # placed above, not FATE's
-  [ -f "$f" ] && cp "$f" weights/
-done 2>/dev/null || true
 # pre-cache the perceptual-loss networks torchvision and lpips download on first use
 python -c "import torchvision, lpips; torchvision.models.vgg16(weights=torchvision.models.VGG16_Weights.DEFAULT); lpips.LPIPS(net='vgg')" \
   >/dev/null 2>&1 || echo "VGG pre-cache failed; the first training step will download it"

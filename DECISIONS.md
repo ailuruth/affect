@@ -2238,3 +2238,27 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
   - both paths carry the learned lip channels (lower lip 0.13–0.14, upper lip 0.17), with the jaw at 0.37–0.44 and no smile;
   - the mouth holds still while paused (0.0 change).
 - **On her FATE face:** a peak frame of the learned mouth rendered on each build. It looks clean in FLAME mode (a) and in (c), and tears inside the open mouth in topology mode (b). Q62 is updated with this.
+
+### The FATE job takes the pod's fixes, so the next run works in one pass (operator, 2026-12-02; 2026-12-02T02:33:03Z)
+
+**What the job now does:** all fourteen fixes from the RunPod run are folded into training/face_fate/setup.sh, run.sh and fate_export.py, with a README section:
+- **conda:** an existing conda is put on PATH first; the ToS is accepted; no `set -u`.
+- **Pins:** mediapipe 0.10.5; INSTA's torch 2.0.0 and torchvision 0.15.1.
+- **Packages added:** av 12.3.0 in rta; onnxruntime-gpu for InsightFace.
+- **FateAvatar:** crypt.h; its missing README steps; simple_phongsurf with eigen and CPATH.
+- **INSTA:** the checkpoint/input link; matted/ PNGs moved up.
+- **fate_export.py:** .update() for Python 3.8.
+- **Weights:** bundled ones are used before Google Drive.
+- **run.sh is resumable** step by step.
+
+**Checked here:**
+- **Syntax:** bash -n on both scripts; fate_export.py compiles.
+- **The INSTA pin helper:** run on a test file.
+- **Against the real files at the pinned commits:**
+  - INSTA's environment.yml lists `torch` and `torchvision` unpinned under pip, as the helper expects;
+  - metrical-tracker's has mediapipe==0.10.0;
+  - its tracker.py saves checkpoint/<frame_id>.frame.
+
+**Not checked:** the scripts have not run end to end on a GPU.
+
+**The package:** not rebuilt. TextureSpace.zip is not on the Mac (D180), so the guarded pack script refuses.

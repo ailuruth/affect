@@ -42,3 +42,14 @@ stabilised video as `inputs/video.mp4`, and `inputs/ref/front.png`. Nothing to a
 
 **Licences:** FATE code MIT. MICA, metrical-tracker and INSTA: MPI non-commercial research licences; FLAME 2020
 likewise. SphereHead: unclear (Q55), treated as non-commercial if used.
+
+## Fixes from the first run (RunPod, 2026-12-02), folded into setup.sh and run.sh
+
+- **conda:** an existing conda (e.g. /opt/conda) is put on PATH before any install, the Anaconda ToS for pkgs/main and pkgs/r is accepted, and neither script uses `set -u` (conda's deactivate scripts fail under it).
+- **Pins:** metrical-tracker's mediapipe 0.10.0 (gone from PyPI) becomes 0.10.5. INSTA's pip torch and torchvision become 2.0.0 and 0.15.1 (unpinned, pip backtracked for hours).
+- **Packages added:** `av` 12.3.0 in the rta environment (RobustVideoMatting), and onnxruntime-gpu for InsightFace (it ran on the CPU).
+- **FateAvatar:** crypt.h is copied into the environment before the CUDA extensions build. The README steps the environment.yml leaves out are added: functorch 0.2.1, libigl, smplx, pybind11, packaging, nvdiffrast, simple_phongsurf (conda-forge eigen, CPATH), and 3DDFA_V2's build.sh.
+- **INSTA:** `<tracker output>/checkpoint/input` is linked to `../input`, and matting's PNGs, nested under the absolute output path, are moved up into `matted/`.
+- **fate_export.py:** no `dict |=` (Python 3.8).
+- **Weights:** mica.tar, InsightFace's antelopev2 and buffalo_l, and MODNet are taken from weights_manual/ before Google Drive. The pack script bundles them from ~/Downloads or assets/flame/.
+- **run.sh is resumable:** every step whose output exists is skipped. Tracking is complete when checkpoint/ holds one .frame per source frame.

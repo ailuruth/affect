@@ -9,11 +9,16 @@
 # 5. FATE: mono training; then, if the completion weights are present, pseudo views and the full-head avatar
 # 6. export: avatar.npz and testvectors.npz in the page's format -> her_fate.zip
 # A failing step stops the run with its name and still prints ALL_DONE (with failure).
-set -uo pipefail
+# Resumable: a step whose output already exists is skipped (rerun after a late failure without redoing the 7-h tracking;
+# delete a step's output to redo it). No `set -u`: conda's deactivate scripts fail under it.
+set -o pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE"
 exec > >(tee -a run.log) 2>&1
-CONDA_BASE=$("${CONDA_EXE:-$HOME/miniconda3/bin/conda}" info --base)
+for c in "${CONDA_EXE:-}" /opt/conda/bin/conda "$HOME/miniconda3/bin/conda" "$HOME/anaconda3/bin/conda"; do
+  if [ -n "$c" ] && [ -x "$c" ]; then export PATH="$(dirname "$c"):$PATH"; break; fi
+done
+CONDA_BASE=$(conda info --base)
 eval "$("$CONDA_BASE/bin/conda" shell.bash hook)"
 step() { echo; echo "== $(date -u +%H:%M:%SZ) $*"; }
 fail() { echo "FAILED: $*"; echo "ALL_DONE (with failure: $*)"; exit 1; }
@@ -24,6 +29,7 @@ ls "$IN"/ref/front.png >/dev/null 2>&1 || fail "inputs/ref/front.png (REF's clea
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 
 step "1. frame filter (ArcFace against REF's views)"
+if [ -f "metrical-tracker/input/$SUBJ/front_frame.txt" ] && [ -f "$OUT/filter/report.json" ]; then echo "done before: skipped"; else
 conda activate MICA
 python video_filter.py --video "$IN/video.mp4" --ref "$IN/ref" --out "$OUT/filter" --models "$HOME/.insightface" \
   || fail "frame filter"
@@ -43,16 +49,22 @@ front = min(range(sp["first"], sp["last"] + 1), key=lambda i: abs(rows[i].get("y
 Path(sys.argv[2], "front_frame.txt").write_text(f"{front - sp['first']:05d}")
 PY
 conda deactivate
+fi
 
 step "2. MICA identity"
+if [ -f "metrical-tracker/input/$SUBJ/identity.npy" ]; then echo "done before: skipped"; else
 conda activate MICA
 FR=$(cat "metrical-tracker/input/$SUBJ/front_frame.txt")
 rm -rf "$OUT/mica_in" && mkdir -p "$OUT/mica_in" && cp "metrical-tracker/input/$SUBJ/source/$FR.png" "$OUT/mica_in/$SUBJ.png"
 (cd MICA && python demo.py -i "$OUT/mica_in" -o "$OUT/mica_out" -a "$OUT/mica_arcface") || fail "MICA"
 cp "$OUT/mica_out/$SUBJ/identity.npy" "metrical-tracker/input/$SUBJ/identity.npy" || fail "MICA identity.npy"
 conda deactivate
+fi
 
 step "3. metrical-tracker"
+NF=$(ls "metrical-tracker/input/$SUBJ/source" | wc -l)
+NDONE=$(ls "metrical-tracker/output/$SUBJ/checkpoint/" 2>/dev/null | grep -c '\.frame$')
+if [ "$NDONE" -ge "$NF" ]; then echo "done before ($NDONE of $NF frames tracked): skipped"; else
 conda activate tracker
 cat > "metrical-tracker/configs/actors/$SUBJ.yml" <<YML
 # Tracker config
@@ -65,28 +77,43 @@ keyframes: [ 0, 1 ]
 YML
 (cd metrical-tracker && python tracker.py --cfg "configs/actors/$SUBJ.yml") || fail "metrical-tracker"
 conda deactivate
+fi
 
 step "4. INSTA layout (transforms with FATE's patch, matting, parsing)"
-NF=$(ls "metrical-tracker/input/$SUBJ/source" | wc -l)
+D=$HERE/FateAvatar/data/insta/$SUBJ
+if [ -f "$D/transforms_train.json" ]; then echo "done before: skipped"; else
 NTEST=$(( NF / 10 > 10 ? NF / 10 : 10 ))                                 # the last 10 % (>= 10 frames) held out
 mkdir -p "FateAvatar/data/insta"
-(cd INSTA/scripts && bash generate.sh "$HERE/metrical-tracker/output/$SUBJ/" "$HERE/FateAvatar/data/insta/$SUBJ/" "$NTEST") \
+# INSTA's transforms.py reads <tracker output>/checkpoint/input, which the tracker does not create
+[ -e "metrical-tracker/output/$SUBJ/checkpoint/input" ] || ln -s ../input "metrical-tracker/output/$SUBJ/checkpoint/input"
+(cd INSTA/scripts && bash generate.sh "$HERE/metrical-tracker/output/$SUBJ/" "$D/" "$NTEST") \
   || fail "INSTA generate.sh"
-[ -f "FateAvatar/data/insta/$SUBJ/transforms_train.json" ] || fail "INSTA layout: no transforms_train.json"
+# RobustVideoMatting's ImageSequenceWriter nests its PNGs under the absolute output path: bring them up into matted/
+if [ -d "$D/matted" ] && [ -z "$(ls "$D/matted"/*.png 2>/dev/null | head -1)" ]; then
+  find "$D/matted" -mindepth 2 -name '*.png' -exec mv -t "$D/matted" {} +
+  find "$D/matted" -mindepth 1 -type d -empty -delete
+  echo "matted/: $(ls "$D/matted"/*.png | wc -l) PNGs brought up from the nested path"
+fi
+[ -f "$D/transforms_train.json" ] || fail "INSTA layout: no transforms_train.json"
+fi
 
 step "5a. FATE mono training"
 conda activate FateAvatar
 cd FateAvatar
 WS=./workspace/insta/$SUBJ
+if ls "$WS"/checkpoints/*.pth >/dev/null 2>&1; then echo "done before: skipped"; else
 python train_mono_avatar.py --model_name FateAvatar --config ./config/fateavatar.yaml --root_path "./data/insta/$SUBJ" \
   --workspace "$WS" --name "$SUBJ" || fail "FATE mono training"
+fi
 CKPT=$(ls -t "$WS"/checkpoints/*.pth | head -1)
 if [ "${COMPLETION:-1}" = "1" ] && [ -f weights/spherehead-ckpt-025000.pkl ] && [ -f weights/modnet_webcam_portrait_matting.ckpt ]; then
   step "5b. FATE completion (SphereHead pseudo views, then the full head)"
+  if [ -f "$WS/checkpoints_fullhead/fullhead.pth" ]; then echo "done before: skipped"; else
   python train_generate_pseudo.py --model_name FateAvatar --config ./config/fateavatar.yaml --workspace "$WS" --name "$SUBJ" \
     || fail "FATE pseudo views"
   python train_full_avatar.py --model_name FateAvatar --config ./config/fateavatar.yaml --root_path "./data/insta/$SUBJ" \
     --workspace "$WS" --name "$SUBJ" || fail "FATE full avatar"
+  fi
   CKPT=$WS/checkpoints_fullhead/fullhead.pth
 else
   echo "completion skipped (COMPLETION=${COMPLETION:-1}; SphereHead or MODNet weights present: \

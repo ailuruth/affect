@@ -149,10 +149,10 @@ def main(argv=None) -> int:
                            [rot6d_to_matrix(jaw6), rot6d_to_matrix(eyes12[6:12]), rot6d_to_matrix(eyes12[0:6])])
         g, _ = m.gaussians(m.verts(expr, rots))
         aa = matrix_to_axis_angle(rots)
-        tv |= {f"f{k}_expr": expr.cpu().numpy()[None], f"f{k}_rotation": np.zeros((1, 3)),
+        tv.update({f"f{k}_expr": expr.cpu().numpy()[None], f"f{k}_rotation": np.zeros((1, 3)),
                f"f{k}_neck_pose": np.zeros((1, 3)), f"f{k}_jaw_pose": aa[2][None],
                f"f{k}_eyes_pose": np.concatenate([aa[3], aa[4]])[None], f"f{k}_translation": np.zeros((1, 3)),
-               f"f{k}_animated": g[idx].float().cpu().numpy(), f"f{k}_source": stem}
+               f"f{k}_animated": g[idx].float().cpu().numpy(), f"f{k}_source": stem})
     np.savez(out / "testvectors.npz", **tv)
     (out / "meta.json").write_text(json.dumps({"method": "FATE (zjwfufu/FateAvatar @ d6fefa7)", "gaussians": len(xyz),
                                                "flame": "FLAME 2020 (FATE's), 100 expression", "ckpt": x.ckpt.name,
