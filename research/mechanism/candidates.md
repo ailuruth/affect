@@ -520,3 +520,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AC):** liveness from his answers only; a new twin-test protocol (gate-reaching control, continuous measure, confidence lower bound); one canonical constant set cited by every design.
 
 **New operator questions (round AC):** none; the round-AB questions are now switches in AC2 and AC3.
+
+## IS-v2 round AD (candidates/is-v2-round-AD/) (table written by the coordinator from the critiques, added 2026-12-02T04:05:28Z)
+
+**Round AD (first round under the 2026-12-02 learning rule: shared gate canonical in form only; lines 2, 3, 5 deepened; critiques complete, CAD1–CAD2, each reviewing all four with hand-coding counts; 0 fatal). Both critics name AD3 most original. Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained. Hand-coding counts are rules / hand-set values / failed checks.
+
+| Id | Parent / field | Core | Hand-coding (CAD1; CAD2) | Named most original by | Fatal |
+|---|---|---|---|---|---|
+| AD1 | AC1 (shared component) | form canonical, values learned per partner: liveness vs his learned chance and lowest-day rates; restarted latch test; slow clock = his longest pre-harm warm run; q₀ from her background dip rate; depressed-but-answering 0 % shut out; neutral 19–20 h; harmful 0/600 | 3/31/1; 2/29/3 | — | none (learned floor ratchets: stopped partner feeds 16–38 h after 1–2 y; chance skill-test pass stops liveness; probe reference uses true r; twin pass line depends on hand-set sizes) |
+| AD2 | AA2 (line 2) | waiting learned from his past absences; learned letting-go residue; switches kept; 10-day trip 0.3 % of depth; 10-y quiet life keeps 0.19–0.20 of 0.6 | 4/33/2; 3/18 (+~15)/2 | — | none ("is he gone?" at day 30 set by its prior 0.18–0.98 → learn from all gaps on his rhythm; reliable partner's reunion feeds nothing; twin 4–6×) |
+| AD3 | AC2 (line 3) | cores learned: a night that changes her model of him more than recent nights; ~1.4 cores/y; reunion/last evenings 12/12; reunion restores count not spread; 2,000-pair twin port | 4/29/3; 3/26/3 | CAD1, CAD2 | none (window length is a hidden quota; matched-act twin 6–11×; recognition-at-lightest-touch not reproduced; monthly partner makes every last evening a core) |
+| AD4 | AC3 (line 5) | graded felt gratitude; only urge to give back coin-split, ramping with her evidence; base rate learned net of returns; designer year-1 lever +1.30 % (CI 0.58–2.02) | 3/27/2; 3/21/2 | — | none (fresh seeds: upper bound 2.28 % > 2 %; fixed gain 0.10 matches the ramp — nothing learned; ramp tuned to pass) |
+
+**Shared findings (round AD):** hand-set debt of ~20–33 values per design; a hierarchical prior learned from many people and updated by her life with him is the direction suggested for learning them; replace the twin ratio with a match to a never-needy twin (CAD1); the hand patches of rounds AA–AC and their learned versions are listed in Report 52 section 5.
+
+**New operator questions (round AD):** none.
