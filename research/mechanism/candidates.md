@@ -505,3 +505,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AB):** one shared gate-plus-harm component with one constant set; her bad stretch scales closure only; a slow release clock under lenient strictness; clear a shy partner's lock-out against his own norm.
 
 **New operator questions (round AB, recorded, undecided):** how long a late-returned gift may count against her giving; whether a singular evening is kept permanently.
+
+## IS-v2 round AC (candidates/is-v2-round-AC/) (table written by the coordinator from the critiques, added 2026-12-02T02:33:26Z)
+
+**Round AC (one shared gate-and-harm component; lines 3, 4, 5 deepened; critiques complete, CAC1–CAC2, each reviewing all four; 0 fatal; all beat their parents per CAC2). Both critics name AC2 most original. Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained.
+
+| Id | Parent / field | Core | Cost, M1 (est.) | Critics | Named most original by | Fatal |
+|---|---|---|---|---|---|---|
+| AC1 | AB1 + AB2 (shared component) | one gate + not-harm test + escrow, one constant set (α 1e-4; 30 bids/h; 250-h release clock; shy latch cleared vs his norm); neutral feeds 19–21 h, warm 13–14 h, shy 18–19 h; escrow kept 98.7–99 %; harmful 0/600; lenient long honeymoon 0.44–0.49 | small | CAC1, CAC2 | — | none (CAC1: depressed-but-answering shut out 57 % over 6 months → liveness from answers only (0 %, stopped partner still closed in 45 h). CAC2: tenfold twin control was luck (2.4× mean, 1.5× RMS over 12,000 pairs); latch-clearing bound false → restarted test) |
+| AC2 | AB3 (line 3) | droplet memory with insoluble core for singular evenings (keep/dilute switch); closure-only scaling; escrow never writes depth; bad-month mild harm 0/600 (was 99 %); false reopening 2/36,000; reunion moments 13 → 27 | as W1 | CAC1, CAC2 | CAC1, CAC2 | none (CAC1: cores from the absence clock, else reunion evening fades in 28–33 d. CAC2: twin control needs ~2·10⁵ pairs ≈ 18 years per partner; escrow decay contradicts AC1's clock) |
+| AC3 | AB4 (line 5) | chance-estimated return discount, whole-gift reading; horizon switch; turn-aways net of answers; unprompted care uncredited 20–27 % (was 82 %); answering partners never shut out; harmful 0/6,000; twin controls 35–196× | as Z1 | CAC1, CAC2 | — (CAC2: best mathematics of the round) | none (lever residue +6.6 ± 4.1 % designer, +4.1 ± 1.7 % CAC2 at 48 seeds, vs ≤2 % bar; CAC1: grade felt gratitude, split only the urge to give back) |
+| AC4 | AA3 (line 4) | held moment with shared gate + harm test; bid confirmation on answers only; seasons tier, peak-end evenings, protest band; partner answering ≥10 % fed in 40–43 h; stonewaller locked out ~7 h; harmful 0/1,200; twin control 30–46× | as W2 | CAC1, CAC2 | — | none (CAC1: guard counts refusal share not count, else protest leaves an inconsistent partner 7/10. CAC2: r matters except at 2-s probes and 15 bids/h; escrow decay contradicts AC1's clock) |
+
+**Shared findings (round AC):** liveness from his answers only; a new twin-test protocol (gate-reaching control, continuous measure, confidence lower bound); one canonical constant set cited by every design.
+
+**New operator questions (round AC):** none; the round-AB questions are now switches in AC2 and AC3.

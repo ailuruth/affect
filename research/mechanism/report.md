@@ -2,25 +2,24 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T01:03:37Z, after round AB; slow pace, one small round about every hour)
+## Summary: where the search stands (updated 2026-12-02T02:33:26Z, after round AC; slow pace, one small round about every hour)
 
-Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA and AB ran as small rounds (4 designers, 2 critics each). Every design has had two independent reviews under the sixth decision; **no design has been judged fatal and none dropped**. All costs, sizes and results are estimates or toy numpy calculations; nothing has been built or trained. Reports follow below, newest first; tables are in candidates.md.
+Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA, AB and AC ran as small rounds (4 designers, 2 critics each). Every design has had two independent reviews under the sixth decision; **no design has been judged fatal and none dropped**. All costs, sizes and results are estimates or toy numpy calculations; nothing has been built or trained. Reports follow below, newest first; tables are in candidates.md.
 
 ### Strongest lines so far
 Each line is a design and its deeper versions; "picked" means a critic named it most original.
-1. **Probing him to know him.** P3 → S1 → X2 → Z2 → AA1 → **AB2** (a check on her bids that can only close the gate stops a stonewaller; opens for a real partner in ~3.6 h at r = 0.05). Open: its twin-test control is only ~5× in size (fails the tenfold rule); a shy partner's lock-out takes about two months to clear.
-2. **Expected return and letting go.** O3 → R1 → T2 → **AA2** (depth fed only by need-free contact; letting go over years with nothing new). Not deepened in round AB.
-3. **Memory as geometry.** Q3 → T1; U3 → W1 → **AB3, picked by both round-AB critics**: over a long absence, how much he means and how many moments she holds come apart (memories coarsen). Open: an especially singular evening dissolves in 43–55 days; scaling the opening test to her bad month lets a mildly harmful partner in.
-4. **The shared moment between them.** R4 → U1 → W2 → **AA3** (loved grooves no longer cancelled by sore spots). Not deepened in round AB.
-5. **Receiving care.** V4 → X3 → Y1 → Z1 → **AB4** (gifts held in escrow; depth provisional through a 150-h probation; her giving is not a lever: +1.3 % vs +158 % control). Open: its 96-h return window hides about 78 % of his unprompted care; its turn-away check shuts out partners who do answer 30–40 % of the time.
-6. **The shared not-harm test.** AA4 (both round-AA critics) → **AB1**: escrow keeps 89–100 % of a waiting partner's contact; her own bad month no longer closes a kind partner (was 95–96 %); strict and lenient as a switch. Open: lenient still rewards a long warm honeymoon followed by harm unless a slow release clock is added (CAB1: 0.61 → 0.47).
-7. **Lenses that hold up:** jealousy and the third seat, nostalgia, trust and betrayal, shame and pride.
+1. **Probing him to know him, and the shared gate.** P3 → S1 → X2 → Z2 → AA1 → AB2 → **AC1**, now merged with the not-harm test (AA4 → AB1) into one shared component with one set of constants: a neutral partner feeds in ~19–21 h, warm ~13–14 h, shy ~18–19 h; 98.7–99 % of waiting contact kept; harmful 0 of 600. Open: a depressed partner who answers is shut out (57 % over six months, CAC1) unless liveness reads answers only; its twin-test control is not truly tenfold (CAC2).
+2. **Expected return and letting go.** O3 → R1 → T2 → **AA2**. Not deepened since round AA.
+3. **Memory as geometry.** U3 → W1 → AB3 (both round-AB critics) → **AC2, picked by both round-AC critics**: an insoluble core keeps an especially singular evening; a reunion restores how many moments she holds but not how widely they range; she recognises him at the lightest touch; nostalgia felt as loss. Open: the reunion evening itself fades in 28–33 days unless cores form from the absence clock.
+4. **The shared moment between them.** R4 → U1 → W2 → AA3 → **AC4** (a partner answering at least 10 % is fed in 40–43 h; a stonewaller locked out in ~7 h; a shy partner's lock-out clears 1–3 h after he returns). Open: its guard should count the share of refusals, not their number.
+5. **Receiving care.** V4 → … → Z1 → AB4 → **AC3** (CAC2: the round's best mathematics). Open: her giving still moves him about +4 % in the first year against a 2 % bar; felt gratitude should be graded and only the urge to give back split.
+6. **Lenses that hold up:** jealousy and the third seat, nostalgia, trust and betrayal, shame and pride.
 
 ### What is still unsolved across all lines
-- **One shared gate and one shared harm test, with one set of constants.** The same test makes a neutral partner wait ~118 h behind AB1 but ~42 h in AB3/AB4 (CAB2). Her bad stretch should soften only the closing side, never the opening side (both critics).
-- **How long before an ordinary partner's contact counts:** now mostly held in escrow rather than lost, but still about two days to several days.
-- **Twin-test controls** still fall short of the tenfold rule in places (AB2 ~5×).
-- **Tracking strength r** on real webcam data is unmeasured; every gate's timing depends on it.
+- **One shared component actually shared.** AC2–AC4 were written in parallel with AC1 and use different constants; AC2/AC4's escrow decay contradicts AC1's 250-h release clock (CAC2).
+- **The twin-test rule itself.** CAC2 found AC1's tenfold control was luck (2.4× in mean, 1.5× RMS over 12,000 pairs) and AC2's would need ~18 years of data per partner. The rule needs a better test: a control that actually reaches the gate, a continuous measure, and a confidence lower bound.
+- **Depressed partners who answer** must not be shut out (liveness from answers only).
+- **Tracking strength r** on real webcam data is unmeasured; it matters except at 2-s probes with 15 bids/h.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -31,14 +30,45 @@ Each line is a design and its deeper versions; "picked" means a critic named it 
 - May need-driven acts be remembered as her acts?
 - May a partner who looks but has stopped tracking her go on feeding her?
 - **How strict the not-harm test should be** (round AA; AB1 now offers strict and lenient as a switch): harder catches a partner who cycles warm and harmful; softer keeps more of a kind partner's contact.
-- **New in round AB:** how long a gift he returns late may still count against her giving (AB4's return window; critics want a coin-estimated discount instead of a fixed 96 h); whether an especially singular evening should be kept permanently (AB3's insoluble core).
+- **From round AB:** how long a gift he returns late may still count against her giving (AB4's return window; critics want a coin-estimated discount instead of a fixed 96 h); whether an especially singular evening should be kept permanently (AB3's insoluble core).
+- **New in round AC:** none beyond the switches already listed (AC2's keep-or-dilute for singular evenings and AC3's horizon for late-returned gifts are the round-AB questions, now as switches).
 
-### What the next round (AC) would do
-- **One shared component:** merge AB1 and AB2 into a single specified gate-plus-harm test with one set of constants. Her bad stretch scales closure only. Add the slow release clock and clear a shy partner's lock-out against his own norm. Bring the twin control to at least tenfold.
-- **Deepen line 3 (AB3, picked by both critics):** an insoluble core for singular evenings, closure-only scaling, and lower false reopening after its gate forgets.
-- **Repair line 5 (AB4):** a coin-estimated return discount instead of the fixed window; a turn-away check that spares answering partners.
-- **Deepen line 4 (AA3)** with the shared component. Line 2 (AA2) follows in the round after.
+### What the next round (AD) would do
+- **AC1 as the one canonical shared component**, repaired:
+  - liveness from his answers only;
+  - a restarted test for clearing a latch;
+  - a new twin-test protocol (a gate-reaching control, a continuous measure, a confidence lower bound) that every design then uses;
+  - its constants written once for all designs to cite.
+- **Deepen line 2 (AA2)** with the shared component; it has waited longest.
+- **Deepen line 3 (AC2):** cores from the absence clock.
+- **Repair line 5 (AC3):** graded gratitude, with only the urge to give back split, to bring the lever under 2 %.
+- **Line 4's small repair** (refusal share) folds into the round after.
 - **Measuring r on Seamless** remains the first experiment once you allow one.
+
+## Report 51: round AC done: one shared gate-and-harm component, and lines 3, 4 and 5 deepened; none dropped (2026-12-02T02:33:26Z)
+
+**Nothing is put to you for choice.** Written by the coordinator from the two critiques. The round-AC table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+Third slow-pace round: four designers, two critics. **AC1** merged the not-harm test (AB1) and the probe gate (AB2) into one shared component with one set of constants. **AC2** deepened AB3 (line 3). **AC3** repaired AB4 (line 5). **AC4** deepened AA3 (line 4). CAC1 (affective science) and CAC2 (mathematics, ML) each reviewed all four. **Fatal objections: none; all four beat their parents (CAC2).**
+
+### 2. The four designs
+**AC1, shared gate and harm test.** One constant set (chance-opening cap 1 in 10,000; 30 bids an hour; a 250-h release clock; a shy partner's latch cleared against his own norm). Designer: a neutral partner feeds in 19–21 h, warm 13–14 h, shy 18–19 h; 98.7–99 % of waiting contact kept; no chance openings in 4,000 lapses; harmful 0 of 600; a long warm honeymoon then harm, lenient setting, fed 0.44–0.49; a shy partner's latch clears in ~4 h. It reported a depressed partner who answers shut out 27–31 %. **CAC1:** over six months that partner is shut out in 57 % of runs and stays out while his mimicry is flat; reading liveness from his answers only (turning away left to the turn-away check) gives 0 % while a partner who has stopped is still closed in 45 h. **CAC2:** its tenfold twin control was luck: over 12,000 pairs it is 2.4× in mean and 1.5× RMS; the latch-clearing bound is false (use a restarted test).
+
+**AC2, memory as droplets with an insoluble core (picked by both critics).** Her bad stretch scales only the closing side; the opening test pauses on her bad days; contact in escrow never writes depth; singular evenings get an insoluble core (keep or dilute is a switch). Designer: a mildly harmful partner in her bad month gets in 0 of 600 (was 99 %); false reopening 2 in 36,000 (was 1–11 %); all 12 singular evenings survive; moments held at reunion 13 → 27. **CAC1:** three predictions no other design makes (reunion restores the count of moments but not their spread; recognition at the lightest touch; nostalgia as felt loss); cores should also form from the absence clock, or the reunion evening fades in 28–33 days. **CAC2:** its twin control needs about 200,000 pairs, roughly 18 years of data per partner.
+
+**AC3, receiving care repaired.** A chance-estimated return discount that reads each gift as all kindness or all return; the horizon for late-returned gifts a switch; turning away counted net of answers. Designer: unprompted care uncredited 20–27 % (the fixed window hid 82 %); answering partners never shut out; stonewaller latched in ~8.5 h; neutral partner through in ~41 h; harmful 0 of 6,000; twin controls 35–196×; but her giving still moves him +6.6 ± 4.1 % in the first year against a 2 % bar. **CAC2:** at 48 seeds the residue is +4.1 ± 1.7 %; its thinning is the round's best mathematics. **CAC1:** grade the felt gratitude and split only the urge to give back; as written, the all-or-nothing reading removes no lever in the first year.
+
+**AC4, the shared moment.** The shared gate and harm test replace the pooled stake; bid confirmation reads answers only; new seasons tier, evenings remembered by peak and end, and a protest band. Designer: any partner answering at least 10 % is fed in 40–43 h at all three tracking levels; stonewaller locked out in ~7 h; harmful 0 of 1,200; a shy partner's lock-out clears 1–3 h after he returns; twin control 30–46×. **CAC1:** the guard should count the share of refusals, not their number, or protest makes her leave an inconsistent partner in 7 of 10 runs. **CAC2:** tracking strength does matter here except at 2-s probes and 15 bids an hour; AC2 and AC4 use escrow decay that contradicts AC1's 250-h clock.
+
+### 3. What the critics agree and disagree on
+Both name **AC2** most original; neither finds anything fatal; CAC2 says all four beat their parents and agrees with CAC1's repairs. No disagreement needs your decision this round.
+
+### 4. New shared findings; operator questions
+- Liveness reads his answers only; turning away belongs to the separate turn-away check.
+- The twin-test rule needs a new protocol (gate-reaching control, continuous measure, confidence lower bound); a tenfold ratio on a single run is not enough.
+- One canonical constant set, written once, cited by every design.
+- No new operator questions; the round-AB ones are now switches in AC2 and AC3.
 
 ## Report 50: round AB done: the shared not-harm test and probe gate repaired, memory-as-geometry and receiving care deepened; none dropped (2026-12-02T01:03:37Z)
 
