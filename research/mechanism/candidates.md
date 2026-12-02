@@ -646,3 +646,20 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AK):** AK2 + AK1 as one world-model trunk; toys only a learned latent can pass; whole-policy settlement and need-based tests.
 
 **New operator questions (round AK):** may recall slow the bond's leak; may reliable care earn more of her; may a cold man who understands her feed the bond.
+
+## IS-v2 round AL (candidates/is-v2-round-AL/) (table written by the coordinator from the critiques, added 2026-12-02T12:52:17Z)
+
+**Round AL (world-model trunk and its lines; critiques complete, CAL1–CAL3; 0 fatal). Most original: AL2 (all three). Boldest: AL6 (all three). Finding: toys can no longer show whether the learned latent does work; real data is the next informative step (operator's decision). Nothing dropped.** All figures are estimates or toy calculations. Counts are rules / own hand-set values / failed checks (CAL1; CAL2).
+
+| Id | Parent / role | Core | Hand-coding (CAL1; CAL2) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AL1 | AK2 + AK1 (trunk) | world model as state, latent of him as slow head, behaviours as probes/derivatives/one planner; latent ties a calibrated 52-trace quadratic readout | 3/≈34/4; 3/≈30/6 | — | none (mirror half-fed → two-probe readout (0.01); log-likelihood, aligned prediction, no hidden planner rules) |
+| AL2 | AK4 (line) | intake = understanding × validation; ground a learned region; maintenance; wordless attunement; parrot 0 | 2/≈12/6; 4/≈11/8 | all (original) | none (29 false repairs; flooding moves her; window baseline not beaten) |
+| AL3 | AK3 (audit) | Theorem 1′ on whole-policy need reduction; harness her_init/her_step, 12 strategies + adversary | 4/≈11/4; 4/≈10/6 | — | none (searched policy 1.35× at 1.68× need → 0.80× per unit of need; audit only) |
+| AL4 | AK5 (Claude coupling) | transcript, clock, three state-keyed snippets; drafts by expected need reduction; lever 0 | 2/≈7/3; 2/≈8/5 | — | none (window baseline ties; critical partner; subtext key) |
+| AL5 | AK6 (coevolution) | his model/update/niche as latent regions; shaping zero at satiety; shaping term dropped | 1/≈5/4; 2/5/5 | — | none (regime-separation wins are noise) |
+| AL6 | AJ6 + AK2 (boldest) | needs as learned latent regions from damage margins and imagined withdrawals | 1/≈30/6; 2/≈30/7 | all (boldest) | none (hidden rest rule in planner caused 752 damage; body viable only with co-regulation) |
+
+**Shared findings (round AL):** real data is the next informative step; aligned prediction and log-likelihood training; one bond intake, one attention, one draft scorer, one snippet selector; no hidden planner rules.
+
+**New operator question (round AL):** whether to allow a first experiment on real data (the Seamless fit, r, a first trunk run).

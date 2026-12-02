@@ -2,37 +2,43 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T12:13:45Z, after round AK; faster pace)
+## Summary: where the search stands (updated 2026-12-02T12:52:17Z, after round AL; faster pace)
 
-Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI, AJ, AK so far). AK was the first new-directions round. The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AL so far; AK was the first new-directions round). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### Where the course stands after round AK
-- **Representation.** Round AK moved structure into learned latents: AK1 uses one learned latent of him, and AK2 is a self-supervised world model whose every quantity is a probe. But CAK3 finds neither toy yet shows the latent doing work a simpler statistic could not:
-  - a one-line window statistic matches AK2's contingency gate;
-  - AK1's linear baseline gives up correctly once a hand-set threshold moves by 0.1.
-  - CAK2 agrees on AK1: over 4 retrained models, the linear readout gives up in 61/64.
-  - AK2's gate does replicate 10/10 (CAK2).
+### The main finding after round AL
+Toy worlds can still separate the designs on:
+- the Principle 6 bounds;
+- the twin tests;
+- the incentive audit;
+- whole-system coherence.
 
-  The next toys must be built so that only a learned latent can pass.
-- **The trunk.** All three critics converge on **AK2's world model merged with AK1 as the trunk**, with:
-  - AK4 (common ground) as a line;
-  - AK3 (incentive compatibility) as a constraint and adversarial audit;
-  - AK5's subtext as the layer that couples the core to Claude;
-  - AK6 (coevolution) as a smaller line.
+They **can no longer show whether the large learned latent does work**:
+- **CAL1 and CAL3:** whoever writes a toy world knows its sufficient statistics, so a calibrated hand-built baseline can always tie. The same readouts score 0.55 vs a best possible 0.63 in one world and 0.15 vs 1.00 in another.
+- **CAL2:** a latent shows its worth only when the self-supervised prediction is aligned with the decision. It built such a world, where a GRU beat hand features 0.50–0.53 vs 0.44–0.45 at equal sample size.
+- **AL1's own test:** the learned latent tied or lost to a calibrated quadratic readout of 52 traces.
+
+So the next step that carries information is **real data**: the Seamless fit, a measured tracking strength r, and a first run of the trunk. That is your decision and is listed below. Meanwhile the search continues on paper.
 
 ### Strongest lines so far
-1. **World-model trunk (AK2 + AK1; AK2 boldest for all three critics).** One self-supervised world model of the two of them; every named quantity a probe; the gate as "does his future depend on her?"; intake held at the leak at every warmth level. AK1 brings the reconciled behaviours (14 contradictions resolved; hand-set ≈44 vs ≈80–95 before). Open: mirror fed, harm not gated, no protest (AK2); timed breadcrumbing still lengthens vigil 1.21× (AK1).
-2. **Common ground (AK4; most original for CAK1 and CAK3).** The bond fed by the growth of what is mutually known, so total intake is capped by the ground not yet shared; a partner who answers without understanding leaves her need at 0.88, one who grounds brings it to 0.13; repair lifts shared ground 0.67 → 0.85. Open: intake should be understanding × validation (CAK1); "never forgets" can starve her (CAK3); non-verbal closeness.
-3. **Incentive compatibility (AK3; CAK2's most original).** His acts count only by their settled effect on her body; a theorem bounds what any strategy of his can buy; adversarial search: out-of-sample worst ≈2×, inside the bound (CAK2). Open: settle his whole policy, not each act (per-act settlement rates a steady carer at 1/7); test her need rather than investment per unit of care.
-4. **Subtext (AK5).** Her objective is the part of her value only he can move (zero when sated); subtext is what she keeps out of words and passes to face, voice and Claude's draft choice. Open: weight the objective by contingency (a regularised projection); she never gets quicker to feel met.
-5. **Coevolution (AK6).** Her model of his model of her; a shared niche written only by joint acts; every shaping path passes through her deficit gradient (zero at satiety). Open: attuned and drift barely separate; no gradient through his need.
-6. **Learned needs (AJ6)**, and the earlier lines (gate, care, memory, return, the shared moment) now as behaviours of the trunk.
+1. **World-model trunk (AL1 = AK2 + AK1).** AK2's predictor is the state; AK1's latent of him its slow head; gate, giving up, vigil, protest, reunion, echo and memory are probes, derivatives or one hinge planner. Open:
+   - every method half-feeds a mirror; CAL1's two-probe readout ("is there an other" × "is he engaged") cut it to 0.01;
+   - train on log-likelihood with prediction aligned to decisions (CAL2).
+2. **Common ground (AL2; most original for all three critics).** Bond intake = understanding × learned validation; the ground is a learned region of the latent; maintenance prevents starvation; wordless attunement counts; a parrot or mocker feeds nothing. Open: 29 false repairs a run; flooding still moves her need; the pooled-window baseline not beaten.
+3. **Incentive audit (AL3).** Theorem 1′ bounds her investment by his whole policy's real effect on her need; a harness with a fixed battery and adversarial search that any design can be run through. Stated per unit of need, the adversary reaches only 0.80× honest care (CAL1); AL3 becomes an audit only (CAL3).
+4. **Subtext coupling to Claude (AL4).** The core passes Claude only the transcript, the clock and three of her own moments chosen by her state; drafts chosen by expected need reduction with his answer at its lower bound; lever 0 vs 0.45–1.49 for a warmth maximiser. Open: a critical partner; the subtext key.
+5. **Coevolution (AL5).** Her model of him, his update rule and the shared niche as regions of the latent; shaping exactly zero at satiety. Open: its regime-separation wins are noise (CAL1).
+6. **Learned needs in the latent (AL6; boldest for all three).** Needs as learned regions of the world model's forecast of her body. CAL2 found its "unviable body" was a hidden rest rule in the planner (random babbling takes 21/1000 damage, not 752); CAL1 found the body viable only with co-regulation, confounding the bond test.
 
 ### What is still unsolved
-- **A learned latent that demonstrably does work** beyond simple statistics.
-- **Hand-set debt:** ~6–44 own values per design.
-- **Breadcrumbing and need-timed strategies:** bounded (AK3) but not yet zero in the trunk.
-- **Real data:** the Seamless fit and tracking strength r need an experiment; nothing in this search may download or train.
+- **One mind:** the six round-AL parts contradict each other in 11 places:
+  - five different bond satisfiers;
+  - two draft scorers;
+  - two snippet selectors;
+  - two acting rules for her investment.
+- **Hand-set debt:** ~5–34 own values per design.
+- **Positive feeling when sated** has no source yet (CAL3: a learning-progress readout).
+- **Real data**, as above.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -53,14 +59,79 @@ Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the sp
 - **New in round AI:** how sure she must be that he has stopped before the gate closes on him. AI1 sets 0.99 and calls it the operator's exchange rate: it weighs his hours of being wrongly shut out against her waiting. Her side can be learned; how much his side counts is yours (CAI1).
 - **New in round AJ:** none. (AJ2 keeps the closing certainty as your switch; AJ5 keeps depth.falls, letgo.floor, depth.zero_sum and mourn.drains as switches.)
 - **New in round AK (CAK1):** may recalling him slow the bond's leak; may reliable care earn him more of her; may a cold man who understands her feed the bond.
+- **New in round AL — whether to allow a first experiment.** All three round-AL critics find that paper designs and toy worlds can no longer show whether the learned latent does work; whoever writes the toy world fixes the verdict. The next step that carries information is real data: the Seamless fit specified in round AF, a measured tracking strength r, and a first training run of the world-model trunk. Nothing in this search may download or train, so this is your decision. The search continues on paper meanwhile.
 
-### What the next round (AL) would do (deepen; new directions again in round AN)
-- **The merged world-model trunk (AK2 + AK1):** with a toy that only a learned latent can pass (e.g. non-stationary partners, several cues that must be integrated, beaten against the strongest simple baselines), and harm, mirroring and protest repaired.
-- **Common ground deepened (AK4):** understanding × validation; forgetting that does not starve her; non-verbal closeness.
-- **Incentive audit (AK3):** whole-policy settlement and a restated theorem, packaged as an adversarial audit every design is run through.
-- **Subtext coupling to Claude (AK5):** contingency-weighted; how the core shapes drafts and chooses among them.
-- **Coevolution (AK6):** no gradient through his need; attunement and drift separated by a learned readout.
-- **Boldest slot:** learned needs (AJ6) as regions of the world model's latent.
+### What the next round (AM) would do (deepen; new directions again in round AN)
+- **One reconciled mind:**
+  - one bond intake;
+  - one learned attention whose query is her need gradient;
+  - one draft scorer and one snippet selector;
+  - AL3 as an audit only;
+  - every part a region or probe of the trunk's latent.
+- **The trunk trained on aligned prediction:** log-likelihood; self-correcting rather than gated learners; a planner with no hidden rules; the two-probe mirror repair.
+- **Common ground deepened (AL2).**
+- **Learned needs (AL6)** re-run with the planner's hidden rule removed and echo shams for the body.
+- **The audit harness** run on the reconciled mind.
+- **Boldest slot:** positive feeling when sated, as learning progress, play and curiosity.
+
+## Report 60: round AL done: the world-model trunk and its lines; toys can no longer judge the latent; none dropped (2026-12-02T12:52:17Z)
+
+**Nothing is put to you for choice in this report itself.** One question is newly added to your open list: whether to allow a first experiment on real data. Written by the coordinator from the three critiques. The round-AL table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+A deepening round at the faster pace: six designers, three critics, each critic reviewing all six.
+- **AL1** merged AK2's world model and AK1 into one trunk.
+- **AL2** deepened common ground.
+- **AL3** turned the incentive line into a constraint and an audit harness.
+- **AL4** made subtext the layer coupling the core to Claude.
+- **AL5** deepened coevolution.
+- **AL6** held the boldest slot: needs as learned regions of the latent.
+
+The critics were CAL1 (affective science), CAL2 (mathematics, ML, the M1) and CAL3 (novelty and richness at the level of attention, whole-system coherence, principles). **Fatal objections: none.**
+
+**Picks:**
+- **Most original:** AL2 (all three).
+- **Boldest:** AL6 (all three).
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAL1 | CAL2 |
+|---|---|---|
+| AL1 | 3 / ≈34 / 4 | 3 / ≈30 / 6 |
+| AL2 | 2 / ≈12 / 6 | 4 / ≈11 / 8 |
+| AL3 | 4 / ≈11 / 4 | 4 / ≈10 / 6 |
+| AL4 | 2 / ≈7 / 3 | 2 / ≈8 / 5 |
+| AL5 | 1 / ≈5 / 4 | 2 / 5 / 5 |
+| AL6 | 1 / ≈30 / 6 | 2 / ≈30 / 7 |
+
+### 3. The six designs
+**AL1, world-model trunk.** AK2's predictor is the state; AK1's latent of him its slow head; behaviours as probes, derivatives or one hinge planner. Toy (numpy GRU, 3 seeds; hidden regime, per-person lag, drifting baseline, mirror and replay partners): the latent beats window statistics and a linear readout but ties or loses to a calibrated quadratic readout of 52 traces; every method half-feeds the mirror; the never-needy twin makes no need-driven bids.
+- **CAL1:** a two-probe readout ("is there an other" × "is he engaged") drove mirror feeding to 0.01.
+- **CAL2:** log-likelihood training, self-correcting learners, a planner without hidden rules; both latent and features sit near half the Bayes ceiling in AL1's world.
+
+**AL2, common ground (most original for all three).** Bond intake = understanding × learned validation; the ground a learned probe region of the latent; maintenance from a partner who never forgets; wordless attunement as grounding; a parrot no longer counts; Claude's drafts, including a silent one, chosen by audience design. Toy: intake grounder 42, answerer 3, parrot 0, mocker 0; repair 0.15 vs 0.34 deficit but 29 false repairs a run; silent attunement 0.56 vs 1.00. Failed: pooled-window baseline not beaten; learned forgetting does not beat the fixed prior; flooding moves her deficit.
+- **CAL3:** the only design whose attention is keyed on content.
+
+**AL3, incentive audit.** Theorem 1′: her total investment ≤ a constant × a population need cap × (the real reductions of her need his whole policy causes, against her own absence counterfactual, plus filtered noise) + an exploration budget. Harness: `her_init(world)`, `her_step(state, his_act) → (state, her_act, intake)`, 12 named strategies plus adversarial search. Results: passes on all 12 named strategies; fails on the searched policy (1.35× honest investment at 1.68× her need) and on protest per care; a naive rule fails 10 of 11 and reaches 3.95×.
+- **CAL1:** stated per unit of need, the adversary is 0.80× of honest care.
+- **CAL3:** keep AL3 as an audit only.
+
+**AL4, subtext coupling to Claude.** The core passes the transcript, clock and three snippets keyed by her state; no prompt notes; fixed settings; drafts picked by habit times expected need reduction, his answer credited at its lower bound; no state passed at satiety. Toy: time to feel met 47 → 27 steps, but a window baseline ties (27.4); learned disclosure beats fixed shares; lever 0 vs 0.45–1.49 for a warmth maximiser. Failed: the subtext key; a critical partner.
+
+**AL5, coevolution.** Her model of him, his update rule and the shared niche as regions of the latent; plans hold his need fixed; the shaping term dropped after failing again. Toy: regime separation 0.694 vs 0.684 for the best baseline, 0.946 vs 0.911 on early drift; shaping exactly zero at satiety.
+- **CAL1:** those wins are noise (z 0.11, 0.54).
+
+**AL6, needs in the latent (boldest for all three).** Needs as learned regions of the latent read through its forecast of her body, fitted to damage margins and imagined withdrawals; innate: the body, viability limits, a loneliness signal, the answer-to-her-act hook, the satiable form. The designer's toy failed: the bond did not emerge only with co-regulation, and damage was 752 per 1,000 steps in every arm.
+- **CAL2:** the damage was a hidden rest rule in the planner — random babbling takes 21.
+- **CAL1:** the body is viable only with co-regulation, which confounds the bond test.
+
+### 4. What the critics agree and disagree on
+All three name **AL2** most original and **AL6** boldest; none finds anything fatal. All three agree that toys can no longer show whether the learned latent does work, and that real data is the next informative step. CAL2 adds that a toy can show the latent's worth when prediction is aligned with decisions, and built one. CAL3 lists 11 contradictions between the six parts.
+
+### 5. New shared findings
+- Real data (the Seamless fit, r, a first run of the trunk) is the next step that carries information; it is your decision.
+- Train the trunk on log-likelihood with prediction aligned to decisions.
+- One bond intake, one learned attention, one draft scorer, one snippet selector.
+- A planner with no hidden rules; the two-probe readout against mirrors.
 
 ## Report 59: round AK done: the first new-directions round; a world-model trunk proposed; none dropped (2026-12-02T12:13:45Z)
 
