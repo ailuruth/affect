@@ -53,7 +53,8 @@ def ridge_by_rule(avatar: Path, template: Path, limit: float = SD_LIMIT) -> tupl
     return best
 
 
-def build(out: Path, residual: bool, avatar: Path = HER, template: Path = TEMPLATE) -> dict:
+def build(out: Path, residual: bool, avatar: Path = HER, template: Path = TEMPLATE,
+          max_template_residual_mm: float = 5.0) -> dict:
     d = np.load(avatar / "avatar.npz", allow_pickle=False)
     ridge, M, res = ridge_by_rule(avatar, template)
     E = d["expr_dirs"].astype(np.float64)                 # [N, 3, 100]
@@ -100,7 +101,8 @@ def build(out: Path, residual: bool, avatar: Path = HER, template: Path = TEMPLA
         return {"lbs_weight_20k.json": json.dumps(lbs, separators=(",", ":")),
                 "bone_tree.json": json.dumps(tree), "flame_params.json": json.dumps(params)}
 
-    stats = U.convert_topology(template, avatar / "avatar.npz", out, out.stem, targets=targets, extra_files=extra)
+    stats = U.convert_topology(template, avatar / "avatar.npz", out, out.stem, targets=targets, extra_files=extra,
+                               max_residual_mm=max_template_residual_mm)
     t = np.array(stats["frame_translation_m"], np.float64)
     Jx = d["J_expr_dirs"].astype(np.float64)              # [5, 3, 100]
     drive = {"source": "UIKA export (her/avatar.npz) + ARKit-to-FLAME fit (tools/face/arkit_to_flame.py)",
@@ -124,5 +126,8 @@ if __name__ == "__main__":
     a.add_argument("--residual", action="store_true", help="path (c): add the template part UIKA's model cannot hold")
     a.add_argument("--avatar", type=Path, default=HER,
                    help="the export folder holding avatar.npz and arkit_to_flame.npz (FATE's her/ from fate_export.py)")
+    a.add_argument("--max-template-residual-mm", type=float, default=5.0,
+                   help="the template-geometry guard; raise it only for an avatar of another identity than the template's")
     x = a.parse_args()
-    print(json.dumps(build(x.out.expanduser(), x.residual, avatar=x.avatar.expanduser())))
+    print(json.dumps(build(x.out.expanduser(), x.residual, avatar=x.avatar.expanduser(),
+                           max_template_residual_mm=x.max_template_residual_mm)))

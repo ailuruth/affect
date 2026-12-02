@@ -96,7 +96,9 @@ if __name__ == "__main__":
     a.add_argument("--repeat", action="store_true", help="number the files instead of overwriting (repeated poses)")
     a.add_argument("--bs", nargs="*", default=[], help="ARKit weights as name=value (default: neutral)")
     a.add_argument("--query", default="", help="page query string (diagnosis flags)")
+    a.add_argument("--page", default=PAGE, help="the page server to render from (default: the boundary page's port)")
     x = a.parse_args()
+    PAGE = x.page if x.page.endswith("/") else x.page + "/"
     REPEAT = x.repeat
     bs = {k: float(v) for k, v in (t.split("=") for t in x.bs)}
     raise SystemExit(asyncio.run(main(x.out, x.yaw, x.pitch, bs, x.query)))

@@ -167,8 +167,10 @@ if __name__ == "__main__":
     a.add_argument("--seconds", type=float, default=10.0)
     a.add_argument("--query", default="", help="page query string, e.g. nohead&noframe (diagnosis)")
     a.add_argument("--chrome-log", action="store_true")
+    a.add_argument("--page", default=PAGE, help="the page server (default: the boundary page's port)")
     x = a.parse_args()
     CHROME_LOG = x.chrome_log
+    PAGE = x.page if x.page.endswith("/") else x.page + "/"
     if x.query:
         PAGE = PAGE + "?" + x.query
     raise SystemExit(asyncio.run(main(x.headed, x.seconds)))

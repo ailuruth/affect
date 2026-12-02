@@ -2,6 +2,31 @@
 
 Decisions that are yours (visual identity, data leaving this Mac, new paid services, changes to existing Ailurini behavior). Work that these block is not built; work they do not block continues.
 
+## Q62. Her FATE face: drive its expressions through FATE's own model (FLAME mode, installed) or through the published ARKit blendshapes (topology mode, as D170)? (2026-12-02T02:27:18Z)
+
+**Same identity either way:** both are built from the same 112,070 Gaussians, and their ArcFace CSIM to front.png is equal within 0.01 at every yaw.
+
+**What differs is how her face moves.** The page's own readback (MediaPipe on the rendered canvas) of each target asked at full strength:
+
+| Target at 1.0 | FLAME mode (installed, as instructed) | Topology mode |
+|---|---|---|
+| smile | 0.004 | 0.13 |
+| jaw open | 0.49 | 0.71 |
+| brows up | 0.03 | 0.26 |
+| blink | 0.13 | 0.27 |
+| brows down | (not reached) | 0.47 |
+| pucker | (not reached) | 0.99 |
+| Chrome peak memory | 2.53 GB | 1.87 GB |
+| avatar zip | 84 MB | 25 MB |
+
+**Why FLAME mode is weak:** it can express only what FATE learned from her 54-s video. The ARKit-to-expression fit's median relative residual is 0.76, so most targets fall outside her video's range.
+
+**Options:**
+- **(a) Keep FLAME mode** (FATE's own model, as instructed).
+- **(b) Topology mode,** the published ARKit blendshapes carried on her Gaussians, as D170 did. **Recommended:** it moves more and costs 0.66 GB less.
+
+Either is one command: tools/install_avatar.py with her_fate_flame.zip or her_fate_lam.zip.
+
 ## ~~Q61~~ (answered 2026-12-01T15:42:45Z: 1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face is measured, 6 keep; D185). Disk clean-up, the items left to your call: keep or remove each? (2026-12-01T15:38:41Z)
 
 Group A of the clean-up is done. These six were not clearly covered by your instruction. Answer each with keep or remove.

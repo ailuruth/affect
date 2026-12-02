@@ -2208,3 +2208,25 @@ The answer: "1 remove, 2 remove, 3 remove, 4 keep, 5 remove after her FATE face 
 - **About 0.7 GB under the cap.** It replaces the composed 11.7 GB.
 - **Where it is high:** D181's peak is added on top of the summed peak rather than per sample, and its own interpreter would not exist in the live engine process, so the true figure is if anything lower.
 - **The FATE face is still to come:** its page footprint replaces the 2.22 GB once it is installed.
+
+## D186. Her FATE avatar installed: CSIM per yaw against front.png beats D170 at every angle; it replaces D170 (operator, 2026-12-02; recorded 2026-12-02T02:27:18Z)
+
+- **The result:** her_fate.zip, from Claude in chat's RunPod run. 112,070 Gaussians, full-head completion with SphereHead, FLAME 2020.
+- **The export checked against FATE's own formula:** on the three tracked test frames, the page's linear model is within 0.78–1.25 mm at p99, and 2.3 mm at most. That is the known gap from FATE's pose correctives and the normal-offset nonlinearity.
+- **Converted with the FLAME-mode converter,** as instructed (`tools/face/uika_to_flame_zip.py --avatar`).
+  - Its template-geometry guard had to be raised to 15 mm. It measured 5.33 mm median (11.38 at p90) because front.zip's base mesh is the old face's shape, not because the vertex order differs: a wrong order sits at centimetres. Her Gaussians are written at FATE's own surface points either way.
+  - The guard is now a parameter (`--max-template-residual-mm`), default 5 mm.
+- **Likeness:** ArcFace CSIM (InsightFace buffalo_l) of headless renders at seven yaws against assets/face-reference/front.png.
+
+| Yaw | −45 | −30 | −15 | 0 | +15 | +30 | +45 |
+|---|---|---|---|---|---|---|---|
+| her FATE avatar | 0.38 | 0.51 | 0.62 | 0.63 | 0.58 | 0.46 | 0.38 |
+| D170 (the live UIKA avatar until now) | 0.31 | 0.31 | 0.29 | 0.22 | 0.20 | 0.28 | 0.26 |
+| her video's own frames, median per 15° bin | 0.79 | 0.82 | 0.85 | 0.74 | 0.78 | 0.70 | — |
+
+- **It passes:** it beats D170 at every yaw, by 0.07–0.41.
+- **Its distance from the real frames:** it still sits 0.2–0.4 below them. Visible: black clothing where the reference wears white, and soft hair edges.
+- **Installed:** engine/config/avatar.txt is her_fate_flame.zip, with its sha256 in models.lock.
+- **The page:** 60 fps on the M1 Pro's GPU (Chrome headless, Metal), Chrome tree peak 2.53 GB. That is 0.31 GB above the old page, so the whole stack is about 11.6 GB of 12.
+- **Expression range in FLAME mode is weak** (readback: smile 0.004, brows 0.03 at full). The topology-mode build of the same avatar moves far more at 0.66 GB less: that is Q62.
+- **Next:** the mouth patches on the new face, and the pod's fixes folded into the job. The old face's remaining files (her_uika_lam.zip; webrender after measurement, per Q61) go once Q62 is settled.

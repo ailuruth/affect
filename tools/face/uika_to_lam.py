@@ -196,7 +196,7 @@ def write_ply(props: list, a: np.ndarray) -> bytes:
 
 # ------------------------------------------------------------------------------------------------ topology mode
 def convert_topology(template_zip: Path, avatar_npz: Path, out_zip: Path, name: str, targets=None,
-                     extra_files=None) -> dict:
+                     extra_files=None, max_residual_mm: float = 5.0) -> dict:
     """A UIKA avatar exported with its surface binding (avatar.npz: xyz, offset, rotation, scaling, opacity, shs,
     pix_to_v_idx [N, 3] base-FLAME vertex indices, pix_bary [N, 3]). The template skin.glb's first 5,023 vertices are
     FLAME's own vertices in FLAME's order (the identity map; checked by geometry, residual reported), so each
@@ -225,7 +225,10 @@ def convert_topology(template_zip: Path, avatar_npz: Path, out_zip: Path, name: 
     stats = {"gaussians": int(len(base)), "frame_translation_m": np.round(t, 4).tolist(),
              "template_residual_mm_p50_p90": [round(float(np.median(resid)) * 1000, 2),
                                               round(float(np.percentile(resid, 90)) * 1000, 2)]}
-    if np.median(resid) * 1000 > 5.0:
+    # A vertex-order mismatch puts the median at head scale (centimetres). An avatar of another identity than the
+    # template's (her FATE avatar against the old face's front.zip) sits a few millimetres off by shape alone, so the
+    # caller may raise the line; the Gaussians are written at the avatar's own surface points either way.
+    if np.median(resid) * 1000 > max_residual_mm:
         raise SystemExit(f"the template does not share FLAME's vertex order: {stats}")
     q = base + t                                       # UIKA's own surface point, in the template's frame
     n = len(q)
@@ -335,9 +338,12 @@ def main(argv=None) -> int:
     a.add_argument("--avatar-npz", type=Path, default=None, help="topology mode: UIKA's export with its surface binding")
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--name", default=None)
+    a.add_argument("--max-template-residual-mm", type=float, default=5.0,
+                   help="topology mode's geometry guard; raise only for an avatar of another identity than the template's")
     x = a.parse_args(argv)
     if x.avatar_npz:
-        print(json.dumps(convert_topology(x.template, x.avatar_npz, x.out, x.name or x.out.stem)))
+        print(json.dumps(convert_topology(x.template, x.avatar_npz, x.out, x.name or x.out.stem,
+                                          max_residual_mm=x.max_template_residual_mm)))
     else:
         print(json.dumps(convert(x.template, x.xyz, x.offset, x.out, x.name or x.out.stem)))
     return 0
