@@ -550,3 +550,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AE):** learn from his own data where behaviour turns on him; universal-inference reopening when thresholds are learned; one ledger per quantity.
 
 **New operator questions (round AE):** none.
+
+## IS-v2 round AF (candidates/is-v2-round-AF/) (table written by the coordinator from the critiques, added 2026-12-02T07:14:37Z)
+
+**Round AF (third round under the learning rule; critiques complete, CAF1–CAF2, each reviewing all four with hand-coding counts; 0 fatal). Most original: AF4 (CAF1), AF2 (CAF2). Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained. Counts are rules / own hand-set values / failed checks (CAF1 lists inherited gate values separately; CAF2 does not count them).
+
+| Id | Parent / field | Core | Hand-coding (CAF1; CAF2) | Named most original by | Fatal |
+|---|---|---|---|---|---|
+| AF1 | AE1 (shared gate) | his own spread learned; one test of chance-and-not-tracking; universal-inference reopening (Ville, checked); hourly release clock; Seamless fit specified; stopped closes 1.4 h; early-alarm gate 0.989 | 2/42/5; 1/20/7 | — | none (steady man's first depression still closes 0.71–0.76 open → learn current rate, closing level per contact-hour from a false-close budget; cycler fed 0.62 → hold over his warm run; reopening 10–29 h → 16 sham windows; sham mismatch inside the null) |
+| AF2 | AE2 (line 3) | core counts only the most-informed direction; heavy tails and absence shape learned; mass-conserving pool; later-year cores ≤0.23/y at both model sizes | 2/24/4 (+~36); 3/16/5 | CAF2 | none (unit learning failed → recall-gain unit; first-year cores ~3×; max-over-blocks correction; count-not-spread only without cores; monthly 90-day parting missed) |
+| AF3 | AE4 (line 5) | one ledger; exact-echo drift −24 % → −6 %; learned echo beats fixed values; lever year 2 −0.21 %, year 3 −0.86 % | 4/19/4 (+~16); 3/16/7 | — | none (year 1 +9.38 %, first quarter +29.8 % — learning delay → direct echo learned with her coin as instrument; point-process likelihood) |
+| AF4 | AC4 (line 4) | gives up only on evidence he stopped answering, protest cannot add; learned sore-spot null, ending clusters ("parting"), evening/season boundaries; inconsistent protester 7/10 → 0/10 give-ups; seasons F1 0.76 vs 0.19 | 4/27/6 (+~28); 4/24/6 | CAF1 | none (fixed 9:1 odds → learned rhythm of his silences, online hazard; ~10 boxed temperament numbers → from a chosen early history) |
+
+**Shared findings (round AF):** early learning delay drives the failed checks; learned nulls must model their own mismatch; closing levels from a stated false-close budget.
+
+**New operator questions (round AF):** none.
