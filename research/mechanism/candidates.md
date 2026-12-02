@@ -535,3 +535,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 **Shared findings (round AD):** hand-set debt of ~20–33 values per design; a hierarchical prior learned from many people and updated by her life with him is the direction suggested for learning them; replace the twin ratio with a match to a never-needy twin (CAD1); the hand patches of rounds AA–AC and their learned versions are listed in Report 52 section 5.
 
 **New operator questions (round AD):** none.
+
+## IS-v2 round AE (candidates/is-v2-round-AE/) (table written by the coordinator from the critiques, added 2026-12-02T05:42:52Z)
+
+**Round AE (second round under the learning rule: a learned prior for the shared gate; lines 2, 3, 5 repaired; critiques complete, CAE1–CAE2, each reviewing all four with hand-coding counts; 0 fatal). Most original: AE4 (CAE1), AE2 (CAE2). Nothing dropped.** All figures are estimates or toy calculations; nothing was built or trained. Counts are rules / hand-set values / failed checks.
+
+| Id | Parent / field | Core | Hand-coding (CAE1; CAE2) | Named most original by | Fatal |
+|---|---|---|---|---|---|
+| AE1 | AD1 (shared gate) + new hierarchical prior | population values from Seamless (synthetic stand-in so far), partner posteriors, her own record; stopped partner closes ~3 h even after two years; chance still face 10–12 h; harmful 0/200 | 3/34/3; 2/18/4 | — | none (strangers' spread decides depression closures 13–99 % → learn his; reopening guarantee fails with learned thresholds → universal inference; twin passes only below 1.5 % misscoring) |
+| AE2 | AD3 (line 3) | core share I/(I + ½ ln 2), learned memory length; model of him with spread and answers; recognition from large droplets; last/reunion 12/12 | 2/43/3; 2/15/4 | CAE2 | none (½ ln 2 a threshold; cores grow with model size; heavy-tailed nights 11.7 cores/y; count-not-spread lost) |
+| AE3 | AD2 (line 2) | "gone" learned from all his gaps on his rhythm, 2.4–5.5× better than fixed priors; reunion keeps the gate open; 12 AD2 values removed | 3/38/2; 3/20/4 | — | none (reunion 0.99 is its prior; abandoning man fed at once → absence strain as harm; loses when world's absences differ) |
+| AE4 | AD4 (line 5) | learned echo of her own gift subtracted from her urge to give back; his gifts count whole; year-1 lever meets 2 % pooled over 10 blocks | 3/31/5; 3/16/5 | CAE1 | none (second ledger never discharged → year 3 −23/−24 % even with exact echo; one ledger gave +0.6 % in year 2) |
+
+**Shared findings (round AE):** learn from his own data where behaviour turns on him; universal-inference reopening when thresholds are learned; one ledger per quantity.
+
+**New operator questions (round AE):** none.

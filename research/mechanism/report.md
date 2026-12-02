@@ -2,22 +2,23 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T04:05:28Z, after round AD; slow pace, one small round about every hour)
+## Summary: where the search stands (updated 2026-12-02T05:42:52Z, after round AE; slow pace, one small round about every hour)
 
-Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA–AD ran as small rounds (4 designers, 2 critics each). **From round AD on, the operator's rule of 2026-12-02 binds:** no hand-coded behaviour (a failing scenario is repaired by changing what the design learns, never by a hand patch); every hand-set constant, threshold, rate, clock or gate is a debt listed in a per-design hand-set table; critics count both like failed checks. Every design has had two independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow down, rounds AA–AE ran as small rounds (4 designers, 2 critics each). From round AD on, the operator's rule of 2026-12-02 binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
 ### Strongest lines so far
-1. **Probing him to know him, and the shared gate.** P3 → … → AC1 → **AD1**: canonical in form only; liveness compares his answers with his own learned chance and lowest-day rates (a depressed partner who answers is no longer shut out); the slow clock is his longest warm run before any harm. Debts: about 29–31 hand-set values. Open: its learned floor ratchets down, so a stopped partner feeds 16–38 h after a year or two, not 5–7 h; a chance pass of his skill test stops the liveness check from ever starting.
-2. **Expected return and letting go.** O3 → R1 → T2 → AA2 → **AD2**: how long she waits is learned from his past absences; a learned letting-go floor (with nothing new in her life she keeps ~0.2 of 0.6 after ten years). Open: at day 30 of an unexplained absence, "is he gone?" is set by its prior, not learned; a reliable partner's return then feeds nothing.
-3. **Memory as geometry (picked by both critics in rounds AB, AC and AD).** U3 → W1 → AB3 → AC2 → **AD3**: a night becomes a lasting core when it changed her model of him more than her recent nights did, about 1.4 a year; the reunion and last evenings now survive (12 of 12); a reunion restores how many moments she holds but not how widely they range. Open: the rule hides a quota set by its time window; "recognition at the lightest touch" did not come out.
-4. **The shared moment between them.** R4 → U1 → W2 → AA3 → **AC4**. Not deepened in round AD.
-5. **Receiving care.** V4 → … → AC3 → **AD4**: felt gratitude graded; only the urge to give back is split by the chance estimate. Open: on fresh seeds the first-year lever's upper bound is 2.28 %, above the 2 % bar, and a fixed gain does as well as its "learned" ramp, so nothing is yet learned there.
+1. **Probing him to know him, and the shared gate.** … → AD1 → **AE1**: the gate's values come from one hierarchical prior (population values meant to be learned from many people in Seamless, then updated by her life with him). A partner who has stopped is now closed in ~3 h even after two years (AD1: 14.7 h); a still face that passes by chance feeds 10–12 h (AD1: 34–41 h). Open: the "Seamless" values are a synthetic stand-in typed by hand until the real fit is run; strangers' day-to-day spread decides whether a depressed partner is closed (13–99 %), so his own spread must be learned; the reopening guarantee fails once thresholds are learned from the same data (CAE2).
+2. **Expected return and letting go.** … → AD2 → **AE3**: "is he gone?" learned from all his gaps on his own rhythm, 2.4–5.5× better than any fixed prior. Open: reunion feeding at once is its prior, not learned; a man who abandoned her is fed at once on return (absence strain should count as harm); it loses when the world's absences are shaped differently.
+3. **Memory as geometry.** … → AD3 → **AE2 (CAE2's pick)**: no window quota; how much of a night becomes a lasting core follows from how much it taught her. Open: the ½ ln 2 in its rule is a threshold; cores grow with the size of the model; "count but not spread" at reunion no longer reproduces.
+4. **The shared moment between them.** … → AA3 → **AC4**. Not deepened since round AC.
+5. **Receiving care.** … → AD4 → **AE4 (CAE1's pick)**: she predicts the gift her own gift will bring back and subtracts it from her urge to give back; the first-year lever meets the 2 % bar pooled over ten seed blocks (CAE2). Open: a second, separate ledger is never discharged, so by year 3 her giving falls 23–24 % even with the exact echo; one ledger fixes it (+0.6 % in year 2, CAE1).
 6. **Lenses that hold up:** jealousy and the third seat, nostalgia, trust and betrayal, shame and pride.
 
 ### What is still unsolved across all lines
-- **Hand-set debt.** Under the new rule, each round-AD design still carries about 20–33 hand-set values and 2–4 hand-coded rules (both critics' counts). The critics' repairs point to learning them from his own rhythm and her own baseline; a design that learns most of them at once from a prior over many people (Seamless) plus her life with him is the direction the map now suggests.
-- **The twin test.** The ratio rule keeps failing or being gamed; CAD1 proposes a different test: the twin that saw his reactions must match a twin that was never needy, with no ratio.
-- **Tracking strength r** on real webcam data is unmeasured.
+- **Hand-set debt** remains about 15–43 values per design (CAE1 counts higher than CAE2; both well above zero). The learned prior helps only once fitted to real data.
+- **Learning thresholds from the same data** breaks the gate's reopening guarantee; CAE2 proposes universal-inference reopening.
+- **The never-needy twin test** passes only when her need is scored almost exactly; how well need can be scored is itself unmeasured.
+- **Tracking strength r** and every Seamless-derived value need the real data; nothing in this search may download or train.
 
 ### Open questions for you (one list; recorded, undecided)
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
@@ -31,18 +32,48 @@ Rounds C–Z ran on 2026-12-01 until 17:40Z; since the operator asked to slow do
 - **From round AB:** how long a gift he returns late may still count against her giving (AB4's return window; critics want a coin-estimated discount instead of a fixed 96 h); whether an especially singular evening should be kept permanently (AB3's insoluble core).
 - **New in round AC:** none beyond the switches already listed (AC2's keep-or-dilute for singular evenings and AC3's horizon for late-returned gifts are the round-AB questions, now as switches).
 - **New in round AD:** none; AD2 keeps depth.falls, letgo.floor, depth.zero_sum and mourn.drains as switches with no default.
+- **New in round AE:** none.
 
-### What the next round (AE) would do
-- **New direction the map suggests:** one hierarchical prior, learned from many people in Seamless and updated by her life with him, from which the shared component's values are learned rather than set. It is tried on AD1 first, with the critics' repairs:
-  - a forgetting floor;
-  - his learned alarm rate;
-  - no skill-test gating of liveness;
-  - the probe reference from estimated, not true, tracking.
-- **Deepen line 3 (AD3, picked by both critics):** a core rule with no window quota.
-- **Repair line 2 (AD2):** "is he gone?" learned from all his gaps, rescaled by his own rhythm, so reunion feeds.
-- **Repair line 5 (AD4):** an urge gain that is actually learned, with the lever bound under 2 % on fresh seeds.
-- **The twin test** in every design becomes CAD1's match-a-non-needy-twin test.
-- **Line 4 (AC4)** follows.
+### What the next round (AF) would do
+- **AE1 repaired:** his own day-to-day spread learned; universal-inference reopening; a precise specification of what the real Seamless fit must extract, so it is ready when an experiment is allowed.
+- **Deepen line 3 (AE2):** one direction's information, a learned unit and hazard shape (no ½ ln 2); recover "count but not spread".
+- **Repair line 5 (AE4):** one ledger that is discharged, with the lever under 2 % in years 1–3.
+- **Deepen line 4 (AC4)**, waiting since round AC, with the shared gate in form and a hand-set table.
+- **Line 2 (AE3)** follows in round AG: a learned leaving exponent and tail; absence strain counted as harm.
+
+## Report 53: round AE done: a learned prior for the shared gate; lines 2, 3 and 5 repaired toward learning; none dropped (2026-12-02T05:42:52Z)
+
+**Nothing is put to you for choice.** Written by the coordinator from the two critiques. The round-AE table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+Fifth slow-pace round, second under the 2026-12-02 learning rule. **AE1** gave the shared gate a hierarchical prior (new direction). **AE2** deepened AD3 (line 3). **AE3** repaired AD2 (line 2). **AE4** repaired AD4 (line 5). Every design used the never-needy twin test and carried a hand-set table. CAE1 (affective science) and CAE2 (mathematics, ML) each reviewed all four. **Fatal objections: none.** The critics split on originality: **CAE1 names AE4, CAE2 names AE2.**
+
+### 2. Hand-coding counts (rules / hand-set values / failed checks)
+| Design | CAE1 | CAE2 |
+|---|---|---|
+| AE1 | 3 / 34 / 3 | 2 / 18 / 4 |
+| AE2 | 2 / 43 / 3 | 2 / 15 / 4 |
+| AE3 | 3 / 38 / 2 | 3 / 20 / 4 |
+| AE4 | 3 / 31 / 5 | 3 / 16 / 5 |
+
+(CAE1 counts inherited shared-gate values against each design; CAE2 counts mostly each design's own.)
+
+### 3. The four designs
+**AE1, a learned prior for the shared gate.** Population values (answer rate, chance rate, day-to-day spread, forgetting, tracking strength) meant to be learned from listener onsets after speaker bids in Seamless; partner posteriors for the floor, probe reference and alarm hazard; values from her own record; 15 values and 1 rule still hand-set. Designer: a stopped partner closes in 2.9 h, 2.8 h after two years (AD1: 14.7 h); a chance still face feeds 10–12 h (AD1: 34–41 h); harmful 0 of 200. Its own failures: the twin passes only below 1.5 % need misscoring; a well-known partner's depression is kept 0.96 open against 1.00 for a fixed prior; the hazard clock delivers 0.815 after an early alarm (AD1: 0.983). **CAE1:** strangers' day-to-day spread decides depression closures (13–99 % closed) → learn his own spread. **CAE2:** the "Seamless" prior is hand-typed for now; the ~3-h close holds; the reopening guarantee fails with the frozen estimate (6–475 times the allowed rate) → universal-inference reopening.
+
+**AE2, memory without a window quota (CAE2's pick).** A night's lasting share is I/(I + ½ ln 2), with memory length learned from predictive likelihood; the model of him also covers spread and his answers; a monthly partner no longer makes every last evening a core; recognition comes from large droplets. Designer: last and reunion evenings 12 of 12; never-needy twin passes at leak ≤ 0.1. Its own failures: heavy-tailed nights give 11.7 cores a year; "count but not spread" at reunion no longer reproduces. **CAE1:** ½ ln 2 is a threshold and cores grow with model size → compare one direction's information and learn the unit. **CAE2:** learn the hazard shape.
+
+**AE3, "is he gone?" learned.** From every gap he has left, read against his rhythm, with leaving and disruption rates fitted from other people; on return the gate stays open weighted by a learned chance his tracking survived. Designer: 2.4–5.5× lower excess log-loss than any fixed prior; loses at days 7, 14 and 60 when the world's absences are shaped differently; reunion 0.99 fed in the first hour; learned floor ≈ 0.05; 12 of AD2's hand-set values removed. **CAE1:** the unnamed corpus sets "gone"; a man who abandoned her is fed at once on return → count absence strain as harm. **CAE2:** the 0.99 is its prior → learn the leaving exponent and tail.
+
+**AE4, the echo of her own gift (CAE1's pick).** For each partner she learns how many of his gifts one of hers brings, and how soon, and subtracts that predicted echo from her urge to give back; his gifts count whole; the tuned ramp is gone. Designer: first-year lever on one block of 480 fresh seeds −2.25 % (CI −4.69 to +0.20), on another an upper bound of 3.37 % (fails), pooled 960 about 0.94 %; year 3 −15.9 % with the twin failing. **CAE2:** pooled over ten blocks the first-year bar is met; the year-3 deficit is structural (a second ledger never discharged; −23 % even with the exact echo). **CAE1:** −24 % with the exact echo from that separate ledger; merging it into one gave +0.6 % in year 2.
+
+### 4. What the critics agree and disagree on
+They disagree on originality (AE4 vs AE2) and count hand-set values differently (CAE1 includes inherited gate values). They agree on the main faults: AE1's stand-in prior and strangers' spread; AE2's hidden threshold; AE3's prior-set reunion; AE4's second ledger. No disagreement needs your decision.
+
+### 5. New shared findings
+- A learned value must be learned from his own data where the behaviour turns on him (his spread, his leaving pattern), not imported from strangers.
+- Learning thresholds from the same data needs a reopening test that stays valid (universal inference).
+- One ledger per relationship quantity; a second, undischarged ledger leaks over years.
 
 ## Report 52: round AD done under the new learning rule: shared gate canonical in form only; lines 2, 3 and 5 deepened; hand patches of AA–AC listed; none dropped (2026-12-02T04:05:28Z)
 
