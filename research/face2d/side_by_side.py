@@ -1,6 +1,7 @@
 """Q63's side-by-side: for each clip, every method's video in one row at the same height, labelled, plus one page
-(assets/screens/face2d/compare/index.html) that plays them together. Methods without a clip get a labelled gap.
-    python3 research/face2d/side_by_side.py
+(assets/screens/face2d/compare/index.html) that plays them together. This ffmpeg has no drawtext, so the labels are
+PNGs drawn with OpenCV and overlaid. Runs in the ArcFace env:
+    ~/affect-models/runtime/arcface/.venv/bin/python research/face2d/side_by_side.py
 """
 from __future__ import annotations
 
@@ -14,7 +15,6 @@ OUT = S / "compare"
 METHODS = [("fate", "FATE (live now)"), ("liveportrait", "LivePortrait"), ("flp_mlx_quality", "LivePortrait-MLX"),
            ("ditto", "Ditto"), ("musetalk", "MuseTalk 1.5")]
 CLIPS = ["smile", "blink", "brows", "jaw", "turn", "speech"]
-FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
 H = 480
 
 
@@ -22,6 +22,19 @@ def dur(p: Path) -> float:
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
                        capture_output=True, text=True)
     return float(r.stdout.strip() or 0)
+
+
+def label(text: str) -> Path:
+    import cv2
+    import numpy as np
+    f = OUT / "labels" / (text.replace(" ", "_").replace("(", "").replace(")", "") + ".png")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    (w, h), b = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.8, 2)
+    img = np.zeros((h + b + 14, w + 16, 4), np.uint8)
+    img[..., 3] = 150
+    cv2.putText(img, text, (8, h + 6), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255, 255), 2, cv2.LINE_AA)
+    cv2.imwrite(str(f), img)
+    return f
 
 
 def main() -> int:
@@ -35,9 +48,11 @@ def main() -> int:
         cmd, filt = ["ffmpeg", "-y", "-loglevel", "error"], []
         for k, (m, lab, p) in enumerate(have):
             cmd += ["-i", str(p)]
-            filt.append(f"[{k}:v]scale=-2:{H},tpad=stop_mode=clone:stop_duration={T},"
-                        f"drawtext=fontfile={FONT}:text='{lab}':x=12:y=12:fontsize=26:fontcolor=white:"
-                        f"box=1:boxcolor=black@0.55:boxborderw=6,setsar=1[v{k}]")
+        for k, (m, lab, p) in enumerate(have):
+            cmd += ["-i", str(label(lab))]
+            n = len(have)
+            filt.append(f"[{k}:v]scale=-2:{H},tpad=stop_mode=clone:stop_duration={T},setsar=1[b{k}];"
+                        f"[b{k}][{n + k}:v]overlay=10:10[v{k}]")
         stack = "".join(f"[v{k}]" for k in range(len(have)))
         filt.append(f"{stack}hstack=inputs={len(have)}[out]" if len(have) > 1 else f"{stack}copy[out]")
         cmd += ["-filter_complex", ";".join(filt), "-map", "[out]"]

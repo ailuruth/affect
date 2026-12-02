@@ -37,6 +37,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch", type=int, default=20, help="its --batch_size (published realtime default 20)")
     ap.add_argument("--limit-gb", type=float, default=11.0, help="stop and record if the footprint passes this")
+    ap.add_argument("--base", default="base_calm_8s.mp4", help="the base loop under inputs/ (its frames stay in RAM)")
     x = ap.parse_args()
     peak = measure.Peak()
 
@@ -46,7 +47,7 @@ def main() -> int:
             if peak.peak > x.limit_gb:
                 OUT.mkdir(parents=True, exist_ok=True)
                 (OUT / f"metrics_batch{x.batch}.json").write_text(json.dumps({
-                    "method": "MuseTalk 1.5", "batch_size": x.batch, "aborted": True,
+                    "method": "MuseTalk 1.5", "batch_size": x.batch, "base": x.base, "aborted": True,
                     "reason": f"physical footprint passed {x.limit_gb} GB", "peak_gb": round(peak.peak, 2),
                     "frames_done": len(STAMPS), "after_s": round(time.time() - T0, 1)}, indent=1))
                 print(f"ABORTED: footprint {peak.peak:.2f} GB > {x.limit_gb} GB after {len(STAMPS)} frames", flush=True)
@@ -57,11 +58,12 @@ def main() -> int:
     sys.path.insert(0, str(M))
     OUT.mkdir(parents=True, exist_ok=True)
     cfg = M / "configs" / "inference" / "q63.yaml"
-    prep = "False" if (M / "results" / "v15" / "avatars" / "her").exists() else "True"   # else it asks y/n
-    cfg.write_text(f"""her:
+    aid = "her" if x.base == "base_calm_8s.mp4" else "her_" + Path(x.base).stem
+    prep = "False" if (M / "results" / "v15" / "avatars" / aid).exists() else "True"   # else it asks y/n
+    cfg.write_text(f"""{aid}:
  preparation: {prep}
  bbox_shift: 0
- video_path: "{measure.INPUTS / 'base_calm_8s.mp4'}"
+ video_path: "{measure.INPUTS / x.base}"
  audio_clips:
      speech: "{measure.INPUTS / 'speech_10s_16k.wav'}"
 """)
@@ -84,12 +86,12 @@ def main() -> int:
     t_exec = time.time()
     exec(compile(src, "realtime_inference.py", "exec"), g)            # loads, prepares the avatar, infers
     t_done = time.time()
-    out_vid = next((M / "results").rglob("speech.mp4"), None)
+    out_vid = next((M / "results" / "v15" / "avatars" / aid).rglob("speech.mp4"), None)
     if out_vid:
         shutil.copy(out_vid, OUT / "speech.mp4")
     import numpy as np
     st = np.array(STAMPS)
-    res = {"method": "MuseTalk 1.5", "batch_size": x.batch,
+    res = {"method": "MuseTalk 1.5", "batch_size": x.batch, "base": x.base,
            "commit": os.popen(f"git -C {M} rev-parse --short HEAD").read().strip(),
            "device": "mps fp32 (UNet, VAE, whisper) + CPU (preparation)", "avatar_prepared_this_run": prep,
            "native_size": "256x256 face crop, pasted into the 1280x704 base frame",
