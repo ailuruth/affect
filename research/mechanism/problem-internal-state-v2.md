@@ -278,3 +278,20 @@ Do not treat IS-9 as the design.
 - If a usage limit is hit, write where the search stopped in the log and resume from there at the next wake.
 
 **How this session applies it:** round AG was not stalled (it finished as Report 55; round AH as Report 56). The scheduled 11:24Z wake for round AI was cancelled and round AI starts at once. Rounds run back to back, each with up to 6 designers and 3 critics (CRx1 affective science and the dyad; CRx2 mathematics, ML and the M1; CRx3 novelty and richness at the level of attention, whole-system coherence and principles); every critic reviews every design, names a single most original design and a boldest design; the round report shows every design. Rounds AI and AJ deepen; round AK is the first new-directions round; then every third round (AN, AQ, …). Each designer slot is either a line in progress or, in one slot per round, a "boldest" design. The coordinator writes each report and updates the top summary and the single open-questions list, then starts the next round. On a usage limit, the log records the exact stopping point and a wake resumes from it.
+
+## Operator decision, 2026-12-03: slow the mechanism search down (binding; replaces the pace, size and new-directions cadence of the 2026-12-02 speed-up; recorded 2026-12-02T23:52:50Z)
+
+**The operator's text (kept close):** slow the mechanism search down; the weekly usage is at 33 % a day and a half after the reset, which is too fast.
+- Size: at most 4 designers and 2 critics per round.
+- Pace: wait 2 hours after each report before starting the next round (about one round every 3 hours).
+- Drop the extra "new directions every third round"; new directions only when the critics ask for them.
+- Keep every rule as it stands: the sixth decision's critique rules, the learning-not-hand-coding rule with its hand-set table, and the attention-level richness bar.
+- If a usage limit is hit, write where the search stopped in the log and resume from there at the next wake.
+
+**How this session applies it:**
+- **Round AQ, already running.** Its six designs had landed. Of its three critics, CAQ1 (affective science) was stopped before it wrote anything, so the round has two critics: CAQ2 (mathematics, ML and the M1) and CAQ3 (novelty, coherence and principles). Report 65 is written from those two.
+- **From round AR on:**
+  - Each round has up to 4 designers, one of them the boldest slot.
+  - Each round has 2 critics, each reviewing every design. The affective angle (the dyad, what she cannot express) is folded into the coherence critic's brief.
+  - The next round starts 2 hours after each report is written, through a scheduled wake.
+- **No fixed new-directions cadence.** A round goes to new directions only when a report's critics ask for it.
