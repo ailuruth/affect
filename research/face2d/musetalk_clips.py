@@ -47,17 +47,15 @@ def main() -> int:
     assert dev in src and put in src
     src = src.replace(dev, 'device = torch.device("mps")')
     src = src.replace(put, put + "\n                __STAMPS.append(time.time())")
-    prep = {}
-    orig_init = None
 
     sys.argv = ["realtime_inference.py", "--version", "v15", "--inference_config", str(cfg),
-                "--unet_model_path", "./models/musetalkV15/unet.pth", "--unet_config", "./models/musetalkV15/musetalk.json",
+                "--unet_model_path", "./models/musetalkV15/unet.pth",
+                "--unet_config", "./models/musetalkV15/musetalk.json",
                 "--result_dir", "./results/q63", "--fps", "25", "--batch_size", "20"]
     g = {"__name__": "__main__", "__file__": str(M / "scripts" / "realtime_inference.py"), "__STAMPS": STAMPS}
     t_exec = time.time()
     exec(compile(src, "realtime_inference.py", "exec"), g)            # loads, prepares the avatar, infers
     t_done = time.time()
-    _ = (prep, orig_init)
     out_vid = next((M / "results" / "q63").rglob("speech.mp4"), None) or next(M.glob("results/**/speech.mp4"), None)
     if out_vid:
         shutil.copy(out_vid, OUT / "speech.mp4")
