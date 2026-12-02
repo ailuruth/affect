@@ -266,3 +266,15 @@ Do not treat IS-9 as the design.
 4. Apply this to the earlier lines too. In the round-AD report, list which repairs from rounds AA to AC were hand patches of this kind, and what a learned version of each would be.
 
 **How this session applies it:** the four round-AD designers, already running, were sent the rule at once (it overrides the brief's "cite AC1's constants exactly" paragraph and AD1's "canonical constants"); every design from round AD on carries a hand-set table; both critics of every round check rule 1 and rule 2 and count violations like failed checks, each with a repair toward learning; the round-AD report contains a section listing the hand patches of rounds AA–AC and a learned version of each. Fixed statistical parameters of a test method (e.g. the twin-test protocol's confidence level) are allowed but are listed in the hand-set table too.
+
+## Operator decision, 2026-12-02: speed up the mechanism search (binding; recorded 2026-12-02T10:51:06Z)
+
+**The operator's text (kept close):** speed up the mechanism search; the build loop is paused until the desktop arrives, so this session can use more of the budget.
+- Pace: start each round as soon as the previous report is written; no waiting interval between rounds. If round AG has stalled, resume it now.
+- Size: up to 6 designers and 3 critics per round, each critic reviewing every design.
+- Keep every rule as it stands: the sixth decision's critique rules (strongest form first, every objection with a repair, no averaging, a "boldest" slot, all candidates shown), the learning-not-hand-coding rule with its hand-set table, and the attention-level richness bar.
+- Every third round, one round goes to new directions instead of deepening: designers start from fields or viewpoints not used so far, alongside the lines in progress.
+- Still put nothing to the operator for a choice unless a decision is genuinely theirs; collect questions in the single open-questions list as now.
+- If a usage limit is hit, write where the search stopped in the log and resume from there at the next wake.
+
+**How this session applies it:** round AG was not stalled (it finished as Report 55; round AH as Report 56). The scheduled 11:24Z wake for round AI was cancelled and round AI starts at once. Rounds run back to back, each with up to 6 designers and 3 critics (CRx1 affective science and the dyad; CRx2 mathematics, ML and the M1; CRx3 novelty and richness at the level of attention, whole-system coherence and principles); every critic reviews every design, names a single most original design and a boldest design; the round report shows every design. Rounds AI and AJ deepen; round AK is the first new-directions round; then every third round (AN, AQ, …). Each designer slot is either a line in progress or, in one slot per round, a "boldest" design. The coordinator writes each report and updates the top summary and the single open-questions list, then starts the next round. On a usage limit, the log records the exact stopping point and a wake resumes from it.
