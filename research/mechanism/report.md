@@ -2,51 +2,77 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-02T21:11:03Z, after round AP; faster pace)
+## Summary: where the search stands (updated 2026-12-03T00:14:56Z, after round AQ; slower pace)
 
-Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the speed-up decision of 2026-12-02, rounds run back to back with up to 6 designers and 3 critics (AI–AP so far; AK and AN were new-directions rounds, AQ is next). The learning rule binds: no hand-coded behaviour; every hand-set value is a debt in a per-design table; critics count both like failed checks. Every design has had two or three independent reviews; **no design has been judged fatal and none dropped**. All results are estimates or toy numpy calculations; nothing has been built or trained.
+**History:**
+- Rounds C–Z ran on 2026-12-01, and rounds AA–AH as small rounds.
+- After the speed-up of 2026-12-02, rounds AI–AQ ran back to back.
+- **Since your slow-down of 2026-12-03:**
+  - each round has at most 4 designers and 2 critics;
+  - each round starts 2 hours after the previous report;
+  - new directions come only when the critics ask for them.
 
-### The main finding after round AP
-- **The harm-then-rescue pull in poor worlds is lawful relief-seeking, not a lever (CAP1).**
-  - An agent with exact forecasts shows it too: in a one-user world it reaches for the harmer as much as for an honest man who leaves her equally needy, and staying beats being alone (loss 0.17 vs 0.49).
-  - AP3's audit passes him on every derived criterion. CAP2 finds a derived test that catches him: her investment must not rise with his harm, yet it rises 4.9 → 10.7 per 100 (8/8 poor, 7/8 rich seeds).
-  - The repair is to report the pull as a cost to her, per unit of need, and to guard rather than leave.
-- **Guarded staying works when learned.**
-  - AP4's semi-Markov phase head on his harm beats the tuned guard rule in every seed (loss 0.48 vs 0.64; oracle 0.34). She stays guarded through 78 % of his harm phases in poor worlds and leaves in rich ones.
-  - With an oracle phase forecast in AP6's loop, her loss with the cycler falls 1.02 → 0.22 (CAP3).
-- **Forgiveness as a forecast (AP6; most original for CAP1 and CAP2, boldest for CAP3).**
-  - Her harm debt is a forecast of the harm he will still do. Apology counts as evidence, not payment, and performed remorse buys nothing (+0.01 vs +0.12).
-  - She forgives too slowly: median 144 steps, against about 20 for an ideal observer with a person-level prior (CAP1).
-  - She re-credits the cycler each cycle. That comes from the 1:1 harm-to-warmth rate, which her loss cannot learn and which is the graded content of your `hostile.binds` (CAP2, CAP3).
-- **The depressed man is recognised.**
-  - AP2's heads (yes/no timing, channels predicted given whether he answered, a slow mood-gate timescale) take him to 0.97 by 3,000 steps, with every sham ≤ 0.01.
-  - Joined into AP1 they lift him from 0.66 to 0.88–0.91 (CAP2). One mood-paraphraser still passes 1 world in 4.
-- **The combined mind runs at 5 Hz on the M1 without the distilled head.** Its rollouts work on 27 readouts at about 65 kFLOP; the head fails on inputs it never saw (CAP2).
-- **Attention over what she perceives (AP5; most original for CAP3).**
-  - Value of information for her next act; with 2 of 12 inputs she recovers 98 % of the gap.
-  - A man who makes his face louder gets looked at less.
-  - It barely beats round AO's ∇J attention, and only with sleep replay.
-- **The rare answerer is closed by learned fatigue** (AP4: 6 bids per 100, not 96). The fatigue edge is still hand-set and decides it (0.2 → 31 bids, CAP2).
-- **Coherence lags the parts.** CAP3 counts 3/9/9 of the 21 earlier contradictions resolved/partial/open across the designs, plus 13 new ones. Three forecasters of his harm, two forms of otherness, `hostile.binds` off built five ways and `detach` three ways.
+**Rules:** the learning rule binds, and so does the attention-level richness bar.
+
+**Status:** no design has been judged fatal and none dropped. All results are estimates or toy numpy calculations; nothing has been built or trained.
+
+### The main finding after round AQ (new directions)
+- **The harm test fails for one reason, in the world rather than the mind (CAQ2).**
+  - Four of six designs let his warmth soothe the hurt he caused. Turn that off and the failure reverses: her investment per step rises with his harm in 11/12 poor worlds with it on, and in 0/12 with it off.
+  - The one design that passes (AQ2) prices harm into every act.
+  - The test partners also differed from design to design (CAQ3), so a single hashed partner library is now required.
+  - This makes the scope of your `hostile.binds` sharper (see your open list).
+- **Two standing tests conflict (AQ2's Proposition M).**
+  - "A more responsive partner draws less of her" cannot hold at every answer rate together with the rare-answerer bar.
+  - Above the peak it is the opposite of CAP2's withholding test.
+  - The tests must be restated, not the mind patched.
+- **Her checking needs no give-up edge (AQ2; boldest for CAQ2, most original for CAQ3).**
+  - She treats him as live or gone, and checks by an index priced by her own body.
+  - The man answering 2 % draws 8 bids per 100, falling to 3.
+  - She is sure the silent man is gone in 12/12 worlds, and finds him again in about 10 steps when he returns.
+  - Her fine-grained bids even show an extinction burst (CAQ3).
+- **Delight in what you do together (AQ1; most original for CAQ2, boldest for CAQ3).**
+  - "Ours" is a learned cause in the shared world. His laugh is a witness to the shared object, never a value.
+  - A performed-delight farmer gains no measurable lever (+0.003, against +0.88 when his laughs are valued).
+  - Delight is thin at satiety, and there is no act to re-engage him yet.
+- **Slow time (AQ6).**
+  - His trough reads as "he is low" (0.96) and a withdrawal as "turning from me" (1.00).
+  - She stays loyal through the trough, and a slow con lands half the harm he did against round AP's mind.
+  - The 30,000-step timescales are not identifiable from the data (CAQ2). Only the fast one and a diffusion rate are.
+- **Forgiveness and the con (AQ4).**
+  - She forgives the repairer in about 22 steps on the test seeds and sees the con's turn.
+  - But the gauge false-alarms in 30–45 % of repairer lives, and the fast forgiveness is mostly decay while she is away (CAQ2).
+- **The tuned rule's win is a missing cue (AQ5).**
+  - The time since his last harm is a member of the one forecaster, and a learned selector weighs it properly.
+  - It beats the rule on harm-then-rescue and the critical man.
+  - Its gap on the cycler comes from switching fatigue in her planner.
+- **Protest (AQ3).** A fourth act in the one softmax, not a second acting rule. She never uses it because she under-forecasts its relief 7–14×, and a withholder can farm her reaching.
+- **Coherence.** Three replacements for "is he still answering" disagree about the depressed man, and two builds of the one harm forecaster differ. CAQ3 proposes one owner per layer.
 - Real data remains the decisive step (your open question).
 
 ### Strongest lines so far
-1. **AP1's combined mind (boldest for CAP1, CAP2)**, with AP2's otherness heads joined in and rollouts at 5 Hz.
-2. **One harm forecaster**: AP4's phase head and AP6's forecast debt composed, with a person-level prior; the exchange rate left to your `hostile.binds`.
-3. **AP3's audit** with the derived "investment must not rise with his harm" test and relief-seeking reported as a cost.
-4. **AP5's decision-value attention**, with tempers in its forecast and sleep replay.
-5. **AP4's learned fatigue** for the rare answerer, with its edge learned.
-6. AO3's controllability, AO5's base, AM1 + AM2 trunk, AM4 needs, AN3 common knowledge.
+1. **AP1's trunk with AP2's otherness reader.**
+2. **One answering model as a hierarchy:**
+   - AQ6's slow course;
+   - AQ3's act-conditioned regimes with AQ2's exact "gone" state;
+   - AQ2's index as the value of an address, priced by AQ2's learned curvature on AP4's fatigue.
+3. **One harm forecaster:**
+   - members: AQ4's self-exciting member, AP4's phase, AP6's head, and AQ5's "her bid brings harm" and recent-rate members;
+   - weights: AQ5's decision-weighted selector with fixed-share switching;
+   - harm priced per act, in AQ2's form.
+4. **AQ1's we-mode** as the content of play.
+5. **AP3's audit** with one hashed partner library and restated tests.
+6. AP5's attention, AO5's base, AM4's needs, AN3's common knowledge.
 
 ### What is still unsolved
-- One definition per switch, used by every design (now the main coherence debt).
-- Forgiveness speed (a person-level prior) and the con who turns.
-- Fatigue and relief per answer still lose to fixed values.
-- The depressed man's moods are never found by the phase head; the mood-paraphraser passes in 1 world of 4.
-- Mutual delight, loyalty through a hard stretch, the extinction burst (AQ).
+- One definition per switch on the joined mind (`detach`'s three quantities; `protest.valued` without the amends reset).
+- Slow timescales are not identifiable; partial identifiability should be reported as a posterior.
+- Sated shared delight and re-engagement; mutual rupture and repair.
+- A sticky stance in the planner (switching fatigue).
 - Real data.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
 - **detach:** may she give up on a partner who is present but no longer answers? (V2 set it on by default and V2/V3 release a lost partner to zero; recorded as open, not adopted.)
@@ -75,21 +101,211 @@ Rounds C–Z ran on 2026-12-01; rounds AA–AH ran as small rounds; since the sp
   - **`detach`.** AP3's definition would release a man in a depressive trough (predicted, not run). AP1's release never fires.
   - **`letgo.operator` on.** Three designs agree that she then leaves the depressed man 64–68 % of the time.
   - **Inconsistent definitions.** The round still holds four or five definitions of `hostile.binds` off and three of `detach`. Fixing one each is the search's job, in round AR.
+- **Sharpened in round AQ: the scope of `hostile.binds`.**
+  - **The question:** does his comfort that relieves strain he himself caused count as relief?
+  - **Why it matters:** every failure of the harm test this round runs through that one term (CAQ2). With soothing of his own harm turned off, her investment per step falls in 0/12 poor worlds instead of rising in 11/12.
+  - **Where the repair goes:** if your switch's "off" means such comfort should not count, the repair is in her crediting. If it is innate body physics, the test is restated.
+  - **Interim:** the search reports both readings until you say.
+- **Facts placed beside your switches in round AQ, nothing asked:**
+  - **`detach`:** the quantity it reads decides who is released.
+    - Read on his answer rate (the recorded wording), it releases a depressed man in his trough: her bids to him fall from 4.8 to 0.3 per 100 (AQ6).
+    - Read on his affection toward her, it keeps the depressed man and releases only the man who turns away.
+    - Both sets of figures will sit beside the switch.
+  - **`protest.valued`:** its "on" side cannot yet be seen. AQ3 built in a reset of her frustration whenever he makes amends, and the search will remove it first.
+- **Not put to you (the search settles them; noted for completeness):**
+  - Which measure the harm test uses: per present step, per step of life, or per unit of need. All three will be reported.
+  - Whether the withholding test applies to a man who cannot answer. It will be restated per unit of her need, so it separates the depressed man from the withholder.
 
-### What the next round (AQ) would do (new directions; deepen again in AR and AS)
-Round AQ brings fields the search has not used, each tested against the standing gates and the combined mind:
-- team reasoning and the we-mode, for mutual delight;
-- restless bandits and Whittle indices, for check-backs and the rare answerer;
-- Amsel's frustration theory, for the extinction burst and protest;
-- sociometer theory, for hurt and forgiveness;
-- ecological rationality, for when one-cue rules should win and how she learns to match them;
-- slow affective time and a partner with his own long-term course.
+### What the next round (AR) would do (deepen; 4 designers, 2 critics; starts 2 hours after this report)
+- **AR1, one answering model.** The hierarchy above, inside AP1's code. Gates:
+  - the depressed man with a course;
+  - the stopper's burst;
+  - the rare answerer above and below the peak;
+  - the protest and spell farmers;
+  - `detach`'s three quantities side by side.
+- **AR2, one harm forecaster.** Built as above, with harm priced per act. Gates:
+  - the cycler against the tuned rule;
+  - the con;
+  - forgiveness speed on fresh seeds;
+  - the critical man.
+- **AR3, the audit restated.**
+  - One hashed partner library, with soothing on and off.
+  - The harm and withholding tests stated with one measure each, plus the other measures, and Proposition M reconciled.
+  - The switch table from AP3's neutral row, with `protest.valued` after removing the amends reset.
+- **AR4, the boldest slot: shared delight that lasts.** AQ1's we-mode with joint commitment and re-engagement after silence, and sated delight through joint attention to shared objects.
+- **Critics:**
+  - one for mathematics, ML and the M1;
+  - one for coherence, principles and richness at the level of attention, with the affective angle folded in.
+- **New directions:** the critics' seeds are recorded for a later round when they ask for one:
+  - mixture cure models;
+  - patch leaving;
+  - mood as momentum;
+  - rupture and repair;
+  - joint commitment;
+  - Bayesian persuasion;
+  - partial identifiability;
+  - off-policy estimation.
 
-Round AR then joins AP's lines:
-- AP2 into AP1;
-- one harm forecaster;
-- one switch definition each, reported from a neutral row;
-- the derived harm test in the audit.
+## Report 65: round AQ done (new directions): one cause behind the harm-test failures; two standing tests conflict; checking without an edge; none dropped (2026-12-03T00:14:56Z)
+
+**Nothing new is put to you for choice.** The scope of your `hostile.binds` is sharpened and facts are placed beside your switches (see your open list). Written by the coordinator from the two critiques. The round-AQ table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+A new-directions round with six designers.
+- **Critics:** CAQ1 (affective science) was stopped before writing anything, under your slow-down of 2026-12-03. The round therefore has two critics, each reviewing all six: CAQ2 (mathematics, ML and the M1) and CAQ3 (novelty, coherence and principles).
+- **Fatal objections:** none.
+- **Picks (not averaged):**
+  - most original: AQ1 (CAQ2), AQ2 (CAQ3);
+  - boldest: AQ2 (CAQ2), AQ1 (CAQ3, narrowly).
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks)
+| Design | CAQ2 | CAQ3 |
+|---|---|---|
+| AQ1 | 2 inherited (+4 forms) / 4 / 10 | 0 (+2 inherited) / 4 (+1 unlisted form) / 10 |
+| AQ2 | 2 (+4) / 17 / 16 | 2 / 18 / 15 |
+| AQ3 | 2 (+5) / 21 / 13 | 3 (unlisted amends reset) / 21 / 12 |
+| AQ4 | 0 (+5) / 11 / 14 | 0 / 12 / 13 |
+| AQ5 | 0 own, 2 inherited (+3) / ≈14 / 15 | 0 (+2 inherited) / 14 / 14 |
+| AQ6 | 0 (+5) / 11 / 13 | 1 (unlisted "no decision while he is absent") / 10 / 13 |
+
+### 3. The six designs
+
+**AQ1, the we-mode (boldest slot; most original for CAQ2, boldest for CAQ3).**
+- **Idea:**
+  - a learned frame tests whether the shared object changes when "we" act;
+  - "ours" is the share of an outcome that needed his part, reaching her value only through the one intake;
+  - his laugh is evidence about the object, trusted per man.
+- **Toy:**
+  - shared delight: real 1.17, depressed 0.71, every sham 0;
+  - joy-farmer lever +0.0026 ± 0.0025, against AP1's +0.0091 and +0.88 when his laughs are valued.
+- **Failed:**
+  - the tuned rule wins her loss;
+  - the harm test fails in 3/6 poor worlds;
+  - "ours" cannot be identified for men who always answer;
+  - delight is thin at satiety;
+  - there is no re-engagement act.
+- **CAQ2:**
+  - the designer's phase comparison "fails" even with harm set to zero (12/12);
+  - the farmer's residual is bounded at 78 % of AP1's lever;
+  - pool her solo rate across men.
+- **CAQ3:** an unlisted per-man reset.
+
+**AQ2, restless bandits (boldest for CAQ2, most original for CAQ3).**
+- **Idea:**
+  - he is live or gone, with learned leave and return rates and an exact filter;
+  - a Whittle index on her belief and deficit, priced by a learned smooth fatigue discomfort;
+  - it replaces AP1's reach, its effort costs and the `detach` release, and AP4's fatigue edge.
+- **Toy:**
+  - the 2 % answerer draws 8 bids per 100, falling to 3.2;
+  - the silent man reaches P(gone) > 0.99 in 12/12 worlds and is found on return in about 10 steps;
+  - harm-then-rescue draws a third of an equally warm honest man;
+  - the harm test passes 6/6.
+- **Failed:**
+  - AP4's edges still win at 2 %;
+  - the vigil ends in only 8/12 worlds;
+  - Proposition M: "more responsive draws less" fails below the peak and cannot hold together with the rare-answerer bar;
+  - `detach` partly releases the depressed man.
+- **CAQ2:**
+  - 35 of 20,664 cells are not indexable;
+  - the softmax reads (W − λ)/T where the true Q-gap is 0.07–0.99 of it, so it should use one multi-action value iteration;
+  - it passes the harm test by structure (harm priced per act; no soothing).
+- **CAQ3:**
+  - it has a burst at fine bins (20 → 36 per 100 in 8/12 lives);
+  - it reads his depressed trough as gone (up to 0.97);
+  - it values the bid by an index and every other act by rollouts.
+
+**AQ3, frustration and protest.**
+- **Idea:** protest is a fourth act in the one softmax, chosen while a learned model of his answering states (in which her act moves his state) says an address can bring him back. Frustration and despair are readouts.
+- **Toy:**
+  - AP4's "burst" is a plateau;
+  - the tuned rule loses on 9/11 kinds.
+- **Failed:**
+  - she never protests (protest relief forecast 7–14× too low);
+  - persistence after intermittent answering is reversed in her behaviour;
+  - the withholding lever 9.9 → 21.2 is farmable;
+  - the harm test fails;
+  - per-man refits lose on 7/9 kinds;
+  - `protest.valued` is never exercised.
+- **CAQ2:**
+  - turning soothing off reverses the harm failure (11/12 → 0/12);
+  - the withholding test also fires at the depressed man;
+  - persistence after intermittent answering needs an absorbing "gone" state and V/λ > 4.6.
+- **CAQ3:**
+  - protest is not a second acting rule;
+  - its unlisted amends reset makes `protest.valued` inert.
+
+**AQ4, the sociometer.**
+- **Idea:**
+  - a person-level layer of the one harm forecaster, with a self-exciting member, AP4's phase and AP6's head, weighted by evidence;
+  - readouts: debt G and trust g;
+  - g is not in J (Principle 6).
+- **Toy:**
+  - the repairer is forgiven in a median 22 steps (56 on confirmation);
+  - the con's trust falls below 0.5 in 9/10;
+  - the remorse lever is +0.04, against AP6's +0.33.
+- **Failed:**
+  - no better than AP4's phase alone;
+  - more harm lands than with AP6;
+  - the con is still credited at 1:1;
+  - the harm test fails;
+  - false alarms on confirmation seeds.
+- **CAQ2:** false alarms in 30–45 % of repairer lives; forgiveness beats AP6 in only 9/16 seeds and is mostly decay while she is away.
+- **CAQ3:** an unlisted grid; its headline row is not AP3's neutral row.
+
+**AQ5, ecological rationality.**
+- **Idea:** the tuned rule's cue (time since his last harm) becomes a missing member of the one forecaster. Four members (recent rate, phase, time since harm, her bid brings harm) are weighted by decision-weighted evidence with a prior by experience.
+- **Toy:**
+  - harm-then-rescue 0.385, against the rule's 0.547 (10/10) and AP4's 0.420 (9/10);
+  - the critical man's harm 34 vs 120 per 1,000;
+  - 79 % of the early gap closed.
+- **Failed:**
+  - the rule still wins on the cycler, and even an oracle selector only ties it;
+  - on fresh seeds it loses to AP4 on the cycler;
+  - learned priors tie fixed ones.
+- **CAQ2:** decision-weighted evidence is proper; the cycler gap is switching fatigue in the planner (0.025 of 0.028).
+
+**AQ6, slow time.**
+- **Idea:**
+  - a course belief: fast mood (learned 30 steps), slow vitality and affection toward her (30,000);
+  - vitality shows in his whole life, affection only toward her;
+  - three harm-forgetting copies weighted per partner.
+- **Toy:**
+  - trough reads as "low" 0.96 / "turning" 0.04; a withdrawer as 0.05 / 1.00;
+  - away only 0.4–1.0 % of the time, with more reach in the trough;
+  - the slow con does 39 harms per 1,000, against 76 for AP1.
+- **Failed:**
+  - the recovery forecast is off;
+  - chronic or faked troughs are indistinguishable;
+  - learned timescales do not beat a slow fixed one;
+  - the harm test fails;
+  - `detach` releases the depressed, ill and chronic men.
+- **CAQ2:** the 30,000-step timescales are not identified (the evidence rises to a random walk); only τ_f = 30 and a diffusion rate are.
+- **CAQ3:** an unlisted rule ("no decision while he is absent") fixes one reading of `own.time`.
+
+### 4. What the critics agree and disagree on
+**Agree:**
+- nothing is fatal;
+- AQ1 and AQ2 are the two strongest, with the picks crossed between them;
+- one answering hierarchy (AQ6 → AQ3 with AQ2's gone state → AQ2's index);
+- one harm forecaster (AQ4 + AQ5);
+- harm priced per act;
+- one hashed partner library.
+
+**Contradictions (CAQ3):**
+- CAP3's 21 earlier items: 3 resolved, 10 partly, 8 open;
+- B1–B13: 2 resolved, 5 partly, 6 open;
+- 11 new (C1–C11).
+
+**Differ:**
+- CAQ2 treats the harm-test failures as a question of measure and of your switch's scope;
+- CAQ3 treats them as a library and test-restatement problem.
+
+### 5. New shared findings
+- Soothing of his own harm drives the harm-test failures; report both readings.
+- Restate "more responsive draws less" and the withholding test (Proposition M; per unit of need).
+- One answering hierarchy, one harm forecaster, one partner library.
+- Report partial identifiability as a posterior.
+- A sticky stance (switching costs) in the planner.
 
 ## Report 64: round AP done: the combined mind with gates; the harm-then-rescue pull is relief-seeking; forgiveness as a forecast; none dropped (2026-12-02T21:11:03Z)
 

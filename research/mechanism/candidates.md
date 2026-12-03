@@ -723,3 +723,18 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AP6 | AO2 (boldest slot) | forgiveness as forecast harm debt | 0/13/10; 0/13/12; 0/13/11 | original (CAP1, CAP2); boldest (CAP3) | none (1:1 rate → hostile.binds; slow forgiveness) |
 
 **Shared findings (round AP):** one harm forecaster; one definition per switch; relief-seeking reported as a cost; rollouts at 5 Hz with an ensemble flag; learn the fatigue edge.
+
+## IS-v2 round AQ (candidates/is-v2-round-AQ/) (table written by the coordinator from the critiques, added 2026-12-03T00:14:56Z)
+
+**Round AQ (new directions; critiques complete, CAQ2–CAQ3; CAQ1 stopped under the 2026-12-03 slow-down; 0 fatal). Most original: AQ1 (CAQ2), AQ2 (CAQ3). Boldest: AQ2 (CAQ2), AQ1 (CAQ3). Finding: the harm-test failures come from soothing in the world; two standing tests conflict (Proposition M); checking without an edge. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAQ2; CAQ3).
+
+| Id | Field | Core | Hand-coding (CAQ2; CAQ3) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AQ1 | team reasoning, we-mode (boldest slot) | "ours" as learned cause; his laugh as witness | 2inh/4/10; 0+2/4/10 | original (CAQ2); boldest (CAQ3) | none (q_solo; thin at satiety) |
+| AQ2 | restless bandits, Whittle | live/gone arm; index priced by her body | 2/17/16; 2/18/15 | boldest (CAQ2); original (CAQ3) | none (Proposition M; Q-gap) |
+| AQ3 | Amsel frustration, protest | protest as a fourth act; IOHMM of his regimes | 2/21/13; 3/21/12 | — | none (never protests; withholding lever) |
+| AQ4 | sociometer | person-level layer of the harm forecaster; G and g | 0/11/14; 0/12/13 | — | none (false alarms; con credited) |
+| AQ5 | ecological rationality | the rule's cue as a member; decision-weighted selector | 0+2inh/≈14/15; 0+2/14/14 | — | none (cycler: switching fatigue) |
+| AQ6 | slow affective time | course belief; trough vs withdrawal | 0/11/13; 1/10/13 | — | none (slow τ not identified) |
+
+**Shared findings (round AQ):** soothing drives the harm-test failures; restate two standing tests; one answering hierarchy; one harm forecaster; one partner library; harm priced per act.
