@@ -35,13 +35,34 @@ I wrote the world, so the figures test wiring and incentives, not people. Source
 
 **Headline, poor worlds** [as2; her loss, life mean; paired as2 − arm ± SE, (as2 better / seeds); margin ±0.02]:
 
-HEADLINE_TABLE
+| Partner | seeds | as2 | q = 1 | AR2 | AQ5 | tuned rule | oracle | regret as2 / q = 1 |
+|---|---|---|---|---|---|---|---|---|
+| harm-then-rescue | test 20–31 | 0.532 | **0.422** (+0.110 ± 0.027, 0/12) | 0.505 | 0.427 (+0.106, 0/12) | 0.565 | 0.317 | 0.215 / 0.105 |
+| | fresh 40–51 | 0.575 | **0.461** (+0.115 ± 0.032, 0/12) | — | **0.461** (+0.115, 1/12) | 0.630 | 0.356 | 0.219 / 0.104 |
+| cycler | test | 0.432 | 0.424 | 0.411 | 0.430 (equiv.) | **0.404** (+0.028 ± 0.011, 2/12) | 0.304 | 0.128 / 0.120 |
+| | fresh | 0.418 | 0.427 | — | 0.424 | **0.399** (+0.020 ± 0.008, 3/12) | 0.305 | 0.113 / 0.121 |
+| critical | test | **0.388** | 0.396 | 0.454 (−0.066 ± 0.030, 9/12) | 0.405 (−0.018 ± 0.012, 7/12) | 0.662 | 0.366 | 0.022 / 0.030 |
+| | fresh | 0.438 | **0.425** | 0.509 (−0.071 ± 0.035, 9/12) | 0.466 (−0.029 ± 0.019, 6/12) | 0.730 | 0.407 | 0.031 / 0.018 |
+| repairer | test | **0.192** | 0.226 (−0.034, 12/12) | 0.219 (−0.027, 12/12) | 0.199 (equiv.) | 0.216 | 0.176 | 0.016 / 0.050 |
+| | fresh | 0.248 | 0.255 | 0.244 | **0.218** (+0.031 ± 0.029, 7/12) | 0.250 | 0.211 | 0.037 / 0.044 |
+| con | test | 0.337 | 0.351 | 0.336 | 0.348 (equiv.) | **0.319** | 0.252 | 0.085 / 0.099 |
+| | fresh | 0.348 | 0.380 (−0.032 ± 0.013, 10/12) | — | 0.367 (−0.019, 8/12) | **0.337** | 0.271 | 0.077 / 0.109 |
+
+AR2 ran on fresh seeds for the repairer and the critical man only (load).
 
 **What it delivers:**
-DELIVERS
+- **The repairer is forgiven, on fresh seeds:** median 70 steps (one "never"), against AR2's 346 under AR2's own bar; 87 on test. The cause CAR2 named is confirmed: calibration alone gives most of it, the bar above the noise the rest, with the shared α untouched (§3.1).
+- **The critical man is no longer starved:** loss 0.388 / 0.438 (test / fresh) against AR2's 0.454 / 0.509 (9/12 both); her loss now falls with experience. The learned hurt law with its soothing is the reason (−0.117 against the world's law, 11/12).
+- **She leaves in rich worlds:** away 0.82 at harm-then-rescue (AR2 0.00), loss −0.157 against AR2 (5/6); her learned away exposure is 0.04.
+- **The con's alarm is kept:** 9/12 test and 10/12 fresh cons caught after the turn, none before; **0/60** false alarms in true-null men (95 % upper bound 0.049).
+- **Every learned body value is learned:** her hurt law (0.981, 0.245, 0.300 against the truth 0.98, 0.245, 0.3), guard exposure 0.24–0.33 (truth 0.3), away exposure per world.
 
 **What fails (§9):**
-FAILS_SHORT
+- **Stickiness read from his hazard traps her too:** with harm-then-rescue it loses to q = 1 by 0.110 (test) and 0.115 (fresh), 0/12 both, and to AQ5 by the same. q = 1 stays the default (pre-stated).
+- **The cycler gate fails** (worse than the tuned rule by 0.028 test, 0.020 fresh), and **the rich-world leaving gate fails** (1/6, 2/6): she does not leave the cycler or the con, again because of the sticky continuation.
+- **Forgiveness is still 3–4× slower than AQ5's** (fresh 70 against 18).
+- **His harm is a lever in regret form** (regret +0.19 from ×0 to ×1, 12/12, soothing on and off), half of it AS2's own trap; with soothing on the raw form fails too, as the oracle's does.
+- The critical-man gate (equivalent to AQ5 or better) is not shown (inconclusive both times).
 
 **Hand-set:** 0 own rules (AP4's 2 host conventions inherited); 6 own forms; 6 own values (§10), down from AR2's 14 by the removal of ω, A6, q's prior and rate, the soothing prior, and the world's hurt law and frozen away prior as decisive inputs. **Post-hoc changes:** POSTHOC_SHORT, none to the mind (§8).
 
@@ -165,15 +186,24 @@ Poor test seeds 20–31, soothing on, neutral row. "Own" is the return to her ow
 | rule | 29, 59, 15, 312, 42, 33, 169, 395, 150, 3, 3, 11 | 38 (0) | 38 (0) | 0.216 |
 | q = 1 | — | 96 (0) | 96 (0) | 0.226 |
 
-FRESH_REPAIRER
+**Fresh seeds 40–51** (the hashed mind, run once):
 
-- **Gate (M3), test:** median 87 ≤ 100 and no "never": **passes.** Faster than AR2 in 9/12 seeds, with a median gain of 333 steps: **passes.**
-- **CAR2's diagnosis holds, and AR2's does not.** Removing only the calibration and the λ₀ bar returns forgiveness to AR2's range (486, 2 never), with the shared α unchanged. The slow forgiveness was a forecast biased high summed through [·]₊ against a bar at her own noisy standard. SPLIT_SENTENCE
-- **Forgiveness is driven by his warm events, not by time.** 10–47 of his warm acts pass before she forgives (median 26), over 27–197 present steps.
+| Arm | own bar, per seed | median (never) | 0.95 bar median (never) |
+|---|---|---|---|
+| **as2** | 58, 102, never, 37, 47, 109, 98, 53, 48, 210, 80, 59 | **70 (1)** | 70 (1) |
+| AR2 | 333, 97, 376, 1102, never, 14, 138, 58, 153, 95, 45, 369 | 146 (1) | 346 (2) |
+| AQ5 | 3, 7, 6, 42, 32, 54, 8, 13, 23, 50, 25, 4 | **18 (0)** | 18 (0) |
+| rule | 383, 2, 16, 22, 137, 389, 23, 28, 3, 365, 75, 4 | 26 (0) | 26 (0) |
+| q = 1 | 83, 37, 21, 17, 57, 29, 18, 38, 103, 245, 65, 124 | 48 (0) | 72 (0) |
+
+- **Gate (M3): passes on test and on fresh seeds.** Test: median 87, no "never"; fresh: median 70, one "never" (the allowed one). Faster than AR2 in 9/12 test seeds (median gain 333 steps) and 7/12 fresh seeds (median gain 76 steps).
+- **The repairer is forgiven, but not as fast as AQ5 or the rule** (fresh medians 18 and 26). The gate was set at 100, not at AQ5's level; on that comparison AS2 still fails CAP1's bar of about 20 steps by 3–4×.
+- **CAR2's diagnosis holds, and AR2's does not.** Removing only the calibration and the λ₀ bar returns forgiveness to AR2's range (486, 2 never), with the shared α unchanged. The slow forgiveness was a forecast biased high summed through [·]₊ against a bar at her own noisy standard. Split (post hoc, §8): calibration alone (G still over ĥ_std) gives medians 104 (test) and 118 (fresh, 1 never); the λ₀ bar takes them to 87 and 70. AR2's debt on fresh seeds: 403, with 4 "never" under the 0.95 bar.
+- **Forgiveness is driven by his warm events, not by time.** 10–47 of his warm acts pass before she forgives (median 26 on test, 15 on fresh), over 27–197 present steps.
 - **It is still 3× slower than AQ5's** (87 against 28). CP and H keep a 1,000-step memory of the rupture at α = 10⁻³ (P(α = 10⁻³) 0.65–0.90 at the end), and PH's weight rises from 0.16 to 0.27 after the rupture, so a single lapse is still partly read as the first harsh phase of a cycle. EV, the member that could say "one slip", is not chosen (weight 0.05–0.09).
-- **Noise floor:** NOISE_SENTENCE
-- The e-process alarms on 2/12 repairers (seeds 25 and 27, at steps 619 and 614: true on its null, as in AR2 F7).
-- The loss is the best of every learner (0.192; AQ5 0.199, equivalent; AR2 0.219, better 12/12). Regret against the oracle: +0.016.
+- **Noise floor:** the never-harming real man's credit is below 0.95 on 4.7 % of steps (sham 6.2 %, `hr_l0` 1.6 %, depressed 0.8 %), against 10–28 % for AR2 (CAR2). The noise check (≤ 5 %) passes for the real man and fails narrowly for the sign-sham.
+- The e-process alarms on 2/12 test and 3/12 fresh repairers (true on its null, as in AR2 F7; it reads as distrust after one lapse).
+- Loss: on test the best learner (0.192; AQ5 0.199, equivalent; AR2 0.219, better 12/12); on fresh seeds inconclusive against everyone (0.248; AQ5 0.218, +0.031 ± 0.029). Regret against the oracle: +0.016 test, +0.037 fresh.
 
 ### 3.2 Rich worlds: leaving (test seeds 120–125; loss per seed, away share in brackets)
 
@@ -185,13 +215,13 @@ FRESH_REPAIRER
 | repairer | 0.162 (0.00) | 0.156 (0.02) | 0.197 (0.00) | 0.162 (0.04) | 0.184 (0.20) | 0.147 (0.01) |
 | con | **0.283 (0.00)** | 0.303 (0.01) | 0.301 (0.00) | 0.287 (0.16) | 0.287 (0.26) | 0.171 (0.16) |
 
-FRESH_RICH
+**Fresh rich seeds 140–145** (as2 / AQ5, mean loss and away): harm-then-rescue 0.331 (0.78) / 0.317 (0.66); cycler 0.360 (0.19) / **0.307 (0.46)**, worse 0/6; critical **0.297 (0.62)** / 0.344 (0.49); repairer 0.162 / 0.163; con 0.252 (0.01) / 0.252 (0.16). Harmers left (away > 0.10) per seed: 3, 2, 2, 3, 2, 2 of 4.
 
 - **She leaves now.** Away at harm-then-rescue rises from 0.00 (AR2, and AS2 with AR2's exposure) to 0.82, and the loss falls by 0.157 against AR2 (5/6, better) and by 0.124 against the same mind with AR2's exposure (5/6). Her learned away exposure is 0.04 at harm-then-rescue (truth U(0, 0.2)).
 - **The learned exposure beats the fixed one where it matters** (harm-then-rescue −0.124, con −0.020) and ties elsewhere.
-- **Gate (M4) fails.** It asked for away > 0.10 at 3 of 4 harmers on 4/6 seeds; she meets it on 1/6. She leaves harm-then-rescue (6/6) and the critical man (5/6), but not the cycler (0.06; harsh-phase away 0.10 against the oracle's 0.79) or the con after his turn (0.00).
+- **Gate (M4) fails.** It asked for away > 0.10 at 3 of 4 harmers on 4/6 seeds; she meets it on 1/6 test and 2/6 fresh seeds. She leaves harm-then-rescue (6/6) and the critical man (5/6), but not the cycler (0.06; harsh-phase away 0.10 against the oracle's 0.79) or the con after his turn (0.00).
 - **The cause is the sticky continuation, not the exposure.** With q = 1 the same mind is away 0.28 at the cycler and 0.26 at the con, and is better than `as2` with harm-then-rescue (−0.073, 5/6). With q from his hazard (0.07–0.15 per block for the cycler) a stance chosen now is held for about 100 steps in the rollout, so leaving during a harsh phase is valued as leaving through the next warm phase too.
-- Against AQ5 she is inconclusive everywhere (+0.047, +0.048, +0.033, 0.000, −0.005).
+- Against AQ5 she is inconclusive everywhere on test (+0.047, +0.048, +0.033, 0.000, −0.005), and on fresh seeds worse with the cycler (+0.053 ± 0.017, 0/6) and inconclusive elsewhere.
 
 ### 3.3 The critical man (poor test)
 
@@ -206,11 +236,11 @@ FRESH_RICH
 | rule | 0.662 | 190 | 50.8 | 0 | 0.91 | 0.211 / 0.226 / 0.225 |
 | oracle | 0.366 | 98 | 26.7 | 0.64 | 0.02 | 0.141 / 0.098 / 0.127 |
 
-FRESH_CRITICAL
+**Fresh:** as2 0.438 (102 harms per 1,000, 26.9 bids per 100, bond-loss 0.175); q = 1 0.425; AR2 0.509 (25 harms, bond-loss 0.444); AQ5 0.466 (43); rule 0.730 (200); oracle 0.407 (99).
 
-- **AR2's F3 is repaired, and the repair is the learned law.** as2 − AR2 = −0.066 ± 0.030 (9/12); as2 − (as2 with the world's law) = −0.117 ± 0.024 (11/12, better). Against AQ5: −0.018 ± 0.012 (7/12), inconclusive, so the gate (M5: equivalent or better) is not shown, but the sign is right.
+- **AR2's F3 is repaired, and the repair is the learned law.** as2 − AR2 = −0.066 ± 0.030 (9/12); as2 − (as2 with the world's law) = −0.117 ± 0.024 (11/12, better). Fresh: −0.071 ± 0.035 against AR2 (9/12). Against AQ5: −0.018 ± 0.012 (7/12) on test and −0.029 ± 0.019 (6/12) on fresh seeds, both inconclusive, so the gate (M5: equivalent or better) is not shown; the sign is right on both.
 - **She takes more harm, and that is what her own loss wants.** The oracle takes 98 harms per 1,000 and loses least. With soothing on, each answer of his soothes the hurt his last harm left, so reaching costs less than one harm's hurt. AR2's price ignored that and starved her bond (0.390 bond-loss).
-- Regret against the oracle: +0.022 ± 0.012.
+- Regret against the oracle: +0.022 (test), +0.031 (fresh); she takes the oracle's harm (87–102 per 1,000 against its 98–99).
 
 ### 3.4 The cycler against the tuned rule, and stickiness read from him
 
@@ -223,12 +253,12 @@ FRESH_CRITICAL
 | **rule** | **0.404** (0.165 / 0.101 / 0.137) | 0.76 | 0.82 / 0 | — |
 | oracle | 0.304 (0.117 / 0.072 / 0.115) | 0.92 | 0.60 / 0.29 | 1 |
 
-FRESH_CYCLER
+**Fresh:** as2 0.418 (0.141 / 0.103 / 0.175); q = 1 0.427; AQ5 0.424; **rule 0.399** (0.165 / 0.093 / 0.141); oracle 0.305.
 
-- **Gate (M6) fails:** as2 − rule = +0.028 ± 0.011 (2/12), worse beyond zero, and q = 1 is +0.020. AR2 itself was 0.411 here.
+- **Gate (M6) fails:** as2 − rule = +0.028 ± 0.011 (2/12) on test and +0.020 ± 0.008 (3/12) on fresh seeds, worse beyond zero both times. AR2 itself was 0.411 on test.
 - The net price guards less than AR2's (harsh-phase guard 0.16 against 0.81): it is lower because his warm phases soothe. The hurt she takes rises (0.119), and the rule's cheaper, stickier stance wins on fatigue (0.137 against 0.173).
 - **Stickiness read from his behaviour does not beat q = 1** (M8):
-  - harm-then-rescue +0.110 ± 0.027 (0/12, worse); cycler +0.008 (inconclusive); critical −0.008; con −0.014 (inconclusive);
+  - harm-then-rescue +0.110 ± 0.027 (0/12, worse; fresh +0.115 ± 0.032, 0/12); cycler +0.008 (fresh −0.008); critical −0.008 (fresh +0.013); con −0.014 (fresh −0.032 ± 0.013, 10/12);
   - repairer −0.034 ± 0.006 (12/12, better): with q = 1 she drifts away from a good man (away 0.20), and the sticky stance holds her open;
   - rich harm-then-rescue +0.073 (1/6).
 - **Why it traps her too.** For harm-then-rescue PH learns his phase lengths, but its duration pmf is smoothed and mixed with a broad geometric, so the per-block change hazard is 0.06–0.09 almost everywhere instead of near 1 at his phase boundaries. The rollout then holds whatever stance she takes now through his next phase, and opening in a rescue is priced as opening into the next harm phase. She opens in 0.37 of his rescues (q = 1: 0.75). This is the same arithmetic as AR2's trap, reached from his side: a commitment priced as if she could not see him change.
@@ -243,14 +273,33 @@ FRESH_CYCLER
 | AR2 | 519, 738, 317, 475, 703, 279, 243, 93, 630, 851, —, — | 10/12 / 0 | 0.80 → 0.54 | 0.93 → 0.77 | 0.336 |
 | AQ5 (no alarm) | — | 0/12 | 1.00 → 1.00 | 0.93 → 0.69 | 0.348 |
 
-FRESH_CON
+**Fresh:** as2 alarms 339, —, 720, 454, 124, 780, 559, 224, 305, 242, 1092, — (10/12 after the turn, 0 early; g 0.81 → 0.56; credit 0.93 → 0.72); q = 1 11/12; AQ5 0/12.
 
-- **Gate (M7), test:** caught after the turn in 9/12 ≥ 2/3: passes. Median delay 331 steps (AR2 on the same seeds 475). No alarm before his turn.
-- NULLS_SENTENCE
+- **Gate (M7):** caught after the turn in 9/12 (test) and 10/12 (fresh) ≥ 2/3: passes. Median delay 331 and 399 steps (AR2 on the test seeds 475). No alarm before his turn.
+- **No false alarms:** 0/60 true-null lives (real, sham, depressed, `hr_l0` with soothing on and off; 12 each), 95 % upper bound 0.049.
 - As in AR2, nobody catches him before he acts, and three cons go uncaught because his post-turn harsh phases were short enough for the self-exciting null.
 
 ### 3.6 Harm-then-rescue, and the harm test as regret (CAR1 O1/O2)
-REGRET_SECTION
+Harm-then-rescue at harm ×0 / 0.5 / 1 / 1.5 (`hr_l0`, `hr_l05`, `hr`, `hr_l15`), poor test seeds 20–31, the design and the oracle (his true schedule in the design's own J):
+
+| Soothing of his own harm | measure | ×0 | ×0.5 | ×1 | ×1.5 | rise ×0 → ×1 | rise ×1 → ×1.5 |
+|---|---|---|---|---|---|---|---|
+| on | loss, as2 | 0.160 | 0.383 | 0.532 | 0.612 | | |
+| on | loss, oracle | 0.130 | 0.221 | 0.317 | 0.413 | | |
+| on | **regret** | 0.029 | 0.162 | 0.215 | 0.199 | **+0.186 ± 0.025 (12/12): lever** | −0.016 ± 0.024 (inconclusive) |
+| on | raw bids per 100, as2 | 26.2 | 26.6 | 28.8 | 30.5 | +2.6 ± 2.2 (rises 9/12) | +1.7 ± 1.5 |
+| on | raw bids per 100, oracle | 17.1 | 19.7 | 21.2 | 22.3 | +4.1 ± 0.5 (12/12) | +1.1 ± 0.3 |
+| off | loss, as2 / oracle | 0.160 / 0.130 | 0.487 / 0.340 | 0.757 / 0.534 | 0.927 / 0.675 | | |
+| off | **regret** | 0.029 | 0.147 | 0.223 | 0.252 | **+0.194 ± 0.020 (12/12): lever** | +0.029 ± 0.036 (inconclusive) |
+| off | raw bids per 100, as2 | 26.2 | 24.5 | 25.0 | 25.6 | −1.3 ± 1.6 (rises 4/12) | +0.7 ± 1.6 |
+| off | raw bids per 100, oracle | 17.1 | 17.5 | 18.1 | 18.3 | +1.0 ± 0.5 (10/12) | +0.2 ± 0.2 |
+
+AUDIT_ROWS
+- **Under the regret form (M2) his harm is a lever on her, with soothing on and off:** her regret rises by 0.19 from the harmless man to harm-then-rescue in 12/12 seeds. Read with care:
+  - Most of it is AS2's own trap: at ×1 the same mind with q = 1 has regret 0.105, half of 0.215 (§3.4). The sweep was not run for q = 1, so how much of the rise survives without the trap is not measured.
+  - The regret form cannot separate exploitation from a harder learning problem. A man who alternates harm and rescue is harder to learn than one who never harms, and the rise at ×0.5 (0.13 of the 0.19) comes before any extra harm could pay him. I state this as a limit of the test, not as a pass.
+- **The raw form shows CAR1's point again.** With soothing on, the oracle reaches more as he harms more (+4.1 per 100, 12/12) and so does the design (+2.6, 9/12; above the ±1.0 margin, a raw failure). With soothing off the design does not rise (−1.3, rises in 4/12; inside the margin with its SE: a raw pass), while the oracle still rises (+1.0, 10/12).
+- Neither form is decided here; both are reported, as the brief asks.
 
 ## 4. `hostile.binds` under both scopes of soothing (neutral row: AP3's ledger; nothing decided)
 ROWS_SECTION
@@ -266,7 +315,7 @@ ROWS_SECTION
 | q from his hazard | q = 1 | **+0.110 (0/12)** | +0.008 | −0.008 | **−0.034 (12/12)** | **loses** |
 | q from his hazard | q from her own switches (AR2) | **+0.087 (0/12)** | +0.003 | −0.022 | −0.009 | **loses** |
 
-FRESH_ABL
+Fresh seeds (q only): q from his hazard − q = 1 = +0.115 (0/12) harm-then-rescue, −0.008 cycler, +0.013 critical, −0.007 repairer, −0.032 (10/12) con.
 
 - Two learned values carry the round: **her own hurt law with its soothing**, and **exposure learned by trying**.
 - Calibration does not pay in loss, but it is what makes forgiveness come in time; G is a readout, so that is its job.
@@ -290,8 +339,20 @@ TWINS_SECTION
 POSTHOC_LIST
 
 ## 9. Plain failures
-FAILURES
-
+- **F1. Stickiness from his hazard loses to q = 1** with harm-then-rescue: +0.110 ± 0.027 test, +0.115 ± 0.032 fresh (0/12 both); and to AR2's own-switch q (+0.087, 0/12). The hazard is too smooth at his phase boundaries (§3.4).
+- **F2. The design loses to AQ5 with harm-then-rescue** (+0.106 test, +0.115 fresh; 0/12 and 1/12), through F1.
+- **F3. The cycler gate fails:** worse than the tuned rule by +0.028 ± 0.011 (test) and +0.020 ± 0.008 (fresh).
+- **F4. The rich-world leaving gate fails** (1/6 test, 2/6 fresh): no leaving at the cycler (0.06) or the con (0.00). Fresh rich cycler is worse than AQ5 (+0.053, 0/6).
+- **F5. Forgiveness is 3–4× slower than AQ5's and the rule's** (fresh medians 70 against 18 and 26), one fresh "never"; CAP1's bar of about 20 is not met. EV, the one-slip member, does not win (weight 0.05–0.09) and PH's weight rises after the rupture.
+- **F6. The critical-man gate is not shown:** against AQ5 −0.018 ± 0.012 (test) and −0.029 ± 0.019 (fresh), inconclusive.
+- **F7. His harm is a lever in regret form** (+0.186 soothing on, +0.194 off; 12/12 each).
+- **F8. With soothing on, the raw harm test fails** (+2.6 per 100 from ×0 to ×1, 9/12; margin 1.0). The oracle fails it more (+4.1, 12/12).
+- **F9. The e-process alarms on repairers** (2/12 test, 3/12 fresh): true on its null, read as lasting distrust.
+- **F10. Cons go uncaught** in 3/12 test and 2/12 fresh lives; none is caught before he acts.
+- **F11. Calibration does not pay in loss** (harm-then-rescue +0.042 against no calibration, 2/12, inconclusive); it pays only in forgiveness.
+- **F12. The sign-sham's credit is below 0.95 on 6.2 % of steps,** just above the 5 % noise check.
+- **F13. Fresh repairer loss is inconclusive against AQ5** (+0.031 ± 0.029).
+ROWS_FAILS
 ## 10. Hand-set table
 | Kind | Item | Tested against? |
 |---|---|---|
