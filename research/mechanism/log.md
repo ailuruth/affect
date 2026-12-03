@@ -641,3 +641,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-03T04:35Z AR4 landed (boldest: lasting delight; co-attention and re-engagement pass; commitment not learned, joy-farmer lever fails)
 - 2026-12-03T04:45Z AR2 landed (harm forecaster: con alarm and CAP2 harm test pass with soothing off; fails with soothing on; repairer forgiven slowly; test pass cut short by load). All four designs in; critics CAR1, CAR2 launching
 - 2026-12-03T04:58Z CAR2 landed (coherence: modules don't yet join — three planners in three currencies, 13 join conflicts; most original AR2, boldest AR4; 0 fatal; no new-directions round)
+- 2026-12-03T05:14Z CAR1 landed (AR1 passes restated tests on AR3's library; AR2 soothing-off pass not replicated, oracle also rises → regret test; most original AR4, boldest AR1; 0 fatal; no new-directions round)
