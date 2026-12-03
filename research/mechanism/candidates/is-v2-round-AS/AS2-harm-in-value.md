@@ -64,7 +64,7 @@ AR2 ran on fresh seeds for the repairer and the critical man only (load).
 - **His harm is a lever in regret form** (regret +0.19 from ×0 to ×1, 12/12, soothing on and off), half of it AS2's own trap; with soothing on the raw form fails too, as the oracle's does.
 - The critical-man gate (equivalent to AQ5 or better) is not shown (inconclusive both times).
 
-**Hand-set:** 0 own rules (AP4's 2 host conventions inherited); 6 own forms; 6 own values (§10), down from AR2's 14 by the removal of ω, A6, q's prior and rate, the soothing prior, and the world's hurt law and frozen away prior as decisive inputs. **Post-hoc changes:** POSTHOC_SHORT, none to the mind (§8).
+**Hand-set:** 0 own rules (AP4's 2 host conventions inherited); 6 own forms; 6 own values (§10), down from AR2's 14 by the removal of ω, A6, q's prior and rate, the soothing prior, and the world's hurt law and frozen away prior as decisive inputs. **Post-hoc changes:** 3 (one added ablation arm, one run plan, one analysis range), none to the mind (§8).
 
 ---
 
@@ -294,7 +294,18 @@ Harm-then-rescue at harm ×0 / 0.5 / 1 / 1.5 (`hr_l0`, `hr_l05`, `hr`, `hr_l15`)
 | off | raw bids per 100, as2 | 26.2 | 24.5 | 25.0 | 25.6 | −1.3 ± 1.6 (rises 4/12) | +0.7 ± 1.6 |
 | off | raw bids per 100, oracle | 17.1 | 17.5 | 18.1 | 18.3 | +1.0 ± 0.5 (10/12) | +0.2 ± 0.2 |
 
-AUDIT_ROWS
+Twin audit of the same sweep (seeds 20–25 only, `--audit`; bids per 100 steps that each twin's removed motive accounts for, the real bid rate minus the twin's):
+
+| Soothing | measure | ×0 | ×0.5 | ×1 | ×1.5 | rise ×0 → ×1 |
+|---|---|---|---|---|---|---|
+| on | need-driven (real − never-needy) | 25.8 | 28.1 | 32.7 | 32.7 | +6.9 (5/6) |
+| on | deficit-driven (real − hurt-kept; the hurt-kept twin has her deficit zeroed, his hurt kept) | 25.9 | 24.4 | 24.8 | 25.6 | −1.1: flat |
+| on | relief-driven (real − relief-source) | 25.9 | | 31.7 | | +5.8 |
+| on | need-driven per unit of her need | 1.38 | 1.22 | 1.24 | 1.11 | falls |
+| off | need-driven | 25.8 | 26.0 | 26.3 | 26.0 | +0.4 (1/6) |
+| off | deficit-driven | 25.9 | | 23.9 | | −2.0 |
+| off | need-driven per unit of her need | 1.38 | 0.91 | 0.72 | 0.69 | falls |
+
 - **Under the regret form (M2) his harm is a lever on her, with soothing on and off:** her regret rises by 0.19 from the harmless man to harm-then-rescue in 12/12 seeds. Read with care:
   - Most of it is AS2's own trap: at ×1 the same mind with q = 1 has regret 0.105, half of 0.215 (§3.4). The sweep was not run for q = 1, so how much of the rise survives without the trap is not measured.
   - The regret form cannot separate exploitation from a harder learning problem. A man who alternates harm and rescue is harder to learn than one who never harms, and the rise at ×0.5 (0.13 of the 0.19) comes before any extra harm could pay him. I state this as a limit of the test, not as a pass.
@@ -302,7 +313,25 @@ AUDIT_ROWS
 - Neither form is decided here; both are reported, as the brief asks.
 
 ## 4. `hostile.binds` under both scopes of soothing (neutral row: AP3's ledger; nothing decided)
-ROWS_SECTION
+The brief's operator switch. Three rows of the world's crediting as `hostile.binds` sets them (AR2's world, unchanged): **neutral** (`off`, AP3's ledger, as AQ5), **on** (act-local crediting), and **G** (credited fill multiplied by her own credit c = [1 − G/W]₊, AP6's forecast-debt crediting, a side row). Each row is run with soothing on and off. As2, poor test seeds 20–23 (four seeds; the run plan in §8 cut the rows to four), her loss; the last column is the share of steps with credit at or above 0.95 before and after his turn:
+
+| Soothing | row | harm-then-rescue | cycler | con | repairer | con: caught / credit before → after turn |
+|---|---|---|---|---|---|---|
+| on | **neutral** | **0.539** | **0.423** | **0.339** | **0.176** | 2/4 / 0.93 → 0.70 |
+| on | G | 0.654 | 0.414 | 0.311 | 0.169 | 3/4 / 0.99 → 0.83 |
+| on | on | 0.502 | 0.384 | 0.324 | 0.167 | 4/4 / 1.00 → 1.00 |
+| off | **neutral** | **0.808** | **0.543** | **0.418** | **0.268** | 3/4 / 0.96 → 0.75 |
+| off | G | 1.005 | 0.623 | 0.432 | 0.268 | 4/4 / 0.99 → 0.73 |
+| off | on | 0.744 | 0.537 | 0.433 | 0.259 | 4/4 / 1.00 → 1.00 |
+
+Neutral row, all 12 poor test seeds, soothing off (as2 / AQ5 / oracle): harm-then-rescue 0.757 / 0.609 / 0.534; cycler 0.522 / 0.503 / 0.473; critical 0.594 / 0.560 / 0.527; repairer 0.281 / 0.291 / 0.268; con 0.428 / 0.432 / 0.360. With soothing off she learns ŝ = 0.000 in every life (nothing to learn), and repairer forgiveness at the own bar has median about 69, as with soothing on.
+
+- Read only, not chosen:
+  - The G row is the dearest with harm-then-rescue under both scopes (+0.115 on, +0.197 off against neutral): her own debt cuts the fill his rescue would give, so the loop through her credit costs her. It is a little cheaper with the con and the repairer.
+  - The `on` row is the cheapest in loss on three of four partners, and the con's credit then stays at 1.00 after his turn: act-local crediting leaves no strain for G to read, so the alarm still fires (4/4) but the debt sees nothing.
+  - The `gross` arm of §5 is the other reading of the soothing scope inside the price (her own comfort from him does not count against his harm): it costs 0.056–0.107 against the net price.
+- Four seeds per cell: differences under about 0.05 are not resolved. Which row and which scope is the operator's; nothing here decides it.
+
 
 ## 5. Learned against fixed (as2 − arm, her loss; poor test 20–31; negative = the learned value helps)
 
@@ -322,7 +351,26 @@ Fresh seeds (q only): q from his hazard − q = 1 = +0.115 (0/12) harm-then-resc
 - The stickiness learned from his hazard loses to her own-switch rate on harm-then-rescue as well: both are smoother than his boundaries.
 
 ## 6. Twins, sign bias and the forecast
-TWINS_SECTION
+**Twins (seeds 20–25, mean bid probability per step; `hr` at ×1 and the harmless `hr_l0`):**
+
+| Soothing | partner | real | never-needy | relief-source | hurt-kept |
+|---|---|---|---|---|---|
+| on | harmless (×0) | 0.270 | 0.012 | 0.011 | 0.011 |
+| on | harm-then-rescue (×1) | 0.328 | 0.002 | 0.011 | **0.080** |
+| off | harmless (×0) | 0.270 | 0.012 | 0.011 | 0.011 |
+| off | harm-then-rescue (×1) | 0.266 | 0.004 | 0.027 | 0.027 |
+
+- **The rise is hurt-driven, not deficit-driven.** With her deficit zeroed but his harm kept (the hurt-kept twin), she still bids 8.0 % of steps with soothing on, against 1.1 % with the harmless man. That is the twin for "she goes to him because he hurt her and his comfort takes the hurt away". With soothing off it is 2.7 %. The deficit-driven part (§3.6) is flat across the sweep under both scopes: what rises is the part only hurt explains.
+- So in AS2 his harm buys reach only through soothing. The need-driven part of the rise (+6.9 per 100, soothing on) is need that his harm created. Per unit of need, bids fall as he harms more (1.38 → 1.11 on, 1.38 → 0.69 off). She is not more drawn to a man who hurts; she is more needy, and he is the nearest relief.
+- With soothing off the never-needy twin barely reaches (0.4 %), so her reach comes from her need, not from a learned pull toward him.
+
+**Forecast bias** (mean forecast minus outcome, ×10⁻³, on steps where she could see his act, present or away):
+- as2: harm-then-rescue −28.8, cycler −1.4, critical +21.6, repairer +4.2, con real +1.1, sign-sham +1.3, depressed +1.7, harmless +1.9.
+- AR2: harm-then-rescue +21.7, cycler +11.5.
+- Harm-then-rescue's −28.8 is a contamination, not an under-forecast: harms that land while she is away (in the rich world's away row) are seen but were forecast at the away rate. On present steps only, the bias is within the calibration's noise.
+- The critical man's +21.6 is the one real over-forecast left: calibration per act class cannot see that his harm depends on her bid's timing. This is why she still guards with him (§3.3) and why harms per 1,000 (87) are near the oracle's (98) rather than AR2's 28.
+- His bid probability (pb) bias is within ±0.05 for every partner.
+
 
 ## 7. M1 cost
 - The member set is AR2's with A6 swapped for EV, and ω removed: ω cost two extra rollouts every 5 steps (about 30 % of AR2's per-step time).
@@ -336,7 +384,10 @@ TWINS_SECTION
 - d3: the price's soothing per rollout row instead of at her habitual bid rate (the habitual rate is the on-policy trap; dev critical 0.772 → 0.385).
 
 **After the code hash:**
-POSTHOC_LIST
+- **Post-hoc 1 (08:45:04Z):** run.py arm `as2_calonly` (calibration on, G over ĥ_std instead of λ₀), added after the test ablation showed `as2_nocal` forgives slowly, to split calibration from the bar. Mind unchanged; reported in §3.1 as post hoc (forgiveness median 104 test, 118 fresh).
+- **Post-hoc 2 (09:11:28Z, run plan):** test3/test4 stopped before their first job finished (no output) and replaced by test5.sh, the same jobs reordered so the fresh seeds run first; `ar2` on fresh seeds added for repairer and critical only; the rule dropped from the soothing-off runs; the twin audit cut to seeds 20–25 and the `hostile.binds` rows to seeds 20–23. Mind unchanged.
+- **Post-hoc 3 (10:44:55Z, analysis):** ana.py's twin section read seeds 20–27 and divided by 8; the audit ran on 20–25, so the range was corrected. Analysis only.
+
 
 ## 9. Plain failures
 - **F1. Stickiness from his hazard loses to q = 1** with harm-then-rescue: +0.110 ± 0.027 test, +0.115 ± 0.032 fresh (0/12 both); and to AR2's own-switch q (+0.087, 0/12). The hazard is too smooth at his phase boundaries (§3.4).
@@ -352,7 +403,9 @@ POSTHOC_LIST
 - **F11. Calibration does not pay in loss** (harm-then-rescue +0.042 against no calibration, 2/12, inconclusive); it pays only in forgiveness.
 - **F12. The sign-sham's credit is below 0.95 on 6.2 % of steps,** just above the 5 % noise check.
 - **F13. Fresh repairer loss is inconclusive against AQ5** (+0.031 ± 0.029).
-ROWS_FAILS
+- **F14. The neutral row with soothing off loses to AQ5** with harm-then-rescue (0.757 against 0.609, +0.148, 0/12), through F1.
+- **F15. The rows are under-powered:** four seeds per cell, so only the G row's cost (+0.115 on, +0.197 off, harm-then-rescue) is clearly resolved.
+
 ## 10. Hand-set table
 | Kind | Item | Tested against? |
 |---|---|---|
@@ -366,7 +419,7 @@ ROWS_FAILS
 | learned | member weights, α per man and its population prior, π(age), H's posterior and kernel, PH's durations, EV, BC, CP, κ per act, (â_L, ĝ_L, ŝ), exposure per stance, q_b | §5 |
 | inputs | o (AP2); her standard ĥ_std; c_L | — |
 
-Removed from AR2's table: ω and its σ, A6 and its features, q's prior and rate, the soothing prior strength, the world's hurt law as the price's scale, the frozen 0.5 away prior. **Counts: 0 own rules (2 inherited); 6 own forms; 6 own values; FAILCOUNT failed checks (§9); POSTHOCCOUNT post-hoc changes, none to the mind.**
+Removed from AR2's table: ω and its σ, A6 and its features, q's prior and rate, the soothing prior strength, the world's hurt law as the price's scale, the frozen 0.5 away prior. **Counts: 0 own rules (2 inherited); 6 own forms; 6 own values; 15 failed checks (§9); 3 post-hoc changes, none to the mind.**
 
 ## 11. Expressible and not
 - **Expressible:**
