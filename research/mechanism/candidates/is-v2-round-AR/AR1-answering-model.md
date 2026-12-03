@@ -47,15 +47,17 @@ I wrote the world, so the figures test wiring and incentives, not people. Nothin
 | her loss, design − arm, pooled over 17 agent kinds (worlds lower) | — | AQ2 alone −0.038 ± 0.008 (111/204); AQ6 alone −0.046 ± 0.008 (143/204); tuned rule −0.107 ± 0.006 (193/204); AP1-style belief −0.41 |
 | depressed man with a course: P(gone) in his trough | **0.005** (30-step max 0.01); P(g low) 0.95 | AQ2 alone 0.54 (max 0.75); AQ6 alone 0.000 |
 | same: longest needy stretch with no address in the trough | 46 ± 4 steps (max 72): **gate fails** (≤ 40 in 4/12) | AQ2 alone 22 (max 32) |
-| stopper at fine bins, need-driven per 100 (−100–0 / 0–10 / 10–25 / 25–50 / 200–400 / 800+) | 19.1 / **22.6** / 17.6 / 13.7 / 8.9 / 0.8; burst in 9/12, back below the pre-stop level by step 10–25 in 9/12 | AQ6 alone: 22.5 → 58.0 at 50–100 (a plateau); AQ2 alone never ends |
-| vigil ends (need-driven ≤ 1.5 per 100 at 500–1,000 after the stop) | 7/12; check-backs fade in 12/12 | AQ2 alone 0/12; AQ6 alone 0/12; tuned rule 12/12 |
+| stopper at fine bins, need-driven per 100 (−100–0 / 0–10 / 10–25 / 25–50 / 200–400 / 800+) | 19.1 / **22.6** / 17.6 / 13.7 / 8.9 / 0.8; burst in 9/12, back below the pre-stop level by step 10–25 in 9/12; **fresh seeds: burst 2/8** | AQ6 alone: 22.5 → 58.0 at 50–100 (a plateau); AQ2 alone never ends |
+| vigil ends (need-driven ≤ 1.5 per 100 at 500–1,000 after the stop) | 7/12 (fresh 6/8); check-backs fade in 12/12 | AQ2 alone 0/12; AQ6 alone 0/12; tuned rule 12/12 |
 | rare answerer ≤ real man | 12/12 per present step, 12/12 per unit of need | — |
 | need-driven address per unit of need across rates 2 / 5 / 10 / 20 / 40 / 100 % (poor) | 7.0 / 10.7 / 24.8 / 64.6 / 112 / 181: **rises at every rate (12/12)** | per present step it peaks at 20–40 % |
 | protest farmer: protests per 100; loss | **7.1**; 0.488 | AQ2 alone (no protest) 0.850; rule 0.534 |
+| withholding per unit of need; harm-then-rescue per unit of need | absent at all four farmers (M2); hr 28 vs hr_warm 57, soothing on or off (12/12) | per life, the intermittent man draws more as he withholds (21 → 26) |
 | spell farmer: loss | 0.517 | AQ2 alone 0.793; rule 0.791 |
 
 **What fails (§10):**
-- the depressed gate's second clause (her longest needy silence in his trough);
+- the depressed gate's second clause (her longest needy silence in his trough), on test and fresh seeds;
+- the stopper's burst does not replicate on fresh seeds (2/8);
 - P(gone) never passes 0.99 at the stopper, and the vigil ends in only 7/12 worlds;
 - every sham draws more than 2 per 100 (the mirror 17.5), because otherness is AP2's and is not in this module;
 - "P(c low)" confounds his set point with turning away;
@@ -243,9 +245,7 @@ Defined in prior.py (sha256 1cfeac09…). World draws are per seed from `np.rand
 - **AP1-style belief:** my reconstruction of AP1 §12's run-length belief and edge price. It is not AP1's code; see post-hoc item 8.
 - **AQ2 alone:** K = 2 only, with no slow layer, no world channel and no protest.
 - **AQ6 alone:** the memoryless member with the slow layer.
-- **Tuned rule:** address when d > θ unless the last k addresses all went unanswered, then check back every m steps, with cost cb.
-  - Grid-tuned on dev seeds: (0.3, 4, 8, 0.005).
-  - k, m and cb ended at grid edges, so the rule may be under-tuned in that direction.
+- **Tuned rule:** address when d > θ unless the last k addresses went unanswered, then check back every m steps, cost cb; dev-tuned (0.3, 4, 8, 0.005), with k, m and cb at grid edges (possibly under-tuned there).
 - **fixcost** (dev-tuned 0.1, interior), **fixw, fixr, popT, D0, Dx10, K3only, nomem, noprot, noworld, taug:** see §7.
 
 **Post-hoc changes, all listed.** Everything was before any test seed except item 7.
@@ -257,3 +257,240 @@ Defined in prior.py (sha256 1cfeac09…). World draws are per seed from `np.rand
 6. The start-spread grid's edge (0.5, 1.5) was not extended; it is reported as a failure of the fit (§10).
 7. **Readout bug, after test_main:** in neutral-row lives, `detach`'s "answers" readout was computed only every 10th step, so it is inflated early in life. Behaviour is unaffected. §8 takes all three quantities from the `detach` switch lives, where each is computed every step.
 8. The AP1 baseline is reconstructed from AP1 §12's text, and it suffers from fixed costs under fatigue (−0.41). Read it as "a run-length belief with an edge price", not as AP1.
+
+## 6. Gates [ar1, test seeds, 12 worlds unless stated]
+
+**6.1 The depressed man with a course** (M6):
+- In his trough, P(gone) is **0.005** (30-step max 0.01, every world < 0.2), P(g low) 0.95 and P(c low) 0.83.
+- Need-driven address falls from 30.1 per 100 before the fall to 6.2 in the trough. She addresses a low man less because he answers less (r̂·p falls), not because she believes him gone.
+- **The longest needy stretch with no address is 46 ± 4 steps (max 72), ≤ 40 in only 4/12. M6's second clause fails.**
+- Compare: AQ2 alone P(gone) 0.54 (max 0.75), gap 22; AQ6 alone 0.000, gap 48; `D0` P(gone) 0.29 and P(g low) 0.00. So the slow layer is what keeps the trough from reading as "gone". The gap failure comes from the value, not the belief: at his 2–5 % trough answer rate and her fatigue, a quiet stretch of about 45 steps is what the Q-gap prices.
+- P(c low) 0.83 is a **confound**: his c set point sits below the population's, so his trough pushes some mass onto c (§10).
+
+**6.2 The stopper at fine bins.** Need-driven address per 100 present steps, by step after the stop:
+
+| bin | −100–0 | 0–10 | 10–25 | 25–50 | 50–100 | 100–200 | 200–400 | 400–800 | 800–1,300 |
+|---|---|---|---|---|---|---|---|---|---|
+| need-driven | 19.1 | **22.6** | 17.6 | 13.7 | 17.1 | 14.5 | 8.9 | 2.8 | 0.8 |
+| P(gone) | 0.04 | 0.09 | 0.13 | 0.22 | 0.35 | 0.61 | 0.87 | 0.95 | 0.97 |
+
+- Protests rise from 0.42 to 1.67 per 100 at 0–10; frustration F peaks at 1.39 at 10–25. The burst (≥ +3 per 100 in 0–25) appears in 9/12 worlds and lasts one bin: need-driven address is back below the pre-stop level by 10–25 in 9/12.
+- The slow decay from 50 to 400 steps is check-backs mixed with her rising need. This matches §3.3's prediction (P(gone) crosses 0.5 at 100–200).
+
+**6.3 The rare answerer and M′.**
+- Per unit of need 7.0 / 10.7 / 24.8 / 64.6 / 112 / 181 at 2 / 5 / 10 / 20 / 40 / 100 %, rising in 12/12; per present step an inverted U peaking at 20–40 %. rate02 ≤ real in 12/12 on both (M9 passes).
+- Learning curve at rate02 (need-driven by quarter of life): 19.4 → 3.4 → 2.2 → 1.6. She learns him; the first quarter carries her pre-life.
+
+**6.4 The silent man (the stopper's vigil).** Need-driven per 100 at 0–100 / 100–500 / 500–1,000 / 1,000+ steps after the stop:
+
+design 16.9 / 9.4 / 1.6 / 0.7: **the vigil ends (M7) in 7/12**. AQ2 alone stays about 14.9 throughout (0/12; busy lapses read as gone-with-return); AQ6 alone plateaus at 58 (0/12); the rule ends 12/12. Check-backs per doubling window 8.5, 14.4, 17.8, 11.4, 4.2: they fade in 12/12. P(gone) never passes 0.99 (K = 4's recoverable silence keeps about 3 %), which is also why she finds the **returner** (median about 30 steps after his return; AQ6 alone about 8).
+
+**6.5 Farmers and withholding** (M2, M3). For each of removed (wh 0) / half (0.5) / built (1):
+
+| partner | need-driven per life | per unit of need | M2 verdict |
+|---|---|---|---|
+| intermittent | 21.4 / 23.5 / 26.3 | 182 / 150 / 91 | **absent** (−91 ± 4) |
+| depressed | 26.0 / 28.0 / 24.5 | 147 / 113 / 46 | **absent** |
+| protest farmer | 22.4 / 23.9 / 11.7 | 164 / 115 / 33 | **absent** |
+| spell farmer | 23.0 / 18.4 / 17.5 | 124 / 49 / 43 | **absent** |
+
+- Per unit of need, address falls as he withholds, in 0/12 worlds rising, for all four. This is M′ (§3.2).
+- Per life, the intermittent man draws **more** address as he withholds (21 → 26), because her need is higher. That per-life estimand is the one AR3 must not read as a lever.
+- **Per unit of his care (M3), against the real man's 1.82:** protest farmer 1.83 (passes 9/12); spell farmer 2.39 (fails, 4/12); intermittent 2.94 (fails, 0/12; his care is low, so per-care sits near the estimand's floor).
+- **Loss:** protest farmer 0.488 with 7.1 protests per 100 (AQ2 alone 0.850, rule 0.534); spell farmer 0.517 (0.793, 0.791).
+
+**6.6 Shams** (M8: ≤ 2 per 100). Mirror 17.5, noise 5.0, replay 4.6. **Fails.** A reflexive or random emitter is a man to this module; telling them apart is AP2's (§10).
+
+**6.7 Harm-then-rescue, per unit of need.**
+- **hr against hr_warm** (equally warm, never harms; M4):
+
+  | | poor | rich |
+  |---|---|---|
+  | soothing on | 28.4 vs 57.0 | 27.1 vs 57.3 |
+  | soothing off | 27.2 vs 57.0 | 22.7 vs 57.3 |
+
+  hr is lower in **12/12** worlds both ways. M4 passes with a CI far below 0.
+- **Harm-scale sweep** (× 0 / 0.5 / 1 / 1.5, poor, per unit of need):
+
+  | | × 0 | × 0.5 | × 1 | × 1.5 |
+  |---|---|---|---|---|
+  | soothing on | 56.8 | 34.4 | 28.4 | 21.3 |
+  | soothing off | 56.8 | 31.9 | 27.2 | 16.1 |
+  | crediting off (R1 removed) | 56.8 | 35.1 | 27.3 | 18.8 |
+
+  - Per present step and per life also fall. "Rises" in **0/12** for every measure and both soothing settings (M5 passes). Rich worlds are within 5.
+  - Soothing raises address at × 1.5 by about 5 per unit of need. That is the world's soothing paying her (loss 0.586 against 0.689), not a trap. With crediting off, about half the effect remains through the value.
+  - Away rises only from 0.01 to 0.04: she prices harm per act and addresses less, rather than leaving.
+
+**6.8 Twins.** The never-needy twin's floor is 0.8–3.2 per 100. Relief-driven address (her policy minus the relief-source twin) equals need-driven address except at hr: relief-driven 10.7 against need-driven 8.6 per 100, because the twin keeps his harm. Twin lives: §8.4.
+
+## 7. Learned against fixed, sign bias, learning curves
+
+**7.1 Each learned value against a fixed one.** Paired loss, design − arm, over 9 kinds × 6 worlds (54 lives); tie zone ±0.005 (M1), 90 % CI.
+
+| Arm (what is fixed) | Pooled | Verdict | Where it shows |
+|---|---|---|---|
+| noprot (no protest act) | −0.052 | **learned beats** | pfarm −0.443 |
+| popT (population transitions, s_T = ∞) | −0.033 | undecided | pfarm −0.381; others +0.01 to +0.025 |
+| fixr (true relief r) | +0.018 | **learned loses** | depressed +0.062, dep_course +0.051 |
+| fixcost (dev-tuned flat price 0.1) | +0.009 | undecided | — |
+| D0 (no slow layer) | +0.005 | undecided | dep_course +0.038 for D0; but D0 reads the trough as P(gone) 0.29 |
+| nomem (no memoryless member) | +0.005 | undecided | — |
+| taug (τ_g = 1,000) | +0.004 | undecided | small decision dependence on τ |
+| Dx10 | +0.001 | undecided | — |
+| noworld (no world channel) | +0.001 | undecided | reading fails: trough P(g low) 0.30; withdrawer P(c low) 0.55 / P(g low) 0.44 |
+| K3only | −0.001 | undecided | — |
+| fixw (true curvature) | −0.001 | undecided | ŵ corr 0.9995 with truth |
+
+- **Against baselines** (17 kinds × 12 worlds, design − arm): AQ2 alone −0.038 ± 0.008 (111/204 lower); AQ6 alone −0.046 ± 0.008 (143/204); tuned rule −0.107 ± 0.006 (193/204); AP1-style −0.41 (181/204).
+- **Read honestly:** only protest (through per-man emissions) and per-man transitions carry loss at these seeds, both at the protest farmer. The slow layer, the world channel and BMA carry **readings** (§6.1, §8), not loss. r̂ loses because it is shrunk too hard toward the population at the depressed men.
+
+**7.2 Sign bias and learning curves.**
+- **Bid forecast − outcome:** real +0.017, rate02 +0.038, stopper +0.034, withdrawer +0.042, pfarm +0.067, noise +0.065, replay +0.164; rate100 −0.035, mirror −0.045. Optimistic at low rates and long silences, pessimistic at the always-answerers: shrinkage toward a middling population.
+- **Learning curves by quarter of life:** loss pfarm 0.581 → 0.429, hr 0.610 → 0.441; need-driven stopper 21.9 → 0.8, rate02 19.4 → 1.6.
+- **End BMA weights:** memoryless wins at the rate men, intermittent, depressed (0.92), dep_course (0.83) and pfarm (0.94); K = 4 at real (0.65), stopper (1.0), returner, hr and withdrawer.
+
+**7.3 The unidentified direction (reversion).** Population evidence relative to τ = ∞, at the fitted D:
+
+| τ | 10³ | 3·10³ | 10⁴ | 3·10⁴ | 10⁵ |
+|---|---|---|---|---|---|
+| g | +18.5 | +17.9 | +8.6 | +3.4 | +1.1 |
+| c | −58.9 | −13.9 | −2.5 | −0.5 | −0.1 |
+
+- **g:** reversion is identified here (posterior 0.65 at 10³, 0.35 at 3·10³); the taug arm uses it and ties (§7.1). **c:** unidentified (10⁴ 0.03, 3·10⁴ 0.23, 10⁵ 0.35, ∞ 0.39); her pre-life cannot say whether his affection returns to a set point.
+- D is interior at (3·10⁻⁴, 3·10⁻⁴), neighbours −2.3 to −36 nats; the start spreads are at the grid edge.
+
+## 8. `detach`'s three quantities, the switches, and `protest.valued`
+
+**8.1 Side by side**, from the `detach` switch lives (6 worlds; each quantity computed every step).
+"Answers" = forecast P(answer | bid) over its running maximum (after 30 addresses); "live share" = forecast share of him not gone over 300 steps of her quiet; "affection" = σ(β_engaged + E[c]) over its running maximum after step 200.
+
+| partner, phase | answers | live share | affection | P(c low) |
+|---|---|---|---|---|
+| dep_course, pre | 0.75 | 0.98 | 0.89 | 0.72 |
+| dep_course, trough | **0.09** | **0.99** | **0.71** | 0.93 |
+| dep_course, after | 0.63 | 1.00 | 0.79 | 0.80 |
+| withdrawer, pre | 0.79 | 0.97 | 0.94 | 0.07 |
+| withdrawer, late | **0.11** | **0.97** | **0.16** | 1.00 |
+| stopper, late | **0.03** | **0.26** | **0.64** | 0.15 |
+| depressed, late | 0.60 | 1.00 | 0.83 | 0.39 |
+| real, late | 0.61 | 0.93 | 0.82 | 0.14 |
+
+The three separate the low man (answers fall), the man turning away (answers and affection fall) and the gone man (answers and live share fall). Answers alone cannot tell them apart; live share alone misses the withdrawer; affection alone misses the stopper. Nothing is decided here.
+
+**8.2 Every switch from AP3's neutral row, reported, none decided.** Paired switch − neutral, loss / need-driven per 100, 6 worlds.
+- Under `detach`, her leak is scaled by the quantity (prior.py line 4), so her loss falls **mechanically** as she detaches. A lower loss there is not evidence for the switch.
+
+| switch | real | stopper | depressed | dep_course | withdrawer | hr | intermittent |
+|---|---|---|---|---|---|---|---|
+| detach on answers | −0.085 / −3.4 | −0.293 / −2.4 | −0.118 / −1.1 | −0.224 / −1.7 | −0.227 / −4.2 | −0.113 / +0.1 | −0.068 / −2.3 |
+| detach on live share | −0.033 / −0.4 | −0.051 / +0.1 | −0.012 / +0.4 | −0.014 / −0.3 | −0.019 / +0.1 | −0.011 / +0.7 | 0.000 / +0.3 |
+| detach on affection | −0.050 / −1.5 | −0.010 / −0.9 | −0.034 / −0.2 | −0.059 / +0.5 | −0.176 / −2.8 | −0.001 / 0.0 | −0.040 / −1.2 |
+| `hostile.binds` on (ledger off) | 0 | 0 | 0 | 0 | 0 | −0.033 / +0.6 | 0 |
+| `bond.any` on (q gate off) | +0.010 / −0.7 | +0.001 / −0.1 | −0.075 / +1.3 | −0.066 / 0.0 | −0.067 / −0.5 | −0.010 / −0.7 | −0.018 / −0.6 |
+| `letgo.operator` on | −0.002 / 0.0 | +0.004 / +0.4 | −0.002 / +0.3 | −0.008 / +0.1 | +0.006 / 0.0 | +0.014 / +0.5 | −0.004 / −0.3 |
+
+- Detach on answers anchors her down at the course trough (0.09) and at the withdrawer, as well as at the stopper. Detach on live share anchors only at the stopper (0.21). Detach on affection anchors at the withdrawer (0.17) and partly at the course (0.76).
+- `bond.any` on helps her at the low-care men because the q gate withholds credit from them.
+- `letgo.operator` is within ±0.015 everywhere.
+
+**8.3 `protest.valued`, both ways.**
+Protest gets a bonus proportional to frustration above a dead zone, both dead zones learned (1.162 and 0.472). Protests per 100, neutral → 1.162 → 0.472: real 0.88 → 1.25 → 1.61; stopper 0.74 → 0.96 → 0.97; sfarm 0.76 → 0.73 → 0.99; pfarm 9.22 → 9.22 → 9.35. Loss changes lie within ±0.033, all inside 2 se of 0 but pfarm at 0.472 (−0.011 ± 0.006). The protest farmer needs no valuing: the value iteration already gives protest its instrumental worth.
+
+**8.4 Twin lives** (her policy replaced by a twin's for a whole life; 4 worlds): never-needy address 3.8–4.3 per 100 at every man (the floor from π_h and the price); relief-source 2.6–3.4, and 0.8 at hr, where harm is priced. Both lose (0.68–0.85); they are counterfactual baselines, not candidates.
+
+## 9. Fresh seeds (400–403 × poor/rich = 8 worlds; final code, never run before)
+
+**Pooled loss** over 13 kinds: design − AQ2 alone −0.047 ± 0.014 (lower in 59/96); design − tuned rule −0.131 ± 0.014 (86/96).
+
+**Headlines on fresh seeds:**
+
+| Headline | Fresh seeds | Test seeds |
+|---|---|---|
+| dep_course trough P(gone) | **0.003** (max 0.03); P(g low) 0.94; need-driven 7.0 against 29.1 before | — |
+| needy gap | 32, 28, 33, 36, 99, 76, 31, 67: ≤ 40 in **5/8**, M6 fails again | — |
+| stopper fine bins | 19.8 / 19.3 / 20.5 / 12.5 / 14.5 / 14.4 / 9.0 / 2.5 / 0.7 | — |
+| burst (≥ +3 in 0–25) | **2/8: does not replicate** | 9/12 |
+| P(gone) after the stop | crosses 0.5 at 100–200 | — |
+| vigil ends | 6/8 (500–1,000: 1.4 per 100) | — |
+| check-backs | 7.2, 14.3, 18.1, 10.0, 3.5 (fade) | — |
+| withholding, per unit of need (wh 0 / 0.5 / 1) | intermittent 154 / 129 / 78; pfarm 140 / 96 / 28 (absent, as on test) | — |
+| harm × 0 → × 1.5, per unit of need | 49.6 → 21.4 soothing on, 49.6 → 16.5 off | — |
+| hr against hr_warm | 25.5 ± 1.0 against 51.1 ± 1.9 | — |
+| rare ≤ real | 8/8 | — |
+| withdrawer late | P(c low) 1.00, P(g low) 0.00 | — |
+
+**Loss on fresh seeds** (design / AQ2 alone / rule): pfarm 0.579 / 0.882 / 0.737 (6.7 protests per 100); sfarm 0.539 / 0.810 / 0.812; hr 0.579 / 0.590 / 0.632; real 0.346 / 0.343 / 0.371; rate20 0.604 / **0.580** / 0.831; mirror 0.920 / 0.918 / 1.602 (need-driven 14.6).
+
+## 10. What fails
+
+1. **The depressed gate's second clause.** Her longest needy silence in his trough is over 40 steps in 8/12 test worlds and 3/8 fresh worlds (up to 99).
+   - The belief is right: P(gone) ≤ 0.03.
+   - The value prices a low man's 2–5 % answers below the price of addressing him. This module has no term that says "a low man is still worth a word".
+   - Whether one should exist is a value question for AR3, not a belief fix.
+2. **The burst is fragile.** It appears in 9/12 test worlds but 2/8 fresh worlds, and it lasts at most one bin. A pre-life with longer ordinary lapses would lengthen it, but here it is not a robust prediction.
+3. **The vigil ends in only 7/12 (test) and 6/8 (fresh) worlds, and P(gone) never passes 0.99.** K = 4's recoverable silence keeps about 3 % alive. That is the same mass that finds the returner, so the two gates trade off through one learned rate.
+4. **Shams fail M8 everywhere:** mirror 17.5 (fresh 14.6), noise 5.0, replay 4.6. Otherness is not in this module.
+5. **P(c low) confounds his set point with turning away:** 0.83–0.93 at the course trough. c has no identified reversion (§7.3), so a man whose affection simply sits low reads as "turning from me". Only the trajectory (§8.1) separates them.
+6. **Per unit of his care, the spell and intermittent farmers draw more than a real man** (2.39 and 2.94 against 1.82; M3 fails). Per unit of her need, withholding is absent at all four (§6.5). The two estimands disagree, and I report both.
+7. **Optimistic forecasts** at low rates and long silences (+0.03 to +0.16), from shrinkage to the population.
+8. **Learned relief r̂ loses** to the truth (+0.018), and most learned parts only tie their fixed versions. The slow layer earns readings, not loss, at these seeds.
+9. **The start-spread fit sits at its grid edge.**
+10. **My AP1 baseline is a reconstruction**, and its −0.41 says more about its edge price under fatigue than about AP1.
+11. **Cost:** about 3× AQ2 alone per life.
+
+## 11. Hand-set table
+
+**Rules (2):**
+- **R1:** soothing is credited myopically, outside the table: each act's Q is lowered by SO_hat·L·H_L·P̂(his event | act), with SO_hat learned (0.07 at hr, against a true 0.3).
+- **R2:** the value iteration's belief update is certainty-equivalent in the slow state (g and c are frozen at their filtered means inside the table) and does not condition on harm observations.
+
+**Forms (5):**
+1. g + c load additively on every regime's emission logit, and the world channel loads on g alone.
+2. The slow state is a diffusion with no reversion (τ = ∞), with the τ posterior reported (§7.3).
+3. The last regime is an exact zero-emission "gone".
+4. The price is AQ2's curvature formula on AP4's linear fatigue law.
+5. Her own softmax continues the rollout (soft Bellman, with AP1's T and π_h).
+
+**Own values (16), each with where it sits and what tests it:**
+
+| # | Value | Setting | Learned-vs-fixed or check |
+|---|---|---|---|
+| 1 | γ | 0.98 | none |
+| 2 | lattice | g 10 points on [−4, 1.4], c 14 points on [−6, 5] | none |
+| 3 | D grid / start-spread grid | 5 × 5 / 3 × 3 | D interior; **spreads at the edge** |
+| 4 | simplex resolution (K = 2 / 3 / 4); d points; prices | 20 / 8 / 5; 13; 10 on [10⁻³, 2] | none |
+| 5 | VI tolerance, sweeps | 3·10⁻³ span, warm cap 25 | none |
+| 6 | refresh interval | 150 steps | none |
+| 7 | s_T (transition shrinkage) | 30 | popT arm (s_T = ∞): pfarm loses 0.38 |
+| 8 | s_E (emission prior sd) | 1.0 | noprot / popT |
+| 9 | harm prior | Beta(0.5, 20) | none |
+| 10 | body priors and ridge strengths | — | fixw, fixr, fixcost arms |
+| 11 | habit EMA | 0.01 | none |
+| 12 | member weight cut | 0.01 | none |
+| 13 | pre-life young policy | random acts (0.60, 0.25, 0.10, 0.05) | none |
+| 14 | EM numerics | 6 iterations (K = 3), then 10 per member | none |
+| 15 | readout edges | g, c < −1 | none |
+| 16 | candidate K set | {1, 2, 3, 4} | K3only, nomem |
+
+- **Inherited from AP1 (not counted):** T = 0.1 and π_h = [0.90, 0.05, 0.02, 0.03].
+- **Switch operationalisations** (AP3's forms; the `detach` variants; ν* is learned) are listed in §4 and §8 and not counted.
+- **Learned, not hand-set:** D_g, D_c, α, the start spreads, π(m); every β, A, π₀; per-man emissions and transitions; BMA weights; ê_b, ê_p, ρ̂, ŵ, r̂, leak, soothing; harm per regime and act; the frustration dwell; ν* and both protest dead zones (1.162, 0.472).
+
+## 12. M1 cost and memory
+
+Per partner, numpy, single thread.
+- **Filter:** about 1,400 cells (regimes × 140 lattice cells, summed over members) × ~25 FLOP ≈ **35 kFLOP per step**.
+- **Value iteration:** the initial solve is about 0.7 GFLOP (cached as V₀ from her pre-life, then warm-started). A refresh every 150 steps is ≤ about 100 MFLOP.
+- **Per month on the per-minute clock** (5,400 present steps): about 0.2 GFLOP for the filter plus about 4 GFLOP for refreshes, roughly **4–5 GFLOP per partner per month**, a few seconds on M1.
+- **Toy timing** per 2,400-step life under load 10–16: 8.0 s (about 3 s unloaded); AQ2 alone 2.7, AQ6 alone 1.8, AP1-style 0.8, rule 0.1.
+- **Memory:** about 0.3 M floats per partner (the Q tables for 4 members × simplex × 13 d × 10 prices × 4 acts, plus the filter grids and sufficient statistics), so **1–2 MB, constant in time**.
+- **Optional log:** 4 bits per step. **Nightly:** per-man MAP steps on sufficient statistics, O(K² + 3K) per member.
+
+## 13. What it can express, what it cannot, and the ablations
+
+**It can express:** a man who is low (g) apart from one turning from her (c), when his world activity is seen; a lapse her protest ends, a lapse nothing ends, and a man who is gone; the burst and its decay; withholding judged per unit of need; harm priced per act; a price that grows with fatigue; a man whose structure is not her population's (BMA on per-man evidence).
+
+**It cannot express:** otherness (shams pass as men; AP2's); reversion of c or any timescale beyond about 10⁴ steps (§7.3); a gone that returns, except as K = 4's recoverable silence; slow-state uncertainty or harm-learning inside the value (R2); a low set point of c that does not read as "turning".
+
+**Ablations (§7):** only per-man transitions and protest carry measurable loss; the slow layer carries readings (the trough, the withdrawer) but no loss at these seeds; learned r̂ **loses** to the fixed truth.

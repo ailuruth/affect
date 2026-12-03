@@ -637,3 +637,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 | 2026-12-03T02:17:36Z | round AR brief written (slower pace); four designers AR1–AR4 launching | answering model, harm forecaster, audit restated, lasting delight (boldest) |
 - 2026-12-03T04:13Z AR3 landed (audit restated: hashed library, restated tests, AP1 fails harm/withholding/M1 in poor worlds, switch table)
 - 2026-12-03T04:13Z AR1 draft committed (agent still running its checks; later revision will be committed on hand-back)
+- 2026-12-03T04:15Z AR1 landed (final: one answering hierarchy; beats baselines; sham and spell/intermittent farmers still fail)
