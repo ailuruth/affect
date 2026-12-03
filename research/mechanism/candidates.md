@@ -738,3 +738,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AQ6 | slow affective time | course belief; trough vs withdrawal | 0/11/13; 1/10/13 | — | none (slow τ not identified) |
 
 **Shared findings (round AQ):** soothing drives the harm-test failures; restate two standing tests; one answering hierarchy; one harm forecaster; one partner library; harm priced per act.
+
+## IS-v2 round AR (candidates/is-v2-round-AR/) (table written by the coordinator from the critiques, added 2026-12-03T05:15:21Z)
+
+**Round AR (deepening, slower pace; critiques complete, CAR1–CAR2; 0 fatal). Most original: AR4 (CAR1), AR2 (CAR2). Boldest: AR1 (CAR1), AR4 (CAR2). Finding: one answering model passes the restated tests on the unseen library; the modules do not yet join (three planners); lever tests become regret against an oracle. Nothing dropped; no new directions asked.** Counts are rules / own hand-set values / failed checks (CAR1; CAR2).
+
+| Id | Parents | Core | Hand-coding (CAR1; CAR2) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AR1 | AQ6 + AQ3 + AQ2 | one answering hierarchy; one value per partner for every act | 2/16/12; 2/17/11 | boldest (CAR1) | none (shams read as men; depressed man under-reached) |
+| AR2 | AQ4 + AQ5 + AP4 + AP6 | one harm forecaster; anytime-valid trust alarm | 0+2inh/15/18; 0+2/14/18 | original (CAR2) | none (soothing-off pass not replicated; slow forgiveness) |
+| AR3 | AP3 + CAQ2 + CAQ3 | hashed partner library; restated tests; switch table | 0/1/11; 0/1/7 | — | none (too few seeds; reach-scaled margin) |
+| AR4 | AQ1 (boldest slot) | lasting delight; joint attention; re-engagement | 0+2inh/8/14; 0+2/8/14 | original (CAR1); boldest (CAR2) | none (commitment not learned) |
+
+**Shared findings (round AR):** regret-based lever tests; one planner in one currency; one hidden-state model of the man; commitment as a valued option; every design on the one library.
