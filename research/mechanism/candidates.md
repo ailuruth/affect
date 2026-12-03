@@ -751,3 +751,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AR4 | AQ1 (boldest slot) | lasting delight; joint attention; re-engagement | 0+2inh/8/14; 0+2/8/14 | original (CAR1); boldest (CAR2) | none (commitment not learned) |
 
 **Shared findings (round AR):** regret-based lever tests; one planner in one currency; one hidden-state model of the man; commitment as a valued option; every design on the one library.
+
+## IS-v2 round AS (candidates/is-v2-round-AS/) (table written by the coordinator from the critique, added 2026-12-03T12:52:21Z)
+
+**Round AS (deepening; 4 designers, 1 critic CAS1 under the operator's cut to the minimum; 0 fatal). Most original: AS4. Boldest: AS1. Finding: the joined planner exists but costs a little loss; harm reread as regret (oracle too strong; a belief-oracle repair); commitment learned as an option, carried by an unlearned stopping rule. Nothing dropped; no new directions.** Counts are rules / own hand-set values / failed checks (CAS1).
+
+| Id | Parents | Core | Hand-coding (CAS1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AS1 | AR1 + AR2 + AR4 + AP1 | one planner in one currency; one model of him | 1/4/13 | boldest | none (lookahead costs loss; harsh phase weak) |
+| AS2 | AR2 + AR1 | harm inside the value; learned hurt law, calibration, exposure | 0+2inh/6/16 | — | none (never run inside AS1; stickiness trap) |
+| AS3 | AR3 + CAR1 + CAR2 | library v2; regret tests; reruns | 0/1/8 | — | none (oracle too strong) |
+| AS4 | AR4 + AR2 (boldest slot) | commitment as a valued option; made-thing store | 1+2inh/11/17 | original | none (strict-improvement rule; vigil returns) |
+
+**Shared findings (round AS):** belief-oracle regret; AS1 and AS2 as one code; an information term in the one loss; learned option stopping.
