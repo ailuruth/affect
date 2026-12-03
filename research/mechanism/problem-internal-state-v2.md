@@ -295,3 +295,19 @@ Do not treat IS-9 as the design.
   - Each round has 2 critics, each reviewing every design. The affective angle (the dyad, what she cannot express) is folded into the coherence critic's brief.
   - The next round starts 2 hours after each report is written, through a scheduled wake.
 - **No fixed new-directions cadence.** A round goes to new directions only when a report's critics ask for it.
+
+## Operator decision, 2026-12-03: cut the mechanism search to the minimum (binding; replaces the size and pace of the earlier 2026-12-03 slow-down; recorded 2026-12-03T10:07:59Z)
+
+**The operator's text (kept close):** cut the mechanism search to the minimum; weekly usage is at 44 % and must last until the reset on Wednesday 03:00 KST.
+- One round per day, starting at 14:00 KST; cancel every other scheduled wake-up.
+- Each round: 2 designers and 1 critic. The critic reviews both designs.
+- Deepen only the strongest line(s) from the latest report; no new directions.
+- Keep the log short: one line per round in log.md, and the report as usual.
+- Keep every rule as it stands (the sixth decision's critique rules, learning-not-hand-coding, the attention-level richness bar).
+- If a round is in progress now, let it finish and then wait for 14:00 tomorrow.
+
+**How this session applies it:**
+- **Round AS, in progress.** Its four designers were already running and are left to finish. It gets one critic (CAS1), reviewing all four, with mathematics, ML and the M1 plus coherence, principles and richness in one brief. Report 67 is written from that critique.
+- **No other wake is scheduled.** The only wake is round AT's, at 2026-12-04 14:00 KST; after that, one wake per day at 14:00 KST.
+- **From round AT on:** 2 designers (both deepening the strongest line or lines of the latest report; no boldest slot unless it deepens that line), 1 critic reviewing both, no new-directions rounds.
+- **Log:** one line per round.
