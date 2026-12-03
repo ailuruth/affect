@@ -644,3 +644,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-03T05:14Z CAR1 landed (AR1 passes restated tests on AR3's library; AR2 soothing-off pass not replicated, oracle also rises → regret test; most original AR4, boldest AR1; 0 fatal; no new-directions round)
 - 2026-12-03T05:15Z Report 66 written (round AR done; 0 fatal; no new directions asked); round AS wake scheduled 2 h later
 - 2026-12-03T07:17Z round AS brief written (scheduled wake, slower pace); four designers AS1–AS4 launching
+- 2026-12-03T09:50Z AS1 landed (one planner: harm regret passes, beats tuned rule, depressed man reached more in trough; planner costs +0.007 vs AR1 table; harsh phase learned weakly; protest under-learned; runs cut by load)
