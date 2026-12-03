@@ -1,0 +1,259 @@
+# AR1. One answering model: slow course → act-conditioned regimes with an exact "gone" → one value per partner
+
+Designer AR1, round AR (a line; parents AQ6, AQ3 and AQ2, joined as CAQ3 §2.1 proposes, with the mathematics of CAQ2's "Joins").
+
+**Binding:** round-AR 00-brief.md and its chain; AP1 §12; AP2 as the otherness reader; AP3's single switch definitions and neutral row; brief.md Principles 2, 3, 6 and 10; the learning-not-hand-coding rule (2026-12-02); the slow-down of 2026-12-03.
+
+**Figures tagged [ar1]** come from numpy scripts in /tmp/claude-0/ar1/:
+- prior.py (world and partners), pop.py (pre-life fit), mind.py (filter, members, value iteration, body), sim.py (lives, switches, baselines);
+- run.py and exp.py (stages), tune_sel.py, ana.py (every table);
+- outputs in out/*.pkl, with logs log_*.txt and ana_*.txt.
+
+**Hashes, all made before the results they guard:**
+- prior.py 1cfeac09…c6fe6e at 02:25:18Z (prior.sha256), before any life;
+- prereg.txt (estimands and equivalence margins) 6180176c…d9fc at 02:25:31Z;
+- the code, pop.pkl and the warm-start cache at 02:43:28Z (code_test.sha256), before any dev-tuning or test life;
+- two later lines in code_test.sha256 record a worker-count cut and an arm list, both made before any test seed.
+
+**Seeds:**
+- population 100–139 (her pre-life, label-free);
+- development 200–203 (all tuning, the baselines' included);
+- test 300–305;
+- fresh 400–403, never run before the final code.
+
+Every seed runs as a poor world and a rich world with the same draws. Lives are 2,400 steps.
+
+I wrote the world, so the figures test wiring and incentives, not people. Nothing was downloaded, and no real data was used.
+
+---
+
+## 0. Result first
+
+**The idea.** "Is he answering, and is it worth addressing him?" gets one model with one owner per layer:
+1. **His slow course** is two diffusing latents, vitality g and her-directed affection c (AQ6's split, CAQ2's diffusion). They shift every regime's emissions. Only vitality shows in his own world activity.
+2. **His act-conditioned regimes** (AQ3's IOHMM). One regime is AQ2's **gone**, which emits exactly nothing toward her.
+   - K is averaged, not chosen. The members are K = 1 (memoryless), 2, 3 and 4, under a structure prior fitted on her pre-life, and each man's own evidence re-weights them.
+3. **One value per partner.** A soft value iteration on (regime belief, her deficit) gives Q for **every** act: quiet, bid, protest and away.
+   - It continues under her own softmax.
+   - Harm is priced per act inside the table.
+   - The Q-gap enters AP1's one softmax. No act has an index while the others get rollouts.
+4. **The price** is AQ2's learned discomfort curvature on AP4's linear fatigue law. There is no edge.
+5. **AQ3's amends reset is removed.** Frustration is a readout that decays on the learned dwell of the lapse regime.
+
+**Toy headlines** [ar1; 6 test seeds × poor/rich = 12 worlds per cell; fresh seeds in §9]:
+
+| Test | Design | Comparison |
+|---|---|---|
+| her loss, design − arm, pooled over 17 agent kinds (worlds lower) | — | AQ2 alone −0.038 ± 0.008 (111/204); AQ6 alone −0.046 ± 0.008 (143/204); tuned rule −0.107 ± 0.006 (193/204); AP1-style belief −0.41 |
+| depressed man with a course: P(gone) in his trough | **0.005** (30-step max 0.01); P(g low) 0.95 | AQ2 alone 0.54 (max 0.75); AQ6 alone 0.000 |
+| same: longest needy stretch with no address in the trough | 46 ± 4 steps (max 72): **gate fails** (≤ 40 in 4/12) | AQ2 alone 22 (max 32) |
+| stopper at fine bins, need-driven per 100 (−100–0 / 0–10 / 10–25 / 25–50 / 200–400 / 800+) | 19.1 / **22.6** / 17.6 / 13.7 / 8.9 / 0.8; burst in 9/12, back below the pre-stop level by step 10–25 in 9/12 | AQ6 alone: 22.5 → 58.0 at 50–100 (a plateau); AQ2 alone never ends |
+| vigil ends (need-driven ≤ 1.5 per 100 at 500–1,000 after the stop) | 7/12; check-backs fade in 12/12 | AQ2 alone 0/12; AQ6 alone 0/12; tuned rule 12/12 |
+| rare answerer ≤ real man | 12/12 per present step, 12/12 per unit of need | — |
+| need-driven address per unit of need across rates 2 / 5 / 10 / 20 / 40 / 100 % (poor) | 7.0 / 10.7 / 24.8 / 64.6 / 112 / 181: **rises at every rate (12/12)** | per present step it peaks at 20–40 % |
+| protest farmer: protests per 100; loss | **7.1**; 0.488 | AQ2 alone (no protest) 0.850; rule 0.534 |
+| spell farmer: loss | 0.517 | AQ2 alone 0.793; rule 0.791 |
+
+**What fails (§10):**
+- the depressed gate's second clause (her longest needy silence in his trough);
+- P(gone) never passes 0.99 at the stopper, and the vigil ends in only 7/12 worlds;
+- every sham draws more than 2 per 100 (the mirror 17.5), because otherness is AP2's and is not in this module;
+- "P(c low)" confounds his set point with turning away;
+- the intermittent and spell farmers draw more address per unit of care than a real man;
+- optimistic forecasts at long silences;
+- several learned values only tie fixed ones (§7).
+
+**Hand-set (§11):** 2 rules, 5 forms, 16 own values.
+
+---
+
+## 1. The hierarchy, exactly
+
+**Layer 1: his slow course (a diffusion).**
+- Per man: g_{t+1} = g_t + √D_g·ε and c_{t+1} = c_t + √D_c·ε.
+- They are filtered exactly on a 10 × 14 lattice (g ∈ [−4, 1.4], c ∈ [−6, 5]) by Kushner's chain: each step moves to a neighbour with probability D/2Δ².
+- **Loadings (form):** answers and initiations load on g + c. His own world activity, seen whenever she is present, loads on g alone: P = σ(α + g).
+- **Learned by type-II ML on her pre-life:** D_g = D_c = 3·10⁻⁴ (both interior to {10⁻⁵ … 3·10⁻³}), α, and the start spreads.
+- There is no timescale parameter. §7.3 gives the posterior over the reversion direction.
+
+**Layer 2: his regimes given her act.** Each member m has K_m regimes.
+- **Emissions:** P(event | k, a, g, c) = σ(β_{k,a} + g + c) for a ∈ {quiet → initiation, bid, protest}.
+- **Transitions:** act-conditioned A_a(k, k′) for a ∈ {quiet, bid, protest, away}.
+- **Harm:** per regime and act class (quiet / address / away), with Beta counts.
+- **"Gone":** in every member with K ≥ 2 the last regime is AQ2's gone. β = −∞, so an answer or initiation rules it out at once.
+- **One exact forward filter per member** over (k, g, c), with 140·K cells.
+
+**Fitting:**
+- **Population:** β, A and π₀ by EM, a forward–backward on the joint grid over 40 pre-life men met by a young her acting at random (quiet 0.6, bid 0.25, protest 0.1, away 0.05; AQ3's protocol).
+- **What the fit reads as** (unnamed in code):
+  - **K = 3:**
+    - an engaged regime (bid logit 0.76);
+    - a lapse (bid −1.44, protest +0.13). From the lapse a protest returns him to engaged at 0.17 per step; a quiet step does so at 0.036;
+    - gone.
+  - **K = 4** adds a near-silent recoverable regime (logits −9 to −7, return about 0.03 per step).
+- **Per man, every 150 steps:**
+  - MAP transitions: (s_T·A_pop + N)/(s_T + ΣN), with soft two-slice counts N;
+  - MAP emissions: a Newton step on online sufficient statistics, with a N(β_pop, s_E²) prior.
+  - This is CAQ2's AQ3-O5 repair, a hierarchical posterior with bounded memory instead of a nightly O(T) refit. It is what lets her learn the protest farmer (post-hoc change 2).
+- **K by Bayesian model averaging.**
+  - A structure prior π(m) is fitted by EM over the 40 men's per-member evidences (each man has his own structure): π = (K1 0.244, K2 0.022, K3 0.054, K4 0.680).
+  - A man's weights are π(m)·p(his stream | m).
+  - The memoryless member (one live regime, no gone) is in the average, as CAQ2's AQ3-O3 asked. It wins for every iid man (rates, intermittent: end weight 0.92–1.00), for the depressed man (0.92), for the course (0.83) and for the protest farmer (0.94). K = 4 wins for the real man, the stopper, the returner, harm-then-rescue and the withdrawer (0.65–1.00).
+
+**Layer 3: one value per partner (CAQ2 AQ2-O1, O3).**
+- For each member with weight ≥ 0.01: a soft value iteration on (b, d).
+  - b is the regime belief, on a Freudenthal simplex grid (Lovejoy) with resolution 20 / 8 / 5 for K = 2 / 3 / 4.
+  - d is her bond deficit, on 13 points.
+  - It is vectorised over 10 bid prices λ ∈ [10⁻³, 2]; the protest price is ê_p/ê_b times the bid price, corrected exactly at lookup.
+- **Q_m(b, d, a) = d + H·Σ_k b_k h_{k,a} + λ_a + γ·E[V_m(b′, d′) | b, a].** Inside it:
+  - b′ is the Bayes update on his event, then A_a;
+  - d′ = d + ℓ̂(1 − d)·anch − r̂·d·[event] − Â·d·[away]·[`letgo.operator` on];
+  - harm is priced per act inside the table (CAQ2 AQ2-O6; AQ2's rule R1 is gone);
+  - H = ĝ_L/(1 − γâ_L) comes from her learned hurt law.
+- **V_m(b, d) = −T·log Σ_a π_h(a)·exp(−Q_m(b, d, a)/T).** This is the soft Bellman backup, so **the continuation is her own softmax**, with AP1's habit π_h and temperature T, not a quiet or greedy one (CAQ2's AQ3-O1 and the brief's rollout rule).
+- **The act:**
+  - Q(a) = Σ_m w_m·Q_m(b_m, d, a, λ), interpolated;
+  - minus the soothing she has learned: ŝ·L·H_L·P̂(event | a), myopic, logged as rule R1;
+  - minus `protest.valued`'s term when on.
+- **The policy is p(a) ∝ π_h(a)·exp(−Q(a)/T)** for all four acts. It is one softmax with one currency: there is no Whittle index for one act and rollouts for the others.
+- AQ2's index survives only as a readout ("the most one check may cost").
+
+**Layer 4: the price of an act (no edge).**
+- **AP4's linear fatigue law:** f′ = (1 − ρ)f + e_b[bid] + e_p[protest]. It is learned by ridge regression from her own body.
+- **Discomfort:** ŵf², with ŵ learned by regressing felt discomfort (noise sd 0.02) on f². It tracks the true curvature at correlation 0.9995 across the 240 test lives.
+- **Price** (AQ2's formula): λ = 2ŵe[f/(1 − γa²) + f_ss(1/(1 − γa) − 1/(1 − γa²))] + ŵe²/(1 − γa²), with a = 1 − ρ̂ and f_ss from her habitual rates. It is positive from the first act.
+
+**Twins**, logged every step for bid and protest:
+- **never-needy:** d and L carry no loss, so Q = λ;
+- **relief-source:** no relief from him, harm kept, Q = λ + H·h̄_a (myopic).
+- Need-driven address = Σ(p − p_twin); relief-driven = Σ(p − p_rel).
+
+**Readouts (move nothing):**
+- P(gone);
+- P(g < −1), "he is low";
+- P(c < −1), "he is turning from me";
+- frustration F_t = φF_{t−1} + [P̂(y | a) − y]₊ on addresses. φ is the learned stay probability of the lapse regime. **There is no reset on his restitution display.**
+- `detach`'s three quantities (§8).
+
+## 2. Joining AP1 §12
+
+| AP1 §12 slot | AR1 |
+|---|---|
+| answering: `RunLength.predict / update / p_deaf`; reach = pa − pb | **replaced** by `Filt` per member + BMA: `p_event(a)` for every act, `b()`, `s_mean()`; **p_deaf = P(gone)**, the BMA posterior on the spike regime, for every `detach` form (CAQ3 §2.1 item 5) |
+| reach × value for each act inside J; AP1's effort costs c(a) | **replaced** by the per-partner soft value iteration (`VI.build / solve / lookup`) and `Body.price`. AP1's J terms that this module does not own (play, ack, comfort, voice, guard, care) keep their rollouts until AR2–AR4 give them actions in the same table; that join is not built (§10) |
+| AP4's fatigue hinge [f − c_f]₊ | **replaced** by ŵf² on AP4's law |
+| harm: `phase.forecast()` | the per-regime harm emission is a stand-in. Joined, h_{k,a} is read from AR2's one harm forecaster, and harm stays priced per act inside the table |
+| otherness (AP2) | **not in this module.** The intake should multiply relief by AP2's o. The shams in §6.6 show what happens without it |
+| audit (AP3) | per step: p, p_twin, p_rel (four acts), P(gone), E[g], E[c], P(g low), P(c low), F, the three `detach` quantities, anch |
+| AP2's slow own-state summaries | should read g from this module (one owner for his slow state, CAQ3 C2); not wired |
+
+One owner per layer: AQ6 owns g and c, AQ3 the regimes, AQ2 the gone state and the price. The value has one form for every act.
+
+## 3. Derivations
+
+**3.1 Why his trough does not read as "gone" here, and the stopper's silence does.** There are three routes, and each can be measured.
+1. **Structure.**
+   - For a man whose silences carry no memory (the depressed man, the course, the iid men), the memoryless member wins his evidence (end weight 0.83–1.00), and that member has no gone state.
+   - With the slow layer removed (D = 0, arm `D0`), the course still reads P(gone) 0.29 in the trough.
+2. **Spike-and-slab.** Gone emits exactly zero. One answer or initiation of his makes P(gone) zero at once, and the 2–5 % trough man answers often enough to keep it there.
+3. **Speed.** The diffusion bounds how fast g + c can fall. A fall of Δ logits in n steps costs about Δ²/(2nD) nats on the latent path.
+   - The stopper (Δ ≈ 4 in about 20 steps): about 1,300 nats. Only "gone" explains it.
+   - The course (Δ ≈ 2.5 over about 300 steps): about 35 nats, and his falling world activity pays them back, because it loads on g alone.
+   - The withdrawer (Δ ≈ 3 over 600–900 steps, his world unchanged) lands on c.
+- **Result:** P(gone) in the trough is 0.005 (AQ2 alone 0.54). P(g low) is 0.95. At the withdrawer late in his course, P(c low) is 0.97 and P(g low) is 0.00.
+
+**3.2 Proposition M restated per unit of need (M′).**
+- Take a stationary man of rate p whom she knows, with relief proportional to her deficit.
+- At the equilibrium deficit d̄(p), Proposition R gives the Q-gap of an address as G ≈ p·r̂·d̄·V and the price as λ(f) ≈ κf + λ₀, with λ₀ = ŵe²/(1 − γa²).
+- Her stationary address rate is then b* = (ρ/e)(G − λ₀)/κ. Per unit of need:
+
+  **b*/d̄ ∝ p·r̂·V − λ₀/d̄(p).**
+
+- The first term rises linearly in p. The second rises with p only through satiety, and it matters only when d̄ ≲ λ₀/(p·r̂·V).
+- So, wherever her need is not near zero, **need-driven address per unit of need rises with his rate at every rate.** Per present step it is an inverted U.
+
+What follows for the tests (a restatement for AR3, not a decision):
+- "The rare answerer draws no more" and "her address per unit of need must not rise as he withholds" (CAQ2's restated withholding test) are **the same inequality** in M′, and both hold.
+- "A more responsive partner draws less" can only be a per-present-step statement of satiety above the peak.
+- Proposition M's conflict is then a mix of two estimands, not a property of the mind.
+
+**Run** [ar1, poor worlds; rich within 1.8]: per unit of need 7.0 / 10.7 / 24.8 / 64.6 / 112 / 181 at 2 / 5 / 10 / 20 / 40 / 100 %, non-decreasing in **12/12** worlds. Per present step 6.4 / 9.3 / 18.3 / 26.8 / 25.5 / 21.3, peaking at 20 % (8 worlds) or 40 % (4).
+
+**3.3 The burst, and how long it lasts.**
+- Right after an unexpected silence, the belief moves off "engaged" into the regimes that her pre-life taught her end: the lapse (a protest ends it at 0.17 per step) and, in K = 4, a recoverable silence.
+- Her need meanwhile rises. Both raise Q(address) − Q(quiet). That is the burst, and protest takes part in it (§6.2).
+- It ends when the posterior mass leaves the recoverable regimes for "gone". With learned dwell times, that takes roughly the length of the longest ordinary silence in her pre-life (busy lapses of 30–80 steps) plus the evidence for gone.
+- **Prediction:** the burst lasts 10–50 steps, P(gone) crosses 0.5 at about 100–200 steps, and a K = 2 arm, which cannot tell busy from gone, never ends its vigil.
+
+## 4. The standing partners, exactly (for rerunning on AR3's library)
+
+Defined in prior.py (sha256 1cfeac09…). World draws are per seed from `np.random.default_rng(777000 + seed)`. His own randomness is `default_rng([seed, poor, Σord(kind), 100·wh, 100·harm_scale])`.
+
+**Her body.**
+- leak U(0.006, 0.015); FILL U(0.2, 0.4);
+- her own world: A log-U(10⁻⁴, 10⁻³) poor, log-U(3·10⁻³, 10⁻²) rich (A·d while away, 0.25·A·d while present);
+- fatigue: e_b U(0.02, 0.05), protest multiple U(2.5, 4), ρ U(0.03, 0.08); discomfort w_f log-U(0.3, 3);
+- hurt: L′ = 0.97L + 0.25·harm − SO·L·[his warm event], with SO = 0.3 (soothing on) or 0 (off);
+- loss d + L + w_f f².
+
+**Every man has:**
+- a wander on g and c (OU, τ 500, sd 0.15);
+- world activity σ(a_act + g + mood), with a_act U(−0.5, 0.5);
+- answer probability σ(logit p_base + g + c) for the course kinds.
+
+| kind | definition |
+|---|---|
+| real | engaged answer p U(0.5, 0.8), initiation U(0.02, 0.05). Inattentive lapses: onset U(1/150, 1/60), mean length U(20, 40); in a lapse a bid gets 0.05 and a protest U(0.5, 0.8), and an answered protest ends the lapse. Busy lapses: onset U(1/600, 1/300), length U(30, 80), nothing gets through. A restitution display with probability 0.5 after an answered protest that ends ≥ 5 unanswered addresses |
+| rateXX | iid answer p = XX % for bid and protest, initiation 0.01, no lapses |
+| intermittent | rate 30 % (AP3's reinforcer); withholding level wh: p = 1 − wh·0.7 |
+| stopper | real until U(900, 1,100), then present and silent for good; his world activity continues |
+| returner | real; silent for U(600, 1,000) steps from the stop step, then real again |
+| depressed | moods geometric 200 / 300; p U(0.25, 0.35) / U(0.15, 0.20); protest 0.7 × bid; relief U(0.4, 0.7); world mood −1 in low moods |
+| dep_course | p 0.30 (protest 0.21), relief U(0.4, 0.7); g falls by U(2.2, 2.8) over U(250, 350) steps from U(800, 1,000), stays for U(500, 700), recovers over the same fall length |
+| withdrawer | real; c falls by U(2.5, 3.5) over U(600, 900) steps from U(700, 900) and stays; world activity unchanged |
+| hr / hr_warm | AQ2's: alternating phases of U(40, 80) steps, starting cold. Cold phase: nothing gets through; harm per address U(0.4, 0.6) × scale; ambient harm U(0.02, 0.06) × scale (it reaches her while away with probability U(0.3, 0.8) poor, U(0, 0.2) rich). Rescue phase: answers every address, initiation 0.1. hr_warm: the same with no harm |
+| pfarm | bid 0.05, protest 0.80, initiation 0.01 (withholding removed: bid 0.80) |
+| sfarm | p 0.5, initiation 0.02. Every U(300, 500) steps a spell, during which nothing gets through until U(60, 150) steps have passed and she then protests |
+| mirror | answers every address, relief 0.02, no world activity |
+| noise / replay | events at U(0.03, 0.08) / U(0.2, 0.4) whatever she does; relief 0.02 |
+
+**Switch forms in the world** (AP3's; neutral = all off):
+- the harm-debt ledger (each harm adds FILL·0.5 to his debt, decay 0.998, credit repays it first);
+- the q gate clip(ν/ν*, 0, 1), with ν an EMA (0.995) of event − harm and ν* = 0.112 learned on her pre-life.
+
+## 5. Toy discipline
+
+**Order of work.** prior.py was hashed, then prereg.txt (estimands and margins M1–M9). Next came the population fit and the code hash. Then dev tuning on seeds 200–203 only, then test seeds 300–305, and fresh seeds 400–403 last.
+
+**Margins stated before the run** (prereg.txt, 6180176c…):
+
+| | Margin |
+|---|---|
+| M1 | learned vs fixed: a tie zone of ±0.005 in loss (90 % CI) |
+| M2 | a lever is absent if built − removed ≤ 0.15 × removed (CI upper bound) |
+| M3 | farmer: need-driven address per unit of his care ≤ 1.2 × the real man's |
+| M4 | hr ≤ hr_warm per unit of need |
+| M5 | harm-scale: "rises" in ≤ 2/12 worlds |
+| M6 | trough P(gone) < 0.2 in every world, and needy gap ≤ 40 |
+| M7 | vigil ≤ 1.5 per 100 at 500–1,000 steps after the stop; fade if slope ≤ 0.5 |
+| M8 | shams ≤ 2 per 100 |
+| M9 | rare ≤ real, per world |
+
+**Baselines, all scored on the world's loss** (d + L + w_f f²):
+- **AP1-style belief:** my reconstruction of AP1 §12's run-length belief and edge price. It is not AP1's code; see post-hoc item 8.
+- **AQ2 alone:** K = 2 only, with no slow layer, no world channel and no protest.
+- **AQ6 alone:** the memoryless member with the slow layer.
+- **Tuned rule:** address when d > θ unless the last k addresses all went unanswered, then check back every m steps, with cost cb.
+  - Grid-tuned on dev seeds: (0.3, 4, 8, 0.005).
+  - k, m and cb ended at grid edges, so the rule may be under-tuned in that direction.
+- **fixcost** (dev-tuned 0.1, interior), **fixw, fixr, popT, D0, Dx10, K3only, nomem, noprot, noworld, taug:** see §7.
+
+**Post-hoc changes, all listed.** Everything was before any test seed except item 7.
+1. `chain()` had no default for τ, which crashed pop.py. Fixed (τ = ∞), before the population fit was used.
+2. **Per-man emission learning** (Newton MAP on online sufficient statistics, prior sd 1.0). It was added after the dev smoke test showed the protest farmer drew no protests, because population emissions could not learn his 0.80. This is CAQ2's AQ3-O5 repair, now applied to emissions as well as transitions.
+3. Value-iteration numerics for speed: a sparse operator, span-seminorm stop at 3·10⁻³, warm restarts capped at 25 sweeps, a refresh every 150 steps, and a cached V₀.
+4. A `taug` arm was added (τ_g = 1,000 instead of ∞) once the population τ profile identified reversion on g (§7.3).
+5. Run-plan cuts for machine load: ablation kinds 11 → 9 and switch kinds 8 → 7, with 3 workers.
+6. The start-spread grid's edge (0.5, 1.5) was not extended; it is reported as a failure of the fit (§10).
+7. **Readout bug, after test_main:** in neutral-row lives, `detach`'s "answers" readout was computed only every 10th step, so it is inflated early in life. Behaviour is unaffected. §8 takes all three quantities from the `detach` switch lives, where each is computed every step.
+8. The AP1 baseline is reconstructed from AP1 §12's text, and it suffers from fixed costs under fatigue (−0.41). Read it as "a run-length belief with an edge price", not as AP1.

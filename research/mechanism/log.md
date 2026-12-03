@@ -636,3 +636,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 | 2026-12-03T00:15:08Z | wake scheduled for round AR at 2026-12-03T02:16Z (2 h after Report 65) | nothing running in the meantime |
 | 2026-12-03T02:17:36Z | round AR brief written (slower pace); four designers AR1–AR4 launching | answering model, harm forecaster, audit restated, lasting delight (boldest) |
 - 2026-12-03T04:13Z AR3 landed (audit restated: hashed library, restated tests, AP1 fails harm/withholding/M1 in poor worlds, switch table)
+- 2026-12-03T04:13Z AR1 draft committed (agent still running its checks; later revision will be committed on hand-back)
