@@ -764,3 +764,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AS4 | AR4 + AR2 (boldest slot) | commitment as a valued option; made-thing store | 1+2inh/11/17 | original | none (strict-improvement rule; vigil returns) |
 
 **Shared findings (round AS):** belief-oracle regret; AS1 and AS2 as one code; an information term in the one loss; learned option stopping.
+
+## IS-v2 round AT (candidates/is-v2-round-AT/) (table written by the coordinator from the critique, added 2026-12-04T06:30:23Z)
+
+**Round AT (deepening at the minimum pace; 2 designers, 1 critic CAT1; 0 fatal). Most original: AT2. Boldest: AT1. Finding: one table with harm inside it passes leaving and the con but fails the harm policy gate, mostly through unlearned values; commitment inside the planner works and commitment to him appears at the joined discount. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAT1).
+
+| Id | Parents | Core | Hand-coding (CAT1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AT1 | AS1 + AS2 | one table with hurt, fatigue and his learned phases; guard act; body discount | 1/7/14 | boldest | none (harm policy gap; guard trap) |
+| AT2 | AS4 + AS1 | options in the one planner; learned stopping; reach from his model | 0/13/9 | original | none (temperature decides commitment, J19) |
+
+**Shared findings (round AT):** one objective (T and γ jointly); three-way regret; the loss in nats; harm and exposure learned on guard and away steps.

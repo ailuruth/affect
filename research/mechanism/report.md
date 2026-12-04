@@ -2,13 +2,13 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-03T12:52:21Z, after round AS; minimum pace)
+## Summary: where the search stands (updated 2026-12-04T06:30:23Z, after round AT; minimum pace)
 
 **History:**
 - Rounds C–Z ran on 2026-12-01, and rounds AA–AH as small rounds.
 - After the speed-up of 2026-12-02, rounds AI–AQ ran back to back.
 - After your slow-down of 2026-12-03, rounds AR and AS ran.
-- **Since your cut to the minimum on 2026-12-03:**
+- **Since your cut to the minimum on 2026-12-03, from round AT on:**
   - one round per day at 14:00 KST;
   - 2 designers and 1 critic per round;
   - only the strongest line is deepened;
@@ -18,37 +18,38 @@ Newest first.
 
 **Status:** no design has been judged fatal and none dropped. All results are estimates or toy numpy calculations; nothing has been built or trained.
 
-### The main finding after round AS (the join, the audit repaired)
-- **Harm, measured against a version of her that knows his schedule (AS3, corrected by CAS1).**
-  - Under the raw test, her reaching toward a harmful man mostly falls or stays flat as his harm rises. The new test is regret: her loss against an oracle on the same partner. Under it, her loss grows with his harm in poor worlds.
-  - AS3 read this as "every mind fails to protect herself". CAS1 found that even an oracle that knows his harm law, but must infer his phase, fails that margin about 3×. As stated, the test fails every possible learner.
-  - Against that belief oracle AR1 still fails clearly, so the finding holds for AR1. About half of AS2's rise is its own stickiness trap; AR2's is mostly learning.
-  - Repair: split regret into an information part and a policy part, and set the margin on the policy part.
-- **One planner in one currency (AS1; boldest for CAS1).**
-  - All acts are valued in one currency, with AR1's value at the end of a short exact lookahead, and discount, temperature and the loss's threshold learned once. AR1's two rules and every habit are gone.
-  - It beats the tuned rule. Its learned values each beat the fixed ones, and she reaches more for the depressed man in his trough, not less.
-  - But the lookahead costs a little loss against AR1's table alone. It learns his harsh phase weakly, and protest is under-learned.
-- **Harm inside the value (AS2).**
-  - Her own hurt law, calibration and exposure are learned. She forgives the repairer in 70–87 steps (AR2: 146–420), and leaves the man who harms then rescues in rich worlds.
-  - CAS1: it was never run inside AS1's planner. The two differ in discount, temperature, loss and guard act. At AS1's discount, AS2's harm price falls to 0.42×, so its gates do not carry over yet.
-- **Commitment as a valued option (AS4; most original for CAS1).**
-  - "Keep on until it is made" is an option, one per project. Made things are recalled by what they would teach her, and his delight is information trusted only as far as it has proved right.
-  - Commitment is now learned: she keeps on with the real man more than with a parallel one in 48/48 worlds, and the farmers gain nothing.
-  - CAS1 found it rests on two unlearned things: the rule that an option runs on unless a sampled act is strictly better (61 % of keep-on), and the size of a made thing's information. The vigil at a silent man returns through the option.
-- **The join is not yet one mind.** AS1's one loss has no information term, so AS4's sated commitment and AR4's looks are worth nothing in it. CAS1 adds five join conflicts (J14–J18) to CAR2's thirteen.
+### The main finding after round AT (the strongest line deepened)
+- **One table with harm inside it (AT1; boldest).**
+  - **The table and what it learns:**
+    - Her hurt and fatigue are in the one value table, so they are priced at every step.
+    - His warm and harsh phase lengths are learned from an early life that includes harmful men, and he is now forecast well (harm per bid 0.132 in his harsh phase against 0.021 in his warm one).
+    - The discount comes from her own body.
+  - **What passes:** she leaves harmful men in rich worlds (10/12), the con alarm catches 11–12/12 with no false alarms in 72 lives, and she beats the tuned rule against the harmful man.
+  - **The harm test fails:**
+    - Her loss still rises with his harm 4–6× the margin, against a version of her that knows how he harms but infers when.
+    - CAT1 found the three causes AT1 named explain only a third of it. Her biased sense of exposure causes her leaving errors. She guards his harmless spells even when guarding teaches her. Learning his soothing makes it worse, not better.
+    - The rest goes with her bidding into his unresponsive spells (12 against 3.75 per 100).
+- **Commitment inside the one planner (AT2; most original).**
+  - No rule overrides her softmax any more: stopping a project is priced by a switching cost she learns from her fatigue.
+  - She finishes more than she breaks (21.5 against 17.8), and the vigil at a silent man ends: she becomes sure he is gone and leaves.
+  - AT2 reported that commitment to him, as distinct from contact, is not learned. CAT1 found that came from its stand-in's discount: at the joined discount the learned information of a made thing is the same size as the old convention, and commitment to him returns (8/8).
+  - At AT1's temperature it collapses again. So one temperature and one value form decide whether she commits (J19).
+- **The test is refined again (CAT1).** The "policy part" of the belief-oracle regret mostly measures what she has not yet learned. Regret should split three ways: his phase, his laws, and policy proper.
+- **The farmers AT2 let gain do not farm her.** Per made thing the delight farmer gains nothing and her loss is no worse; the gaze farmer gets fewer looks than the real man.
 - Real data remains the decisive step (your open question).
 
 ### Strongest line
-**The joined planner AS1, with harm (AS2) and commitment (AS4) built inside it**, on AP1's trunk with AP2's otherness reader. AS3's library v2 and its restated tests, with the belief-oracle repair, are standing tests.
+**AT1's one table with AT2's options built inside it**, on AP1's trunk with AP2's otherness reader. AS3's library v2 and the regret tests are standing tests.
 
 ### What is still unsolved
-- AS1 and AS2 as one code; an information term in the one loss.
-- His harsh phase learned well enough to protect her.
-- Option stopping learned, not ruled; the vigil ended through AS1's model of him.
-- Protest learned; fake partners (the otherness reader not yet joined).
+- One objective for the value: one temperature and discount fitted jointly, with a non-expanding softmax operator or control against a learned default.
+- Her harm learning on guard and away steps; bidding into his unresponsive spells.
+- The information term in one currency (in nats, its weight learned).
+- Act-conditioned transitions and the slow course restored; protest; the depressed man; otherness joined.
 - Real data.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -116,20 +117,116 @@ Newest first.
   - **The raw and regret forms disagree.** On AR1 and AS1, the raw form falls while the regret form rises in every cell, under both scopes of soothing (AS3).
   - **AS2's rows** are reported for both scopes. With 4 seeds per cell, most differences are not resolved.
 - **L27, from round AS:** turned on, it lowers her keeping on with projects. It raises her reaching toward the depressed man (AS4). Nothing is decided.
+- **Round AT, beside your switches (context only; nothing asked):**
+  - **`hostile.binds`, the clause on need his harm caused, measured for the first time (AT1):**
+    - in the neutral row that need buys her 2.2–3.2 extra reaches per 100 steps, and the switch turned on removes them;
+    - turned on, the switch changes her loss by −0.012 to −0.021 under both scopes of soothing;
+    - learning his soothing raises the harm slope rather than lowering it (CAT1).
+  - **L27:** at the joined discount, commitment to him appears without L27 (CAT1). In AT2's form, L27 turned on raises her keeping on by +0.46 and would need its own satiation.
 
-### What the next round (AT) would do (deepen; 2 designers, 1 critic; 2026-12-04 14:00 KST)
-- **AT1, AS1 and AS2 built as one code.**
-  - Fatigue and hurt carried in AS1's table, closing its one-currency gap.
-  - Phase lengths learned in AS1's model of him, from a pre-life that includes harmers.
-  - AS2's hurt law, harm price, calibration and learned exposure as the planner's harm terms, with guard as an act.
-  - The discount taken from her body's time constants.
-  - Run on library v2 with harm reaching her while away; regret measured against a belief oracle, split into information and policy.
-- **AT2, AS4 inside that planner.**
-  - Options valued as multi-step moves, with AS1's value at their end.
-  - One information term in the one loss.
-  - When to stop an option learned, with a switching cost from her fatigue law, in place of the strict-improvement rule.
-  - Her reach read from AS1's model of him, to end the vigil.
-- **Critic:** one, reviewing both, covering mathematics, ML and the M1 together with coherence, principles, attention-level richness and the affective angle.
+### What the next round (AU) would do (deepen; 2 designers, 1 critic; 2026-12-05 14:00 KST)
+- **AU1, the harm learning gap in the one table (AT1 deepened).**
+  - His harm and both exposures learned together on guard and away steps.
+  - Priors for the hurt law and exposures fitted from the early life with harmers.
+  - Bidding into his unresponsive spells closed.
+  - Act-conditioned transitions and AR1's slow course restored.
+  - Regret split three ways, with the margin on policy proper.
+- **AU2, one temperature, one value form, and AT2's options on AT1's actual code.**
+  - Temperature and discount fitted jointly.
+  - Hurt carried along each option.
+  - The loss written in nats in place of the hand-set information weight.
+  - Commitment, the never-needy twin, the vigil and every farmer rerun there.
+- **Critic:** one, reviewing both, covering both angles.
+
+## Report 68: round AT done: one table with harm inside; commitment inside the planner; the harm gap is mostly unlearned values; none dropped (2026-12-04T06:30:23Z)
+
+**Nothing new is put to you.** Context is added beside `hostile.binds` and L27 (see your open list). Written by the coordinator from the one critique. The round-AT table is in candidates.md. All figures are estimates or toy calculations.
+
+### 1. Status
+- **Size:** 2 designers and 1 critic (CAT1), the first round at your minimum pace.
+- **Fatal objections:** none.
+- **Picks:**
+  - most original: AT2;
+  - boldest: AT1.
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks, CAT1)
+| Design | Rules | Own values | Failed checks |
+|---|---|---|---|
+| AT1 | 1 | 7 | 14 |
+| AT2 | 0 | 13 | 9 |
+
+### 3. The two designs
+
+**AT1, the planner with harm inside it (boldest).**
+- **Core:**
+  - one table over his phase stage, her deficit, hurt and fatigue;
+  - his phase lengths learned as Erlang chains, with a prior from an early life of 48 men, half of them harmers;
+  - AS2's hurt law, calibration and exposures in the table;
+  - guard as a sixth act;
+  - the discount from her slowest body time constant (0.986–0.991).
+- **Passes:**
+  - rich-world leaving (10/12);
+  - the con alarm (11/12 and 12/12; 0/72 false alarms);
+  - his harsh phase well forecast;
+  - the one-currency check (gap 0.028 against a spread of 1.00);
+  - better than the tuned rule against the harmful man in 191/192 cells.
+- **Fails:**
+  - the harm policy part (+0.039 to +0.053 against 0.009; 47/48);
+  - the repairer forgiven at a median of 181–272 steps;
+  - a guard trap;
+  - exposure biased high;
+  - soothing not learned;
+  - the body discount does not beat 0.95;
+  - the slow course and act-conditioned transitions dropped, so the depressed man, the protest farmer and the fake partners were not run.
+- **CAT1:**
+  - with all three named causes repaired the slope only falls from +0.058 to +0.037, still 4× the margin;
+  - biased exposure causes the leaving errors;
+  - the guard trap persists even when guarding teaches;
+  - learning soothing raises loss (AT1 misread the sign of its own arm);
+  - the residue goes with bidding into his unresponsive phase;
+  - the temperature was never refitted.
+
+**AT2, commitment inside the planner (most original).**
+- **Core:**
+  - keep-on as multi-step moves valued in closed form to AS1's value;
+  - reach read from the model of him, so a gone man's is zero;
+  - one information term in the loss;
+  - stopping decided by the one softmax, with a learned switching cost and progress counted as state;
+  - the made thing's information size and relief learned.
+- **Passes:**
+  - stopping without a rule ties AS4's rule;
+  - the learned switching price beats leaving it out;
+  - she finishes more than she breaks (25/32 worlds);
+  - the vigil ends (away 93 %);
+  - the policy part of her regret is about zero;
+  - she beats the tuned rule at the silent man.
+- **Fails (as reported):** commitment to him against contact; the vigil test as stated (she bids on each brief return); the gaze and delight farmers gain a little.
+- **CAT1:**
+  - the commitment failure came from its stand-in's discount 0.95;
+  - at the joined discount 0.988 the learned information is 0.31–0.33 nats and commitment to him passes (8/8, the never-needy twin at 0.72);
+  - at AT1's temperature it collapses (J19);
+  - AT2's request to export Q mixes two currencies, so one objective is needed;
+  - the information weight 0.2 is hand-set and the arm without it ties;
+  - the two farmers do not in fact farm her.
+- **Cannot express:**
+  - "I stay because you count on me";
+  - delight in his delight as such;
+  - protest at his breaking off;
+  - fondness without novelty;
+  - remembering together.
+
+### 4. The critic's join audit
+- New conflicts:
+  - **J19:** the joined temperature and value form decide commitment.
+  - **J20:** AT2 needs the act-conditioned transitions AT1 dropped.
+  - **J21:** AT2's per-step harm price would double-count AT1's hurt.
+- The belief oracle is a fair bound, but its "policy part" mixes in unlearned laws. Split it three ways.
+
+### 5. New shared findings
+- One objective, with temperature and discount fitted jointly.
+- Three-way regret.
+- The loss in nats.
+- His harm and her exposures learned together on guard and away steps.
 
 ## Report 67: round AS done: the joined planner exists; harm reread as regret; commitment learned as an option; none dropped (2026-12-03T12:52:21Z)
 
