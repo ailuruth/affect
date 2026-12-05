@@ -775,3 +775,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AT2 | AS4 + AS1 | options in the one planner; learned stopping; reach from his model | 0/13/9 | original | none (temperature decides commitment, J19) |
 
 **Shared findings (round AT):** one objective (T and γ jointly); three-way regret; the loss in nats; harm and exposure learned on guard and away steps.
+
+## IS-v2 round AU (candidates/is-v2-round-AU/) (table written by the coordinator from the critique, added 2026-12-05T07:35:06Z)
+
+**Round AU (deepening at the minimum pace; 2 designers, 1 critic CAU1; 0 fatal). Most original: AU1. Boldest: AU2. Finding: harm learning mostly repaired (bidding closed, soothing learned), with policy proper still over the margin but mostly learnable; one objective built, but its fit is unidentified, so commitment to him is not yet settled. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAU1).
+
+| Id | Parents | Core | Hand-coding (CAU1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AU1 | AT1 | harm and exposure learned together; delayed credit; act-conditioned transitions; pre-life priors | 1/8/13 | original | none (policy proper +0.026; depressed man; repairer) |
+| AU2 | AT2 + AT1 | loss in nats; KL-control against habit; T and γ jointly; options on AT1's code | 1/16/16 | boldest | none (fit unidentified; guard habit) |
+
+**Shared findings (round AU):** delayed credit; harm that did not reach her counted; separate stage counts; replicate-checked fits; information weight fitted.
