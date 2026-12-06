@@ -786,3 +786,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AU2 | AT2 + AT1 | loss in nats; KL-control against habit; T and γ jointly; options on AT1's code | 1/16/16 | boldest | none (fit unidentified; guard habit) |
 
 **Shared findings (round AU):** delayed credit; harm that did not reach her counted; separate stage counts; replicate-checked fits; information weight fitted.
+
+## IS-v2 round AV (candidates/is-v2-round-AV/) (table written by the coordinator from the critique, added 2026-12-06T07:45:29Z)
+
+**Round AV (deepening at the minimum pace; 2 designers, 1 critic CAV1; 0 fatal). Most original: AV2. Boldest: AV1. Finding: the joined code runs under one operator and one objective, but its discount is not identified; his rhythm is learned but the "gone" state has no exit; policy proper needs the L∞ oracle. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAV1).
+
+| Id | Parents | Core | Hand-coding (CAV1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AV1 | AU2 + AU1 | one operator and objective in one world; kind habit; (T, γ, w_I) one posterior | 1/12/20 | boldest | none (γ not identified; split not scored) |
+| AV2 | AU1 + AR1 | learned stage counts; phase-length prior; stop state; slow layer; protest exit; information leaf | 1/11/15 | original | none (gone without exit; forgiveness) |
+
+**Shared findings (round AV):** paired lives; L∞; gone with a return hazard; the stop state's own counts; the oracle law measured per world.

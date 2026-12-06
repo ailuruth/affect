@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-05T07:35:06Z, after round AU; minimum pace)
+## Summary: where the search stands (updated 2026-12-06T07:45:29Z, after round AV; minimum pace)
 
 **History:**
 - Rounds C–Z ran on 2026-12-01, and rounds AA–AH as small rounds.
@@ -15,51 +15,51 @@ Newest first.
 
 **Rules:** the learning rule binds, and so does the attention-level richness bar.
 
-**Status:** no design has been judged fatal and none dropped. All results are estimates or toy numpy calculations.
+**Status:** no design has been judged fatal and none dropped. All results are toy numpy calculations.
 
-### The main finding after round AU
-- **Her harm learning is mostly repaired (AU1; most original).**
-  - **What she now learns:**
-    - She counts harm he emitted that did not reach her (while she guards or is away) as his.
-    - She credits each observation after the fact, once she knows which side of his phase edge it fell on.
-    - She learns soothing, and her harm forecast per bid is unbiased (0.140 against 0.15).
-  - **What is fixed:**
-    - Bidding into his unresponsive spells is closed: 5.7 bids per 100 steps, against AT1's 15.3.
-    - Over-leaving in poor worlds is mostly gone.
-  - **The harm test on policy proper still fails:** +0.026 against the 0.009 margin.
-  - **AU1's account of the remainder was overstated (CAU1).** AU1 said about half of the gap is the cost of modelling his rhythm instead of knowing it exactly, and cannot be learned away. CAU1 found most of it is learnable:
-    - 58% is his phase lengths not yet learned;
-    - 21% comes from the fixed set of rhythm models, which by construction cannot behave like a clock;
-    - only about 20% is residual, and that is under the margin.
-  - **New failures:** she reads the depressed man as gone in 4/16 worlds, never forgives the repairer, and guard exposure is still biased high.
-- **One objective (AU2; boldest).**
-  - **What changed:**
-    - Her loss is written in nats, which removes the hand-set information weight.
-    - The value is control against her own learned habit, which is a non-expanding operator.
-    - Temperature and discount are fitted as one posterior.
-    - AT2's options are built on AT1's real table, with harm inside them.
-  - **Commitment to him failed at the fitted corner (T 0.0003, short discount).** CAU1 found that corner is an artefact:
-    - the posterior rested on 4 lives;
-    - dropping one life moves the best cell;
-    - on fresh lives the corner had the highest loss of the six cells tried.
-  - **At the discount 0.988 commitment returns in the means**, but no interval excludes zero.
-  - **Two flaws in the learned information weight (CAU1):**
-    - it is set from the wrong quantity, so she becomes less curious the more sharply she feels need;
-    - it should be fitted with the temperature and discount.
-- **Joined:** AU1's mind under AU2's operator brings policy proper to about zero (−0.002) and lowers her loss. But her habit makes her guard a harmless man in 95% of his unresponsive hours, where the oracles guard none of them.
+### The main finding after round AV
+- **The joined code exists (AV1; boldest).**
+  - AU1's mind, AU2's options and one value operator now run in one world, with temperature, discount and information weight fitted as one posterior.
+  - **The guarding habit:** it is now learned over what he sees of an act, so guard and quiet are one kind and a tie can no longer become a habit. CAV1 found that the remaining over-guarding comes from her belief about him, not from habit.
+  - **The discount is not identified.** The stable fit's γ 0.995 is forced to the grid edge by the fitted shape. Fresh paired lives show 0.999 is worse (+0.10 loss, 16/16), so 0.995 is right from above; 0.98 against 0.995 is unresolved.
+  - **The information term:** it is about −0.01 nats per step, so the "one objective" is in practice loss plus a KL penalty.
+  - **Commitment to him without L27 still fails:** the never-needy twin scored 0.07–0.13 against a bar of 0.5.
+- **His rhythm learned (AV2; most original).**
+  - **What it learns:**
+    - separate warm and harsh stage counts, chosen by evidence;
+    - a population prior over his phase lengths;
+    - a "he has stopped" state;
+    - AR1's slow layer;
+    - a leaf that values open questions.
+  - **What passes:**
+    - rich-world leaving improved (0.66 against AU1's 0.48);
+    - the con alarm, with no false alarms;
+    - policy proper +0.008, inconclusive, against AU1's +0.026.
+  - **What fails:**
+    - guard exposure biased high;
+    - the repairer forgiven slowly;
+    - the depressed man in reach in 13/16 worlds;
+    - no protest at the spell farmer;
+    - every learned value ties its fixed version.
+  - **CAV1's reading:** none of these failures is an artefact of the temperature. The model-class gap is learning time, and it vanishes late in life at T 0.03. The "gone" state has no exit. The stop state shares his warm law's counts.
+- **The test oracles.** AV1 reported that AU1's oracle law was wrong. CAV1 found it is right in the old world and wrong only in AV1's room world, where his answers lag and fall after her absences. So the earlier splits stand.
+- **Joined:** at near-greedy temperature the total harm gap closes (+0.005), but oracles that know his laws are no longer bounds. Policy proper needs a new definition: L∞, her own mind at its learned limit, frozen.
 - Real data remains the decisive step (your open question).
 
 ### Strongest line
-**AU1's mind with AU2's one objective and options**, on AT1's one table, AP1's trunk and AP2's otherness reader. AS3's library v2 and the three-way regret tests remain standing tests.
+**AV2's learned rhythm under AV1's one operator, kind habit and options, in AV1's room world**, on AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test. The three-way regret now uses L∞.
 
 ### What is still unsolved
-- One setting for the joined code: temperature, discount and information weight fitted as one stable posterior, in one world.
-- The guarding habit under the habit default.
-- His rhythm learned rather than taken from a fixed model set: separate warm and harsh stage counts, the slow course, the depressed man, the repairer, protest.
-- Commitment to him without L27; returns to made things; delight in his delight.
+- An identified discount and temperature, on paired lives.
+- A defined policy-proper oracle for the joined world.
+- The "gone" state with an exit; the stop state's own counts; forgiveness.
+- The depressed man; protest learned.
+- Guard-exposure bias.
+- Commitment to him without L27; returns to made things.
 - Otherness joined; real data.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -138,24 +138,124 @@ Newest first.
 - **Round AU, beside your switches (context only; nothing asked):**
   - **L27:** whether commitment to him appears without L27 now depends on settings the search has not yet identified: the discount and the information weight (CAU1). With L27 on, AU2 measured her keeping on at +0.29 and +36 finished things per life, at a loss cost of +0.006.
   - **`hostile.binds`:** with his soothing learned (AU1), turning the switch on changes her loss by only −0.002 to −0.012 under both soothing scopes, every interval including 0. The clause on need his harm caused buys about 2 addresses per 100 steps in the neutral row.
+- **Round AV, beside your switches (context only; nothing asked):**
+  - **`detach`:** AV2's absorbing "gone" state releases a man in a long lapse by construction. That is a model defect, not a choice, and round AW repairs it by learning (CAV1).
+  - **`protest.valued`:** she never protests at the spell farmer at either setting, because she reads him as gone (CAV1).
+  - **L27:** at γ 0.999 she keeps on twice as much and her loss is +0.10 higher in 16/16 lives. A longer horizon is not a free route to commitment (CAV1).
 
-### What the next round (AV) would do (deepen; 2 designers, 1 critic; 2026-12-06 14:00 KST)
-- **AV1, one setting for the joined code.**
-  - **Build:** AU2's options, habit default and nats on AU1's mind, in one world, with the operator as a parameter of the table and the tree.
-  - **Fit:** temperature, discount (0.95–0.995) and information weight as one posterior, with the spread between lives estimated, over at least 16 pre-life lives, scored in the one objective. The best cell must be stable across two replicate sets.
-  - **Repair:** the guarding habit, by learning; make the habit depend on her body state, or on the kind of act.
-  - **Gates:** commitment (B5, B5s, the never-needy twin), the farmers with returns alive, the vigil, harm inside options, the three-way harm split under the same operator, the cycler, and L27 reported both ways.
-- **AV2, his rhythm learned, not fixed.**
-  - **Model of him:** separate warm and harsh stage counts chosen by evidence; a population prior over his phase lengths; a "one slip or he has stopped" model; AR1's two-layer slow latent.
-  - **Planning:** a belief-compressed leaf, so information has value; plan on the posterior over whether protest ends his harsh phase.
+### What the next round (AW) would do (deepen; 2 designers, 1 critic; 2026-12-07 14:00 KST)
+- **AW1, one identified setting and a split that is defined.**
+  - **Build:** AV2's mind with AV1's operator, kind habit and options, in AV1's room world. Fix the γ path in every arm and refit the pre-life prior in the room world. His model gets a lag carry-over and an answer rate that depends on her recent absence.
+  - **Fit:** T, γ and w_I on paired lives: at least 16 lives of 2,400 steps, γ on {0.98, 0.985, 0.99, 0.995, 0.998}, a GP or shape-constrained surrogate, and her body's γ̂ as the prior centre. Measure the information term in the planner's units, or drop it and say so.
+  - **Oracles:** L∞ and a generative B.
   - **Gates:**
-    - the model-class gap and policy proper each within the margin;
-    - guard exposure within 0.05;
-    - the repairer forgiven;
-    - the depressed man in reach;
-    - the spell farmer with protest learned;
-    - learned against fixed on test seeds.
+    - policy proper and model class within the margin;
+    - B5, B5s, the never-needy twin, B5b;
+    - returns alive, with the gaze and delight farmers;
+    - harm in options in his harsh and warm phases;
+    - the vigil; the cycler; guarding a harmless man;
+    - L27 reported both ways.
+- **AW2, his rhythm learned to the end.**
+  - **"Gone":** it becomes a regime with a learned return hazard and the protest exit, fitted from a pre-life in which some silent men come back.
+  - **The stop state:** it gets its own counts and a posterior on its hazard.
+  - **Phase lengths:** use explicit-duration members or an adaptive grid. Report the length and clock gaps separately, over the whole life and over its last half.
+  - **The leaf:** its coordinates are carried along the option horizon.
+  - **The pre-life:** it explores enough that protest's effect is seen, and the prior is refitted.
+  - **Gates:**
+    - guard-exposure bias within 0.05;
+    - the repairer forgiven (median ≤ 100 steps);
+    - the depressed man in reach in 15/16 worlds;
+    - the spell farmer;
+    - each learned value scored on its own gate.
 - **Critic:** one, reviewing both.
+
+## Report 70: round AV done: the joined code runs, its discount not identified; his rhythm learned, the "gone" state without an exit; none dropped (2026-12-06T07:45:29Z)
+
+**Nothing new is put to you.** Context is added beside `detach`, `protest.valued` and L27 (see your open list). Written by the coordinator from the one critique, CAV1. The round-AV table is in candidates.md. All figures are toy calculations.
+
+### 1. Status
+- **Size:** 2 designers and 1 critic (CAV1).
+- **Fatal objections:** none.
+- **Picks:**
+  - most original: AV2;
+  - boldest: AV1.
+- **Compute:** both designers ran about 2 hours, against the hour asked. The critic ran about 25 minutes.
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks, CAV1)
+| Design | Rules | Own values | Failed checks |
+|---|---|---|---|
+| AV1 | 1 | 12 | 20 |
+| AV2 | 1 | 11 | 15 |
+
+### 3. The two designs
+
+**AV1, one setting for the joined code (boldest).**
+- **Core:**
+  - one operator V = −T log Σ π₀ exp(−Q/T) in the table, tree, options, root and oracles;
+  - one objective in nats;
+  - the habit learned over act kinds as he sees them, so guard and quiet are one kind;
+  - one world: AU1's body with AU2's made things.
+- **The fit:**
+  - The preregistered posterior was unstable across replicate sets. Its pooled best cell sat on the T and w_I edges.
+  - A post-hoc per-kind-variance fit is stable at T 0.003, γ 0.995, w_I 0.1.
+- **Passes:** the vigil (8/8, 4/4); the cycler (−0.22, −0.39 against the tuned rule); H1w; habit adds no guarding; beats the tuned rule on the harmful, busy and harm-repairer men; at the post-hoc setting, B5s, H1 and returns.
+- **Fails:**
+  - B5b and the never-needy twin in both passes;
+  - returns dead at the preregistered setting;
+  - habit (b);
+  - the split could not be scored;
+  - guard exposure biased high.
+- **CAV1:**
+  - γ is forced to its edge by the fitted shape; 0.999 is worse in 16/16 paired lives;
+  - the information term is negligible;
+  - the oracle law it called wrong is right in the old world and wrong only in its own room world;
+  - the split needs L∞.
+
+**AV2, his rhythm learned (most original).**
+- **Core:**
+  - separate warm and harsh stage counts chosen by evidence;
+  - a log-normal population prior over his phase lengths;
+  - an absorbing "he has stopped" state;
+  - AR1's slow layer, its drift learned;
+  - a protest-exit probability with an exact posterior;
+  - an information-valued leaf.
+- **Passes:**
+  - rich-world leaving 0.66 (L 0.76);
+  - the con alarm, with 0/48 false alarms;
+  - policy proper +0.008, inconclusive.
+- **Fails:**
+  - model class +0.022;
+  - guard exposure +0.10;
+  - the repairer, with a poor-world median of 558 steps;
+  - the depressed man in reach in 13/16 worlds;
+  - the spell farmer;
+  - learned against fixed ties everywhere.
+- **CAV1:**
+  - the model-class gap is learning time (+0.002 late) at T 0.03. At AV1's setting it is an 8% length-grid miss.
+  - nothing is a temperature artefact: the "gone" state has no exit, and the stop state shares the warm law's counts.
+  - the protest prior's edge is honest, because the pre-life almost never protests;
+  - its law arms ignored the fixed discount.
+- **Cannot express (both designs):**
+  - commitment to him without L27;
+  - "I stay because you count on me";
+  - going back to what they made, at most settings;
+  - delight in his delight;
+  - protest at his breaking off;
+  - "he may come back";
+  - remembering together.
+
+### 4. The critic's join audit
+AV2's mind at AV1's setting:
+- the harm gap closes (+0.005);
+- the oracles that know his laws stop being bounds (policy proper −0.021), so L∞ is needed;
+- she guards a harmless man in 0.60 of his harsh steps, against L's 0.06.
+
+### 5. New shared findings
+- Paired lives to identify the discount.
+- L∞ as the policy-proper oracle.
+- "Gone" as a regime with a return hazard.
+- The stop state with its own counts.
+- The oracle law measured in each world.
 
 ## Report 69: round AU done: harm learning mostly repaired; one objective built, its fit not yet identified; none dropped (2026-12-05T07:35:06Z)
 
