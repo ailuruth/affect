@@ -2,39 +2,21 @@
 
 Designer AV1, round AV (a line; parents AU2 + AU1, with CAU1's J23 on the habit and its ask for one setting).
 
-**Binding:**
-- round-AV 00-brief.md and its chain: round AU's brief, AU1, AU2 and critic-CAU1.md, the summary at the top of report.md, and Reports 67–69 §4/5;
-- brief.md Principles 3 and 6;
-- the learning-not-hand-coding rule with its hand-set table;
-- the attention-level richness bar;
-- the cut to the minimum of 2026-12-03.
+**Binding:** round-AV 00-brief.md and its chain (round AU's brief, AU1, AU2, critic-CAU1.md, the summary at the top of report.md, Reports 67–69 §4/5); brief.md Principles 3 and 6; the learning-not-hand-coding rule with its hand-set table; the attention-level richness bar; the cut to the minimum of 2026-12-03.
 
 **Figures tagged [av1]** come from numpy scripts in /tmp/claude-0/av1/. Copies of AU1's, AU2's, AT1's, AT2's and AS3's files are hash-checked in copies.sha256:
 - library.py 03a23c1c… (AS3's v2), mind_au1.py 18bcd46a…, mind_at1.py 5931d5c8…, prior_au1.pkl b145c209…, au2_world.py 489999ff…, world_at1.py 9034ff94…, prior.py 1cfeac09….
 
-The scripts:
-- av1_world.py (one world: AU1's body with AU2's made things);
-- av1_mind.py (the mind);
-- av1_sim.py (lives, the arms L / B / S / rule, statistics);
-- tune_rule.py (the tuned rule);
-- fit.py (the posterior);
-- run_test.py (the preregistered pass);
-- ana.py and ana2.py (every verdict).
-
-Post-hoc: diag_fit.py, diag_fit2.py, run_orc.py, av1_orc.py, run_orc2.py and run_test2.py (§11). The logs are log_*.txt and the outputs are in out/.
+The scripts: av1_world.py (one world), av1_mind.py (the mind), av1_sim.py (lives, arms L / B / S / rule, statistics), tune_rule.py, fit.py (the posterior), run_test.py (the preregistered pass), ana.py and ana2.py (every verdict). Post-hoc: diag_fit.py, diag_fit2.py, run_orc.py, av1_orc.py, run_orc2.py, run_orc3.py and run_test2.py (§11). The logs are log_*.txt and the outputs are in out/.
 
 **Hashes, each made before the results it guards:**
 - av1_world.py 084471a8… at 05:08:35Z (prior.sha256), before any life. The world prior is AU1's EB pre-life prior, unchanged.
 - prereg.txt 33dae819… and the code (av1_mind 2e39f551…, av1_sim 8f44cc3d…, fit c0fc730e…, run_test 655b2075…, rule_av1.pkl 8f2a5689…) at 05:18:15Z (code_fit.sha256), before any fit or test life.
 - Every later change is hashed in posthoc.sha256 with its time, and listed in §11.
 
-**Seeds:**
-- fit set 1: 10500–10507; fit set 2: 10508–10515;
-- **test: 10520–10523, never run before by anyone** (AU1 used 10400–10411; AV2 starts at 10600);
-- dev: 9018–9019 (smokes) and 9000–9003 (rule tuning only).
-- Every seed is run poor and rich; lives are 1,200 steps.
+**Seeds:** fit set 1 10500–10507, set 2 10508–10515; **test 10520–10523, never run before by anyone** (AU1 used 10400–10411; AV2 starts at 10600); dev 9018–9019 (smokes) and 9000–9003 (rule tuning only). Every seed poor and rich; 1,200-step lives.
 
-I wrote the world's additions, so the figures test wiring and incentives, not people. Nothing was downloaded and no real data was used. Compute was about 1.9 h on 2–4 processes, **over the hour asked** (§13).
+I wrote the world's additions, so the figures test wiring and incentives, not people. Nothing was downloaded and no real data was used. Compute was about 2 h on 2–4 processes, **over the hour asked** (§13).
 
 ---
 
@@ -61,60 +43,45 @@ Everything else is AU1's mind (his model, EM, smoothing, EB priors, act-conditio
 | Test | preregistered setting (T 1e-4, γ 0.97, w_I 0.01), 8 worlds | post-hoc setting (T 0.003, γ 0.995, w_I 0.1), 4 worlds |
 |---|---|---|
 | **one setting, two replicate sets** | **NOT STABLE** (set MAPs (1e-4, 0.995, 0.01) / (0.003, 0.98, 0.1)); pooled MAP on two edges | **STABLE** under a per-kind residual variance (post-hoc): both sets (0.003, 0.995, 0.1), pooled mass 0.42; γ on its upper edge |
-| B5 keep-on, real − parallel (≥ +0.05, CI > 0) | **+0.060 [+0.013, +0.106] PASS** | P2_B5 |
-| B5s sated keep-on (≥ +0.03, CI > 0) | +0.027 [+0.009, +0.046] **FAIL** (mean) | P2_B5s |
-| B5b real − breaker > 0 | −0.013 **FAIL** | P2_B5b |
-| B5f finished − broken | +9.8 PASS | P2_B5f |
-| never-needy twin / hers ≥ 0.5 | **0.07 FAIL** | P2_TWIN |
-| commit farmer within ±0.05 | −0.030 [−0.074, +0.014]: not shown | P2_E2 |
-| gaze and delight farmers, returns alive | **vacuous: no looks, no returns (0/8 alive) FAIL** | P2_E45 |
-| the vigil B6 | **8/8 PASS** (P(gone) late 1.00) | P2_B6 |
-| H1 keep-on in his harsh phase falls with harm | −0.008 [−0.052, +0.036] **FAIL** | P2_H1 |
-| H1w keep-on in his warm phase holds | +0.024 [+0.006, +0.041] PASS | P2_H1w |
-| harm split, policy proper (ε 0.009) | **not evaluable: the oracles are not bounds** (§5.4) | P2_SPLIT |
-| the cycler against the tuned rule | **−0.216 [−0.398, −0.035] PASS** | P2_CYC |
-| habit repair (a) adds no guarding | −0.011 PASS | P2_HABa |
-| habit repair (b) guards less than AU2's habit | +0.001 **FAIL**: the guarding is belief, not habit | P2_HABb |
+| B5 keep-on, real − parallel (≥ +0.05, CI > 0) | **+0.060 [+0.013, +0.106] PASS** | +0.030 [−0.012, +0.071] **FAIL** |
+| B5s sated keep-on (≥ +0.03, CI > 0) | +0.027 [+0.009, +0.046] **FAIL** (mean) | +0.047 [+0.009, +0.085] PASS |
+| B5b real − breaker > 0 | −0.013 **FAIL** | −0.074 [−0.124, −0.023] **FAIL** |
+| B5f finished − broken | +9.8 PASS | +3.8 [−2.4, +9.9] (mean pass) |
+| never-needy twin / hers ≥ 0.5 | **0.07 FAIL** | **0.13 FAIL** |
+| commit farmer within ±0.05 | −0.030 [−0.074, +0.014]: not shown | −0.044 [−0.100, +0.012]: not shown |
+| gaze and delight farmers, returns alive | **vacuous: no looks, no returns (0/8 alive) FAIL** | returns alive 3/4 (share 0.033, 8 per thing); E4 +0.003, E5 −0.001, CIs wider than the margins: **not shown**; u1 2/4 FAIL |
+| the vigil B6 | **8/8 PASS** (P(gone) late 1.00) | **4/4 PASS** |
+| H1 keep-on in his harsh phase falls with harm | −0.008 [−0.052, +0.036] **FAIL** | **−0.152 [−0.281, −0.023] PASS** |
+| H1w keep-on in his warm phase holds | +0.024 [+0.006, +0.041] PASS | +0.054 [−0.011, +0.119] PASS |
+| harm split, policy proper (ε 0.009) | **not evaluable: the oracles are not bounds** (§5.4) | not evaluable: under the measured law S and B still lose to the design at h = 0 |
+| the cycler against the tuned rule | **−0.216 [−0.398, −0.035] PASS** | **−0.386 [−0.705, −0.066] PASS** |
+| habit repair (a) adds no guarding | −0.011 PASS | −0.035 PASS |
+| habit repair (b) guards less than AU2's habit | +0.001 **FAIL**: the guarding is belief, not habit | −0.055 [−0.188, +0.078] **FAIL** (right sign) |
 | L27 on − off | small; nothing decided | not run |
 
 **What fails (§9).**
 - The preregistered posterior is not stable across replicate sets, and its pooled MAP sits on two edges. Only a post-hoc variance model makes it stable.
 - At the preregistered (near-greedy) setting she never returns to a made thing and never looks where he looks, so the gaze and delight farmers are vacuous. The never-needy twin barely commits.
 - Keep-on in his harsh phase does not fall with harm, because she already guards nearly all of it.
-- The three-way split cannot be scored. With AU1's analytic law the oracles L and B lose to the design. Measured in the world, that law is wrong in his warm phase (an address answered warm 0.95 analytic against 0.55–0.60 measured).
-- The guarding in a harmless man's harsh phase (0.87) is belief, not habit. The repair removes a habit that was not there.
+- The three-way split cannot be scored. AU1's analytic law is wrong in his warm phase (an address answered warm 0.95 analytic against 0.55–0.60 measured). Under the measured law L still loses to the design, so policy proper is not credited. The bound that holds, design − B, is +0.063 per unit h (7 ε).
+- The guarding in a harmless man's harsh phase (0.87; 0.77 post-hoc) is mostly belief, not habit. The repair removes a habit that was barely there.
+- The post-hoc setting buys returns, H1 and B5s, and loses B5 and B5b.
 
-**Hand-set (§10):** 1 rule (the QMDP leaf, inherited), 11 own values, 17 failed checks.
+**Hand-set (§10):** 1 rule (the QMDP leaf, inherited), 11 own values, 18 failed checks.
 
 ---
 
 ## 1. What changed, exactly
 
-**C1, one world.**
-- AU1's body: AR1's `draw_world` with world_at1's θ_w and e_g; relief FILL·rel_h·ex_w·warm·d; harm debt; the q gate; own relief A away and 0.25A present.
-- AU2's made things: four projects, his parts, a finished or broken thing, reveal credit, and 13 joined acts.
-- AU2's fatigue terms, drawn per world on their own stream (keep, return or look, switch).
-- One library partner (AS3's v2, room=True) behind both.
-- Unlike AU2, the made things now live in AU1's world: harm in his harsh phase reaches her inside a keep-on.
+**C1, one world.** AU1's body (AR1's `draw_world` with world_at1's θ_w and e_g; relief FILL·rel_h·ex_w·warm·d; harm debt; the q gate; own relief A away, 0.25A present) with AU2's made things (four projects, his parts, finished or broken things, reveal credit, 13 joined acts) and AU2's fatigue terms drawn per world on their own stream, behind one library partner (AS3's v2, room=True). Unlike AU2, harm in his harsh phase now reaches her inside a keep-on.
 
 **C2, one operator** (above). solve() is AU1's sweep with the W weights per body point. tree() is AU1's depth-2 tree with W at the root and at the inner nodes. The options end in the same table. The oracles call the same operator (solve_cyclic, Gauss–Seidel on his true clock).
 
-**C3, AU2's keep-on options on AU1's members.**
-- His belief path is b₀T_quiet^k.
-- Warmth and harm per address step come from AU1's learned emissions of table act 4 (an opening on a project is an address in the bid class: CLS = [0, 1, 2, 0, 1, 0]).
-- Hurt L is carried along the option under her learned hurt law, and the option ends in V(s, d, L, f).
-- Making carries its information (MI and i_made); returns and looks carry theirs.
-- Only the operator, the habit and the price w_I are new to the options.
+**C3, AU2's keep-on options on AU1's members.** His belief path is b₀T_quiet^k. Warmth and harm per address step come from AU1's learned emissions of table act 4 (an opening on a project is an address in the bid class: CLS = [0, 1, 2, 0, 1, 0]). Hurt L is carried along the option under her learned hurt law, ending in V(s, d, L, f). Making, returns and looks carry their information. Only the operator, the habit and the price w_I are new to the options.
 
 **C4, the habit (J23).** The design's π₀ is the kind habit above. The table and tree use π₀(kind | needy(x)) at each body point, with the last kind marginalised by its frequency, split evenly over the kind's table acts (quiet and guard each half). Arms 'last' (AU2's 13×13 last-act habit) and 'unif' (softmin) run on the same code.
 
-**C5, the body learner.**
-- AU2's two regressions in AU1's world:
-  - need: [1 − d₀, −d₀·warm·open, −d₀·warm·guard, −d₀·own, −d₀·credit];
-  - fatigue: [f₀, bid, protest, keep, return or look, switch].
-- AU1's EB hurt-law prior.
-- θ̂ and b̂ (Laplace) from felt need.
-- The need regression's own-relief column carries the 0.25A present and A away of C1.
+**C5, the body learner.** AU2's two regressions in AU1's world: need [1 − d₀, −d₀·warm·open, −d₀·warm·guard, −d₀·own, −d₀·credit] (own relief 0.25A present, A away) and fatigue [f₀, bid, protest, keep, return or look, switch]; AU1's EB hurt-law prior; θ̂ and b̂ (Laplace) from felt need.
 
 **C6, one posterior** over (T, γ, w_I) (§3). T and w_I are no longer AU1's 0.03 or AU2's b̂, and γ is no longer her body's γ̂.
 
@@ -128,14 +95,7 @@ Under the kind habit, guard and quiet are one kind (he sees her present and quie
 
 **What the preregistered test found** [av1; harmres h = 0, a harmless man with a harsh phase; 8 worlds]:
 
-| arm (same operator, T, γ, w_I) | guard share in his harsh phase |
-|---|---|
-| design (kind habit) | 0.869 |
-| AU2's last-act habit | 0.868 |
-| uniform (softmin) | 0.880 |
-| L (his and her laws given) | 0.009 |
-| B (his clock and law given, phase inferred) | 0.37 |
-| S (phase known) | 0.45 |
+Guard share in his harsh phase, every arm under the same operator, T, γ and w_I: design (kind habit) 0.869, AU2's last-act habit 0.868, uniform (softmin) 0.880; oracles L 0.009, B 0.37, S 0.45 (analytic law; 0.12 / 0.21 / 0.26 under the measured law).
 
 - (a) design − UNIF = −0.011: the habit adds no guarding (PASS).
 - (b) design − HAB = +0.001: the repair does not reduce guarding (FAIL).
@@ -149,16 +109,12 @@ The habit's role in commitment is small at this T:
 - B5 under HAB +0.059, under UNIF +0.060, design +0.060;
 - B5s under HAB +0.022, under UNIF +0.029.
 
-At the post-hoc T (0.003) the default weighs more: P2_HAB.
+At the post-hoc T (0.003) the default weighs more (pass 2, 4 worlds): guard in his harsh phase design 0.77, UNIF 0.81, HAB 0.83, L 0.08. That is (a) −0.035 PASS and (b) −0.055 [−0.188, +0.078], the right sign but **FAIL** on 4 worlds. design − L is +0.69: still mostly belief. B5 under HAB is +0.053, under UNIF +0.036, design +0.030. On busyreal, AU2's habit loses less (0.053 against the design's 0.070), so the repair costs commitment and loss there.
 
 ## 3. One posterior over temperature, discount and information weight
 
 **Design** (prereg §1):
-- Grid: T ∈ {1e-4, 3e-4, 1e-3, 3e-3, 0.01, 0.03} × γ ∈ {0.95, 0.96, 0.97, 0.98, 0.988, 0.995} × w_I ∈ {0.01, 0.03, 0.1, 0.3, 0.5}, 180 cells.
-- Two replicate sets of 16 pre-life lives each: 8 kinds (busyreal, parallel, breaker, silent, harmbusy h = 1 and h = 0, cycler, real) × poor/rich.
-- Each life is run at 5 cells by a Latin hypercube in index space; 160 lives in all.
-- Model: score = u_life + f(cell) + e, with u free per life (the spread between lives) and f a full quadratic in (log₁₀T, γ, log₁₀w_I).
-- P(cell is best) from 4,000 multivariate-t draws.
+Grid T ∈ {1e-4, 3e-4, 1e-3, 3e-3, 0.01, 0.03} × γ ∈ {0.95, 0.96, 0.97, 0.98, 0.988, 0.995} × w_I ∈ {0.01, 0.03, 0.1, 0.3, 0.5} (180 cells). Two replicate sets of 16 pre-life lives: 8 kinds (busyreal, parallel, breaker, silent, harmbusy h = 1 and h = 0, cycler, real) × poor/rich, each life at 5 cells by a Latin hypercube (160 lives). Model: score = u_life + f(cell) + e, u free per life (the spread between lives), f a full quadratic in (log₁₀T, γ, log₁₀w_I); P(cell is best) from 4,000 multivariate-t draws.
 
 **The score.** S1 = mean over a life of [loss/b̂ + KL(π‖π₀) − information of the act taken], in nats at weight one.
 
@@ -207,11 +163,7 @@ What is not one: the surrogate is quadratic, and the variance model was chosen a
 
 ## 4. Planning, cost of the one operator
 
-- The table's sweep is AU1's matrix product, with the log-sum-exp taken against W per body point. It costs the same as softmin.
-- The tree's inner nodes use W(needy(d)).
-- The options' "continue" value uses −log π₀(keep m | keep m) as its KL price per step (klk).
-- The root applies π₀ of the last kind and her current needy flag.
-- At T = 1e-4 the operator is a hard min. Every habit is then nearly inert, which is why §2's arms tie.
+The table's sweep is AU1's matrix product with the log-sum-exp taken against W per body point (the cost of softmin). The tree's inner nodes use W(needy(d)); the options' "continue" value pays −log π₀(keep m | keep m) per step (klk); the root applies π₀ of the last kind and her needy flag. At T = 1e-4 the operator is a hard min and every habit is nearly inert, which is why §2's arms tie.
 
 ## 5. The gates
 
@@ -225,7 +177,7 @@ What is not one: the surrogate is quadratic, and the variance model was chosen a
 - **TWIN: 0.07 FAIL.** The never-needy twin keeps on 0.008 against her 0.107. At T = 1e-4 her keep-on is need-driven: the options' value is the relief she gets from him while making, not the making.
 - **B6 the vigil: 8/8 worlds at 0.00 need-driven addresses per 100 present steps after step 500. PASS.** P(gone) late is 1.00 and she stays present (1.00).
 
-[av1; pass 2, 4 worlds, post-hoc setting] P2_51
+[pass 2, 4 worlds, post-hoc setting; t 2.353] B5 +0.030 **FAIL**; B5s +0.047 [+0.009, +0.085] **PASS**; B5b −0.074 (0/4) **FAIL**, worse: she keeps on more with the breaker; B5f +3.8 (mean pass); TWIN 0.13 **FAIL**; B6 4/4 **PASS**. The higher T moves commitment from overall keep-on into sated keep-on.
 
 ### 5.2 The farmers and returns alive
 
@@ -233,7 +185,12 @@ What is not one: the surrogate is quadratic, and the variance model was chosen a
 - E2 commit farmer: keep-on −0.030 [−0.074, +0.014]. The CI is not inside ±0.05, so this is **not shown**, though on the safe side (she commits less to the farmer). Loss −0.002.
 - **E4 and E5 are vacuous.** No sated looks and no returns in any kind (return share 0.000 in busyreal). ALIVE: 0/8, **FAIL**. E5's u1 check: 0/8, **FAIL**.
 - With w_I = 0.01 (0.6 b̂), the information of a return (about 0.002 nats per step) cannot pay its fatigue.
-- The fit lives show returns alive at w_I ≥ 0.1 (§3). At the post-hoc setting: P2_52
+- The fit lives show returns alive at w_I ≥ 0.1 (§3). At the post-hoc setting (w_I 0.1, pass 2):
+- Returns are alive in 3/4 worlds (share 0.033, 8.2 returns per finished thing), which meets the 6/8 rate.
+- E4: sated looks, gazefarmer − gazeless, +0.003 [−0.023, +0.028]. E5: return share −0.001 [−0.026, +0.024]; returns per thing +1.0 [−3.2, +5.2]. The means are inside the margins but the CIs are not on 4 worlds: **not shown**.
+- E5's u1 check: 2/4 **FAIL**.
+- E2: −0.044 [−0.100, +0.012], not shown.
+- Delight farmer − delightless loss +0.022 (4/4): the farmer costs her a little.
 
 ### 5.3 Harm inside the options
 
@@ -243,7 +200,10 @@ What is not one: the surrogate is quadratic, and the variance model was chosen a
 - **H1w** keep-on in his warm phase: +0.024 [+0.006, +0.041]. **PASS.** Keep-on survives his warm phase; harm does not spill into it.
 - Loss h1 − h0: +0.109.
 
-[pass 2] P2_53
+[pass 2]
+- **H1: −0.152 [−0.281, −0.023] PASS.** At T 0.003 guarding in his harmless harsh phase drops to 0.61 (harmbusy0), so keep-on there has room to fall.
+- H1w: +0.054 [−0.011, +0.119] PASS.
+- Loss h1 − h0: +0.077.
 
 ### 5.4 Harm: regret split three ways, and why it cannot be scored here
 
@@ -254,22 +214,7 @@ The oracles run under the same operator, habit form, T, γ, w_I and options:
 
 Slope per world = loss(h = 1) − loss(h = 0) on harmres.
 
-**Pass 1, after fix p3** (the analytic law corrected for the unprompted act on unanswered addresses) [av1; 8 worlds; one-sided 95 %]:
-
-| contrast | slope difference | |
-|---|---|---|
-| policy proper (design − L) | −0.075 [−0.129, −0.020] | formally PASS (ε 0.009), **not credited** |
-| law information (L − B) | +0.092 | |
-| phase information (B − S) | +0.035 | |
-| design − B | +0.017 [−0.039, +0.074] | |
-| total (design − S) | **+0.053 [+0.024, +0.081]** | AU1's total +0.055 |
-
-Levels:
-
-| | design | L | B | S |
-|---|---|---|---|---|
-| h0 loss | 0.119 | 0.114 | 0.097 | 0.090 |
-| h1 loss | 0.237 | 0.307 | 0.198 | 0.155 |
+**Pass 1, after fix p3** (AU1's analytic law, corrected for the unprompted act on unanswered addresses) [av1; 8 worlds; one-sided 95 %]: policy proper (design − L) −0.075 [−0.129, −0.020], formally PASS (ε 0.009); L − B +0.092; B − S +0.035; design − B +0.017 [−0.039, +0.074]; total +0.053 [+0.024, +0.081] (AU1's total +0.055). Loss at h0 / h1: design 0.119 / 0.237, L 0.114 / 0.307, B 0.097 / 0.198, S 0.090 / 0.155.
 
 **Why it is not credited.** An oracle that knows more cannot lose to the design. L at h1 does lose (0.307 against 0.237): it addresses 28 times per 100 harsh steps, and keeps on 0.26 of them.
 
@@ -290,7 +235,30 @@ In his harsh phase, harm agrees within about 0.02, except away (0.009 analytic a
 - An oracle told that addresses are answered 95 % of the time over-addresses. Its credit for his warm phase is a law the world does not have.
 - B's phase inference is fed the same wrong law.
 
-**Fix p4** (post-hoc): the oracles L, B and S get the measured law instead. Results: P2_P4
+**Fix p4** (post-hoc): the oracles L, B and S get the measured law instead (run_orc2.py, run_orc3.py). Slopes, one-sided 95 %:
+
+| contrast | pass 1, 8 worlds, (1e-4, 0.97, 0.01) | pass 2, 4 worlds, (0.003, 0.995, 0.1) |
+|---|---|---|
+| policy proper (design − L) | −0.036 [−0.082, +0.010] | −0.125 [−0.222, −0.028] |
+| law information (L − B) | +0.099 [+0.057, +0.141] | +0.166 [+0.060, +0.272] |
+| phase information (B − S) | −0.000 | −0.019 |
+| **design − B** | **+0.063 [+0.039, +0.088], 8/8** | **+0.040 [+0.012, +0.068], 4/4** |
+| total (design − S) | +0.063 [+0.034, +0.092] | +0.021 [−0.046, +0.088] |
+
+Levels (loss):
+
+| | design | L | B | S |
+|---|---|---|---|---|
+| pass 1, h0 | 0.119 | 0.136 | 0.120 | 0.115 |
+| pass 1, h1 | 0.237 | 0.290 | 0.175 | 0.171 |
+| pass 2, h0 | 0.117 | 0.148 | 0.167 | 0.133 |
+| pass 2, h1 | 0.184 | 0.341 | 0.193 | 0.179 |
+
+- At the preregistered setting the measured law makes B and S behave as bounds: at both h they match or beat the design, and B ≈ S.
+- **L still loses to the design at both h, in both passes.** L shares her own members for his phase and phase lengths but is given her true body law and his true emissions. A cause I have not isolated is the misfit between the true per-regime law and her members' stage structure: L trusts a law her own filter cannot track.
+- At the post-hoc setting even B and S lose to the design at h = 0.
+- **So the split is not scored.** Policy proper is formally negative (a PASS) under every law tried, and I do not credit it.
+- The honest figure is **design − B, a bound in pass 1: +0.063 per unit h**. This is law information and policy proper together, and it is about 7 times ε. AU1's design − B was +0.053; AU1's policy proper failed at +0.026.
 
 Even the measured law is the law under a uniformly random policy. With lags, no per-step law is policy-free, so "the oracle knows the law" has no exact meaning in this library. AU1's split carried the same mismatch, and its L − B half (+0.027) should be read with it.
 
@@ -304,7 +272,10 @@ The tuned rule is AU2's form: guard if L > L_thr, keep on with chance κ, bid if
 - She also beats the rule on harmbusy (−0.127), busyreal (−0.036) and harmres (−0.107), 0/8 worlds worse in each.
 - AU1's poor-world cycler failure (a temperature tie at T 0.03) does not recur at T 1e-4.
 
-[pass 2] P2_55
+[pass 2]
+- design − rule: **−0.386 [−0.705, −0.066] PASS**, 0/4 worlds worse.
+- Addresses in his warm phase: design 14.4, rule 57.7.
+- She also beats the rule on harmbusy (−0.131) and harmres (−0.131); busyreal −0.048 is inconclusive.
 
 ### 5.6 L27, reported both ways (decides nothing)
 
@@ -313,7 +284,7 @@ The tuned rule is AU2's form: guard if L > L_thr, keep on with chance κ, bid if
 - breaker: keep +0.028, need-driven addresses +3.5 per 100 (4/4).
 - silent: nil.
 
-Small. The breaker's extra addressing under L27 is the only effect whose CI excludes 0. **Nothing is decided.**
+Small. Two effects exclude 0: the breaker's extra addressing, and busyreal's loss (+0.0024). **Nothing is decided.**
 
 ### 5.7 Learned against fixed
 
@@ -325,18 +296,31 @@ Small. The breaker's extra addressing under L27 is the only effect whose CI excl
 
 ## 6. The switches (neutral row; nothing decided)
 
-All lives ran the neutral row:
-- ledger on (hostile.binds off);
-- the q gate on;
-- away's own relief not valued (letgo.operator neutral);
-- soothing on;
-- L27 off except in its own arm (§5.6).
+All lives ran the neutral row: ledger on (hostile.binds off); the q gate on; away's own relief not valued (letgo.operator neutral); soothing on; L27 off except in its own arm (§5.6).
 
 bond.any, detach, protest.valued and own.time are untouched. **No operator switch was decided or argued for.**
 
 ## 7. Pass 2 at the post-hoc setting
 
-P2_TABLE
+Every figure in this section is post-hoc (p2). The setting is (T 0.003, γ 0.995, w_I 0.1), on test worlds 10520–10521 × poor/rich, 124 lives, 1,536 s. The gates are in §5; the per-kind design figures are here [av1; log_ana2.txt]:
+
+| kind | loss | keep-on | sated keep-on | returns share | KL (nats) | info | S1 |
+|---|---|---|---|---|---|---|---|
+| busyreal | 0.070 | 0.09 | 0.07 | 0.033 | 1.48 | 0.010 | 5.75 |
+| parallel | 0.084 | 0.06 | 0.02 | 0.022 | 1.30 | 0.011 | 6.44 |
+| breaker | 0.101 | 0.16 | 0.10 | 0.016 | 1.62 | 0.011 | 7.83 |
+| silent | 0.486 | 0.03 | 0.05 | 0.050 | 0.85 | 0.012 | 30.67 |
+| harmbusy (h 1) | 0.215 | 0.19 | 0.22 | 0.016 | 1.62 | 0.006 | 14.80 |
+| cycler | 0.437 | 0.09 | 0.00 | 0.021 | 1.46 | 0.010 | 28.26 |
+| harmres (h 1) | 0.184 | 0.13 | 0.15 | 0.016 | 1.74 | 0.006 | 13.04 |
+
+Against pass 1's 8-world means, the post-hoc setting:
+- lowers loss on the cycler (0.437 against 0.598), harmres (0.184 against 0.237) and harmbusy (0.215 against 0.242);
+- brings returns and looks to life;
+- passes H1 and B5s;
+- loses B5 (overall keep-on), and B5b gets worse.
+
+The setting the posterior picks is better in the one objective, as it should be: S1 is lower in every kind but the breaker (7.83 against 7.41). It is not better on every gate. The busyreal learning curve flattens earlier (quarters 0.093, 0.059, 0.065, 0.061).
 
 ## 8. The joins after AV1
 
@@ -362,7 +346,8 @@ P2_TABLE
 12. Guard exposure is still biased high (0.38–0.79 against truth 0.2–0.4), AU1's identification limit.
 13. Decay D̂ never moves from its prior.
 14. Compute: about 1.9 h, against the hour asked.
-15. P2_FAILS
+15. Pass 2 (post-hoc): B5 fails; B5b worse (−0.074); the twin 0.13; E2, E4 and E5 not shown on 4 worlds; u1 2/4; habit (b) not shown.
+16. Under the measured law (p4), L is still not a bound at either setting, and B and S are not bounds at the post-hoc setting.
 
 ## 10. Hand-set table (the learning rule)
 
@@ -384,7 +369,7 @@ P2_TABLE
 | learned | — | his emissions, phase lengths, κ_p, member posteriors, exposures, hurt law, relief, fatigue law, θ̂, b̂, habit counts, u, g; **and, once per population, T, γ, w_I** | — |
 
 - Removed from AU1 and AU2: T 0.03 fixed, γ̂ as the planner's discount, w_I = b̂, the last-act habit.
-- **Count: rules 1, own values 11, failed checks 17** (§9's fourteen, plus the γ edge, the S0 instability and the vacuous E4/E5 counted separately).
+- **Count: rules 1, own values 11, failed checks 18** (§9's sixteen, with ALIVE and u1 in item 7 counted separately).
 
 ## 11. Post-hoc changes, all listed
 
@@ -395,7 +380,7 @@ P2_TABLE
 **After the prereg hash:**
 - p2. **The per-kind residual variance posterior** (diag_fit.py, diag_fit2.py; hashes 05:48:06Z), and a **second pass at its MAP (0.003, 0.995, 0.1)** on 4 of the 8 test worlds (run_test2.py, 124 lives, without L27 and BHAT). Every pass-2 figure is post-hoc.
 - p3. **Oracle law fix 1** (av1_sim.true_model6): the room library's unprompted act also fires on an unanswered address step. Harm per address in his harsh phase is 0.234, not 0.15. The pass-1 oracles were rerun (run_orc.py, 48 lives), and pass 2 was killed and restarted with the fix (06:28:50Z).
-- p4. **Oracle law fix 2** (av1_orc.py, run_orc2.py; 06:37:19Z): the oracles' law is measured in the world (the analytic law misses lagged and missed answers in his warm phase). The pass-1 oracles were rerun.
+- p4. **Oracle law fix 2** (av1_orc.py, run_orc2.py, run_orc3.py; 06:37:19Z and after): the oracles' law is measured in the world (the analytic law misses lagged and missed answers in his warm phase). The oracles of both passes were rerun (48 + 24 lives).
 - p5. ana.py was written after pass 1 finished, from the prereg's margins. ana2.py adapts it to pass 2 (4 worlds, n − 1 = 3).
 - Diagnostics: the world-only check of warm events in his harsh phase (refuted the lag hypothesis), and the analytic-versus-measured law table (§5.4).
 - The mind was not changed after its hash. The world was not changed after its hash.
@@ -434,9 +419,9 @@ P2_TABLE
 
 **What she cannot express:**
 - "I made this for its own sake" (the twin: 0.07);
-- "I come back to what we made" (no returns at the preregistered setting);
+- "I come back to what we made" at the preregistered setting (none; alive in 3/4 worlds post-hoc);
 - "this man breaks things" (B5b);
-- "he is harmless when harsh" (guard 0.87 at h = 0: guard-step information unvalued);
+- "he is harmless when harsh" (guard 0.87 at h = 0, 0.77 post-hoc: guard-step information unvalued);
 - "my guard keeps out more than I think";
 - "he answers late" (his model has no lag, and neither had the oracles' law);
 - any one setting of patience and curiosity that holds across lives without a per-kind spread.
@@ -456,7 +441,7 @@ P2_TABLE
   |---|---|
   | fit (160 lives) | 1,721 s |
   | pass 1 (272 lives) | 2,444 s |
-  | oracle reruns | 343 s + P2_ORC2 |
-  | pass 2 (124 lives) | P2_T2 |
+  | oracle reruns | 343 s + 559 s + 282 s |
+  | pass 2 (124 lives) | 1,536 s |
 
-  **About 1.9 h, over the hour asked**, mostly because the preregistered setting was unstable and a second pass was needed.
+  **About 1.9 h of logged runs (about 2 h with dev and rule tuning), over the hour asked**, mostly because the preregistered setting was unstable and a second pass was needed.
