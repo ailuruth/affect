@@ -797,3 +797,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AV2 | AU1 + AR1 | learned stage counts; phase-length prior; stop state; slow layer; protest exit; information leaf | 1/11/15 | original | none (gone without exit; forgiveness) |
 
 **Shared findings (round AV):** paired lives; L∞; gone with a return hazard; the stop state's own counts; the oracle law measured per world.
+
+## IS-v2 round AW (candidates/is-v2-round-AW/) (table written by the coordinator from the critique, added 2026-12-07T06:58:23Z)
+
+**Round AW (deepening at the minimum pace; 2 designers, 1 critic CAW1; 0 fatal). Most original: AW2. Boldest: AW1. Finding: the harm split is measured with L∞ and B; the setting is not identified; she never leaves in his harsh phase because her away belief is never tested; his endings are learned. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAW1).
+
+| Id | Parents | Core | Hand-coding (CAW1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AW1 | AV1 + AV2 | joined code in the room world; paired-life fit; lag context; L∞ and B oracles | 2/13/16 | boldest | none (setting unidentified; never leaves) |
+| AW2 | AV2 | gone with a return; stop state's own counts; hazard bank; adaptive grid; exploring pre-life | 1/9/10 | original | none (repairer; guard bias; priors) |
+
+**Shared findings (round AW):** exploring early life; world-dependent exposure priors; L∞ε; in-model evaluation of the setting; late answer apart from a return.
