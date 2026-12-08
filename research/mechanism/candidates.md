@@ -808,3 +808,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AW2 | AV2 | gone with a return; stop state's own counts; hazard bank; adaptive grid; exploring pre-life | 1/9/10 | original | none (repairer; guard bias; priors) |
 
 **Shared findings (round AW):** exploring early life; world-dependent exposure priors; L∞ε; in-model evaluation of the setting; late answer apart from a return.
+
+## IS-v2 round AX (candidates/is-v2-round-AX/) (table written by the coordinator from the critique, added 2026-12-08T06:37:35Z)
+
+**Round AX (deepening at the minimum pace; 2 designers, 1 critic CAX1; 0 fatal). Most original: AX1. Boldest: AX2. Finding: she never leaves in his harsh phase because of an away belief she never tests, not her planner; his endings run in his real world but the stop prior reads long warm phases as stops. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAX1).
+
+| Id | Parents | Core | Hand-coding (CAX1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AX1 | AW1 | exploring youth; world-dependent priors; absence covariate; γ per partner in imagined lives; four oracles | 3/13/13 | original | none (never leaves; Ah unlearnable) |
+| AX2 | AW2 + AW1 | act adapter; endings ported; lag-free bank; explicit durations; q_G by age | 5/13/9 | boldest | none (stop prior; spell farmer) |
+
+**Shared findings (round AX):** exploration aimed by uncertainty; per-cycle stop hazard; protest belief without use is a planning limit; durations planned on their posterior.
