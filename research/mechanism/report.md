@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-08T06:37:35Z, after round AX; minimum pace)
+## Summary: where the search stands (updated 2026-12-09T06:43:28Z, after round AY; minimum pace)
 
 **History:**
 - Rounds C–Z ran on 2026-12-01, and rounds AA–AH as small rounds.
@@ -17,46 +17,52 @@ Newest first.
 
 **Status:** no design has been judged fatal and none dropped. All results are toy numpy calculations.
 
-### The main finding after round AX
-- **Why she never leaves is now located (CAX1).**
-  - **Not the planner:** given the true exposures, the same adult mind leaves in 0.82 of rich-world harsh phases and in none of the poor-world ones. Her loss falls by 0.072 per step.
-  - **The cause is her belief:**
-    - her early life leaves her expecting leaving to protect her less than guarding does (about 0.55–0.58 against 0.43);
-    - she plans on means, so she never tests it;
-    - the own-world relief signal meant to make the prior world-dependent cannot be learned at all as built.
-  - **Adult exploration helps only a little:** leaving rises to 0.06 of rich harsh phases.
-  - **None of five repair arms passes.** The direction is an own-world signal she can learn, plus exploration aimed at his believed harsh phases while her belief about leaving is still uncertain.
-- **Leaving learned (AX1; most original).**
-  - **Exploration and priors:** an exploring youth (Thompson draws); priors that depend on her world; absence as a learned covariate.
-  - **Her horizon:** she chooses how far ahead to look at this man inside her own imagined lives. It leans the right way (short with harmful men), but is not identified.
-  - **The four-oracle split:** it reproduces. Exposure belief is about 0.06 in rich worlds; the class limit is about 0.04. The exploration term rests on single warm-ups.
-- **His endings in his real world (AX2; boldest).**
-  - **Port:** AW2's endings moved into AW1's world through a verified act adapter.
-  - **Passes:** the depressed man (16/16) and the vigil.
+### The main finding after round AY
+- **She now learns to leave (AY1; most original).**
+  - **How:** her relief while away is learned from her away steps alone, and used to judge her world. Her guard belief is now accurate, and she no longer over-guards a harmless man.
+  - **Results on fresh seeds (CAY1):**
+    - she leaves 0.75–0.86 of a rich-world man's harsh phases, within the margin of the oracle that knows his state;
+    - she rarely leaves in poor worlds;
+    - she beats the tuned rule;
+    - the cycler passes.
+  - **Robustness:** added noise on every away reading flipped no world, because she takes hundreds of away steps.
+  - **Caveats:**
+    - **Her own-world prior is a near-step.** That is logistic separation, with the slope running to infinity.
+    - **The draws buy nothing.** Re-solving on means at each onset does the same.
+    - **Her poor-world away belief is wrong (0.97 against a truth of 0.35–0.64).** It traces to two poor youths over-reading their exposure, frozen by a clip.
+    - **Most of the extra class gap is a short warm-up.** With 2,400 steps it falls to the usual ≈0.04. The cause is an inherited stop prior that leaves her believing a never-stopper stopped.
+    - The never-needy twin still fails.
+- **His endings timed (AY2; boldest).**
+  - **The design:**
+    - a stop happens only at a phase end;
+    - a silence-age axis in the table (worth 0.221 of loss);
+    - the gone-entry rate is learned;
+    - a youth that learns when protest starts to work.
+  - **The spell-farmer "failure" was a gate error (CAY1):** on fresh seeds, 13/13 spells end by her protest, a median 30 steps after protest can first work. Protest's cost is learned from fatigue, not hand-set.
+  - **Passes:**
+    - the never-stopper (narrowly);
+    - the vigil;
+    - policy proper, which is now first-half learning time only.
   - **Fails:**
-    - the spell farmer: she believes protest works but does not protest;
-    - the never-stopper read as stopped;
-    - the poor-world repairer;
-    - policy proper +0.084, paired.
-  - **CAX1's attribution:**
-    - the stop-hazard prior comes from men who never stopped, read through a per-step hazard that takes a long warm phase for a stop;
-    - the policy gap is her stop belief, not her away belief.
-  - **Explicit durations:** they learn his true lengths but plan at one cell, so buy nothing yet.
-- **The two joined:** the join runs cleanly, and their failures add up. With AX1's priors her away belief falls to about 0.6, still above guard, so she still never leaves.
+    - **The repairer:** her forgiveness tracks how sharply she knows his rhythm.
+    - **The depressed man (5/8):** "gone" has become a lapse state in every man.
+- **The two joined (CAY1):** the join runs and she leaves in rich worlds. Leaving hides his harsh phase from her, which raises her early stop belief: her absence must be treated as missing data.
 - Real data remains the decisive step (your open question).
 
 ### Strongest line
-**The joined mind: AX1's exploring youth and priors with AX2's endings, on AW1's room world with its oracles**, on AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test.
+**The join Z: AY1's leaving with AY2's timed endings, one subclass**, on AW1's room world with its oracles, AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test.
 
 ### What is still unsolved
-- Leaving learned as a belief: a learnable own-world signal; exploration aimed by uncertainty.
-- The stop hazard read per cycle, not per step.
-- Protest that she believes in but does not use; τ learned.
-- Explicit durations planned on their whole posterior.
-- An identified setting; commitment to him without L27; returns to made things.
-- Otherness joined; real data.
+- **Absence as missing data:** what she infers about him while away.
+- **Her own-world slope:** integrated, not separated.
+- **Her poor-world away belief.**
+- **Lapse and gone as separate states**, which covers the depressed man.
+- **Forgiveness:** read through the sharp duration member.
+- **Commitment to him without L27:** the never-needy twin still fails; returns to made things.
+- **Otherness joined; real data.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -151,31 +157,128 @@ Newest first.
   - **`own.time`:** given true beliefs, she leaves 0.82 of rich-world harsh phases and none in poor worlds. Never leaving is a learning failure, not a reading of the switch (CAX1).
   - **`detach`:** the vigil releases a gone man by a learned rate; the spell farmer is read as gone in 0.10–0.48 of his spells.
   - **`protest.valued`:** she believes protest works (0.95–0.99) and still does not protest at the spell farmer. That is a planning limit, not evidence about the switch.
+- **Round AY, beside your switches (context only; nothing asked):**
+  - **`protest.valued`:** she protests once per spell, when it works, in 13/13 spells. The earlier "believes but does not protest" was a gate artefact (CAY1).
+  - **`detach`:** "gone" now absorbs ordinary lapses in every man; the depressed man's trough is read as gone in 1/4 worlds.
+  - **`own.time`:** she leaves 0.82 of rich-world harsh phases and 0.01–0.03 of poor ones. Her poor-world belief is wrong in the safe direction; that is a learning failure, not a reading of the switch.
 
-### What the next round (AY) would do (deepen; 2 designers, 1 critic; 2026-12-09 14:00 KST)
-Both slots build on the joined mind.
-- **AY1, leaving learned as a belief.**
-  - **Prior signal:** drop Ah; use an away-only relief regression with an empirical-Bayes prior, or no covariate.
-  - **Exploration:** Thompson draws at each believed harsh onset, kept through adulthood and scaled by the uncertainty of her away belief.
-  - **Fit:** his harsh-phase harm rate jointly with guard exposure.
-  - **Oracles:** three or more warm-up streams per oracle.
+### What the next round (AZ) would do (deepen; 2 designers, 1 critic; 2026-12-10 14:00 KST)
+Both slots build on the join Z, with one merged 72-man youth (the fine member on) and 2,400-step oracle warm-ups.
+- **AZ1, what leaving tells her, made honest.**
+  - **Absence:** her absence is missing data for his phase and his stop.
+  - **The own-world slope:** integrated under an empirical-Bayes hyperprior, its strength tied to how many men carry it, with no clip.
+  - **The poor-world over-read:** traced with an oracle harsh-row harm rate and a hierarchical row prior.
+  - **Draws:** kept only if they beat re-solving on means.
   - **Gates:**
     - rich-world away within 0.2 of B;
-    - poor-world away no higher than B + 0.05;
-    - design − DEX within the margin;
-    - both exposure biases ≤ 0.05;
-    - guarding a harmless man within 0.1 of B.
-- **AY2, his endings timed.**
-  - **The stop:** a per-cycle stop at a phase end, with no gate. R is credited only after her believed stop time.
-  - **Hazards and age:** the gone-entry hazard becomes a bank axis, and the table gets an age axis.
-  - **Youth and τ:** a youth that sometimes protests early in a silence, so τ can be learned.
-  - **Tests:** the options test given τ known; the duration member planning on its whole length posterior; paired split contrasts.
-  - **Gates:**
-    - the spell farmer 7/8;
-    - the never-stopper, with loss beside it;
-    - the repairer forgiven at a median ≤ 100 in poor and rich worlds;
-    - the depressed man and the vigil re-run.
+    - poor-world away bias ≤ 0.1;
+    - early P(stopped) < 0.1 while she leaves;
+    - LX2400 − B ≤ 0.05;
+    - the never-needy twin;
+    - the cycler.
+- **AZ2, his endings timed, measured right.**
+  - **The spell farmer, re-scored:** spells ended by her protest ≥ 0.9 in 7/8 worlds, with a median latency ≤ 15.
+  - **τ and q_G:** τ continuous by empirical Bayes; q_G as a Beta.
+  - **"Gone":** split into a lapse state and a gone state, each with its own rates. Gates: the depressed man ≥ 7/8, and the vigil still releases.
+  - **The stop:** read through the sharp duration member. Gate: the repairer at a median ≤ 100, with the sharpness at step 400 reported beside each world.
+  - **Policy proper:** paired by quarter.
 - **Critic:** one, reviewing both.
+
+## Report 73: round AY done: she learns to leave; the spell farmer passes once measured right; absence must be missing data; none dropped (2026-12-09T06:43:28Z)
+
+**Nothing new is put to you.** Context is added beside `protest.valued`, `detach` and `own.time` (see your open list). Written by the coordinator from the one critique, CAY1. The round-AY table is in candidates.md. All figures are toy calculations.
+
+### 1. Status
+- **Size:** 2 designers and 1 critic (CAY1).
+- **Fatal objections:** none.
+- **Picks:**
+  - most original: AY1;
+  - boldest: AY2.
+- **Compute (all within the cap):**
+  - AY1: about 58 minutes;
+  - AY2: about 50 minutes;
+  - the critic: about 28 minutes.
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks, CAY1)
+| Design | Rules | Own values | Failed checks |
+|---|---|---|---|
+| AY1 | 5 | 11 | 7 |
+| AY2 | 4 | 17 | 7 |
+
+### 3. The two designs
+
+**AY1, leaving learned as a belief (most original).**
+- **Core:**
+  - Ah dropped; her relief out there regressed on away steps only, with an empirical-Bayes prior, used as the away prior's covariate and as the planner's relief;
+  - guard and away steps no longer feed his counts through her own believed exposure;
+  - exposure draws held from one believed harsh onset to the next;
+  - four oracles, with 3 warm-up streams each.
+- **Passes:**
+  - rich-world away (CAY1: −0.174 against B, inside the 0.2 margin);
+  - poor-world away;
+  - guard bias +0.003;
+  - guarding a harmless man (0.23 against B's 0.37);
+  - against the tuned rule −0.137;
+  - the cycler (CAY1).
+- **Fails or open:**
+  - away-belief bias in poor worlds;
+  - the near-step covariate prior;
+  - draws that buy nothing;
+  - class +0.077;
+  - the never-needy twin;
+  - B5 and ALIVE not run.
+- **CAY1:**
+  - robust to misread away steps in live lives;
+  - the slope edge is logistic separation;
+  - the poor-world belief is the youth's over-read frozen by a clip;
+  - the class excess is a short warm-up plus the inherited stop prior;
+  - re-solving at onsets explains neither G3 nor the draws;
+  - its member-swap inheritance claim was wrong.
+
+**AY2, his endings timed (boldest).**
+- **Core:**
+  - a stop only at a phase end, learned per cycle, with no gate;
+  - the stop state credited after her believed stop time;
+  - the gone-entry hazard as a bank axis;
+  - a silence-age axis in the table;
+  - a youth on Thompson draws of the bank;
+  - the duration member planning on its posterior-predictive hazard;
+  - options at "gone" tested.
+- **Passes:**
+  - τ learned in youth;
+  - the never-stopper (narrowly);
+  - the vigil;
+  - the spell farmer (CAY1: 13/13 spells ended by her protest);
+  - the age axis −0.221 and the learned gone-entry −0.062.
+- **Fails:**
+  - the repairer;
+  - the depressed man (5/8);
+  - policy proper in the first half;
+  - options given τ known, unresolved.
+- **CAY1:**
+  - the spell-farmer gate read the spell flag after the step;
+  - protest's cost is learned; the "+0.8" was measured where protest cannot yet work;
+  - the repairer tracks rhythm sharpness;
+  - every youth rejects the old entry rate, so "gone" is a lapse state in every man.
+- **Cannot express (both):**
+  - commitment to him without L27;
+  - "I stayed away and wondered what he was doing";
+  - "he is in a low spell, not gone";
+  - delight in his delight;
+  - remembering together.
+
+### 4. The critic's join audit
+The join Z runs, but only with a hand-merged commit.
+- **Rich worlds:** she leaves 0.79–0.92 (AY2 alone: 0), and Z − AY2 is −0.036.
+- **Her stop belief:** leaving raises it early (0.23–0.28), because she cannot see his harsh phase while away.
+
+### 5. New shared findings
+- **Absence as missing data.**
+- **The own-world slope:** integrated, not separated.
+- **Gates read on the right side of the step.**
+- **Lapse and gone separated.**
+- **Forgiveness depends on rhythm sharpness.**
+- **Oracle warm-ups of full length.**
 
 ## Report 72: round AX done: she never leaves because of a belief she never tests; his endings ported to his world; none dropped (2026-12-08T06:37:35Z)
 

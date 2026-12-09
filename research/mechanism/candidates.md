@@ -819,3 +819,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AX2 | AW2 + AW1 | act adapter; endings ported; lag-free bank; explicit durations; q_G by age | 5/13/9 | boldest | none (stop prior; spell farmer) |
 
 **Shared findings (round AX):** exploration aimed by uncertainty; per-cycle stop hazard; protest belief without use is a planning limit; durations planned on their posterior.
+
+## IS-v2 round AY (candidates/is-v2-round-AY/) (table written by the coordinator from the critique, added 2026-12-09T06:43:28Z)
+
+**Round AY (deepening at the minimum pace; 2 designers, 1 critic CAY1; 0 fatal). Most original: AY1. Boldest: AY2. Finding: she learns to leave his harsh phase in rich worlds from her own away relief; his endings are timed and the spell farmer passes once the gate is read right; joined, her absence must be treated as missing data. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAY1).
+
+| Id | Parents | Core | Hand-coding (CAY1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AY1 | AX1 + AX2 (joined) | own-world relief from away steps; guard confound removed; onset-held draws; 3-stream oracles | 5/11/7 | original | none (near-step prior; poor-world away belief) |
+| AY2 | AX2 + AX1 (joined) | phase-end stop; gone-entry bank axis; silence-age table axis; youth learns τ | 4/17/7 | boldest | none (repairer; depressed man) |
+
+**Shared findings (round AY):** absence as missing data; integrated own-world slope; gates read on the right side of the step; lapse apart from gone; full-length oracle warm-ups.
