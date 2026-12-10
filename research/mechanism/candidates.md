@@ -830,3 +830,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AY2 | AX2 + AX1 (joined) | phase-end stop; gone-entry bank axis; silence-age table axis; youth learns τ | 4/17/7 | boldest | none (repairer; depressed man) |
 
 **Shared findings (round AY):** absence as missing data; integrated own-world slope; gates read on the right side of the step; lapse apart from gone; full-length oracle warm-ups.
+
+## IS-v2 round AZ (candidates/is-v2-round-AZ/) (table written by the coordinator from the critique, added 2026-12-10T06:44:33Z)
+
+**Round AZ (deepening at the minimum pace; 2 designers, 1 critic CAZ1; 0 fatal). Most original: AZ2. Boldest: AZ1. Finding: she learns when protest works; her absence no longer informs her about him; the stop prior is over-believed from pooling, failing the never-stopper. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CAZ1).
+
+| Id | Parents | Core | Hand-coding (CAZ1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| AZ1 | Z (AY1 + AY2) | absence as missing data; integrated own-world slope; hierarchical row prior; draws tested | 6/13/8 | boldest | none (little exploration; never-stopper) |
+| AZ2 | Z (AY2 + AY1) | continuous protest law by EB; lapse split from gone; sharp-member stop read | 5/24/6 | original | none (vigil; never-stopper) |
+
+**Shared findings (round AZ):** stop prior over-believed from pooling; exploration judged by learning; one shared youth on the join; a fixed repairer bar; a lapse needs a seen end.

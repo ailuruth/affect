@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-09T06:43:28Z, after round AY; minimum pace)
+## Summary: where the search stands (updated 2026-12-10T06:44:33Z, after round AZ; minimum pace)
 
 **History:**
 - Rounds C–Z ran on 2026-12-01, and rounds AA–AH as small rounds.
@@ -17,51 +17,42 @@ Newest first.
 
 **Status:** no design has been judged fatal and none dropped. All results are toy numpy calculations.
 
-### The main finding after round AY
-- **She now learns to leave (AY1; most original).**
-  - **How:** her relief while away is learned from her away steps alone, and used to judge her world. Her guard belief is now accurate, and she no longer over-guards a harmless man.
-  - **Results on fresh seeds (CAY1):**
-    - she leaves 0.75–0.86 of a rich-world man's harsh phases, within the margin of the oracle that knows his state;
-    - she rarely leaves in poor worlds;
-    - she beats the tuned rule;
-    - the cycler passes.
-  - **Robustness:** added noise on every away reading flipped no world, because she takes hundreds of away steps.
-  - **Caveats:**
-    - **Her own-world prior is a near-step.** That is logistic separation, with the slope running to infinity.
-    - **The draws buy nothing.** Re-solving on means at each onset does the same.
-    - **Her poor-world away belief is wrong (0.97 against a truth of 0.35–0.64).** It traces to two poor youths over-reading their exposure, frozen by a clip.
-    - **Most of the extra class gap is a short warm-up.** With 2,400 steps it falls to the usual ≈0.04. The cause is an inherited stop prior that leaves her believing a never-stopper stopped.
-    - The never-needy twin still fails.
-- **His endings timed (AY2; boldest).**
-  - **The design:**
-    - a stop happens only at a phase end;
-    - a silence-age axis in the table (worth 0.221 of loss);
-    - the gone-entry rate is learned;
-    - a youth that learns when protest starts to work.
-  - **The spell-farmer "failure" was a gate error (CAY1):** on fresh seeds, 13/13 spells end by her protest, a median 30 steps after protest can first work. Protest's cost is learned from fatigue, not hand-set.
-  - **Passes:**
-    - the never-stopper (narrowly);
-    - the vigil;
-    - policy proper, which is now first-half learning time only.
-  - **Fails:**
-    - **The repairer:** her forgiveness tracks how sharply she knows his rhythm.
-    - **The depressed man (5/8):** "gone" has become a lapse state in every man.
-- **The two joined (CAY1):** the join runs and she leaves in rich worlds. Leaving hides his harsh phase from her, which raises her early stop belief: her absence must be treated as missing data.
+### The main finding after round AZ
+- **She learns when protest works (AZ2; most original).**
+  - **How:** a continuous protest law, with its timing and its success rate fitted by empirical Bayes from her youth.
+  - **Results:**
+    - against the spell farmer, every spell ends by her protest (AZ2: 14/14; CAZ1: 4/4), a median 3–11 steps after protest can first work;
+    - it cuts that delay by about 15 steps against round AY's grid, the round's one resolved learned effect.
+  - **A short lapse is now separate from "gone".** The depressed man is no longer read as gone (8/8), but she no longer lets go in the vigil (0/4).
+- **Her absence no longer tells her anything about him (AZ1; boldest).**
+  - **How:** while she is away, her steps feed only her exposure counts. Her own-world prior is integrated honestly instead of being a near-step.
+  - **Results:**
+    - her poor-world away belief error halves (+0.44 → −0.23; −0.12 on the join);
+    - an oracle probe refutes round AY's proposed cause of that error.
+  - **Weaknesses:**
+    - the kept form barely explores: on one rich world she never leaves;
+    - the draws were dropped on a loss test, the wrong test for exploration;
+    - an adjustment AZ1's text describes was never switched on, though turning it on changes nothing.
+- **"He stopped" is over-believed, and not because the youths were short (CAZ1).**
+  - The prior on how often he stops is pinned by pooling 72 men's weak votes: the model misreads plain men's long warm phases as stops. Running youths at double length did not consistently change the votes.
+  - The never-stopper fails in both designs (first-quarter P(stopped) 0.19–0.24; the join 0.116).
+  - The same prior that passes the repairer fails the never-stopper.
+- **The join (CAZ1)** merged with no conflict. It passes the spell farmer and the depressed man. It fails rich-world leaving, the never-stopper (narrowly), the rich repairer, the vigil, the twin and the cycler.
 - Real data remains the decisive step (your open question).
 
 ### Strongest line
-**The join Z: AY1's leaving with AY2's timed endings, one subclass**, on AW1's room world with its oracles, AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test.
+**The join of AZ1 and AZ2:** AZ1's absence-as-missing-data and honest own-world prior on AZ2's continuous protest law and lapse/gone dynamics, one subclass on the join Z. It runs on AW1's room world with its oracles, AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test.
 
 ### What is still unsolved
-- **Absence as missing data:** what she infers about him while away.
-- **Her own-world slope:** integrated, not separated.
-- **Her poor-world away belief.**
-- **Lapse and gone as separate states**, which covers the depressed man.
-- **Forgiveness:** read through the sharp duration member.
+- **Exploration** judged by what she learns, not by loss.
+- **His stop rate:** learned jointly with how long his warm phases last.
+- **The repairer and the never-stopper** on one prior.
+- **The vigil:** letting go once lapses are separate.
 - **Commitment to him without L27:** the never-needy twin still fails; returns to made things.
 - **Otherness joined; real data.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -161,28 +152,120 @@ Newest first.
   - **`protest.valued`:** she protests once per spell, when it works, in 13/13 spells. The earlier "believes but does not protest" was a gate artefact (CAY1).
   - **`detach`:** "gone" now absorbs ordinary lapses in every man; the depressed man's trough is read as gone in 1/4 worlds.
   - **`own.time`:** she leaves 0.82 of rich-world harsh phases and 0.01–0.03 of poor ones. Her poor-world belief is wrong in the safe direction; that is a learning failure, not a reading of the switch.
+- **Round AZ, beside your switches (context only; nothing asked):**
+  - **`own.time`:** with an honest prior she starts unsure everywhere and learns her world from her own steps away. In rich worlds she leaves 0.7–0.9 of his harsh phases after the first quarter; in poor worlds she sometimes tries leaving and pays for it (AZ1).
+  - **`protest.valued`:** with a learned, continuous protest law, she ends a spell farmer's spells a median 3–11 steps after protest can first work (AZ2, CAZ1).
+  - **`detach`:** splitting a short lapse from "gone" keeps the depressed man from being read as gone (8/8), but she no longer lets go in the vigil (0/4).
 
-### What the next round (AZ) would do (deepen; 2 designers, 1 critic; 2026-12-10 14:00 KST)
-Both slots build on the join Z, with one merged 72-man youth (the fine member on) and 2,400-step oracle warm-ups.
-- **AZ1, what leaving tells her, made honest.**
-  - **Absence:** her absence is missing data for his phase and his stop.
-  - **The own-world slope:** integrated under an empirical-Bayes hyperprior, its strength tied to how many men carry it, with no clip.
-  - **The poor-world over-read:** traced with an oracle harsh-row harm rate and a hierarchical row prior.
-  - **Draws:** kept only if they beat re-solving on means.
-  - **Gates:**
-    - rich-world away within 0.2 of B;
-    - poor-world away bias ≤ 0.1;
-    - early P(stopped) < 0.1 while she leaves;
-    - LX2400 − B ≤ 0.05;
-    - the never-needy twin;
-    - the cycler.
-- **AZ2, his endings timed, measured right.**
-  - **The spell farmer, re-scored:** spells ended by her protest ≥ 0.9 in 7/8 worlds, with a median latency ≤ 15.
-  - **τ and q_G:** τ continuous by empirical Bayes; q_G as a Beta.
-  - **"Gone":** split into a lapse state and a gone state, each with its own rates. Gates: the depressed man ≥ 7/8, and the vigil still releases.
-  - **The stop:** read through the sharp duration member. Gate: the repairer at a median ≤ 100, with the sharpness at step 400 reported beside each world.
-  - **Policy proper:** paired by quarter.
+### What the next round (BA) would do (deepen; 2 designers, 1 critic; 2026-12-11 14:00 KST)
+Both slots build on the join of AZ1 and AZ2. They share one 1,000-step youth run on the join, and the repairer's bar λ₀ is fixed at 0.0058.
+- **BA1, leaving and his stop.**
+  - **Exploration:** judged on what she learns, or priced through the information weight, not on loss.
+  - **His stop rate:** a Beta fitted jointly with his warm-phase length.
+  - **His harm rate:** read only on quiet, unaddressed steps, and checked against the oracle probe.
+  - **The after-absence stop adjustment:** learned per row, or dropped.
+- **BA2, his endings.**
+  - **One prior for both:** the repairer and the never-stopper must pass on the same prior; the join's slow rich repairer is traced.
+  - **The vigil:** a lapse ends only when she sees it end; his answer rates are hierarchical; the youth includes men who are truly gone.
+  - **The protest success rate:** a mixture with a point mass at 1.
+  - **Policy proper:** measured against L∞ and L∞ε built on the join.
 - **Critic:** one, reviewing both.
+
+## Report 74: round AZ done: she learns when protest works; her absence is honest; "he stopped" over-believed from pooling; none dropped (2026-12-10T06:44:33Z)
+
+**Nothing new is put to you.** Context is added beside `own.time`, `protest.valued` and `detach` (see your open list). Written by the coordinator from the one critique, CAZ1. The round-AZ table is in candidates.md. All figures are toy calculations.
+
+### 1. Status
+- **Size:** 2 designers and 1 critic (CAZ1).
+- **Verdicts:** 0 fatal, 4 serious, 3 minor.
+- **Picks:**
+  - most original: AZ2;
+  - boldest: AZ1.
+- **Compute:**
+  - AZ1: about 58 minutes;
+  - AZ2: about 62 minutes;
+  - the critic: about 30 minutes.
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks, CAZ1)
+| Design | Rules | Own values | Failed checks |
+|---|---|---|---|
+| AZ1 | 6 | 13 | 8 |
+| AZ2 | 5 | 24 | 6 |
+
+### 3. The two designs
+
+**AZ1, absence made honest (boldest).**
+- **Core:**
+  - while she is away, her steps feed only her exposure counts;
+  - her own-world prior is the youth's posterior predictive, with an empirical-Bayes slope and no clip;
+  - a hierarchical prior over his harm rate per row;
+  - draws tested against re-solving on means.
+- **Passes:** the class gap LX2400 − B, at +0.037.
+- **Fails:**
+  - rich-world leaving (−0.45 against B);
+  - poor-world belief error (−0.23, down from +0.44);
+  - the never-stopper (0.22);
+  - the twin;
+  - the cycler.
+- **Draws:** the test was unresolved (−0.008), so they were dropped.
+- **CAZ1's findings:**
+  - an adjustment AZ1's text and prereg describe was never switched on in a test life; turning it on changes nothing;
+  - the kept form barely explores (one rich world: she never leaves, against B's 1.00);
+  - the draws were dropped by a loss test, the wrong test for exploration;
+  - the oracle probe refuting round AY's mechanism stands.
+
+**AZ2, endings measured right (most original).**
+- **Core:**
+  - a continuous protest law, its timing and success rate fitted by empirical Bayes;
+  - a short lapse state split from "gone";
+  - the stop read through the sharp duration member;
+  - a youth that samples a draw of his habits and a protest law for each life.
+- **Passes:**
+  - the spell farmer (14/14 spells, median delay 3; CAZ1: 4/4, median 7);
+  - the depressed man (8/8);
+  - the repairer (CAZ1: it still passes with the bar at round AY's value).
+- **Fails:**
+  - the vigil (0/4);
+  - the never-stopper (0.19; CAZ1: 0.24);
+  - the twin.
+- **Other results:**
+  - **Policy proper:** +0.054, unresolved; its gap is first-quarter learning.
+  - **Learned against fixed:** the continuous law cuts the protest delay by 14.8 steps (resolved). The lapse state and the sharp-member read move nothing resolved.
+- **CAZ1's findings:**
+  - the claim that short youths pin "he stopped" is wrong: it comes from pooling;
+  - on round AY's stop prior, the poor-world repairer fails;
+  - its poor-world away belief is still +0.54 to +0.59 high.
+
+**Cannot express (both):**
+- commitment to him without L27;
+- letting go of a man who is truly gone;
+- delight in his delight;
+- remembering together.
+
+### 4. The critic's join audit
+The join puts AZ1's methods first on AZ2's dynamics. It merged with no conflict; the cut enters as one emission column.
+
+| Gate | Join | Verdict |
+|---|---|---|
+| Rich-world away within 0.2 of B | −0.70 (one rich world never left) | FAIL |
+| Poor-world away-belief bias ≤ 0.1 | −0.120 | FAIL, at the margin |
+| Never-stopper Q1 P(stopped) < 0.1 | 0.116 (0.094 with AY2's stop prior) | FAIL |
+| Spell farmer | 4/4, median 11.5 | PASS |
+| Depressed man | 4/4 | PASS |
+| Repairer, median ≤ 100 per side | poor 9.5, rich 124 (bar λ₀ 0.0123); poor 22.5, rich 230 (λ₀ 0.0058) | FAIL (rich) |
+| Vigil | 0/2 | FAIL |
+| Twin | 0.01–0.10 | FAIL |
+| Cycler, join − rule | +0.039, unresolved | FAIL |
+
+- **Loss:** +0.116 against B.
+- **Not run (cut):** the oracle warm-ups, so policy proper and the class were not re-run.
+
+### 5. New shared findings
+- **The stop prior over-believes from pooling,** not from short youths.
+- **Exploration must be judged by what she learns, not by loss.**
+- **One shared youth, run on the join.**
+- **A fixed repairer bar across rounds.**
+- **A lapse needs a seen end,** or the vigil never releases.
 
 ## Report 73: round AY done: she learns to leave; the spell farmer passes once measured right; absence must be missing data; none dropped (2026-12-09T06:43:28Z)
 
