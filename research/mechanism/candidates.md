@@ -841,3 +841,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | AZ2 | Z (AY2 + AY1) | continuous protest law by EB; lapse split from gone; sharp-member stop read | 5/24/6 | original | none (vigil; never-stopper) |
 
 **Shared findings (round AZ):** stop prior over-believed from pooling; exploration judged by learning; one shared youth on the join; a fixed repairer bar; a lapse needs a seen end.
+
+## IS-v2 round BA (candidates/is-v2-round-BA/) (table written by the coordinator from the critique, added 2026-12-11T06:38:07Z)
+
+**Round BA (deepening at the minimum pace; 2 designers, 1 critic CBA1; 0 fatal). Most original: BA2. Boldest: BA1. Finding: no single stop prior passes both the repairer and the never-stopper, so the stop must be read in his life; she tries leaving but only at a believed onset; lapses counted only when seen to end, yet the vigil still fails. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CBA1).
+
+| Id | Parents | Core | Hand-coding (CBA1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| BA1 | J (AZ1 + AZ2) | draws judged on learning; stop rate per man against his warm phases; quiet-class harm rate; radj dropped; the shared youth | 6/11/5 | boldest | none (stop prior on a bound; leaving at onsets only) |
+| BA2 | J (AZ2 + AZ1) | lapse credited only once seen to end; hierarchical answer rates; extra gone men; protest q with a point mass at 1 | 10/35/9 | original | none (repairer; vigil; never-stopper) |
+
+**Shared findings (round BA):** the stop read in his life; exploration not tied to onsets; a youth that sees gone men gone; gates on the 90% bound; cross-fitted youth gates.
