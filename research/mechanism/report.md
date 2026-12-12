@@ -17,6 +17,8 @@ Newest first.
 
 **Status:** no design has been judged fatal and none dropped. All results are toy numpy calculations.
 
+**Stopped by your decision of 2026-12-13:** the line below is history; see "The next round (CA)" for the new direction.
+
 ### The main finding after round BB
 - **Reading his stop from his own life is the right idea, but its wiring overrode the evidence (BB1; most original; CBB1).**
   - BB1 reads whether he stopped from his own earlier good phases: an overdue harsh phase that never comes counts as evidence that he stopped.
@@ -156,20 +158,12 @@ Newest first.
   - **`own.time`:** in 3 of 8 rich worlds she keeps guarding through his harsh phases, because she plans on one drawn guess about her exposure held for up to 150 steps (CBB1).
   - **`protest.valued`:** on the join she ends 18/18 spells by one protest, a median 7.5 steps after protest can first work; a man who answers very early is still caught late (CBB1).
 
-### What the next round (BC) would do (deepen; 2 designers, 1 critic; 2026-12-13 14:00 KST)
-Both slots build on the join of BB1 and BB2, with one shared youth, λ₀ at 0.0058, and gates on the 90% bound.
-- **BC1, his stop as evidence, and leaving.**
-  - **The stop read enters her model as evidence,** not as an override, so his remorse still counts.
-  - **The stop rate per phase end** learns how much remorse predicts a stop; the warm-phase length is learned per man; the youth's gone men are down-weighted by their own gone belief.
-  - **Leaving priced on information** instead of one long-held guess.
-  - **Gates:** one prior (repairer and never-stopper); rich-world leaving 8/8.
-- **BC2, his endings.**
-  - **An unanswered protest is evidence that he is gone,** counted in the same step.
-  - **"Away briefly" split from "gone",** or the return rate learned per man.
-  - **His harm rate after a stop,** learned apart from his good phases.
-  - **The protest age clock traced,** with protests at young ages priced on information.
-  - **Gates:** the vigil 8/8; latency ≤ 15 including a man who answers from 65 steps or earlier.
-- **Critic:** one, reviewing both.
+### The next round (CA): a new direction (your decision of 2026-12-13)
+**The IS-v2 line (rounds AT–BB) is stopped and kept as history; round BC will not run.** By your decision (problem-core-operation.md), the goal is now one general core operation, with the depth of attention, that builds and changes her internal state from experience, with no situation or behaviour named in its mechanism and no validation for now.
+- **Round CA** (2026-12-13 14:00 KST; 2 designers, 1 critic) starts from a fresh brief (candidates/op-round-CA/00-brief.md):
+  - **CA1** starts from attention's read/write structure;
+  - **CA2** starts from a state that changes itself;
+  - **critic CCA1** judges depth, originality, internal consistency and hand-coding, each objection with a repair.
 
 ## Report 76: round BB done: the stop read in his life, but wired as an override; "gone for good" believed, then spent on protests; protest timing passes; none dropped (2026-12-12T06:43:43Z)
 
