@@ -852,3 +852,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | BA2 | J (AZ2 + AZ1) | lapse credited only once seen to end; hierarchical answer rates; extra gone men; protest q with a point mass at 1 | 10/35/9 | original | none (repairer; vigil; never-stopper) |
 
 **Shared findings (round BA):** the stop read in his life; exploration not tied to onsets; a youth that sees gone men gone; gates on the 90% bound; cross-fitted youth gates.
+
+## IS-v2 round BB (candidates/is-v2-round-BB/) (table written by the coordinator from the critique, added 2026-12-12T06:43:43Z)
+
+**Round BB (deepening at the minimum pace; 2 designers, 1 critic CBB1; 0 fatal). Most original: BB1. Boldest: BB2. Finding: his stop read from his own life is right but was wired as an override of her model's stop evidence; "gone for good" is believed, then spent on unanswered protests; protest timing passes on the join. Nothing dropped.** Counts are rules / own hand-set values / failed checks (CBB1).
+
+| Id | Parents | Core | Hand-coding (CBB1) | Named by | Fatal |
+|---|---|---|---|---|---|
+| BB1 | JB (BA1 + BA2) | stop read online from his own warm phases; stop prior integrated on all youth men; draws at every re-solve; quiet-class read dropped; the shared youth | 11/40/7 | original | none (one prior; override of stop evidence) |
+| BB2 | JB (BA2 + BA1) | absorbing "gone for good" by EB; rows held during open silence; protest law integrated; phase lengths integrated | 11/36/7 | boldest | none (vigil; policy proper) |
+
+**Shared findings (round BB):** evidence, not overrides; exploration not held on one guess; unanswered protests as evidence; "gone" split in the youth.

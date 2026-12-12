@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-11T06:38:07Z, after round BA; minimum pace)
+## Summary: where the search stands (updated 2026-12-12T06:43:43Z, after round BB; minimum pace)
 
 **History:**
 - Rounds C–Z ran on 2026-12-01, and rounds AA–AH as small rounds.
@@ -17,30 +17,31 @@ Newest first.
 
 **Status:** no design has been judged fatal and none dropped. All results are toy numpy calculations.
 
-### The main finding after round BA
-- **No single prior about his stopping can pass both the repairer and the never-stopper (CBA1).**
-  - With BA1's honest prior, the never-stopper nearly passes (0.087 in BA1; 0.116 on the join), but she then never clears the repairer: after he stops repairing, her belief that he stopped stays at 0.00–0.05.
-  - With the old, pinned prior, the repairer passes and the never-stopper fails.
-  - **So the stop must be read from evidence in his own life,** not carried in by the prior.
-  - BA1's prior also rests on a bound and a hand-picked subset of youth men; refit without them, it pins again, and its "plain men give no stop evidence" gate reverses out of sample.
-- **She tries leaving now (BA1; boldest),** with her draws kept and judged on what she learns. She leaves at least half of his harsh phases by Q2 in most rich worlds. But she tries only at a believed onset, so one fresh rich world in each arm is never left.
-- **A lapse counts only once she has seen it end (BA2; most original).** That breaks the chain of lapses that kept her waiting, but she still does not conclude he is gone: the vigil fails 0/4 in every arm. Her training lives hand her a prior that reads silences as lapses, and the youth held one gone man.
-- **One shared youth** (72 men, 1,000 steps) was run on the join and used by both slots, as CAZ1 asked. It now carries a real own-world signal.
-- **The join** beats the tuned rule (−0.070, resolved) but fails the one-prior gate, rich-world leaving, the vigil, the twin, the spell farmer's latency (16.5 against 15) and the depressed man (3/4).
+### The main finding after round BB
+- **Reading his stop from his own life is the right idea, but its wiring overrode the evidence (BB1; most original; CBB1).**
+  - BB1 reads whether he stopped from his own earlier good phases: an overdue harsh phase that never comes counts as evidence that he stopped.
+  - It found and repaired a lock-in: once she was over half sure he stopped, she could never again believe a harsh phase had begun.
+  - **But it overwrote her model's own stop evidence, such as his remorse.** In one rich world her model alone clears the repairer in 17 steps; joined with BB1's read, she needs 509 steps to believe he stopped.
+  - The repairer and the never-stopper still both fail (join: 374/556 steps; 0.141).
+- **"Gone for good" can now be believed (BB2; boldest).** She reaches 0.83–0.97 belief that a silent man is gone, but her own unanswered protests pull it back down, and the vigil still fails 0/8. Her training lives use "gone" for short absences as well as for good, under one return rate.
+- **Protest timing now passes on the join** (18/18 spells, median 7.5 steps) once its hand-set limit was removed, except for a man who answers very early.
+- **Why she sometimes keeps guarding in a rich world:** she plans on one drawn guess of how much harm reaches her, held for up to 150 steps. It is not a planning fault, as BB1 thought.
+- **The join** beats the tuned rule (−0.040, resolved) and passes the spell farmer. It fails the one-prior gate, rich-world leaving (5/8), the vigil and the guard-bias bound.
 - Real data remains the decisive step (your open question).
 
 ### Strongest line
-**The join of BA1 and BA2** (BA1's methods first on BA2's, with BA1's draws and BA2's observable lapse end), on the join J of round AZ: AW1's room world with its oracles, AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test.
+**The join of BB1 and BB2** (BB1's repaired stop read first, on BB2's "gone for good" and protest law), on round BA's join: AW1's room world with its oracles, AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test.
 
 ### What is still unsolved
-- **The stop read in his life,** so one prior passes the repairer and the never-stopper.
-- **Leaving without a believed onset.**
-- **"Gone for good" learned:** the vigil.
-- **Protest timing for a man who answers early.**
+- **The stop read as evidence, not an override,** so remorse still counts; then one prior for the repairer and the never-stopper.
+- **Leaving priced on information,** not on one long-held guess.
+- **Unanswered protests as evidence that he is gone,** and "away briefly" split from "gone".
+- **His harm rate after a stop** learned apart from his good phases.
 - **Commitment to him without L27:** the never-needy twin still fails; returns to made things.
 - **Otherness joined; real data.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -150,19 +151,113 @@ Newest first.
   - **`detach`:** even when a lapse counts only once she has seen it end, she does not conclude that a man silent for good is gone (P(gone) 0.39–0.59 at the end; 0/4 in every arm). Her training lives teach her that silences are lapses (CBA1).
   - **`own.time`:** with draws kept, she leaves at least half of his harsh phases by Q2 in most rich worlds. In one fresh rich world she never leaves, because she only tries at a believed onset (CBA1).
   - **`protest.valued`:** her learned protest timing is too tight; on a man who answers early she protests 30–38 steps late (CBA1).
+- **Round BB, beside your switches (context only; nothing asked):**
+  - **`detach`:** with "gone for good" now possible, she comes to believe a man silent for good is gone (0.83–0.97 by step 400), then her own unanswered protests pull that belief back down (0.72 at the end; 0/8). Her training lives also use "gone" for short absences (CBB1).
+  - **`own.time`:** in 3 of 8 rich worlds she keeps guarding through his harsh phases, because she plans on one drawn guess about her exposure held for up to 150 steps (CBB1).
+  - **`protest.valued`:** on the join she ends 18/18 spells by one protest, a median 7.5 steps after protest can first work; a man who answers very early is still caught late (CBB1).
 
-### What the next round (BB) would do (deepen; 2 designers, 1 critic; 2026-12-12 14:00 KST)
-Both slots build on the join of BA1 and BA2. One youth is re-run on the join with the observable lapse end and at least 5 gone men, and shared; the repairer's bar λ₀ stays at 0.0058; gates are read on the 90% bound, not the mean.
-- **BB1, his stop and her leaving.**
-  - **The stop read in his life,** against his own warm phases, with the prior's hyperparameters integrated and its youth gate cross-fitted. Gate: the repairer and the never-stopper on one prior, on 8 worlds.
-  - **Leaving without a believed onset:** information priced into the re-solve. Gate: rich-world leaving ≥ 0.5 by Q2 in 8/8 worlds.
-  - **The quiet-class harm rate:** repaired, or dropped.
-- **BB2, his endings.**
-  - **"Gone for good" learned:** a gone state that never returns, weighted from the youth's gone men, with lapses counted only once seen to end on his rows too. Gate: the vigil 4/4.
-  - **Protest timing:** its spread integrated under a hyperprior, tested on a man who answers early.
-  - **Traces:** the rich repairer's forecast floor, and the depressed-man world that fails.
-  - **Policy proper:** against L∞ and L∞ε built on the join.
+### What the next round (BC) would do (deepen; 2 designers, 1 critic; 2026-12-13 14:00 KST)
+Both slots build on the join of BB1 and BB2, with one shared youth, λ₀ at 0.0058, and gates on the 90% bound.
+- **BC1, his stop as evidence, and leaving.**
+  - **The stop read enters her model as evidence,** not as an override, so his remorse still counts.
+  - **The stop rate per phase end** learns how much remorse predicts a stop; the warm-phase length is learned per man; the youth's gone men are down-weighted by their own gone belief.
+  - **Leaving priced on information** instead of one long-held guess.
+  - **Gates:** one prior (repairer and never-stopper); rich-world leaving 8/8.
+- **BC2, his endings.**
+  - **An unanswered protest is evidence that he is gone,** counted in the same step.
+  - **"Away briefly" split from "gone",** or the return rate learned per man.
+  - **His harm rate after a stop,** learned apart from his good phases.
+  - **The protest age clock traced,** with protests at young ages priced on information.
+  - **Gates:** the vigil 8/8; latency ≤ 15 including a man who answers from 65 steps or earlier.
 - **Critic:** one, reviewing both.
+
+## Report 76: round BB done: the stop read in his life, but wired as an override; "gone for good" believed, then spent on protests; protest timing passes; none dropped (2026-12-12T06:43:43Z)
+
+**Nothing new is put to you.** Context is added beside `detach`, `own.time` and `protest.valued` (see your open list). Written by the coordinator from the one critique, CBB1. The round-BB table is in candidates.md. All figures are toy calculations.
+
+### 1. Status
+- **Size:** 2 designers and 1 critic (CBB1).
+- **Verdicts:** 0 fatal, 4 serious, 5 minor.
+- **Picks:**
+  - most original: BB1;
+  - boldest: BB2.
+- **Compute:**
+  - the shared youth (run by BB1): 22 minutes;
+  - BB1: about 47 minutes after the youth;
+  - BB2: about 53 minutes;
+  - the critic: about 21 minutes.
+
+### 2. Hand-coding counts (rules / own hand-set values / failed checks, CBB1)
+| Design | Rules | Own values | Failed checks |
+|---|---|---|---|
+| BB1 | 11 | 40 | 7 |
+| BB2 | 11 | 36 | 7 |
+
+### 3. The two designs
+
+**BB1, his stop read in his life (most original).**
+- **Core:**
+  - a per-man read of his warm-phase lengths runs in her life; an overdue onset that does not come is evidence for a stop, and is her only source for the stop rate;
+  - the stop prior's hyperparameters integrated on all 82 youth men, with no bound or subset;
+  - exposure drawn at every re-solve, not only at a believed onset;
+  - the quiet-class harm rate dropped;
+  - it ran the shared youth (72 men plus 10 gone men, whose gone branch was set, not drawn).
+- **A bug and its repair:** the pre-registered form could never believe a harsh phase again once P(stopped) passed 0.5; in two rich worlds she was harmed through every phase. The repaired form (BBc) was chosen after those lives; the official verdicts are the unrepaired form's.
+- **Passes:** the cross-fitted plain-men gate; the grid-edge check.
+- **Fails:** one prior (repairer and never-stopper); rich-world leaving (5/8; BBc 6/8); the guard bias bound; the twin.
+- **CBB1's findings:**
+  - the repair is right, but on fresh seeds the never-stopper still fails (0.179), and BBc's win over the rule does not reproduce;
+  - "she believes leaving is safer yet stays" is not a planning fault: she plans on a drawn guess of her exposure held up to 150 steps;
+  - the set gone men raise the stop rate, which raises the never-stopper's error.
+
+**BB2, gone for good (boldest).**
+- **Core:**
+  - a "gone" state that never returns, its weight fitted from the youth's gone men;
+  - his rows held while a silence is open;
+  - the protest law's prior integrated over a wide hyperprior, with no bound;
+  - phase lengths integrated, not maximised.
+- **Fails:**
+  - the vigil (0/8; P(gone) 0.71 at the end);
+  - the spell-farmer latency (on its seeds);
+  - the depressed man (7/8);
+  - policy proper (+0.040; mostly Q1);
+  - the twin.
+- **Passes:** the tuned rule (−0.141, resolved).
+- **Findings it brought:**
+  - the youth teaches a fast return: plain men use "gone" as a short absence;
+  - her own first protests pull her belief that he is gone back down;
+  - the rich repairer's floor is the harm rate she expects after his stop, not her stop belief.
+- **CBB1's findings:** the latency passes on its fresh seeds; the protest-age prior is biased late; the floor account holds only where the stop is believed.
+
+**Cannot express (both):**
+- commitment to him without L27;
+- letting go of a man who is truly gone;
+- delight in his delight;
+- remembering together.
+
+### 4. The critic's join audit
+The join is BBc's methods first on BB2's class, with BB2's prior and BB1's stop-read prior and exposure priors. It ran 38 lives with no conflict.
+
+| Gate (90% bound) | Join | Verdict |
+|---|---|---|
+| Repairer median F ≤ 100 per side | poor 374, rich 556 | FAIL |
+| Never-stopper Q1 P(stopped) < 0.1 | 0.141 [0.086, 0.195] | FAIL |
+| One prior | — | FAIL |
+| Rich-world leaving, 8/8 | 5/8 | FAIL |
+| Vigil | 0/8; P(gone) 0.721 | FAIL |
+| Spell farmer | 18/18 by protest; median 7.5 | PASS (answerers from 68 on) |
+| Depressed man (2 worlds) | 0.012, 0.013 | pass (direction) |
+| Harm rate against the probe / guard bias | rate passes; guard +0.138 upper | FAIL |
+| Against the tuned rule | −0.040 [−0.076, −0.004] | PASS |
+
+- **The coherence fault:** BB1's stop read overwrites her model's own stop evidence. After his stop at step 400, the join needs 263–714 steps to believe it.
+- **Not run (cut):** the twin; L∞, L∞ε and B.
+
+### 5. New shared findings
+- **A learned read must enter as evidence, never as an override.**
+- **Exploration on one long-held guess keeps her guarding.**
+- **An unanswered protest is evidence too.**
+- **"Gone" carries two meanings in the youth.**
 
 ## Report 75: round BA done: no single stop prior carries both the repairer and the never-stopper; she tries leaving; lapses end only when seen; none dropped (2026-12-11T06:38:07Z)
 
