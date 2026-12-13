@@ -2,47 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-12T06:43:43Z, after round BB; minimum pace)
+## Summary: where the search stands (updated 2026-12-13T05:21:17Z, after round CA; your direction of 2026-12-13)
 
 **History:**
-- Rounds C–Z ran on 2026-12-01, and rounds AA–AH as small rounds.
-- After the speed-up of 2026-12-02, rounds AI–AQ ran back to back.
-- After your slow-down of 2026-12-03, rounds AR and AS ran.
-- **Since your cut to the minimum on 2026-12-03, from round AT on:**
-  - one round per day at 14:00 KST;
-  - 2 designers and 1 critic per round;
-  - only the strongest line is deepened.
+- Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
+- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated for now. One round per day at 14:00 KST, 2 designers and 1 critic.
 
-**Rules:** the learning rule binds, and so does the attention-level richness bar.
+**Status:** round CA gave two operations; neither is fatal and neither names a situation. No experiments were run.
 
-**Status:** no design has been judged fatal and none dropped. All results are toy numpy calculations.
-
-**Stopped by your decision of 2026-12-13:** the line below is history; see "The next round (CA)" for the new direction.
-
-### The main finding after round BB
-- **Reading his stop from his own life is the right idea, but its wiring overrode the evidence (BB1; most original; CBB1).**
-  - BB1 reads whether he stopped from his own earlier good phases: an overdue harsh phase that never comes counts as evidence that he stopped.
-  - It found and repaired a lock-in: once she was over half sure he stopped, she could never again believe a harsh phase had begun.
-  - **But it overwrote her model's own stop evidence, such as his remorse.** In one rich world her model alone clears the repairer in 17 steps; joined with BB1's read, she needs 509 steps to believe he stopped.
-  - The repairer and the never-stopper still both fail (join: 374/556 steps; 0.141).
-- **"Gone for good" can now be believed (BB2; boldest).** She reaches 0.83–0.97 belief that a silent man is gone, but her own unanswered protests pull it back down, and the vigil still fails 0/8. Her training lives use "gone" for short absences as well as for good, under one return rate.
-- **Protest timing now passes on the join** (18/18 spells, median 7.5 steps) once its hand-set limit was removed, except for a man who answers very early.
-- **Why she sometimes keeps guarding in a rich world:** she plans on one drawn guess of how much harm reaches her, held for up to 150 steps. It is not a planning fault, as BB1 thought.
-- **The join** beats the tuned rule (−0.040, resolved) and passes the spell farmer. It fails the one-prior gate, rich-world leaving (5/8), the vigil and the guard-bias bound.
-- Real data remains the decisive step (your open question).
+### The main finding after round CA
+- **CA1, evidential re-entrant attention (most original).**
+  - Her state is a memory of uncertain items (mean, spread, evidence count). Every input is one kind of thing, a partial observation, and one rule both reads it (attention over items) and writes it back (an evidence-weighted update).
+  - Predicting, filling in, reading him in her own face and voice, and the pull of a need are all the same rule with different coordinates observed; a need's effect is zero at satiation by construction.
+  - Forgetting fades only the evidence; content is never erased, so an unused memory goes quiet and can win again.
+  - **Weak points (CCA1):** action and the body sit outside the operation; one shared key/query map makes its "softmax attention as a special case" hold only for tied attention; its slow time scales (1 s to 30 days) are set by hand. Much of its machinery has published precedents (mixture completion, forgetting online EM, EM-adapted attention), so its novelty is in the combination.
+- **CA2, mobility flow (boldest).**
+  - Her state is a set of tokens moving under one learned energy, whose gradient includes attention. Each coordinate of each token learns its own rate of change (from one frame to months), chosen by what it holds. Perception, memory, action and change while he is away all come from one continuous law, with no write rule.
+  - **Weak points (CCA1):** the special cases it claims (any dissipative field, S4, attention) hold for the abstract form, not for what is written (diagonal rates include only diagonal SSMs); memory has no evidence variable, so re-opening a memory can erase it; its slowest rate is set by hand; content-chosen time scales were partly anticipated by gated RNNs.
+- **The two join in one direction (CCA1):** CA1's write is exactly a natural-gradient step of CA2's flow on CA2's own energy, with each rate derived as inverse accumulated evidence instead of learned. Neither, as written, is a special case of the other.
 
 ### Strongest line
-**The join of BB1 and BB2** (BB1's repaired stop read first, on BB2's "gone for good" and protest law), on round BA's join: AW1's room world with its oracles, AT1's table, AP1's trunk and AP2's otherness reader. AS3's library v2 is a standing test.
+**The join: an evidential mobility flow.** CA2's single continuous law, with CA1's evidence counts setting each coordinate's rate of change and CA1's partial-observation input.
 
 ### What is still unsolved
-- **The stop read as evidence, not an override,** so remorse still counts; then one prior for the repairer and the never-stopper.
-- **Leaving priced on information,** not on one long-held guess.
-- **Unanswered protests as evidence that he is gone,** and "away briefly" split from "gone".
-- **His harm rate after a stop** learned apart from his good phases.
-- **Commitment to him without L27:** the never-needy twin still fails; returns to made things.
-- **Otherness joined; real data.**
+- **Real special cases:** untied softmax attention, S4, gated linear attention and online EM derived from what is written, not from an abstract form.
+- **One objective** for the inner rule, the outer loss and action, with no hand weight between prediction and her body.
+- **Slow time scales inferred while living,** not set.
+- **Whether a need moves her state or only selects what she recalls.**
+- **Structure:** across people, topics, body and time; depth.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -157,13 +147,50 @@ Newest first.
   - **`detach`:** with "gone for good" now possible, she comes to believe a man silent for good is gone (0.83–0.97 by step 400), then her own unanswered protests pull that belief back down (0.72 at the end; 0/8). Her training lives also use "gone" for short absences (CBB1).
   - **`own.time`:** in 3 of 8 rich worlds she keeps guarding through his harsh phases, because she plans on one drawn guess about her exposure held for up to 150 steps (CBB1).
   - **`protest.valued`:** on the join she ends 18/18 spells by one protest, a median 7.5 steps after protest can first work; a man who answers very early is still caught late (CBB1).
+- **Round CA, beside your switches (context only; nothing asked):**
+  - **`own.time`:** this is where the two operations differ. In CA2 her state keeps moving while he is absent; in CA1 only the evidence behind her memories fades (CCA1).
+  - **`L27`, `protest.valued`:** neither operation has any term touching them; both would be questions of the objective, which neither design names (CCA1).
 
-### The next round (CA): a new direction (your decision of 2026-12-13)
-**The IS-v2 line (rounds AT–BB) is stopped and kept as history; round BC will not run.** By your decision (problem-core-operation.md), the goal is now one general core operation, with the depth of attention, that builds and changes her internal state from experience, with no situation or behaviour named in its mechanism and no validation for now.
-- **Round CA** (2026-12-13 14:00 KST; 2 designers, 1 critic) starts from a fresh brief (candidates/op-round-CA/00-brief.md):
-  - **CA1** starts from attention's read/write structure;
-  - **CA2** starts from a state that changes itself;
-  - **critic CCA1** judges depth, originality, internal consistency and hand-coding, each objection with a repair.
+### What the next round (CB) would do (2026-12-14 14:00 KST; 2 designers, 1 critic; no validation)
+- **CB1, evidential mobility flow:** the join written as one operation. It must derive untied softmax attention, S4, gated linear attention and online EM as real special cases of what is written, serve the inner rule, outer loss and action from one objective with no hand weight, and argue whether a need moves her state or only selects.
+- **CB2, time scales, consolidation and composition inside the join:** slow time scales inferred while living rather than set; what the state does across gaps of hours to days; factorial structure over people, topics, body and time; depth.
+- **Critic:** one, reviewing both.
+
+## Report 77: round CA done: first round under your new direction; two core operations, an evidential attention memory and a mobility flow, which join; none fatal (2026-12-13T05:21:17Z)
+
+**Nothing new is put to you.** Context is added beside `own.time`, `L27` and `protest.valued` (see your open list). Written by the coordinator from the one critique, CCA1. No experiments were run; all statements are about the equations.
+
+### 1. Status
+- **Size:** 2 designers and 1 critic (CCA1).
+- **Verdicts:** CA1 0 fatal, 3 serious, 7 minor; CA2 0 fatal, 3 serious, 6 minor.
+- **Hand-coding:** neither design names a situation or behaviour. The hand-set values that remain are time-scale bounds (CA1's six slow retention groups; CA2's slowest rate) and, in CA2, a hand-set weight between prediction and her body.
+- **Picks:** most original CA1; boldest CA2.
+
+### 2. The two operations
+
+**CA1, evidential re-entrant attention (ERA).**
+- **Object:** per head, N items, each a diagonal Gaussian over (key, value) with an evidence count, per-coordinate counts and a retention.
+- **Read:** a score per item from its evidence and its fit to the observed coordinates (precision 0 means unobserved), a softmax, and a weighted mean that fills in every unobserved coordinate.
+- **Write:** an evidence-weighted conjugate update; forgetting decays counts only.
+- **Over time:** five presenters per tick, differing only in which coordinates they observe and whether they write (what just happened; what she expected; a prediction; his face and voice placed in her own coordinates; her body's set point, with precision proportional to the deficit). The read-outs are the only recurrence.
+- **Checked (CCA1):** softmax attention is the key-only read, but only for tied query/key; the low-precision limit gives gated linear attention; the "exact" running-variance step is exact only without forgetting.
+- **Repairs offered:** action as completion of her own output coordinates; untied, deep key and query maps; retention as a hazard inferred from each item's own surprise history.
+
+**CA2, mobility flow.**
+- **Object:** n tokens and her outputs, moving under ż = (J − R)∇E.
+- **The energy:** a self term per token, a log-sum-exp interaction whose gradient is attention, a likelihood of each input and of her own output as a mixture over tokens, and a body term that vanishes at satiation.
+- **R:** a per-coordinate rate of change computed from content; **J:** a learned skew circulation from the state's own attention asymmetries. Under held input the energy never rises.
+- **Learning:** while living only the state moves; parameters are learned offline by multi-horizon denoising score matching of future inputs, plus a satiable body cost.
+- **Checked (CCA1):** energy non-increase holds; the general-form lemma and S4 hold for the abstract form only, and the lemma's matrices are discontinuous at equilibria.
+- **Repairs offered:** a learned metric with diagonal-plus-low-rank dissipation; evidence counts per token with base rate as inverse evidence; one objective.
+
+### 3. How they relate
+CA1's write is a natural-gradient step of CA2's flow on CA2's energy, with rates as inverse evidence. The join keeps CA2's single law and CA1's evidence, partial observations and need-as-precision.
+
+### 4. New shared findings
+- **Special cases must hold for what is written,** not for an abstract form.
+- **Time scales must be inferred, not set.**
+- **Evidence is what protects a memory** when it is re-opened.
 
 ## Report 76: round BB done: the stop read in his life, but wired as an override; "gone for good" believed, then spent on protests; protest timing passes; none dropped (2026-12-12T06:43:43Z)
 

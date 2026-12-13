@@ -863,3 +863,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | BB2 | JB (BA2 + BA1) | absorbing "gone for good" by EB; rows held during open silence; protest law integrated; phase lengths integrated | 11/36/7 | boldest | none (vigil; policy proper) |
 
 **Shared findings (round BB):** evidence, not overrides; exploration not held on one guess; unanswered protests as evidence; "gone" split in the youth.
+
+## Core-operation round CA (candidates/op-round-CA/) (table written by the coordinator from the critique, added 2026-12-13T05:21:17Z)
+
+**Round CA (first round under the operator's decision of 2026-12-13; 2 designers, 1 critic CCA1; no validation; 0 fatal). Most original: CA1. Boldest: CA2. Finding: two general operations with nothing named; CA1's write is a natural-gradient step of CA2's flow with rates as inverse evidence, so they join as an evidential mobility flow.**
+
+| Id | Core | Closest prior work (CCA1) | Verdicts (fatal/serious/minor) | Named by |
+|---|---|---|---|---|
+| CA1 | evidential re-entrant attention: Gaussian-item memory read and written by one partial-observation rule; need as deficit precision | Probabilistic Transformers / Gabbur et al.; Ghahramani & Jordan 1994; Sato & Ishii 2000; Titans/TTT | 0/3/7 | original |
+| CA2 | mobility flow: tokens under (J − R)∇E with content-chosen per-coordinate rates | Energy Transformer; Mamba; port-Hamiltonian SSMs; gated RNNs; active inference | 0/3/6 | boldest |
