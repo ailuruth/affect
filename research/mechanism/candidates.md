@@ -1141,3 +1141,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CV4 | CU4 | construal in a frame against its classical rivals | 2/2/1 | boldest (CCV1, CCV3); original (CCV2) |
 | CV5 | CU3 | what lasts, learned in her own life | 0/1/1 | — |
 | CV6 | CT5, CU6 | one storage read twice, and the agreement wire | 1/1/1 | — |
+
+## Core-operation round CW (candidates/op-round-CW/) (table written by the coordinator from three critiques, added 2026-12-14T20:12:45Z)
+
+**Round CW (full pace; deepening; 6 designers; 3 critics CCW1–CCW3; no validation; 0 fatal). Most original: CW6 (CCW1), CW5 (CCW2), CW2 (CCW3). Boldest: CW4 (CCW1, CCW3), CW6 (CCW2). Finding: a stability verdict at every learning rate; what lasts on a need-free clock; need-shaped exposure is the next frontier.**
+
+| Id | Deepens | Core | Serious (CCW1/2/3) | Named by |
+|---|---|---|---|---|
+| CW1 | CV1 + CV2–CV6 | the join written once with round CV's parts | 2/2/2 | — |
+| CW2 | CV2 | her senses at the edge of the family | 1/2/2 | original (CCW3) |
+| CW3 | CV3 | beliefs about beliefs where her act reads them | 0/1/1 | — |
+| CW4 | CV4 | frames in the purification chart | 1/2/1 | boldest (CCW1, CCW3) |
+| CW5 | CV5 | what lasts on a need-free clock | 1/1/1 | original (CCW2) |
+| CW6 | CV6 | held, fed and forgotten, and the labelled window | 1/2/1 | original (CCW1); boldest (CCW2) |

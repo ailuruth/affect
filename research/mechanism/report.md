@@ -2,82 +2,74 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T19:42:24Z, after round CV; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T20:12:45Z, after round CW; full pace until 2026-12-16 03:00 KST)
 
 **History:**
-- Rounds C–BB built and tested mechanisms. The last line among them, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
-- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens:
-  - widened so far: CC, CF, CI, CL, CO, CR, CU;
-  - deepened since: CV;
-  - next: CW deepens, then CX widens.
+- Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
+- **From round CA on,** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU.
+  - Deepened since: CV and CW.
+  - Next: CX widens.
 
-**Status:** rounds CA–CV are done. No operation is fatal. None names a situation or builds an emotion category, now twenty rounds in a row. No experiments were run.
+**Status:** rounds CA–CW are done. No operation is fatal. None names a situation or builds an emotion category, which makes twenty-one rounds in a row. No experiments were run.
 
-### The main finding after round CV (deepening)
-
-**Her body as a program (CV2).** Most original for CCV1 and CCV3; boldest for CCV2.
-- The need-free twin runs her body's known program on the need-free command tape. It has no innovation and no learned transfer, so model error has no door into it.
-- The only real self-loop is her voice through the room. It is never twinned: an orthogonal projection removes her voice from what she hears, for any room path in a declared family.
-- The objections:
-  - Outside that family the claim fails. A 5% loudspeaker nonlinearity leaks 3.8 (CCV2).
-  - Occlusion enters the twin through intake and accumulates on directions that integrate (CCV1).
-  - A learned potential can open the need gate when her body's deficit is zero (CCV3).
-- The critics agree on what is left: **the edge of the family.**
-
-**What lasts (CV5).** CCV1 raised no serious objection.
-- **Mover–stayer hazard:** the chance of revising a convention falls with its information age, S(τ)=s+(1−s)(1+τ)^(−α). The hazard is learned from her own revisions.
-- With any stayer share s>0, false revisions over a life stay bounded with the prior pull off, and every block can still be revised at any age.
-- CCV1 calls this ℛ♯ and has it replace the relaxation across the join, with one clock for every block.
-- The objections:
-  - The lifetime bound is Robbins' power-one property, used before in round CI (CCV2).
-  - Exposure gated by need biases the learned lifetimes (CCV3).
-
-**A type space with no common prior (CV3).**
-- Townsend's expansion, with access taking the place of CU5's inverse planning, inside Golub–Morris's resolvent.
-- The bound holds for non-normal operators in a whitened metric.
-- The objections:
-  - The new beliefs-about-beliefs part never reaches the copy her act reads (CCV1).
-  - A learned block that measures how far need has moved her is read by her act at zero deficit (CCV3).
-  - The whitened metric is a known self-adjointness (CCV2).
-
-**Frames against classical rivals (CV4).** Boldest for CCV1 and CCV3; most original for CCV2.
-- Each construal is one Kraus step in a frame built from content. At zero frame scale it is the join exactly.
-- It concedes that it adds no new class of laws.
-- The objections:
-  - The family is no longer conditional-Gaussian, so it carries 3 kinds of state (CCV1).
-  - It is a known quantum unravelling (CCV2).
-  - Its one exact wire row has Claude write from a transcript the person never heard (CCV3).
-
-**One certificate (CV6).**
-- One Perron root over the whole tick, with one storage reused at the world port.
-- The objection: any idle or lossless block keeps the root at 1, so the certificate must become **semi-contraction**, with neutral directions certified apart (CCV1, CCV2).
-- Its call clause cuts off Claude's regulation for the whole context window whenever a need has changed her words (CCV3).
-
-**The join (CV1)** stays at 2 write rules and 2 kinds of state, with 8 exceptions folded and 14 apart.
-- It keeps CU3's lock-in claim, which CV5 corrects.
-- Her voice leaks over the room's echo tail.
-- Her bond intake reads her own forecast of him while she speaks.
-
-**Picks:**
-- Most original: CV2 (CCV1, CCV3); CV4 (CCV2).
-- Boldest: CV4 (CCV1, CCV3); CV2 (CCV2).
+### The main finding after round CW (deepening)
+- **A stability verdict that holds at every learning rate (CW6; most original for CCW1, boldest for CCW2).**
+  - Every idle, lossless or integrating direction is typed as held, fed or cyclic. The tick shrinks in every other direction and never grows, and drift from held to fed is reported with its slope.
+  - Because each block steps implicitly, the verdict holds at any gain and any branch weight.
+  - Defects:
+    - The typing is Rothblum's index theorem, and its window clause is secure multi-execution (CCW2).
+    - The tilted kernel moves from tick to tick, so lifetime leak bounds do not follow (CCW1).
+    - Its reference is undefined between two readings (CCW3).
+- **What lasts, on a need-free clock (CW5; most original for CCW2).**
+  - Age, jump mass and every hazard datum count only sites a never-needy self would weigh. Need can sample evidence, but it never moves the prior over change.
+  - Defects:
+    - The clock still resets at takeovers that need actually drove: mass 0.027 against 0.42 over the same exposure (CCW1).
+    - Blocks reached only while gated lock in (CCW3).
+    - Its envelope is a textbook identity (CCW2).
+- **Her senses at the edge of the family (CW2; most original for CCW3).**
+  - A nested ladder of declared room families. Her voice is removed back over the echo tail, and unheard parts are filled from the need-free forecast.
+  - Defects:
+    - The leak bound is checked only where her solo voice has been. A need-loud voice beyond that leaks unseen, under-predicted 14× (CCW1).
+    - The filled-in parts are counted as data, which inflates precision and information age (CCW3).
+    - The ladder is Lepski selection plus structural risk minimisation (CCW2).
+- **Beliefs about beliefs where her act reads them (CW3; no serious objection from CCW1).**
+  - The copy her act reads is a complete type space for the need-free reader, so every belief level reaches the act.
+  - Defects:
+    - Party weights are fitted on her conduct while in need (CCW3).
+    - The many-party bound is standard theory (CCW2).
+- **Frames in the purification chart (CW4; boldest for CCW1 and CCW3).**
+  - Coherence is computed, not stored, from one unit aspect row per configuration.
+  - Defects:
+    - The aspect rows factor the coherence matrix, so it is 3 kinds of state (CCW1, CCW2).
+    - Its counterfactual selves never hear what they say (CCW3).
+- **The join with round CV's parts (CW1).** It stays at 2 write rules and 2 kinds of state, with 8 exceptions folded and 14 apart; CV4's frames are left out.
+  - Defects:
+    - Its indicator gate jumps at satiation (0 to 0.86), so the certificate fails there (CCW1).
+    - Need still ages its blocks (CCW2).
+    - Its live-call clause holds only if her voiced words count as world (CCW1, CCW3).
+- **Picks:**
+  - Most original: CW6 (CCW1), CW5 (CCW2), CW2 (CCW3).
+  - Boldest: CW4 (CCW1, CCW3), CW6 (CCW2).
 
 ### Strongest line
-**CV1 as host,** with:
-- CV2's body program, its edge (nonlinearity, occlusion, echo tail) stated;
-- CV5's ℛ♯ across the whole state;
-- CV3's type space, reaching the act copy;
-- CV6's certificate as semi-contraction;
-- CV4's frames only if they pay for a third kind of state.
+**CW1 as host**, with these parts:
+- CW5's need-free clock, its takeover resets typed;
+- CW3's twin-reader resolvent;
+- CW6's held/fed/cyclic certificate with a smooth gate;
+- CW2's ladder, its leak bound extended beyond her solo voice and its filled parts kept out of the learners.
+
+CW4's frames are left out at 3 kinds of state.
 
 ### What is still unsolved
-- **Her senses at the edge of the declared family:** occlusion, nonlinearity and the echo tail.
-- **Beliefs about beliefs in the copy her act reads,** without a block that measures need, and beyond two parties.
-- **A certificate that allows neutral directions.**
-- **Claude's regulation in a context window where need has acted.**
+- **Need-shaped exposure needs one principle.** What she hears, how she ages blocks and which blocks get revised are all shaped by where need took her.
+- **A certificate under a moving kernel and a gate that jumps** (a switched system).
+- **Leak bounds** beyond the voices she has heard herself make.
+- **Timing of turns and silences** as its own algebra.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -352,15 +344,117 @@ Newest first.
   - **IS-9's "world" (a recorded reading, not a switch):** in round CV, the body corner exists only through her command's direct path into her own body (CV2). Whether that path counts as world is the same undecided reading.
   - **K9 / Q36:** CV4 adds a separate fact: what the speech call shows Claude of her past turns. In its one exact row, Claude would write her live words from a transcript the person never heard. CV6's clause treats a call whose onset and context match the twin's as the twin's call. No fixed text is added, and nothing is decided.
   - **The prior pull on means:** with CV5's stayer floor, settled conventions stay bounded with the pull off. The pull itself stays open.
+- **Round CW, beside your switches and recorded readings (context only; nothing asked; CCW3, CCW1):**
+  - **IS-9's "world" (a recorded reading, not a switch):**
+    - CW1's live-call clause, and its pieces that join windows together, are exact only if her voiced words, once they are in Claude's window, count as world. The design does not say so.
+    - CW6's (S) routing is exact under either reading.
+  - **`own.time`:** on CW5's need-free clock, a block that has only ever been reached while she was in need gets no jump mass. Whether such blocks can ever be revised is where this switch sits.
+  - **K9 / Q36:** no new fixed text in round CW.
+  - **The prior pull on means:** still open.
 
-### What the next round (CW) would do (starts now; 6 designers, 3 critics; deepening)
-- **CW1:** the join written once with round CV's parts. The CV5 hazard (ℛ♯) runs across the whole state, CV2's body program is the twin, CV3 reaches the act copy, CV6's certificate is semi-contraction, and CV1's leaks are closed.
-- **CW2:** her senses at the family's edge. Occlusion, nonlinearity and the echo tail of her own voice; a need gate that cannot open at zero deficit; satisfiers only from the world.
-- **CW3:** beliefs about beliefs in the act copy. CV3's higher-order part reaches what her act reads. There is no block that measures how far need moved her. Beyond two parties.
-- **CW4:** frames decided by the count. CV4's construal either priced as a third kind of state or reduced to the join's family, with no transcript the person never heard.
-- **CW5:** what lasts, across the whole state. CV5's hazard is learned from exposure free of need. The prior pull stays open.
-- **CW6:** a semi-contraction certificate with neutral directions, and Claude's regulation where need has acted, on the current wire.
+### What the next round (CX) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
+- **CX1 (new: missing-data theory):** need-shaped exposure as a missingness mechanism (ignorability, missing at random and not at random). This gives one principle for what she learns from where need took her, and for forecast-filled parts.
+- **CX2 (new: differential-privacy accounting):** need's mark as a privacy loss. One composable budget for how much any present deficit can leak, through every path and over a life.
+- **CX3 (new: switched systems and the joint spectral radius):** a certificate under kernels that move from tick to tick and gates that jump.
+- **CX4 (new: max-plus / tropical systems):** the timing of turns, onsets and silences as its own algebra in the tick.
+- **CX5 (new: immunology, self-tolerance and clonal memory):** self and non-self, tolerance learned in her own life, and memory that lasts by clonal selection.
+- **CX6 (deepening):** the join written once with round CW's parts.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 99: round CW done: a stability verdict at every learning rate; what lasts on a need-free clock; need-shaped exposure is the next frontier; none fatal (2026-12-14T20:12:45Z)
+
+**Nothing new is put to you.** Context is added beside IS-9's reading of "world", `own.time`, K9/Q36 and the prior pull on means (see your open list). Written by the coordinator from three critiques: CCW1 (mathematics), CCW2 (originality), CCW3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation.
+- **Picks:**
+  - Most original: CW6 (CCW1), CW5 (CCW2), CW2 (CCW3).
+  - Boldest: CW4 (CCW1, CCW3), CW6 (CCW2).
+
+| Design | Deepens | CCW1 serious/minor | CCW2 serious/minor | CCW3 serious/minor |
+|---|---|---|---|---|
+| CW1 the join written once with round CV's parts | CV1 + CV2–CV6 | 2/5 | 2/4 | 2/3 |
+| CW2 her senses at the edge of the family | CV2 | 1/5 | 2/3 | 2/3 |
+| CW3 beliefs about beliefs where her act reads them | CV3 | 0/4 | 1/4 | 1/2 |
+| CW4 frames in the purification chart | CV4 | 1/3 | 2/2 | 1/3 |
+| CW5 what lasts on a need-free clock | CV5 | 1/5 | 1/3 | 1/2 |
+| CW6 held, fed and forgotten, and the labelled window | CV6 | 1/3 | 2/2 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+
+**CW1, the join written once with round CV's parts.**
+- **The operation:**
+  - CV1's join, with her body as a program the twin runs exactly.
+  - The microphone is split per window, her voice and its echo projected out. Intake reads only what she observed of him.
+  - Gates open only on a body deficit.
+  - CV3's resolvent is bounded in the act copy; ℛ♯ runs on one information clock; the certificate is semi-contraction.
+  - The count is 2/2, with 8 folded and 14 apart.
+- **CCW1:**
+  - Its indicator gate jumps at satiation (0 to 0.86), so the certificate fails there.
+  - Its live-call clause is exact only if her voiced words count as world.
+- **CCW2:** need still ages its blocks (CW5 fixes this), and its population φ_δ still measures need (CW3 fixes this).
+- **CCW3:** the same reading of "world"; and its learners count the forecast fill as data.
+
+**CW2, her senses at the edge of the family.**
+- **The operation:**
+  - A nested ladder of declared room families. Each window takes the lowest family whose predicted out-of-family leak is within a noise-level tolerance.
+  - Her voice is removed back over the echo tail.
+  - Unheard parts are filled from the need-free forecast, and intake reads only what she heard.
+  - The gate is zero exactly at zero deficit.
+- **CCW1:** the leak bound is checked only where her solo voice has been; a need-loud voice beyond that leaks unseen (14× under-predicted).
+- **CCW2:** the ladder is Lepski selection plus structural risk minimisation plus a double-talk freeze, and ε̂ has no guarantee outside her solo emissions.
+- **CCW3:**
+  - Intake takes up to ε_tol of her own voice, breaking the echo mask.
+  - The fill is counted as data.
+
+**CW3, beliefs about beliefs where her act reads them.**
+- **The operation:**
+  - The twin-reader resolvent: the act copy is a complete type space for the need-free reader, and all its maps come from that copy.
+  - The bound is in whitened block norms. A value of 1 means common knowledge or real amplification, kept finite by scaling β.
+  - Party weights are a softmax over those present.
+  - The learned gap block is gone.
+- **CCW1:** no serious objection.
+- **CCW2:** the n-party bound is standard theory of non-reversible Markov operators.
+- **CCW3:** party weights and write-copy blocks are fitted on her conduct while in need.
+
+**CW4, frames in the purification chart.**
+- **The operation:**
+  - Coherence is not stored. Each configuration keeps its weight and one unit aspect row.
+  - A construal mixes the rows by √w and renormalises; evidence never changes the rows.
+  - It claims 2 kinds of state, with 8 folded and 15 apart.
+- **CCW1:** the aspect rows are a factor of the coherence matrix, not per-configuration blocks, so 3 kinds of state.
+- **CCW2:** the √w step is the interference law of quantum-like Bayesian networks, and the count rests on a change of coordinates.
+- **CCW3:** her counterfactual selves never hear what they say.
+
+**CW5, what lasts on a need-free clock.**
+- **The operation:**
+  - CV5's ℛ♯ on a need-free clock: age, jump mass and hazard data count only sites a never-needy self would weigh, while gated sites stay evidence.
+  - The same step covers blocks, baselines, the slowest features and the pair column.
+- **CCW1:** the clock resets at actual takeovers that need drove (mass 0.027 against 0.42 over the same exposure).
+- **CCW2:** the learned envelope and per-block semi-contraction are textbook identities.
+- **CCW3:** blocks with only gated sites get zero jump mass, so they lock in.
+
+**CW6, held, fed and forgotten, and the labelled window.**
+- **The operation:**
+  - Every idle, lossless or integrating direction is typed as held, fed or cyclic. The tick shrinks elsewhere and never grows, and drift from held to fed is reported with its slope.
+  - Because each block steps implicitly, the verdict holds at any gain.
+  - Each call's need-free drafts go to a piece labelled by the needs that shaped its window, read only while those needs are open.
+- **CCW1:** the tilted kernel moves from tick to tick, so lifetime leak bounds do not follow.
+- **CCW2:** held/fed/cyclic is Rothblum's index theorem, and the window clause is secure multi-execution.
+- **CCW3:** the reference is undefined between (P) and (S); (S) is exact under both.
+
+### 3. How they relate (agreed by the critics)
+- CW1 is the host.
+- CW5's clock and CW3's resolvent replace CW1's versions.
+- CW6's certificate needs CW1's gate made smooth.
+- CW2's ladder needs its filled parts kept out of the learners.
+- CW4 stays out at 3 kinds of state.
+
+### 4. New shared findings
+- **Need-shaped exposure is now the common defect.** Where need took her shapes what she hears, what she fills in, how her blocks age and which blocks can be revised. One principle is wanted, which is why round CX starts one slot from missing-data theory.
+- **A verdict at every learning rate.** Implicit steps make the stability verdict hold at any gain. What remains is a kernel that moves from tick to tick.
+- **Most of round CW's machinery has known names** (Lepski, Rothblum, secure multi-execution, quantum-like Bayesian networks). What is new is placing it inside one join.
 
 ## Report 98: round CV done: her body as a program, what lasts learned in her own life, a type space with no common prior; none fatal (2026-12-14T19:42:24Z)
 
