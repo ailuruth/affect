@@ -1024,3 +1024,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CM4 | CL4 | the dyad in closed loop; zero loop gain at satiation | 1/2/2 | — |
 | CM5 | CL3 | one reference design for body and perception | 2/2/0 | — |
 | CM6 | CL6 | valence, arousal and concepts as reads of the tick | 2/2/2 | original (CCM2, CCM3), boldest (CCM1) |
+
+## Core-operation round CN (candidates/op-round-CN/) (table written by the coordinator from three critiques, added 2026-12-14T15:23:08Z)
+
+**Round CN (full pace; deepening; 6 designers; 3 critics CCN1–CCN3; no validation; 0 fatal). Most original: CN2 (CCN2, CCN3), CN6 (CCN1). Boldest: CN6 (CCN2, CCN3), CN2 (CCN1). Finding: concepts reach Claude as their own instances; need is fair to hope and dread over a life; the join at 2 rules, 2 kinds of state, 7–8 exceptions.**
+
+| Id | Deepens | Core | Serious (CCN1/2/3) | Named by |
+|---|---|---|---|---|
+| CN1 | CM1 | the join written once; sequential store release | 2/2/0 | — |
+| CN2 | CM6, CM2 | concepts reach Claude as verbatim instances; Claude's words as acts only | 2/2/3 | original (CCN2, CCN3), boldest (CCN1) |
+| CN3 | CM6 | meaning survives satiation; instance gated | 1/2/1 | — |
+| CN4 | CM2 | need-free gates; stream bound; two-sided recall; exact act law | 1/2/1 | — |
+| CN5 | CM4, CM5 | stable range over speeds as one eigenproblem; plant floor | 1/1/1 | — |
+| CN6 | CM3 | composition compiled into the store by replay | 1/1/1 | original (CCN1), boldest (CCN2, CCN3) |

@@ -2,36 +2,36 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T14:54:52Z, after round CM; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T15:23:08Z, after round CN; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL widened; CM and CN deepen; CO widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL widened; CM and CN deepened; CO widens).
 
-**Status:** rounds CA–CM. No operation is fatal; none names a situation or builds an emotion category (eleven rounds running). No experiments were run.
+**Status:** rounds CA–CN. No operation is fatal; none names a situation or builds an emotion category (twelve rounds running). No experiments were run.
 
-### The main finding after round CM (deepening)
-- **The join is 2 write rules and 2 kinds of state with about 8 named exceptions in 4 groups (down from 17–25), and two unmet goals shown apart** (perception still learned offline; heavy tails in the live belief before a correction commits). All three critics agree with all six designs in place, given six settlements that add no state: one location-free metric for what the store keeps; one living sensor, with arousal read on the need-free channel; no need-dependent term in the commit's bar; every exit from the store inside the tick, atoms released one at a time; need in imagination by CM2's exactly weighted proposal; the motor noise floor as a body constant on face and voice only.
-- **Need without wishful belief now holds in perception, memory and imagination (CM2):** need may change only how sharply she perceives or recalls, never an expectation; a hopeful and a dire forecast are abandoned equally fast on the same evidence even when her model is wrong (per tick; over a stream it needs a bound, CCM1); no rule can be both exactly tuned to her decisions and blind to where she forecasts things are, which is why earlier forms checked hope and dread unequally. Need-tilted recall with exact weights is in essence Lieder, Griffiths and Hsu 2018 (CCM2).
-- **Readouts (CM6), most original for two critics:** valence is the tick's drop in her need cost, arousal how much the tick changed her belief, emotion concepts the causes her commit already made, read for what they forecast about her needs; nothing stored or written. New to affective science (CCM2): exact attribution of a feeling to its object, an exact split into outcome and coping, a valence–arousal envelope that flattens at satiation, and the dispute between dimensional and constructed accounts turned into a learned share. It sits in the rate-of-progress family (Carver–Scheier; Keramati–Gutkin). A concept's meaning must not vanish at satiation (CCM3: separate meaning from felt instance).
-- **Composed reads (CM3):** learning that is exactly zero without evidence (Fisher's identity), exact credit along a chain, nonlinearity between steps from her own regimes; CK5's single step is already an induction head. The gap to attention is closed only in the recurrent-reader sense (CCM2).
-- **The dyad in closed loop (CM4):** the loop between them runs only through her policy, so at satiation with a habit that does not read him its gain is exactly zero; a stability certificate for every speed matrix (Rosen; block diagonal stability, CCM2); two of its speed claims fail beyond the scalar case (CCM1).
-- **Perception at one reference design (CM5):** her read of another no longer depends on her own policy; what living can identify is only the product of the face correspondence and his copying gain.
-- **Picks:** most original CM6 (CCM2, CCM3), CM2 (CCM1); boldest CM2 (CCM2, CCM3), CM6 (CCM1).
+### The main finding after round CN (deepening)
+- **The join holds at 2 write rules, 2 kinds of state and 7–8 exceptions in 4 groups with all six designs (all three critics),** given four new settlements that add no state: one need-free fast filter carried inside the point, from which every need gate is read (for writes, the shadow under the strict K4 readings); one location-free, two-sided target for need in imagination and in speech; her act drawn exactly free of need; and the error bound stated with a rate of bad windows. Two goals stay unmet and shown apart: perception is still learned offline, and heavy tails still reach the live belief.
+- **Concepts reach Claude as their own instances (CN2), most original for two critics:** a learned concept is passed to Claude as a few of its own past moments, quoted verbatim in the approved snippet slots, never as a number, label or emotion variable; Claude's words come back only as her acts, never as evidence. Reading them as evidence would make her certainty grow from nothing (her uncertainty collapsed almost to zero in 20 turns in a check). Neutral under K9/Q36 (CCN3). Close prior work: mood-keyed retrieval for language agents (Emotional RAG). Claude's reinterpreting role (Principle 4) still has no route up (CCN3).
+- **Need over a whole stream (CN4):** hope and dread are treated alike exactly per tick and within a finite total over a life, with no bound needed on how wrong her model is, because every gate reads the need-free filter; recall in imagination should spread rather than sharpen (round CM's sign was wrong); her act's law is exactly need-free.
+- **Readouts deepened (CN3):** a concept's meaning survives satiation while its felt instance goes to zero; earlier accounts of valence and surprise placed exactly as special cases (CCN1: its form of affective charge is not Hesp's quantity).
+- **Composition compiled by replay (CN6), boldest for two critics:** replay stores the combined result of chained reads she has used, so k chained reads cost about log₂ k live steps, the depth a transformer needs; close to SR-Dyna and REMERGE (CCN2); compiled shortcuts can lock in unless valued by predictive gain (CCN3).
+- **The dyad at every speed (CN5):** the stable range over either learner's speed read exactly from one eigenproblem (largely Fiez–Ratliff's method, CCN2); the motor floor on face and voice only.
+- **Picks:** most original CN2 (CCN2, CCN3), CN6 (CCN1); boldest CN6 (CCN2, CCN3), CN2 (CCN1).
 
 ### Strongest line
-**CM1 as host** with CM2's location-free metric for the store and its weighted proposal in imagination, CM3's corrected read, CM4 with a motor-only floor, CM5's reference design, and CM6's reads with meaning and instance separated.
+**CN1 as host** with CN4's carried need-free filter and its location-free target and exact act law, CN6's learning rule and compiled sub-stochastic fields, CN5's eigenproblem, CN3's reads with gates from the need-free filter, and CN2's wire to Claude with its own draws treated as tape.
 
 ### What is still unsolved
-- The join written once with round CM's settlements.
-- How learned concepts reach Claude's words (K9/Q36 kept neutral).
-- Need over a stream, and across configurations.
-- The dyad at every reachable speed; perception at the command's real dimension.
-- Composition beyond one recurrent reader.
-- Slow scales (mood, temperament) and perception learned online.
+- Slow scales: mood and temperament (Long-term goal S6).
+- Perception learned by living (U1).
+- Heavy tails in the live belief (U2).
+- Claude's reinterpreting role: a route from her own words back into her state that is never evidence.
+- The fast conversational loop and turn timing.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -253,15 +253,76 @@ Newest first.
   - **The satiation constraint's note that "replays can feed the bond" (CCM3):** CM5's recognition of a person by how they answer her draws bears on it.
   - **Habit exponents (CCM3, CCM1):** the "on" side of the retention exponent ϑ_R would keep more detail of bad spells than good ones under CM1's store value; the repair (CM2's location-free metric in the store) removes that asymmetry.
   - **Readouts (CM6; CCM3):** whether reads of valence and arousal may drive her face is a choice within an already decided principle, not a switch. The default is that reads drive nothing. A form with innate reflexes keyed on reads would cross K13 and is dropped. With every need met, felt affect reads zero, which CCM3 finds acceptable because IS-9 binds behaviour, not reads.
+- **Round CN, beside your switches and recorded questions (context only; nothing asked):**
+  - **K9/Q36, `send_snippets` and retention (Q34) (CN2; CCN3, CCN2):** CN2 sends Claude a few verbatim spans of what she perceived, recalled and imagined, chosen by the tick, inside the already approved snippet template. CCN3 finds it neutral: no string is added to the approved digest, snippet selection is already state-dependent in the build, and under D104 a data-flow rule is not a behaviour rule, so it needs only a code review under the D107 guard, not your approval. It is bounded by the 30-day retention and `keep_slot_snippets`, which limit how much of a concept can ever reach Claude. CCN2 notes that which past text is sent to Anthropic would now depend on her state.
+  - **Her needs in her words, not her choices (CCN2):** with CN2 and CN4 joined, her open needs would show in what she brings up to Claude but never in how she values her acts. That departs from human affect-infusion findings by design.
+  - **K4 readings (ii) and (iii) (CCN3):** CN4 reads every need gate from the living channel, which would make two writes read his face and so quietly narrow those readings. The repair reads the gates for writes from the shadow.
+  - **`mourn.drains` (CCN3):** its neutral domain needs two places (the store's class set and the means of what she learned from him), and also covers CN4's learned proposal and CN6's compiled paths through him.
+  - **The round-AB singular-evening question (CCN3):** CN1's wording "kept whole and salient" reads like an answer. The store keeps a stretch only while it is worth its cost, which is not permanence, so the question stays open.
+  - **L27 reading (a) (CCN3):** under the current K4 typing its typing half is empty and only its bound has content. It has two faithful forms (restrict her acts, or restrict which of his replies she learns from), and only the first reopens the loop at satiation.
+  - **The face (Principle 8) (CCN3):** CN5's motor floor for the placeholder face is borrowed from population material as an upper bound, so the placeholder would jitter visibly. The likely source material is posed emotion sets, which would put emotion prototypes into her prior for reading faces. The repair uses naturalistic conversational material only.
 
-### What the next round (CN) would do (starts now; 6 designers, 3 critics; deepening)
-- **CN1:** the join written once with round CM's settlements: the location-free store metric, atoms released one at a time, the error bound counting signed curvature, one living sensor, no need term in the commit's bar, need in imagination by the weighted proposal, the motor floor on face and voice only, `mourn.drains` and curiosity's scope as independent rows, `seek.forecast`'s four cells written once; prior work credited (Guo–Ljung, Masreliez–Martin, Shao et al.); the final exception list.
-- **CN2:** concepts reaching Claude's words: how the learned concepts and reads are passed to Claude (verbatim spans of what she perceived and recalled, not named emotion variables), neutral under K9/Q36 and introducing no new fixed prompt text.
-- **CN3:** readouts deepened: a concept's meaning separated from its felt instance, the decomposition per index root, attribution when the gates move, arousal on the need-free channel, the exact relation to Hesp's affective charge and to Bayesian surprise, a tonic read as a measurement only.
-- **CN4:** need over time: CM2's equal-treatment result as a bound over a stream, the residual across configurations, the learning site written from imagined draws, Lieder et al. credited.
-- **CN5:** the dyad and the body at every speed: a read over the whole range of speed ratios, the motor floor's size from her plant's measured noise through the self-view, calibration weights at the command's real dimension, the look-change prior shift, both L27 readings written.
-- **CN6:** composition at scale: the read's learning statistics from exact scores, its universality restated for history-dependent weights, and composition beyond one recurrent reader (query accumulation or pointer doubling) at no new rule or kind of state.
+### What the next round (CO) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
+- **CO1 (new: multiscale averaging, homogenization and metastability):** slow scales, such as mood and temperament, as coarse-grainings of the one tick, with no new rule or kind of state.
+- **CO2 (new: computational pragmatics, Rational Speech Acts and signalling games):** the wire to Claude both ways: what her displays and quoted moments come to mean to Claude, convention formation with a frozen Claude, and a route by which her own spoken words can reshape her state (Claude's reinterpreting role) without ever being evidence.
+- **CO3 (new: causal representation learning, identifiable nonlinear ICA, self-supervised predictive representations):** perception learned by living, from her own interventions, closing the offline-perception gap.
+- **CO4 (new: extreme value theory and conformal calibration):** heavy tails in the live belief as a calibration problem, so one extreme observation cannot move her act without bound.
+- **CO5 (new: conversation analysis and turn-taking):** the fast conversational loop: turn onset, timing and repair as coordinates of the tick, with nothing named.
+- **CO6 (deepening):** the join written once with round CN's settlements.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 90: round CN done: concepts reach Claude as their own instances; need is fair to hope and dread over a whole life; the join stays at 2 rules, 2 kinds of state and 7–8 exceptions; none fatal (2026-12-14T15:23:08Z)
+
+**Nothing new is put to you.** Context is added beside K9/Q36, `send_snippets` and retention, K4 readings (ii) and (iii), `mourn.drains`, the round-AB singular-evening question, L27 reading (a) and the face (see your open list). Written by the coordinator from three critiques: CCN1 (mathematics), CCN2 (originality), CCN3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CN2 (CCN2, CCN3), CN6 (CCN1); boldest CN6 (CCN2, CCN3), CN2 (CCN1).
+
+| Design | Deepens | CCN1 serious/minor | CCN2 serious/minor | CCN3 serious/minor |
+|---|---|---|---|---|
+| CN1 the join written once | CM1, CM2, CM4 | 2/7 | 2/3 | 0/5 |
+| CN2 concepts reach Claude as their instances | CM6, CM2, CJ4 | 2/3 | 2/4 | 3/4 |
+| CN3 meaning and instance reads | CM6 | 1/5 | 2/3 | 1/4 |
+| CN4 need over a stream | CM2, CM3 | 1/5 | 2/3 | 1/3 |
+| CN5 rate pencil and plant floor | CM4, CM5 | 1/3 | 1/4 | 1/3 |
+| CN6 composition compiled by replay | CM3 | 1/3 | 1/4 | 1/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CN1, the join written once.** One living sensor whose precision need sets by a metric blind to hope versus dread; one bounded-influence Bayes step; one moment-conserving collapse that releases stored atoms one at a time at one price; the act through CM2's weighted proposal and a floor on face and voice; one commit by bets on local proper-score differences. 8 exceptions in 4 groups.
+  - CCN1: its error bound needs persistence on every window, which the floor gives only with high probability (repair: a bad-window form); its stream claim assumes too much shared between beliefs (repair: CN4's theorem); duplicates and negative values in release.
+  - CCN2: sequential release is backward greedy elimination (agglomerative information bottleneck; Bayesian coresets); it treats the need-free channel as a one-step read, against CN4.
+  - CCN3: no serious objection; its count should be given per switch row; its wording reads like an answer to the singular-evening question.
+- **CN2, concepts reach Claude as their instances.** Claude's context is the tick's own sample of what came to mind, verbatim spans in the approved slots; Claude's words return only as her acts, an ignorable design, so the correct update from them is the identity.
+  - CCN1: speech reads the need proposal unweighted, so under a location-dependent target it would read where her forecast lies (repair: CN4's two-sided target); her composition habit drifts like a Pólya urn (repair: type the draw as tape).
+  - CCN2: mood-keyed retrieval (Emotional RAG) and demonstration choice for latent concepts are close; the in-context naming step is a hypothesis; the ignorable-design typing and its false-certainty failure are new.
+  - CCN3: neutral under K9/Q36; ignores retention; Claude's reinterpreting role has no route up (repair: her spoken words as an optional key of recall, never evidence).
+- **CN3, meaning and instance reads.** Valence with gates read from belief and attributed exactly, arousal on the need-free channel, concepts with an ungated meaning and a gated instance; earlier accounts as exact special cases.
+  - CCN1: its affective-charge identity has Hesp's form but not Hesp's quantity.
+  - CCN2: Shapley shares credit roots the read does not use when roots depend on one another (repair: report proportional marginal effects too); the identities are standard; Rutledge et al. 2014 missing.
+  - CCN3: places the constructed-emotion layer in her own causes, while the brief puts the conceptual layer in Claude (repair: add a row for it).
+- **CN4, need over a stream.** Gates read from the need-free channel; a stream bound for equal treatment of hope and dread; a two-sided recall target in the code's metric; spread, not sharpening; the act exactly need-free by Poisson thinning.
+  - CCN1: the theorem needs a carried need-free filter, not a one-step read (repair: carry one inside the point).
+  - CCN2: under the exact act draw the tilt does nothing for the act (repair: keep it for speech, joining CN2); the theorem is built from standard filter-stability facts.
+  - CCN3: reading write gates from the living channel narrows K4 (ii) and (iii) (repair: the shadow for writes).
+- **CN5, rate pencil and plant floor.** The dyad's stable range over either learner's speed as one eigenproblem; global contraction at satiation; the floor as her plant's measured noise on face and voice; calibration weights; both L27 readings.
+  - CCN1: two results rest on an unsigned error bound (repair: CN1's signed form, or the cascade at satiation).
+  - CCN2: Fiez–Ratliff already reduce the timescale boundary to an eigenvalue problem with guardian maps; speeds as posterior covariances survive.
+  - CCN3: borrowed jitter likely from posed emotion sets (repair: naturalistic material only).
+- **CN6, composition compiled by replay.** Learning statistics from exact beam scores; two-source gates; replay compiles the composed jump laws of relation sequences into the store by squaring, giving log-depth composition over replayed content.
+  - CCN1: compiled fields drop the per-step relation choice and continuation probabilities (repair: compile sub-stochastic kernels).
+  - CCN2: SR-Dyna and REMERGE are close and uncited.
+  - CCN3: compiled shortcuts can lock in (repair: value by predictive gain, correct for the access advantage).
+
+### 3. How they relate (agreed by the critics)
+- CN1 is the host; CN4 replaces its body-read hold and imagination; CN2 consumes CN4's and CN6's draws; CN3 reads the tick with CN4's gate; CN5 contains CN1's floor; one need-free filter serves the gates, arousal and the store.
+
+### 4. New shared findings
+- **One carried need-free filter** makes need provably fair to hope and dread over a life.
+- **Claude's words are her acts, never evidence;** misreading them yields false certainty, not bias.
+- **Composition at transformer depth is reachable by consolidation,** not in context.
+- **Unmet goals:** perception by living, heavy tails, slow scales, and Claude's reinterpreting role.
 
 ## Report 89: round CM done: the join at 2 write rules, 2 kinds of state and about 8 exceptions; need never sets an expectation; readouts reach affective science; none fatal (2026-12-14T14:54:52Z)
 
