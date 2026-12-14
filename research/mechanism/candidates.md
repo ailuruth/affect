@@ -1193,3 +1193,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CZ4 | CY4 | flow-sensitive labels and the commit as a reader | 0/1/0 | boldest (CCZ2) |
 | CZ5 | CY3 | marks under the actual step | 1/1/1 | — |
 | CZ6 | CY6 | storage and retrieval on one record | 1/1/1 | original (CCZ3) |
+
+## Core-operation round DA (candidates/op-round-DA/) (table written by the coordinator from three critiques, added 2026-12-14T22:07:07Z)
+
+**Round DA (full pace; widening: 4 of 6 from new fields; 6 designers; 3 critics CCDA1–CCDA3; no validation; 0 fatal). Most original: DA2 (CCDA1, CCDA2), DA5 (CCDA3). Boldest: DA3 (CCDA1, CCDA3), DA5 (CCDA2). Finding: perceiving him through her own generator; every quantity in every admissible life; satiation as a boundary; the reading of "world" has three axes.**
+
+| Id | Starts from | Core | Serious (CCDA1/2/3) | Named by |
+|---|---|---|---|---|
+| DA1 | deepening | the keyed join on the lived body | 3/1/2 | — |
+| DA2 | provenance semirings (new) | every quantity carried in every admissible life | 2/2/2 | original (CCDA1, CCDA2) |
+| DA3 | behavioural ecology (new) | satiation is an absorbing boundary | 1/1/1 | boldest (CCDA1, CCDA3) |
+| DA4 | rational inattention (new) | the priced read | 1/1/1 | — |
+| DA5 | inverse graphics (new) | synthesis attention through her own generator | 2/2/1 | original (CCDA3); boldest (CCDA2) |
+| DA6 | deepening | one keyed family written and read in one life | 2/1/1 | — |

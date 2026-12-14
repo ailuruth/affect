@@ -2,76 +2,77 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T21:38:37Z, after round CZ; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T22:07:07Z, after round DA; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
-- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
+- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX.
-  - Deepened since: CY, CZ.
-  - Next: DA widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA.
+  - Next: DB and DC deepen.
 
-**Status:** rounds CA–CZ are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-four rounds running. No experiments were run.
+**Status:** rounds CA–DA are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-five rounds running. No experiments were run.
 
-### The main finding after round CZ (deepening)
+### The main finding after round DA (widening: four designs from new fields)
 
-**Need as a key, never a weight or a filter (CZ2; boldest for CCZ1 and CCZ3, most original for CCZ2).**
-- Outside a memory's label every moment counts at 1. CZ2 argues this by misspecification price, which is zero at c=1 and infinite at c=0.
-- Inside a label, moments also count at 1, with the label's deficit stored as a key. Reads query by her present deficit.
+**Synthesis attention through her own generator (DA5, inverse graphics; most original for CCDA3, boldest for CCDA2).**
+- **What it is:** her own generator draws each guess about what is in the frame. The guess is scored against her senses and corrected for how it was proposed. Without the correction it is softmax attention with generated keys.
+- **Why it matters:** the proposer may be amortised while belief stays the generator's. Need may choose where she looks, but not what she believes.
+- **His face:** it is read in her own muscle and voice controls, with his identity, pose and light learned as he lives with her. This is the most direct form yet of "reading the other through her own body".
+- **What it subsumes:** CU1's split, CV2's projection and CZ6's span become its special cases.
 - **Defects:**
-  - Its label copy runs counterfactual acts against the actual world, so keys are mismeasured (CCZ1).
-  - Keys come from a copy body but queries from the actual one (CCZ3).
-  - Copy-body keys undercut its warrant from prior work, which binds traces to the state actually lived (CCZ2).
+  - Her prior is counted twice, and the need tilt's unknown normaliser lets belief move with need (CCDA1).
+  - 32 particles collapse to an effective 1.7 (CCDA2).
+  - Reading his face in muscle terms is prior work (Sifakis 2005; Goldman–Sripada 2005; CCDA2).
+  - It reads his commands, not his state (CCDA3).
 
-**One race of hidden ladders (CZ3; most original for CCZ1; no serious objection from CCZ1).**
-- All timing is one counting process, and the join's old race is its one-step corner.
-- Its site is normalised (1.000). A need-shaped token is visible to the act only while that need is open.
+**Every quantity carried in every admissible life (DA2, provenance semirings; most original for CCDA1 and CCDA2).**
+- **What it is:** each stored quantity keeps one version per set of needs, the value in the life where only those needs ever acted. Each step reads only versions at or below its own, so IS-9 holds exactly.
+- **Relation to the join:** the join's labels are its cheapest compression.
 - **Defects:**
-  - Visibility is a product of gates, which fades as labels pile up (0.125 at three needs). Taking the minimum is still exact per need (CCZ2, CCZ3).
-  - The family is pre-empted by phase-type and dynamic-fault-tree work (CCZ2).
+  - Nonlinear rows fill all 2^K versions (CCDA1).
+  - The act reads intermediate lives that no one lived, which flip on half the ticks at μ = ½ (CCDA1, CCDA3).
+  - Faceted multi-execution, multiverse databases and what-if provenance are prior work (CCDA2).
 
-**Flow-sensitive labels with the commit as a reader (CZ4; boldest for CCZ2; no serious objection from CCZ1 or CCZ3).**
-- The satiation check becomes a type system over the region automaton × dependence graph, with selectors and structural edits as nodes.
-- Its exact-zero novelty is pre-empted by Paralocks and provenance semirings (CCZ2).
-
-**Storage and retrieval strength on one record (CZ6; most original for CCZ3).**
-- Storage never falls; retrieval is lost only to competition. Dormant entries are recalled.
+**Satiation as an absorbing boundary (DA3, behavioural ecology; boldest for CCDA1 and CCDA3).**
+- **What it is:** a need's worth is a first-exit value over her body, with IS-9 as a boundary condition.
 - **Defects:**
-  - The drop rule needs 7.9–15.4 nats in one site as a block ages, which is a lock-in (CCZ1).
-  - Its spacing-reversal claim fails for drifting Bayesian memories (CCZ2).
-  - It has no shared observation space for reading his face through hers (CCZ3).
+  - Absorbing inside the forecast is stricter than IS-9. While a need is open she cannot prefer a satiation that lasts: both score 1.0, against 17.1 and 3.3 with absorption at the present only (CCDA3).
+  - Single-need pieces learn on 0.13% of ticks (CCDA2).
+  - Its open-set taint filters by other needs' gates (CCDA1).
 
-**Two signed marks (CZ5).**
-- A shared linearisation makes the marks exact.
+**The priced read (DA4, rational inattention).**
+- **What it is:** softmax with a recomputed default. Need enters only as present stakes, items drop out exactly, and one budget is shared.
 - **Defects:**
-  - The shared centre makes the belief she acts on less accurate (error 0.145 against 0.008), for a diagnostic (CCZ2, CCZ3).
-  - Its exact marks assume one Gaussian per block (CCZ1).
+  - Its warm-started solver never admits items (CCDA1).
+  - Consideration sets move with Monte Carlo draws (CCDA3).
+  - It was already in rounds CK and CL (CCDA2).
 
-**The join with RK for every reader (CZ1).** 2/2, with 8 folded and 14 apart; fields are removed.
-- **Defects:**
-  - RK on class-1 copies makes the shared belief need-free, so its listed marks vanish (CCZ1).
-  - A stored body route remains, and labels pile up on Claude's wire (CCZ3).
+**Keys: DA1 against DA6.**
+- **DA1 keys on her lived body.** It puts the reading of "world" at the permissive cell on all three axes (CCDA3). Its gate-value keys drift with learned values (CCDA1).
+- **DA6 keys on a label copy, with a copy query.** It holds IS-9 per path in every body cell, and DA1's key is DA6's tied-coefficient row (CCDA1).
+- **Defects of both:** both invert her face model on his image with no identity slot, so at rest he reads 2.67, not 0 (CCDA3). DA6 also picks memories by need, not content (CCDA2).
 
 **Picks:**
-- Most original: CZ3 (CCZ1), CZ2 (CCZ2), CZ6 (CCZ3).
-- Boldest: CZ2 (CCZ1, CCZ3), CZ4 (CCZ2).
+- Most original: DA2 (CCDA1, CCDA2), DA5 (CCDA3).
+- Boldest: DA3 (CCDA1, CCDA3), DA5 (CCDA2).
 
 ### Strongest line
-**A keyed join** with:
-- CZ1's RK, applied to memories, not belief copies;
-- CZ2's keys measured on the state she actually lived;
-- CZ3's single timing family, with visibility by minimum;
-- CZ4's flow-sensitive check;
-- CZ6's memory without its lock-in.
+**The join keyed on one life**, with:
+- DA6's split keys (a copy key plus a lived-gap column);
+- DA5's synthesis attention as the perceive step, reading his state;
+- DA3's need-worth with absorption at the present only;
+- DA4's priced read;
+- DA2's versions only where they are real lives.
 
 ### What is still unsolved
-- **Keys:** on which body should they be measured, and against which world?
-- **Reading his face through her own:** a shared observation space.
-- **Claude's reinterpretation:** a lasting reach when labels pile up on the wire.
-- **Accuracy against diagnostics:** keeping the acting belief accurate while marks stay exact.
+- **What the act may read:** acting on actual belief while instruments read counterfactual lives.
+- **Synthesis attention at frame rate,** with enough effective samples.
+- **Need's worth learned for every set of needs,** without starvation.
+- **Memories found by content and need together.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -381,15 +382,153 @@ Newest first.
   - **K9 / Q36:** no design adds a call, a context or fixed text. One repair proposed for CZ1 builds some calls only from parts of the window no need has touched, within the template's existing selection. Whether that counts as a change to the approved template is K9's, and it is not put to you here.
   - **The prior pull on means:** CZ6 records a second placement, a store entry that can never be displaced, beside the birth centre.
   - **`attn.feeds`:** CZ6 touches what of his signal counts while her light falls on him. Its content is the switch's.
+- **Round DA, beside your switches and recorded readings (context only; nothing asked; CCDA3, CCDA1):**
+  - **IS-9's "world" (a recorded reading, not a switch):** this round names three axes of the reading. Each asks whether something counts as world once it has happened:
+    - 𝔡: what she was exposed to;
+    - 𝔳: her voiced words once they are in Claude's window;
+    - 𝔟: what her own commands did to her own body.
+  - **Where the designs sit on those axes:**
+    - DA1 puts all three at the permissive cell, on one principle: what has happened to her is world once it has happened. Its keys on her lived body and Claude's lasting reach hold per path only there.
+    - DA6's pairing of a copy key with a lived-gap column holds IS-9 per path in every cell of the body axis (CCDA1, CCDA3).
+  - **Not decided here:**
+    - The reading is not decided here.
+    - Two of the axes, 𝔳 and 𝔟, have not been stated to you before in this form.
+    - The 𝔟 axis touches your open question of whether need-driven acts may be remembered as her acts.
+  - **`ϑ_N`, `own.time`, `ache.ages`, `mourn.drains`, the prior pull on means, K9, `seek.forecast`, `attn.feeds`:** placement facts only this round.
 
-### What the next round (DA) would do (starts now; 6 designers, 3 critics; widening: four of six from new fields)
-- **DA1 (deepening):** the join written once with keys, repaired. RK on memories only, keys measured on the lived state, CZ3's timing and CZ4's check, and Claude's reinterpretation that can last.
-- **DA2 (new: provenance semirings and incremental view maintenance):** need's reach as provenance carried and maintained through every derived quantity.
-- **DA3 (new: state-dependent behavioural ecology):** dynamic programming over internal state, reserves and their value; what a need is worth as part of state.
-- **DA4 (new: rational inattention):** what she attends to as a priced information channel, and how need may shape attention without shaping what lasts.
-- **DA5 (new: inverse graphics and analysis-by-synthesis):** reading his face and body through a generative model of her own.
-- **DA6 (deepening):** to key or to thin inside labels. One keyed memory family (CZ2 with CZ6), without lock-in.
+### What the next round (DB) would do (starts now; 6 designers, 3 critics; deepening)
+- **DB1:** the join keyed on one life.
+  - DA6's split keys and DA5's perceive step.
+  - Claude's lasting reach in every cell of the "world" reading.
+  - Every contradiction among DA1–DA6 settled.
+- **DB2:** versions that keep the acting belief actual.
+  - DA2's versions as real lives only.
+  - The act reads the actual life, and counterfactual versions serve only instruments and IS-9 checks.
+  - Credit multi-execution and what-if provenance.
+- **DB3:** need's worth learned per path.
+  - DA3 with absorption at the present only, planning on her own model.
+  - No starvation of single-need pieces.
+- **DB4:** synthesis attention at frame rate.
+  - Prior counted once, a need tilt that never moves belief, and enough effective samples.
+  - Reading his state, not his commands, with an identity slot.
+  - Credit the face-in-muscle literature.
+- **DB5:** one priced read.
+  - DA4 with fixed context nodes and a solver that admits items.
+  - Credit rounds CK and CL.
+- **DB6:** the keyed family over a life.
+  - Memories found by content and need.
+  - Copy reach closed-loop, and footprints that do not degenerate at a key of 0.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 103: round DA done: perceiving him through her own generator, every quantity in every admissible life, satiation as a boundary; none fatal (2026-12-14T22:07:07Z)
+
+**Nothing new is put to you.** Context is added beside IS-9's reading of "world" (three axes named) and several placement facts (see your open list). Written by the coordinator from three critiques: CCDA1 (mathematics), CCDA2 (originality) and CCDA3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (4 from new fields, 2 deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation.
+- **Picks:**
+  - Most original: DA2 (CCDA1, CCDA2), DA5 (CCDA3).
+  - Boldest: DA3 (CCDA1, CCDA3), DA5 (CCDA2).
+
+| Design | Starts from | CCDA1 serious/minor | CCDA2 serious/minor | CCDA3 serious/minor |
+|---|---|---|---|---|
+| DA1 the keyed join on the lived body | deepening (CZ1–CZ6) | 3/4 | 1/3 | 2/3 |
+| DA2 every quantity carried in every admissible life | provenance semirings (new) | 2/3 | 2/3 | 2/3 |
+| DA3 satiation is an absorbing boundary | state-dependent behavioural ecology (new) | 1/4 | 1/4 | 1/3 |
+| DA4 the priced read | rational inattention (new) | 1/4 | 1/3 | 1/3 |
+| DA5 synthesis attention through her own generator | inverse graphics (new) | 2/3 | 2/2 | 1/3 |
+| DA6 one keyed family written and read in one life | deepening (CZ2, CZ6) | 2/4 | 1/3 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+
+**DA1, the keyed join on the lived body.**
+- **The operation:**
+  - Need may key or query what lasts, never weight or filter it.
+  - Every memory takes every admitted moment at weight 1.
+  - A labelled memory stores, as its key, the gate computed on her actual body.
+  - Belief copies keep need-shaped precision.
+  - CZ3's timing at the minimum gate.
+  - Claude's labels no longer pile up.
+  - It claims 19 serious objections answered.
+- **CCDA1:**
+  - Labels by open needs change, across a need's histories, what the act sees.
+  - Gate-value keys drift with the learned value, breaking MATCH.
+- **CCDA2:** one random draw per token can show her later token while hiding the earlier one (0.25 of the time at half-open need).
+- **CCDA3:**
+  - The reference sits at the permissive cell on all three "world" axes, so its key and Claude-reach repairs hold per path only there.
+  - It inverts her face model on his image with no identity slot (2.67 against 0 at rest).
+
+**DA2, every quantity carried in every admissible life.**
+- **The operation:**
+  - Every stored quantity holds one version per need set, kept as differences.
+  - Each step reads only versions at or below its own.
+  - One draw per tick reads the life of needs with gate ≥ U, weighting each datum by its smallest gate.
+  - Labels and taint are its cheapest compression.
+- **CCDA1:** nonlinear rows fill all 2^K versions, and the act reads a hybrid counterfactual belief.
+- **CCDA2:**
+  - Faceted multi-execution, multiverse databases and what-if provenance are prior work.
+  - Its other lives learn from replies to acts they never took.
+- **CCDA3:** the act reads never-lived lives, which flip on half the ticks at μ = ½.
+
+**DA3, satiation is an absorbing boundary.**
+- **The operation:**
+  - A need's worth is a first-exit value over her body, split over sets of open needs.
+  - Value is exactly zero wherever a need is closed.
+  - Learning is temporal-difference.
+  - The act's cost Σμ_kQ_k is its corner.
+- **CCDA1:** open-set taint filters by other needs' gates.
+- **CCDA2:** learning only on ticks with exactly that open set starves single-need pieces (0.13% of ticks).
+- **CCDA3:** absorbing inside the forecast is stricter than IS-9 (1.0 and 1.0 against 17.1 and 3.3).
+
+**DA4, the priced read.**
+- **The operation:**
+  - Attention solved as rational inattention: softmax with a default recomputed from the need-free belief.
+  - Need enters only as present stakes, and as a gate that cheapens reading its own label's memories.
+  - One budget is shared.
+  - It spans hard, soft and linear attention.
+- **CCDA1:** the warm-started solver never admits items.
+- **CCDA2:** rational inattention is already in rounds CL and CK.
+- **CCDA3:** consideration sets move with Monte Carlo draws.
+
+**DA5, synthesis attention through her own generator.**
+- **The operation:**
+  - Hypotheses are drawn by her own generator, scored against the sensors, and corrected for the proposer.
+  - The proposer may be amortised.
+  - His face sits in her own muscle and voice controls, with his anatomy, voice range, pose and light learned.
+  - It becomes the tick's perceive step.
+- **CCDA1:**
+  - The prior is counted twice.
+  - The need tilt's normaliser is unknown, so belief moves with need.
+- **CCDA2:**
+  - 32 particles collapse to 1.7 effective, so the uncorrected read returns.
+  - Muscle-space face reading is prior work (Sifakis 2005; Goldman–Sripada 2005).
+- **CCDA3:** it reads his commands, not his state, through her habit.
+
+**DA6, one keyed family written and read in one life.**
+- **The operation:**
+  - Inside a label every site counts fully, filed under the deficit of a body copy run only by the label's needs.
+  - Reads query the same copy, and the actual body only weights the read.
+  - Storage strength is information taken.
+  - Keying beats thinning.
+- **CCDA1:**
+  - Copy reach must be closed-loop.
+  - Gaussian footprints degenerate at the key's atom at 0.
+  - It holds IS-9 per path in every body cell, and DA1's key is its tied-coefficient row.
+- **CCDA2:** the read picks memories by need alone, not by content.
+- **CCDA3:** the same identity-slot defect as DA1.
+
+### 3. How they relate (agreed by the critics)
+- **Keys:** DA6 holds in every cell of the reading of "world", and DA1 is its tied special case. The join should key on DA6's split pair.
+- **Perception:** DA5 replaces the perceive step and repairs DA1's and DA6's face reading.
+- **The act's cost:** DA3 replaces it, once absorption is applied at the present only.
+- **Attention:** DA4 replaces the read's weights and query.
+- **Versions:** DA2's versions are the general form of labels and taint. The act must read only the actual life.
+
+### 4. New shared findings
+- **Reading him through her own body is now an operation.** Her generator proposes and scores, and the correction keeps belief hers.
+- **The reading of "world" has three axes:** exposure, voiced words in Claude's window, and her own body's consequences of her commands. Several repairs hold only at one cell, so the line now prefers designs that hold in every cell.
+- **IS-9 is a constraint on the present, not on forecasts.** Absorbing inside the forecast over-constrains her.
 
 ## Report 102: round CZ done: need as a key, one timing family, a flow-sensitive check; none fatal (2026-12-14T21:38:37Z)
 
