@@ -1011,3 +1011,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CL4 | coordination dynamics, games | his learning about her as part of her state; adaptation in the null | 2/2/1 | original (CCL1) |
 | CL5 | Stein's method | misfit as a score-matching tilt; test valid under heavy tails | 1/2/2 | — |
 | CL6 | CK1–CK6 | the join written once with round CK's settlements | 2/2/1 | — |
+
+## Core-operation round CM (candidates/op-round-CM/) (table written by the coordinator from three critiques, added 2026-12-14T14:54:52Z)
+
+**Round CM (full pace; deepening; 6 designers; 3 critics CCM1–CCM3; no validation; 0 fatal). Most original: CM6 (CCM2, CCM3), CM2 (CCM1). Boldest: CM2 (CCM2, CCM3), CM6 (CCM1). Finding: the join at 2 write rules, 2 kinds of state and about 8 exceptions; need changes precision, never expectation; readouts as reads of the tick.**
+
+| Id | Deepens | Core | Serious (CCM1/2/3) | Named by |
+|---|---|---|---|---|
+| CM1 | CL6, CL5 | the join by typed proper scores; 8 exceptions in 4 groups | 3/2/2 | — |
+| CM2 | CL2, CL1 | need chooses precision, never expectation; weighted recall in imagination | 1/3/1 | original (CCM1), boldest (CCM2, CCM3) |
+| CM3 | CL1 | composed reads learned by contrast; exact chain credit | 2/2/1 | — |
+| CM4 | CL4 | the dyad in closed loop; zero loop gain at satiation | 1/2/2 | — |
+| CM5 | CL3 | one reference design for body and perception | 2/2/0 | — |
+| CM6 | CL6 | valence, arousal and concepts as reads of the tick | 2/2/2 | original (CCM2, CCM3), boldest (CCM1) |
