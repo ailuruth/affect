@@ -1037,3 +1037,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CN4 | CM2 | need-free gates; stream bound; two-sided recall; exact act law | 1/2/1 | — |
 | CN5 | CM4, CM5 | stable range over speeds as one eigenproblem; plant floor | 1/1/1 | — |
 | CN6 | CM3 | composition compiled into the store by replay | 1/1/1 | original (CCN1), boldest (CCN2, CCN3) |
+
+## Core-operation round CO (candidates/op-round-CO/) (table written by the coordinator from three critiques, added 2026-12-14T15:52:55Z)
+
+**Round CO (full pace; widening, five new fields; 6 designers; 3 critics CCO1–CCO3; no validation; 0 fatal). Most original: CO2 (CCO1, CCO3), CO4 (CCO2). Boldest: CO3 (all three). Finding: every new field enters the join at 2 rules and 2 kinds of state; her manner does not yet learn by living.**
+
+| Id | Starts from | Core | Serious (CCO1/2/3) | Named by |
+|---|---|---|---|---|
+| CO1 | multiscale averaging | mood and temperament as slow reads of the tick | 1/2/1 | — |
+| CO2 | pragmatics, signalling games | two readings of every signal; words move attention, never belief | 2/3/1 | original (CCO1, CCO3) |
+| CO3 | identifiable nonlinear ICA | perception chart learned by living | 3/3/1 | boldest (all three) |
+| CO4 | extreme value theory, conformal | calibrated tail transport | 1/2/1 | original (CCO2) |
+| CO5 | conversation analysis | timing as a race on a two-party projection | 1/3/1 | — |
+| CO6 | CN1–CN6 | the join with CN settled | 1/2/2 | — |

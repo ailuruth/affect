@@ -686,3 +686,5 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-14T14:55Z round CN start: 6 designers (all deepening), 3 critics
 - 2026-12-14T15:23Z round CN end: CN1–CN6 + critics CCN1–CCN3, 0 fatal; Report 90
 - 2026-12-14T15:23Z round CO start: 6 designers (five on new fields), 3 critics
+- 2026-12-14T15:52Z round CO end: CO1–CO6 + critics CCO1–CCO3, 0 fatal; Report 91
+- 2026-12-14T15:53Z round CP start: 6 designers (deepening), 3 critics

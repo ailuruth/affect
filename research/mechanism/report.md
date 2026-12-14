@@ -2,35 +2,36 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T15:23:08Z, after round CN; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T15:52:55Z, after round CO; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL widened; CM and CN deepened; CO widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO widened; CP and CQ deepen; CR widens).
 
-**Status:** rounds CA–CN. No operation is fatal; none names a situation or builds an emotion category (twelve rounds running). No experiments were run.
+**Status:** rounds CA–CO. No operation is fatal; none names a situation or builds an emotion category (thirteen rounds running). No experiments were run.
 
-### The main finding after round CN (deepening)
-- **The join holds at 2 write rules, 2 kinds of state and 7–8 exceptions in 4 groups with all six designs (all three critics),** given four new settlements that add no state: one need-free fast filter carried inside the point, from which every need gate is read (for writes, the shadow under the strict K4 readings); one location-free, two-sided target for need in imagination and in speech; her act drawn exactly free of need; and the error bound stated with a rate of bad windows. Two goals stay unmet and shown apart: perception is still learned offline, and heavy tails still reach the live belief.
-- **Concepts reach Claude as their own instances (CN2), most original for two critics:** a learned concept is passed to Claude as a few of its own past moments, quoted verbatim in the approved snippet slots, never as a number, label or emotion variable; Claude's words come back only as her acts, never as evidence. Reading them as evidence would make her certainty grow from nothing (her uncertainty collapsed almost to zero in 20 turns in a check). Neutral under K9/Q36 (CCN3). Close prior work: mood-keyed retrieval for language agents (Emotional RAG). Claude's reinterpreting role (Principle 4) still has no route up (CCN3).
-- **Need over a whole stream (CN4):** hope and dread are treated alike exactly per tick and within a finite total over a life, with no bound needed on how wrong her model is, because every gate reads the need-free filter; recall in imagination should spread rather than sharpen (round CM's sign was wrong); her act's law is exactly need-free.
-- **Readouts deepened (CN3):** a concept's meaning survives satiation while its felt instance goes to zero; earlier accounts of valence and surprise placed exactly as special cases (CCN1: its form of affective charge is not Hesp's quantity).
-- **Composition compiled by replay (CN6), boldest for two critics:** replay stores the combined result of chained reads she has used, so k chained reads cost about log₂ k live steps, the depth a transformer needs; close to SR-Dyna and REMERGE (CCN2); compiled shortcuts can lock in unless valued by predictive gain (CCN3).
-- **The dyad at every speed (CN5):** the stable range over either learner's speed read exactly from one eigenproblem (largely Fiez–Ratliff's method, CCN2); the motor floor on face and voice only.
-- **Picks:** most original CN2 (CCN2, CCN3), CN6 (CCN1); boldest CN6 (CCN2, CCN3), CN2 (CCN1).
+### The main finding after round CO (widening: five new fields)
+- **All five new fields enter the join with no new rule and no new kind of state (all three critics):** with any of them it stays at 2 write rules and 2 kinds of state, with 8–10 exceptions depending on how a few approximation and typing clauses are counted.
+- **Perception learned by living (CO3, boldest for all three critics):** the map from her sensed features to what she perceives is one more block of her state, learned by the tick's own update and made identifiable by her own random acts, the world's switching and the commit's price. Still offline: the sensors themselves and, under the strict K4 readings, the bridge between her rendered face and a human face. Repairs: a declared noise floor for her self-view (otherwise the likelihood is unbounded); the words chart must never learn from her own words heard back, which are Claude's drafts; closer prior work (NCTRL, BISCUIT) to credit.
+- **Heavy tails bounded (CO4, most original for CCO2):** surprise beyond a self-calibrating threshold is pulled back, so one extreme moves her belief and act a bounded amount while a cluster of extremes restores full updating. Its claim to move no expectation fails on the mixture weights (two critics' checks: 0.50 → 0.46, and 0.558 against 0.5); the repair treats a pulled-back observation as censored, which is exact Bayes. Under K4 (ii)/(iii) the level needs a second copy.
+- **Two readings of every signal (CO2, most original for CCO1 and CCO3):** what its source meant (evidence; exactly nothing for her own words, her face and Claude's output) and what it literally means (learned from his speech). The gap moves only her attention and what comes to mind, never belief. So her own words can reshape her without being evidence: Principle 4's first upward route. It sides the interpretation dispute by construction (CCO3); a recall row would let both sides be learned.
+- **Slow scales as averages of the tick (CO1):** mood and temperament are reads of the tick's slow spectrum, never stored; satiation and fairness to hope and dread survive averaging. Its noise formula drops a cross term (half the true variance; CCO1).
+- **The fast conversational loop (CO5):** timing as a continuous-time race over every party's channels with a look-ahead value for her own moves; nothing named. Stability of the switching pair is not yet shown (CCO1).
+- **The round's main defect (CCO3, CCO1):** at the reference row her habit learns only from its own draws, so her manner wanders rather than being learned by living. The repair extends the tape clause to every coordinate; a route by which her manner is learned through her own body reading him is a round-CP slot.
+- **Picks:** most original CO2 (CCO1, CCO3), CO4 (CCO2); boldest CO3 (all three).
 
 ### Strongest line
-**CN1 as host** with CN4's carried need-free filter and its location-free target and exact act law, CN6's learning rule and compiled sub-stochastic fields, CN5's eigenproblem, CN3's reads with gates from the need-free filter, and CN2's wire to Claude with its own draws treated as tape.
+**CO6 as host** (the join with round CN settled: 2 rules, 2 kinds of state, 8 exceptions at the reference rows), with CO4's tail operation as censored conditioning, CO3's chart with a declared noise floor, CO1's slow reads, CO5's race on timing coordinates, and CO2's frame and CO6's word key as two rows of one upward port.
 
 ### What is still unsolved
-- Slow scales: mood and temperament (Long-term goal S6).
-- Perception learned by living (U1).
-- Heavy tails in the live belief (U2).
-- Claude's reinterpreting role: a route from her own words back into her state that is never evidence.
-- The fast conversational loop and turn timing.
+- Her manner (display, timing, composition) learned by living, not wandering.
+- Identification of the perception chart's residual block and of the graph before the chart is identified (CO3).
+- Stability of the fast conversational loop as a switching system (CO5).
+- Whether Principle 4's upward route may move a forecast (CO6's word key) or only attention (CO2's frame).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -261,15 +262,74 @@ Newest first.
   - **The round-AB singular-evening question (CCN3):** CN1's wording "kept whole and salient" reads like an answer. The store keeps a stretch only while it is worth its cost, which is not permanence, so the question stays open.
   - **L27 reading (a) (CCN3):** under the current K4 typing its typing half is empty and only its bound has content. It has two faithful forms (restrict her acts, or restrict which of his replies she learns from), and only the first reopens the loop at satiation.
   - **The face (Principle 8) (CCN3):** CN5's motor floor for the placeholder face is borrowed from population material as an upper bound, so the placeholder would jitter visibly. The likely source material is posed emotion sets, which would put emotion prototypes into her prior for reading faces. The repair uses naturalistic conversational material only.
+- **Round CO, beside your switches and recorded questions (context only; nothing asked):**
+  - **ϑ_N, "may need-driven acts be remembered" (CCO3, CCO1):** at its 0 setting her habit (her manner of display, timing and composition) learns only from its own draws, so it does not learn by living and wanders without a pull back. The search's own typing repair (extend the tape clause to every coordinate, so the habit is frozen where it would only wander) is independent of the switch. A route by which her manner is learned by living through her own body reading him is proposed for round CP.
+  - **The recorded prior pull on means (CN1 §9; CCO3, CCO1):** it decides whether her temperament stays stable across restarts and upgrades of Claude. With it, the neutral directions wander within a bounded range; without it (and without the tape repair), an upgrade's mark on those directions is permanent (CO1).
+  - **K4 readings (ii) and (iii) (CCO3):** CO4's calibration level, written only from the shadow under those readings, never adapts on his face and voice channels, so a real change in his displays never registers exactly. The repair splits the level as CO6 splits the gates (one copy for conditioning, one from the shadow for writes). Under those readings IS-9 holds per gate source.
+  - **`own.time` (CCO3):** CO4's calibration clock (how fast the threshold adapts) is where that switch would act, if set.
+  - **`mourn.drains`, K9/Q36, `seek.forecast`, L27 and Principle 8 (CCO3):** placement facts only. CO2's two readings and CO6's word key send nothing new to Claude; CO3's chart on his face is learned from her own self-view.
 
-### What the next round (CO) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
-- **CO1 (new: multiscale averaging, homogenization and metastability):** slow scales, such as mood and temperament, as coarse-grainings of the one tick, with no new rule or kind of state.
-- **CO2 (new: computational pragmatics, Rational Speech Acts and signalling games):** the wire to Claude both ways: what her displays and quoted moments come to mean to Claude, convention formation with a frozen Claude, and a route by which her own spoken words can reshape her state (Claude's reinterpreting role) without ever being evidence.
-- **CO3 (new: causal representation learning, identifiable nonlinear ICA, self-supervised predictive representations):** perception learned by living, from her own interventions, closing the offline-perception gap.
-- **CO4 (new: extreme value theory and conformal calibration):** heavy tails in the live belief as a calibration problem, so one extreme observation cannot move her act without bound.
-- **CO5 (new: conversation analysis and turn-taking):** the fast conversational loop: turn onset, timing and repair as coordinates of the tick, with nothing named.
-- **CO6 (deepening):** the join written once with round CN's settlements.
+### What the next round (CP) would do (starts now; 6 designers, 3 critics; deepening)
+- **CP1 (CO6 with CO1–CO5):** the join written once with round CO's parts; the habit settlement; Theorem S with switching weights and one calibration block; the final count.
+- **CP2 (CO4):** heavy tails as censored conditioning: exact Bayes on the coarsened innovation, the martingale under switching configurations, the level split under strict K4 readings.
+- **CP3 (CO3):** the lived chart made well posed and identified: a noise floor, the residual block, chart and graph learned jointly, the words chart reading only other parties' words.
+- **CP4 (CO2 with CO6's word key):** Principle 4's upward route as one port with two rows (attention and recall), need kept out by likelihood weighting, so both sides of the interpretation dispute can be learned.
+- **CP5 (manner learned by living; CO5 and the habit):** her display and timing habits learned through her own body reading him, without need; the fast loop's stability as a switching system; the act's exact law on timing coordinates.
+- **CP6 (CO1):** slow scales corrected (the cross term, the habit's neutral directions under the settlement, the upgrade bound) over the whole join.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 91: round CO done (widening): perception learned by living, heavy tails bounded, her own words reshape her without being evidence, slow scales as averages; all enter the join at 2 rules and 2 kinds of state; none fatal (2026-12-14T15:52:55Z)
+
+**Nothing new is put to you.** Context is added beside ϑ_N, the prior pull on means, K4 readings (ii) and (iii), `own.time` and several placement facts (see your open list). Written by the coordinator from three critiques: CCO1 (mathematics), CCO2 (originality), CCO3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (five on new fields, one deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CO2 (CCO1, CCO3), CO4 (CCO2); boldest CO3 (CCO1, CCO2, CCO3).
+
+| Design | Starts from | CCO1 serious/minor | CCO2 serious/minor | CCO3 serious/minor |
+|---|---|---|---|---|
+| CO1 slow scales as averages of the tick | multiscale averaging, metastability | 1/6 | 2/3 | 1/5 |
+| CO2 two readings of every signal | pragmatics, signalling games | 2/6 | 3/3 | 1/4 |
+| CO3 the lived chart | identifiable nonlinear ICA, causal representation learning | 3/4 | 3/2 | 1/4 |
+| CO4 calibrated tail transport | extreme value theory, conformal calibration | 1/5 | 2/3 | 1/4 |
+| CO5 race on a two-party projection | conversation analysis, turn-taking | 1/5 | 3/3 | 1/4 |
+| CO6 the join with CN settled | CN1–CN6 (deepening) | 1/5 | 2/2 | 2/4 |
+
+### 2. The six operations, with each critic's main objections
+- **CO1, slow scales as averages of the tick.** One averaging map finds a gap in the spectrum of the tick's transition kernel and returns the slow law above it (averaged drift, noise, the fast part's stationary law); applied again, metastable sets and exit rates. Mood is the first gap's read, temperament the second's. Every output is a read.
+  - CCO1: its Green–Kubo noise formula drops the cross term between the tick's noise and the next fast state (0.50 against a true 1.00); repair with martingale increments.
+  - CCO2: SGD diffusion with Kramers escape and stabilised forgetting pre-empt its exit-time results in form; its claim that SSMs have no metastable basins holds only open-loop.
+  - CCO3: it finds that her habit's directions have no restoring force and that an upgrade's mark there is permanent, but files this as an illustration; against S6 it is a failure, repaired by the tape clause or the prior pull.
+- **CO2, two readings of every signal.** A pragmatic reading (by its producer's law; evidence; exactly null for her own words, face and Claude's output) and a literal reading (a shared meaning learned from his speech); their gap moves only attention and what comes to mind for speech.
+  - CCO1: the literal reading is ill-typed for stored signals (evaluated at the present latent, produced by a past one); pair agreement helps only with calibrated draws (0.26 → 0.15 otherwise).
+  - CCO2: the null for self-produced signals is pre-empted by Ortega et al. 2021 (credited in round CE) and corollary discharge; "she cannot persuade herself in expectation" holds for the belief's mean, not for nonlinear reads of it; convention formation is iterated learning (Griffiths–Kalish).
+  - CCO3: it sides the interpretation dispute by construction; repair: a recall row with a likelihood weight, so need cannot leak and both sides are learnable.
+- **CO3, the lived chart.** Perception as a learned invertible map of each sensed channel, a block of state learned by the tick at one site with a volume term; identified by her random acts, the world's switching and the commit's price.
+  - CCO1: with today's noiseless render its self-view likelihood is unbounded (repair: a declared noise floor); its iVAE step assumes a diagonal innovation the tick does not have; its no-false-edge claim holds only in the current chart.
+  - CCO2: LEAP, TDRL, NCTRL and BISCUIT are uncited; the residual block is unidentified up to an infinite group; the sparsity argument is circular before identification.
+  - CCO3: the words chart learns from her own words heard back, Claude's drafts, which the return typing forbids (repair: only other parties' words are sites).
+- **CO4, calibrated tail transport.** Each conditioning copy's innovation is moved along its ray: unchanged inside an adaptive-conformal threshold with a fixed long-run exceedance rate, capped beyond it, and later transported by a generalised Pareto law once a tail edit commits. Odd, need-free, leaves covariances untouched.
+  - CCO1 and CCO2: its mixture weight line is not Bayes, so it moves an expectation (0.50 → 0.46; 0.558 against 0.5); repair: censoring above the cap.
+  - CCO2: quantile-tracked clipping and χ² gating should be credited for the threshold part.
+  - CCO3: under K4 (ii)/(iii) the level never adapts on his channels; repair: split the level as CO6 splits the gates.
+- **CO5, race on a two-party projection.** One continuous-time occupancy chain over every party's channels, projected forward; she acts only on her own transitions at the habit's rates times e^(−ΔV), V from a partially controlled HJB. Launch, release and the causal act are derived, not built.
+  - CCO1: stability of the switching pair (occupancy, fast state) is not implied by stability of each piece.
+  - CCO2: the KL-control form is Levine 2018 (credited in round CC); turn-taking models with projection exist and need credit.
+  - CCO3: at satiation her timing is a corpus's and the habit learns nothing by living (repair: CP5).
+- **CO6, the join with CN settled.** CN1 with a carried need-free filter and shadow, one location-free target, the exact act law, the error bound in moment form (correcting CCN1's repair), release at V ≤ 0, compiled sub-stochastic fields, and a word key as Principle 4's first upward route. 2 rules, 2 kinds, 8 exceptions; 9–15 with switch rows.
+  - CCO1: its habit diffuses without bound over a life at satiation.
+  - CCO2: the error-bound correction is right; credit list incomplete.
+  - CCO3: the word key, built from need-tilted speech, lets need reach the need-free filter (breaking Theorem S); the tape clause stops at one coordinate.
+
+### 3. How they relate (agreed by the critics)
+- CO6 is the host. CO4 closes CO6's named weakest point (heavy tails reaching the gates). CO3 needs the same noise floor CO6's source clause leaves undeclared. CO5's timing habit closes the slow loop that CO1 assumed open, so CO1's uniqueness holds off timing coordinates only. CO2's frame and CO6's word key are two rows of one upward port, neither a special case of the other.
+
+### 4. New shared findings
+- **Every widening this round enters the join at zero new rules and zero new kinds of state.**
+- **Her manner does not yet learn by living:** the habit learns only from its own draws; the tape repair freezes it, and a route through her own body reading him is the next deepening.
+- **Censoring, not clipping, keeps tail-robust belief exact Bayes.**
+- **Principle 4 has its first upward routes,** with need kept out by likelihood weighting.
 
 ## Report 90: round CN done: concepts reach Claude as their own instances; need is fair to hope and dread over a whole life; the join stays at 2 rules, 2 kinds of state and 7–8 exceptions; none fatal (2026-12-14T15:23:08Z)
 
