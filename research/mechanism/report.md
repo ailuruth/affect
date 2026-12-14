@@ -2,36 +2,35 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-13T05:21:17Z, after round CA; your direction of 2026-12-13)
+## Summary: where the search stands (updated 2026-12-14T05:30:56Z, after round CB; your direction of 2026-12-13)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated for now. One round per day at 14:00 KST, 2 designers and 1 critic.
 
-**Status:** round CA gave two operations; neither is fatal and neither names a situation. No experiments were run.
+**Status:** rounds CA and CB; no operation is fatal and none names a situation. No experiments were run.
 
-### The main finding after round CA
-- **CA1, evidential re-entrant attention (most original).**
-  - Her state is a memory of uncertain items (mean, spread, evidence count). Every input is one kind of thing, a partial observation, and one rule both reads it (attention over items) and writes it back (an evidence-weighted update).
-  - Predicting, filling in, reading him in her own face and voice, and the pull of a need are all the same rule with different coordinates observed; a need's effect is zero at satiation by construction.
-  - Forgetting fades only the evidence; content is never erased, so an unused memory goes quiet and can win again.
-  - **Weak points (CCA1):** action and the body sit outside the operation; one shared key/query map makes its "softmax attention as a special case" hold only for tied attention; its slow time scales (1 s to 30 days) are set by hand. Much of its machinery has published precedents (mixture completion, forgetting online EM, EM-adapted attention), so its novelty is in the combination.
-- **CA2, mobility flow (boldest).**
-  - Her state is a set of tokens moving under one learned energy, whose gradient includes attention. Each coordinate of each token learns its own rate of change (from one frame to months), chosen by what it holds. Perception, memory, action and change while he is away all come from one continuous law, with no write rule.
-  - **Weak points (CCA1):** the special cases it claims (any dissipative field, S4, attention) hold for the abstract form, not for what is written (diagonal rates include only diagonal SSMs); memory has no evidence variable, so re-opening a memory can erase it; its slowest rate is set by hand; content-chosen time scales were partly anticipated by gated RNNs.
-- **The two join in one direction (CCA1):** CA1's write is exactly a natural-gradient step of CA2's flow on CA2's own energy, with each rate derived as inverse accumulated evidence instead of learned. Neither, as written, is a special case of the other.
+### The main finding after round CB
+- **CB1, the evidential mobility flow (boldest).** The join from round CA written as one operation: one function, the tempered surprise of a partial observation under her memory, serves as her memory's update, her training loss and her action.
+  - **Re-derived by the critic:** CA1's write is a natural-gradient step of the flow; energy never rises under held input; HiPPO-LegS's symmetric part is exactly this design's mobility; gated linear attention, DeltaNet and Longhorn are special cases; untied attention via augmented keys; action equals completion of her own outputs.
+  - **A need moves her outputs and attention, never her memory directly** (a dichotomy: otherwise a lasting need writes wishes into memory as evidence). CCB1: this is the known optimism problem of control as inference, newly stated for one-energy flows.
+  - **Serious (CCB1):** two rules write the same memory content, and its spread can go negative; the latent block's evidence is not truly retained; the "one objective" is ill-posed as written (training drives the temperings to zero). All repairable.
+- **CB2, learned clocks (most original).** Each memory learns two clocks while living: how likely its cause is to stop holding (forgetting as a power law at its own rate) and how fast its content drifts. No time scale is set by hand, and none can exceed what was tested. Structure across people, topics, body and time comes from several heads explaining parts of what she senses.
+  - **Serious (CCB1):** the clock updates are not exact Bayes (one counts survival twice; one sharpens on uninformative tests and collapses the power law); the factorial model lacks its count algebra; the factors only partly emerge without labels, partly because offline training windows are about a minute.
+- **They join as one variational filter:** each tick predicts with CB2's clocks, then updates with CB1's evidential flow. The price is a per-tick stability guarantee instead of one global one.
 
 ### Strongest line
-**The join: an evidential mobility flow.** CA2's single continuous law, with CA1's evidence counts setting each coordinate's rate of change and CA1's partial-observation input.
+**One variational filter:** CB1's evidential flow as the update step, CB2's learned clocks as the prediction step, on items in natural parameters.
 
 ### What is still unsolved
-- **Real special cases:** untied softmax attention, S4, gated linear attention and online EM derived from what is written, not from an abstract form.
-- **One objective** for the inner rule, the outer loss and action, with no hand weight between prediction and her body.
-- **Slow time scales inferred while living,** not set.
-- **Whether a need moves her state or only selects what she recalls.**
-- **Structure:** across people, topics, body and time; depth.
+- **One exact update per memory** (natural parameters), with a retained latent evidence.
+- **Exact clocks** on both time bases; one drift family with a per-memory reversion rate for gaps.
+- **A well-posed single objective** (untempered; the body scored under what she acted on).
+- **Composition** with its count algebra and a posterior that does not penalise explaining-away.
+- **A learned need precision,** not a fixed law.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -150,11 +149,54 @@ Newest first.
 - **Round CA, beside your switches (context only; nothing asked):**
   - **`own.time`:** this is where the two operations differ. In CA2 her state keeps moving while he is absent; in CA1 only the evidence behind her memories fades (CCA1).
   - **`L27`, `protest.valued`:** neither operation has any term touching them; both would be questions of the objective, which neither design names (CCA1).
+- **Round CB, beside your switches and your existing question on K4 (context only; nothing asked):**
+  - **K4 / D1 (his face never learned from):** both operations write his face and voice into her memory as evidence, which K4/K6 as written forbid; the rewritten Principle 6 (D172) points the other way. Whether strict K4 still binds is already your open question. CB1 has the place to honour it either way: his blocks can be presented as conditioning only, never as evidence (CCB1).
+  - **`ache.ages`, `own.time`:** whether absence ages a memory in world time or only in chances to meet can be learned per memory (two hazards, one per clock). Only the innate starting belief for her first long absences sits at your switches (CCB1).
+  - **`ache.ages`:** CB1's need precision makes any sustained deficit's urgency tend to one fixed value, a structural answer at this switch's place; CCB1 asks for it to be learned instead.
 
-### What the next round (CB) would do (2026-12-14 14:00 KST; 2 designers, 1 critic; no validation)
-- **CB1, evidential mobility flow:** the join written as one operation. It must derive untied softmax attention, S4, gated linear attention and online EM as real special cases of what is written, serve the inner rule, outer loss and action from one objective with no hand weight, and argue whether a need moves her state or only selects.
-- **CB2, time scales, consolidation and composition inside the join:** slow time scales inferred while living rather than set; what the state does across gaps of hours to days; factorial structure over people, topics, body and time; depth.
+### What the next round (CC) would do (2026-12-15 14:00 KST; 2 designers, 1 critic; no validation)
+- **CC1, one variational filter.** Items in natural parameters; a retained latent evidence precision (recursive least squares, the Mesa layer, as the default step, with Longhorn, DeltaNet, GLA and S4 as stated approximations); exact clocks on both time bases; one drift family with a per-memory reversion rate; the per-tick stability statement.
+- **CC2, composition and the act in the factorial posterior.** The count algebra and shared noise term; a structured posterior; residual layers; the need dichotomy and the act carried to joint assignments; a learned monotone need precision; the repaired, untempered outer loss.
 - **Critic:** one, reviewing both.
+
+## Report 78: round CB done: the join written as one operation; memories with learned clocks; they join as one variational filter; none fatal (2026-12-14T05:30:56Z)
+
+**Nothing new is put to you.** Context is added beside your existing question on K4 and beside `ache.ages` and `own.time` (see your open list). Written by the coordinator from the one critique, CCB1. No experiments were run; all statements are about the equations.
+
+### 1. Status
+- **Size:** 2 designers and 1 critic (CCB1).
+- **Verdicts:** CB1 0 fatal, 3 serious, 9 minor; CB2 0 fatal, 3 serious, 8 minor.
+- **Hand-coding:** neither design names a situation or behaviour. Remaining hand choices: CB1's need precision (exponent, gain, clock); CB2's test weight ½(p + r).
+- **Picks:** most original CB2; boldest CB1.
+
+### 2. The two operations
+
+**CB1, evidential mobility flow.**
+- **One function:** F(P | M) = −log Σ_j n_j p_j(P)^π, the tempered surprise of a partial presentation under her memory; the read is a softmax over items.
+- **Counts:** online EM with the prior forgotten consistently.
+- **Memory law:** a (J − R)∇F flow where R is the inverse of each item's retained Fisher information times a learned modulation, plus a low-rank term; circulation on the latent block from the items' attention over each other; run as a proximal step.
+- **Action:** her output descends F with her body's set point presented at a precision of her deficit over its usual spread.
+- **Outer loss:** the time-sum of F on the next content, minus F on the key alone.
+- **Holds exactly (CCB1):** CA1's write; energy non-increase for the count updates; the HiPPO-LegS identity; GLA, DeltaNet, Longhorn as algebra; untied softmax for items written by one key; action as completion; scale invariance; the need dichotomy.
+- **Holds partly:** the KV cache only as a limit; Mamba only in continuous time; the bilinear discretisation only if the latent step is not split.
+- **Repairs:** one natural-parameter step per item (Bayesian learning rule); accumulated latent precision (recursive least squares as default); an untempered conditional loss with the body scored under what she acted on.
+
+**CB2, learned clocks and factorial join.**
+- **Two clocks per item:** an ending hazard on mass (Gamma-averaged, so forgetting is a power law with the item's own exponent), and a drift volatility on evidence (an exact gap equation).
+- **The test:** the item's own surprise decides whether its cause still holds.
+- **Across gaps:** content untouched by the counts, masses fall by per-item power laws, mobility grows with the gap; the first contact after a gap is a strong test.
+- **Composition:** content as a sum of per-head contributions; the surprise split across heads by their uncertainty (a joint Kalman update for the mean); layers as more factors; a bundling bound pushes heads to sort aspects by time scale.
+- **Body without an offline body channel:** raw body coordinates enter every item, learned by living.
+- **Repairs (CCB1):** exact closed-form clock updates that ignore uninformative tests; one shared noise term and count updates from expected statistics; a structured posterior for training and scoring across a pair's successive interactions. Missing prior work: Anderson & Milson 1989; Kahana & Adler 2002; Wilson, Nassar & Gold 2010.
+
+### 3. How they relate
+CB2's clocks are the dynamic-model prior CB1 needs: the join is one variational filter (predict with the clocks, update with the flow). One conflict, what content does in a gap (CB1 reverts toward the innate field; CB2 keeps it), unifies as one drift family with a per-item reversion rate. Whether absence counts in world time or in chances to meet can be learned per item.
+
+### 4. New shared findings
+- **One update per memory,** in natural parameters, not two rules on the same quantity.
+- **Exact Bayes must leave a belief unchanged on an uninformative test.**
+- **A tempered loss is degenerate under training.**
+- **Explaining-away needs a posterior that does not penalise it.**
 
 ## Report 77: round CA done: first round under your new direction; two core operations, an evidential attention memory and a mobility flow, which join; none fatal (2026-12-13T05:21:17Z)
 

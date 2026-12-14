@@ -872,3 +872,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | CA1 | evidential re-entrant attention: Gaussian-item memory read and written by one partial-observation rule; need as deficit precision | Probabilistic Transformers / Gabbur et al.; Ghahramani & Jordan 1994; Sato & Ishii 2000; Titans/TTT | 0/3/7 | original |
 | CA2 | mobility flow: tokens under (J − R)∇E with content-chosen per-coordinate rates | Energy Transformer; Mamba; port-Hamiltonian SSMs; gated RNNs; active inference | 0/3/6 | boldest |
+
+## Core-operation round CB (candidates/op-round-CB/) (table written by the coordinator from the critique, added 2026-12-14T05:30:56Z)
+
+**Round CB (second round under the operator's decision of 2026-12-13; 2 designers, 1 critic CCB1; no validation; 0 fatal). Most original: CB2. Boldest: CB1. Finding: the join written as one evidential flow, and memories with learned ending and drift clocks; together one variational filter.**
+
+| Id | Core | Closest prior work (CCB1) | Verdicts (fatal/serious/minor) | Named by |
+|---|---|---|---|---|
+| CB1 | evidential mobility flow: one tempered-surprise function as inner rule, outer loss and action; Fisher-inverse mobility; need moves the act, not memory | Longhorn; test-time regression; Bayesian learning rule; control as inference (Levine 2018) | 0/3/9 | boldest |
+| CB2 | learned clocks (ending hazard, drift volatility) per item; factorial heads; layers as factors | Piray & Daw 2020; Anderson & Milson 1989; Wilson, Nassar & Gold 2010; factorial HMMs / cooperative VQ | 0/3/8 | original |

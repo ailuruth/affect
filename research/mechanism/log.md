@@ -659,3 +659,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-12T06:43Z round BB done: BB1, BB2 + critic CBB1, 0 fatal; Report 76; round BC at 2026-12-13 14:00 KST
 - 2026-12-12T15:44Z operator decision 2026-12-13: IS-v2 line stopped (round BC cancelled); goal is one general core operation, no named behaviours, no validation; round CA brief fixed; round CA at 2026-12-13 14:00 KST
 - 2026-12-13T05:21Z round CA done: CA1, CA2 + critic CCA1, 0 fatal; Report 77; round CB at 2026-12-14 14:00 KST
+- 2026-12-14T05:30Z round CB done: CB1, CB2 + critic CCB1, 0 fatal; Report 78; round CC at 2026-12-15 14:00 KST
