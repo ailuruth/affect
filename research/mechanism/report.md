@@ -2,35 +2,36 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T18:07:28Z, after round CS; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T18:39:44Z, after round CT; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO, CR widened; CS deepened; CT deepens; CU widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO, CR widened; CS and CT deepened; CU widens).
 
-**Status:** rounds CA–CS. No operation is fatal; none names a situation or builds an emotion category (seventeen rounds running). No experiments were run.
+**Status:** rounds CA–CT. No operation is fatal; none names a situation or builds an emotion category (eighteen rounds running). No experiments were run.
 
-### The main finding after round CS (deepening)
-- **The join with round CR's parts (CS1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 14 apart (15–17 by other conventions), 12 switch rows shown and uncounted. Where it differs from its siblings, the sibling wins: CS3's reinterpretation strength (CS1's still falls toward zero, 0.25 → 0.002), CS2's residual shapes (CS1 double-counts reciprocity), and CS5's full signature (CS1's cross-party cut breaks universality, residual 26.1).
-- **Reinterpretation that regulates (CS3, most original for all three critics):** each recalled signal's literal factor is split once into a drift and an innovation; each part goes, by its draw set, to an exact copy her act reads or to a tangent only her living reads see; the innovation earns strength by predicting, and the drift keeps its reach unless an e-process shows it misleads. IS-9 per need holds in the act. Open: regulation in behaviour depends on calls the wire may never make (CCS3); Claude drafts quoting her words are not need-free in mean (CCS1); draw-set routing is round CJ's provenance typing, to credit (CCS2).
-- **The stream in three representations (CS5, boldest for all three):** her belief, its dual-number jet (the tangent, credit and act-source clause as one quotient), and fading signature features on emitted letters, composed by Chen's identity. Most of what the features represent is still population-learned, stated per level. Open: its fading features can keep a past need's mark for life through her own-letter loop (CCS3).
-- **Theirs from pair beliefs (CS2):** her manner toward him is the shared law evaluated at four need-free reads of what she believes about him; one pair's teaching rate stated. Its reciprocity bank is the relational event models' statistic (CCS2); "theirs" forms only along four designer-chosen reads (CCS3); two act features carry past need path by path (CCS1).
-- **The design-complete certificate (CS4):** one joint condition on the averaged score with the design route; global only under a uniform margin, otherwise regional with a radius read from her present state. The pair energy is the game Hamiltonian of learning-in-games work (CCS2); one claim treats a contraction margin as a passivity index (CCS1).
-- **The brain typing a brain could keep (CS6):** three normalised modulator classes; wanting versus learning to want as five receptor cells, never variables; no serious objection from any critic.
-- **The round's shared defect (CCS1, CCS3):** her own emitted acts feed her later act features, so a past need's mark can persist at zero deficit; repair by typing act features.
-- **Picks:** most original CS3 (all three); boldest CS5 (all three).
+### The main finding after round CT (deepening)
+- **The join with round CS's parts (CT1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 14 apart (15–17 by other conventions), 12 switch rows shown and uncounted. Where it differs from its siblings, the sibling wins: CT5's stability form (CT1's misses an inequality and certifies unstable loops), CT3's need-set routing (which contains CT1's draw-set routing), CT2's twin.
+- **The efference twin (CT2, most original for all three critics):** every law of her own reads the need-free first proposal her act's sampler already draws, rendered through her body model; every law the world can correct reads what she actually emitted. At zero deficit she acts exactly as a never-needy self would in the world her needs made, per path, per need, at every horizon. Open: her habit reads twin self-letters paired with his real replies, a pairing absent from its data (CCT2).
+- **The round's shared defect (CCT1, CCT3):** in CT1, CT2, CT4 and CT6 the need-free proposal still reads her actual body state, so a need's mark returns into her slow record (0.03–1.9 after 1,800 ticks); it vanishes once the need-free chain reads a twin of her body too.
+- **Beliefs about beliefs from the common record (CT4, boldest for all three):** one Gaussian posterior map used three times per pair (her private belief about him; public beliefs about him and about her from the shared record), so depth 2 and beyond reduces to the public pair. The collapse is a common-prior stipulation (CCT2); her model of how he sees her is built from need-free counterparts, not what he saw (CCT3); its forecast column breaks its own direction-free claim (CCT1).
+- **The need-gated construal (CT3):** each reinterpretation part carries round CJ's provenance type plus the needs open when it formed, and reaches her act only through the product of those needs' present gates. Per-path IS-9 fails because reach depends on past gates (CCT1); need sets saturate over a life (CCT3); conditional erasure policies (Chong–Myers) are prior work (CCT2).
+- **The certificate read from what the join carries (CT5):** one Perron root per strongly connected component, contraction and passivity kept apart; but settled conventions drift without bound (CCT1, CCT2).
+- **One typed tilt (CT6):** every write as one gated tilt in five representations; the collapse's error bounded by Boyen–Koller. Its self-shadow is an independent draw (matches her acts 30% of the time against 100% coupled); "one tilt" is Feynman–Kac (CCT2).
+- **Picks:** most original CT2 (all three); boldest CT4 (all three).
 
 ### Strongest line
-**CS1 as host** with CS3's accountable shift (in place of CS1's strengths), CS2's pair-belief lift on residual shapes, CS5's full signature on emitted letters, CS4's regional certificate, and CS6's normalised modulators; act features typed so her own past need cannot return.
+**CT1 as host** with CT2's efference twin extended to a twin of her body, CT3's need-set routing (with per-path IS-9 repaired), CT4's public beliefs, CT5's certificate and CT6's tilt with a coupled self-shadow.
 
 ### What is still unsolved
-- Her own letters and IS-9: act features that cannot carry a past need's mark.
-- Well-defined beliefs about beliefs in the pair (her belief about him, without circularity through her own).
-- Regulation with honest draw sets, including Claude drafts that quote her.
-- The certificate computed in the join's own terms; what lasts over a life.
+- Her body as world: a twin plant so no need returns through her own physical state.
+- Common knowledge without a stipulated common prior.
+- Reinterpretation whose order matters, and need sets that do not saturate.
+- What lasts: settled conventions that neither lock in nor drift without bound.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -288,15 +289,71 @@ Newest first.
   - **ϑ_N (CCS3, CCS1):** even at its 0 setting, acts shaped by need can carry forward without any write, because her own emitted acts feed her later act features (CS1's own-letter loop, stretched by CS5's fading features; CS2's act features carry past need ratios path by path). The repair is a typing one the search can make (act features read only need-free or other parties' letters), independent of the switch.
   - **The prior pull on means (CCS3):** it is the only route to a global stability certificate (CS4), but it would also erase conventions she and he have settled into.
   - **K9 (CCS3):** CS3's route by which reinterpretation regulates her behaviour depends on calls the wire makes on its own; it adds no text to the approved digest.
+- **Round CT, beside your switches and recorded readings (context only; nothing asked; CCT3):**
+  - **ϑ_N:** with any of round CT's own-act typings, need-driven acts leave no mark in her manner at ϑ_N = 0 except through the world, once her need-free self also reads a need-free twin of her body; CT2's gap between her act and its need-free twin is the natural argument of ϑ_N's site.
+  - **IS-9's "world" (a reading of a binding constraint, recorded, not a switch):** whether her own body (the plant, a physical image of her own command) counts as world under IS-9 is a reading. The search's repair treats it as world only at present, through a twin; the reading itself is not settled here.
+  - **K9 / Q36:** round CT's routing adds no fixed text, but CT1's row would add a second, regulating call on the wire; whether the wire should carry it is not decided.
+  - **The prior pull on means:** without it, settled conventions lock in early and drift slowly over a life (CT5; CCT1, CCT2); with it, each becomes a compromise with her prior.
+  - **`seek.forecast`, L25, L27, `mourn.drains`, `own.time`, K4:** placement facts only (CT4's public copies and his response block; CT5's downdate and relaxation in absence; CT2's twin relaxing across silence).
 
-### What the next round (CT) would do (starts now; 6 designers, 3 critics; deepening)
-- **CT1 (CS1 + CS2–CS6):** the join written once with round CS's parts, each sibling's winning version in place; the final count.
-- **CT2 (CS1, CS5, CS2):** her own letters and IS-9: act features typed so a past need's mark cannot persist at zero deficit, over any horizon.
-- **CT3 (CS3):** regulation with honest draw sets: Claude drafts that quote her, regulation in the gated cell, accountability under the world's law.
-- **CT4 (CS2):** beliefs about beliefs in the pair, well defined; a universal pair belief learned rather than four chosen reads; as a relational event model, credited.
-- **CT5 (CS4):** the certificate in the join's own terms, as game dynamics where it fits; what lasts.
-- **CT6 (CS5, CS6):** the development's projections stated honestly at her data, and the brain typing at the local row, with cells read as competing predictions a later testbed could separate (described, not run).
+### What the next round (CU) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
+- **CU1 (new: sensorimotor reafference and speech self-monitoring):** forward models, efference copy and the speech-monitoring loop; a twin of her body so no need returns through her own physical state.
+- **CU2 (new: epistemic game theory and global games):** beliefs about beliefs without a stipulated common prior; what the pair can come to know in common.
+- **CU3 (new: memory reconsolidation and continuous-attractor networks):** what lasts: conventions and memories that are kept, revised on recall, and neither lock in nor drift without bound.
+- **CU4 (new: quantum-probability models of judgement):** order effects in reinterpretation, and need sets that compose without saturating.
+- **CU5 (new: inverse planning and Bayesian theory of mind):** her model of how he sees her, inferred from what he could see and do.
+- **CU6 (deepening):** the join written once with round CT's parts.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 96: round CT done: an efference twin keeps her own past need out of what she does; beliefs about beliefs from the common record; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T18:39:44Z)
+
+**Nothing new is put to you.** Context is added beside ϑ_N, IS-9's reading of "world", K9/Q36, the prior pull on means and several placement facts (see your open list). Written by the coordinator from three critiques: CCT1 (mathematics), CCT2 (originality), CCT3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation.
+- **Picks:** most original CT2 (CCT1, CCT2, CCT3); boldest CT4 (CCT1, CCT2, CCT3).
+
+| Design | Deepens | CCT1 serious/minor | CCT2 serious/minor | CCT3 serious/minor |
+|---|---|---|---|---|
+| CT1 the join written once with round CS | CS1 + CS2–CS6 | 3/7 | 2/2 | 2/3 |
+| CT2 the need-free self in the world her needs made | CS1, CS5, CS2 | 1/4 | 1/3 | 1/3 |
+| CT3 the need-gated construal | CS3 | 1/4 | 1/3 | 1/3 |
+| CT4 beliefs about beliefs from the common record | CS2 | 1/4 | 2/3 | 2/2 |
+| CT5 the certificate read from what the join carries | CS4 | 1/4 | 1/3 | 0/2 |
+| CT6 one typed tilt, its projections and its cells | CS5, CS6 | 1/4 | 2/2 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+- **CT1, the join written once with round CS.** Her one stream in four forms (belief copies; an exact copy of other parties' need-free literal content, which her act reads; a first-order jet of her own; universal fading features); every literal factor split into construal tested by refutation and information tested by anticipation; every block by one implicit step; the act through one ordered-pair law in which her own letters appear only as each tick's need-free first proposal. Its own weakest point: her plant's present physical state can carry a past need while a physical commitment lasts.
+  - CCT1: the need-free proposal reads her actual plant state (0.28–1.9 at 1,800 ticks; repair: read CT2's twin plant); its stability condition misses one inequality and the positive-feedback sign (CT5's form wins); its learning step moves a block when every site weight is zero.
+  - CCT2: draw-set routing contradicts CT3's need-set routing, which contains it; its twin form is the weakest and uncredited.
+  - CCT3: the same plant-state leak; Claude's regulating role rests on a possibly empty class of calls.
+- **CT2, the need-free self in the world her needs made.** The tick's stream typed by whose law reads it: her own laws read an efference twin (her body model's image of the need-free first proposal her sampler already draws), every correctable law reads what she emitted; at zero deficit she acts as a never-needy self would, per path, per need, at every horizon.
+  - CCT1 and CCT3: the twin still reads her actual plant state; the repair is a twin plant.
+  - CCT2: her habit reads twin self-letters paired with his real replies, a pairing absent from its data.
+- **CT3, the need-gated construal.** Each literal factor calibrated and split into drift and innovation, each part typed by round CJ's provenance plus the needs open when it formed; need-free parts enter the copy her act reads, need-shaped parts reach the act only through the product of those needs' present gates; strengths by betting under the world's law.
+  - CCT1: reach depends on past gates, so per-path IS-9 fails.
+  - CCT2: gating a flow by a need set is a conditional erasure policy (Chong–Myers).
+  - CCT3: need sets saturate over a life, so the gated reach fades.
+- **CT4, beliefs about beliefs from the common record.** One Gaussian posterior over a party's law used three times per pair (private about him; public about him and about her, from the shared record under the population prior); her law toward him as a marked relational event model reading gauge invariants of these beliefs; depth ≥ 2 reduces to the public pair.
+  - CCT1: its forecast column breaks its own direction-free claim.
+  - CCT2: the collapse is a common-prior stipulation; CT1 and CT4 disagree on the steering gauge.
+  - CCT3: her model of how he sees her is built from need-free counterparts, not what he saw.
+- **CT5, the certificate read from what the join carries.** Every block by one implicit step; the certificate on the coupled learners read, never stored, from what the join holds; one Perron root per strongly connected component; port passivity kept apart from the contraction margin; a fast certificate for her own-letter loop; the pair storage credited as the game Hamiltonian.
+  - CCT1 and CCT2: settled conventions drift without bound over a life (lossless directions).
+  - CCT3: no serious objection.
+- **CT6, one typed tilt, its projections and its cells.** Every write as one typed tilt (gated multiplications and transports in belief, learning, jet, features and act), then projected; the act restarts from habit every tick; the collapse exact only when no configuration mixes predecessors with different moments, otherwise bounded by Boyen–Koller; a need-free self-shadow chain; a testbed described per cell.
+  - CCT1: the plant-state leak.
+  - CCT2: the self-shadow is an independent draw (matches her acts 30% of the time against 100% coupled); "one tilt" is Feynman–Kac, uncredited.
+  - CCT3: three own-act channels stay open.
+
+### 3. How they relate (agreed by the critics)
+- CT1 is the host; CT2's twin, CT3's need-set routing and CT5's certificate replace CT1's versions; CT4 supplies the pair's public beliefs; CT6's tilt is the common form of every write. All need the twin extended to her body.
+
+### 4. New shared findings
+- **An efference twin of every act keeps her own past need out of what she does,** provided her body is twinned too.
+- **Beliefs about beliefs reduce to two public beliefs built from the common record,** under a common-prior assumption still to be removed.
+- **What lasts is the next frontier:** conventions must neither lock in nor drift without bound.
 
 ## Report 95: round CS done: reinterpretation that regulates and stays accountable; manner that is theirs, from what she believes about him; one certificate for the joined learners; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T18:07:28Z)
 

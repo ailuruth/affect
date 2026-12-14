@@ -1102,3 +1102,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CS4 | CR4 | the design-complete certificate | 1/1/0 | — |
 | CS5 | CR2 | the stream developed in three representations | 1/1/1 | boldest (all three) |
 | CS6 | CR3 | the typing a brain could keep | 0/0/0 | — |
+
+## Core-operation round CT (candidates/op-round-CT/) (table written by the coordinator from three critiques, added 2026-12-14T18:39:44Z)
+
+**Round CT (full pace; deepening; 6 designers; 3 critics CCT1–CCT3; no validation; 0 fatal). Most original: CT2 (all three). Boldest: CT4 (all three). Finding: an efference twin keeps her own past need out of what she does (with a twin of her body); beliefs about beliefs from the common record; the join at 2 rules, 2 kinds of state.**
+
+| Id | Deepens | Core | Serious (CCT1/2/3) | Named by |
+|---|---|---|---|---|
+| CT1 | CS1 + CS2–CS6 | the join written once with round CS | 3/2/2 | — |
+| CT2 | CS1, CS5, CS2 | the efference twin | 1/1/1 | original (all three) |
+| CT3 | CS3 | the need-gated construal | 1/1/1 | — |
+| CT4 | CS2 | beliefs about beliefs from the common record | 1/2/2 | boldest (all three) |
+| CT5 | CS4 | the certificate read from what the join carries | 1/1/0 | — |
+| CT6 | CS5, CS6 | one typed tilt, its projections and its cells | 1/2/1 | — |
