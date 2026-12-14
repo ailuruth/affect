@@ -894,3 +894,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CC4 | operator theory | spectral conditioning: posterior over a transfer operator; spectral forgetting | 2/2/3 | — |
 | CC5 | path algebra | lived-connection transport: composition with a lived Lie-algebra connection | 2/2/2 | boldest |
 | CC6 | nonequilibrium physics | driven landscape: κ between reweighting and relaxation; barriers as time scales; non-reciprocal drive | 2/1/3 | original |
+
+## Core-operation round CD (candidates/op-round-CD/) (table written by the coordinator from three critiques, added 2026-12-14T09:59:46Z)
+
+**Round CD (full pace; deepening; 6 designers, 3 critics CCD1–CCD3; no validation; 0 fatal). Most original: CD6. Boldest: CD4 (all three critics). Finding: the line converges on a bank of memory filters with order and a random clock; the act must be causal; off-time needs its own innate clock at the operator's switches.**
+
+| Id | Parents | Core | Serious (CCD1/2/3) | Named by |
+|---|---|---|---|---|
+| CD1 | CC1 + CC2 | factorial evidential filter, all round-CC repairs, self-read, horizon act | 2/2/2 | — |
+| CD2 | CC1 × CC4 | switching operator filter: items as posteriors over laws of change | 2/2/1 | — |
+| CD3 | CC1 + CC6 | ordered evidential filter: two-clock chain of order between items | 1/1/2 | — |
+| CD4 | CC5 × CC4 | estimated transport: posterior over a lived connection; no-go P1 | 2/1/3 | boldest |
+| CD5 | CC6 + CC3 | driven intensity filter: Poisson intensity of causes on a learned landscape | 2/1/1 | — |
+| CD6 | CC1/CC4/CC6 | random clock: shared subordinator per stretch; what minute data cannot teach | 1/1/1 | original |

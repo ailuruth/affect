@@ -2,36 +2,35 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T09:22:58Z, after round CC; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T09:59:46Z, after round CD; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens.
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC widened; CD and CE deepen; CF widens).
 
-**Status:** rounds CA–CC. No operation is fatal and none names a situation. No experiments were run.
+**Status:** rounds CA–CD. No operation is fatal and none names a situation. No experiments were run.
 
-### The main finding after round CC (a widening round: 2 deepening, 4 new fields)
-- **The deepened line (CC1, CC2) is still the deepest, but less original than it claimed (CCC2).** The reading of modern fast-memory layers as approximate Kalman filters was published in Nov 2025 and Feb 2026. What survives as new: a mixture of competing filters, each with existence on two clocks; a factorial posterior whose read is exactly multi-head attention over persistent, counted items; and the act over joint assignments ("no double relief").
-- **Four new fields all gave sound operations:**
-  - **CC3, unbalanced transport:** her state is mass over learned content, moved, created and destroyed by one transport step; when to modify versus create follows from the geometry.
-  - **CC4, operator theory:** her slow state is a posterior over the operator that carries experience forward; forgetting indexed by how predictable each mode has proved (a claim no prior work makes).
-  - **CC5, path algebra (boldest, CCC1–CCC3):** experience composes her state; surprise writes curvature into a lived law of change.
-  - **CC6, nonequilibrium physics (most original, CCC1–CCC3):** a cloud of hypotheses on a learned landscape; memory is the unabsorbed work; time scales come from barrier heights; order between basins from a learned one-way drive.
-- **The designs join (all three critics):** CC2 is a layer on CC1; CC4 is one CC1 item with an operator as its content; CC4 and CC5 make an "estimated transport"; CC3 and CC6 are one transport class; CC6's chain between basins can give CC1 order between its items.
-- **Seams (CCC3):** the wish problem is closed in four designs, open in CC3 and CC6; reading him through her own body is absent from CC1/CC2; CC6 has no act; what she can tell apart and her expressive habits change only offline in all six.
+### The main finding after round CD (deepening)
+- **The line has converged on one family: a bank of memory filters** (each item a small Bayesian filter with existence on its own clocks), assigned to moments independently (CD1), with stickiness (CD2) or by a learned chain of order between causes (CD3). Each is a special case of the next (all three critics).
+- **Every round-CC serious objection was addressed;** CCD1 found new serious faults in each design, all with closed-form repairs (e.g. CD1's "prediction never raises certainty" fails two ways; CD4's lived posterior overcounts its precision; CD2's fractional clock breaks positivity).
+- **CD6, the random clock (most original, all three critics):** one shared latent per stretch of time re-predicts everything that lived through it. It proves exactly what minute-scale data cannot teach about long absences (see your open list). CCD1: its shared latent vanishes over long gaps as written; a random speed per stretch repairs it.
+- **CD4, estimated transport (boldest, all three):** a posterior over a lived law of change; its no-go result (no state can both exactly undo a retraced path and forget causally) is the round's sharpest argument. Its exact write-and-erase rule was published in Dec 2025 (EFLA).
+- **A seam found (CCD3): the "evidential act."** In CD1, CD3 and CD5 her act picks the face that goes with relieved states, not the face that would bring relief; under a need she would show satiation. The fix is a causal act (CD2's form: her command is an input to the law, not evidence).
+- **Pre-emptions (CCD2):** attention as a Gaussian-mixture posterior (Movellan & Gabbur 2020); EFLA's exact delta rule; the clock algebra of CD2/CD6 in phylogenetics. What survives is how the parts are combined.
 
 ### Strongest line
-**The factorial evidential filter (CC1 + CC2)**, with operator-valued items (CC4), order between items from CC6's chain, and the lived connection (CC5) and repaired landscape (CC6) as the strongest new lines beside it.
+**A factorial ordered filter on a random clock:** CD1's additive items under CD3's chain of order, with CD6 as its time law, CD2's laws of change as item content (on integer clocks), and a causal act. CD5 (a filter over a population of causes) is the strongest alternative.
 
 ### What is still unsolved
-- The filter's repairs: volatility learned from within-session information; a correct interaction term; certainty only earned; an exact multi-item write.
-- Reading him through her own body inside the filter (a self-read), and a learned read-out.
-- Order between causes, and operator-valued items.
-- Gaps of hours to days without extrapolating from minutes.
-- Learning by living of what she can tell apart and of her expressive habits.
+- A causal act across the family, with a boundedness proof.
+- The time layer over long absences (a random speed per stretch; off-time intensities left at your switches).
+- Exact earned precision everywhere (CD1's floor, CD4's posterior).
+- Two causes held at once in the ordered filter (CD3 has one per head).
+- A Lyapunov function on the state actually run (CD5).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -162,15 +161,78 @@ Newest first.
   - **`ache.ages`:** CC4 normalises a need by her own running spread, so a sustained need's urgency renormalises; it does not mark this (CCC3).
   - **`L27`, `protest.valued`:** CC4's living loss is the one term in the round that optimises outcomes through the world (it could learn to elicit his signals) (CCC3).
   - **Long-term goal:** all six pretrain her expressive habits offline; allowed, but at a distance from "acquires expressions by living" (CCC3).
+- **Round CD, beside your switches and your K4 question (context only; nothing asked):**
+  - **`own.time`, `ache.ages`, `mourn.drains` (CD6, CCD1):** minute-scale data provably cannot teach behaviour over long absences. What must be innate is now named exactly: per clock axis, how the prior on a memory's ageing rate behaves below the data's horizon (an index and an atom at zero), how much time counts while she is off, and (after CCD1's repair) how variable that off-time speed is. These are the places of your three switches; none is decided.
+  - **`own.time` (CCD3):** every design by default runs her absence on a clock fitted to time in session; the one repair that fits all is an innate off-time intensity per axis, left at your switch.
+  - **`mourn.drains` (CCD3):** the designs differ by default: CD1 lets any memory that drifted in session revert overnight; CD4 drains everything; CD5 keeps held content forever. None of these is decided; each is a default to be moved to your switch.
+  - **K4:** his face can be kept out of memory in every design; CD6's shared clock is the one leak, closed by a mask (CCD3).
+  - **L25/L27:** no objective optimises outcomes through the world; horizon acts value predicted bodily change that runs through his responses, which a narrowed L25 admits (CCD3).
+  - **Expressive habits (information only):** CD1–CD3 now learn her expressions by living, so acts taken under a need become habit (CCD3).
 
-### What the next round (CD) would do (starts now; 6 designers, 3 critics; deepening)
-- **CD1:** the factorial evidential filter as one operation, with every repair, the self-read, a learned read-out and a per-block K4 setting; what a mixture of filters represents that one exact Kalman layer cannot.
-- **CD2:** operator-valued items: each item a posterior over its own transition operator (a content-addressed mixture of Koopman operators), with a horizon act and calibration instead of a living loss.
-- **CD3:** order between causes: a learned non-reciprocal chain between items as the filter's transitions.
-- **CD4:** the lived connection with evidence: CC5 with a recursive-least-squares/Kalman write and corrected composition, joined with CC4's operator write ("estimated transport").
-- **CD5:** the driven landscape repaired as a transport filter with CC3's mass and births: a deficit-gated body term, separate self and other latents, an act, product landscapes, a joint Lyapunov function.
-- **CD6:** a random clock: gaps as a subordinator fitted from gap evidence, so power laws follow from inference.
+### What the next round (CE) would do (starts now; 6 designers, 3 critics; deepening)
+- **CE1:** the factorial ordered filter (CD1 + CD3) with every repair and a causal act.
+- **CE2:** the random clock as the time layer of CE1: a random speed per stretch, an off-time intensity on every axis (left at your switches), the host's Lyapunov contract, a K4 mask on the shared activity.
+- **CE3:** laws of change as item content (CD2) under CD3's chain, on integer clocks; a self-read driven by his trajectory; an act that chooses its law by expected relief.
+- **CE4:** estimated transport (CD4) repaired, as the latent of an item: earned precision, a self-read running her own transport on his movements without writing it, EFLA cited.
+- **CE5:** a filter over a population of causes (CD5) as labelled multi-Bernoulli components joined with CD1's items; a causal act; a Lyapunov function on the state actually run.
+- **CE6:** derivation only: the causal act across the family, its boundedness, and how it differs from the evidential act.
 - **Critics:** three, each reviewing all six.
+
+## Report 80: round CD done: the line converges on a bank of memory filters with order and a random clock; an "evidential act" found and repairable; none fatal (2026-12-14T09:59:46Z)
+
+**Nothing new is put to you.** Context is added beside `own.time`, `ache.ages`, `mourn.drains`, `L25`/`L27` and your K4 question (see your open list). Written by the coordinator from three critiques: CCD1 (mathematics), CCD2 (originality), CCD3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CD6; boldest CD4 (all three critics).
+
+| Design | Parents | CCD1 serious/minor | CCD2 serious/minor | CCD3 serious/minor |
+|---|---|---|---|---|
+| CD1 factorial evidential filter | CC1 + CC2 | 2/6 | 2/3 | 2/5 |
+| CD2 switching operator filter | CC1 × CC4 | 2/5 | 2/3 | 1/5 |
+| CD3 ordered evidential filter | CC1 + CC6 | 1/5 | 1/3 | 2/4 |
+| CD4 estimated transport | CC5 × CC4 | 2/4 | 1/3 | 3/4 |
+| CD5 driven intensity filter | CC6 + CC3 | 2/6 | 1/3 | 1/4 |
+| CD6 random clock | CC1/CC4/CC6 | 1/4 | 1/2 | 1/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CD1, factorial evidential filter.** CC1 + CC2 with every round-CC repair: exact volatility information from forward sensitivities, a stationary law kept exactly, a variational multi-item write, a self-read on her own expressive coordinates, a learned read-out, a horizon act.
+  - CCD1: "prediction never raises certainty" fails (a moving shared floor; a gap term); each clock is credited with information that identifies only their sum.
+  - CCD2: survives as an additive, content-addressed bank with existence on frailty clocks; missed Product Kanerva Machines and probabilistic attention; the volatility information is the classical sensitivity method.
+  - CCD3: the act is evidential; learned drift rates make every drifting memory revert overnight, unmarked at your switches.
+- **CD2, switching operator filter.** Each item a posterior over its own law of change; spectral forgetting that never adds certainty; a committed act; calibration instead of a living loss.
+  - CCD1: a fractional power of a contraction gives negative covariance (repair: an integer Gamma-Poisson clock); its separation claims reduce to state counting, the real separation is reweighting laws by evidence.
+  - CCD2: missed variable-structure IMM and multiple-model RLS; its clock is phylogenetics' gamma rate heterogeneity.
+  - CCD3: its unlived-time clock lumps unaddressed minutes with off-time.
+- **CD3, ordered evidential filter.** A two-clock jump chain of order between items; ages keep power-law dwell; CC6's depth, barrier and drive are the Hodge split of its log-rates.
+  - CCD1: pairwise moment matching loses a row's shared exposure (repair: Gamma total times Dirichlet shares).
+  - CCD2: its row test is Omar & Poupart's online moment matching in continuous time; survives as order learned among online-recruited causes.
+  - CCD3: an evidential term in its act; one cause per head, so two co-present causes cannot be held.
+- **CD4, estimated transport.** A posterior over a lived connection; content made unsigned by the no-go P1; an invariant ball for every gap; DeltaNet, Mamba-2, GLA, S4D as exact cases.
+  - CCD1: frames do not return exactly when time drives the rotation; the lived posterior's precision is not earned.
+  - CCD2: its exact write-and-erase factor is EFLA (Dec 2025); Gated DeltaNet-2 decouples erase from write.
+  - CCD3: his face moves her state but she never infers his by inverting her own model; a need raises write precision; unimodal.
+- **CD5, driven intensity filter.** A Poisson intensity of causes on a learned landscape; the PHD and Kalman filters as limits; births from untracked resting mass; a need that never writes.
+  - CCD1: its Lyapunov function is infinite on the particle state actually run; Poisson semantics cannot say "one cause in one of two places" (repair: labelled multi-Bernoulli).
+  - CCD2: joint particle–parameter descent is Kuntz, Lim & Johansen 2023; the lag–evidence identity and births survive.
+  - CCD3: its act counts her own expression as evidence, so reducing what she holds scores as relief.
+- **CD6, random clock.** Each unit runs its own generator for a random operational time; one shared activity per stretch; the long-gap tail fixed by the rate posterior near zero; Prop. 4 names what minute data cannot teach.
+  - CCD1: a Gamma activity's variability vanishes over long gaps, so the shared latent disappears exactly where it matters (repair: a random speed per stretch).
+  - CCD2: survives against Lévy frailty; uncited ancestors in relaxed molecular clocks and shared frailty.
+  - CCD3: the world axis runs during her off-time by construction; the innate list is incomplete without an off-time intensity per axis.
+
+### 3. How they relate (agreed by the critics)
+- CD1, CD2 and CD3 are one item-bank filter differing in how items are assigned to moments; each is a special case of the next.
+- CD6 contains every clock of CD1–CD3 and adds the shared activity.
+- CD5's chain is CD3's with point estimates; CD5 with one cause is one CD1 item; CD5 and CD1 are the two halves of a Poisson multi-Bernoulli filter on causes.
+- CD4's lived half is one CD2 item's law; CD2's Prop. G is the correct form of CD4's forgetting.
+
+### 4. New shared findings
+- **The act must be causal,** not evidential: her command enters as an input to the law of change.
+- **Off-time needs its own clock,** set innately at your switches, not inherited from session time.
+- **Precision must be earned in every block,** including learned floors and lived laws.
+- **What is new lies in the combination;** most parts have published ancestors.
 
 ## Report 79: round CC done: a widening round; six operations, four from new fields, none fatal; the Kalman reading is already published; the designs join (2026-12-14T09:22:58Z)
 
