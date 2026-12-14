@@ -1050,3 +1050,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CO4 | extreme value theory, conformal | calibrated tail transport | 1/2/1 | original (CCO2) |
 | CO5 | conversation analysis | timing as a race on a two-party projection | 1/3/1 | — |
 | CO6 | CN1–CN6 | the join with CN settled | 1/2/2 | — |
+
+## Core-operation round CP (candidates/op-round-CP/) (table written by the coordinator from three critiques, added 2026-12-14T16:26:24Z)
+
+**Round CP (full pace; deepening; 6 designers; 3 critics CCP1–CCP3; no validation; 0 fatal). Most original: CP4 (all three). Boldest: CP5 (all three). Finding: her manner can be learned from others through her own body; one upward port; tails exact by censoring; the join at 2 rules, 2 kinds of state.**
+
+| Id | Deepens | Core | Serious (CCP1/2/3) | Named by |
+|---|---|---|---|---|
+| CP1 | CO6 + CO1–CO5 | the join written once with round CO | 2/1/1 | — |
+| CP2 | CO4 | censored conditioning on calibrated cells, ring index observed | 1/2/0 | — |
+| CP3 | CO3 | the identified lived chart | 1/2/1 | — |
+| CP4 | CO2, CO6 | one upward port, three rows, need undone by likelihood ratio | 1/2/1 | original (all three) |
+| CP5 | CO5, habit | the mirror slot: manner learned from others through her own body | 4/2/2 | boldest (all three) |
+| CP6 | CO1 | slow scales of the join, corrected | 1/3/1 | — |

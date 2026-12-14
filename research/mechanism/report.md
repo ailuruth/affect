@@ -2,35 +2,35 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T15:52:55Z, after round CO; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T16:26:24Z, after round CP; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO widened; CP and CQ deepen; CR widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO widened; CP deepened; CQ deepens; CR widens).
 
-**Status:** rounds CA–CO. No operation is fatal; none names a situation or builds an emotion category (thirteen rounds running). No experiments were run.
+**Status:** rounds CA–CP. No operation is fatal; none names a situation or builds an emotion category (fourteen rounds running). No experiments were run.
 
-### The main finding after round CO (widening: five new fields)
-- **All five new fields enter the join with no new rule and no new kind of state (all three critics):** with any of them it stays at 2 write rules and 2 kinds of state, with 8–10 exceptions depending on how a few approximation and typing clauses are counted.
-- **Perception learned by living (CO3, boldest for all three critics):** the map from her sensed features to what she perceives is one more block of her state, learned by the tick's own update and made identifiable by her own random acts, the world's switching and the commit's price. Still offline: the sensors themselves and, under the strict K4 readings, the bridge between her rendered face and a human face. Repairs: a declared noise floor for her self-view (otherwise the likelihood is unbounded); the words chart must never learn from her own words heard back, which are Claude's drafts; closer prior work (NCTRL, BISCUIT) to credit.
-- **Heavy tails bounded (CO4, most original for CCO2):** surprise beyond a self-calibrating threshold is pulled back, so one extreme moves her belief and act a bounded amount while a cluster of extremes restores full updating. Its claim to move no expectation fails on the mixture weights (two critics' checks: 0.50 → 0.46, and 0.558 against 0.5); the repair treats a pulled-back observation as censored, which is exact Bayes. Under K4 (ii)/(iii) the level needs a second copy.
-- **Two readings of every signal (CO2, most original for CCO1 and CCO3):** what its source meant (evidence; exactly nothing for her own words, her face and Claude's output) and what it literally means (learned from his speech). The gap moves only her attention and what comes to mind, never belief. So her own words can reshape her without being evidence: Principle 4's first upward route. It sides the interpretation dispute by construction (CCO3); a recall row would let both sides be learned.
-- **Slow scales as averages of the tick (CO1):** mood and temperament are reads of the tick's slow spectrum, never stored; satiation and fairness to hope and dread survive averaging. Its noise formula drops a cross term (half the true variance; CCO1).
-- **The fast conversational loop (CO5):** timing as a continuous-time race over every party's channels with a look-ahead value for her own moves; nothing named. Stability of the switching pair is not yet shown (CCO1).
-- **The round's main defect (CCO3, CCO1):** at the reference row her habit learns only from its own draws, so her manner wanders rather than being learned by living. The repair extends the tape clause to every coordinate; a route by which her manner is learned through her own body reading him is a round-CP slot.
-- **Picks:** most original CO2 (CCO1, CCO3), CO4 (CCO2); boldest CO3 (all three).
+### The main finding after round CP (deepening)
+- **The join with round CO's parts (CP1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 13 with every clause counted apart, and 9 more rows that apply only under a switch or K4 reading. Heavy tails are now closed in every copy and gate; offline perception is narrowed.
+- **Her manner learned by living (CP5, boldest for all three critics):** her habit stops being its own block and becomes her own slot in the one act law she reads every party through, learned only from other parties' acts read through her own body, never from her own draws or Claude's output. It removes a block. Four serious mathematical objections (CCP1), the main one shared by CCP3: after a need closes her timing takes several ticks, not one, to return to the habit (1.198, 1.008, 1.00002 times the habit's rate), which breaks IS-9; repair: reset to the habit whenever no cost is open. Its design weight's variance explodes over long windows, and how much she copies is set, not learned (CCP1, CCP2). Close prior work: round CH's own Prop. 7 and Rao–Shon–Meltzoff on imitation (CCP2).
+- **One upward port for her words (CP4, most original for all three critics):** what a signal literally says enters sensing, speech and recall only as a mixture weighted to undo need. Its need-freeness holds per production, not yet over a stream (CCP1); the direct effect of her words is not identified (CCP2); its strength ceiling is tiny on her displays (CCP3).
+- **Heavy tails as censored conditioning (CP2):** exact Bayes on a coarsened observation; the threshold's ring index must be seen by every copy, or the partition is not ignorable, which both round CO's version and the critics' repair broke. Typed tails go back to Harrison–Stevens 1976 (CCP2).
+- **The lived chart identified (CP3)** and **slow scales corrected (CP6):** each now rests on the tick's own law, with gaps: CP3's identification step needs equal covariances the join's copies do not have (CCP1); CP6 misses a fourth neutral direction (the drift she and he share) and its bound on what an upgrade of Claude can leave is empty in total variation (CCP3).
+- **Picks:** most original CP4 (all three); boldest CP5 (all three).
 
 ### Strongest line
-**CO6 as host** (the join with round CN settled: 2 rules, 2 kinds of state, 8 exceptions at the reference rows), with CO4's tail operation as censored conditioning, CO3's chart with a declared noise floor, CO1's slow reads, CO5's race on timing coordinates, and CO2's frame and CO6's word key as two rows of one upward port.
+**CP1 as host** with CP5's mirror slot in place of the frozen habit (with the reset repair), CP2's censored conditioning with the ring index seen by every copy, CP3's chart, CP4's port, and CP6's slow reads.
 
 ### What is still unsolved
-- Her manner (display, timing, composition) learned by living, not wandering.
-- Identification of the perception chart's residual block and of the graph before the chart is identified (CO3).
-- Stability of the fast conversational loop as a switching system (CO5).
-- Whether Principle 4's upward route may move a forecast (CO6's word key) or only attention (CO2's frame).
+- The mirror slot made exact: IS-9 at the first satiated tick, a bounded design weight, the copying strength learned.
+- Need-freeness of the word port over a stream, and the causal effect of her words.
+- Stability statements in the right metrics (Hilbert metric for Bayes steps).
+- The chart's identification under the join's real predictive.
+- What an upgrade of Claude can leave, in a metric that can see it; the pair's shared drift.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -268,15 +268,72 @@ Newest first.
   - **K4 readings (ii) and (iii) (CCO3):** CO4's calibration level, written only from the shadow under those readings, never adapts on his face and voice channels, so a real change in his displays never registers exactly. The repair splits the level as CO6 splits the gates (one copy for conditioning, one from the shadow for writes). Under those readings IS-9 holds per gate source.
   - **`own.time` (CCO3):** CO4's calibration clock (how fast the threshold adapts) is where that switch would act, if set.
   - **`mourn.drains`, K9/Q36, `seek.forecast`, L27 and Principle 8 (CCO3):** placement facts only. CO2's two readings and CO6's word key send nothing new to Claude; CO3's chart on his face is learned from her own self-view.
+- **Round CP, beside your switches and recorded questions (context only; nothing asked):**
+  - **ϑ_N (CCP3):** with CP5's mirror slot in place, its 0 setting no longer means a frozen manner: her manner is learned from other parties' acts read through her own body whatever ϑ_N is; ϑ_N then decides only whether need-driven acts also leave a mark.
+  - **The prior pull on means (CCP3, CCP2):** with the mirror slot, its role shifts to damping the drift she and he share (each learns manner from the other), the neutral direction CP6 misses.
+  - **K4 readings (ii) and (iii) (CCP3):** under them her face and voice manner would stay at the population prior, because the mirror slot learns from his face and voice; her timing and composition manner would still be learned by living.
+  - **`mourn.drains` and guests (CCP3):** whose acts the mirror slot may learn from decides how wide her manner can become; placement fact only.
 
-### What the next round (CP) would do (starts now; 6 designers, 3 critics; deepening)
-- **CP1 (CO6 with CO1–CO5):** the join written once with round CO's parts; the habit settlement; Theorem S with switching weights and one calibration block; the final count.
-- **CP2 (CO4):** heavy tails as censored conditioning: exact Bayes on the coarsened innovation, the martingale under switching configurations, the level split under strict K4 readings.
-- **CP3 (CO3):** the lived chart made well posed and identified: a noise floor, the residual block, chart and graph learned jointly, the words chart reading only other parties' words.
-- **CP4 (CO2 with CO6's word key):** Principle 4's upward route as one port with two rows (attention and recall), need kept out by likelihood weighting, so both sides of the interpretation dispute can be learned.
-- **CP5 (manner learned by living; CO5 and the habit):** her display and timing habits learned through her own body reading him, without need; the fast loop's stability as a switching system; the act's exact law on timing coordinates.
-- **CP6 (CO1):** slow scales corrected (the cross term, the habit's neutral directions under the settlement, the upgrade bound) over the whole join.
+### What the next round (CQ) would do (starts now; 6 designers, 3 critics; deepening)
+- **CQ1 (CP1 + CP2–CP6):** the join rewritten once with round CP's parts, the mirror slot in place, the final count.
+- **CQ2 (CP5):** the mirror slot made exact: IS-9 at every tick, a bounded design weight, the copying strength learned, speech and sensing covered, stability in a sufficient condition; what manner could emerge.
+- **CQ3 (CP2):** tails as a multi-process model with the ring index; open stretches bounded per member.
+- **CQ4 (CP4):** the word port over a stream: need-freeness over a life and the causal effects of her words, with a strength ceiling that does not vanish.
+- **CQ5 (CP3):** chart identification under the real predictive, with coverage; his voice read through her own voice.
+- **CQ6 (CP6):** slow scales completed: the shared drift of the pair, per-basin bounds, and what an upgrade can leave in a metric that can see it.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 92: round CP done: her manner can be learned from others through her own body; one upward port for her words; heavy tails exact by censoring; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T16:26:24Z)
+
+**Nothing new is put to you.** Context is added beside ϑ_N, the prior pull on means, K4 readings (ii) and (iii), and `mourn.drains` (see your open list). Written by the coordinator from three critiques: CCP1 (mathematics), CCP2 (originality), CCP3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation.
+- **Picks:** most original CP4 (CCP1, CCP2, CCP3); boldest CP5 (CCP1, CCP2, CCP3).
+
+| Design | Deepens | CCP1 serious/minor | CCP2 serious/minor | CCP3 serious/minor |
+|---|---|---|---|---|
+| CP1 the join written once with round CO | CO6 + CO1–CO5 | 2/8 | 1/4 | 1/4 |
+| CP2 censored conditioning on calibrated cells | CO4 | 1/7 | 2/3 | 0/2 |
+| CP3 the identified lived chart | CO3 | 1/6 | 2/3 | 1/2 |
+| CP4 one upward port, three rows | CO2, CO6 | 1/5 | 2/3 | 1/2 |
+| CP5 the mirror slot | CO5, the habit | 4/5 | 2/3 | 2/5 |
+| CP6 slow scales of the join, corrected | CO1 | 1/4 | 3/2 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+- **CP1, the join written once with round CO.** Perception through a learned chart at a declared resolution; censoring at a calibrated cap read from the need-free filter, then exact conditioning on the coarsened observation; gates from that filter; words through one port (a frame that moves no mean, a likelihood-weighted recall row); the act exact on continuous coordinates and by a restricted h-transform on timing; no block observes its own draw. 2 rules, 2 kinds; 8 exceptions folded, 13 apart.
+  - CCP1: its total-variation recursion for Theorem S′ fails for a Bayes step (repair: the Hilbert projective metric); the recall row's weight leaves the prior unbounded.
+  - CCP2: below full port bandwidth the living copy's calibration step is not ignorable (repair: CP2's ring index).
+  - CCP3: its habit is frozen, so her manner is still not learned by living (repair: CP5's self slot).
+- **CP2, censored conditioning on calibrated cells.** Each exact copy takes an observation as a point, or beyond the cap as a cell (direction and "at least this far"), and conditions exactly, weights included, on the cell and the observed ring index; two levels under strict K4; tails commit as scale configurations typed as sensor or transition noise; the same on latencies.
+  - CCP1: its open-stretch bound fails for the aggregate level (open only when all members are non-positive).
+  - CCP2: typed tails are Harrison–Stevens 1976 (multi-process models); its Lemma M is sequential coarsening at random.
+  - CCP3: no serious objection.
+- **CP3, the identified lived chart.** Each channel group through a learned bijection, taught at one site by the tick's switching forecast plus a declared noise floor; only another party's productions or her plant's output from her own draws may teach it; edges tested against every chart the evidence allows.
+  - CCP1: its first identification step needs equal covariances the join's copies do not have.
+  - CCP2: the affine step is iVAE, Roeder and Buchholz; the composite null is Berger–Boos and lacks coverage.
+  - CCP3: her own voice can teach the chart only on frames without Claude's words, so his voice cannot be read through her voice.
+- **CP4, one upward port, three rows.** Every signal read pragmatically (evidence; null for her own) and literally (shared lexicon, carried through recall's gate model); the literal reading enters the sensor's metric, the speech gate and the recall gate only as a mixture weighted by gate mass, a learned strength and the likelihood ratio of its production at zero need.
+  - CCP1: need-freeness holds per production, not over a stream.
+  - CCP2: the direct effect of her words is not identified; its query-shift argument is wrong.
+  - CCP3: the strength ceiling is set by need's range and falls to about 0.007 on her displays.
+- **CP5, the mirror slot.** Her habit becomes the self slot of one shared act law, learned only from other parties' emissions read through her own body (plant and chart for face and voice, chain template for timing, her own word law for composition), never from her own draws; need kept out by an exact design weight; timing flips as a soft improvement of the previous tick's policy; a fast-loop stability condition and a slow-loop small-gain read.
+  - CCP1: ‖KD‖ < 1 is not sufficient for stability; the design weight skips speech and sensing; the first satiated tick breaks IS-9; the adopted share is set, not learned.
+  - CCP2: anticipated by round CH's Prop. 7 and Rao–Shon–Meltzoff; how much she copies is not learned.
+  - CCP3: the policy lag after a need closes decays geometrically, breaking IS-9 (repair: reset to the habit whenever no cost is open); the design weight's variance reaches about 1.4·10⁴ at a window of 100.
+- **CP6, slow scales of the join, corrected.** The averaging map with the martingale-increment noise (cross term included), the full slow Jacobian with its loop term, the lift's barycenter; three kinds of neutral direction; a data-processing bound on what an upgrade can leave.
+  - CCP1 and CCP2: the taxonomy misses a fourth neutral kind, the drift she and he share once each learns manner from the other.
+  - CCP2: two of its results were known; its upgrade bound is loose across basins.
+  - CCP3: the upgrade bound is vacuous, since total variation between two language models' outputs is about 1.
+
+### 3. How they relate (agreed by the critics)
+- CP1 is the host. CP5 replaces CP1's frozen habit; CP2's ring index repairs CP1's calibration step; CP4 is CP1's port written in full; CP3's chart and CP6's slow reads plug in unchanged. CP5's mutual learning creates the neutral direction CP6 lacks.
+
+### 4. New shared findings
+- **Her manner can be learned by living without need,** through other parties' acts read through her own body, with no block of its own.
+- **Censoring with the ring index seen by every copy keeps tail-robust belief exact Bayes.**
+- **The weak points are now exactness over time:** IS-9 at the first satiated tick, need-freeness over a stream, and stability in the right metric.
 
 ## Report 91: round CO done (widening): perception learned by living, heavy tails bounded, her own words reshape her without being evidence, slow scales as averages; all enter the join at 2 rules and 2 kinds of state; none fatal (2026-12-14T15:52:55Z)
 
