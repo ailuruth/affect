@@ -1180,3 +1180,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CY4 | CX3 | the lifted polytope and the switched label | 2/1/1 | — |
 | CY5 | CX4 | first-passage arcs and their cold limit | 2/1/1 | original (CCY2, CCY3) |
 | CY6 | CX5, CW5 | one family of bounded-branch memories | 2/1/1 | — |
+
+## Core-operation round CZ (candidates/op-round-CZ/) (table written by the coordinator from three critiques, added 2026-12-14T21:38:37Z)
+
+**Round CZ (full pace; deepening; 6 designers; 3 critics CCZ1–CCZ3; no validation; 0 fatal). Most original: CZ3 (CCZ1), CZ2 (CCZ2), CZ6 (CCZ3). Boldest: CZ2 (CCZ1, CCZ3), CZ4 (CCZ2). Finding: need as a key, never a weight or filter; one timing family; a flow-sensitive check.**
+
+| Id | Deepens | Core | Serious (CCZ1/2/3) | Named by |
+|---|---|---|---|---|
+| CZ1 | CY1 + CY2–CY6 | one site rule for every reader | 2/1/3 | — |
+| CZ2 | CY2 | need is a key written from the label's own life | 1/1/1 | boldest (CCZ1, CCZ3); original (CCZ2) |
+| CZ3 | CY5 | one race of hidden ladders | 0/2/1 | original (CCZ1) |
+| CZ4 | CY4 | flow-sensitive labels and the commit as a reader | 0/1/0 | boldest (CCZ2) |
+| CZ5 | CY3 | marks under the actual step | 1/1/1 | — |
+| CZ6 | CY6 | storage and retrieval on one record | 1/1/1 | original (CCZ3) |

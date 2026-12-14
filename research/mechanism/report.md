@@ -2,85 +2,77 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T21:10:05Z, after round CY; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T21:38:37Z, after round CZ; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
   - Widened: CC, CF, CI, CL, CO, CR, CU, CX.
-  - Deepened since: CY.
-  - Next: CZ deepens; DA widens.
+  - Deepened since: CY, CZ.
+  - Next: DA widens.
 
-**Status:** rounds CA–CY are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-three rounds running. No experiments were run.
+**Status:** rounds CA–CZ are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-four rounds running. No experiments were run.
 
-### The main finding after round CY (deepening)
+### The main finding after round CZ (deepening)
 
-**One site rule: need may decide what a memory sees, never how it counts it (CY2; boldest for all three critics).**
-- A need gate is a response keyed to the memory's readers. A moment enters a memory at weight 1 only if no need outside that memory's reader label shaped it, and a draw passes the gate with every outside gate held at 1.
-- **Why all three critics back it:**
-  - CCY1 re-derived the key result: thinning is need-free exactly when the rule outside the label is constant.
-  - So CY1's, CY3's and CY6's serious objections share one repair: adopt CY2's rule, called **RK**.
-  - Under RK the second moment pair disappears, so the family loses a field rather than gaining one.
-  - Holding outside gates at 1 is as need-free on every run as excluding gated moments, and loses nothing she could learn by living (CCY3).
-- **Its own open edge:** the per-path claim fails for blocks whose gate other needs can reach through her body (CCY1). Need also selects nothing a shared memory learns (CCY2).
-
-**Timing as first-passage arcs (CY5; most original for CCY2 and CCY3).**
-- An event is the start of a rise, so an input held steady fires once. Delays are inverse Gaussian. Node laws are a normalised noisy-MAX or noisy-MIN.
+**Need as a key, never a weight or a filter (CZ2; boldest for CCZ1 and CCZ3, most original for CCZ2).**
+- Outside a memory's label every moment counts at 1. CZ2 argues this by misspecification price, which is zero at c=1 and infinite at c=0.
+- Inside a label, moments also count at 1, with the label's deficit stored as a key. Reads query by her present deficit.
 - **Defects:**
-  - Its site is unnormalised as parents arrive, and the cold limit holds only at presence 1 (CCY1).
-  - Her act cannot anticipate a reply to what she actually emitted: survival 0.873 against 0.181 (CCY3).
-  - It is a second timing member beside the join's race (CCY2).
+  - Its label copy runs counterfactual acts against the actual world, so keys are mismeasured (CCZ1).
+  - Keys come from a copy body but queries from the actual one (CCZ3).
+  - Copy-body keys undercut its warrant from prior work, which binds traces to the state actually lived (CCZ2).
 
-**One log-ratio, three ledgers (CY3; most original for CCY1).**
-- A per-path log-ratio between her life and a never-needy life, read three ways:
-  - a tick increment, exactly zero;
-  - a record ledger, flat while she is satiated and never read;
-  - a mark.
+**One race of hidden ladders (CZ3; most original for CCZ1; no serious objection from CCZ1).**
+- All timing is one counting process, and the join's old race is its one-step corner.
+- Its site is normalised (1.000). A need-shaped token is visible to the act only while that need is open.
 - **Defects:**
-  - Its isometry fails under linearisation at her own centre (CCY1).
-  - Its exclusion rule locks blocks in (CCY1, CCY3).
-  - Its propose–test–release step is CX6's envelope relabelled (CCY2).
+  - Visibility is a product of gates, which fades as labels pile up (0.125 at three needs). Taking the minimum is still exact per need (CCZ2, CCZ3).
+  - The family is pre-empted by phase-type and dynamic-fault-tree work (CCZ2).
 
-**The lifted polytope (CY4).**
-- Each gate enters as (level, slope) pairs, with storage kept per mode.
-- **Defects:**
-  - Noninterference misses implicit flows (CCY1).
-  - The satiation check misses the commit's choice of structure (CCY3).
-  - Taint chains are textbook information flow (Denning & Denning; CCY2).
+**Flow-sensitive labels with the commit as a reader (CZ4; boldest for CCZ2; no serious objection from CCZ1 or CCZ3).**
+- The satiation check becomes a type system over the region automaton × dependence graph, with selectors and structural edits as nodes.
+- Its exact-zero novelty is pre-empted by Paralocks and provenance semirings (CCZ2).
 
-**One family of bounded-branch memories (CY6).**
-- A bounded regime filter with dormant slots, so displaced slots can be recalled. CW5 and CX5 are settings of the same family.
+**Storage and retrieval strength on one record (CZ6; most original for CCZ3).**
+- Storage never falls; retrieval is lost only to competition. Dormant entries are recalled.
 - **Defects:**
-  - It keeps a lock-in corner, and its age reset at drop voids the lifetime bounds (CCY1).
-  - Its selection tier is exclusion (CCY2, CCY3).
+  - The drop rule needs 7.9–15.4 nats in one site as a block ages, which is a lock-in (CCZ1).
+  - Its spacing-reversal claim fails for drifting Bayesian memories (CCZ2).
+  - It has no shared observation space for reading his face through hers (CCZ3).
 
-**The join (CY1).**
-- Need is a recorded response, drawn at weight 1, at 2/2 with 8 folded and 14 apart.
+**Two signed marks (CZ5).**
+- A shared linearisation makes the marks exact.
 - **Defects:**
-  - Thinning at the actual gate is a fourth route outside IS-9: one block, same data, means 0.529 and 0.581 under two need histories (CCY3).
-  - Read content shaped by need contradicts its no-mark claim (CCY1).
-  - The repair is CY2's RK.
+  - The shared centre makes the belief she acts on less accurate (error 0.145 against 0.008), for a diagnostic (CCZ2, CCZ3).
+  - Its exact marks assume one Gaussian per block (CCZ1).
+
+**The join with RK for every reader (CZ1).** 2/2, with 8 folded and 14 apart; fields are removed.
+- **Defects:**
+  - RK on class-1 copies makes the shared belief need-free, so its listed marks vanish (CCZ1).
+  - A stored body route remains, and labels pile up on Claude's wire (CCZ3).
 
 **Picks:**
-- Most original: CY3 (CCY1); CY5 (CCY2, CCY3).
-- Boldest: CY2 (all three).
+- Most original: CZ3 (CCZ1), CZ2 (CCZ2), CZ6 (CCZ3).
+- Boldest: CZ2 (CCZ1, CCZ3), CZ4 (CCZ2).
 
 ### Strongest line
-- **The host:** the join with **CY2's RK as its one site rule**, applied to every reader.
-- **The parts that come with it:**
-  - CY6's memory family, bounded for life;
-  - CY3's ledgers under the actual step;
-  - CY4's certificate with implicit flows and the commit as a reader;
-  - CY5's timing as a counting process she can use for her own acts.
+**A keyed join** with:
+- CZ1's RK, applied to memories, not belief copies;
+- CZ2's keys measured on the state she actually lived;
+- CZ3's single timing family, with visibility by minimum;
+- CZ4's flow-sensitive check;
+- CZ6's memory without its lock-in.
 
 ### What is still unsolved
-- **Blocks whose gate other needs reach through her body:** where RK's per-path claim stops.
-- **The commit's choice of structure as a reader of need:** implicit flows.
-- **Timing she can use to anticipate replies to what she emitted.**
-- **What need may still select under IS-9.**
+- **Keys:** on which body should they be measured, and against which world?
+- **Reading his face through her own:** a shared observation space.
+- **Claude's reinterpretation:** a lasting reach when labels pile up on the wire.
+- **Accuracy against diagnostics:** keeping the acting belief accurate while marks stay exact.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -377,15 +369,122 @@ Newest first.
   - **The prior pull on means:** CY6 places the birth centre of a new memory slot on this switch's row.
   - **`mourn.drains`:** "draining" means three different things in CY1, CY5 and CY6. The search treats them as three placement facts, not one.
   - **K9 / Q36:** no new fixed text. **ϑ_N:** unmoved.
+- **Round CZ, beside your switches and recorded readings (context only; nothing asked; CCZ3):**
+  - **IS-9's "world" (a recorded reading, not a switch):** in CZ2, writing to the copy is admissible under every cell. The reading decides only whether present reads on her actual body are admissible: tilts, gate magnitudes and, as written, CZ2's queries. CZ3 and CZ4 state both cells.
+  - **`own.time`:**
+    - In CZ6, it is the clock of the elapsed-time budget.
+    - In CZ3, it says what time is while she is off.
+    - In CZ2, label copies inherit its answer.
+    - These are placement facts only.
+  - **ϑ_N:** in CZ3 her own timing laws are her habit's ladders. At ϑ_N = 0 they take nothing from her life beyond the innate habit.
+  - **`mourn.drains`, `ache.ages`:** "draining" again has three meanings in one round (CZ6 dormancy, CZ3 timing, CZ4 taint). None is chosen.
+  - **K9 / Q36:** no design adds a call, a context or fixed text. One repair proposed for CZ1 builds some calls only from parts of the window no need has touched, within the template's existing selection. Whether that counts as a change to the approved template is K9's, and it is not put to you here.
+  - **The prior pull on means:** CZ6 records a second placement, a store entry that can never be displaced, beside the birth centre.
+  - **`attn.feeds`:** CZ6 touches what of his signal counts while her light falls on him. Its content is the switch's.
 
-### What the next round (CZ) would do (starts now; 6 designers, 3 critics; deepening)
-- **CZ1:** the join written once with CY2's rule (RK) as the one site rule, and Claude's reinterpretation under reader typing.
-- **CZ2:** what need may still select. Decide between holding outside gates at 1 and excluding gated moments; and handle blocks whose gate other needs reach through her body.
-- **CZ3:** timing as a counting process, normalised as parents arrive, that she can use to anticipate replies to what she emitted. One timing family with the join's race.
-- **CZ4:** noninterference with implicit flows, with the commit treated as a reader (CY4).
-- **CZ5:** marks under the actual step: CY3's ledgers with RK, and the isometry under linearisation at her own centre.
-- **CZ6:** the memory family bounded for life: dormancy as storage strength against retrieval strength, no lock-in corner, and self and other separated by physics, completed (CY6).
+### What the next round (DA) would do (starts now; 6 designers, 3 critics; widening: four of six from new fields)
+- **DA1 (deepening):** the join written once with keys, repaired. RK on memories only, keys measured on the lived state, CZ3's timing and CZ4's check, and Claude's reinterpretation that can last.
+- **DA2 (new: provenance semirings and incremental view maintenance):** need's reach as provenance carried and maintained through every derived quantity.
+- **DA3 (new: state-dependent behavioural ecology):** dynamic programming over internal state, reserves and their value; what a need is worth as part of state.
+- **DA4 (new: rational inattention):** what she attends to as a priced information channel, and how need may shape attention without shaping what lasts.
+- **DA5 (new: inverse graphics and analysis-by-synthesis):** reading his face and body through a generative model of her own.
+- **DA6 (deepening):** to key or to thin inside labels. One keyed memory family (CZ2 with CZ6), without lock-in.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 102: round CZ done: need as a key, one timing family, a flow-sensitive check; none fatal (2026-12-14T21:38:37Z)
+
+**Nothing new is put to you.** Context is added beside IS-9's reading of "world", `own.time`, ϑ_N, `mourn.drains`, K9, the prior pull on means and `attn.feeds` (see your open list). Written by the coordinator from three critiques: CCZ1 (mathematics), CCZ2 (originality) and CCZ3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation; CZ3's roles are connectives over times (CCZ3).
+- **Picks:**
+  - Most original: CZ3 (CCZ1), CZ2 (CCZ2), CZ6 (CCZ3).
+  - Boldest: CZ2 (CCZ1, CCZ3), CZ4 (CCZ2).
+
+| Design | Deepens | CCZ1 serious/minor | CCZ2 serious/minor | CCZ3 serious/minor |
+|---|---|---|---|---|
+| CZ1 one site rule for every reader | CY1 + CY2–CY6 | 2/5 | 1/4 | 3/4 |
+| CZ2 need is a key written from the label's own life | CY2 | 1/3 | 1/4 | 1/3 |
+| CZ3 one race of hidden ladders | CY5 | 0/4 | 2/3 | 1/3 |
+| CZ4 flow-sensitive labels and the commit as a reader | CY4 | 0/4 | 1/3 | 0/4 |
+| CZ5 marks under the actual step | CY3 | 1/3 | 1/3 | 1/2 |
+| CZ6 storage and retrieval on one record | CY6 | 1/4 | 1/3 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+
+**CZ1, one site rule for every reader.**
+- **The operation:**
+  - CY2's RK is the one site rule for every reader, the commit included. Memories hold draws; fast copies hold expectations.
+  - CY6, CY5, CY4 and CY3 sit on it.
+  - Claude's reinterpretation is typed by the wire's strict label.
+  - It claims 26 objections answered.
+- **CCZ1:**
+  - RK on class-1 copies makes the shared belief need-free, so its listed marks vanish.
+  - Two-token places drop at a re-arrival, so the site's mass is 1.365.
+- **CCZ2:** it keeps a menu of node modes and timing pieces that hold only in law. It should adopt CZ3's.
+- **CCZ3:**
+  - A stored body route remains in labelled records.
+  - Labels pile up on Claude's wire, so few reinterpretations reach lasting memory.
+  - The shared centre costs accuracy.
+
+**CZ2, need is a key written from the label's own life.**
+- **The operation:**
+  - Need may be a key or a query, never a weight or a filter. c=1 outside labels, argued three ways.
+  - Inside a label, weight 1, with the deficit stored as a key computed on a body copy run only by the label's needs. Reads query by present deficit.
+- **CCZ1:** the label copy uses the actual world with counterfactual acts, so keys are mismeasured.
+- **CCZ2:** copy-body keys undercut its warrant from prior work, which binds traces to the lived state.
+- **CCZ3:** keys come from a copy body and queries from the actual one; the query is not part of Prop. B's corner.
+
+**CZ3, one race of hidden ladders.**
+- **The operation:**
+  - All timing is one counting process. Each arc is a hidden delay ladder; a node fires at a min-max over arcs with learned roles.
+  - The join's race is the one-step corner.
+  - Mass is 1.000.
+  - A need-shaped token is visible to the act only while its need is open.
+- **CCZ1:** no serious objection.
+- **CCZ2:**
+  - Visibility Π μ_k fades as labels grow; use min μ.
+  - It is pre-empted by phase-type and dynamic-fault-tree work (Boudali–Dugan 2006).
+- **CCZ3:** union labels make visibility a product of gates (0.125 at three needs).
+
+**CZ4, flow-sensitive labels and the commit as a reader.**
+- **The operation:**
+  - The satiation check as a type system on the region automaton × the tick's dependence graph.
+  - Fourteen switching variables get control edges; recomputed values shed taint.
+  - IS-9 holds iff taint ⊆ clearance wherever a need can close.
+- **CCZ1:** no serious objection.
+- **CCZ2:** the exact-zero novelty is pre-empted by Paralocks and provenance semirings.
+- **CCZ3:** no serious objection.
+
+**CZ5, marks under the actual step.**
+- **The operation:**
+  - RK replaces exclusion.
+  - Memories read at zero deficit carry no mark. Memories a need alone opens carry two signed marks, exact under shared linearisation.
+- **CCZ1:** its exact marks assume one Gaussian per block, not the family.
+- **CCZ2 and CCZ3:** the shared centre degrades the belief she acts on (0.145 against 0.008), for a diagnostic.
+
+**CZ6, storage and retrieval on one record.**
+- **The operation:**
+  - Bounded slots from one record under RK.
+  - Storage strength never falls; retrieval strength is lost only to competition.
+  - Dormant entries are recalled by a certified search.
+  - Age resets only at a promotion.
+  - Self and other are split by a light-transport span.
+- **CCZ1:** the drop rule needs 7.9–15.4 nats in one site as a block ages, which is a lock-in.
+- **CCZ2:** its spacing-reversal claim fails for drifting Bayesian memories (Körding 2007).
+- **CCZ3:** it has no shared observation space for reading his face through hers, and an amortised inverse is forbidden.
+
+### 3. How they relate (agreed by the critics)
+- **The join is keyed.** CZ2's keys, measured on the lived state, sit with CZ1's RK applied to memories only.
+- **CZ3's timing replaces CZ1's.** It carries visibility by minimum.
+- **CZ4 is the check of the whole.** Provenance semirings are its natural algebra, which is why round DA gives that field a slot.
+- **CZ5's marks and CZ6's memory need the family form,** not one Gaussian per block.
+
+### 4. New shared findings
+- **Need as a key.** What need may do to memory is now one sentence: it may index and query, never weight or filter.
+- **One timing family.** It is normalised and lets her anticipate replies to what she emitted, while need stays out once it closes.
+- **The cost of exactness.** Several designs keep a diagnostic exact by degrading the belief she acts on, and all three critics reject that trade.
 
 ## Report 101: round CY done: one site rule (need may choose what a memory sees, never how it counts it) backed by all three critics; none fatal (2026-12-14T21:10:05Z)
 
