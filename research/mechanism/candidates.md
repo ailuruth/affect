@@ -998,3 +998,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CK4 | CJ3, CJ1 | need sets resolution, not belief; satiable information load | 2/2/3 | — |
 | CK5 | CJ1, CJ4 | content-addressed recall and persons as a set | 1/3/5 | boldest (all) |
 | CK6 | CJ6 | forgetting proved for the run; CJ6's conjecture refuted | 0/1/0 | original (CCK2) |
+
+## Core-operation round CL (candidates/op-round-CL/) (table written by the coordinator from three critiques, added 2026-12-14T14:23:05Z)
+
+**Round CL (full pace; widening; 6 designers, five on new fields; 3 critics CCL1–CCL3; no validation; 0 fatal). Most original: CL1 (CCL2), CL3 (CCL3), CL4 (CCL1). Boldest: CL2 (all three). Finding: five new fields enter the join at 2 write rules and 2 kinds of state; the exception list grows and must shrink.**
+
+| Id | Starts from | Core | Serious (CCL1/2/3) | Named by |
+|---|---|---|---|---|
+| CL1 | vector-symbolic architectures | reads that compose within a tick, learned relations | 2/3/1 | original (CCL2) |
+| CL2 | rate–distortion | the state as one code at one price per nat | 2/3/4 | boldest (all) |
+| CL3 | sensorimotor contingency | the self–other line learned by her own draws; like-me read | 1/2/1 | original (CCL3) |
+| CL4 | coordination dynamics, games | his learning about her as part of her state; adaptation in the null | 2/2/1 | original (CCL1) |
+| CL5 | Stein's method | misfit as a score-matching tilt; test valid under heavy tails | 1/2/2 | — |
+| CL6 | CK1–CK6 | the join written once with round CK's settlements | 2/2/1 | — |
