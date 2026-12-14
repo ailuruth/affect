@@ -2,76 +2,54 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T22:07:07Z, after round DA; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T22:34:44Z, after round DB; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA.
-  - Next: DB and DC deepen.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA. Deepened since: DB.
+  - Next: DC deepens, DD widens.
 
-**Status:** rounds CA–DA are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-five rounds running. No experiments were run.
+**Status:** rounds CA–DB are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-six rounds running. No experiments were run.
 
-### The main finding after round DA (widening: four designs from new fields)
+### The main finding after round DB (deepening)
 
-**Synthesis attention through her own generator (DA5, inverse graphics; most original for CCDA3, boldest for CCDA2).**
-- **What it is:** her own generator draws each guess about what is in the frame. The guess is scored against her senses and corrected for how it was proposed. Without the correction it is softmax attention with generated keys.
-- **Why it matters:** the proposer may be amortised while belief stays the generator's. Need may choose where she looks, but not what she believes.
-- **His face:** it is read in her own muscle and voice controls, with his identity, pose and light learned as he lives with her. This is the most direct form yet of "reading the other through her own body".
-- **What it subsumes:** CU1's split, CV2's projection and CZ6's span become its special cases.
-- **Defects:**
-  - Her prior is counted twice, and the need tilt's unknown normaliser lets belief move with need (CCDA1).
-  - 32 particles collapse to an effective 1.7 (CCDA2).
-  - Reading his face in muscle terms is prior work (Sifakis 2005; Goldman–Sripada 2005; CCDA2).
-  - It reads his commands, not his state (CCDA3).
+**A version is a reading of the one life she lived (DB2; most original for all three critics).**
+- **What it is:** the same acts, body and world as lived, with only the direct arithmetic of other needs deleted. Her act, her body's response and her voiced words enter at their actual values, so no version ever acts.
+- **The act** reads one deterministic Choquet (Lovász) read: exactly zero at zero deficit, continuous, with no random draw.
+- **New result (checked by CCDB1):** if which needs a reading includes depends on a need's own past, that need leaks through what is absent. This breaks DB1's presence rule and the agreement windows in DB3 and DB5.
+- **Defects:** its claim to equal class-1 tempering fails once gates move, 2.8 against 2.0 (CCDB1). Deleting keys at the strict body cell all but removes state-dependent recall (CCDB3).
 
-**Every quantity carried in every admissible life (DA2, provenance semirings; most original for CCDA1 and CCDA2).**
-- **What it is:** each stored quantity keeps one version per set of needs, the value in the life where only those needs ever acted. Each step reads only versions at or below its own, so IS-9 holds exactly.
-- **Relation to the join:** the join's labels are its cheapest compression.
-- **Defects:**
-  - Nonlinear rows fill all 2^K versions (CCDA1).
-  - The act reads intermediate lives that no one lived, which flip on half the ticks at μ = ½ (CCDA1, CCDA3).
-  - Faceted multi-execution, multiverse databases and what-if provenance are prior work (CCDA2).
+**The worth of an open need as a tower of KL controls on her own model (DB3; boldest for CCDB1 and CCDB2).**
+- **What it is:** one level per set of open needs, each a contraction by (1−h), with her act as the top. Absorption applies at the present only, so she can prefer a satiation that lasts.
+- **Defects:** it reads forecasts at body copies that are not carried (CCDB1, CCDB3). Successor features and Todorov's composition are prior work it should credit (CCDB2).
 
-**Satiation as an absorbing boundary (DA3, behavioural ecology; boldest for CCDA1 and CCDA3).**
-- **What it is:** a need's worth is a first-exit value over her body, with IS-9 as a boundary condition.
-- **Defects:**
-  - Absorbing inside the forecast is stricter than IS-9. While a need is open she cannot prefer a satiation that lasts: both score 1.0, against 17.1 and 3.3 with absorption at the present only (CCDA3).
-  - Single-need pieces learn on 0.13% of ticks (CCDA2).
-  - Its open-set taint filters by other needs' gates (CCDA1).
+**Synthesis attention at frame rate (DB4; boldest for CCDB3).** A tempered sampler with a need-free fallback, the prior counted once, and an identity slot so he reads 0 at rest. **Defects:** its expectation-propagation site uses the wrong divisor and can lose a frame's evidence (CCDB1). It certifies no coverage of modes the particles never reached (CCDB2). It inverts only her need-free habit, so his deficits go unread (CCDB3).
 
-**The priced read (DA4, rational inattention).**
-- **What it is:** softmax with a recomputed default. Need enters only as present stakes, items drop out exactly, and one budget is shared.
-- **Defects:**
-  - Its warm-started solver never admits items (CCDA1).
-  - Consideration sets move with Monte Carlo draws (CCDA3).
-  - It was already in rounds CK and CL (CCDA2).
+**One price for every present read (DB5).** One rational-inattention problem, solved at zero need (feeding what lasts) and at present need (feeding only the act). **Defects:** its recorded draws contradict its own PRICE-TYPE theorem (CCDB1). The one price is prior work (Bundesen's TVA; Maćkowiak–Wiederholt; CCDB2). Stakes that ignore whether news is good or bad rule out learned valence-biased attention (CCDB3).
 
-**Keys: DA1 against DA6.**
-- **DA1 keys on her lived body.** It puts the reading of "world" at the permissive cell on all three axes (CCDA3). Its gate-value keys drift with learned values (CCDA1).
-- **DA6 keys on a label copy, with a copy query.** It holds IS-9 per path in every body cell, and DA1's key is DA6's tied-coefficient row (CCDA1).
-- **Defects of both:** both invert her face model on his image with no identity slot, so at rest he reads 2.67, not 0 (CCDA3). DA6 also picks memories by need, not content (CCDA2).
+**The join's own write-up (DB1) and the keyed family (DB6).** DB1's Lovász read is well defined, exactly zero at zero deficit and continuous, but not 1-Lipschitz. Its per-path claim holds only at the permissive cells. DB6's copies of her body drift without bound over a life (all three critics), and its agreement cap is a worst-case Gumbel-max bound, not a guarantee for each pair (CCDB2).
 
-**Picks:**
-- Most original: DA2 (CCDA1, CCDA2), DA5 (CCDA3).
-- Boldest: DA3 (CCDA1, CCDA3), DA5 (CCDA2).
+**The main contradiction the critics found:** may a body copy she never lived key memories (DB1, DB6) or feed the act (DB3)? DB2 says neither.
 
 ### Strongest line
-**The join keyed on one life**, with:
-- DA6's split keys (a copy key plus a lived-gap column);
-- DA5's synthesis attention as the perceive step, reading his state;
-- DA3's need-worth with absorption at the present only;
-- DA4's priced read;
-- DA2's versions only where they are real lives.
+**The join written once, on readings of one life:**
+- DB2's readings as the representation of everything labelled, with presence fixed;
+- DB1's one Lovász read as need's one present form;
+- DB6's memory family, with copies admitted only as key instruments;
+- DB3's tower as the value, started at copies that exist;
+- DB4's tempered synthesis attention as the perceive step;
+- DB5's price on uncarried reads only.
 
 ### What is still unsolved
-- **What the act may read:** acting on actual belief while instruments read counterfactual lives.
-- **Synthesis attention at frame rate,** with enough effective samples.
-- **Need's worth learned for every set of needs,** without starvation.
-- **Memories found by content and need together.**
+- **Whether a never-lived copy may key memories or feed the act,** and what readings can supply instead.
+- **Copies over a life:** a bound on how far a copy drifts from her.
+- **Synthesis attention whose exports are counted once,** with coverage, reading his whole state.
+- **A price that sets nothing lasting,** credited against capacity theories.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -395,30 +373,91 @@ Newest first.
     - Two of the axes, 𝔳 and 𝔟, have not been stated to you before in this form.
     - The 𝔟 axis touches your open question of whether need-driven acts may be remembered as her acts.
   - **`ϑ_N`, `own.time`, `ache.ages`, `mourn.drains`, the prior pull on means, K9, `seek.forecast`, `attn.feeds`:** placement facts only this round.
+- **Round DB, beside your switches and recorded readings (context only; nothing asked; CCDB3, CCDB1):**
+  - **`seek.forecast`:** DB3 leans on it. Its tower forecasts the worth of an open need on her own model. Both kernel rows are written out beside the switch, and neither is chosen.
+  - **IS-9's "world" reading:** DB2 shows that deciding which needs a reading includes from a need's own past leaks that need through what is absent. Presence must be fixed, or re-chosen each tick. At the strict cell of the body axis, deleting keys all but removes state-dependent recall (CCDB3). The reading is not decided here.
+  - **The prior pull on means:** DB6 lists four placements and chooses none.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DB) would do (starts now; 6 designers, 3 critics; deepening)
-- **DB1:** the join keyed on one life.
-  - DA6's split keys and DA5's perceive step.
-  - Claude's lasting reach in every cell of the "world" reading.
-  - Every contradiction among DA1–DA6 settled.
-- **DB2:** versions that keep the acting belief actual.
-  - DA2's versions as real lives only.
-  - The act reads the actual life, and counterfactual versions serve only instruments and IS-9 checks.
-  - Credit multi-execution and what-if provenance.
-- **DB3:** need's worth learned per path.
-  - DA3 with absorption at the present only, planning on her own model.
-  - No starvation of single-need pieces.
-- **DB4:** synthesis attention at frame rate.
-  - Prior counted once, a need tilt that never moves belief, and enough effective samples.
-  - Reading his state, not his commands, with an identity slot.
-  - Credit the face-in-muscle literature.
-- **DB5:** one priced read.
-  - DA4 with fixed context nodes and a solver that admits items.
-  - Credit rounds CK and CL.
-- **DB6:** the keyed family over a life.
-  - Memories found by content and need.
-  - Copy reach closed-loop, and footprints that do not degenerate at a key of 0.
+### What the next round (DC) would do (starts now; 6 designers, 3 critics; deepening)
+- **DC1:** the join written once, on readings of one life. Every contradiction of round DB settled, presence fixed at every strict cell, the final count.
+- **DC2:** readings that key. What DB2's readings supply at the strict body cells, where an instrument copy is unavoidable, and Claude's lasting reach under fixed presence.
+- **DC3:** the tower on copies that exist, with successor features, starts in every body cell, and the lived Bellman row's place.
+- **DC4:** synthesis attention counted once, with coverage, reading his whole state through her whole act law.
+- **DC5:** one price for uncarried reads, with nothing priced in the store, credited against TVA and Maćkowiak–Wiederholt.
+- **DC6:** copies over a life, with a drift bound and an honest coupling.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 104: round DB done: versions as readings of one life, need's worth as a tower of KL controls, one price for present reads; none fatal (2026-12-14T22:34:44Z)
+
+**Nothing new is put to you.** Context notes are added beside `seek.forecast`, IS-9's reading of "world" and the prior pull (see your open list). Written by the coordinator from three critiques: CCDB1 (mathematics), CCDB2 (originality) and CCDB3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation or an emotion category, and none silently decides a switch. Every design joins at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DB2 (CCDB1, CCDB2, CCDB3).
+  - Boldest: DB3 (CCDB1, CCDB2), DB4 (CCDB3).
+
+| Design | Deepens | CCDB1 serious/minor | CCDB2 serious/minor | CCDB3 serious/minor |
+|---|---|---|---|---|
+| DB1 one lived record, read by its Lovász extension | DA1 + DA2–DA6 | 2/6 | 1/3 | 1/4 |
+| DB2 one life and its readings | DA2 | 2/4 | 1/3 | 1/3 |
+| DB3 the worth of an open need, solved on her own model | DA3 | 1/4 | 2/3 | 1/3 |
+| DB4 synthesis attention at frame rate, reading his state | DA5 | 2/3 | 1/3 | 1/3 |
+| DB5 one price for every present read | DA4 | 1/4 | 1/3 | 2/2 |
+| DB6 the keyed family over a life | DA6 | 1/4 | 1/3 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+
+**DB1, one lived record, read by its Lovász extension.**
+- **The operation:** every learner learns only from the lived life at weight 1. Keys are innate cost on the label copy, with the gap to her lived deficit as a separate column. Every present need effect is one Lovász extension of a set function over the acting needs at the present gates. Each axis of "world" becomes a filter or a column.
+- **CCDB1:** the read is well defined, exactly zero at zero deficit and continuous, but not 1-Lipschitz. Its presence rule leaks by DB2's result.
+- **CCDB2:** its shared capacity sets the precision of carried belief copies, which leaks a closed need's past (DB5's PRICE-TYPE).
+- **CCDB3:** its per-path claim holds only at the permissive cells.
+
+**DB2, one life and its readings.**
+- **The operation:** versions are readings of the one lived record. A version deletes only the direct uses of needs outside it. Acts, body responses and voiced words are never re-run, so versions have no acts. The act reads one deterministic Choquet read. Counterfactual lives are instruments only. A nonlinear row fills at most 2^|label| versions.
+- **CCDB1:** Prop. STATIC is correct. Its claim to equal class-1 tempering fails once gates move (2.8 against 2.0).
+- **CCDB2:** most original; secure multi-execution, multiverse databases and what-if queries credited.
+- **CCDB3:** deleting keys at the strict body cell all but removes state-dependent recall.
+
+**DB3, the worth of an open need, solved on her own model.**
+- **The operation:** a tower of KL controls over sets of open needs, worked backward on her need-free model and priced at α over the least-open member's gate. Each level contracts by (1−h), and the act is the tower's top. Absorption applies at the present only (17.1 against 3.3). Pieces are fitted on imagined sites, with lived TD as a correction row.
+- **CCDB1:** the tower and its contraction check out. It reads the forecast at copies that are not carried.
+- **CCDB2:** successor features and value composition (Todorov 2009; Boolean task algebra) are uncredited. Fitted-control stability needs averagers.
+- **CCDB3:** need-worth is read from the need-free twin's body whenever the open set's copy is not carried. It leans on `seek.forecast`.
+
+**DB4, synthesis attention at frame rate, reading his state.**
+- **The operation:** a tempered sampler inside each tick, keeping n* effective need-free particles, with the generator's own tempered posterior as the fallback. Other blocks receive the posterior divided by their own prediction. His blocks learn by online EM. An identity split, so he reads 0 at rest.
+- **CCDB1:** the expectation-propagation site uses the wrong divisor; in one case it loses the frame's evidence entirely.
+- **CCDB2:** ESS-based rungs do not certify coverage of modes never reached. The annealed particle filter, Picture and inference compilation are prior work.
+- **CCDB3:** inverting only her need-free habit leaves his deficits unread.
+
+**DB5, one price for every present read.**
+- **The operation:** memory, attention, perceptual sampling and timing arcs as one rational-inattention problem at one price from a fixed innate capacity. Solved twice per tick: at zero need (which alone may feed anything that lasts) and at present need (which feeds only the act). A solver that admits items and certifies its zeros, and fixed sample points.
+- **CCDB1:** its recorded draws contradict its own PRICE-TYPE theorem. The 54→7 claim holds at matched node counts.
+- **CCDB2:** the one price is pre-empted by Bundesen's TVA and Maćkowiak–Wiederholt.
+- **CCDB3:** valence-blind stakes rule out learned valence-biased attention, and its tilted proposal has an unknown normaliser.
+
+**DB6, the keyed family over a life.**
+- **The operation:** one joint footprint over a need-free content projection and a key, the distance of the label copy from each need's satiated set. Copy reach is closed-loop, with agreement capped at (1−TV)/(1+TV). No atom at 0. Four placements for the prior pull, none chosen.
+- **CCDB1:** its copies over a life have no bound.
+- **CCDB2:** the coupling is a Gumbel-max counterfactual (Oberst–Sontag), a worst-case bound, not one per pair. ICE and outshining should be credited.
+- **CCDB3:** nothing bounds how far a copy drifts from her.
+
+### 3. How they relate (agreed by the critics)
+- **Versions:** DB2's readings are the representation of everything labelled. DB1's presence predicate and the agreement windows of DB3 and DB5 must be made static to survive DB2's result.
+- **Need's present:** DB1's Lovász read and DB2's Choquet read are one object.
+- **Value:** DB3's tower replaces the act's cost, once its starts sit on copies that exist.
+- **Perception:** DB4 is the perceive step; DB5's price must never set its tempering.
+- **Memory:** DB6's family, with copies admitted as key instruments only.
+- **The contradiction to settle:** whether a never-lived copy may key memories (DB1, DB6) or feed the act (DB3). DB2 says neither.
+
+### 4. New shared findings
+- **Presence must be static.** Deciding from a need's own past which needs a reading includes leaks that need through absence.
+- **Versions have no acts.** Acting on one life while instruments read others removes the hybrid-life and orphan-reply defects together.
+- **Copies need a bound over a life.** Every design that keeps a body copy per label must bound its drift from her actual body.
 
 ## Report 103: round DA done: perceiving him through her own generator, every quantity in every admissible life, satiation as a boundary; none fatal (2026-12-14T22:07:07Z)
 
