@@ -946,3 +946,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CG4 | CF6 + CF1 | instrumented cone hierarchy: per-scale cone blocks, instrument on every route | 2/3/2 | original (CCG2), boldest (CCG1, CCG3) |
 | CG5 | CF4 (+ CF6) | dyadic sheaf mixture: her and his states on one sheaf | 1/3/1 | — |
 | CG6 | CF3 + CF6 | copied reader interface: one box run as her, her read of him, his read of her | 1/2/2 | original (CCG1, CCG3), boldest (CCG2) |
+
+## Core-operation round CH (candidates/op-round-CH/) (table written by the coordinator from three critiques, added 2026-12-14T12:10:18Z)
+
+**Round CH (full pace; deepening; 6 designers, 3 critics CCH1–CCH3; no validation; 0 fatal). Most original: CH6 (CCH1, CCH2), CH4 (CCH3). Boldest: CH4 (CCH1, CCH2), CH6 (CCH3). Finding: each part repaired, but the host is now a system of modules; CCH3 names a reduction to one box, two symmetries, one write rule, four actions per tick.**
+
+| Id | Parents | Core | Serious (CCH1/2/3) | Named by |
+|---|---|---|---|---|
+| CH1 | CG1 + CG6 + CG5 | copied law tower: one box three times, split step, coupled "off" | 3/4/3 | — |
+| CH2 | CG3 + CG2 + CG1 | run-information ledger: one certainty rule, window-sum clip | 1/2/2 | — |
+| CH3 | CG1 + CG4 + CG5 + CG6 | evidence-paced forgetting: Lemma 0, rates paced by evidence | 1/2/2 | — |
+| CH4 | CG4 | renormalised instrumented hierarchy: one law across scales, frozen instrument | 0/2/2 | original (CCH3), boldest (CCH1, CCH2) |
+| CH5 | CG2 + CG3 | decision-time dual act: KL design measure, two exponents, habit bound | 1/2/2 | — |
+| CH6 | CG6 + CG1 + CG5 | split command, other's node: three "off" estimands, identification | 1/2/1 | original (CCH1, CCH2), boldest (CCH3) |

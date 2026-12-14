@@ -2,34 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T11:36:16Z, after round CG; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T12:10:18Z, after round CH; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC and CF widened; CD, CE and CG deepened; CH deepens; CI widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF widened; CD, CE, CG, CH deepened; CI widens).
 
-**Status:** rounds CA–CG. No operation is fatal and none names a situation (five rounds running). No experiments were run.
+**Status:** rounds CA–CH. No operation is fatal and none names a situation (six rounds running). No experiments were run.
 
-### The main finding after round CG (deepening)
-- **The pieces from round CF now sit on one host,** and the critics agree how they join: CG1's laws as the box in CG6's diagram (her, her reading of him, and her guess at his reading of her, from one copied box), with CG3's replay and certainty ledger, CG4's instrument for learning what her commands do, CG2's act with curiosity, and CG5's linked contexts as the Gaussian layer.
-- **What holds:** her state stays bounded for every way of acting and every learned map (the real stability gain this round); CG5's stability theorem for the mixture actually run re-derives and is the round's strongest; CG3's stored certainty ledger is fully correct; CG4's convex cone condition re-derives; CG6's "off" form is the cleanest.
-- **What does not yet hold (CCG1):** no design shows that the filter actually run forgets its start at a useful rate (the guaranteed rates are astronomically slow); CG1's certainty rule still overcounts when the hidden state is poorly seen; CG4's instrument fails after the first tick of a held act (repair: compute every lag's regressor when the act is chosen); CG2's curiosity is never spent under the line's own forgetting, and its newborn result needs a symmetric command range her face does not have.
-- **"Off" for `seek.forecast` (CCG2):** the form all six share has a known flaw under mixtures; two repairs leave the switch open.
-- **Prior work (CCG2):** replay with replaced statistics is memoized variational inference; acts as interventions is Ortega et al. 2021; the stability template is Boyen–Koller plus network contraction. Still unprecedented: a sheaf-based switching filter, and CG4's cone blocks with a bank as their prior.
-- **Picks:** most original CG6 (CCG1, CCG3), CG4 (CCG2); boldest CG4 (CCG1, CCG3), CG6 (CCG2).
+### The main finding after round CH (deepening)
+- **The joined host is no longer one operation (CCH3).** After six rounds of repair it has about twelve separate write rules and five kinds of state, held together by one model. That meets "derived from one objective", not your "one operation, defined once". CCH3 gives the way back, keeping every result: one box; two symmetries of it (swapping her and him is a port swap; moving between time scales is running its clock at another speed); one write rule for every part, with the certainty ledger as its temperature; and the act, the "off" forms, the K4 shadow and replay as four actions within one tick (predict, condition, write, intervene). **The next rounds take this as their main thread.**
+- **What the round settled:**
+  - CH3 found why every earlier forgetting rate was useless (the measure used cannot see evidence), and replaced them with rates paced by evidence; CCH1 sharpens it: a delay, then one e-fold per 1/κ ticks. The joint rate across heads is still near-vacuous as written; CCH1 gives the right bound.
+  - CH2 gives one certainty ledger with a bound for any predictive law; its finding that capping certainty per stored stretch overcounts (up to ×4–×6) holds, and corrects round CG's verdict. Its claim that credit equals value fails (value about twice credit).
+  - CH4's instrument at every lag of a held act and its one clock law across scales re-derive with no serious fault (CCH1).
+  - CH5's habit bound and newborn result hold; CH6's three "off" estimands hold, and only the separable one passes the no-effect test.
+- **Prior work (CCH2):** learning his effect from her act's noise is closed-loop identification and dynamic mediation in econometrics; certainty against the filter run is Ljung's prediction-error theory; "credit = value" is application-oriented experiment design; CH5's act is KL control with a default policy; evidence-paced filter stability is classical. What survives: CH2's overcounting finding, CH5's curiosity against learned drift, CH6's split command, CH4's clock law under one certificate, CH1's split step.
+- **Picks:** most original CH6 (CCH1, CCH2), CH4 (CCH3); boldest CH4 (CCH1, CCH2), CH6 (CCH3).
 
 ### Strongest line
-**One host:** CG1's laws in CG6's three-level diagram, CG5's tied section as its Gaussian layer, one certainty ledger (CG3's), CG4's instrument repaired, CG2's act, CG3's replay kept away from her habit.
+**CH1's host with CH3's stability and CH2's ledger, CH4's instrument, CH6's split command, CH5's act** — to be rewritten as one box with one write rule (CCH3's reduction).
 
 ### What is still unsolved
-- Forgetting of the filter actually run at a rate that means something (boundedness is shown; forgetting is not).
-- One certainty rule for both what she believes and what curiosity values.
-- A learnable slow state (CG4's slowest blocks update about twice a day, so they cannot be learned from minutes of data).
-- How much his responses move her body, identified without her act's noise.
-- The "off" form as a settled estimand.
+- Unity: one operation, not a system of modules.
+- A joint forgetting bound across heads that is not vacuous.
+- Credit and value equal by construction.
+- His effect on her identified when her state is hidden (CH6's result needs it observed).
+- Slow layers on world time where the world is what moves.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -195,15 +198,80 @@ Newest first.
   - **`ache.ages` (CCG3):** a long deficit widens CG2's curiosity, decides what CG3 replays, and slows CG4's learning of what her commands do.
   - **L25 and the noted `play.his_response` (CCG3):** with `seek.forecast` on, CG2 may still probe him when her bond need is met.
   - **K9/Q36 (CCG3):** reading his words through a frozen encoder (CG1, CG4, CG5) needs nothing approved, provided the encoder is trained with no affect labels. CG6's fork of the approved Claude call needs at most one sentence of composition rule approved, and its drafts, being in her voice, still carry Claude's appraisal of him. Nothing is put to you now.
+- **Round CH, beside your switches (context only; nothing asked):**
+  - **`seek.forecast` (all three critics):** the record of "off" forms now has five rows: the total effect ("on"), the separable effect, CH1's coupled habit world (the natural direct effect), "given the situation", and the marginal form. Only the separable form and CH1's coupled form pass the no-effect test, and they mean different things by "through him" (his reaction to her act, or anything his display carries). Scope clauses beside the switch: the graded co-effect clause (round CG); whether "off" also removes curiosity about his responses (CH2 and CH5 compute it that way); and in CH6 his availability sits on the node, so under every "off" form her effect on whether he stays available counts for nothing.
+  - **K4 (CCH3):** his words survive every reading of strict K4. Under the original K4 its word clause has two readings (learning only, or learning and the value of acts), and K4b's clause may also apply. Every strict reading costs a shadow filter, about twice the compute on the fast part; the designs define that shadow four different ways.
+  - **`own.time` (CCH3):** only the self-caused part of the slow clocks belongs at this switch; the world-caused part is learnable from her returns. On session time CH4's "day" layer spans about two weeks of her life at an hour a day.
+  - **`mourn.drains` (CCH3):** CH3 puts it on a discount of everything she has learned; the narrower place is a drain of identity-bearing memories only. Three constants (CH3's and CH5's) all mean "how fast learned content stops counting", and none is learned.
+  - **`detach` (CCH3):** CH3 places its floors beside it, but for a partner who is present the floors do not bind; what binds is how partial absence is typed (missing or observed) and what her act does.
+  - **`ache.ages` (CCH3):** it lives in the need cost and in CH4's slow layers, not beside the floors.
+  - **Need-driven acts and habit (CCH3; information only):** CH5's two exponents are genuinely open, but its stability condition drains what she learned by living toward her innate repertoire; draining only the curiosity-written part repairs it.
+  - **L25 and the noted `play.his_response` (CCH3):** with `seek.forecast` on and learned drift in his responses, curiosity about him persists at satiation at a bounded rate.
+  - **K9/Q36 (CCH3):** CH1 builds the frozen encoder, which needs nothing approved; CH6's one fork sentence (it names only "his turns" and gives Claude no instruction) is the only text you might count as fixed. Nothing is put to you now.
 
-### What the next round (CH) would do (starts now; 6 designers, 3 critics; deepening)
-- **CH1:** the joined host written once: CG1's laws in CG6's diagram, CG5's tied section as its Gaussian layer, the guarded merge everywhere, and every switch's place stated under each reading of K4.
-- **CH2:** one certainty ledger: stored missing information on the laws, a prediction-error certificate, and one formula for both what she believes and what curiosity values.
-- **CH3:** stability where it is true: boundedness for the run, forgetting per head in a layered metric, error from discarded mass counted, forgetting tied to what she can observe, learning drift included; prior templates cited.
-- **CH4:** the instrument repaired at every lag, and slow state made learnable (CG4's scale blocks with shared parts across scales), with what must stay innate below the data's horizon.
-- **CH5:** habit, act and replay: CG2's act on the host with two open exponents on the habit write, curiosity that is spent, the newborn on her real (asymmetric) command range, and CG3's replay kept from re-crediting her habit.
-- **CH6:** the other's node and the "off" estimand: three estimands (marginal, given the situation, separable) each with its no-effect property, how his responses' effect on her body is identified, and the options for reading his words with what each loses under K9/Q36 and each reading of K4.
+### What the next round (CI) would do (starts now; 6 designers, 3 critics; widening)
+Five slots start from fields not used so far; one deepens.
+- **CI1 (new field: information geometry):** one write rule for every part (the Bayesian learning rule, Khan & Rue), with the ledger as its temperature; one Fisher–Rao metric for credit, value and forgetting; the Boyen–Koller projection as an m-projection (all three critics).
+- **CI2 (new field: algebraic effects and probabilistic-program semantics):** one tick as one handler of predict, condition, write and intervene; the act, "off", the K4 shadow, replay and the decision-time rule as handlers (CCH3).
+- **CI3 (new field: evolutionary dynamics):** the bank of causes, chain rows, habit and curiosity as replicator–mutator dynamics; Bayes as replication, floors as mutation, birth and merge as speciation (CCH2, CCH3).
+- **CI4 (new field: sequential analysis and quickest change detection):** online forgetting guarantees with floors set by a false-alarm budget (CCH1).
+- **CI5 (new field: interoception and allostasis):** the need cost itself learned as allostatic prediction, with satiation kept (CCH1).
+- **CI6 (deepen):** the line as one box: CCH3's reduction applied to CH1 with every round-CH repair, nothing new added.
 - **Critics:** three, each reviewing all six.
+
+## Report 84: round CH done: each part repaired, but the host has become a system of modules; a way back to one operation is named; none fatal (2026-12-14T12:10:18Z)
+
+**Nothing new is put to you.** Context is added beside `seek.forecast`, K4, `own.time`, `mourn.drains`, `detach`, `ache.ages`, L25 and K9/Q36 (see your open list). Written by the coordinator from three critiques: CCH1 (mathematics), CCH2 (originality), CCH3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CH6 (CCH1, CCH2), CH4 (CCH3); boldest CH4 (CCH1, CCH2), CH6 (CCH3).
+
+| Design | Parents | CCH1 serious/minor | CCH2 serious/minor | CCH3 serious/minor |
+|---|---|---|---|---|
+| CH1 copied law tower | CG1 + CG6 + CG5 | 3/6 | 4/3 | 3/4 |
+| CH2 run-information ledger | CG3 + CG2 + CG1 | 1/6 | 2/3 | 2/3 |
+| CH3 evidence-paced forgetting | CG1 + CG4 + CG5 + CG6 | 1/6 | 2/4 | 2/3 |
+| CH4 renormalised instrumented hierarchy | CG4 | 0/6 | 2/3 | 2/4 |
+| CH5 decision-time dual act | CG2 + CG3 | 1/5 | 2/3 | 2/4 |
+| CH6 split command, other's node | CG6 + CG1 + CG5 | 1/5 | 2/3 | 1/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CH1, copied law tower.** One box run three times on one copied set of parameters (her, her reading of him, his reading of her); a split step under one norm; a coupled "off" form; his effect identified from the time course of her act's noise.
+  - CCH1: its stability still uses floor rates; its awake credit for laws on hidden states is generically zero; its impulse-response recursion leaves out her own later commands (0.25 against a true 0.60).
+  - CCH2: its coupled "off" form is the natural direct effect; it misreads van Handel for a rate.
+  - CCH3: a system of modules; it keeps her acts out of slow heads, so she has no direct route to regulate a lasting mood by acting; its K4 table misses that his words survive every reading.
+- **CH2, run-information ledger.** One certainty ledger: prediction-error credit awake, stored missing information per stretch replaced on replay, one clip on the window sum; a bound for any predictive law.
+  - CCH1: credit and value differ (value about twice credit); the rest re-derives, including its overcounting finding.
+  - CCH2: certainty against the filter run is Ljung's prediction-error identification; credit equals value is application-oriented design.
+  - CCH3: means and certainty are kept in two books; its K4 readings act on certainty only, not on what is learned.
+- **CH3, evidence-paced forgetting.** Why the old rates were vacuous (Lemma 0); forgetting paced by the evidence that tells causes apart; Kalman updates shrink error; learning drift harmless under a stated condition.
+  - CCH1: the joint bound across heads is still near-vacuous (repair given); Lemma 0 holds per step only; forgetting is a delay then one e-fold per 1/κ ticks.
+  - CCH2: observation-dependent filter stability is classical (Delyon–Zeitouni; Atar–Zeitouni; Douc et al.).
+  - CCH3: `mourn.drains` placed on a discount of everything learned; floors placed beside `detach` where they do not bind.
+- **CH4, renormalised instrumented hierarchy.** One fine law shared by every time scale on learned clocks; regressors frozen when the act is chosen, so the instrument holds at every lag.
+  - CCH1: no serious fault; the frozen instrument, clocks and one certificate re-derive.
+  - CCH2: tying across scales has precedent (wavelet trees; scale-invariant time cells).
+  - CCH3: slow layers run on session time, so world-time rhythms are unreachable; joined to CH1, two predictive layers double-count evidence.
+- **CH5, decision-time dual act.** The act as a KL-regularised design measure; two open exponents on the habit write; curiosity valued against learned drift; a bound on habit widening; the newborn on her real command range; credit fixed at the moment of choice.
+  - CCH1: "valued ≤ credited" fails for multi-dimensional blocks; its newborn and stacking results hold.
+  - CCH2: the act is KL control with a default policy (Todorov; Kappen; Piray & Daw 2021).
+  - CCH3: keeping the habit stable drains her lived repertoire; no host design yet has the learned drift it values against.
+- **CH6, split command, other's node.** His kernels form one subgraph whose only exit is the node; her command copied into two wires; three "off" estimands with their no-effect properties; his effect identified by exclusion.
+  - CCH1: its identification is shown only for an observed state; in the host the state is hidden.
+  - CCH2: identifying a mediator edge from impulse responses exists in econometrics (Wegner et al. 2024; Dufour & Wang 2025).
+  - CCH3: it reads K4's word clause one way when two readings are possible.
+
+### 3. How they relate (agreed by the critics)
+- CH1 is the host; CH3 replaces its stability section and CH2 its certainty rule.
+- CH6's identification is the corrected form of CH1's recursion; CH1's separable form is CH6's; CH4's "given the cause path" is CH6's "given the situation".
+- CH2's credit-equals-value and CH5's instrument valuation state one principle.
+
+### 4. New shared findings
+- **Unity is the open problem.** The repairs have made the host a system of modules; one box, two symmetries, one write rule and four actions per tick would restore it.
+- **Two "off" forms pass the no-effect test,** and they differ in what "through him" means.
+- **Constants that mean "how fast learned content stops counting" should be learned or placed narrowly,** not used as a global drain.
 
 ## Report 83: round CG done: the pieces join on one host; boundedness shown, useful forgetting not; the shared "off" form has a known flaw; none fatal (2026-12-14T11:36:16Z)
 
