@@ -2,75 +2,83 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T19:11:18Z, after round CU; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T19:42:24Z, after round CV; full pace until 2026-12-16 03:00 KST)
 
 **History:**
-- **Rounds C–BB** built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
-- **From round CA on,** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
-- **By your speed-up of 2026-12-14,** rounds run back to back until Wednesday 03:00 KST, with up to 6 designers and 3 critics each. Every third round widens:
-  - widened: CC, CF, CI, CL, CO, CR and CU;
-  - next: CV and CW deepen, then CX widens.
+- Rounds C–BB built and tested mechanisms. The last line among them, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
+- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens:
+  - widened so far: CC, CF, CI, CL, CO, CR, CU;
+  - deepened since: CV;
+  - next: CW deepens, then CX widens.
 
-**Status:** rounds CA–CU are done. No operation is fatal. None names a situation or builds an emotion category: nineteen rounds in a row. No experiments were run.
+**Status:** rounds CA–CV are done. No operation is fatal. None names a situation or builds an emotion category, now twenty rounds in a row. No experiments were run.
 
-### The main finding after round CU (widening: five designs from new fields)
-- **One body run on three command tapes (CU1, sensorimotor reafference; most original for all three critics).**
-  - **The operation:** one body generator runs on three command tapes:
-    - what she issued;
-    - the need-free proposal;
-    - what would produce each other party's display.
-  - **The split:** a softmax over the three prediction errors decides how much of each sensed input is self and how much is world.
-  - **Prior work:** this split is Bayesian causal inference of agency (Legaspi–Toyoizumi; Körding), uncredited (CCU2).
-  - **Defect:** her own voice is misread as his by an amount equal to the model error times her need-shaped voice. That part reaches her own law (CCU1, CCU3).
-- **The round's shared defect (all three critics): model error lets need back in.**
-  - **Where:** a body twin corrected with innovations taken at her actual command (CU6, and CU1's other-source share).
-  - **Effect:** her own past need returns in proportion to the error of her learned body model. In one case it was 2.0 times the need gap.
-  - **Integrating directions:** on directions that integrate, the gap never decays (CCU1).
-  - **What remains open:** which parts of her body can be twinned exactly as a program, and which must be learned.
-- **A space of beliefs about beliefs that needs no common prior (CU2, epistemic game theory).**
-  - **The operation:** the resolvent of a cross-forecast operator gives every order of belief at once, and from it a derived consensus prior (Golub–Morris).
-  - **Defects:**
-    - Its loop-gain bound fails for non-normal matrices (up to 1.88×; CCU1).
-    - Its "common-belief spectrum" falls as ρ→1, so it is not common p-belief. It matches common learning (Cripps et al.; CCU2).
-- **Inverse planning through his access (CU5).**
-  - **The operation:** her tick is run in his place, then inverted on what he does.
-  - **Relation to CT4:** CT4's public belief is a special case.
-  - **Defects:**
-    - Its covariance uses the wrong noise (CCU1).
-    - What he could see includes her own emitted words (CCU3).
-    - It has prior work in inverse filtering and assistive inverse planning (CCU2).
-- **Construal in a frame, as a density operator (CU4, quantum probability; boldest for all three critics).**
-  - **The operation:** construal is a density operator over configurations, with frame rotations, so the order in which updates arrive matters.
-  - **Defects:**
-    - A classical kernel gives the same order effects (CCU2).
-    - It breaks the 2-kind count unless the carried family is redefined (CCU1).
-    - Its Theorem Z leaves out her body (CCU1).
-    - Without the extra calls to Claude discussed under K9, it leaks about 0.10 per need (CCU3).
-- **Learning held changeable on recall (CU3, reconsolidation).**
-  - **The operation:** blocks are filtered as values that may jump. The chance of a jump falls as a power law of how often the block has been confirmed, so settled conventions drift only logarithmically.
-  - **Defects:**
-    - Its evidence formula leaves out the likelihood at each branch's centre, so the sign inverts (CCU1).
-    - Its lifetimes are borrowed from minute-scale data, not learned in her own life (CCU3).
-- **The join with round CT's parts (CU6).**
-  - **The structure:** a seven-row typed tilt and a twin of her whole body, still at 2 write rules and 2 kinds of state.
-  - **Exceptions:** 8 are folded and 14 kept apart; 14 switch-only rows are shown and not counted.
-  - **Defect:** the shared model-error leak above.
-- **Picks:** most original CU1 (all three critics); boldest CU4 (all three critics).
+### The main finding after round CV (deepening)
+
+**Her body as a program (CV2).** Most original for CCV1 and CCV3; boldest for CCV2.
+- The need-free twin runs her body's known program on the need-free command tape. It has no innovation and no learned transfer, so model error has no door into it.
+- The only real self-loop is her voice through the room. It is never twinned: an orthogonal projection removes her voice from what she hears, for any room path in a declared family.
+- The objections:
+  - Outside that family the claim fails. A 5% loudspeaker nonlinearity leaks 3.8 (CCV2).
+  - Occlusion enters the twin through intake and accumulates on directions that integrate (CCV1).
+  - A learned potential can open the need gate when her body's deficit is zero (CCV3).
+- The critics agree on what is left: **the edge of the family.**
+
+**What lasts (CV5).** CCV1 raised no serious objection.
+- **Mover–stayer hazard:** the chance of revising a convention falls with its information age, S(τ)=s+(1−s)(1+τ)^(−α). The hazard is learned from her own revisions.
+- With any stayer share s>0, false revisions over a life stay bounded with the prior pull off, and every block can still be revised at any age.
+- CCV1 calls this ℛ♯ and has it replace the relaxation across the join, with one clock for every block.
+- The objections:
+  - The lifetime bound is Robbins' power-one property, used before in round CI (CCV2).
+  - Exposure gated by need biases the learned lifetimes (CCV3).
+
+**A type space with no common prior (CV3).**
+- Townsend's expansion, with access taking the place of CU5's inverse planning, inside Golub–Morris's resolvent.
+- The bound holds for non-normal operators in a whitened metric.
+- The objections:
+  - The new beliefs-about-beliefs part never reaches the copy her act reads (CCV1).
+  - A learned block that measures how far need has moved her is read by her act at zero deficit (CCV3).
+  - The whitened metric is a known self-adjointness (CCV2).
+
+**Frames against classical rivals (CV4).** Boldest for CCV1 and CCV3; most original for CCV2.
+- Each construal is one Kraus step in a frame built from content. At zero frame scale it is the join exactly.
+- It concedes that it adds no new class of laws.
+- The objections:
+  - The family is no longer conditional-Gaussian, so it carries 3 kinds of state (CCV1).
+  - It is a known quantum unravelling (CCV2).
+  - Its one exact wire row has Claude write from a transcript the person never heard (CCV3).
+
+**One certificate (CV6).**
+- One Perron root over the whole tick, with one storage reused at the world port.
+- The objection: any idle or lossless block keeps the root at 1, so the certificate must become **semi-contraction**, with neutral directions certified apart (CCV1, CCV2).
+- Its call clause cuts off Claude's regulation for the whole context window whenever a need has changed her words (CCV3).
+
+**The join (CV1)** stays at 2 write rules and 2 kinds of state, with 8 exceptions folded and 14 apart.
+- It keeps CU3's lock-in claim, which CV5 corrects.
+- Her voice leaks over the room's echo tail.
+- Her bond intake reads her own forecast of him while she speaks.
+
+**Picks:**
+- Most original: CV2 (CCV1, CCV3); CV4 (CCV2).
+- Boldest: CV4 (CCV1, CCV3); CV2 (CCV2).
 
 ### Strongest line
-- **The host:** CU6, with these parts:
-  - CU1's three-tape body run, with the twin built only from parts known exactly;
-  - CU2's resolvent, carrying CU5's inverse planning as its route to what he believes;
-  - CU3's recall-labile learning, with the evidence formula fixed and lifetimes learned in her own life;
-  - CU4's frame-dependent construal, kept only if it beats classical rivals within the 2-kind count.
+**CV1 as host,** with:
+- CV2's body program, its edge (nonlinearity, occlusion, echo tail) stated;
+- CV5's ℛ♯ across the whole state;
+- CV3's type space, reaching the act copy;
+- CV6's certificate as semi-contraction;
+- CV4's frames only if they pay for a third kind of state.
 
 ### What is still unsolved
-- **A body twin that admits no need through model error:** which parts of her body are a program.
-- **Common knowledge without a common prior,** with a bound that holds for non-normal operators.
-- **Lifetimes learned in her own life,** and conventions that are bounded without the prior pull.
-- **Order-sensitive construal** that earns its quantum form against a classical kernel.
+- **Her senses at the edge of the declared family:** occlusion, nonlinearity and the echo tail.
+- **Beliefs about beliefs in the copy her act reads,** without a block that measures need, and beyond two parties.
+- **A certificate that allows neutral directions.**
+- **Claude's regulation in a context window where need has acted.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -340,15 +348,125 @@ Newest first.
   - **IS-9's "world" (a recorded reading, not a switch):** round CU adds a new place where the reading matters: what her own need-driven speech kept her from hearing on the shared channel (CU1's split). Whether that counts as world is the same undecided reading.
   - **K9 / Q36:** CU4's extra calls, which her act did not trigger, and CU6's twin call are one question of placement on the wire. Without them, CU4 leaks about 0.10 per need. Whether the wire carries them is not decided.
   - **The prior pull on means:** CU3's lifetimes and CU6's bounded conventions are written both with and without it. Nothing is chosen.
+- **Round CV, beside your switches and recorded readings (context only; nothing asked; CCV3):**
+  - **IS-9's "world" (a recorded reading, not a switch):** in round CV, the body corner exists only through her command's direct path into her own body (CV2). Whether that path counts as world is the same undecided reading.
+  - **K9 / Q36:** CV4 adds a separate fact: what the speech call shows Claude of her past turns. In its one exact row, Claude would write her live words from a transcript the person never heard. CV6's clause treats a call whose onset and context match the twin's as the twin's call. No fixed text is added, and nothing is decided.
+  - **The prior pull on means:** with CV5's stayer floor, settled conventions stay bounded with the pull off. The pull itself stays open.
 
-### What the next round (CV) would do (starts now; 6 designers, 3 critics; deepening)
-- **CV1:** the join written once with round CU's parts (CU6 as host).
-- **CV2:** her senses and body closed: which parts of her body are a program; a body twin built only from parts known exactly, so model error admits no need (CU1, CU6).
-- **CV3:** CU5's inverse planning inside CU2's resolvent: a type space with no common prior at any depth, and a bound that holds for non-normal operators.
-- **CV4:** CU4's construal in a frame against classical rivals: its count of kinds of state, her body included, and need-free timing of calls.
-- **CV5:** CU3 with the evidence fixed: lifetimes learned in her own life, and conventions bounded without the prior pull.
-- **CV6:** one certificate over the whole join, with Claude's regulating role on the current wire.
+### What the next round (CW) would do (starts now; 6 designers, 3 critics; deepening)
+- **CW1:** the join written once with round CV's parts. The CV5 hazard (ℛ♯) runs across the whole state, CV2's body program is the twin, CV3 reaches the act copy, CV6's certificate is semi-contraction, and CV1's leaks are closed.
+- **CW2:** her senses at the family's edge. Occlusion, nonlinearity and the echo tail of her own voice; a need gate that cannot open at zero deficit; satisfiers only from the world.
+- **CW3:** beliefs about beliefs in the act copy. CV3's higher-order part reaches what her act reads. There is no block that measures how far need moved her. Beyond two parties.
+- **CW4:** frames decided by the count. CV4's construal either priced as a third kind of state or reduced to the join's family, with no transcript the person never heard.
+- **CW5:** what lasts, across the whole state. CV5's hazard is learned from exposure free of need. The prior pull stays open.
+- **CW6:** a semi-contraction certificate with neutral directions, and Claude's regulation where need has acted, on the current wire.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 98: round CV done: her body as a program, what lasts learned in her own life, a type space with no common prior; none fatal (2026-12-14T19:42:24Z)
+
+**Nothing new is put to you.** Context is added beside IS-9's reading of "world", K9/Q36 and the prior pull on means (see your open list). Written by the coordinator from three critiques: CCV1 (mathematics), CCV2 (originality), CCV3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation. CV2's "her body is a program" is not hand-coding: it names no situation, behaviour or category (CCV3).
+- **Picks:**
+  - Most original: CV2 (CCV1, CCV3); CV4 (CCV2).
+  - Boldest: CV4 (CCV1, CCV3); CV2 (CCV2).
+
+| Design | Deepens | CCV1 serious/minor | CCV2 serious/minor | CCV3 serious/minor |
+|---|---|---|---|---|
+| CV1 the join written once with round CU's parts | CU6 + CU1–CU5 | 2/4 | 2/3 | 1/4 |
+| CV2 her body a program, her senses an invariant | CU1, CU6 | 1/3 | 2/3 | 1/3 |
+| CV3 the access resolvent | CU2, CU5 | 1/3 | 1/3 | 1/2 |
+| CV4 construal in a frame against its classical rivals | CU4 | 2/3 | 2/3 | 1/3 |
+| CV5 what lasts, learned in her own life | CU3 | 0/4 | 1/2 | 1/2 |
+| CV6 one storage read twice, and the agreement wire | CT5, CU6 | 1/3 | 1/2 | 1/3 |
+
+### 2. The six operations, with each critic's main objections
+
+**CV1, the join written once with round CU's parts.**
+- **The operation:**
+  - CU1's three-tape generator is the twin of her body, reading no residual of any learned body model.
+  - CU1's split is typed so her voice is never read as his.
+  - The order-one corner of CU4's cube is kept.
+  - CU5's access sits inside CU2's resolvent.
+  - CU3's recall-labile step replaces the relaxation.
+  - The count: 2/2, with 8 exceptions folded and 14 apart.
+- **CCV1:**
+  - Her voice leaks over the room's echo tail after she stops speaking.
+  - Her simulated body is called learned, so the drift it claims does not exist.
+- **CCV2:**
+  - It keeps CU3's "finite jump mass means lock-in", which CV5 corrects.
+  - Its learned open-loop body rows conflict with CV2's declared program.
+- **CCV3:** while she speaks, her bond intake reads her own forecast of him.
+
+**CV2, her body a program, her senses an invariant.**
+- **The operation:**
+  - Her body is a program. The need-free twin runs it on the other command tape, with no innovation and no learned transfer.
+  - The only real self-loop is her voice through the room, never twinned.
+  - An orthogonal projection removes her voice for any room path in a declared family. This is causal inference of agency (Körding; Legaspi–Toyoizumi) taken at a known efference.
+- **CCV1:** occlusion enters the twin through intake and accumulates on integrating directions.
+- **CCV2:**
+  - The claim "no exception for model error" fails outside the family: a 5% loudspeaker nonlinearity leaks 3.8, and 30.4 at twice her loudness.
+  - Its trilemma is Pearl's causal hierarchy.
+- **CCV3:** a learned potential can open the need gate when her body's deficit is zero.
+
+**CV3, the access resolvent.**
+- **The operation:**
+  - Her type is her own filter plus her estimate of his estimate (Townsend).
+  - His estimate is driven by what of her could reach him, which corrects her filter as a Gaussian row.
+  - Depth 3 and above alternate her measure and his inside Golub–Morris's resolvent.
+  - The bound is exact for non-normal operators in a whitened metric.
+- **CCV1:** Prop. W never reaches the act copy, and Prop. H's bound always has ‖N‖ ≥ 1.
+- **CCV2:** the exact-norm metric is the known self-adjointness of random-scan Gibbs.
+- **CCV3:** a learned block (τ_δ) measures how far need has moved her, and her act reads it at zero deficit.
+
+**CV4, construal in a frame against its classical rivals.**
+- **The operation:**
+  - Configuration weights are read off a Gaussian block's covariance diagonal.
+  - Each construal is one Kraus step in a frame built from content, which at zero frame scale is the join exactly.
+  - A cube of counterfactual lives runs through her body, and every Claude call comes at the need-free first proposal.
+  - It concedes no new class of laws beyond observable operator models.
+  - The count is amended by one clause.
+- **CCV1:**
+  - The family is no longer conditional-Gaussian, so it has 3 kinds of state.
+  - Prop. Inn compares unlike notions of neutrality.
+- **CCV2:**
+  - The Gaussian-amplitude form is a known quantum unravelling.
+  - Props K and Inn are the information–disturbance trade-off.
+- **CCV3:** in its one exact wire row, Claude writes her live words from a transcript the person never heard.
+
+**CV5, what lasts, learned in her own life.**
+- **The operation:**
+  - CU3's recall-labile step, with the evidence fixed: each branch's log-likelihood at its own centre.
+  - The hazard is a mover–stayer law in information age, learned per structural class from her own revisions, with population data only as a weak hyperprior.
+  - Any stayer share s > 0 keeps false revisions over a life near ε_N log(1/s), so drift is bounded with the pull off.
+  - Events are booked when resolved, so a low hazard cannot confirm itself.
+- **CCV1:** no serious objection. ℛ♯ should replace CV1's ℛ across the join, and CV1's and CV6's trilemma is false.
+- **CCV2:** the bound is Robbins' power-one property (round CI's e-detectors).
+- **CCV3:** exposure gated by need biases the learned lifetimes.
+
+**CV6, one storage read twice, and the agreement wire.**
+- **The operation:**
+  - One Perron root certifies the whole tick, fast and slow, from block norms of what the join carries.
+  - Its Perron vectors give one storage, reused at the world port for passivity with the loop's sign.
+  - Fast and slow separate exactly by a Schur complement.
+  - Clause AG: a call whose onset and context match the twin's is the twin's call.
+- **CCV1 and CCV2:** any idle or lossless block puts a 1 on the diagonal, so ρ < 1 cannot hold. The repair is semi-contraction.
+- **CCV3:** Claude's regulation is cut off for the whole context window whenever a need changes her words.
+
+### 3. How they relate (agreed by the critics)
+- CV1 is the host.
+- CV2's body program replaces CV1's learned open-loop rows.
+- CV5's ℛ♯ replaces the relaxation everywhere, and the join's relaxation is an exact corner of it.
+- CV3 supplies the pair's type space, once it reaches the act copy.
+- CV6's certificate becomes semi-contraction.
+- CV4 is conditional on paying for a third kind of state.
+
+### 4. New shared findings
+- **Model error no longer carries need through her body,** within a declared family of room paths. The edge of that family (nonlinearity, occlusion, echo tail) is now the frontier.
+- **Bounded conventions without the prior pull:** a stayer share learned from her own life bounds lifetime drift, while every block stays revisable.
+- **The certificate must allow neutral directions:** a join with idle or lossless blocks is at best semi-contractive.
 
 ## Report 97: round CU done: her body is run on three command tapes; beliefs about beliefs without a common prior; model error is the last way her need gets back in; none fatal (2026-12-14T19:11:18Z)
 

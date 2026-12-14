@@ -1128,3 +1128,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CU4 | quantum-probability judgement (new) | construal in a frame | 2/1/1 | boldest (all three) |
 | CU5 | inverse planning (new) | inverse planning through his access | 1/1/1 | — |
 | CU6 | deepening | the join with round CT's parts | 2/1/1 | — |
+
+## Core-operation round CV (candidates/op-round-CV/) (table written by the coordinator from three critiques, added 2026-12-14T19:42:24Z)
+
+**Round CV (full pace; deepening; 6 designers; 3 critics CCV1–CCV3; no validation; 0 fatal). Most original: CV2 (CCV1, CCV3), CV4 (CCV2). Boldest: CV4 (CCV1, CCV3), CV2 (CCV2). Finding: her body as a program closes the model-error door within a declared family; what lasts is bounded by a stayer share learned in her own life; the certificate must be semi-contractive.**
+
+| Id | Deepens | Core | Serious (CCV1/2/3) | Named by |
+|---|---|---|---|---|
+| CV1 | CU6 + CU1–CU5 | the join written once with round CU's parts | 2/2/1 | — |
+| CV2 | CU1, CU6 | her body a program, her senses an invariant | 1/2/1 | original (CCV1, CCV3); boldest (CCV2) |
+| CV3 | CU2, CU5 | the access resolvent | 1/1/1 | — |
+| CV4 | CU4 | construal in a frame against its classical rivals | 2/2/1 | boldest (CCV1, CCV3); original (CCV2) |
+| CV5 | CU3 | what lasts, learned in her own life | 0/1/1 | — |
+| CV6 | CT5, CU6 | one storage read twice, and the agreement wire | 1/1/1 | — |
