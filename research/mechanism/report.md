@@ -2,33 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T10:30:36Z, after round CE; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T11:02:15Z, after round CF; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC widened; CD and CE deepened; CF widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC and CF widened; CD and CE deepened; CG deepens).
 
-**Status:** rounds CA–CE. No operation is fatal and none names a situation (three rounds running). No experiments were run.
+**Status:** rounds CA–CF. No operation is fatal and none names a situation (four rounds running). No experiments were run.
 
-### The main finding after round CE (deepening)
-- **The line holds together as one family:** CE1 (memory items under a learned chain of order) as host, CE3's laws of change as item content, CE2's renewing random clock as its time, CE6's causal act. All three critics name this join the strongest line; CE5 (a filter over a population of causes) is the strongest single operation and the only one with a Lyapunov function on the state actually run, order included.
-- **The act is settled in principle (CE6, boldest for two critics):** she tries a command inside her own law of change and scores it by what it would do to her body's needs; her own face, voice and words never count as evidence about her state. CE6 proves the old "evidential act" bias exactly, and shows that writing her own face as evidence makes her certain with nothing from the world.
-- **But the seam reopens in two places (CCE1, CCE3):** CE1 and CE4 still score acts in the "optimistic" form CE6 warns against; and in CE1, CE3, CE4 and CE5 the route by which her command reaches causes was trained offline on other people's recordings. Repair: every effect of her command starts at zero and is learned by living, except on her own face and voice.
-- **CE5 (most original for all three critics):** the causes she is not tracking are her own resting landscape, so new, dormant and returning causes come from one move, and keeping causes exclusive has an exact price.
-- **Mathematics (CCE1):** every design has 1–3 serious faults, each with a closed-form repair (e.g. CE1's row test counts unaddressed time twice; CE5's Lyapunov function stops decreasing under a held command; CE6's own worked example can cancel an act that helps under every law).
-- **Originality (CCE2):** every serious objection is a missed citation; what survives is how the parts are combined.
+### The main finding after round CF (widening)
+- **Five new fields each added one thing the line lacked, and none replaced it:**
+  - **CF5 (intrinsic motivation; most original for CCF1 and CCF3):** curiosity at rest follows from her needs with no hand-set weight; it is bounded over a lifetime and returns only as fast as the world changes.
+  - **CF2 (hippocampal maps):** replay as the same filter run again with hindsight on stored stretches, which counts nothing twice and moves her present state; her needs choose what she replays.
+  - **CF1 (predictive states; boldest for all three critics):** a state made only of predictions, no hidden causes. Its best device carries over to every design: the noise in her own acts lets her learn what her commands do even when his face is kept out.
+  - **CF4 (sheaves; most original for CCF2):** linked contexts whose disagreement is a read-out and drives growth; it has the round's strongest stability theorem.
+  - **CF3 (categorical lenses):** a typed wiring of the parts; it adds composition and analysis, not new content.
+- **CF6 joined the strongest line into one operation** and repaired all eight serious round-CE objections, with a seven-part stability statement for the loop of act and filter. But CCF1 finds four new serious faults in it, the worst shared by four designs: they credit certainty for hidden quantities as if they had been seen, so "certainty only from the world" fails there.
+- **Prior work (CCF2):** CF1's instrument is classical closed-loop identification, CF2's replay priority is Mattar and Daw's, CF5's term is dual control's probing term. What is new is again where the parts sit.
 
 ### Strongest line
-**CE1 host + CE3 laws + CE2 clock + CE6 act**, with the round's repairs (lived zero-mean command effects; the non-optimistic act everywhere; a separate appraisal channel for Claude's reading of him). CE5 is the strongest alternative.
+**CF6 as host, repaired**, with CF5's curiosity term, CF2's replay, and CF1's instrument on every route of her command. CF4 is the alternative relational state.
 
 ### What is still unsolved
-- A stability statement across ticks for the closed loop of act and filter.
-- Two things no design gives an equation for: curiosity when no need is pressing, and replay (CCE3).
-- Her words: cutting them as evidence also throws away Claude's reading of him; a separate appraisal channel, from a pass that does not see her state, is the proposed repair (CCE3).
-- An open place for `seek.forecast` in every design.
+- Stability for the filter actually run (not block by block), and joint stability of which cause holds and what it contains.
+- Certainty counted correctly for hidden regressors.
+- How her habit is learned at all, and from what.
+- One neutral form for `seek.forecast` across the family, with his responses as their own node.
+- A form of Claude's reading of him that carries no labels of her state and needs no new prompt.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -176,16 +180,77 @@ Newest first.
   - **K4 (CE1, CE5, CCE3):** with his face kept out, his face becomes an uncontrolled confounder when she learns what her own expressions do.
   - **Her own face as evidence (CCE2; information only):** the round's rule cuts her own face from evidence about her state entirely; neuroscience's version of the same idea (sensory attenuation) turns it down rather than off. This could later become a question for you; it is not one now.
   - **Habits (CCE3; information only):** in CE1 and CE3 the self-read reads him through habits written while she was needy, so after long deficits she reads him through a need-shaped repertoire.
+- **Round CF, beside your switches (context only; nothing asked):**
+  - **`seek.forecast` (all three critics):** each design defines its "off" form differently. CF1 and CF3 compute the correct one, the interventional direct effect (VanderWeele, Vansteelandt & Robins 2014); CF2, CF4 and CF6 call theirs "natural" but compute something else, and CF6's is evidential. The neutral place needs his responses as their own node upstream of her body. In CF5, curiosity about him also depends on this switch. The earlier context note's word "direct effect" should be read as the interventional one.
+  - **May need-driven acts be remembered as her own habits? (CCF3; information only, not a switch):** CF1, CF2 and CF4 say yes by default, CF6 no. The neutral place is one exponent on the weight of each habit update. CCF1 adds that a habit written only from her own draws learns nothing unless the need shapes it.
+  - **`own.time` with `mourn.drains` (CCF3):** in CF1 and CF4 one constant decides both how much her state ages while off and how much it drains; in CF2 replay while she is off is a third possibility. Defaults for draining differ: CF2 none, CF4 to fixed anchors, CF6 keeps causes that keep returning.
+  - **`ache.ages` (CCF3):** in CF2 a long deficit changes what she replays, and so the structure of her map.
+  - **K4 (all three critics):** CF1's device (the noise in her own acts as an instrument) removes the cost strict K4 had for learning what her commands do, and carries over to every design. Under strict K4, CF5's curiosity about him has no route.
+  - **L25 (CCF3):** with `seek.forecast` on, CF5 scores acts by how informative his responses would be; this is bounded and satiable.
+  - **K9/Q36 (CCF3; information only):** a separate appraisal channel for Claude's reading of him, as proposed in round CE, would need a fixed prompt for a second Claude pass, which your earlier decisions leave to you to approve. It is not put to you now; round CG looks for a form that needs no new prompt.
 
-### What the next round (CF) would do (starts now; 6 designers, 3 critics; widening)
-Five slots start from fields not used so far (used: attention, dynamical systems, Bayesian evidence and clocks, optimal transport, operator theory, path algebra, nonequilibrium physics, multi-target tracking, causal decision theory); one deepens.
-- **CF1 (new field: predictive state representations):** state as predictions of what she will observe if she acts, with no latent causes, so the act is causal by construction (CCE2).
-- **CF2 (new field: hippocampal map models and consolidation):** structure kept apart from content, clones for higher-order order, replay as part of the operation (CCE2, CCE3).
-- **CF3 (new field: categorical cybernetics and string diagrams):** predict, update and act as composable lenses; conditioning, intervention and the `seek.forecast` split as diagram rewrites (all three critics).
-- **CF4 (new field: cellular sheaves):** states and needs as sections of a learned sheaf; disagreement between contexts as a read-out (CCE1, CCE2).
-- **CF5 (new field: developmental robotics):** learning progress as a satiable need, so curiosity follows from the core (CCE3).
-- **CF6 (deepen):** the joined family as one operation with every round-CE repair and a stability statement across ticks, with CE5 as its alternative form.
+### What the next round (CG) would do (starts now; 6 designers, 3 critics; deepening)
+- **CG1:** CF6 closed mathematically: stability for the filter actually run, certainty counted correctly for hidden regressors, the interventional `seek.forecast` with his responses as a node, the habit's sources named.
+- **CG2:** CF6 + CF5: curiosity as a term in the act, averaged over the needs she may have, with a correct information count and an answer to how a newborn acts.
+- **CG3:** CF6 + CF2: replay and clone-structured order on CF6's own statistics, with a descent that holds for the filter run.
+- **CG4:** CF6 + CF1: the instrument on every route of her command, and the predictive-state layer as what she observes, with the cone condition corrected.
+- **CG5:** CF4 deepened: a reading of him through her own body, CF6's chain on its gates, its surprise result repaired, stability for the mixture.
+- **CG6:** the other and the interface: his responses as one node, her reading of him (depth two), the neutral `seek.forecast`, and a reading of his words by Claude that carries no labels of her state, in CF3's typed form.
 - **Critics:** three, each reviewing all six.
+
+## Report 82: round CF done: five new fields each add one missing piece (curiosity, replay, an instrument, a relational state, a typed wiring); CF6 joins the line and needs repair; none fatal (2026-12-14T11:02:15Z)
+
+**Nothing new is put to you.** Context is added beside `seek.forecast`, `own.time`, `mourn.drains`, `ache.ages`, L25, K4 and K9/Q36 (see your open list). Written by the coordinator from three critiques: CCF1 (mathematics), CCF2 (originality), CCF3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (five on new fields, one deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CF5 (CCF1, CCF3), CF4 (CCF2); boldest CF1 (all three).
+
+| Design | Starts from | CCF1 serious/minor | CCF2 serious/minor | CCF3 serious/minor |
+|---|---|---|---|---|
+| CF1 cone predictive state | predictive state representations | 2/7 | 2/4 | 3/5 |
+| CF2 replayed clone map | hippocampal maps, consolidation | 3/6 | 2/3 | 1/6 |
+| CF3 typed Bayesian lens | categorical cybernetics | 2/5 | 2/3 | 2/5 |
+| CF4 sheaf consistency filter | cellular sheaves | 2/6 | 2/2 | 2/5 |
+| CF5 need-metric progress | intrinsic motivation | 2/5 | 1/3 | 2/5 |
+| CF6 closed-loop ordered law bank | CE1 + CE3 + CE2 + CE6 | 4/6 | 2/2 | 2/5 |
+
+### 2. The six operations, with each critic's main objections
+- **CF1, cone predictive state.** Her state is what she expects to observe next under each command; one cone condition keeps predictions valid, fixes a forgetting rate and gives closed-loop stability; the update is attention with her own prediction as prior; her act's noise identifies what her commands do.
+  - CCF1: its "infinite gap" over hidden-cause models is really finite (if astronomically large); the cone condition is not convex, so its enforcement has no guarantee (Hildebrand 2007 gives the convex form).
+  - CCF2: the instrument is classical closed-loop identification; it confirms CF1's correction of CCE2's citation (Boots, Gordon & Gretton 2013).
+  - CCF3: nothing in the state lasts across days; the self-read lacks her face; its "off" form removes too much.
+- **CF2, replayed clone map.** Maps of "where she is in experience" with no content on them, filled per context; replay re-runs the filter with hindsight, replacing rather than adding; clones split and merge during replay.
+  - CCF1: its descent fails for the transition actually used; its stability covers one module, not the filter run; its `seek.forecast` place is empty.
+  - CCF2: need-weighted replay is Mattar and Daw's; clone splitting is HMM state splitting.
+  - CCF3: on discrete nodes, how strongly she feels cannot be told from how unsure she is.
+- **CF3, typed Bayesian lens.** Her state as wired Bayesian parts with marks on every wire for evidence, learning and act; four passes per moment; a stability condition; mutual reading to any depth.
+  - CCF1: its stability lemma assumes a smoothness that sampled acts lack, and is wrongly claimed for the line.
+  - CCF2: closing lenses over time and the evidence mark already exist (Smithe; semi-modular inference).
+  - CCF3: its showcase brings back the self-confirming loop; without one fixed wiring it becomes a grammar for adding modules.
+- **CF4, sheaf consistency filter.** A Gaussian belief over linked contexts, diffusion with circulation, a read-out of their disagreement that drives growth, input-to-state stability uniform over acts and learned maps.
+  - CCF1: "disagreement is a floor under surprise" is false (0 against 16.7); its stability theorem is the round's strongest and holds.
+  - CCF2: its learning rule and "holding equals conditioning" are Boltzmann-machine results; the dynamics are port-Hamiltonian; still no earlier sheaf filter of this kind found.
+  - CCF3: no reading of him through her own body; its "off" form drifts toward "on".
+- **CF5, need-metric progress.** Curiosity as the expected size of her own learning step, measured by its value for her regulation, weight 1, bounded over a lifetime; learning progress, compression progress and information gain shown to be one quantity in different metrics.
+  - CCF1: its information count is inflated and rewards spreading her own state; it gives no stability of the state.
+  - CCF2: the term is dual control's probing term (Tse & Bar-Shalom), in Gevers–Ljung's metric; the satiable placement survives.
+  - CCF3: on its own its host is too thin; curiosity is zero unless she foresees a deficit (repair: average over the needs she may have).
+- **CF6, closed-loop ordered law bank.** The strongest line as one filter, all round-CE repairs, a seven-part stability theorem, a resting region set by what she has learned her commands do.
+  - CCF1: its "off" form is evidential; its satiation habit can never be learned; two parts of its theorem fail for the filter run or carry a bound too large.
+  - CCF2: its margin is a common quadratic Lyapunov function; command modulation is covariates in transition rates.
+  - CCF3: the satiation habit freezes her expressive repertoire and quietly decides that need-driven acts are not remembered as hers.
+
+### 3. How they relate (agreed by the critics)
+- CF6 is the host; CF5 adds one term to its act, CF2 adds replay on its statistics, CF1's instrument goes on every route of its command, CF3 is its typed form.
+- CF4 is the alternative state; with CF6's chain on its gates it becomes a mixture of sheaves.
+
+### 4. New shared findings
+- **Certainty for hidden quantities must not be counted as if they had been seen** (CF2, CF4, CF5, CF6).
+- **A habit learned only from her own draws learns nothing;** what shapes it must be named.
+- **`seek.forecast`'s "off" form is the interventional direct effect,** with his responses as a node.
+- **Four designs proved the same kind of stability;** stability of the filter actually run, with assignments and contents together, is the open problem.
 
 ## Report 81: round CE done: one family with a causal act; CE5 the most original; the act's seam reopens in the command path and is repairable; none fatal (2026-12-14T10:30:36Z)
 

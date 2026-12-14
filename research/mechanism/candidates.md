@@ -920,3 +920,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CE4 | CD4 | transport item bank: competing laws each transporting her state, earned precision | 2/1/3 | boldest (CCE2) |
 | CE5 | CD5 + CD1 | Poisson multi-Bernoulli causes: untracked causes as her resting landscape | 3/1/2 | original |
 | CE6 | family | intervene, not condition: the causal act and the cut of her own output | 1/2/1 | boldest (CCE1, CCE3) |
+
+## Core-operation round CF (candidates/op-round-CF/) (table written by the coordinator from three critiques, added 2026-12-14T11:02:15Z)
+
+**Round CF (full pace; widening; 6 designers, five on new fields; 3 critics CCF1–CCF3; no validation; 0 fatal). Most original: CF5 (CCF1, CCF3), CF4 (CCF2). Boldest: CF1 (all three). Finding: each new field adds one piece the line lacked (curiosity, replay, an instrument for her command's effect, a relational state, a typed wiring); CF6 joins the line and needs mathematical repair.**
+
+| Id | Starts from | Core | Serious (CCF1/2/3) | Named by |
+|---|---|---|---|---|
+| CF1 | predictive state representations | cone predictive state; her act's noise as instrument | 2/2/3 | boldest |
+| CF2 | hippocampal maps, consolidation | content-free clone maps; replay with hindsight | 3/2/1 | — |
+| CF3 | categorical cybernetics | typed Bayesian lens; marks for evidence, learning, act | 2/2/2 | — |
+| CF4 | cellular sheaves | sheaf consistency filter; disagreement drives growth | 2/2/2 | original (CCF2) |
+| CF5 | intrinsic motivation | curiosity from the need objective, weight 1, lifetime bound | 2/1/2 | original (CCF1, CCF3) |
+| CF6 | CE1 + CE3 + CE2 + CE6 | the line as one filter with a stability theorem | 4/2/2 | — |
