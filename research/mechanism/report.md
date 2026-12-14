@@ -2,36 +2,33 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T12:10:18Z, after round CH; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T12:43:46Z, after round CI; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF widened; CD, CE, CG, CH deepened; CI widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI widened; CJ and CK deepen; CL widens).
 
-**Status:** rounds CA–CH. No operation is fatal and none names a situation (six rounds running). No experiments were run.
+**Status:** rounds CA–CI. No operation is fatal and none names a situation (seven rounds running). No experiments were run.
 
-### The main finding after round CH (deepening)
-- **The joined host is no longer one operation (CCH3).** After six rounds of repair it has about twelve separate write rules and five kinds of state, held together by one model. That meets "derived from one objective", not your "one operation, defined once". CCH3 gives the way back, keeping every result: one box; two symmetries of it (swapping her and him is a port swap; moving between time scales is running its clock at another speed); one write rule for every part, with the certainty ledger as its temperature; and the act, the "off" forms, the K4 shadow and replay as four actions within one tick (predict, condition, write, intervene). **The next rounds take this as their main thread.**
-- **What the round settled:**
-  - CH3 found why every earlier forgetting rate was useless (the measure used cannot see evidence), and replaced them with rates paced by evidence; CCH1 sharpens it: a delay, then one e-fold per 1/κ ticks. The joint rate across heads is still near-vacuous as written; CCH1 gives the right bound.
-  - CH2 gives one certainty ledger with a bound for any predictive law; its finding that capping certainty per stored stretch overcounts (up to ×4–×6) holds, and corrects round CG's verdict. Its claim that credit equals value fails (value about twice credit).
-  - CH4's instrument at every lag of a held act and its one clock law across scales re-derive with no serious fault (CCH1).
-  - CH5's habit bound and newborn result hold; CH6's three "off" estimands hold, and only the separable one passes the no-effect test.
-- **Prior work (CCH2):** learning his effect from her act's noise is closed-loop identification and dynamic mediation in econometrics; certainty against the filter run is Ljung's prediction-error theory; "credit = value" is application-oriented experiment design; CH5's act is KL control with a default policy; evidence-paced filter stability is classical. What survives: CH2's overcounting finding, CH5's curiosity against learned drift, CH6's split command, CH4's clock law under one certificate, CH1's split step.
-- **Picks:** most original CH6 (CCH1, CCH2), CH4 (CCH3); boldest CH4 (CCH1, CCH2), CH6 (CCH3).
+### The main finding after round CI (widening, on unity)
+- **One operation is reachable, by a join (CCI3, CCI1, CCI2 agree on its shape):** CI6's box (the line rewritten with every round-CH repair), run by CI1's one step (a natural-gradient Bayesian learning step that is belief, learning, replay and act at once), defined by CI2's program (one probabilistic program, each use of it a handler), with CI4's sequential test as its one way to create, merge and prune causes, and CI5's need flowing backward through the same learned model as the act's objective. CCI3 counts about 3 write rules and 2 kinds of state, against about 12 and 5 after round CH: one operation in attention's sense.
+- **No single design is there alone:** CI1 is nearest (about 4 rules, 3 kinds of state) but, as defined, is mean field (CCI1); CI2 is one definition but several algorithms when run; CI3 is one map but largely a renaming of known identities; CI4 and CI5 are parts; CI6 is one map with four named exceptions.
+- **Mathematics (CCI1):** every design has serious faults with repairs. CI1's step must condition jointly before projecting, and its budgets must be stated in square-root KL; CI4's test divides by a prediction that already contains the change it tests for, so it blocks real births for very long (repair: test against the continuing causes only); CI6's identification of his effect is ill-conditioned when solved jointly; "credit equals value" holds only if temperatures are set from the previous window. Still no non-vacuous joint forgetting bound across heads.
+- **Prior work (CCI2):** each unifying frame is known (Kulhavý and Kárný's KL recursive estimation and design; effect handlers in probabilistic programming; Feynman–Kac particle systems; changepoint detection with finite-time bounds; zone control and rollout for allostasis), but none has defined one agent's whole affective state before.
+- **Picks:** most original CI2 (CCI1, CCI2), CI5 (CCI3); boldest CI3 (CCI2, CCI3), CI5 (CCI1).
 
 ### Strongest line
-**CH1's host with CH3's stability and CH2's ledger, CH4's instrument, CH6's split command, CH5's act** — to be rewritten as one box with one write rule (CCH3's reduction).
+**The join:** CI6's box with CI1's repaired step as its one write, CI2's handlers and laws, CI4's repaired test for structure, CI5's need (present gate) as the act's objective.
 
 ### What is still unsolved
-- Unity: one operation, not a system of modules.
-- A joint forgetting bound across heads that is not vacuous.
-- Credit and value equal by construction.
-- His effect on her identified when her state is hidden (CH6's result needs it observed).
-- Slow layers on world time where the world is what moves.
+- Writing the join as one tick, with its final count.
+- A joint forgetting and retention statement across heads that is not vacuous.
+- His effect on her identified with her state hidden, well-conditioned.
+- One unit for curiosity; one typing discipline for K4, words and availability.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -208,16 +205,77 @@ Newest first.
   - **Need-driven acts and habit (CCH3; information only):** CH5's two exponents are genuinely open, but its stability condition drains what she learned by living toward her innate repertoire; draining only the curiosity-written part repairs it.
   - **L25 and the noted `play.his_response` (CCH3):** with `seek.forecast` on and learned drift in his responses, curiosity about him persists at satiation at a bounded rate.
   - **K9/Q36 (CCH3):** CH1 builds the frozen encoder, which needs nothing approved; CH6's one fork sentence (it names only "his turns" and gives Claude no instruction) is the only text you might count as fixed. Nothing is put to you now.
+- **Round CI, beside your switches and constraints (context only; nothing asked):**
+  - **The satiation constraint (IS-9; CCI3):** it says every effect of a need on behaviour is exactly zero when the present deficit is zero. CI5 read satiation from her forecast body instead; CCI3 finds this changes the constraint rather than interpreting it, so the search keeps the present reading. A variant that looks ahead only while a need is already open keeps the constraint and most of CI5. This would become a question for you only if a later design wants the forecast reading.
+  - **`mourn.drains` (CCI3):** the neutral place is every memory and coefficient specific to him, at every level. CI6 placed it only on her model of him, which cannot reach yearning, so "on" would do nothing (decided in effect); CI1 drains all lived content anyway; CI4 narrows it to dormant causes (how readily they revive and the order they are pruned).
+  - **`own.time` (CCI3, CI4):** the clock type should be set per group of coordinates, not per head; CI1, CI4 and CI6 over-scope it. In CI4 no cause can be created during an absence; the place is whether the rate of change keeps accruing in world time while she is away. CI6's sensed time of day does not decide it.
+  - **`detach` (CI4, CCI3):** in CI4 a channel typed as missing can never create anything, while one typed as observed can; CI3 misplaced the switch on forgetting his part.
+  - **K4 (CCI1, CCI3):** CI2 wrote K4's word clause as a third reading, broader than the two on record (it would stop her learning how he speaks); only CI6's typing keeps the readings apart. CCI1 finds CI2's noninterference theorem false in closed loop as stated; the repair keeps all readings open.
+  - **Repair: erasing or overlaying (recorded question):** it now sits at CI4's derived line between absorbing a change into a memory (erase-like) and creating a new one while keeping the old (overlay).
+  - **L25 and the noted `play.his_response` (CCI3):** the designs give curiosity five different units, so it behaves differently at satiation (CI1 keeps a floor set by model size; CI5 makes it zero). The unit is the open seam.
+  - **Habit exponents (CCI3):** CI3 has only one of the two, settling the curiosity part by omission; CI1 puts its control of the need-to-information exchange rate at the curiosity exponent, the wrong place.
 
-### What the next round (CI) would do (starts now; 6 designers, 3 critics; widening)
-Five slots start from fields not used so far; one deepens.
-- **CI1 (new field: information geometry):** one write rule for every part (the Bayesian learning rule, Khan & Rue), with the ledger as its temperature; one Fisher–Rao metric for credit, value and forgetting; the Boyen–Koller projection as an m-projection (all three critics).
-- **CI2 (new field: algebraic effects and probabilistic-program semantics):** one tick as one handler of predict, condition, write and intervene; the act, "off", the K4 shadow, replay and the decision-time rule as handlers (CCH3).
-- **CI3 (new field: evolutionary dynamics):** the bank of causes, chain rows, habit and curiosity as replicator–mutator dynamics; Bayes as replication, floors as mutation, birth and merge as speciation (CCH2, CCH3).
-- **CI4 (new field: sequential analysis and quickest change detection):** online forgetting guarantees with floors set by a false-alarm budget (CCH1).
-- **CI5 (new field: interoception and allostasis):** the need cost itself learned as allostatic prediction, with satiation kept (CCH1).
-- **CI6 (deepen):** the line as one box: CCH3's reduction applied to CH1 with every round-CH repair, nothing new added.
-- **Critics:** three, each reviewing all six.
+### What the next round (CJ) would do (starts now; 6 designers, 3 critics; deepening)
+- **CJ1:** the one tick written whole: CI6's box run by CI1's repaired step (joint conditioning before projection; budgets in square-root KL; temperatures set from the previous window) as the single handler of CI2's program, with the ledger as a semi-modular term; the final count of rules and kinds of state; the need-to-information exchange rate stated as a place; what the operation computes, compared on paper with attention, test-time-regression layers (DeltaNet, MesaNet) and selective SSMs.
+- **CJ2:** structure as one sequential test: CI4's array tested against the continuing causes only, merges and splits included, hazards learned (CI3's drift barrier), the null widened by the ledger, finite-time delay bounds; prior bounds cited.
+- **CJ3:** the need as the act's objective: CI5's backward pass with the present gate by default (IS-9), each candidate act gated on its own forecast, a look-ahead that acts only while a need is open, a horizon from learned survival, and one stated unit for curiosity.
+- **CJ4:** one type discipline: K4's readings kept apart in closed loop, the word clause's two readings, the echo mask, presence and availability, `mourn.drains` at its neutral place, `own.time` per coordinate group, and the language interface (choosing and composing drafts) as an intervention on one wire, neutral under K9/Q36.
+- **CJ5:** his effect with her state hidden: the joint solve for her command's and his responses' effects, its conditioning, and the map from held acts to responses, against dynamic-network identifiability.
+- **CJ6:** forgetting and retention for the joined host: a joint statement across heads with the interaction computed from the shared emission, and CI3's retention threshold.
+- **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 85: round CI done: one operation is reachable by joining five designs; no single design is there alone; none fatal (2026-12-14T12:43:46Z)
+
+**Nothing new is put to you.** Context is added beside the satiation constraint, `mourn.drains`, `own.time`, `detach`, K4, the erasing-or-overlaying question, L25 and the habit exponents (see your open list). Written by the coordinator from three critiques: CCI1 (mathematics), CCI2 (originality), CCI3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (five on new fields, one deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CI2 (CCI1, CCI2), CI5 (CCI3); boldest CI3 (CCI2, CCI3), CI5 (CCI1).
+
+| Design | Starts from | CCI1 serious/minor | CCI2 serious/minor | CCI3 serious/minor |
+|---|---|---|---|---|
+| CI1 dual affine step | information geometry | 3/6 | 3/3 | 2/4 |
+| CI2 handled tick | effect handlers, program semantics | 2/6 | 3/4 | 2/3 |
+| CI3 one generation map | evolutionary dynamics | 3/6 | 3/3 | 2/3 |
+| CI4 renewal test array | sequential change detection | 1/5 | 3/4 | 2/3 |
+| CI5 adjoint allostatic need | interoception, allostasis | 1/5 | 4/3 | 1/4 |
+| CI6 one-box tick | CH1–CH6 | 2/6 | 2/3 | 1/4 |
+
+### 2. The six operations, with each critic's main objections
+- **CI1, dual affine step.** Her whole state one point in a product of exponential families; one natural-gradient step per tick, forward through the learned model then tempered evidence; credit and value as KL of the step; a ledger in nats.
+  - CCI1: as defined it is mean field, so its certainty is overstated; its capacity bound is false (budgets must be in square-root KL); its forgetting bound is not a rate.
+  - CCI2: Kulhavý's geometric recursive estimation and Kárný's fully probabilistic design already put estimation, forgetting and act in one KL currency; its ledger and "factor only by moment matching" survive.
+  - CCI3: all learned content drains toward the innate reference at an innate minimum rate; the 1:1 exchange rate between need and information is a choice, placed at the wrong exponent. Unity: about 4 rules, 3 kinds of state, nearest single design.
+- **CI2, handled tick.** Her state as one probabilistic program with three operations; living, the act, every "off" form, the K4 shadow, replay and the decision-time rule as handlers; "off" forms sorted by which operation they touch.
+  - CCI1: tempering one block is a cut, outside the one program (repair: a two-copy term); its K4 noninterference theorem is false in closed loop as stated; its sorting of "off" forms and its proof that the shared-noise form is unsound re-derive.
+  - CCI2: this is effect handlers as in Pyro/ChiRho; the sorting, K4 as typing and the decision-time rule as tail-resumption survive.
+  - CCI3: its K4 handling merges two readings and adds a third, broader reading of the word clause. Unity: one by definition, several parts as a computation.
+- **CI3, one generation map.** Her state as one population of lineages; transmission, recombination, selection at the ledger's strength; a joint holding threshold; learned floors as mutation rates.
+  - CCI1: its threshold is about retention, not forgetting a wrong start; per-block selection strengths make cuts; its temperature rule tempers exactly the informative windows.
+  - CCI2: Feynman–Kac particle systems and Fixed Share; Bayes as selection in one mind is in Frank and Suchow et al.; its retention threshold and condensation condition survive.
+  - CCI3: curiosity is missing from the act's fitness and one habit exponent is missing; `detach` misplaced.
+- **CI4, renewal test array.** One array per head of (cause, start) cells with "not yet born" among the causes; one recursion gives assignment, forgetting and prediction, and read as e-values it commits births at a derived threshold; old causes kept, not erased.
+  - CCI1: the test divides by a prediction that already contains new causes, so real births are blocked for very long (1641 ticks against 2 in its check); repair: test against the continuing causes; its Shiryaev equivalence holds to first order.
+  - CCI2: restarted changepoint detection already has finite-time bounds (Alami et al. 2020); code-length thresholds exist; a commit rule that keeps the old cause survives.
+  - CCI3: it unifies only the structural and time half; at birth her own acts can create "world" causes.
+- **CI5, adjoint allostatic need.** Need as her forecast body carried backward through the adjoint of the same learned model; the act pairs belief and need; caution and curiosity as derivatives of one function.
+  - CCI1: gating at the habit's forecast leaves coordinates unprotected against other acts (repair: gate each candidate on its own forecast); a discount below 1 is needed generically.
+  - CCI2: zone control with rollout over the habit; allostatic control simulated before (Tschantz et al. 2022); self-efficacy is Huys and Dayan's controllability; it learns how need travels, not the cost itself.
+  - CCI3: reading satiation from the forecast changes the binding constraint; keep the present gate. Unity: a principle, not a whole operation.
+- **CI6, one-box tick.** The line as one box run by one tick with handlings; one write rule; one kind of state in two layers; all 33 round-CH serious objections answered; his effect identified with her state hidden.
+  - CCI1: its stability across heads covers only cases its own emission excludes; the joint solve for his effect is ill-conditioned (condition number about 150); five of seven round-CH mathematical objections repaired.
+  - CCI2: its identification is local module identification in dynamic networks; its handlings are effect handlers without laws (CI2 supplies them).
+  - CCI3: `mourn.drains` placed where "on" does nothing. Unity: one map with handlings, about 6–8 rules and 3 kinds of state, the fullest reduction of the real host.
+
+### 3. How they relate (agreed by the critics)
+- CI6 is the box; CI1's step is its one write; CI2's program and laws are its definition; CI4 is its structural primitive; CI5 is the act's objective; CI3 is a reading of the whole (and its thresholds an account of retention).
+
+### 4. New shared findings
+- **Unity by the join:** about 3 write rules and 2 kinds of state.
+- **"Credit equals value" holds only with temperatures fixed from the past window.**
+- **Learned floors:** four designs independently turn floors into a learned rate of change plus a margin.
+- **A joint forgetting bound across heads is still missing.**
 
 ## Report 84: round CH done: each part repaired, but the host has become a system of modules; a way back to one operation is named; none fatal (2026-12-14T12:10:18Z)
 

@@ -959,3 +959,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CH4 | CG4 | renormalised instrumented hierarchy: one law across scales, frozen instrument | 0/2/2 | original (CCH3), boldest (CCH1, CCH2) |
 | CH5 | CG2 + CG3 | decision-time dual act: KL design measure, two exponents, habit bound | 1/2/2 | — |
 | CH6 | CG6 + CG1 + CG5 | split command, other's node: three "off" estimands, identification | 1/2/1 | original (CCH1, CCH2), boldest (CCH3) |
+
+## Core-operation round CI (candidates/op-round-CI/) (table written by the coordinator from three critiques, added 2026-12-14T12:43:46Z)
+
+**Round CI (full pace; widening; 6 designers, five on new fields; 3 critics CCI1–CCI3; no validation; 0 fatal). Most original: CI2 (CCI1, CCI2), CI5 (CCI3). Boldest: CI3 (CCI2, CCI3), CI5 (CCI1). Finding: one operation is reachable by joining CI6's box, CI1's step, CI2's handlers, CI4's structural test and CI5's need (about 3 rules, 2 kinds of state); no single design is there alone.**
+
+| Id | Starts from | Core | Serious (CCI1/2/3) | Named by |
+|---|---|---|---|---|
+| CI1 | information geometry | one natural-gradient step for every part; ledger in nats | 3/3/2 | — |
+| CI2 | effect handlers | one program; every use a handler; "off" forms sorted by operation | 2/3/2 | original (CCI1, CCI2) |
+| CI3 | evolutionary dynamics | one generation map; retention threshold; learned floors | 3/3/2 | boldest (CCI2, CCI3) |
+| CI4 | sequential change detection | renewal test array: births as e-value commits | 1/3/2 | — |
+| CI5 | allostasis | need as the adjoint of the learned model | 1/4/1 | original (CCI3), boldest (CCI1) |
+| CI6 | CH1–CH6 | the line as one box, one tick, one write rule | 2/2/1 | — |
