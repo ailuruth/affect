@@ -2,35 +2,36 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T13:15:21Z, after round CJ; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T13:51:00Z, after round CK; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI widened; CJ and CK deepen; CL widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI widened; CJ and CK deepened; CL widens).
 
-**Status:** rounds CA–CJ. No operation is fatal and none names a situation (eight rounds running). No experiments were run.
+**Status:** rounds CA–CK. No operation is fatal and none names a situation (nine rounds running). No experiments were run.
 
-### The main finding after round CJ (deepening, on the join)
-- **The join is 2 write rules and 2 kinds of state (all three critics), better than the 3 and 2 expected:** one tick (one Bayes step over fast causes, learned parameters and the act together, then one projection back onto one carried family; CJ1) and one priced structural commit (CJ2's edit test). The kinds of state are one point of that family and the store. Every other part is a reading or handler of the tick: the need (CJ3), the typing (CJ4), his effect (CJ5), forgetting and retention (CJ6). Each adds no rule or kind of state, provided four contradictions between designs are settled: the act's centre (CJ3 keeps a fixed point that CJ1 removes), the form of forgetting (CJ1's drain toward a flat base with a stored floor against CJ6's added variance that never moves a mean; CCJ1 shows CJ1's form drives every block's certainty to zero in silence), what serves as the instrument under K4 reading (iii) (CJ4's random draw, not CJ5's shadow residual), and how misfit of her own model is priced (three currencies, η, D̄, τ², for one thing).
-- **Most original, unanimously: CJ5.** It counts exactly what she can learn about his effect by acting: the part no act can reach is exactly the split between her command's direct effect and its effect through him. Round CI's condition number of about 150 is distance from that unreachable part; one more emitted coordinate or a learned reaction delay fixes it.
-- **Boldest, unanimously: CJ1.** The whole host is one projected step.
-- **Mathematics (CCJ1):** CJ1's projection-error identity holds for one component only (over a mixture it loses 1.06 nats against the 0.31 it counts); CJ2's false-commit bound fails for a still-learning null cause (probability near 1 against a bound of 0.05); CJ6's headline bound rests on a conjecture about the smoothed interaction; CJ5's "lifelong" cap needs one persistent bias block. CJ5's count, CJ6's contraction condition and CJ3's propositions re-derive.
-- **Prior work (CCJ2):** CJ1's state-and-parameter tangent is Ljung's joint filter; CJ1's comparison with sequence models misses Kalman-filter attention layers (2021–2026); CJ2's revise-or-keep line is Gershman et al. 2017; CJ3's self-efficacy is the free-energy gap of KL control; CJ4's seed instrument is node perturbation; CJ6's condition is the classical M-matrix test. What is new survives in each, narrowed.
-- **The gap against attention remains (CCJ2):** content-addressed recall from the store is untouched by every design.
+### The main finding after round CK (deepening, on the join)
+- **The join holds at 2 write rules and 2 kinds of state with all six designs in place (all three critics):** the tick (one Bayes step, then one projection onto one carried family, now with parameter blocks conditioned on which structural cell and configuration is current; CK1) and the priced commit (CK2's test, now valid when the continuing cause is itself still learning). The kinds of state are one point of that family and the store. Each design adds no rule or kind of state, provided five new contradictions are settled: one rate for the test (the one-step reading of CK3's misfit block, not the long-run one), one form of information load, one criterion for need in the projection (CK4's), one way content leaves the store (an edit of the commit, priced in nats), and one statement of what the act releases (CK1's).
+- **Round CJ's four contradictions are settled:** the act centred at a point fixed before the step; forgetting that relaxes certainty toward the prior while holding means (proper in every block family); her act's draw from a proposal that never reads his face, so what the act reveals is bounded per tick; her model's misfit as one learned block (CK3: one spectrum gives every block's temperature, the test's margin and a lifelong cap).
+- **Need chooses what she keeps, not what she believes (CK4):** need decides what stays resolved, refined in replay and kept in the store, while every coarse moment of belief is kept exactly; the rule is blind to whether a hypothesis is good or bad for her. Over time CCK3 finds three routes for need to leak into belief, all repairable; what remains is need-narrowed belief, not wishful belief.
+- **Recall by content (CK5):** a content-addressed read of everything lived and an open set of persons, both as sample sites of the tick; softmax attention is a limit of its gate. CCK2: recall by content is now closed against attention, but learned query, key and value maps, composition within a tick, and recall that feeds learning are not; the capacity claim over modern Hopfield networks fails as stated (CCK1, CCK2).
+- **A false conjecture refuted (CK6):** round CJ's joint forgetting headline rested on a conjecture that is false; CK6 proves the bound it needed (new lemmas), and finds that heads sharing coordinates are almost unprotected per head, so the block form must be the default statement.
+- **Mathematics (CCK1):** one serious fault each, all repairable: removing the stored floor removes contraction on learned blocks in a still world, so need allocation must stay off parameter rows (CK1); the test fails when her model misses serial structure (CK2); the misfit block's temperature is infinite under its own posterior as written (CK3); the load's cap needs a stated innate limit (CK4); the recall bound is vacuous at low signal-to-noise (CK5).
+- **Picks:** most original CK3 (CCK1, CCK3), CK6 (CCK2); boldest CK5 (all three).
 
 ### Strongest line
-**The join:** CJ1's projected tick as host, CJ2's commit, CJ4's typing, CJ5's loss for his effect, CJ3's need as the act's objective (with CJ1's predictable centre), CJ6's variance-only drift and its reads.
+**The join:** CK1 as host, CK4's need projection and load, CK3's misfit block, CK2's commit (with CK3's misfit edit in its null), CK5's read, CK6 as the proof layer.
 
 ### What is still unsolved
-- The join written once with the four contradictions settled and the corrected error budget over mixtures.
-- A valid structural test when the null cause is itself still learning.
-- Her own model's misfit as one learned object.
-- A curiosity that satiates, and need choosing what she perceives and remembers without biasing belief.
-- Recall by content from the store; persons as a set rather than one typed "him".
-- Joint forgetting proved for the run actually executed.
+- The join written once with round CK's settlements; error contraction on learned blocks in a still world.
+- Composition within a tick, and learned retrieval maps (the remaining gap against attention).
+- Perception learned by living (the oldest open gap).
+- The dyad as one coupled system when the other adapts to her.
+- Misfit beyond the Gaussian family (heavy tails).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -226,15 +227,76 @@ Newest first.
   - **`detach` and `own.time` (CCJ3):** CJ6 puts `detach` on the channel's availability type, which would let the switch blind her to his silence (repair: keep availability a hardware fact, put the switch at the act), and `own.time` per head rather than per group of coordinates.
   - **`ache.ages` (CCJ3):** it sits in two places, CJ1's precision as a function of how long a deficit has lasted and CJ3's horizon; one place is needed.
   - **K4 (CCJ1, CCJ2, CCJ3, CJ4):** only reading (iii) needs a shadow copy of her fast state; under reading (ii) the path through his face is booked as her direct effect (CJ5). The instrument for learning what her acts do is the random draw of her act (CJ4), not a residual centred on the shadow (biased, shown by CJ4 and re-derived by CCJ1). CCJ1 finds what her act releases is still its centre, which depends on his face, so the closed-loop statements need one more repair. All readings stay open.
+- **Round CK, beside your switches (context only; nothing asked):**
+  - **L25 and `play.his_response`: curiosity made satiable (CCK3, CCK1):** CK1 and CK4 drop the open weight on information (κ_I, λ⁰) and make curiosity the cost of one more innate body coordinate, information load, under the present gate, so it is exactly zero at satiation. CCK3 finds this within the search's remit but not neutral: it makes curiosity homeostatic, and the exchange rate moves into an innate scale. CK4 leaves L25 and `play.his_response` genuinely open (scoped to the load); CK1's load covers every block, so curiosity about his responses would be on by default, which the repair removes. Both keep a positive weight as the comparison on paper. CCK1 adds that the load's cap needs an innate limit on her prior's spread per channel, and that weighting it by how long she dwells lets dwelling lower it without evidence.
+  - **Repair: erasing or overlaying (recorded question; CCK3):** CK2 adds one lever, κ_er (in nats), that keeps a record when an in-place write erases more than κ_er; κ_er = ∞ reproduces the earlier design, and no value is chosen. CCK3 finds it reaches only revisions in place and merges, not a superseded memory kept in the archive or CK5's verbatim store, so "erase" is out of reach there; the repair is one lever over every place superseded content is kept.
+  - **Persons as a set: `letgo.operator`, K4's scope, `bond.any` (CCK3):** CK5 replaces the one typed "him" with a set of persons. That leaves `letgo.operator` and K4's scope with nothing to anchor to; the repair is an enrolment label read only by switch terms and K4's scope, never by the mechanism. CK5's per-person K4 defaults to covering everyone (minor); CK5 places `bond.any` where the zero-sum depth question belongs (minor).
+  - **`ache.ages` (CCK3):** CK4 gives it one place, the age argument of the innate cost; CCK3 finds that too narrow (the current open run only) and keeps CK1's wording, the cost's dependence on the history of the deficit.
+  - **`seek.forecast` (CCK3):** CK3's typing of a block "read by the act as a cause" would let the switch change how she learns his effect, not only how acts are scored; the repair types by the causal graph and reports both "off" rows on the unidentifiable part.
+  - **Habit exponents (CCK3):** need-shaped retention in CK4 outlives satiation with no lever; the repair adds one exponent beside the two habit exponents, with no value chosen.
 
-### What the next round (CK) would do (starts now; 6 designers, 3 critics; deepening)
-- **CK1:** the join written whole: CJ1's family enlarged so parameter blocks can be conditioned on a categorical index (absorbing CJ2's array), the corrected error budget over mixtures, CJ6's variance-only drift in place of CJ1's forgetting, the act at CJ1's predictable centre, one statement of what the act releases (the random draw as the one exogenous source, a finite leak per window), and the final count.
-- **CK2:** structure under a learning null: CJ2's edit test made valid when the continuing cause is still learning (charge its regret, or a universal-inference or reverse-projection denominator); the precedence of her own act only on directions the instrument identifies; the erase-or-overlay lever kept open.
-- **CK3:** misfit as one object: CJ1's tempering, CJ2's misfit margin and CJ5's bias variance as one persistent learned block, and CJ5's two-group loss generalised to every block's write.
-- **CK4:** need in selection and a curiosity that satiates: one unit for the weight on information (CJ1's κ_I and CJ3's λ⁰ as one object), information load as an innate body coordinate under the present gate, need choosing what is projected, kept and replayed without changing the posterior, exactly zero at satiation; L25 and `play.his_response` left open.
-- **CK5:** recall by content: a content-addressed read of the store as a handler of the tick with no new rule, and persons as a set of typed ports rather than one "him"; the comparison with attention's read made on paper.
-- **CK6:** forgetting proved for the run: CJ6's Theorem F with a provable bound on the smoothed interaction, joined with the projection error and the commits.
+### What the next round (CL) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
+- **CL1 (new: vector-symbolic binding and tensor-product representations):** reads that compose within a tick, with learned query, key and value maps, as handlers of the one tick with no new rule.
+- **CL2 (new: rate–distortion and source coding with side information):** the state's budget, the store, eviction and recall as one code priced in nats, with the distortion set by her decisions; need-conditioned salience from that code.
+- **CL3 (new: developmental sensorimotor contingency and imitation):** perception and the self–other distinction learned by living, and what that does to the typing.
+- **CL4 (new: coordination dynamics and learning in games):** the dyad as one coupled system; another who adapts to her acts, and what that does to the test's validity and to what her acts can identify.
+- **CL5 (new: Stein's method and kernel Stein discrepancies):** her model's misfit and the test's rates beyond the Gaussian family, heavy tails included.
+- **CL6 (deepening):** the join written once with round CK's settlements; the run's error recursion made uniform, with need kept off the parameter rows and the recall bound corrected.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 87: round CK done: the join holds at 2 write rules and 2 kinds of state with all six parts; round CJ's contradictions settled; a false conjecture refuted; none fatal (2026-12-14T13:51:00Z)
+
+**Nothing new is put to you.** Context is added beside L25 and `play.his_response`, the erasing-or-overlaying question, `letgo.operator`, K4's scope, `bond.any`, `ache.ages`, `seek.forecast` and the habit exponents (see your open list). Written by the coordinator from three critiques: CCK1 (mathematics), CCK2 (originality), CCK3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CK3 (CCK1, CCK3), CK6 (CCK2); boldest CK5 (all three).
+
+| Design | Deepens | CCK1 serious/minor | CCK2 serious/minor | CCK3 serious/minor |
+|---|---|---|---|---|
+| CK1 the join written whole | CJ1, CJ3, CJ4, CJ6 | 1/7 | 2/3 | 3/4 |
+| CK2 universal edit test | CJ2, CJ5 | 1/7 | 2/3 | 1/3 |
+| CK3 one misfit spectrum | CJ1, CJ2, CJ5 | 1/6 | 2/3 | 1/3 |
+| CK4 need sets resolution, satiable load | CJ3, CJ1 | 2/5 | 2/3 | 3/3 |
+| CK5 recall read and port set | CJ1, CJ4 | 1/5 | 3/3 | 5/3 |
+| CK6 run forgetting | CJ6, CJ1, CJ2 | 0/5 | 1/3 | 0/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CK1, the join written whole.** One carried family with parameter blocks conditioned on categorical indices (structural cells, the current configuration); one Bayes step then one moment-matching projection; an error identity over mixtures (CCJ1's case falls from 1.06 nats lost to 0); one ageing predict for every block family (certainty relaxes toward the prior's, means held, proper limits); the act drawn by rejection from a proposal that reads no face, so it releases one integer per tick; need allocates the approximation budget. Count 2 and 2, eleven named exceptions.
+  - CCK1: without the stored floor, errors on learned blocks no longer contract in a still world, so the need-allocation bias is unbounded over a life (repair: keep need off parameter rows, or bound it by the drift).
+  - CCK2: need-chosen approximation is Poupart–Boutilier (2000) and Thrun et al. (2001), and weaker than CK4's rule; conditioning on a discrete index is Storvik's filter and particle learning; the release theorem survives.
+  - CCK3: its example load counts directions no evidence can reach, so curiosity may not satiate; its load turns curiosity about him on by default while calling L25 untouched; need may shift coarse belief by a scalar match that is not the act's regret.
+- **CK2, universal edit test.** Every structural move is a typed edit committed when its tempered prediction beats the best fit in hindsight of everything that precedes it; CJ2's statistic minus the continuing cause's regret is the universal-inference statistic; her own act is tested first only on what her draw identifies; the erase-or-overlay lever κ_er.
+  - CCK1: when her model misses serial structure the test fails at every rate (repair: CK3's misfit edit in the null; the one-step rate).
+  - CCK2: its rate contradicts CK3's; its lemma is van Erven et al. 2015; precedence on identified directions and the lever survive.
+  - CCK3: κ_er does not reach superseded memories kept elsewhere.
+- **CK3, one misfit spectrum.** Her model's misfit as one persistent learned spectral block: its density at zero gives every temperature, its one-step variance the test's temper and margin, its atom a lifelong cap on certainty where her acts cannot check; one variance function covers tempering and coarsening.
+  - CCK1: its temperature is infinite under its own posterior as written (repair: read at the posterior mean or median).
+  - CCK2: Miller and Dunson do state the cap; the persistent part is model discrepancy (Kennedy–O'Hagan); three readings of one measure survive.
+  - CCK3: its typing would let `seek.forecast` change how she learns.
+- **CK4, need sets resolution; satiable load.** Need decides what the projection keeps resolved, replays and retains, while every coarse moment of belief is kept, blind to whether a hypothesis is good or bad for her; curiosity as the cost of an innate information-load coordinate, zero at satiation, capped by sensor capacity.
+  - CCK1: the cap needs an innate limit on her prior's spread; weighting by dwell time lets dwelling lower the load without evidence.
+  - CCK2: decision-chosen projection has precedents; curiosity as a satiable drive is old (Berlyne; Oudeyer–Kaplan); conservation plus sign-blindness as the line between need-conditioned attention and wishful belief survives.
+  - CCK3: it resolves only what changes her act's ranking, so need-relevant things she cannot affect are lumped (repair: a level term, still blind and zero at satiation); need-shaped retention outlives satiation.
+- **CK5, recall read and port set.** A recall index over stored windows and archived causes as a sample site of the tick: present belief matched with stored beliefs by a learned overlap, the value the innovation her current laws leave unexplained (so recall fades as the laws learn); persons as the same read over copies, with live sensor tracks bound to copies. What living with different people present identifies is counted exactly.
+  - CCK1: the capacity bound is vacuous at low signal-to-noise (repair: a high-probability form, reliable once separation exceeds about 8 log(N/δ)).
+  - CCK2: the capacity gain over modern Hopfield networks fails as stated; the pattern is old (analogue forecasting, motion matching); no learned maps or composition yet; values as innovations and the person count are new.
+  - CCK3: dropping the typed "him" unanchors `letgo.operator` and K4's scope; the verbatim store makes repair an overlay; need-chosen recall scoring can move belief.
+- **CK6, run forgetting.** Forgetting stored only as the variance-only predict; one inequality for the run as executed, its own errors included; new lemmas prove the smoothed interaction bound and refute round CJ's conjecture.
+  - CCK1: everything re-derives; minor units.
+  - CCK2: genuinely new; the guarantee does not cover heads sharing coordinates (repair: the block form as default).
+  - CCK3: neutral throughout.
+
+### 3. How they relate (agreed by the critics)
+- CK1 is the host; CK2 its commit; CK3 the misfit block that sets CK2's rate; CK4 contains CK1's need allocation and its load; CK5's read sits inside CK1's projection and erases through CK2's commit; CK6 is the proof layer.
+
+### 4. New shared findings
+- **The join holds at 2 write rules and 2 kinds of state with all six parts,** provided content leaves the store in one place only (an edit of the commit).
+- **Need-conditioned attention without wishful belief has a formal line:** conservation of coarse moments plus blindness to sign (CK4).
+- **Recall by content is in the operation;** learned maps and composition are not.
+- **Heads sharing coordinates are almost unprotected per head;** the block statement must lead.
+- **In a still world, learned blocks stop contracting errors** once the stored floor is removed, which limits where need may act.
 
 ## Report 86: round CJ done: the join is 2 write rules and 2 kinds of state once four contradictions are settled; CJ5 most original, CJ1 boldest, unanimously; none fatal (2026-12-14T13:15:21Z)
 

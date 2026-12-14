@@ -985,3 +985,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CJ4 | CI2, CI6 | one provenance typing; the act's draw as the instrument | 2/2/1 | — |
 | CJ5 | CI6, CH6 | his effect as one moment loss; exact unidentifiable split | 2/3/2 | original (all) |
 | CJ6 | CI6, CH3 | forgetting and retention read from the emission Gram | 1/2/2 | — |
+
+## Core-operation round CK (candidates/op-round-CK/) (table written by the coordinator from three critiques, added 2026-12-14T13:51:00Z)
+
+**Round CK (full pace; deepening; 6 designers; 3 critics CCK1–CCK3; no validation; 0 fatal). Most original: CK3 (CCK1, CCK3), CK6 (CCK2). Boldest: CK5 (all three). Finding: the join holds at 2 write rules and 2 kinds of state with all six parts; round CJ's contradictions are settled; CJ6's conjecture is refuted and replaced by a proof.**
+
+| Id | Deepens | Core | Serious (CCK1/2/3) | Named by |
+|---|---|---|---|---|
+| CK1 | CJ1, CJ3, CJ4, CJ6 | the join written whole: index-conditioned family, ageing predict, face-free release | 1/2/3 | — |
+| CK2 | CJ2, CJ5 | universal edit test valid under a learning null; κ_er lever | 1/2/1 | — |
+| CK3 | CJ1, CJ2, CJ5 | one misfit spectrum for temperature, margin and cap | 1/2/1 | original (CCK1, CCK3) |
+| CK4 | CJ3, CJ1 | need sets resolution, not belief; satiable information load | 2/2/3 | — |
+| CK5 | CJ1, CJ4 | content-addressed recall and persons as a set | 1/3/5 | boldest (all) |
+| CK6 | CJ6 | forgetting proved for the run; CJ6's conjecture refuted | 0/1/0 | original (CCK2) |
