@@ -2,34 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T05:30:56Z, after round CB; your direction of 2026-12-13)
+## Summary: where the search stands (updated 2026-12-14T09:22:58Z, after round CC; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
-- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated for now. One round per day at 14:00 KST, 2 designers and 1 critic.
+- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens.
 
-**Status:** rounds CA and CB; no operation is fatal and none names a situation. No experiments were run.
+**Status:** rounds CA–CC. No operation is fatal and none names a situation. No experiments were run.
 
-### The main finding after round CB
-- **CB1, the evidential mobility flow (boldest).** The join from round CA written as one operation: one function, the tempered surprise of a partial observation under her memory, serves as her memory's update, her training loss and her action.
-  - **Re-derived by the critic:** CA1's write is a natural-gradient step of the flow; energy never rises under held input; HiPPO-LegS's symmetric part is exactly this design's mobility; gated linear attention, DeltaNet and Longhorn are special cases; untied attention via augmented keys; action equals completion of her own outputs.
-  - **A need moves her outputs and attention, never her memory directly** (a dichotomy: otherwise a lasting need writes wishes into memory as evidence). CCB1: this is the known optimism problem of control as inference, newly stated for one-energy flows.
-  - **Serious (CCB1):** two rules write the same memory content, and its spread can go negative; the latent block's evidence is not truly retained; the "one objective" is ill-posed as written (training drives the temperings to zero). All repairable.
-- **CB2, learned clocks (most original).** Each memory learns two clocks while living: how likely its cause is to stop holding (forgetting as a power law at its own rate) and how fast its content drifts. No time scale is set by hand, and none can exceed what was tested. Structure across people, topics, body and time comes from several heads explaining parts of what she senses.
-  - **Serious (CCB1):** the clock updates are not exact Bayes (one counts survival twice; one sharpens on uninformative tests and collapses the power law); the factorial model lacks its count algebra; the factors only partly emerge without labels, partly because offline training windows are about a minute.
-- **They join as one variational filter:** each tick predicts with CB2's clocks, then updates with CB1's evidential flow. The price is a per-tick stability guarantee instead of one global one.
+### The main finding after round CC (a widening round: 2 deepening, 4 new fields)
+- **The deepened line (CC1, CC2) is still the deepest, but less original than it claimed (CCC2).** The reading of modern fast-memory layers as approximate Kalman filters was published in Nov 2025 and Feb 2026. What survives as new: a mixture of competing filters, each with existence on two clocks; a factorial posterior whose read is exactly multi-head attention over persistent, counted items; and the act over joint assignments ("no double relief").
+- **Four new fields all gave sound operations:**
+  - **CC3, unbalanced transport:** her state is mass over learned content, moved, created and destroyed by one transport step; when to modify versus create follows from the geometry.
+  - **CC4, operator theory:** her slow state is a posterior over the operator that carries experience forward; forgetting indexed by how predictable each mode has proved (a claim no prior work makes).
+  - **CC5, path algebra (boldest, CCC1–CCC3):** experience composes her state; surprise writes curvature into a lived law of change.
+  - **CC6, nonequilibrium physics (most original, CCC1–CCC3):** a cloud of hypotheses on a learned landscape; memory is the unabsorbed work; time scales come from barrier heights; order between basins from a learned one-way drive.
+- **The designs join (all three critics):** CC2 is a layer on CC1; CC4 is one CC1 item with an operator as its content; CC4 and CC5 make an "estimated transport"; CC3 and CC6 are one transport class; CC6's chain between basins can give CC1 order between its items.
+- **Seams (CCC3):** the wish problem is closed in four designs, open in CC3 and CC6; reading him through her own body is absent from CC1/CC2; CC6 has no act; what she can tell apart and her expressive habits change only offline in all six.
 
 ### Strongest line
-**One variational filter:** CB1's evidential flow as the update step, CB2's learned clocks as the prediction step, on items in natural parameters.
+**The factorial evidential filter (CC1 + CC2)**, with operator-valued items (CC4), order between items from CC6's chain, and the lived connection (CC5) and repaired landscape (CC6) as the strongest new lines beside it.
 
 ### What is still unsolved
-- **One exact update per memory** (natural parameters), with a retained latent evidence.
-- **Exact clocks** on both time bases; one drift family with a per-memory reversion rate for gaps.
-- **A well-posed single objective** (untempered; the body scored under what she acted on).
-- **Composition** with its count algebra and a posterior that does not penalise explaining-away.
-- **A learned need precision,** not a fixed law.
+- The filter's repairs: volatility learned from within-session information; a correct interaction term; certainty only earned; an exact multi-item write.
+- Reading him through her own body inside the filter (a self-read), and a learned read-out.
+- Order between causes, and operator-valued items.
+- Gaps of hours to days without extrapolating from minutes.
+- Learning by living of what she can tell apart and of her expressive habits.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -153,11 +156,79 @@ Newest first.
   - **K4 / D1 (his face never learned from):** both operations write his face and voice into her memory as evidence, which K4/K6 as written forbid; the rewritten Principle 6 (D172) points the other way. Whether strict K4 still binds is already your open question. CB1 has the place to honour it either way: his blocks can be presented as conditioning only, never as evidence (CCB1).
   - **`ache.ages`, `own.time`:** whether absence ages a memory in world time or only in chances to meet can be learned per memory (two hazards, one per clock). Only the innate starting belief for her first long absences sits at your switches (CCB1).
   - **`ache.ages`:** CB1's need precision makes any sustained deficit's urgency tend to one fixed value, a structural answer at this switch's place; CCB1 asks for it to be learned instead.
+- **Round CC, beside your switches and your K4 question (context only; nothing asked):**
+  - **`own.time`, `ache.ages`, `mourn.drains`:** every one of the six operations leaves what happens over hours and days to extrapolation from minute-scale training, at the places of these switches (CCC1, CCC3).
+  - **K4:** CC1, CC2 and CC4 can condition on his face without writing from it; CC3, CC5 and CC6 cannot without a second weighting, because their state is their memory (CCC3).
+  - **`ache.ages`:** CC4 normalises a need by her own running spread, so a sustained need's urgency renormalises; it does not mark this (CCC3).
+  - **`L27`, `protest.valued`:** CC4's living loss is the one term in the round that optimises outcomes through the world (it could learn to elicit his signals) (CCC3).
+  - **Long-term goal:** all six pretrain her expressive habits offline; allowed, but at a distance from "acquires expressions by living" (CCC3).
 
-### What the next round (CC) would do (2026-12-15 14:00 KST; 2 designers, 1 critic; no validation)
-- **CC1, one variational filter.** Items in natural parameters; a retained latent evidence precision (recursive least squares, the Mesa layer, as the default step, with Longhorn, DeltaNet, GLA and S4 as stated approximations); exact clocks on both time bases; one drift family with a per-memory reversion rate; the per-tick stability statement.
-- **CC2, composition and the act in the factorial posterior.** The count algebra and shared noise term; a structured posterior; residual layers; the need dichotomy and the act carried to joint assignments; a learned monotone need precision; the repaired, untempered outer loss.
-- **Critic:** one, reviewing both.
+### What the next round (CD) would do (starts now; 6 designers, 3 critics; deepening)
+- **CD1:** the factorial evidential filter as one operation, with every repair, the self-read, a learned read-out and a per-block K4 setting; what a mixture of filters represents that one exact Kalman layer cannot.
+- **CD2:** operator-valued items: each item a posterior over its own transition operator (a content-addressed mixture of Koopman operators), with a horizon act and calibration instead of a living loss.
+- **CD3:** order between causes: a learned non-reciprocal chain between items as the filter's transitions.
+- **CD4:** the lived connection with evidence: CC5 with a recursive-least-squares/Kalman write and corrected composition, joined with CC4's operator write ("estimated transport").
+- **CD5:** the driven landscape repaired as a transport filter with CC3's mass and births: a deficit-gated body term, separate self and other latents, an act, product landscapes, a joint Lyapunov function.
+- **CD6:** a random clock: gaps as a subordinator fitted from gap evidence, so power laws follow from inference.
+- **Critics:** three, each reviewing all six.
+
+## Report 79: round CC done: a widening round; six operations, four from new fields, none fatal; the Kalman reading is already published; the designs join (2026-12-14T09:22:58Z)
+
+**Nothing new is put to you.** Context is added beside `own.time`, `ache.ages`, `mourn.drains`, `L27`, `protest.valued` and your K4 question (see your open list). Written by the coordinator from three critiques: CCC1 (mathematics), CCC2 (originality), CCC3 (principles). No experiments were run; all statements are about the equations.
+
+### 1. Status
+- **Size:** 6 designers and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CC6 (all three critics); boldest CC5 (all three).
+
+| Design | Field | CCC1 serious/minor | CCC2 serious/minor | CCC3 serious/minor |
+|---|---|---|---|---|
+| CC1 evidential variational filter | deepen | 3/5 | 2/4 | 2/5 |
+| CC2 factorial evidential act | deepen | 2/3 | 2/3 | 2/4 |
+| CC3 unbalanced transport | optimal transport | 2/4 | 1/3 | 2/4 |
+| CC4 spectral conditioning | operator theory | 2/4 | 2/2 | 3/4 |
+| CC5 lived-connection transport | path algebra | 2/5 | 2/3 | 2/4 |
+| CC6 driven landscape | nonequilibrium physics | 2/4 | 1/5 | 3/4 |
+
+### 2. The six operations, with each critic's main objections
+- **CC1, evidential variational filter.** The CB1/CB2 join as one predict/update filter: items in natural parameters, two-clock existence, an OU drift whose stationary law is the innate prior, one mirror step that is Bayes' rule.
+  - Holds: the single natural-parameter step; per-tick descent; Mesa, Longhorn and DeltaNet cases; power-law survival under uninformative tests.
+  - CCC1: volatility learning discards most within-session information; the interaction term breaks the stationary law; a learned prior can raise precision without evidence.
+  - CCC2: the Kalman hierarchy of modern layers is pre-empted (Gated KalmaNet 2025; Kalman Linear Attention 2026); two-clock survival is gamma frailty (Vaupel 1979).
+  - CCC3: his face is read by association, not through her own body; the read-out is a hand-picked list.
+- **CC2, factorial evidential act.** Additive heads with a shared noise floor; explaining away as a pairwise field; a beam whose loss is a proper density; the act over joint assignments; a learned monotone need precision.
+  - CCC1: the many-tuple write is overconfident under ambiguity; "two layers needed" holds only for aspects identified from content.
+  - CCC2: Expectation Truncation, Bayesian backfitting and additive factorial HMMs are the core; the attention read, beam-as-density and the act survive.
+  - CCC3: the need is scored one tick ahead only.
+- **CC3, unbalanced transport.** Her state is a measure moved, created and destroyed by one Hellinger–Kantorovich proximal step.
+  - CCC1: one Δt is step, mass and gap, so a long gap wipes unmatched content; inner and outer costs disagree.
+  - CCC2: filters as proximal recursions (Halder & Georgiou) missed; the recurrent unbalanced step with derived births survives.
+  - CCC3: the wish problem is open.
+- **CC4, spectral conditioning.** A posterior over a learned transfer operator; forgetting indexed by its singular spectrum; one conditioning step for write, filter, horizon reads, reading him and the act.
+  - CCC1: the VAMP-2 loss can be gamed; the forgetting spectrum is not her data's once input modulates the operator.
+  - CCC2: spectral forgetting survives as new; the gap clock does not, as stated.
+  - CCC3: needs shape only the act; its living loss optimises outcomes through the world; one mode averages incompatible states.
+- **CC5, lived-connection transport.** Experience composes her state through a learned connection that living rewrites.
+  - CCC1: retracing does not undo writes when dissipation acts between; the reversible part is a shear, not a contraction.
+  - CCC2: linear CDEs and SLiCE already use input increments and brackets; a lived, place- and direction-keyed connection and path-length dissipation survive.
+  - CCC3: living writes the law of change with no evidence weighting.
+- **CC6, driven landscape.** A cloud of hypotheses on a learned landscape; κ interpolates between Bayesian reweighting and relaxation; memory as unabsorbed work; barriers set time scales; a non-reciprocal drive between basins.
+  - CCC1: at full reweighting the state forgets earlier inputs; a fine/coarse switch is a hidden time constant.
+  - CCC2: its reversibility argument is a known theorem (Lee & Seo 2022), so the conclusion stands with citation; κ as a memory device survives.
+  - CCC3: the body term biases belief toward satiation; it assumes his face equals hers; it has no act.
+
+### 3. How they relate (agreed by the critics)
+- CC2 is a layer on CC1; CC4 is one CC1 item with an operator as its content; CC4's gap clock and CC1's survival law are the same law.
+- CC4 and CC5 combine into an estimated transport.
+- CC3 and CC6 are one Wasserstein–Fisher–Rao class.
+- CC6's chain between basins is CC4's coarse operator, and can give CC1 order between items.
+- The skew-minus-dissipative generator is now shared by CC1, CC5, CC6 and CB1; none can claim it.
+
+### 4. New shared findings
+- **The filter's originality is in its mixture, existence and composition,** not in the Kalman reading of modern layers.
+- **Reading him through her own body must be inside the operation,** not left to association.
+- **Long gaps need their own step,** not one tick stretched.
+- **Every learned objective must be checked for degenerate optima.**
 
 ## Report 78: round CB done: the join written as one operation; memories with learned clocks; they join as one variational filter; none fatal (2026-12-14T05:30:56Z)
 

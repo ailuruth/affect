@@ -881,3 +881,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | CB1 | evidential mobility flow: one tempered-surprise function as inner rule, outer loss and action; Fisher-inverse mobility; need moves the act, not memory | Longhorn; test-time regression; Bayesian learning rule; control as inference (Levine 2018) | 0/3/9 | boldest |
 | CB2 | learned clocks (ending hazard, drift volatility) per item; factorial heads; layers as factors | Piray & Daw 2020; Anderson & Milson 1989; Wilson, Nassar & Gold 2010; factorial HMMs / cooperative VQ | 0/3/8 | original |
+
+## Core-operation round CC (candidates/op-round-CC/) (table written by the coordinator from three critiques, added 2026-12-14T09:22:58Z)
+
+**Round CC (full pace; a widening round: 2 deepening, 4 new fields; 6 designers, 3 critics CCC1–CCC3; no validation; 0 fatal). Most original: CC6. Boldest: CC5 (all three critics). Finding: six sound operations that join; the line's Kalman reading is pre-empted; strongest line the factorial evidential filter with operator-valued items.**
+
+| Id | Field | Core | Serious (CCC1/2/3) | Named by |
+|---|---|---|---|---|
+| CC1 | deepen | evidential variational filter: two-clock existence, OU drift, one natural-parameter Bayes step | 3/2/2 | — |
+| CC2 | deepen | factorial evidential act: additive heads, pairwise explaining-away field, beam as proper density, act over joint assignments | 2/2/2 | — |
+| CC3 | optimal transport | unbalanced transport state: HK proximal step with derived births | 2/1/2 | — |
+| CC4 | operator theory | spectral conditioning: posterior over a transfer operator; spectral forgetting | 2/2/3 | — |
+| CC5 | path algebra | lived-connection transport: composition with a lived Lie-algebra connection | 2/2/2 | boldest |
+| CC6 | nonequilibrium physics | driven landscape: κ between reweighting and relaxation; barriers as time scales; non-reciprocal drive | 2/1/3 | original |
