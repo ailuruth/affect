@@ -1232,3 +1232,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DC4 | DB4 | synthesis attention counted once, with coverage | 1/1/1 | boldest (all three) |
 | DC5 | DB5 | one price for uncarried reads | 1/1/1 | — |
 | DC6 | DB6 | copies that synchronise with her | 2/1/1 | — |
+
+## Core-operation round DD (candidates/op-round-DD/) (table written by the coordinator from three critiques, added 2026-12-14T23:22:04Z)
+
+**Round DD (full pace; widening: 5 of 6 from new fields; 6 designers; 3 critics CCDD1–CCDD3; no validation; 0 fatal). Most original: DD6 (CCDD1), DD2 (CCDD2), DD5 (CCDD3). Boldest: DD2 (CCDD1, CCDD3), DD5 (CCDD2). Finding: her body as one reaction network; the act held in time; presence certified; the read derived.**
+
+| Id | Starts from | Core | Serious (CCDD1/2/3) | Named by |
+|---|---|---|---|---|
+| DD1 | deepening | the join settled at one lived read point | 2/1/1 | — |
+| DD2 | chemical reaction network theory (new) | her body as one reaction network | 2/2/1 | original (CCDD2); boldest (CCDD1, CCDD3) |
+| DD3 | social choice (new) | needs as voters, the read derived | 1/2/1 | — |
+| DD4 | rational analysis of memory (new) | need odds on her own record | 2/2/1 | — |
+| DD5 | ethology of motivation (new) | one occupant of the final common path | 2/2/1 | original (CCDD3); boldest (CCDD2) |
+| DD6 | abstract interpretation (new) | presence as a certified abstraction | 1/2/1 | original (CCDD1) |

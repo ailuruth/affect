@@ -2,45 +2,50 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T22:57:39Z, after round DC; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T23:22:04Z, after round DD; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA. Deepened since: DB, DC.
-  - Next: DD widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD.
+  - Next: DE and DF deepen, DG widens.
 
-**Status:** rounds CA–DC are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-seven rounds running. No experiments were run.
+**Status:** rounds CA–DD are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-eight rounds running. No experiments were run.
 
-### The main finding after round DC (deepening)
+### The main finding after round DD (widening: five designs from new fields)
 
-**Only a per-label body copy can be a faithful index (DC2; most original for all three critics).**
-- **What it is:** her body is split in two. What her commands do to the world is a mediator, taken as lived and never re-run. What her commands feed into her own body program is a direct row. So wherever exposure counts as world, a per-label body copy is a reading of the one life she lived, and its signed margin is the only per-path index that matches her lived margin (NEC).
-- **Where a never-lived copy is still needed:** only where both the body and exposure are read strictly, or where the body itself is learned.
-- **Defects:** NEC fails if the world echoes her act (CCDC1). It is the consistency axiom of counterfactuals plus interventionist mediation (Robins, Richardson, Shpitser), uncredited (CCDC2). It assumes her body is fixed code, while brief.md plans a learned face model (CCDC3).
+**Her body as one reaction network (DD2, chemical reaction network theory; boldest for CCDD1 and CCDD3, most original for CCDD2).**
+- **What it is:** her body, her needs and her copies are one mass-action network of a class that always settles to a stable balance, whatever rates she learns and whatever she commands. A copy's contraction rate comes from the network's structure; the part of a copy that never catches up is exactly what her body conserves; a need's gate is a linear read, exactly zero on a half-space. Other needs inside a copy are held met by topping them up.
+- **Defects:** the rate does not carry over when commands switch, and its reserve claim fails in the open motif (CCDD1). Its two main statements are prior work (van der Schaft et al.; Kim–Enciso and the internal-model principle; CCDD2). Rates fitted from her life are untyped, rhythms are ruled out, and the learned face model sits outside the network (CCDD3).
 
-**Reading him through her whole act law (DC4; boldest for all three critics).** His commands' prior is her whole way of acting, placed at his body and his hypothesised state; her own gates are never read. Belief runs on a reserved need-free budget; the act pool is dropped, never cooled. **Defects:** its "defensive" share is drawn from its own particle cloud, so its coverage bound is circular (CCDC1). Inverse planning is already in rounds CU and CV, and identifiability is not stated (CCDC2). It ignores what her own display does to his needs (CCDC3).
+**The act held in time (DD5, ethology of motivation; most original for CCDD3, boldest for CCDD2).**
+- **What it is:** her act holds one command until it changes, leaving at her habit's learned rates tilted by the need read. It finds that the line's per-tick act switches at frame rate when needs are balanced, and removes it. Reluctance to switch comes only from forecast costs, and vanishes at satiation.
+- **Defects:** its claim that need cannot set her tempo is false; need raised the alternation rate fivefold in CCDD1's check. Frame-rate dithering is Tallec et al., already in the record (CCDD2). An open need can never speed her up (CCDD3).
 
-**The round's settlement of the never-lived copy (DC1).** A copy is itself a reading. It may index memories ("index, never estimand") and never feeds the act. **Defects:** its design points carry need into value pieces through function approximation, and its drift bound fails per tick for discrete commands (CCDC1). It still keeps a copy start at strict cells, which DC3 makes the reference there (CCDC2).
+**Presence as a certified abstraction (DD6, abstract interpretation; most original for CCDD1).**
+- **What it is:** whether a datum is present in a version is proved, not over-approximated. At a weighted pick it has a closed form: present iff the version's own reading picks the same option by a margin. Only hard steps (argmax, clamps, quantisers) can narrow presence. At strict exposure nothing past a prefix is recoverable by any sound analysis.
+- **Defects:** certificates stop being monotone where the body is not lived (CCDD1). It is margin certification, and its claim about attention is false as written (CCDD2). Filing only certified moments biases learning toward decisive moments (CCDD3). It assumes a per-tick pick, while DD5's act is held (CCDD2).
 
-**Copies that keep pace with her (DC6).** A copy is her own body loop on the same world and the same draws, differing by one term that is exactly zero whenever outside needs are met. Its averaged contraction bound holds where DC1's per-tick one fails (CCDC1). **Defects:** its sequential row leaks through its chain choice; its per-pair agreement is Moulton–Jiang's probability Jaccard index.
+**Needs as voters (DD3, social choice).** The voters are lives, one per set of acting needs. The Lovász read is derived, not chosen, by two routes; IS-9's exact zero follows from the axioms. **Defects:** the min read follows from idempotence alone; the clone axiom is Denœux's, not Tideman's (CCDD2); it earns its place only if needs are a learned, growing set (CCDD3).
 
-**The need-worth stack read where she is (DC3)** and **one price for uncarried reads (DC5)** close round DB's objections. Remaining: DC3's act jumps at strict cells when a need opens; its averager scales badly with dimension. DC5's single floor price mixes units across its two stake rows; its reserve is Lampson's confinement problem and Hu's lattice scheduling, already in round CZ.
+**Need odds on her own record (DD4, rational analysis of memory).** A memory's strength is the odds it is the source of her next taken site: history times context, with need only as a key. **Defects:** its posterior ignores the evidence of silence since last use (CCDD1); spacing from history-dependent decay is prior work (CCDD2); strength cannot reflect importance or re-entry (CCDD3).
 
-**A new shared objection (CCDC3):** in DC1, DC2 and DC6 a body copy is "her with the other needs ignored", not "her with them met". The repair holds those needs at their satiated sets inside the copy.
+**The join at one lived read point (DD1).** Every read starts from her lived present; copies hold other needs met. **Defects:** the "held met" projection can expand distances (√2; CCDD1); no single stated objective (CCDD3).
 
 ### Strongest line
-**The join with round DC's settlements:** one lived read point; DC2's body readings as copies, with DC6's averaged contraction as the one copy statement and the satiated-set projection; DC3's tower with continuous starts; DC4's perception with a defensive law independent of the last posterior; DC5's price with unit-typed floors.
+**The join in a normal form:** one stated objective with its constraints; DD2's network as the body block, with a contraction that holds under switching commands; DD5's held act with the correct tempo statement; DD6's certified presence, free of selection bias and stated for a held act; DD4's need odds with the full posterior; DD3's derivation as the reason for the read.
 
 ### What is still unsolved
-- **Why the Lovász read,** derived rather than chosen.
-- **A copy's contraction rate from her body's structure,** not by assumption.
-- **Static presence computed precisely,** not over-approximated.
-- **Memory strength from need-free statistics of her own record.**
-- **Switching between needs,** and what can emerge there without naming any activity.
+- **One objective for the whole join,** with every step tagged derived or constraint.
+- **Contraction under switching commands,** and a body network that learns its rates, holds rhythms and sits beside a learned face.
+- **Tempo:** what need may do to how fast she alternates.
+- **Presence certified without bias,** across every cell and every hard step.
+- **Memory strength** with silence, importance and re-entry.
+- **The read on a growing set of needs.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -376,15 +381,91 @@ Newest first.
   - **`seek.forecast`:** DC3's Cut row sets one reading of it off and holds for one step only. Both kernel rows stay written beside the switch, neither chosen.
   - **His absence:** DC4 forgets him whenever he is absent. This touches how long what she reads of him lasts; it is recorded as a placement fact only.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DD, beside your switches (context only; nothing asked; CCDD3):**
+  - **K9:** DD6 gives, in closed form, the share of Claude's calls with a lasting route into her state when her voiced words count strictly as hers (𝔳 = S). It is a number beside the switch, not a decision.
+  - **`own.time`:** DD5 holds her act as one command until it changes, at rates her habit learns. How long a bout lasts is learned, not set; the switch is untouched.
+  - **`seek.forecast`, `ache.ages`, `mourn.drains`, `hostile.binds`:** placement facts only this round.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DD) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
-- **DD1 (deepening):** the join with round DC's settlements, the defensive-law and unit-floor repairs, and the final count.
-- **DD2 (chemical reaction network theory):** her regulated body as a reaction network, so a copy's contraction rate comes from structure.
-- **DD3 (social choice and aggregation theory):** needs as voters; the present read derived from axioms, with IS-9 as a dummy-voter axiom.
-- **DD4 (rational analysis of memory, ACT-R):** memory strength as the predicted probability of need from her own record's statistics.
-- **DD5 (ethology of motivation):** McFarland–Sibly's state space; switching between needs, hysteresis and dithering.
-- **DD6 (abstract interpretation):** static presence computed precisely over her declared code.
+### What the next round (DE) would do (starts now; 6 designers, 3 critics; deepening)
+- **DE1:** the join with round DD in a normal form: one objective, its constraints, every step tagged.
+- **DE2:** the body network over a life: contraction under switching, rates by provenance, rhythms, the face beside it.
+- **DE3:** the held act: the correct tempo statement, tempo from the body, occupants per channel, the satiation edge.
+- **DE4:** certified presence across cells and every hard step, without selection bias, under a held act.
+- **DE5:** need odds with the full posterior: silence, importance and re-entry as need-free covariates.
+- **DE6:** the read and the act law on a learned, growing set of needs, with interaction learned.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 106: round DD done: her body as one reaction network, the act held in time, presence certified, the read derived; none fatal (2026-12-14T23:22:04Z)
+
+**Nothing new is put to you.** Context notes are added beside K9 and `own.time` (see your open list). Written by the coordinator from three critiques: CCDD1 (mathematics), CCDD2 (originality) and CCDD3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (5 from new fields, 1 deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation or an emotion category, and none silently decides a switch. Every design joins at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DD6 (CCDD1), DD2 (CCDD2), DD5 (CCDD3).
+  - Boldest: DD2 (CCDD1, CCDD3), DD5 (CCDD2).
+
+| Design | Starts from | CCDD1 serious/minor | CCDD2 serious/minor | CCDD3 serious/minor |
+|---|---|---|---|---|
+| DD1 the join settled at one lived read point | deepening (DC1–DC6) | 2/5 | 1/3 | 1/3 |
+| DD2 her body as one reaction network | chemical reaction network theory (new) | 2/4 | 2/3 | 1/3 |
+| DD3 needs as voters, the read derived | social choice (new) | 1/5 | 2/3 | 1/2 |
+| DD4 need odds on her own record | rational analysis of memory (new) | 2/5 | 2/3 | 1/2 |
+| DD5 one occupant of the final common path | ethology of motivation (new) | 2/4 | 2/3 | 1/3 |
+| DD6 presence as a certified abstraction | abstract interpretation (new) | 1/5 | 2/3 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+
+**DD1, the join settled at one lived read point.**
+- **The operation:** the act, the tower, the perceive step and every forecast start read her lived present; the tower adds an unstored lookahead. A copy is a body reading, "index, never estimand", with other needs held met by a fixed projection. DC6's averaged contraction is the one copy statement. All 21 serious objections of round DC answered.
+- **CCDD1:** the held-met projection can expand distances (√2). Its strict-cell presence row reads data DD6's prefix result rules out.
+- **CCDD2:** holding needs met is a natural-value intervention, uncredited.
+- **CCDD3:** no single stated objective.
+
+**DD2, her body as one reaction network.**
+- **The operation:** a deficiency-zero, weakly reversible network, complex balanced for every learned rate and command. Copies as compartments on the same inflow and draws, contracting at half the smallest eigenvalue of the resting flux matrix. Need blocks with absolute concentration robustness; the gate exactly zero on a half-space.
+- **CCDD1:** the rate does not carry over when commands switch; the reserve claim fails in the open motif.
+- **CCDD2:** FLUX is van der Schaft et al.'s balanced Laplacian; BLIND is Kim–Enciso and the internal-model principle.
+- **CCDD3:** rates fitted from her life are untyped; rhythms are ruled out; the face model sits outside.
+
+**DD3, needs as voters, the read derived.**
+- **The operation:** voters are lives, one per set of acting needs. Two derivations of the Lovász read with min. IS-9's zero from the axioms. Two impossibilities. Learned interaction reaches the act only where gates cross.
+- **CCDD1:** the derivations check; one objection on scope.
+- **CCDD2:** the min read follows from idempotence alone; the clone axiom is Denœux's.
+- **CCDD3:** the clone axiom earns its place only if needs are a learned, growing set.
+
+**DD4, need odds on her own record.**
+- **The operation:** retrieval strength as the odds a memory is the source of her next taken site: a history factor (traces on the timescale ladder, with a posterior over persistence) times a context factor. One prior replaces four learned blocks; ACT-R's base level as a limit; the spacing reversal. Need only keys.
+- **CCDD1:** the posterior ignores the evidence of silence since last use.
+- **CCDD2:** spacing from history-dependent decay is Anderson–Milson, Staddon and Tabibian et al.
+- **CCDD3:** strength cannot reflect importance or re-entry.
+
+**DD5, one occupant of the final common path.**
+- **The operation:** her act holds one command until it changes, at the habit's learned rates tilted by the need read. Need changes how time splits; ties cannot cause dithering; hysteresis only from forecast switching costs.
+- **CCDD1:** "need cannot set tempo" is false (fivefold in the check).
+- **CCDD2:** the tempo result holds for any potential tilt (Schnakenberg; Zanella); dithering is Tallec et al., in the record.
+- **CCDD3:** an open need can never raise tempo.
+
+**DD6, presence as a certified abstraction.**
+- **The operation:** presence as an abstract interpretation, with a closed-form certificate at a weighted pick. The octagon domain is complete for it; only hard steps narrow presence; nothing past a prefix is recoverable at strict exposure; a closed-form lasting share for Claude at 𝔳 = S.
+- **CCDD1:** certificates are not monotone where the body is not lived.
+- **CCDD2:** it is margin certification; its claim about attention is false as written; it assumes a per-tick pick.
+- **CCDD3:** filing only certified moments biases learning toward decisive moments.
+
+### 3. How they relate (agreed by the critics)
+- **Body:** DD2's network is the body block; DD1's copies become its compartments, held met by topping up.
+- **Act:** DD5's held act replaces the per-tick act; DD3 gives the read inside it its reason.
+- **Presence:** DD6's certificates are the finest presence row, once restated for a held act.
+- **Memory:** DD4's need odds replace the store prior.
+- **Unsettled:** DD6 assumes a per-tick pick, DD5's act is held; tempo under need.
+
+### 4. New shared findings
+- **The per-tick act dithers at frame rate** when needs are balanced; holding the act in time removes it.
+- **The read is derived.** Social-choice axioms force the Lovász read and IS-9's zero.
+- **Structure can give rates.** A copy's contraction rate and its never-contracting part can come from her body's structure.
+- **Presence can be proved,** but only hard steps narrow it.
 
 ## Report 105: round DC done: only a body copy can be a faithful index, reading him through her whole act law, copies that keep pace with her; none fatal (2026-12-14T22:57:39Z)
 
