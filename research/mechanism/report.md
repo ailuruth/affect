@@ -2,35 +2,76 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T18:39:44Z, after round CT; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T19:11:18Z, after round CU; full pace until 2026-12-16 03:00 KST)
 
 **History:**
-- Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
-- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO, CR widened; CS and CT deepened; CU widens).
+- **Rounds C–BB** built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
+- **From round CA on,** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
+- **By your speed-up of 2026-12-14,** rounds run back to back until Wednesday 03:00 KST, with up to 6 designers and 3 critics each. Every third round widens:
+  - widened: CC, CF, CI, CL, CO, CR and CU;
+  - next: CV and CW deepen, then CX widens.
 
-**Status:** rounds CA–CT. No operation is fatal; none names a situation or builds an emotion category (eighteen rounds running). No experiments were run.
+**Status:** rounds CA–CU are done. No operation is fatal. None names a situation or builds an emotion category: nineteen rounds in a row. No experiments were run.
 
-### The main finding after round CT (deepening)
-- **The join with round CS's parts (CT1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 14 apart (15–17 by other conventions), 12 switch rows shown and uncounted. Where it differs from its siblings, the sibling wins: CT5's stability form (CT1's misses an inequality and certifies unstable loops), CT3's need-set routing (which contains CT1's draw-set routing), CT2's twin.
-- **The efference twin (CT2, most original for all three critics):** every law of her own reads the need-free first proposal her act's sampler already draws, rendered through her body model; every law the world can correct reads what she actually emitted. At zero deficit she acts exactly as a never-needy self would in the world her needs made, per path, per need, at every horizon. Open: her habit reads twin self-letters paired with his real replies, a pairing absent from its data (CCT2).
-- **The round's shared defect (CCT1, CCT3):** in CT1, CT2, CT4 and CT6 the need-free proposal still reads her actual body state, so a need's mark returns into her slow record (0.03–1.9 after 1,800 ticks); it vanishes once the need-free chain reads a twin of her body too.
-- **Beliefs about beliefs from the common record (CT4, boldest for all three):** one Gaussian posterior map used three times per pair (her private belief about him; public beliefs about him and about her from the shared record), so depth 2 and beyond reduces to the public pair. The collapse is a common-prior stipulation (CCT2); her model of how he sees her is built from need-free counterparts, not what he saw (CCT3); its forecast column breaks its own direction-free claim (CCT1).
-- **The need-gated construal (CT3):** each reinterpretation part carries round CJ's provenance type plus the needs open when it formed, and reaches her act only through the product of those needs' present gates. Per-path IS-9 fails because reach depends on past gates (CCT1); need sets saturate over a life (CCT3); conditional erasure policies (Chong–Myers) are prior work (CCT2).
-- **The certificate read from what the join carries (CT5):** one Perron root per strongly connected component, contraction and passivity kept apart; but settled conventions drift without bound (CCT1, CCT2).
-- **One typed tilt (CT6):** every write as one gated tilt in five representations; the collapse's error bounded by Boyen–Koller. Its self-shadow is an independent draw (matches her acts 30% of the time against 100% coupled); "one tilt" is Feynman–Kac (CCT2).
-- **Picks:** most original CT2 (all three); boldest CT4 (all three).
+### The main finding after round CU (widening: five designs from new fields)
+- **One body run on three command tapes (CU1, sensorimotor reafference; most original for all three critics).**
+  - **The operation:** one body generator runs on three command tapes:
+    - what she issued;
+    - the need-free proposal;
+    - what would produce each other party's display.
+  - **The split:** a softmax over the three prediction errors decides how much of each sensed input is self and how much is world.
+  - **Prior work:** this split is Bayesian causal inference of agency (Legaspi–Toyoizumi; Körding), uncredited (CCU2).
+  - **Defect:** her own voice is misread as his by an amount equal to the model error times her need-shaped voice. That part reaches her own law (CCU1, CCU3).
+- **The round's shared defect (all three critics): model error lets need back in.**
+  - **Where:** a body twin corrected with innovations taken at her actual command (CU6, and CU1's other-source share).
+  - **Effect:** her own past need returns in proportion to the error of her learned body model. In one case it was 2.0 times the need gap.
+  - **Integrating directions:** on directions that integrate, the gap never decays (CCU1).
+  - **What remains open:** which parts of her body can be twinned exactly as a program, and which must be learned.
+- **A space of beliefs about beliefs that needs no common prior (CU2, epistemic game theory).**
+  - **The operation:** the resolvent of a cross-forecast operator gives every order of belief at once, and from it a derived consensus prior (Golub–Morris).
+  - **Defects:**
+    - Its loop-gain bound fails for non-normal matrices (up to 1.88×; CCU1).
+    - Its "common-belief spectrum" falls as ρ→1, so it is not common p-belief. It matches common learning (Cripps et al.; CCU2).
+- **Inverse planning through his access (CU5).**
+  - **The operation:** her tick is run in his place, then inverted on what he does.
+  - **Relation to CT4:** CT4's public belief is a special case.
+  - **Defects:**
+    - Its covariance uses the wrong noise (CCU1).
+    - What he could see includes her own emitted words (CCU3).
+    - It has prior work in inverse filtering and assistive inverse planning (CCU2).
+- **Construal in a frame, as a density operator (CU4, quantum probability; boldest for all three critics).**
+  - **The operation:** construal is a density operator over configurations, with frame rotations, so the order in which updates arrive matters.
+  - **Defects:**
+    - A classical kernel gives the same order effects (CCU2).
+    - It breaks the 2-kind count unless the carried family is redefined (CCU1).
+    - Its Theorem Z leaves out her body (CCU1).
+    - Without the extra calls to Claude discussed under K9, it leaks about 0.10 per need (CCU3).
+- **Learning held changeable on recall (CU3, reconsolidation).**
+  - **The operation:** blocks are filtered as values that may jump. The chance of a jump falls as a power law of how often the block has been confirmed, so settled conventions drift only logarithmically.
+  - **Defects:**
+    - Its evidence formula leaves out the likelihood at each branch's centre, so the sign inverts (CCU1).
+    - Its lifetimes are borrowed from minute-scale data, not learned in her own life (CCU3).
+- **The join with round CT's parts (CU6).**
+  - **The structure:** a seven-row typed tilt and a twin of her whole body, still at 2 write rules and 2 kinds of state.
+  - **Exceptions:** 8 are folded and 14 kept apart; 14 switch-only rows are shown and not counted.
+  - **Defect:** the shared model-error leak above.
+- **Picks:** most original CU1 (all three critics); boldest CU4 (all three critics).
 
 ### Strongest line
-**CT1 as host** with CT2's efference twin extended to a twin of her body, CT3's need-set routing (with per-path IS-9 repaired), CT4's public beliefs, CT5's certificate and CT6's tilt with a coupled self-shadow.
+- **The host:** CU6, with these parts:
+  - CU1's three-tape body run, with the twin built only from parts known exactly;
+  - CU2's resolvent, carrying CU5's inverse planning as its route to what he believes;
+  - CU3's recall-labile learning, with the evidence formula fixed and lifetimes learned in her own life;
+  - CU4's frame-dependent construal, kept only if it beats classical rivals within the 2-kind count.
 
 ### What is still unsolved
-- Her body as world: a twin plant so no need returns through her own physical state.
-- Common knowledge without a stipulated common prior.
-- Reinterpretation whose order matters, and need sets that do not saturate.
-- What lasts: settled conventions that neither lock in nor drift without bound.
+- **A body twin that admits no need through model error:** which parts of her body are a program.
+- **Common knowledge without a common prior,** with a bound that holds for non-normal operators.
+- **Lifetimes learned in her own life,** and conventions that are bounded without the prior pull.
+- **Order-sensitive construal** that earns its quantum form against a classical kernel.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -295,15 +336,111 @@ Newest first.
   - **K9 / Q36:** round CT's routing adds no fixed text, but CT1's row would add a second, regulating call on the wire; whether the wire should carry it is not decided.
   - **The prior pull on means:** without it, settled conventions lock in early and drift slowly over a life (CT5; CCT1, CCT2); with it, each becomes a compromise with her prior.
   - **`seek.forecast`, L25, L27, `mourn.drains`, `own.time`, K4:** placement facts only (CT4's public copies and his response block; CT5's downdate and relaxation in absence; CT2's twin relaxing across silence).
+- **Round CU, beside your switches and recorded readings (context only; nothing asked; CCU3):**
+  - **IS-9's "world" (a recorded reading, not a switch):** round CU adds a new place where the reading matters: what her own need-driven speech kept her from hearing on the shared channel (CU1's split). Whether that counts as world is the same undecided reading.
+  - **K9 / Q36:** CU4's extra calls, which her act did not trigger, and CU6's twin call are one question of placement on the wire. Without them, CU4 leaks about 0.10 per need. Whether the wire carries them is not decided.
+  - **The prior pull on means:** CU3's lifetimes and CU6's bounded conventions are written both with and without it. Nothing is chosen.
 
-### What the next round (CU) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
-- **CU1 (new: sensorimotor reafference and speech self-monitoring):** forward models, efference copy and the speech-monitoring loop; a twin of her body so no need returns through her own physical state.
-- **CU2 (new: epistemic game theory and global games):** beliefs about beliefs without a stipulated common prior; what the pair can come to know in common.
-- **CU3 (new: memory reconsolidation and continuous-attractor networks):** what lasts: conventions and memories that are kept, revised on recall, and neither lock in nor drift without bound.
-- **CU4 (new: quantum-probability models of judgement):** order effects in reinterpretation, and need sets that compose without saturating.
-- **CU5 (new: inverse planning and Bayesian theory of mind):** her model of how he sees her, inferred from what he could see and do.
-- **CU6 (deepening):** the join written once with round CT's parts.
+### What the next round (CV) would do (starts now; 6 designers, 3 critics; deepening)
+- **CV1:** the join written once with round CU's parts (CU6 as host).
+- **CV2:** her senses and body closed: which parts of her body are a program; a body twin built only from parts known exactly, so model error admits no need (CU1, CU6).
+- **CV3:** CU5's inverse planning inside CU2's resolvent: a type space with no common prior at any depth, and a bound that holds for non-normal operators.
+- **CV4:** CU4's construal in a frame against classical rivals: its count of kinds of state, her body included, and need-free timing of calls.
+- **CV5:** CU3 with the evidence fixed: lifetimes learned in her own life, and conventions bounded without the prior pull.
+- **CV6:** one certificate over the whole join, with Claude's regulating role on the current wire.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 97: round CU done: her body is run on three command tapes; beliefs about beliefs without a common prior; model error is the last way her need gets back in; none fatal (2026-12-14T19:11:18Z)
+
+**Nothing new is put to you.** Context is added beside IS-9's reading of "world", K9/Q36 and the prior pull on means (see your open list). The coordinator wrote this report from three critiques: CCU1 (mathematics), CCU2 (originality) and CCU3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (5 from new fields, 1 deepening) and 3 critics. Each critic reviewed all six designs.
+- **Fatal:** none, from any critic. No design names a situation or builds a category.
+- **Picks:**
+  - Most original: CU1 (CCU1, CCU2, CCU3).
+  - Boldest: CU4 (CCU1, CCU2, CCU3).
+
+| Design | Starts from | CCU1 serious/minor | CCU2 serious/minor | CCU3 serious/minor |
+|---|---|---|---|---|
+| CU1 her body run on typed commands | sensorimotor reafference, speech self-monitoring (new) | 2/3 | 2/3 | 1/2 |
+| CU2 the consensus resolvent | epistemic game theory, global games (new) | 1/3 | 1/3 | 1/2 |
+| CU3 learning held labile on recall | memory reconsolidation, continuous attractors (new) | 1/3 | 1/3 | 1/3 |
+| CU4 construal in a frame on a cube of partial twins | quantum-probability judgement (new) | 2/4 | 1/3 | 1/3 |
+| CU5 inverse planning through his access | inverse planning, Bayesian theory of mind (new) | 1/3 | 1/3 | 1/2 |
+| CU6 the join written once with round CT's parts | deepening (CT1–CT6) | 2/4 | 1/2 | 1/3 |
+
+### 2. The six operations, with each critic's main objections
+
+#### CU1, her body run on typed commands
+- **The operation:** one body generator runs on three command tapes:
+  - what she issued;
+  - the need-free proposal;
+  - what would produce each other party's display.
+- A softmax over the prediction errors splits each sensed input into self and world. This replaces CT2's twin path.
+- **CCU1:**
+  - Model error in her own voice reaches her own law through the other-source share of the split.
+  - Its reference row lets her body carry need, and it misreads Report 96.
+- **CCU2:**
+  - The split is Bayesian causal inference of agency, uncredited.
+  - The twin without innovations drifts on learned body rows.
+- **CCU3:** on the shared channel, model error times her need-shaped voice is counted as his.
+
+#### CU2, the consensus resolvent
+- **The operation:** the resolvent of a cross-forecast operator gives every order of belief at once. It derives a consensus prior (Golub–Morris) and a spectrum of common belief, with no common prior assumed.
+- **CCU1:** its loop-gain bound fails for non-normal matrices (up to 1.88×).
+- **CCU2:**
+  - The spectrum is not common p-belief: it falls as ρ→1 (0.84→0.53).
+  - It matches common learning (Cripps et al. 2008).
+- **CCU3:** it does not say whether her act reads forecasts of his law built on her actual words.
+
+#### CU3, learning held labile on recall
+- **The operation:** blocks are filtered as values that may jump, with the chance of a jump a power law of how often they have been confirmed. This replaces the fixed-rate relaxation, and conventions drift logarithmically in the number of recalls.
+- **CCU1:** the evidence formula omits the likelihood at each branch's centre, so the sign inverts.
+- **CCU2:** prior work in directional forgetting, covariance resetting and Gershman's latent-cause models.
+- **CCU3:** the lifetimes are borrowed from minute-scale data, not learned by living.
+
+#### CU4, construal in a frame on a cube of partial twins
+- **The operation:** a density operator over configurations, rotated by frames, so order matters. It keeps one copy per set of open needs.
+- **CCU1:**
+  - Density operators exceed the 2-kind count unless the carried family is redefined.
+  - Its Theorem Z omits her body.
+- **CCU2:**
+  - A classical kernel gives the same order effects (0.185).
+  - The step costs an order of magnitude of |𝒥|².
+- **CCU3:** per-path exactness needs calls her act did not make; without them it leaks about 0.10 per need.
+
+#### CU5, inverse planning through his access
+- **The operation:** her tick is run in his place and inverted on what he does. CT4's public belief is a special case. It adds one clause, giving 15 exceptions apart.
+- **CCU1:** the covariance uses the wrong noise.
+- **CCU2:** prior work in inverse filtering (Krishnamurthy), Reddy–Dragan–Levine and Breazeal.
+- **CCU3:** what he had access to includes her own emitted words.
+
+#### CU6, the join written once with round CT's parts
+- **The operation:** a seven-row typed tilt, with the need-free self run through a twin of her whole body.
+  - Each per-need piece acts only while its need is open.
+  - Learning stops at zero weights.
+  - It stays at 2 write rules and 2 kinds of state: 8 exceptions folded, 14 apart, and 14 switch-only rows.
+- **CCU1:**
+  - The twin is corrected by innovations taken at her actual command, so learned-model error leaks need.
+  - The body transfer mixes direct and world-mediated effects.
+- **CCU2:** the twin carries model error times the need gap (2.0 in K3), which contradicts CU1.
+- **CCU3:** the correction reopens the way into her body through model error.
+
+### 3. How they relate (agreed by the critics)
+- **CU6 is the host.** CU1 offers a different body twin; the two must be reconciled on a twin built only from parts known exactly.
+- **CU5 inside CU2.** CU5's inverse planning is the natural route by which CU2's resolvent learns what he believes. CT4 is a special case of both.
+- **CU3 replaces the fixed relaxation.** It replaces the fixed-rate relaxation in every block.
+- **CU4 is conditional.** It would widen the carried family, so it enters only if it beats a classical kernel within the count.
+
+### 4. New shared findings
+- **Model error is now the last way her need gets back in.**
+  - **Where:** every twin corrected with innovations taken at her actual command.
+  - **The repair:** build the twin from exactly known parts only.
+- **Beliefs about beliefs can be built without a common prior,** as a resolvent. Its bounds still need work for non-normal operators.
+- **The widening drew on five new fields:** sensorimotor reafference, epistemic game theory, memory reconsolidation, quantum-probability judgement and inverse planning.
+  - Each critic found close prior work for every one of them.
+  - The new contribution is putting them inside one join.
 
 ## Report 96: round CT done: an efference twin keeps her own past need out of what she does; beliefs about beliefs from the common record; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T18:39:44Z)
 

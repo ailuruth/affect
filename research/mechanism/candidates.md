@@ -1115,3 +1115,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CT4 | CS2 | beliefs about beliefs from the common record | 1/2/2 | boldest (all three) |
 | CT5 | CS4 | the certificate read from what the join carries | 1/1/0 | — |
 | CT6 | CS5, CS6 | one typed tilt, its projections and its cells | 1/2/1 | — |
+
+## Core-operation round CU (candidates/op-round-CU/) (table written by the coordinator from three critiques, added 2026-12-14T19:11:18Z)
+
+**Round CU (full pace; widening: 5 of 6 from new fields; 6 designers; 3 critics CCU1–CCU3; no validation; 0 fatal). Most original: CU1 (all three). Boldest: CU4 (all three). Finding: her body is run on three command tapes; beliefs about beliefs without a common prior; model error is the last way her need gets back in.**
+
+| Id | Starts from | Core | Serious (CCU1/2/3) | Named by |
+|---|---|---|---|---|
+| CU1 | sensorimotor reafference (new) | her body run on three command tapes | 2/2/1 | original (all three) |
+| CU2 | epistemic game theory (new) | the consensus resolvent | 1/1/1 | — |
+| CU3 | memory reconsolidation (new) | learning held labile on recall | 1/1/1 | — |
+| CU4 | quantum-probability judgement (new) | construal in a frame | 2/1/1 | boldest (all three) |
+| CU5 | inverse planning (new) | inverse planning through his access | 1/1/1 | — |
+| CU6 | deepening | the join with round CT's parts | 2/1/1 | — |
