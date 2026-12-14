@@ -933,3 +933,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CF4 | cellular sheaves | sheaf consistency filter; disagreement drives growth | 2/2/2 | original (CCF2) |
 | CF5 | intrinsic motivation | curiosity from the need objective, weight 1, lifetime bound | 2/1/2 | original (CCF1, CCF3) |
 | CF6 | CE1 + CE3 + CE2 + CE6 | the line as one filter with a stability theorem | 4/2/2 | — |
+
+## Core-operation round CG (candidates/op-round-CG/) (table written by the coordinator from three critiques, added 2026-12-14T11:36:16Z)
+
+**Round CG (full pace; deepening; 6 designers, 3 critics CCG1–CCG3; no validation; 0 fatal). Most original: CG6 (CCG1, CCG3), CG4 (CCG2). Boldest: CG4 (CCG1, CCG3), CG6 (CCG2). Finding: the pieces join on one host (CG1 laws in CG6's diagram, CG5's layer, CG3's ledger and replay, CG4's instrument, CG2's act); boundedness shown, useful forgetting not; the shared "off" form has a flaw under mixtures.**
+
+| Id | Parents | Core | Serious (CCG1/2/3) | Named by |
+|---|---|---|---|---|
+| CG1 | CF6 | run-stable law bank: calibrated write, his display as input, stability for the run | 2/2/1 | — |
+| CG2 | CF6 + CF5 | need-metric dual act: need cost, caution, probing at weight 1 | 2/1/1 | — |
+| CG3 | CF6 + CF2 | replayed clone law bank: order places, replay as one descent, stored ledger | 2/1/1 | — |
+| CG4 | CF6 + CF1 | instrumented cone hierarchy: per-scale cone blocks, instrument on every route | 2/3/2 | original (CCG2), boldest (CCG1, CCG3) |
+| CG5 | CF4 (+ CF6) | dyadic sheaf mixture: her and his states on one sheaf | 1/3/1 | — |
+| CG6 | CF3 + CF6 | copied reader interface: one box run as her, her read of him, his read of her | 1/2/2 | original (CCG1, CCG3), boldest (CCG2) |

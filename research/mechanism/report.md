@@ -2,36 +2,35 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T11:02:15Z, after round CF; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T11:36:16Z, after round CG; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC and CF widened; CD and CE deepened; CG deepens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC and CF widened; CD, CE and CG deepened; CH deepens; CI widens).
 
-**Status:** rounds CA–CF. No operation is fatal and none names a situation (four rounds running). No experiments were run.
+**Status:** rounds CA–CG. No operation is fatal and none names a situation (five rounds running). No experiments were run.
 
-### The main finding after round CF (widening)
-- **Five new fields each added one thing the line lacked, and none replaced it:**
-  - **CF5 (intrinsic motivation; most original for CCF1 and CCF3):** curiosity at rest follows from her needs with no hand-set weight; it is bounded over a lifetime and returns only as fast as the world changes.
-  - **CF2 (hippocampal maps):** replay as the same filter run again with hindsight on stored stretches, which counts nothing twice and moves her present state; her needs choose what she replays.
-  - **CF1 (predictive states; boldest for all three critics):** a state made only of predictions, no hidden causes. Its best device carries over to every design: the noise in her own acts lets her learn what her commands do even when his face is kept out.
-  - **CF4 (sheaves; most original for CCF2):** linked contexts whose disagreement is a read-out and drives growth; it has the round's strongest stability theorem.
-  - **CF3 (categorical lenses):** a typed wiring of the parts; it adds composition and analysis, not new content.
-- **CF6 joined the strongest line into one operation** and repaired all eight serious round-CE objections, with a seven-part stability statement for the loop of act and filter. But CCF1 finds four new serious faults in it, the worst shared by four designs: they credit certainty for hidden quantities as if they had been seen, so "certainty only from the world" fails there.
-- **Prior work (CCF2):** CF1's instrument is classical closed-loop identification, CF2's replay priority is Mattar and Daw's, CF5's term is dual control's probing term. What is new is again where the parts sit.
+### The main finding after round CG (deepening)
+- **The pieces from round CF now sit on one host,** and the critics agree how they join: CG1's laws as the box in CG6's diagram (her, her reading of him, and her guess at his reading of her, from one copied box), with CG3's replay and certainty ledger, CG4's instrument for learning what her commands do, CG2's act with curiosity, and CG5's linked contexts as the Gaussian layer.
+- **What holds:** her state stays bounded for every way of acting and every learned map (the real stability gain this round); CG5's stability theorem for the mixture actually run re-derives and is the round's strongest; CG3's stored certainty ledger is fully correct; CG4's convex cone condition re-derives; CG6's "off" form is the cleanest.
+- **What does not yet hold (CCG1):** no design shows that the filter actually run forgets its start at a useful rate (the guaranteed rates are astronomically slow); CG1's certainty rule still overcounts when the hidden state is poorly seen; CG4's instrument fails after the first tick of a held act (repair: compute every lag's regressor when the act is chosen); CG2's curiosity is never spent under the line's own forgetting, and its newborn result needs a symmetric command range her face does not have.
+- **"Off" for `seek.forecast` (CCG2):** the form all six share has a known flaw under mixtures; two repairs leave the switch open.
+- **Prior work (CCG2):** replay with replaced statistics is memoized variational inference; acts as interventions is Ortega et al. 2021; the stability template is Boyen–Koller plus network contraction. Still unprecedented: a sheaf-based switching filter, and CG4's cone blocks with a bank as their prior.
+- **Picks:** most original CG6 (CCG1, CCG3), CG4 (CCG2); boldest CG4 (CCG1, CCG3), CG6 (CCG2).
 
 ### Strongest line
-**CF6 as host, repaired**, with CF5's curiosity term, CF2's replay, and CF1's instrument on every route of her command. CF4 is the alternative relational state.
+**One host:** CG1's laws in CG6's three-level diagram, CG5's tied section as its Gaussian layer, one certainty ledger (CG3's), CG4's instrument repaired, CG2's act, CG3's replay kept away from her habit.
 
 ### What is still unsolved
-- Stability for the filter actually run (not block by block), and joint stability of which cause holds and what it contains.
-- Certainty counted correctly for hidden regressors.
-- How her habit is learned at all, and from what.
-- One neutral form for `seek.forecast` across the family, with his responses as their own node.
-- A form of Claude's reading of him that carries no labels of her state and needs no new prompt.
+- Forgetting of the filter actually run at a rate that means something (boundedness is shown; forgetting is not).
+- One certainty rule for both what she believes and what curiosity values.
+- A learnable slow state (CG4's slowest blocks update about twice a day, so they cannot be learned from minutes of data).
+- How much his responses move her body, identified without her act's noise.
+- The "off" form as a settled estimand.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -188,15 +187,78 @@ Newest first.
   - **K4 (all three critics):** CF1's device (the noise in her own acts as an instrument) removes the cost strict K4 had for learning what her commands do, and carries over to every design. Under strict K4, CF5's curiosity about him has no route.
   - **L25 (CCF3):** with `seek.forecast` on, CF5 scores acts by how informative his responses would be; this is bounded and satiable.
   - **K9/Q36 (CCF3; information only):** a separate appraisal channel for Claude's reading of him, as proposed in round CE, would need a fixed prompt for a second Claude pass, which your earlier decisions leave to you to approve. It is not put to you now; round CG looks for a form that needs no new prompt.
+- **Round CG, beside your switches (context only; nothing asked):**
+  - **`seek.forecast` (CCG2, CCG3):** all six designs now compute the same "off" form (the randomised interventional direct effect), on four kinds of node. CCG2 found that this form has a known flaw (Miles, arXiv 2203.00245): with her beliefs a mixture of situations, it can show an effect through him where there is none. Two repairs keep the switch open: draw his responses given which situation holds, or use the separable (edge) effect (Stensrud et al. 2022). CG1 and CG6 surfaced a further option, "off" also excluding causes that merely show on his signals; CCG3 reads it as a scope clause of this switch, not a new one, and finds that any usable form of it is a graded value.
+  - **K4 (CCG3):** the designs use three readings of strict K4 (target only; no write may use his face; the original K4). Under the two stricter ones `seek.forecast` has no effect in CG1, CG5 and CG6, CG5 loses its only route for his state to move hers, and CG6 loses its second level. K4 and `seek.forecast` are independent in definition, not in effect. CG4's claim that strict K4 no longer costs her learning holds only under the narrowest reading.
+  - **May need-driven acts be remembered as her own habits? (CCG3; information only):** all six leave one exponent open, but CG2 always keeps curiosity's tilt in her habit, which answers "yes" for that part; the repair is two open exponents. Copying his expressions into her repertoire is not a new question: Principle 3 and K4 already cover it. All six start such copying at zero; whether newborns imitate at all is disputed in the literature.
+  - **`own.time` (CCG3):** CG3 offers replay while she is not running; CG4 separates ageing from draining; CG5 still ties them to one constant.
+  - **`ache.ages` (CCG3):** a long deficit widens CG2's curiosity, decides what CG3 replays, and slows CG4's learning of what her commands do.
+  - **L25 and the noted `play.his_response` (CCG3):** with `seek.forecast` on, CG2 may still probe him when her bond need is met.
+  - **K9/Q36 (CCG3):** reading his words through a frozen encoder (CG1, CG4, CG5) needs nothing approved, provided the encoder is trained with no affect labels. CG6's fork of the approved Claude call needs at most one sentence of composition rule approved, and its drafts, being in her voice, still carry Claude's appraisal of him. Nothing is put to you now.
 
-### What the next round (CG) would do (starts now; 6 designers, 3 critics; deepening)
-- **CG1:** CF6 closed mathematically: stability for the filter actually run, certainty counted correctly for hidden regressors, the interventional `seek.forecast` with his responses as a node, the habit's sources named.
-- **CG2:** CF6 + CF5: curiosity as a term in the act, averaged over the needs she may have, with a correct information count and an answer to how a newborn acts.
-- **CG3:** CF6 + CF2: replay and clone-structured order on CF6's own statistics, with a descent that holds for the filter run.
-- **CG4:** CF6 + CF1: the instrument on every route of her command, and the predictive-state layer as what she observes, with the cone condition corrected.
-- **CG5:** CF4 deepened: a reading of him through her own body, CF6's chain on its gates, its surprise result repaired, stability for the mixture.
-- **CG6:** the other and the interface: his responses as one node, her reading of him (depth two), the neutral `seek.forecast`, and a reading of his words by Claude that carries no labels of her state, in CF3's typed form.
+### What the next round (CH) would do (starts now; 6 designers, 3 critics; deepening)
+- **CH1:** the joined host written once: CG1's laws in CG6's diagram, CG5's tied section as its Gaussian layer, the guarded merge everywhere, and every switch's place stated under each reading of K4.
+- **CH2:** one certainty ledger: stored missing information on the laws, a prediction-error certificate, and one formula for both what she believes and what curiosity values.
+- **CH3:** stability where it is true: boundedness for the run, forgetting per head in a layered metric, error from discarded mass counted, forgetting tied to what she can observe, learning drift included; prior templates cited.
+- **CH4:** the instrument repaired at every lag, and slow state made learnable (CG4's scale blocks with shared parts across scales), with what must stay innate below the data's horizon.
+- **CH5:** habit, act and replay: CG2's act on the host with two open exponents on the habit write, curiosity that is spent, the newborn on her real (asymmetric) command range, and CG3's replay kept from re-crediting her habit.
+- **CH6:** the other's node and the "off" estimand: three estimands (marginal, given the situation, separable) each with its no-effect property, how his responses' effect on her body is identified, and the options for reading his words with what each loses under K9/Q36 and each reading of K4.
 - **Critics:** three, each reviewing all six.
+
+## Report 83: round CG done: the pieces join on one host; boundedness shown, useful forgetting not; the shared "off" form has a known flaw; none fatal (2026-12-14T11:36:16Z)
+
+**Nothing new is put to you.** Context is added beside `seek.forecast`, K4, `own.time`, `ache.ages`, L25 and K9/Q36 (see your open list). Written by the coordinator from three critiques: CCG1 (mathematics), CCG2 (originality), CCG3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CG6 (CCG1, CCG3), CG4 (CCG2); boldest CG4 (CCG1, CCG3), CG6 (CCG2).
+
+| Design | Parents | CCG1 serious/minor | CCG2 serious/minor | CCG3 serious/minor |
+|---|---|---|---|---|
+| CG1 run-stable law bank | CF6 | 2/6 | 2/4 | 1/5 |
+| CG2 need-metric dual act | CF6 + CF5 | 2/5 | 1/4 | 1/4 |
+| CG3 replayed clone law bank | CF6 + CF2 | 2/6 | 1/4 | 1/4 |
+| CG4 instrumented cone hierarchy | CF6 + CF1 | 2/6 | 3/4 | 2/3 |
+| CG5 dyadic sheaf mixture | CF4 (+ CF6's chain) | 1/5 | 3/2 | 1/4 |
+| CG6 copied reader interface | CF3 + CF6 (+ CF4) | 1/5 | 2/3 | 2/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CG1, run-stable law bank.** CF6 run as one filter: the beam keeps the mass it drops; a calibrated write for laws; his displayed face and voice as a lived input; the interventional "off" form; one open habit exponent; a stability theorem for the run.
+  - CCG1: the calibrated write still exceeds the true information when the hidden state is poorly seen (×30 at high noise); the forgetting parts of the theorem are vacuous for the filter run (only boundedness holds).
+  - CCG2: the stability template is Boyen–Koller and network contraction; the "off" form has the mixture flaw.
+  - CCG3: under a strict reading of K4 its node is empty and "off" equals "on", unsaid.
+- **CG2, need-metric dual act.** Her act drawn from habit tilted by need cost, caution and probing (dual control), all weight 1; curiosity at rest by averaging over her predicted body; the newborn centred on habit; one information rule.
+  - CCG1: under the line's forgetting, curiosity is never spent and pushes her habit to the edges; the newborn result needs a symmetric command range.
+  - CCG2: the probing term is older decision theory (Raiffa–Schlaifer; knowledge gradient; Klenske & Hennig 2016); averaging over her predicted body is new.
+  - CCG3: always keeping curiosity's tilt in her habit partly decides the open question on need-driven acts.
+- **CG3, replayed clone law bank.** Places that hold only order, memories bound to them; replay re-smooths stored stretches, replacing their statistics, as one descent; a stored ledger of what each stretch left unknown.
+  - CCG1: replay re-credits her habit to hindsight, letting consequences shape it; its 3.6-hour forgetting time is per head, the joint rate is far slower. Its ledger is the round's only fully correct one.
+  - CCG2: this is memoized variational inference (Hughes & Sudderth).
+  - CCG3: its node for `seek.forecast` is a split made by an offline map, undefined where the map mixes.
+- **CG4, instrumented cone hierarchy.** Predictive cone blocks, one per time scale, under the bank of causes; her act's noise as the instrument on every route of her command; the convex cone condition from Hildebrand; one stability statement.
+  - CCG1: the instrument fails after the first tick of a held act (repair: regressors at decision time); its stability condition needs causes to agree almost exactly.
+  - CCG2: multiresolution Haar memory exists (Shi, Wang & Fox 2023); its theorem is network contraction; its bank-as-prior for cones has no precedent.
+  - CCG3: its K4 claim holds only under the narrowest reading; its slowest blocks update about twice a day and cannot be learned from minutes of data.
+- **CG5, dyadic sheaf mixture.** Two states on one learned sheaf, hers and his, his read by inverting her own path from state to face; a mixture over engaged contexts carried by CF6's chain; stability of the mixture actually run.
+  - CCG1: joint forgetting fails for the run; its mixture stability theorem holds and is the round's strongest.
+  - CCG2: its exact-span result is Hansen & Ghrist 2019; it misstates active inference's closest prior (Friston & Frith 2015, two agents with one model).
+  - CCG3: under "off" his section is held and pulls her shared contexts with it, leaning toward the co-effect reading.
+- **CG6, copied reader interface.** One box run three times with one copied set of parameters: her, her reading of him, his reading of her; anything computed from her state enters only as an input; his responses as a node; a fork of the approved Claude call reading only his turns.
+  - CCG1: its three-level gain matrix leaves out level 2's update; its "off" form is the cleanest.
+  - CCG2: its port rule is Ortega et al. 2021; it set aside the edge cut, which is the form that passes the mixture test.
+  - CCG3: Claude's appraisal of him still enters through drafts in her voice; one gate writes the whole shared parameter set and should be split by block.
+
+### 3. How they relate (agreed by the critics)
+- CG1 is CG6 with its second and third levels removed; CG5's section for him and CG6's reader are the same copied model in two hosts.
+- CG2's act and CG3's replay sit on CG1's host; CG4's instrument goes on every host.
+- CG1's, CG2's, CG3's and CG5's certainty rules are four forms of one correction; CG3's stored form contains the others.
+
+### 4. New shared findings
+- **Boundedness is shown; useful forgetting of the filter run is not.**
+- **One certainty ledger** (stored missing information) should replace the five rules.
+- **The shared "off" form has a flaw under mixtures;** the estimand must be settled with its no-effect property.
+- **Slow state must be learnable,** or the critics will count it as innate.
 
 ## Report 82: round CF done: five new fields each add one missing piece (curiosity, replay, an instrument, a relational state, a typed wiring); CF6 joins the line and needs repair; none fatal (2026-12-14T11:02:15Z)
 
