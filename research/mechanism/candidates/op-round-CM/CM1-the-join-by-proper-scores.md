@@ -134,7 +134,7 @@ CL6 §2.1 unchanged (index transitions with IMM mixing; the recall gate restrict
   m̂_t(u) = m_𝔰,t(u) · m_IMQ(u ; c_max) · b_c(o),  m_𝔰,t(u)² = clip_{[m²_min, 1]}(1 − ∂_r h^{rad}_{β̄_{t−1}}(u)/r),  m_IMQ(u; c)² = (1 + ‖u‖²/c)⁻¹,   (W)
 
 with u = S_t^{−½}(o − ŷ_t) the whitened coordinate of her run predictive, h^{rad} the radial part of 𝔰's tilt (CL5 §3.5), c_max a large hyperparameter of learning, and b_c a smooth factor that vanishes at the bounds of a clipped sensor channel (≡ 1 on unclipped channels; CCL1 CL5-m1).
-- The product with the IMQ envelope replaces CL5's two weights (a learned m for learning, m̂ = min(m, m_IMQ) for the test) by **one smooth weight used by both**. Its influence constants are finite whatever 𝔰 has learned: sup m̂²‖u‖ ≤ √c_max/2 and sup |m̂ ∂_u m̂| ≤ 1 + 9/(16√(3c_max)) for the envelope with the clip's derivative bounded (check K2 gives the envelope's exact constants: √c/2 and 9/(16√(3c))). This is what makes R″ pathwise.
+- The product with the IMQ envelope replaces CL5's two weights (a learned m for learning, m̂ = min(m, m_IMQ) for the test) by **one smooth weight used by both**. Its influence constants are finite whatever 𝔰 has learned: sup m̂²‖u‖ ≤ √c_max/2 (since m_𝔰, b_c ≤ 1), and sup |m̂ ∂_u m̂| ≤ 9/(16√(3c_max)) + sup|m_𝔰 ∂_u m_𝔰|, the last finite once the clip in m_𝔰 is taken smooth (a softplus clip; the hard clip of CL5 has a jump in its derivative). Check K2 gives the envelope's exact constants, √c/2 and 9/(16√(3c)). This is what makes R″ pathwise.
 - **In a Gaussian world** m_𝔰 = 1, and m̂ = m_IMQ(c_max) departs from 1 only where ‖u‖² is of order c_max, an event of Gaussian probability e^{−O(c_max)}. So the sites are Bayes's except on events her own model says are negligible (CL5 Prop. S5 to that order).
 - **𝔰's own sites** use the fixed m_ref = m_IMQ(c_max), not m̂, which cuts the loop m → 𝔰 → m (CCL1 CL5-m2).
 
@@ -265,7 +265,7 @@ and every stopping time, P_Q(sup_t E_t(c) ≥ F/ρ) ≤ ρ/F, and P_Q(c commits 
 ### 5.2 Prop. η (the temperature on the stationary region)
 - **(a) Finite.** 0 ≤ π_c ≤ 4(1 − 2β_d) on 𝔅_stat for a one-lag group (from |Σa| < 1), and in general π_c ≤ (1 + Σ|a_ℓ|)²/σ̃² ≤ 2^{2L}(1 − 2β_d) on 𝔅_stat, so E_𝔰[π_c] < ∞ for every Gaussian 𝔰 posterior restricted to 𝔅.
 - **(b) Conservative at the boundary.** Mass outside 𝔅_stat contributes zero precision. In the AR(1) case with σ̃² fixed, check K1: at ā = 0.95, V = 0.01 the read is 0.0104 (the untruncated 0.0125, the plug-in 0.0025, non-stationary mass 0.309); at ā = 1 it is 0.0050 (untruncated 0.0100).
-- **(c) Bounded excess inside.** E[π_c𝟙_stat] ≤ E[π_c] = π_c(β̄) + (posterior-variance term), so the excess over the plug-in is at most the posterior variance of the linear form 1 − 2β_d − Σβ_ℓ divided by the dispersion factor, O(1/n_𝔰). Check K1: the excess is ≤ V in all four cases.
+- **(c) Bounded excess inside.** π_c ≥ 0, so E[π_c𝟙_stat] ≤ E[π_c]; with the dispersion coefficient at its mean, E[π_c] = π_c(β̄) + Var(Σ_ℓβ_ℓ)/(1 − 2β̄_d), so the excess over the plug-in is O(1/n_𝔰) and vanishes as 𝔰 learns. Check K1: the excess is ≤ V in all four cases.
 - **(d) Self-correcting loop, lagged.** CL6 §5.4(b)'s argument holds: lower η widens the learning copies' predictive, which shrinks the whitened innovations, which moves 𝔰 toward β = 0 and raises η; 𝔰's own sites use m_ref and are untempered by η, so the loop has one lag and no regress.
 
 ### 5.3 Prop. B (no cap: the precision bound is the marginal of the joint)
@@ -294,25 +294,27 @@ so |Δm_J| ≤ √(η_b a_t)·c_m/Λ⁻_t with c_m := sup|m̂²u| + 2 sup|m̂∂
 
 **Definition (persistently informative).** A path is persistently informative for direction v of block b, at window W and level ι_W > 0, if Σ_{k=t+1}^{t+W} I_k ≥ ι_W for every t. It is a property of her own record (a read: the weighted information she actually booked), not an assumption about the world's law.
 
+**The window's precision ratio.** κ_W := sup over windows of (largest relaxed precision in the window)/(smallest relaxed precision in the window), a read of her record. From a prior start, κ_W ≤ 2 + 4Wā for every drift rate: if (1 − hq)^W ≥ ½, the precision can fall by at most half within a window and rise by at most Wā; otherwise hq ≥ ln2/(2W), so the precision never exceeds its relaxed ceiling 1 + ā/hq ≤ 1 + 3Wā, while it never falls below Λ⁰ = 1.
+
 **Theorem R″.** Assume (W) as in CL6 (the fast rows contract on windows, block form), the curvature bound, and the loop gain
 
-  g″ := W√(η̄ā)c_f(1 + (1 + Wā)/ι_W)·c_W‖L_{fθ}‖ < 1.
+  g″ := W√(η̄ā)c_f(1 + κ_W/ι_W)·c_W‖L_{fθ}‖ < 1.
 
 Then on every persistently informative path, for every t and every sequence of drift rates q_b ≥ 0, a still world included,
 
-  sup_t ϑ_{b,t} ≤ max{ϑ_{b,0}, M_b} + W√(η̄ā)(2c_m + c_fF̄),  M_b := W√(η̄ā)(2c_m + c_fF̄)(1 + (1 + Wā)/ι_W),
+  sup_t ϑ_{b,t} ≤ max{ϑ_{b,0}, M_b} + W√(η̄ā)(2c_m + c_fF̄),  M_b := W√(η̄ā)(2c_m + c_fF̄)(1 + κ_W/ι_W),
   F̄ := sup_t‖f_t‖ ≤ c_W(‖L_{fθ}‖ sup ϑ + ῑ_f + ε_N) + ‖f_0‖,
 
-and the two close under g″ < 1, giving a bound that depends on (c_m, ι_W, W, ā, ε_N, ῑ_f) and not on t, q_b or the path's extremes.
+and the two close under g″ < 1, giving a bound that depends on (c_m, ι_W, κ_W, W, ā, ε_N, ῑ_f) and not on t, q_b or the path's extremes.
 
-*Derivation.* Over a window, ϑ_{t+W} ≤ Π_k(1 − I_k/Λ_k)ϑ_t + Σ_k u_k. The product is at most exp(−ι_W/Λ̄) with Λ̄ the window's largest precision, and 1 − e^{−x} ≥ x/(1 + x). The sum is at most W√(η̄ā)(2c_m + c_fF̄)/Λ⁻_min. Then the fixed point of the window map is at most Σu·(1 + Λ̄/ι_W), and Λ̄/Λ⁻_min ≤ 1 + Wā/Λ⁻_min ≤ 1 + Wā. Relaxation only lowers Λ⁻ toward Λ⁰ = 1, which the bound already allows, so it holds for every q_b. Within a window, ϑ rises by at most the window's injection sum. Substituting the fast rows' bound closes the loop under g″ < 1. ∎ This is the averaging lemma of stochastic approximation (a recursion contracting at its own information rate with injections at the same scale stays bounded; Robbins–Siegmund, Kushner–Yin), made pathwise by the weight's influence bound and by persistence. The claim is narrowed to that placement.
+*Derivation.* Over a window, ϑ_{t+W} ≤ Π_k(Λ⁻_k/Λ_k)ϑ_t + Σ_k u_k, since every factor is ≤ 1. The product is Π_k 1/(1 + I_k/Λ⁻_k) ≤ 1/(1 + Σ_kI_k/Λ̂) ≤ 1/(1 + ι_W/Λ̂), with Λ̂ the window's largest relaxed precision. The sum is at most W√(η̄ā)(2c_m + c_fF̄)/Λ⁻_min. So the window map's fixed point is at most Σu·(1 + Λ̂/ι_W) ≤ W√(η̄ā)(2c_m + c_fF̄)(1/Λ⁻_min + κ_W/ι_W), and Λ⁻_min ≥ 1. Relaxation enters only through κ_W, which is bounded for every q_b. Within a window, ϑ rises by at most the window's injection sum. Substituting the fast rows' bound closes the loop under g″ < 1. ∎ This is the averaging lemma of stochastic approximation (a recursion contracting at its own information rate with injections at the same scale stays bounded; Robbins–Siegmund, Kushner–Yin), made pathwise by the weight's influence bound and by persistence. The claim is narrowed to that placement.
 
-*Check K3* (scalar, two configurations, a t₁.₅ innovation sequence of length 2·10⁵, a = 0.05, c_max = 16, W = 50): the weighted error's supremum is 10.6, 11.0 and 13.3 at q = 0, 10⁻³, 10⁻² against the bound 195 (ι_W = 1.72 on that sequence); the unweighted recursion reaches 19.7, 46.2 and 252.7, growing with the drift rate and with each extreme draw. The bound is loose (a factor ≈ 15) and holds.
+*Check K3* (scalar, two configurations, a t₁.₅ innovation sequence of length 2·10⁵, a = 0.05, c_max = 16, W = 50): the weighted error's supremum is 10.6, 11.0 and 13.3 at q = 0, 10⁻³, 10⁻² against the bound 434 (ι_W = 1.72 on that sequence, κ_W ≤ 12); the unweighted recursion reaches 19.7, 46.2 and 252.7, growing with the drift rate and with each extreme draw. The bound is loose (a factor ≈ 30) and holds.
 
 **Corollaries.**
 - **(i) The two forms.** (E) at m ≡ 1: CL6's induction applied to E[ϑ_t] with Lemma S averaged under her own predictive, in open loop and well specified (CCL1's repair). (P) with m̂: R″ on every persistently informative path. The join runs m̂, so (P) is its theorem.
 - **(ii) Why need stays off the parameter rows** (CL6 R′(ii), unchanged): an allowance that does not scale with √a/Λ⁻ is unbounded in a still world.
-- **(iii) What persistence costs.** On a direction that stops being informed (no booked information for longer than any window), R″ gives nothing; the error there is frozen (relaxation holds means, no injection arrives because a_t = 0 on directions no observation reads). So R″ fails only where nothing is being learned, and nothing is injected there either: the error is bounded by its value when information stopped. What R″ excludes is a path with injections but no contraction, which (A″) makes impossible beyond W ticks of bounded injection.
+- **(iii) What persistence costs.** On a direction no observation reads (a_t = 0), nothing is injected and relaxation holds means, so the error is frozen at its value when information stopped. On a direction that is read but whose booked weighted information stays below ι_W (every observation far in the tails of her learned predictive, so m̂ is small), the error can rise by at most √(η̄ā)(2c_m + c_fF̄) per tick, linearly, for as long as that lasts. That is the one path R″ does not cover, and it is visible in her own record (ι_W is a read).
 - **(iv) Where (W) fails** (heads sharing coordinates in the sticky regime), F′'s additive defect enters ῑ_f, as in CL6.
 
 ### 5.5 Prop. D (the closed-loop limit against an adapting other)
@@ -448,7 +450,7 @@ CL6 §7's table stands for what is unchanged. The rows below are what round CL's
 2. **The dyad's target can fail to settle (Prop. D(c)).** For Re μ ≥ 1, or when her policy's dependence pushes the Jacobian across, no setting of her own rates helps; the run tracks an unsettled target. Only a prior pull on means would, and it is not chosen.
 3. **Persistence in closed loop (Prop. D(b)).** If her act's spread collapses, command-type directions stop being informed. Their errors freeze rather than grow, but their identification stops, and lock-in at a self-confirming point becomes possible. The exploration floor is open.
 4. **The power seam (D1).** Den cells commit later than a KL-optimal test would, and under misspecification the commit and the projection can prefer different structures.
-5. **R″'s constants are loose** (K3: a factor ≈ 15 on one drawn sequence), and its loop gain g″ < 1 is a condition, not a theorem.
+5. **R″'s constants are loose** (K3: a factor ≈ 30 on one drawn sequence), and its loop gain g″ < 1 is a condition, not a theorem.
 6. **The class set** includes innate unlived classes (an interpretive choice, CL6 §4.3); under the strict reading, curiosity toward the unlived goes only through shared blocks.
 7. **ω_er's extremes.** At ω_er = ∞ superseded content is never coarsened and every other memory's horizon shortens within B_𝒮; at ω_er = 0 every revision erases. Both are rows, neither is chosen.
 
@@ -531,7 +533,7 @@ No constant names a situation or a behaviour. Removed relative to CL6: δ_D (the
 | K1 | the truncated temperature E[(1 − a)²𝟙_{|a|<1}] against the untruncated and the plug-in, AR(1), σ² fixed | ā = 0.95, V = 0.01: 0.0104 / 0.0125 / 0.0025 (non-stationary mass 0.309); ā = 1: 0.0050 / 0.0100 / 0; ā = 0.5: 0.2600 / 0.2600 / 0.2500; excess over plug-in ≤ V in all cases |
 | K1b | (π)'s closed form against (1 − a)²/σ̃² at β_d = 0.1, β = 0.3 | 0.3125 both |
 | K2 | IMQ envelope constants sup m²\|u\| and sup \|m ∂_u m\| | c = 4, 16, 100: 1.000, 2.000, 5.000 (= √c/2); 0.1624, 0.0812, 0.0325 (= 9/(16√(3c))) |
-| K3 | R″'s scalar recursion along a t₁.₅ sequence of 2·10⁵ draws, two configurations, a = 0.05, c_max = 16, W = 50 | weighted sup 10.6, 11.0, 13.3 at q = 0, 10⁻³, 10⁻² against the bound 195 (ι_W = 1.72); unweighted 19.7, 46.2, 252.7 |
+| K3 | R″'s scalar recursion along a t₁.₅ sequence of 2·10⁵ draws, two configurations, a = 0.05, c_max = 16, W = 50 | weighted sup 10.6, 11.0, 13.3 at q = 0, 10⁻³, 10⁻² against the bound 434 (ι_W = 1.72, κ_W ≤ 12); unweighted 19.7, 46.2, 252.7 |
 | K4 | the cat increment's range for mixtures of t₁.₂ components with weights (0.2, 0.5, 0.3) against (0.45, 0.35, 0.2), \|o\| ≤ 10³ | [−0.384, 0.598] within the weight-ratio range [−0.406, 0.811] |
 | K5 | marginal precision of θ under joint carriage of δ (Λ⁰ = 1, τ² = 0.25) | 1.800, 3.857, 4.984, 5.000 at I₂ = 1, 10, 10³, 10⁶; equal to Λ⁰ + 1/(τ² + 1/I₂); ceiling 5 |
 | K6 | the dyad's Jacobian with her policy's dependence; the scalar-speed roots at several ratios | μ = 0.5: max Re λ −0.293, +0.068, +0.527 at D_mθ* = 0, 0.6, 1.2; μ = 0.2 + 1.9i and 0.9 + 0.8i unstable at ratio 1, stable at 10⁻³ and 10³; μ = 1.1 unstable at all three |
