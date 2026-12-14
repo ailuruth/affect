@@ -2,53 +2,46 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T22:34:44Z, after round DB; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T22:57:39Z, after round DC; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA. Deepened since: DB.
-  - Next: DC deepens, DD widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA. Deepened since: DB, DC.
+  - Next: DD widens.
 
-**Status:** rounds CA–DB are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-six rounds running. No experiments were run.
+**Status:** rounds CA–DC are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-seven rounds running. No experiments were run.
 
-### The main finding after round DB (deepening)
+### The main finding after round DC (deepening)
 
-**A version is a reading of the one life she lived (DB2; most original for all three critics).**
-- **What it is:** the same acts, body and world as lived, with only the direct arithmetic of other needs deleted. Her act, her body's response and her voiced words enter at their actual values, so no version ever acts.
-- **The act** reads one deterministic Choquet (Lovász) read: exactly zero at zero deficit, continuous, with no random draw.
-- **New result (checked by CCDB1):** if which needs a reading includes depends on a need's own past, that need leaks through what is absent. This breaks DB1's presence rule and the agreement windows in DB3 and DB5.
-- **Defects:** its claim to equal class-1 tempering fails once gates move, 2.8 against 2.0 (CCDB1). Deleting keys at the strict body cell all but removes state-dependent recall (CCDB3).
+**Only a per-label body copy can be a faithful index (DC2; most original for all three critics).**
+- **What it is:** her body is split in two. What her commands do to the world is a mediator, taken as lived and never re-run. What her commands feed into her own body program is a direct row. So wherever exposure counts as world, a per-label body copy is a reading of the one life she lived, and its signed margin is the only per-path index that matches her lived margin (NEC).
+- **Where a never-lived copy is still needed:** only where both the body and exposure are read strictly, or where the body itself is learned.
+- **Defects:** NEC fails if the world echoes her act (CCDC1). It is the consistency axiom of counterfactuals plus interventionist mediation (Robins, Richardson, Shpitser), uncredited (CCDC2). It assumes her body is fixed code, while brief.md plans a learned face model (CCDC3).
 
-**The worth of an open need as a tower of KL controls on her own model (DB3; boldest for CCDB1 and CCDB2).**
-- **What it is:** one level per set of open needs, each a contraction by (1−h), with her act as the top. Absorption applies at the present only, so she can prefer a satiation that lasts.
-- **Defects:** it reads forecasts at body copies that are not carried (CCDB1, CCDB3). Successor features and Todorov's composition are prior work it should credit (CCDB2).
+**Reading him through her whole act law (DC4; boldest for all three critics).** His commands' prior is her whole way of acting, placed at his body and his hypothesised state; her own gates are never read. Belief runs on a reserved need-free budget; the act pool is dropped, never cooled. **Defects:** its "defensive" share is drawn from its own particle cloud, so its coverage bound is circular (CCDC1). Inverse planning is already in rounds CU and CV, and identifiability is not stated (CCDC2). It ignores what her own display does to his needs (CCDC3).
 
-**Synthesis attention at frame rate (DB4; boldest for CCDB3).** A tempered sampler with a need-free fallback, the prior counted once, and an identity slot so he reads 0 at rest. **Defects:** its expectation-propagation site uses the wrong divisor and can lose a frame's evidence (CCDB1). It certifies no coverage of modes the particles never reached (CCDB2). It inverts only her need-free habit, so his deficits go unread (CCDB3).
+**The round's settlement of the never-lived copy (DC1).** A copy is itself a reading. It may index memories ("index, never estimand") and never feeds the act. **Defects:** its design points carry need into value pieces through function approximation, and its drift bound fails per tick for discrete commands (CCDC1). It still keeps a copy start at strict cells, which DC3 makes the reference there (CCDC2).
 
-**One price for every present read (DB5).** One rational-inattention problem, solved at zero need (feeding what lasts) and at present need (feeding only the act). **Defects:** its recorded draws contradict its own PRICE-TYPE theorem (CCDB1). The one price is prior work (Bundesen's TVA; Maćkowiak–Wiederholt; CCDB2). Stakes that ignore whether news is good or bad rule out learned valence-biased attention (CCDB3).
+**Copies that keep pace with her (DC6).** A copy is her own body loop on the same world and the same draws, differing by one term that is exactly zero whenever outside needs are met. Its averaged contraction bound holds where DC1's per-tick one fails (CCDC1). **Defects:** its sequential row leaks through its chain choice; its per-pair agreement is Moulton–Jiang's probability Jaccard index.
 
-**The join's own write-up (DB1) and the keyed family (DB6).** DB1's Lovász read is well defined, exactly zero at zero deficit and continuous, but not 1-Lipschitz. Its per-path claim holds only at the permissive cells. DB6's copies of her body drift without bound over a life (all three critics), and its agreement cap is a worst-case Gumbel-max bound, not a guarantee for each pair (CCDB2).
+**The need-worth stack read where she is (DC3)** and **one price for uncarried reads (DC5)** close round DB's objections. Remaining: DC3's act jumps at strict cells when a need opens; its averager scales badly with dimension. DC5's single floor price mixes units across its two stake rows; its reserve is Lampson's confinement problem and Hu's lattice scheduling, already in round CZ.
 
-**The main contradiction the critics found:** may a body copy she never lived key memories (DB1, DB6) or feed the act (DB3)? DB2 says neither.
+**A new shared objection (CCDC3):** in DC1, DC2 and DC6 a body copy is "her with the other needs ignored", not "her with them met". The repair holds those needs at their satiated sets inside the copy.
 
 ### Strongest line
-**The join written once, on readings of one life:**
-- DB2's readings as the representation of everything labelled, with presence fixed;
-- DB1's one Lovász read as need's one present form;
-- DB6's memory family, with copies admitted only as key instruments;
-- DB3's tower as the value, started at copies that exist;
-- DB4's tempered synthesis attention as the perceive step;
-- DB5's price on uncarried reads only.
+**The join with round DC's settlements:** one lived read point; DC2's body readings as copies, with DC6's averaged contraction as the one copy statement and the satiated-set projection; DC3's tower with continuous starts; DC4's perception with a defensive law independent of the last posterior; DC5's price with unit-typed floors.
 
 ### What is still unsolved
-- **Whether a never-lived copy may key memories or feed the act,** and what readings can supply instead.
-- **Copies over a life:** a bound on how far a copy drifts from her.
-- **Synthesis attention whose exports are counted once,** with coverage, reading his whole state.
-- **A price that sets nothing lasting,** credited against capacity theories.
+- **Why the Lovász read,** derived rather than chosen.
+- **A copy's contraction rate from her body's structure,** not by assumption.
+- **Static presence computed precisely,** not over-approximated.
+- **Memory strength from need-free statistics of her own record.**
+- **Switching between needs,** and what can emerge there without naming any activity.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -378,15 +371,88 @@ Newest first.
   - **IS-9's "world" reading:** DB2 shows that deciding which needs a reading includes from a need's own past leaks that need through what is absent. Presence must be fixed, or re-chosen each tick. At the strict cell of the body axis, deleting keys all but removes state-dependent recall (CCDB3). The reading is not decided here.
   - **The prior pull on means:** DB6 lists four placements and chooses none.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DC, beside your switches (context only; nothing asked; CCDC3):**
+  - **K9:** DC2 reports, per label and per cell of the "world" reading, the share of Claude's calls with a route into what lasts. It calls one K9 row its "reference"; that is a placement, not a decision.
+  - **`seek.forecast`:** DC3's Cut row sets one reading of it off and holds for one step only. Both kernel rows stay written beside the switch, neither chosen.
+  - **His absence:** DC4 forgets him whenever he is absent. This touches how long what she reads of him lasts; it is recorded as a placement fact only.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DC) would do (starts now; 6 designers, 3 critics; deepening)
-- **DC1:** the join written once, on readings of one life. Every contradiction of round DB settled, presence fixed at every strict cell, the final count.
-- **DC2:** readings that key. What DB2's readings supply at the strict body cells, where an instrument copy is unavoidable, and Claude's lasting reach under fixed presence.
-- **DC3:** the tower on copies that exist, with successor features, starts in every body cell, and the lived Bellman row's place.
-- **DC4:** synthesis attention counted once, with coverage, reading his whole state through her whole act law.
-- **DC5:** one price for uncarried reads, with nothing priced in the store, credited against TVA and Maćkowiak–Wiederholt.
-- **DC6:** copies over a life, with a drift bound and an honest coupling.
+### What the next round (DD) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
+- **DD1 (deepening):** the join with round DC's settlements, the defensive-law and unit-floor repairs, and the final count.
+- **DD2 (chemical reaction network theory):** her regulated body as a reaction network, so a copy's contraction rate comes from structure.
+- **DD3 (social choice and aggregation theory):** needs as voters; the present read derived from axioms, with IS-9 as a dummy-voter axiom.
+- **DD4 (rational analysis of memory, ACT-R):** memory strength as the predicted probability of need from her own record's statistics.
+- **DD5 (ethology of motivation):** McFarland–Sibly's state space; switching between needs, hysteresis and dithering.
+- **DD6 (abstract interpretation):** static presence computed precisely over her declared code.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 105: round DC done: only a body copy can be a faithful index, reading him through her whole act law, copies that keep pace with her; none fatal (2026-12-14T22:57:39Z)
+
+**Nothing new is put to you.** Context notes are added beside K9, `seek.forecast` and his absence (see your open list). Written by the coordinator from three critiques: CCDC1 (mathematics), CCDC2 (originality) and CCDC3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation or an emotion category, and none silently decides a switch. Every design joins at 2 write rules and 2 kinds of state (8 folded, 14 apart).
+- **Picks:** most original DC2, boldest DC4 (all three critics agree on both).
+
+| Design | Deepens | CCDC1 serious/minor | CCDC2 serious/minor | CCDC3 serious/minor |
+|---|---|---|---|---|
+| DC1 one life, its readings and one present read | DB1 + DB2–DB6 | 2/5 | 1/3 | 1/3 |
+| DC2 readings that key | DB2 | 2/5 | 1/3 | 1/2 |
+| DC3 the tower read where she is | DB3 | 1/5 | 1/3 | 1/2 |
+| DC4 synthesis attention counted once, with coverage | DB4 | 1/5 | 1/3 | 1/2 |
+| DC5 one price for uncarried reads | DB5 | 1/5 | 1/3 | 1/2 |
+| DC6 copies that synchronise with her | DB6 | 2/4 | 1/3 | 1/1 |
+
+### 2. The six operations, with each critic's main objections
+
+**DC1, one life, its readings and one present read.**
+- **The operation:** every learner learns from the one lived record. Presence is static at every strict cell; dynamic presence stays as rows with their leak reads. Need acts through one Lovász read, with its curvature and comonotone limit stated. A never-lived copy is a reading: it may index memories, never feed the act. A drift bound over a life. All 23 serious objections of round DB answered by name.
+- **CCDC1:** design points carry need into value pieces through function approximation. The drift bound fails per tick for discrete commands; DC6's averaged form holds.
+- **CCDC2:** the rule that a copy never feeds the act sits beside a copy start kept as a strict-cell row.
+- **CCDC3:** it learns values only from bodies she has never had.
+
+**DC2, readings that key.**
+- **The operation:** her body split into a mediator (never re-run) and a direct row. A per-label copy is a single-world reading wherever exposure counts as world; its signed margin is the unique per-path index matching her lived margin (NEC). Cheaper indexes form one ladder with stated losses. FILL's support is a union closure. The share of Claude's calls with a lasting route per label and cell.
+- **CCDC1:** NEC's uniqueness fails if the world echoes her act.
+- **CCDC2:** NEC is the consistency axiom plus interventionist mediation, uncredited.
+- **CCDC3:** it assumes her body is fixed code, while brief.md plans a learned face model.
+
+**DC3, the tower read where she is.**
+- **The operation:** DB3's tower read at one augmented root (her lived gates and a start state), so the act is exactly the tower's top. Starts: her lived body at the lived and present cells, the largest carried copy below the open set at strict cells, never the twin. Values split into successor features of the habit plus a residual holding every interaction, fitted by averagers so control stays a contraction.
+- **CCDC1:** the strict-cell act jumps when a need opens.
+- **CCDC2:** the residual's averager is kernel-based RL, which scales badly with dimension.
+- **CCDC3:** it bases the act's forecast on a copy of her body rather than her lived one.
+
+**DC4, synthesis attention counted once, with coverage.**
+- **The operation:** a tempered sampler whose rungs need ESS, a KL cutoff and a mixing floor. The need-free ladder runs first on a reserved budget; the act pool runs after and is dropped, never cooled. A defensive share with a miss bound. One-way messages so every consumer counts the frame once. His commands' prior is her whole act law at his hypothesised state.
+- **CCDC1:** the defensive share is drawn from its own particle cloud, so coverage is circular.
+- **CCDC2:** inverse planning is already in rounds CU and CV; identifiability is not stated (Cao–Cohen–Szpruch).
+- **CCDC3:** it ignores what her own display does to his needs.
+
+**DC5, one price for uncarried reads.**
+- **The operation:** two rational-inattention solves per tick. A reserved need-free twin at a fixed cost per nat alone feeds carried belief; open needs buy an increment at one shared price on the leftover capacity, feeding only the act. Readers return expectations, never draws. Value-of-information stakes as an equal row.
+- **CCDC1:** its single floor price mixes units across the two stake rows.
+- **CCDC2:** its reserve and PRICE-TYPE are Lampson's confinement problem and Hu's lattice scheduling, already in round CZ.
+- **CCDC3:** it bars need from narrowing attention, which the satiation constraint does not require.
+
+**DC6, copies that synchronise with her.**
+- **The operation:** a label's body copy is her own body loop on the same world and draws, differing by one per-tick term that is exactly zero whenever every need outside the label is met. Where her body regulates, the gap is a fading sum of how open the outside needs were recently, at a rate from the body's own relaxation. Elsewhere, the body's range bounds it, with exact re-merging at joint saturation.
+- **CCDC1:** its sequential row leaks through its chain choice; its softness claim fails for the habit.
+- **CCDC2:** its per-pair agreement is Moulton–Jiang's probability Jaccard index.
+- **CCDC3:** the copy is "her with other needs ignored", not "met".
+
+### 3. How they relate (agreed by the critics)
+- **Copies:** DC2 says what a copy is (a body reading), DC6 bounds it over a life, DC1 says what it may do (index, never estimand). They join into one copy statement.
+- **Value:** DC3's tower sits on DC2's copies at strict cells and on her lived body elsewhere.
+- **Perception and price:** DC4's reserved need-free ladder and DC5's reserved twin are one reservation, seen from two sides.
+- **The remaining conflict:** whether the act's forecast may start from a copy at strict cells (DC3) or must start from her lived body (DC1, CCDC3).
+
+### 4. New shared findings
+- **Only a per-label body copy can be a faithful index.** Every cheaper index loses something, and the loss can be stated.
+- **Copies contract on average, not per tick.** Averaged bounds hold where per-tick ones fail.
+- **A copy should hold the other needs met, not ignored.**
+- **Most of the line's guarantees now have names in other fields** (counterfactual consistency, confinement, lattice scheduling, Jaccard coupling). The next round widens to find what those fields add.
 
 ## Report 104: round DB done: versions as readings of one life, need's worth as a tower of KL controls, one price for present reads; none fatal (2026-12-14T22:34:44Z)
 

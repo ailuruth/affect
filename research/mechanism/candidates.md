@@ -1219,3 +1219,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DB4 | DA5 | synthesis attention at frame rate, reading his state | 2/1/1 | boldest (CCDB3) |
 | DB5 | DA4 | one price for every present read | 1/1/2 | — |
 | DB6 | DA6 | the keyed family over a life | 1/1/1 | — |
+
+## Core-operation round DC (candidates/op-round-DC/) (table written by the coordinator from three critiques, added 2026-12-14T22:57:39Z)
+
+**Round DC (full pace; deepening; 6 designers; 3 critics CCDC1–CCDC3; no validation; 0 fatal). Most original: DC2 (all three). Boldest: DC4 (all three). Finding: only a per-label body copy can be a faithful index; reading him through her whole act law; copies contract on average; a copy should hold the other needs met.**
+
+| Id | Deepens | Core | Serious (CCDC1/2/3) | Named by |
+|---|---|---|---|---|
+| DC1 | DB1 + DB2–DB6 | one life, its readings and one present read | 2/1/1 | — |
+| DC2 | DB2 | readings that key | 2/1/1 | original (all three) |
+| DC3 | DB3 | the tower read where she is | 1/1/1 | — |
+| DC4 | DB4 | synthesis attention counted once, with coverage | 1/1/1 | boldest (all three) |
+| DC5 | DB5 | one price for uncarried reads | 1/1/1 | — |
+| DC6 | DB6 | copies that synchronise with her | 2/1/1 | — |
