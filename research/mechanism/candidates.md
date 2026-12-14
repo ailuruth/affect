@@ -972,3 +972,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CI4 | sequential change detection | renewal test array: births as e-value commits | 1/3/2 | — |
 | CI5 | allostasis | need as the adjoint of the learned model | 1/4/1 | original (CCI3), boldest (CCI1) |
 | CI6 | CH1–CH6 | the line as one box, one tick, one write rule | 2/2/1 | — |
+
+## Core-operation round CJ (candidates/op-round-CJ/) (table written by the coordinator from three critiques, added 2026-12-14T13:15:21Z)
+
+**Round CJ (full pace; deepening; 6 designers; 3 critics CCJ1–CCJ3; no validation; 0 fatal). Most original: CJ5 (all three). Boldest: CJ1 (all three). Finding: the join is 2 write rules and 2 kinds of state (CJ1's projected tick and CJ2's commit; a point of the carried family and the store) once four contradictions between designs are settled.**
+
+| Id | Deepens | Core | Serious (CCJ1/2/3) | Named by |
+|---|---|---|---|---|
+| CJ1 | CI6, CI1, CI2 | one Bayes step then one projection onto one carried family | 3/3/2 | boldest (all) |
+| CJ2 | CI4, CI3 | one edit test for every structural move | 1/2/2 | — |
+| CJ3 | CI5, CH5 | need as the present-gated adjoint of the learned model | 1/2/2 | — |
+| CJ4 | CI2, CI6 | one provenance typing; the act's draw as the instrument | 2/2/1 | — |
+| CJ5 | CI6, CH6 | his effect as one moment loss; exact unidentifiable split | 2/3/2 | original (all) |
+| CJ6 | CI6, CH3 | forgetting and retention read from the emission Gram | 1/2/2 | — |
