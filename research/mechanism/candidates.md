@@ -1089,3 +1089,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CR4 | port-Hamiltonian, dissipativity | the proximal port step | 2/1/0 | — |
 | CR5 | Jeffrey conditioning | the kinematic tangent | 1/2/2 | original (all three) |
 | CR6 | CQ1–CQ6 | the join written once with round CQ | 1/1/0 | — |
+
+## Core-operation round CS (candidates/op-round-CS/) (table written by the coordinator from three critiques, added 2026-12-14T18:07:28Z)
+
+**Round CS (full pace; deepening; 6 designers; 3 critics CCS1–CCS3; no validation; 0 fatal). Most original: CS3 (all three). Boldest: CS5 (all three). Finding: reinterpretation that regulates and stays accountable; manner that is theirs from pair beliefs; one certificate for the joined learners; the join at 2 rules, 2 kinds of state.**
+
+| Id | Deepens | Core | Serious (CCS1/2/3) | Named by |
+|---|---|---|---|---|
+| CS1 | CR6 + CR1–CR5 | the join written once with round CR | 4/2/2 | — |
+| CS2 | CR1 | theirs from pair beliefs | 1/1/1 | — |
+| CS3 | CR5 | the accountable kinematic shift | 1/2/1 | original (all three) |
+| CS4 | CR4 | the design-complete certificate | 1/1/0 | — |
+| CS5 | CR2 | the stream developed in three representations | 1/1/1 | boldest (all three) |
+| CS6 | CR3 | the typing a brain could keep | 0/0/0 | — |

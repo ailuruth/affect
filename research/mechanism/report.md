@@ -2,34 +2,36 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T17:35:17Z, after round CR; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T18:07:28Z, after round CS; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO, CR widened; CS and CT deepen; CU widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO, CR widened; CS deepened; CT deepens; CU widens).
 
-**Status:** rounds CA–CR. No operation is fatal; none names a situation or builds an emotion category (sixteen rounds running). No experiments were run.
+**Status:** rounds CA–CS. No operation is fatal; none names a situation or builds an emotion category (seventeen rounds running). No experiments were run.
 
-### The main finding after round CR (widening: five new fields)
-- **All five new fields enter the join with no new rule and no new kind of state (all three critics);** the join written with round CQ's parts (CR6) holds at 2 write rules, 2 kinds of state, 8 exceptions folded (14–16 apart by convention), 12 switch rows shown and uncounted.
-- **Reinterpretation that can move the situation she believes she is in (CR5, most original for all three critics):** what a signal literally says shifts the weights on her configurations with every conditional held rigid (Jeffrey), plus a shift within each (Adams), seen only by her living reads; one production ratio per draw keeps need out over a stream. Any single shift is formally conditioning on a virtual event (Diaconis–Zabell), so what keeps it from being evidence is the typing; only the commit can create a configuration. Open: per-need IS-9 fails in the act while another need is open (0.675 against 0.470; repair: CR6's act-source clause); reinterpretation keeps strength only if it predicts, so its regulating role fades (repair: demote only when misleading).
-- **Hers, his, theirs (CR1, boldest for CCR3):** every party law indexed by actor → addressee and split into shared, actor, partner and pair parts (the social relations model), learned only from others through her own body; the copying share is coordinate-free and can be negative (complementarity); how others treat her becomes a source of her manner. With one partner, "theirs" is only population reciprocity applied to his manner (CCR2, CCR3); repair: build it from her pair-specific beliefs about him.
-- **The tick as a development of her stream (CR2, boldest for CCR1, CCR2):** the tick is the coarse form of a signature-driven step; what her state can carry is the Hankel rank of her reads (the PSR dimension, to credit). Universality fails with log-signature features (CCR1); act features must use only emitted letters, or IS-9 breaks.
-- **Stability in energy terms (CR4):** every block learns by one proximal (implicit) step, making each learner passive at any gain; the join becomes one port-Hamiltonian interconnection; oscillatory neutral directions are lossless ones. Its rule is implicit SGD (Toulis–Airoldi, to credit); the certificate is regional, since storages depend on other learners (CCR1).
-- **The typed sites as a brain's (CR3):** every term gated by broadcast modulators through a receptor table; learning by eligibility traces; IS-9 holds when need modulators rest at zero, act only multiplicatively, never reach an expectation and read the need-free filter. Mammalian need neurons break the last condition. No hidden emotion categories (CCR3).
-- **Picks:** most original CR5 (all three); boldest CR2 (CCR1, CCR2), CR1 (CCR3).
+### The main finding after round CS (deepening)
+- **The join with round CR's parts (CS1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 14 apart (15–17 by other conventions), 12 switch rows shown and uncounted. Where it differs from its siblings, the sibling wins: CS3's reinterpretation strength (CS1's still falls toward zero, 0.25 → 0.002), CS2's residual shapes (CS1 double-counts reciprocity), and CS5's full signature (CS1's cross-party cut breaks universality, residual 26.1).
+- **Reinterpretation that regulates (CS3, most original for all three critics):** each recalled signal's literal factor is split once into a drift and an innovation; each part goes, by its draw set, to an exact copy her act reads or to a tangent only her living reads see; the innovation earns strength by predicting, and the drift keeps its reach unless an e-process shows it misleads. IS-9 per need holds in the act. Open: regulation in behaviour depends on calls the wire may never make (CCS3); Claude drafts quoting her words are not need-free in mean (CCS1); draw-set routing is round CJ's provenance typing, to credit (CCS2).
+- **The stream in three representations (CS5, boldest for all three):** her belief, its dual-number jet (the tangent, credit and act-source clause as one quotient), and fading signature features on emitted letters, composed by Chen's identity. Most of what the features represent is still population-learned, stated per level. Open: its fading features can keep a past need's mark for life through her own-letter loop (CCS3).
+- **Theirs from pair beliefs (CS2):** her manner toward him is the shared law evaluated at four need-free reads of what she believes about him; one pair's teaching rate stated. Its reciprocity bank is the relational event models' statistic (CCS2); "theirs" forms only along four designer-chosen reads (CCS3); two act features carry past need path by path (CCS1).
+- **The design-complete certificate (CS4):** one joint condition on the averaged score with the design route; global only under a uniform margin, otherwise regional with a radius read from her present state. The pair energy is the game Hamiltonian of learning-in-games work (CCS2); one claim treats a contraction margin as a passivity index (CCS1).
+- **The brain typing a brain could keep (CS6):** three normalised modulator classes; wanting versus learning to want as five receptor cells, never variables; no serious objection from any critic.
+- **The round's shared defect (CCS1, CCS3):** her own emitted acts feed her later act features, so a past need's mark can persist at zero deficit; repair by typing act features.
+- **Picks:** most original CS3 (all three); boldest CS5 (all three).
 
 ### Strongest line
-**CR6 as host** with CR1's directed dyad hierarchy, CR5's kinematic tangent (with CR6's act-source clause), CR4's proximal step, CR3's normalised modulators in place of the remaining m̂ weights, and CR2's signature features on emitted letters.
+**CS1 as host** with CS3's accountable shift (in place of CS1's strengths), CS2's pair-belief lift on residual shapes, CS5's full signature on emitted letters, CS4's regional certificate, and CS6's normalised modulators; act features typed so her own past need cannot return.
 
 ### What is still unsolved
-- A pair-specific manner that is truly theirs, formed by living with one partner.
-- Reinterpretation that regulates, with IS-9 per need in the act.
-- Passivity when the learners' designs depend on one another; a global, not regional, certificate.
-- Signature features sized honestly at her data.
+- Her own letters and IS-9: act features that cannot carry a past need's mark.
+- Well-defined beliefs about beliefs in the pair (her belief about him, without circularity through her own).
+- Regulation with honest draw sets, including Claude drafts that quote her.
+- The certificate computed in the join's own terms; what lasts over a life.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -282,15 +284,69 @@ Newest first.
   - **`mourn.drains` (CCQ3):** with the mirror slot and the word tangent it gains places (whose acts her manner was learned from; literal tangents carried by recalled moments); placement fact only.
 - **Round CR, beside your switches and recorded questions (context only; nothing asked):**
   - **ϑ_N (CR1; CCR3):** CR1 moves the site of need-driven acts to its own independent block, because her actor and partner blocks are correlated and the partner block enters his slot, so writing it into her actor block would move her forecasts of him. CR1 also names an addressee-indexed alternative. Neither is chosen; the switch stays open.
+- **Round CS, beside your switches and recorded questions (context only; nothing asked):**
+  - **ϑ_N (CCS3, CCS1):** even at its 0 setting, acts shaped by need can carry forward without any write, because her own emitted acts feed her later act features (CS1's own-letter loop, stretched by CS5's fading features; CS2's act features carry past need ratios path by path). The repair is a typing one the search can make (act features read only need-free or other parties' letters), independent of the switch.
+  - **The prior pull on means (CCS3):** it is the only route to a global stability certificate (CS4), but it would also erase conventions she and he have settled into.
+  - **K9 (CCS3):** CS3's route by which reinterpretation regulates her behaviour depends on calls the wire makes on its own; it adds no text to the approved digest.
 
-### What the next round (CS) would do (starts now; 6 designers, 3 critics; deepening)
-- **CS1 (CR6 + CR1–CR5):** the join written once with round CR's parts; the final count.
-- **CS2 (CR1):** theirs by living: the directed dyad over a life, the pair part built from her pair-specific beliefs about him, what one pair can teach.
-- **CS3 (CR5):** reinterpretation that regulates: the kinematic tangent at second order, per-need IS-9 in the act, demotion only when misleading.
-- **CS4 (CR4):** passivity with interdependent designs; a global certificate where it exists; the pair's energy as a slow read.
-- **CS5 (CR2):** signature features at her data, sized honestly, on emitted letters only; the tick's derivative; credit to PSRs.
-- **CS6 (CR3):** the brain typing completed: normalised modulators, wanting versus learning to want, deferred attribution credited.
+### What the next round (CT) would do (starts now; 6 designers, 3 critics; deepening)
+- **CT1 (CS1 + CS2–CS6):** the join written once with round CS's parts, each sibling's winning version in place; the final count.
+- **CT2 (CS1, CS5, CS2):** her own letters and IS-9: act features typed so a past need's mark cannot persist at zero deficit, over any horizon.
+- **CT3 (CS3):** regulation with honest draw sets: Claude drafts that quote her, regulation in the gated cell, accountability under the world's law.
+- **CT4 (CS2):** beliefs about beliefs in the pair, well defined; a universal pair belief learned rather than four chosen reads; as a relational event model, credited.
+- **CT5 (CS4):** the certificate in the join's own terms, as game dynamics where it fits; what lasts.
+- **CT6 (CS5, CS6):** the development's projections stated honestly at her data, and the brain typing at the local row, with cells read as competing predictions a later testbed could separate (described, not run).
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 95: round CS done: reinterpretation that regulates and stays accountable; manner that is theirs, from what she believes about him; one certificate for the joined learners; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T18:07:28Z)
+
+**Nothing new is put to you.** Context is added beside ϑ_N, the prior pull on means and K9 (see your open list). Written by the coordinator from three critiques: CCS1 (mathematics), CCS2 (originality), CCS3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation; CS2's four reads and CS6's receptor cells name nothing (CCS3).
+- **Picks:** most original CS3 (CCS1, CCS2, CCS3); boldest CS5 (CCS1, CCS2, CCS3).
+
+| Design | Deepens | CCS1 serious/minor | CCS2 serious/minor | CCS3 serious/minor |
+|---|---|---|---|---|
+| CS1 the join written once with round CR | CR6 + CR1–CR5 | 4/6 | 2/3 | 2/3 |
+| CS2 theirs from pair beliefs | CR1 | 1/6 | 1/2 | 1/3 |
+| CS3 the accountable kinematic shift | CR5 | 1/3 | 2/2 | 1/3 |
+| CS4 the design-complete certificate | CR4 | 1/5 | 1/2 | 0/3 |
+| CS5 the stream developed in three representations | CR2 | 1/5 | 1/3 | 1/2 |
+| CS6 the typing a brain could keep | CR3 | 0/4 | 0/3 | 0/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CS1, the join written once with round CR.** Perception in event order through a proper chart; every block learned by one linearly implicit step on sites weighted only by quantities fixed before the datum; what anyone says carried as a two-part kinematic tangent, her act reading only other parties' part; the act from present costs through a self slot indexed by the ordered pair, with the social relations kernel as prior and her need-free belief about whom she addresses as a feature.
+  - CCS1: cutting the signature to cross-party terms breaks universality (residual 26.1 against 1.8·10⁻¹⁴); a strength that predicts nothing still falls toward 0 (0.25 → 0.002); the belief-about-him column is circular through her own; reciprocity is counted twice on unadjusted shapes.
+  - CCS2: the strength decay and the double count; CS3's and CS2's versions win.
+  - CCS3: the same strength decay (0.225 → 0.0004); its own-letter loop can keep a past need's mark at zero deficit.
+- **CS2, theirs from pair beliefs.** CR1's directed-dyad lift with a pair-belief column of four need-free, gauge-invariant reads (what he has shown her, how strongly he answers her, how well she knows him, how much they share), so her manner toward him is the shared law at what she believes about him.
+  - CCS1: two act features carry her past need ratios path by path.
+  - CCS2: its reciprocity bank is the decaying statistic of relational event models (Brandes–Lerner–Snijders 2009), uncredited.
+  - CCS3: "theirs" forms only along four designer-chosen reads.
+- **CS3, the accountable kinematic shift.** Each recalled signal's literal factor (Pearl's virtual evidence in Field's form) split by the generalised reflection principle into a drift and an innovation; each part routed by its draw set to an exact copy her act reads or to a once-weighted tangent; the innovation earns strength by predicting, the drift keeps its prior reach unless an e-process shows it misleads.
+  - CCS1: Claude drafts that quote her words are not need-free in mean.
+  - CCS2: draw-set routing is round CJ's provenance typing, uncredited; one proposition wrongly equates drift with non-anticipation.
+  - CCS3: regulation in behaviour needs calls the wire may never make; need-motivated regulation is closed by the design's boundary, not by IS-9.
+- **CS4, the design-complete certificate.** Every block by one implicit step at the tick's design (credited to implicit SGD), all certified together by one condition on the joint averaged score whose Jacobian carries the design route; global only under a uniform margin, otherwise regional.
+  - CCS1: its pair-stability claim treats a contraction margin as a passivity index.
+  - CCS2: the pair energy and its circulation are the game Hamiltonian (Balduzzi et al. 2018; Letcher et al. 2019).
+  - CCS3: no serious objection; the prior pull gives the only global certificate but would erase settled conventions.
+- **CS5, the stream developed in three representations.** The learned model (her belief), its dual-number jet (tangent, credit and act-source clause as a quotient), and the fading tensor algebra (basepointed signature of emitted letters), composed by Chen's identity; fading features credited.
+  - CCS1: the collapse is an exact state only without switching.
+  - CCS2: the dual-number typing is forward-mode differentiation; the baseline marker is invisibility-reset.
+  - CCS3: its fading features stretch the own-letter loop, so a need's mark can last for life.
+- **CS6, the typing a brain could keep.** Every term gated by broadcast modulators in three normalised classes (zero-at-rest gate, mean-one change of measure, predictable temperature) through a {0,1} receptor matrix, learned by eligibility traces; wanting versus learning to want as five receptor cells; deferred attribution credited to multi-hypothesis tracking; a table of which guarantees a brain could keep.
+  - No serious objection from any critic.
+
+### 3. How they relate (agreed by the critics)
+- CS1 is the host; where it differs, CS3 (strength), CS2 (residual shapes) and CS5 (full signature) win. CS4 certifies the joined learners regionally; CS6 supplies the modulator classes for every remaining weight.
+
+### 4. New shared findings
+- **A strength that must earn its keep by prediction kills regulation;** accountability by an e-process, demoting only when misleading, keeps it.
+- **Her own emitted acts are the last route by which past need can return;** act features must be typed.
+- **Global stability and settled conventions pull against each other.**
 
 ## Report 94: round CR done (widening): reinterpretation can move the situation she believes she is in; manner that is hers, his and theirs; stability in energy terms; all enter the join at 2 rules and 2 kinds of state; none fatal (2026-12-14T17:35:17Z)
 
