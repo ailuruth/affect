@@ -83,7 +83,7 @@ Her state is X_t = (q_t, 𝒮_t).
 | CCR1 S1 | Prop. U's universality fails for log-signature features (E3: 23.2 against 1.5·10⁻¹⁴) | **Repaired.** The features are the truncated **signature** S^{(2)}, on which linear functionals are closed under products (shuffle), so Prop. U holds as stated as N → ∞. The log-signature is kept only for store keys. F4 reproduces the gap (26.1 against 1.0·10⁻¹⁴) | §2.8, Prop. F |
 | CCR1 S2, CCR3 S1 | κ_h carries her own need-tilted acts and unemitted draws (speech batch, rejected proposals, dither, plant noise) into her act (CCR3 Y2: satiated mean moves 0, 0.3, 0.6) | **Repaired: the emitted-letters garbling π^φ.** Letters are only (i) other parties' perceived emissions and (ii) her own emissions as perceived through self-view and echo at p⁰'s chart (the world route; CCR1's option (a)). Every unemitted tape draw is zeroed. π^φ is a tensor-algebra morphism, so the shuffle and Chen identities hold on the kept letters. Store keys use the same π^φ, so no key carries an unemitted draw | §2.8, Prop. F(b) |
 | CCR2 CR2-S1 | Hankel rank as the state-sufficiency measure is the PSR linear dimension; per-letter operator products are OOMs | **Credited** (Singh, James and Rudary 2004; Jaeger 2000; Carlyle and Paz 1971; spectral learning, Hsu, Kakade and Zhang 2012, Boots, Siddiqi and Gordon 2011). Kept as new: continuous time with Marcus jumps, the typing by generator order, the join's projection read as a quotient of an infinite-rank series. The rank is stated per numerator and denominator series of a normalised read at a truncation, as an upper bound (CCR1 m2) | §4.2, §7 |
-| CCR2 CR2-S2 | At her data the features are population-learned; "replaces the tuple" oversells | **Repaired by size.** (FEAT) is an **extension** of the tuple. Only level 1 and the cross-party level-2 terms of a projection P to rank r_P (offline on population material, U1), with one learned scale, enter; her life adapts the scale and the width τ_κ. Count per natural-parameter row: 2r_P + r_P² instead of d + d². The remaining universality is stated as a population property (U1). The design weight is not charged for the feature window: the part of the window outside W_t enters the window leak, as any lag column does | §2.8, Prop. F(c), §8 |
+| CCR2 CR2-S2 | At her data the features are population-learned; "replaces the tuple" oversells | **Repaired by size.** (FEAT) is an **extension** of the tuple. Only level 1 and the cross-party level-2 terms of a projection P to rank r_P (offline on population material, U1), with one learned scale, enter; her life adapts the scale and the width τ_κ. Count per natural-parameter row: 2r_P + 2r_P² (level 1, and both orders of each cross pair) instead of d + d². The remaining universality is stated as a population property (U1). The design weight is not charged for the feature window: the part of the window outside W_t enters the window leak, as any lag column does | §2.8, Prop. F(c), §8 |
 
 ### Against CR3 (receptor-typed eligibility)
 
@@ -158,5 +158,244 @@ Her state is X_t = (q_t, 𝒮_t).
 | CCR3 m2 (CR6) | Claude's need-free calibrated drafts into κ^{oth} | **Reported row beside Principle 4**, not the reference: exact only when the call's own timing draw is need-free (𝔇 = ∅); otherwise it is an (Aτ)-type read |
 | CCR3 m3 (CR6) | ω_t on emitted words | Adopted (IS-9's statement; π^φ) |
 | CCR3 m4 (CR6) | a frozen reference law stalls learning by living | **Reported row (RWv)**, not the reference, argued in §2.10: re-estimating p_ref within a version lets her life teach the chart, but at a version change no version-free counterfactual separates the version's shift from her life's drift |
+
+---
+
+## 1. Objects
+
+### 1.1 The box
+As CR6 §1.1: her body B with innate coordinates k ∈ 𝒦 ∪ {E}, set regions S_k, scales σ_k and flat-topped costs c_k(b) = ½(dist(b, S_k)/σ_k)²; the command u = (y, v, τ, s, k) (face, voice, occupancy flips, composition, draft choice); sensors with ranges, floors and declared resolutions δ_c (K7), the innate body read among them; the frozen label-free text encoder f; the self-view and the echo; the plant 𝔓 with its clip Y and declared noise stage Σ_𝔓; at most one flip per channel per tick. **New declaration folded into C2:** every sensor event carries the box's timestamp, and jumps are lifted canonically (Marcus), which fixes the event order inside a tick (CR2).
+
+### 1.2 Grammar (typing clauses, stated once)
+- **R1′.** A wire computed from her state is a forward port, never evidence.
+- **Producer typing** (Ortega et al. 2021). A signal she produced is null evidence on every latent that is not an argument of its producer law.
+- **Tape, by expected score.** Every draw written to the tape is an exogenous input and an instrument. No block has a site whose expected score under the block's own law vanishes identically.
+- **Clause P (provenance).** A value with a Claude-sourced value among its sources is never a site's observation (P1), never a credit target (P2), and a regressor of a site's law only if weakly exogenous for that law's parameters (P3).
+- **Return typing.** A Claude-sourced value is admitted to wire and store slots; to evidence slots only on a block whose emitting source is Claude, in `seek.forecast`'s "on" cells. A tape read of such values may enter a site weight.
+- **Conditioning source.** Every gate, every port quantity, every feature of the party law and every input of a site weight is read from p⁰ (from p⁰Σ under (ii)/(iii) when it feeds a write).
+- **Act source.** The act reads present γ_t; features from p⁰; valuations Q_k from p ⊕ κ^{oth}, to first order, in both parts (configuration weights w(1 + δℓ^{oth}) and displacements); and the tape. It reads no κ^{self} and no record of any L. Every other living read (valence, living arousal A^γ, forecasts reported as reads, the configuration-occupancy read, ι_t, d_t) reads p ⊕ κ.
+- **Letters (emitted only).** A letter of any feature or key is an emission someone perceived: another party's emission through p⁰'s chart, or her own emission through her self-view and echo at p⁰'s chart. Unemitted tape draws (speech batch, rejected proposals, dither, the plant's noise stage) are never letters. This is the garbling π^φ (§2.8).
+- **Modulator typing (CR3's receptor table, as a property).** A site's weight is a product of modulators, each read before the datum it weighs: μ^ν (unit baseline) on log-score sites; m̂ on score-matching sites only; χ^{K4} (connectivity, {0, 1}); μ^ρ (unit baseline, normalised) on sites whose design her draws shaped; the efference veto μ^d = 0 on every coordinate her own draw produced (the tape clause). A need gate may multiply only (a) a precision or sampling temperature, (b) a valuation in the act, or (c) a plastic site whose block is read solely through potentials carrying the same gate ((CE)'s blocks D, κ_D) or behind a switch ((N″)). No modulator multiplies an expectation's location or a target.
+- **Order (O).** The tape term enters each configuration's predicted mean after every read that shapes a covariance, weight, gate or cap at that tick.
+- **Unidentified coordinates** carry no key, site or relation. Promotion only with a split edit.
+- **Perception moves live in one place (C3).** The chart's predictable mean changes what she perceives without a commit.
+- **Handlers:** living, replay, rollout, shadow, speech.
+- **Declarations from outside (C2).** The enrolment label; versions of outside kernels (Claude's among them); resolutions, ranges, timestamps, the Marcus lift and render spreads; the body-read ranges; the operator's retention; which offline material falls under the source clause (naturalistic, improvised, grouped).
+
+### 1.3 The carried point q_t
+
+| Component | Conditions on | Read by | Exists |
+|---|---|---|---|
+| base living p_t | sensor y on uncensored groups with the ring; the cell on censored groups; under (J, k), in event order | the act's Q_k (with κ^{oth}); every living read (with κ) | always |
+| kinematic copy p^κ = p ⊕ κ, κ = (δℓ_J; δm_J, δP_J), split κ^{oth} + κ^{self} | nothing: carried by the derivative of p's step, plus injections | living reads; the act reads κ^{oth} only | always |
+| need-free p⁰_t | y⁰ (γ ≡ 0, every strength ≡ 0), the same coarsening and ring | every γ, the coarsening, rings, arousal A, port quantities, every feature of the party law (the state route ξ̃ included), every input of a site weight, the chart's site, μ^ν | always |
+| p^χ at B_in < ∞ | κ_c (cell and ring) | the chart's site | E12 |
+| shadow p⁰Σ_t | o^Σ, its own coarsening | γ^Σ, features of write sites | E1 |
+| candidate family {p^{(n)}} | κ_c, in candidate n's chart and blocks from its entry | the commit's nuisance only | always |
+| learning copies, with κ^ℓ | o (o^Σ under (ii)/(iii)), at weights w_s | blocks; κ^ℓ for the strengths' sites only | always |
+| blocks | φ_c; tilt and biases; recall and relation; rate GLMs and latency classes; Θ, A_a, P_a, R_{a→b}; τ, τ_κ, the projection scale; Δ^N_0 (at ϑ_N > 0); λ^{Jef}, λ^{Ad}, λ^{rA}; copies; c_θ; D, κ_D; plant noise; per group (u_g, ϖ_g, T_g, λ^o_k, λ^w_k, e_k, θ^G) | | |
+
+None of these is a new kind. κ is a component of a fast copy (CCQ3 m1's typing, now with CR5's Jeffrey part). P_a, R_{a→b}, Δ^N_0 and c_θ are blocks.
+
+### 1.4 The store
+As CR6 §1.4, with: raw observations kept in event order with box timestamps; each site message stored with its write time (for exact downdates under relaxation); per closed window its key κ_h = log^{(2)}S(π^φX) (log-signature for compactness; keys are not features).
+
+---
+
+## 2. Rule 1: the tick, written once, in its order
+
+### 2.1 Perceive: the chart (CR6 §2.1, unchanged)
+z_{c,t} = g_{φ̄_{c,t}}(o_{c,t}), a stack of monotone coupling layers with bounded scales, prior Gaussian at the identity; the floor Σ^{fl}_c = diag(δ²_{c,i}/12) + Σ_𝔓 (FL); the site (CH♯), the exact log probability of the coarsened observation under p⁰'s predictive over (J, k), at weight a_{c,t}η_χ with η_χ a block read at its predictable value and a_{c,t} ∈ {0, 1} by Clause P. This site was already proper; it is the model the other log-score sites now follow (§2.6).
+
+### 2.2 Predict, in event order, with (O)
+Between events τ_{k−1} < τ_k inside (t, t+1], the base is predicted in closed form; at each event it is conditioned (CR2's (DEV) at its event-ordered form, Prop. (b) there: the discrete Bayes recursion with transitions between event times). Per extended configuration (J, k):
+
+  P⁻_{J,k} = A_J(Δ)P_JA_J(Δ)ᵀ + (λ^w_k)⁻¹Q_{J,g}(Δ) ⊕ Q_{J,¬g}(Δ),  S_{J,k} = C_JP⁻_{J,k}C_Jᵀ + (λ^o_k)⁻¹R_J,
+  m⁻_J = f_θ(m_J; Δ) + Σ_ℓB_{J,ℓ}ψ(u_{t−ℓ})  (the tape term added last, (O)).
+
+c_θ is CR2's cross-covariance between the transition noise and each evidence group's noise, per configuration, at its spike until evidence moves it; at its spike the step is CR6's. Off its spike the filter is continuous in the rough-path metric of the event-ordered lift, not in the uniform metric (CR2), which is why the event order and box timestamps are declared. **No port row enters p, p⁰, p⁰Σ, p^{(n)} or any learning copy's base.** Claude's literal content is a control letter of the kinematic copy only (CCR1 m4 on CR2).
+
+### 2.3 The gates
+  γ_{t,k} = 1 − exp(−c_k(C_{θ,k}m⁰_t)),  c_t := Σ_kγ_{t,k}(Q̄_k − Q^min_k).
+
+### 2.4 Censor and condition (CR6 §2.4, unchanged)
+The credit-form level (CR), the coarsening into a point or a ray cell with ring, (CMP) under (J, k) with class kernels T_g, the censored moments, the one collapse; body-read groups uncensored inside their declared range; the partial likelihood at B_in < ∞.
+
+### 2.5 Sense, framed by rows A and S on p⁰
+As CR6 §2.5. Literal beliefs at p⁰ (§2.7). Rows A and S proper mixtures at L⁰ = 1. Row S's strength tied to λ^{Ad} (CQ4); row A's strength λ^{rA}.
+
+### 2.6 Condition, learn, project, release (CR3's modulators and CR4's step)
+
+**Site weights.** Every site s of rule 1's (GB) step carries
+
+  w_{s,t} = G_s(μ_t)·χ^{K4}_s·μ^ρ_{s,t},  G_s = μ^ν_t on log-score sites,  G_s = m̂_t on score-matching sites,   (W″)
+
+with:
+- **μ^ν_t = ν(tr Ŝ_t/tr S^{ref}_g)**, read from p⁰'s predictive spread before o_t, ν(1) = 1, ν monotone and bounded in [ν_lo, ν_hi] (CR3). Because it is fixed before the datum, E_P[μ^ν(−log p(o))] is minimised at p = P: the site is proper (CCR1 S1 on CR6). It reads p⁰ only, so need never reaches it.
+- **m̂_t = m_𝔰·m_IMQ·b_c** (CN1 (W)) on score-matching sites only, which stay proper under any positive weight.
+- **μ^ρ_{s,t}**, the ratio modulator, on lift sites (where her draws shaped the design), at the age profile β (below).
+- The **efference veto**: every coordinate of a site's post factor that her own draw produced is zeroed (the tape clause as a modulator; CR3 μ^d).
+
+**The ratio modulator, normalised (CCR1 S1 on CR3).**
+
+  μ^ρ_{s,t} = Π_{k≥0} r̂′_{t−k}^{β_k} / Ẑ_{β_k,t−k},  Ẑ_{β,s} = M⁻¹Σ_{m≤M}(r̂′_{s,m})^β  (from the fresh (PT′) proposals at s),   (RATIO′)
+
+so that E[μ^ρ | history] = 1 up to the ratio-of-estimates bias (A1). r̂′_s = r̂^u_s·r̂^τ_s·L_{σ_s} (act, flip path, speech; tower per factor), each by Lemma Z, so each factor is bounded on every path. r̂′_s ≡ 1 on every tick with γ_s ≡ 0 and no need-tilted speech.
+
+**The reference age profile is a box with two budgets (BDW″).** β_k = 1[k < W_t] (then every exponent is 0 or 1 and Ẑ ≡ 1 exactly), with
+
+  W_t = max{ W ≤ W_max : Σ_{s∈(t−W,t]} b_s ≤ v̄  and  Σ_{s∈(t−W,t]} m_s ≤ v̄_∞ },
+  b_s := log(1 + χ̂²_s)  (CQ2's predictable second-moment charge),  m_s := log sup r̂′_s = c̄_s + n_fB_s + h f̄_s + ℓ̄^w_s.   (BDW″)
+
+- **Why both.** CCR1 m6: the log-sup charge is first order in the flip bound B, so a sustained need cut CR6's windows to one or two ticks, and the correction then lived almost entirely in the leak. The second-moment charge b_s is second order, so windows stay long (CQ2's (BUD)). The log-sup cap v̄_∞ (≫ v̄) keeps a pathwise ceiling ρ̂_t ≤ e^{v̄_∞}, which Door 5 needs. v̄_∞ = ∞ is pure (BUD); v̄ = ∞ is CR6.
+- **The leaky row (CR3's local profile).** β_k = β^k for a learned or set λ ∈ (0, 1), with (RATIO′)'s normaliser; its leak bound is CR3's (LEAK) with one extra term for Ẑ's error. Reported, not the reference.
+- **The hold row (CR3).** Conversion waits for a later need-free verdict or arrival; per-datum increments kept inside any split's scope (CCR1 m4 on CR3). Reported.
+
+**The step on exact copies.** Generalised Bayes, exactly (CR4 Prop. D: this is (PX) on exact copies, a KL-proximal step).
+
+**The step on learning blocks (CR4's (PX-lin)).** For block b with sites 𝒯_b, natural parameter θ_b, cumulant Ψ_b and local curvature F̂_b = ∇²Ψ_b(θ_b):
+
+  θ_{b,t+1} = θ_{b,t} + (I + G̃_{b,t}F̂_b)⁻¹G̃_{b,t}( u_{b,t} − ∇Ψ_b(θ_{b,t}) ),  u_{b,t} = Σ_{s∈𝒯_b}w_{s,t}·(score message of s),
+  G̃_{b,t} := (I − G_{b,t}Ī_b)⁻¹G_{b,t},  G_{b,t} = h q_b Ī_b⁻¹ (the join's posterior gain).   (PX-lin′)
+
+- At F̂_b = Ī_b the step equals the join's explicit natural-gradient step exactly, so the gain is not shrunk twice (CCR1 m3 on CR4; F3: 1/(n + 1) recovered at n = 1, 5, 50). Where the local curvature exceeds the average Fisher, the step is damped; where it falls short, it is enlarged, and in both cases the fixed points (zeros of the averaged score) are the join's. GĪ ≺ I holds for every posterior gain.
+- CR3's information-form Laplace step (P⁺ = P + F, m⁺ = (P + F)⁻¹(Pm + Fm + ∇ℓ)) is (PX-lin) at G = P⁻¹ (F3: 2.2·10⁻¹⁶). One integrator.
+- One-sided precision relaxation between ticks, as in every block: J ← (1 − ε_b)J + ε_b𝒦⁻¹.
+
+**Project, release.** One moment-conserving collapse; class-2 lumping within ε_N; release: retention first, then every atom with V ≤ 0, then by V/r over budget.
+
+### 2.7 The kinematic tangent (CR5, under CR6's act-source clause)
+
+**Literal belief, at p⁰.** p^{lit}_{σ,t} ∝ p⁰_t·Lex^{→t}_σ(f_σ | z)/Pr^{→t}_σ(f_σ | z), with the transport (TR) through the stored window's posterior.
+
+**Inject, at the predict.** Two parts, one weight each:
+
+  Jeffrey (Field form):  δℓ⁻_J ← Σ_I(Π_{IJ}w_I/w⁻_J)δℓ_I + Σ_σω^{Jef}_σΔℓ_{σ,J},  Δℓ_{σ,J} = (β_{σ,J} − E_{w}β_σ)/E_{w⁰}β_σ,  β_{σ,J} = E_{p⁰_J}[Lex/Pr],
+  Adams (CQ4):  δm⁻_J, δP⁻_J ← (mixing and transition at p's Jacobians) + (KP)'s coupling from δℓ + Σ_σω^{Ad}_σ(ΔV_σ ; ΔC_σ + ΔV_σΔV_σᵀ),
+  ω^ρ_σ = λ̄^ρ_{π(σ)μ(σ)}·g_t(e_σ | b[p⁰_t])·Π_{d∈𝔇(σ)}L_d,  ρ ∈ {Jef, Ad},   (INJ″)
+
+with λ̄^ρ the strength at its posterior mean (§2.13), (KP) CR5's mixing coupling, and ΔV, ΔC CQ4's literal displacements.
+
+**Propagate, at the condition step** (the derivative of p's own step at its gains, coarsening and weights; CR5 (KC) and CR6 (PROP′)):
+
+  δm⁺_J = (I − K_JS̄^{½}J_tS̄^{−½}C)δm⁻_J + dK_J[δP⁻_J]ν_J,  δP⁺_J = (I − K_JC)δP⁻_J(I − K_JC)ᵀ,
+  δλ_J = D_{(m,P)}log P(κ_t | J)[δm⁻_J, δP⁻_J],  δℓ⁺_J = δℓ⁻_J + δλ_J − Σ_Iw⁺_I(δℓ⁻_I + δλ_I).   (PROP″)
+
+On commits: a child inherits its parent's δℓ (the derivative of the split's weights at fixed ratios); a configuration born without parent starts at 0; a removed one is dropped and δℓ recentred (CR5).
+
+**Split by producer.** κ^{oth} collects the injections of signals another party produced (𝔇(σ) = ∅, L ≡ 1). κ^{self} collects the injections of her words and displays. (INJ″) and (PROP″) are linear in κ, so the two are propagated by the same maps and κ = κ^{oth} + κ^{self} at every t, in both parts.
+
+**Reads.**
+- Every living read: h^{liv} = h[p] + Dh[p]·κ, i.e. w^{liv}_J = w_J(1 + δℓ_J), m̄^{liv} = Σ_Jw_J[(1 + δℓ_J)m_J + δm_J] (CR5 (KR)). For factors beyond a stated size, the read's row is CR5's tempered log-factor path (normalised w∘β^{ω}), which stays in the simplex exactly (CCR2 CR5-m2); the tangent itself, which is the state, stays linear.
+- **The act reads p ⊕ κ^{oth} only:** w_J(1 + δℓ^{oth}_J) and δm^{oth}, δP^{oth} inside each Q_k.
+- A read that needs a covariance (a D₂, a gain) reads the base.
+- Ranged reads are clipped (A1).
+
+**What follows (CR5's results, kept).** Prop. K: Jeffrey ⊕ Adams is orthogonal and complete for the literal route. Prop. G: on configurations she already holds, one shift is always a garbling (Diaconis and Zabell), a stream of shifts is one exactly when its injections average to zero under the law with which the signals arrive (Huttegger's generalised reflection), and the remainder is the drift of interpretation d_t (a read); a shift onto a configuration at zero weight never happens (reinterpretation cannot create a situation). Prop. S: the tangent is stable by the host's Hilbert-metric contraction. The interpretive surprisal ι_t and the drift d_t are reads.
+
+**Reported rows, not the reference:**
+- (H°) CR5: the habit's mixture weights read w⁰(1 + δℓ⁰), with δℓ⁰ propagated on p⁰ and fed only by κ^{oth}'s signals. Need-free per path; another party's words can then move which situation her satiated manner assumes.
+- (Pr4-d) CCR3 m2 on CR6: Claude's two need-free calibrated drafts injected as signals into κ^{oth}. Exact only when the call's own timing draw is need-free; otherwise an (Aτ)-type read.
+- (Aτ), (Ac): CR6's rows.
+- (T²): degree-2 composition, CR6's row.
+- The recall row (CCR3 m1 on CR5): the recall query reads p⁰ ⊕ δℓ⁰ fed only by others' signals.
+
+### 2.8 The self slot of the party law (CR1's ordered pair, with the state route and emitted-letter features)
+
+**The law.** Per extended configuration J and command coordinate group g, for actor a and addressee b (b may be her, another party, or ∅):
+
+  Λ_{J,g}(du | a→b, X) = μ_0(du)·exp(⟨W_{J,g,a→b}·φ(a, b, X), T_g(u)⟩ − A_g(·)),  Λ = Σ_Jw⁰_JΠ_gΛ_{J,g},
+  W_{a→b} = Θ + A_a + P_b + R_{a→b} + 1[a = 0]·Δ^N_0,  W_{a→∅} = Θ + A_a + 1[a = 0]·Δ^N_0.   (DD′)
+
+Her habit toward the present addressee c is π_hab(u | X) = Λ(u | 0→c, X) at the posterior mean (or a predictive draw, on the tape). With several possible addressees the habit is Σ_bw⁰_b(X)Λ(u | 0→b, X), the weights read from p⁰. His act law is the same law at (c→0). On occupancy coordinates it is the saturating rate GLM (SAT). Δ^N_0 exists only at ϑ_N > 0 (E8).
+
+**Features, all read from p⁰ (no gate, body read or cost is a feature):**
+
+  φ(a, b, X)_t = ( ξ_a[p⁰_t],  ξ̃_{b|a}[p⁰_t],  ψ_{b→a},  ζ_a,  ω_t,  κ^{(2)}_{a→b,t} ),   (FEAT′)
+
+- ξ_a: the actor's own state read (CQ2).
+- **ξ̃_{b|a}, the state route (CCR3 S1 on CR1).** The need-free predictive, under p⁰ and the posterior of W_{b→a}, of the addressee's emission statistics toward the actor over the next window: ξ̃_{b|a,t} := E_{p⁰_t}[ T̄(o^b_{(t,t+h]}) | b→a ]. In her own slot toward him, ξ̃_{c|0} is her belief about what he is about to do toward her, which is pair-specific because W_{c→0} is. In his slot toward her, ξ̃_{0|c} stands for his belief about her, which she does not observe; she uses her own p⁰ predictive of her emissions toward him as its proxy. The errors-in-variables attenuation of the ξ̃ slope that this proxy causes on others' sites is booked in A1, and its weak exogeneity is a B4 clause.
+- ψ_{b→a}: the addressee's present emissions toward the actor, as perceived through p⁰'s chart.
+- ζ_a: the actor's own recent emissions as perceived (her self-view and echo for a = 0).
+- ω_t = f(emitted words in the open window); never unchosen drafts (CCR3 m3 on CR6).
+- **κ^{(2)}_{a→b}, the signature extension (CR2, repaired).**
+
+  κ^{(2)}_{a→b,t} = Π_{cross}( S^{(2)}( σ_{a→b}·P·π^φX )_{t−h,t} ),   (SIG)
+
+  - π^φ keeps only emitted, perceived letters (Grammar, "Letters"). It is a garbling and a tensor-algebra morphism.
+  - P is a learned low-rank projection of each party's letters to rank r_P, fitted offline on population material (U1). Her life adapts one scale per group. S(PX) = P^{⊗}S(X), so the projected signature is the image of the full one.
+  - σ_{a→b} orders the actor's letters first and the addressee's second (CR2's σ_a, extended to the ordered pair; party symmetry exact).
+  - Π_{cross} keeps level 1 and the level-2 terms that pair one party's letter with the other's: the products and the areas (who moved first, and how they moved together). Count per natural-parameter row: 2r_P + 2r_P².
+  - Its coefficients in Θ, A, P, R have their own width τ_κ, learned by (EB₂). With one partner τ_κ shrinks them toward the population.
+
+**The prior: the social relations kernel on ordered pairs (CR1 (K)).** Gaussian with mean (Θ^pop, 0, …) and covariance between directed pairs
+
+  𝒦_τ((a→b), (a′→b′)) = τ_ΘΣ_Θ + 1[a=a′]τ_AΣ_A + 1[b=b′]τ_PΣ_P + 1[a=b′]√(τ_Aτ_P)Σ_AP + 1[b=a′]√(τ_Aτ_P)Σ_APᵀ + 1[a=a′, b=b′]τ_RΣ_R + 1[a=b′, b=a′]τ_RΣ_RR,   (K)
+
+PSD whenever the person block [[Σ_A, Σ_AP], [Σ_APᵀ, Σ_P]] and the pair block [[Σ_R, Σ_RR], [Σ_RR, Σ_R]] are (CR1). Δ^N_0 has a block-diagonal prior, independent of every other block, with (N″) as its only site.
+
+**The shapes, by row (none decided; a C2 declaration chooses the row).**
+- **Θ's shape.** Reference: Σ_Θ := I_F(Θ^pop)⁻¹, the inverse Fisher metric of the population law (CR6; the g-prior and unit-information prior's choice, credited). Row: CR1's between-group shape where grouped material (several people per session, families) is declared admissible. Both covariant.
+- **The one-scale row (naturalistic material only; CR1's "collapsed" row, renamed per CCR1 m4).** Borrowed V^pop := Σ_Θ + Σ_A + Σ_P + Σ_R and C^pop := Σ_Θ + Σ_AP + Σ_APᵀ + Σ_RR, which every recorded dyad estimates; one multiplier. Exact for the one-partner act only when the life rescales every component equally.
+- **The separated row (if the improvised graph is declared admissible; K10).** Σ_A, Σ_P, Σ_AP, Σ_R, Σ_RR borrowed separately, four multipliers. The SRM is fitted by cross-classified ML or Bayes, never two-step.
+
+**The sites (CR1 (LIFT₂), with (W″)).** For every party a ≠ 0 present, with addressee b, per window:
+
+  ℓ_{a→b,t}(W) = log∫𝔓_self(o^a_{(t,t+h]} | u; a)Λ(du | a→b, X_t),  weight w_{a,t} = μ^ν_t·χ^{K4}_{a,g}·μ^ρ_t.   (LIFT₂′)
+
+Only coordinates anchored by her own draws enter 𝔓_self. **Her own draws are tape:** W_{0→b} has no site for any b.
+
+**The posterior, in information form (CR1 (IF)).** J_t = 𝒦_τ⁻¹ + Σ_sw_sH_sᵀH_{a→b,s}H_s, h_t = Σ_sw_sH_sᵀH_{a→b,s}m_{a→b,s}, ω̂_t = J_t⁻¹h_t, with one-sided relaxation between ticks. This is (PX-lin′) on the stacked Gaussian block, at G = J⁻¹ (§2.6). The act reads the predictive of W_{0→b}.
+
+**One partner, closed form (CR1 (SHARE)).** With his directed emissions toward her the only sites, pooled to (m̄, Ĉ):
+
+  E[W_{0→c} | data] = μ + S(m̄ − μ),  S = C(V + Ĉ)⁻¹,  V = τ_ΘΣ_Θ + τ_AΣ_A + τ_PΣ_P + τ_RΣ_R,  C = τ_ΘΣ_Θ + √(τ_Aτ_P)(Σ_AP + Σ_APᵀ) + τ_RΣ_RR.   (SHARE)
+
+This equals joint conditioning (F1: 2.8·10⁻¹⁷). Her manner toward him then has two pair-specific parts: the reflective part S(m̄ − μ), scoped to him, and the state part (Θ + A_0)_{ξ̃}·ξ̃_{c|0}, which moves with what she believes he is about to do toward her.
+
+**The multipliers (CR1 (EB₂)).** At each slow epoch, the type-II site ℓ^{EB}_g(τ, τ_κ) = log 𝒩(m̄_g; H𝔼ω, H𝒦_τHᵀ + Ĉ_g), Ĉ at the previous epoch's τ, weak log-normal hyperpriors; data are other parties' lifted emissions, never her draws. The reciprocity correlations have no multiplier of their own (Prop. D′(d)).
+
+**Pair-specific learning on his side (CCR2 CR1-S1(b)).** R_{c→0}'s coefficients on the ψ_{0→c} and ξ̃_{0|c} columns are his partner slopes on her: how he answers her perceived displays and what he predicts of her. Her emissions are regressors there, never targets. They are learned from her life with him, identified from one partner.
+
+**Need's place (CR1 (N″)).** At ϑ_N > 0 only:
+
+  s^N_t = ϑ_N[∇_{Δ^N_0}log Λ(u_t | 0→b_t, X_t) − ∇_{Δ^N_0}log Λ(u^{(1)}_t | 0→b_t, X_t)],   (N″)
+
+with u^{(1)} the first (PT′) proposal (need-free). It is identically 0 at γ ≡ 0. Δ^N_0 is a cut (Plummer 2015): its message is not propagated through W_{0→b} to the other blocks. The other place, Δ^N_{0→b} (addressee-indexed, also independent), is recorded and not chosen.
+
+**Route T (reported row, CR1).** Each component class carries its own relaxation scale ε_k, with the same (EB₂) site over windows. Components with different relaxation spectra then separate in time even from one partner ("what stays the same across his days" against "what has moved since they met"). Its identification condition (distinct ε_k) is a B4 clause. The exposure row (CCQ3's clock) is its nonstationary case. Neither is the reference: at zero acquaintance SRM studies already find large relationship variance (CR1 §2.8), and the posterior mean of R starts at 0 in every row anyway.
+
+**What the K4 readings leave (CR1 §2.9, unchanged).** Word timing and composition are sites at every reading (with φ from p⁰Σ under (ii)/(iii)); voice and face are sites under lax only; (EB₂) for face and voice groups only under lax. His face as a conditioning feature (ψ, ξ̃ and κ^{(2)} letters) stays available at every reading (K4b). Under (ii)/(iii) the state route's predictive is read from p⁰Σ for write sites.
+
+### 2.9 The act and the body (CR6 §2.9, with κ^{oth} in both parts)
+**Continuous and discrete coordinates.** (PT′) under the need-free chain law:
+
+  u ~ π_hab, N ~ Poisson(c_t), T_n ~ P_t, accept w.p. Π_n(1 − X_n/c_t),  π_t(u) ∝ π_hab(u)·exp(−Σ_kγ_{t,k}Q_k[p ⊕ κ^{oth}](u)).
+
+**Occupancy coordinates (PCI).** β^start_t = α^self·e^{−ΔV̂[ĉ_t]}, ĉ_t = Σ_kγ_{t,k}q̂_k, then one exact soft improvement under present costs by thinning on common-random-number path pairs, B_t = H(c̄_t + κ̄^start_t) from present quantities; (LAT) inside each path pair; the fallback draws β^start when work exceeds B_comp.
+
+**What the act reads, in full:** γ_t; π_hab's features from p⁰ (the state route and the emitted-letter signature included); Q_k from p ⊕ κ^{oth}; ĉ_t and path costs from present gates and fresh need-free recall tuples; the tape. Nothing in this list carries a ratio, a past gate or an unemitted draw.
+
+### 2.10 The plant, the self-view, the echo, and the reference-law weight
+As CR6 §2.10. On every site whose admitted regressor r is Claude-sourced, w^{ref}_s = min(p_ref(f(r_s))/p̂_{now,t}(f(r_s)), w̄) (RW), a tape read; p_ref her retained pool's encoder law frozen at the chart's first identification.
+
+**The versioned row (RWv; CCR3 m4), reported, argued.** p_ref is re-estimated continuously from her pool within each declared Claude version, and the weight applies only to contexts produced under a later version. Within a version, her life then teaches the chart where her speech drifts. The price: at a version change, the weight compares the old version's law to the new one, and the new law mixes the version's own shift with her life's drift since the change; nothing in the box gives a version-free counterfactual to separate them. So under (RWv) an upgrade moves her voice body by whatever part of the shift is read as drift. The reference keeps the frozen law, which no upgrade moves (S6), at the cost CCR3 names; the choice is a reading of S6 and of "learning by living", recorded beside them.
+
+### 2.11 Claude's wire, out and back (CR6 §2.11, unchanged)
+Out: the speech batch from P̃_γ with row S; agreement on two calibrated need-free, frame-free draws; the quoted instance from the tilted batch; everything drawn is tape. **No new fixed text for Claude.** Back: drafts and chosen words are forward inputs; they reach her through rows A and S, through κ^{self}, and through the world. Only **emitted** words are letters or ω.
+
+### 2.12 Replay, compilation, the coarse tick
+CR6 §2.12. Replay's exact copies read recorded cells, rings and event order. Across observation-free gaps the predict is iterated in closed form, with ι_off at `own.time`; no injection enters κ there, and κ is carried by the iterated predict's derivative.
+
+### 2.13 The strengths
+λ^{Jef}, λ^{Ad} ∈ [0, 1]^4 (producer × modality; rows R and S tied to λ^{Ad}), and λ^{rA} ∈ [0, 1]^4 for row A. Each has a spike at 0 of mass π₀^ρ and a uniform slab.
+
+**The literal strengths' site (CR5 (Lκ²)).** On the learning copies, the log score of the next observation under the living read, exactly for the Jeffrey part:
+
+  log(1 + Σ_{πμ}λ^{Jef}_{πμ}X̃_{πμ,t}),  X̃ = max(X, −1/λ_max + ε),  X_{πμ,t} = E_{w^{ℓ+}_t}[∂δℓ^ℓ/∂λ^{Jef}_{πμ}],   (Lκ²′)
+
+with the Adams coordinates to second order (CQ4), products of tangents weighted once per draw (Prop. Q), scored on the shadow under K4 (ii)/(iii). The clip makes every factor positive, so the product is an e-process for the null "the base is right about configurations" (CCR1 m1 on CR5).
+
+**They act at the posterior mean (CCR3 S1 on CR5).** λ̄^ρ := E[λ^ρ | site], for ρ ∈ {Jef, Ad}. λ^{rA} (a garbling of sensing, not part of the dispute) acts at its posterior median, as in CR6. Prop. Λ′ states what the mean does.
 
 ---
