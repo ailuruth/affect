@@ -1154,3 +1154,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CW4 | CV4 | frames in the purification chart | 1/2/1 | boldest (CCW1, CCW3) |
 | CW5 | CV5 | what lasts on a need-free clock | 1/1/1 | original (CCW2) |
 | CW6 | CV6 | held, fed and forgotten, and the labelled window | 1/2/1 | original (CCW1); boldest (CCW2) |
+
+## Core-operation round CX (candidates/op-round-CX/) (table written by the coordinator from three critiques, added 2026-12-14T20:44:49Z)
+
+**Round CX (full pace; widening: 5 of 6 from new fields; 6 designers; 3 critics CCX1–CCX3; no validation; 0 fatal). Most original: CX2 (CCX1), CX4 (CCX2), CX5 (CCX3). Boldest: CX5 (CCX1, CCX2), CX4 (CCX3). Finding: need as a privacy loss; exposure as her own response mechanism; memory by selection; timing at zero temperature.**
+
+| Id | Starts from | Core | Serious (CCX1/2/3) | Named by |
+|---|---|---|---|---|
+| CX1 | missing-data theory (new) | need as her own response mechanism | 3/2/2 | — |
+| CX2 | differential privacy (new) | need as a privacy loss | 2/2/2 | original (CCX1) |
+| CX3 | switched systems (new) | one certificate for every switching sequence | 2/1/1 | — |
+| CX4 | max-plus systems (new) | the tropical frontier | 2/2/1 | original (CCX2); boldest (CCX3) |
+| CX5 | immunology (new) | what she did not cause selects what lasts | 2/3/2 | boldest (CCX1, CCX2); original (CCX3) |
+| CX6 | deepening | the join typed by its readers | 2/2/1 | — |

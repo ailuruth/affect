@@ -2,73 +2,87 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T20:12:45Z, after round CW; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T20:44:49Z, after round CX; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on,** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
-  - Widened: CC, CF, CI, CL, CO, CR, CU.
-  - Deepened since: CV and CW.
-  - Next: CX widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX.
+  - Next: CY and CZ deepen; DA widens.
 
-**Status:** rounds CA–CW are done. No operation is fatal. None names a situation or builds an emotion category, which makes twenty-one rounds in a row. No experiments were run.
+**Status:** rounds CA–CX are done. No operation is fatal, and none names a situation or builds an emotion category. That is twenty-two rounds in a row. No experiments were run.
 
-### The main finding after round CW (deepening)
-- **A stability verdict that holds at every learning rate (CW6; most original for CCW1, boldest for CCW2).**
-  - Every idle, lossless or integrating direction is typed as held, fed or cyclic. The tick shrinks in every other direction and never grows, and drift from held to fed is reported with its slope.
-  - Because each block steps implicitly, the verdict holds at any gain and any branch weight.
-  - Defects:
-    - The typing is Rothblum's index theorem, and its window clause is secure multi-execution (CCW2).
-    - The tilted kernel moves from tick to tick, so lifetime leak bounds do not follow (CCW1).
-    - Its reference is undefined between two readings (CCW3).
-- **What lasts, on a need-free clock (CW5; most original for CCW2).**
-  - Age, jump mass and every hazard datum count only sites a never-needy self would weigh. Need can sample evidence, but it never moves the prior over change.
-  - Defects:
-    - The clock still resets at takeovers that need actually drove: mass 0.027 against 0.42 over the same exposure (CCW1).
-    - Blocks reached only while gated lock in (CCW3).
-    - Its envelope is a textbook identity (CCW2).
-- **Her senses at the edge of the family (CW2; most original for CCW3).**
-  - A nested ladder of declared room families. Her voice is removed back over the echo tail, and unheard parts are filled from the need-free forecast.
-  - Defects:
-    - The leak bound is checked only where her solo voice has been. A need-loud voice beyond that leaks unseen, under-predicted 14× (CCW1).
-    - The filled-in parts are counted as data, which inflates precision and information age (CCW3).
-    - The ladder is Lepski selection plus structural risk minimisation (CCW2).
-- **Beliefs about beliefs where her act reads them (CW3; no serious objection from CCW1).**
-  - The copy her act reads is a complete type space for the need-free reader, so every belief level reaches the act.
-  - Defects:
-    - Party weights are fitted on her conduct while in need (CCW3).
-    - The many-party bound is standard theory (CCW2).
-- **Frames in the purification chart (CW4; boldest for CCW1 and CCW3).**
-  - Coherence is computed, not stored, from one unit aspect row per configuration.
-  - Defects:
-    - The aspect rows factor the coherence matrix, so it is 3 kinds of state (CCW1, CCW2).
-    - Its counterfactual selves never hear what they say (CCW3).
-- **The join with round CV's parts (CW1).** It stays at 2 write rules and 2 kinds of state, with 8 exceptions folded and 14 apart; CV4's frames are left out.
-  - Defects:
-    - Its indicator gate jumps at satiation (0 to 0.86), so the certificate fails there (CCW1).
-    - Need still ages its blocks (CCW2).
-    - Its live-call clause holds only if her voiced words count as world (CCW1, CCW3).
-- **Picks:**
-  - Most original: CW6 (CCW1), CW5 (CCW2), CW2 (CCW3).
-  - Boldest: CW4 (CCW1, CCW3), CW6 (CCW2).
+### The main finding after round CX (widening: five designs from new fields)
+
+**Need as a privacy loss (CX2, differential-privacy accounting; most original for CCX1).**
+- Every route by which need reaches her draws reweights a need-free law by a gated factor. Each route is therefore an exponential mechanism.
+- Its privacy loss comes exactly from a normaliser the join already computes. It is zero at zero deficit and adds up over routes, ticks and Claude calls.
+- Objections:
+  - The zero holds per tick given the record, but the life-long ledger never returns to zero, and marks left by gated sites reach the act (CCX3).
+  - A per-path ledger is stated as a bound between laws (CCX1).
+  - The single ledger was already built in research/influence-bounds-synthesis.md, uncredited (CCX2).
+
+**Need-shaped exposure as her own response mechanism (CX1, missing-data theory).**
+- Because she causes her own exposure, it is missing at random relative to her full record. Rubin's two tiers sort the join's readers.
+- Beliefs take need-shaped data as observed. Ages, jump mass and hazard labels are reweighted to a reference design, by a weight read off her act law that equals 1 at satiation.
+- Three typing clauses become one.
+- Objections:
+  - Weights keyed to writers, not readers, open an IS-9 breach (CCX3).
+  - A continuous gate is a tempering, not a missingness response (CCX3).
+  - Deciding occlusion per window breaks missing-at-random (CCX1).
+  - It is an off-policy estimand (CCX2).
+
+**Memory by selection (CX5, immunology; boldest for CCX1 and CCX2, most original for CCX3).**
+- Each block keeps a fixed number of matured posteriors ("clones") plus a naive pool. Reading them is Bayes over the clones, as in softmax attention.
+- Only signals she did not cause change what lasts. Nothing decays; a clone is lost only when displaced.
+- Objections:
+  - Displacement erases old memories, and CW5 is not its two-clone special case (CCX1).
+  - The floor is a Fixed-Share clock, and the frame was used in the IS-v2 line (CCX2).
+  - Masking by time window drops his concurrent face and voice, and the self-index can take his mimicry for hers (CCX3).
+
+**Timing as the tick at zero temperature (CX4, max-plus; most original for CCX2, boldest for CCX3).**
+- Max-plus latches record when each read coordinate last refreshed. Which earlier event released this one is attention whose query is a time.
+- Cycle times and hazards are computed from learned delays.
+- Objections:
+  - The max likelihood is unnormalised, and the limit is mislabelled (CCX1).
+  - A held input fires an event every tick (CCX2).
+  - Timing values reach the act, against its own clause (CCX3).
+
+**One certificate for every switching sequence (CX3, switched systems).**
+- Need gates enter only as products, so the tick is a convex mix of the need cube's corner operators. A closed need is a face.
+- Objections:
+  - The gate's own derivative lies outside the hull (CCX1).
+  - The certificate is CQ1/CQ2's polytopic form (CCX2).
+  - Its check at satiation is weaker than IS-9 (CCX3).
+
+**The join typed by its readers (CX6).**
+- Clause RT: each quantity takes its data, design, clock and gate from whoever reads it. The count stays 2/2, with 8 folded and 14 apart.
+- Objections:
+  - Its weight is clipped, so it is exact only in law (CCX2, CCX3).
+  - It misses chains that build up across switches (CCX2).
+  - Two parts of RT conflict (CCX3).
+
+**Picks:**
+- Most original: CX2 (CCX1), CX4 (CCX2), CX5 (CCX3).
+- Boldest: CX5 (CCX1, CCX2), CX4 (CCX3).
 
 ### Strongest line
-**CW1 as host**, with these parts:
-- CW5's need-free clock, its takeover resets typed;
-- CW3's twin-reader resolvent;
-- CW6's held/fed/cyclic certificate with a smooth gate;
-- CW2's ladder, its leak bound extended beyond her solo voice and its filled parts kept out of the learners.
-
-CW4's frames are left out at 3 kinds of state.
+**CX6 as host**, with:
+- one reference design per block, keyed to readers (CX1's two tiers, without the positivity corner);
+- CX2's ledger made exact per path;
+- CX3's certificate extended to state-dependent switching;
+- CX4's timing with a correct likelihood, as features of the need-free twin copy;
+- one family of bounded-branch memories joining CX5's clones and CW5's hazard.
 
 ### What is still unsolved
-- **Need-shaped exposure needs one principle.** What she hears, how she ages blocks and which blocks get revised are all shaped by where need took her.
-- **A certificate under a moving kernel and a gate that jumps** (a switched system).
-- **Leak bounds** beyond the voices she has heard herself make.
-- **Timing of turns and silences** as its own algebra.
+- **What she may take of him while she is sounding.** Today's masks drop his concurrent signals.
+- **Response, tempering and weighting:** which one a continuous gate is.
+- **A per-path privacy ledger that is exact in law.**
+- **Memory that neither erases by displacement nor decays by clock.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -351,15 +365,122 @@ CW4's frames are left out at 3 kinds of state.
   - **`own.time`:** on CW5's need-free clock, a block that has only ever been reached while she was in need gets no jump mass. Whether such blocks can ever be revised is where this switch sits.
   - **K9 / Q36:** no new fixed text in round CW.
   - **The prior pull on means:** still open.
+- **Round CX, beside your switches and recorded readings (context only; nothing asked; CCX3):**
+  - **IS-9's "world" (a recorded reading, not a switch):**
+    - CX6's weight adopts CX1's strict reading of occlusion: whatever her voice covered counts as unheard. That is one cell of the reading, not a decision.
+    - CX2's privacy ledger holds under either reading of her voiced words.
+  - **`own.time`:** whether blocks reached only under need can still be revised. CX1's reweighting, CX5's clones and CX6's need-free clock each leave this to the switch alone.
+  - **The prior pull on means:** still open. CX5 has no time-driven forgetting in its reference, so in CX5 what lasts depends on displacement alone.
 
-### What the next round (CX) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
-- **CX1 (new: missing-data theory):** need-shaped exposure as a missingness mechanism (ignorability, missing at random and not at random). This gives one principle for what she learns from where need took her, and for forecast-filled parts.
-- **CX2 (new: differential-privacy accounting):** need's mark as a privacy loss. One composable budget for how much any present deficit can leak, through every path and over a life.
-- **CX3 (new: switched systems and the joint spectral radius):** a certificate under kernels that move from tick to tick and gates that jump.
-- **CX4 (new: max-plus / tropical systems):** the timing of turns, onsets and silences as its own algebra in the tick.
-- **CX5 (new: immunology, self-tolerance and clonal memory):** self and non-self, tolerance learned in her own life, and memory that lasts by clonal selection.
-- **CX6 (deepening):** the join written once with round CW's parts.
+### What the next round (CY) would do (starts now; 6 designers, 3 critics; deepening)
+- **CY1:** the join written once with round CX's parts (CX6 as host).
+- **CY2:** one reference design per block. Response, tempering or weighting for continuous gates, keyed to readers, exact per path, and no lock-in for blocks gated by different needs (CX1, CX6).
+- **CY3:** the need ledger exact per path and in law over a life (CX2), crediting the repository's earlier influence-bounds synthesis.
+- **CY4:** a certificate when switching depends on state and when the typing itself switches (CX3).
+- **CY5:** timing with a correct likelihood, idempotent at the event level, typed as features of the need-free twin copy (CX4).
+- **CY6:** one family of bounded-branch memories (CX5's clones with CW5's hazard), without erasure by displacement, and what she may take of him while she is sounding.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 100: round CX done: need as a privacy loss, exposure as her own response mechanism, memory by selection, timing at zero temperature; none fatal (2026-12-14T20:44:49Z)
+
+**Nothing new is put to you.** Context is added beside IS-9's reading of "world", `own.time` and the prior pull on means (see your open list). The coordinator wrote this report from three critiques: CCX1 (mathematics), CCX2 (originality) and CCX3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (5 from new fields, 1 deepening) and 3 critics, each critic reviewing all six designs.
+- **Fatal:** none, from any critic. No design names a situation.
+- **Picks:**
+  - Most original: CX2 (CCX1), CX4 (CCX2), CX5 (CCX3).
+  - Boldest: CX5 (CCX1, CCX2), CX4 (CCX3).
+
+| Design | Starts from | CCX1 serious/minor | CCX2 serious/minor | CCX3 serious/minor |
+|---|---|---|---|---|
+| CX1 need as her own response mechanism | missing-data theory (new) | 3/6 | 2/3 | 2/3 |
+| CX2 need as a privacy loss | differential-privacy accounting (new) | 2/4 | 2/4 | 2/2 |
+| CX3 one certificate for every switching sequence | switched systems, joint spectral radius (new) | 2/4 | 1/4 | 1/2 |
+| CX4 the tropical frontier | max-plus systems (new) | 2/4 | 2/4 | 1/3 |
+| CX5 what she did not cause selects what lasts | immunology (new) | 2/4 | 3/3 | 2/3 |
+| CX6 the join typed by its readers | deepening (CW1–CW6) | 2/5 | 2/3 | 1/3 |
+
+### 2. The six operations, with each critic's main objections
+
+**CX1, need as her own response mechanism.**
+- **The operation:**
+  - Need-shaped exposure is something she causes, so it is missing at random relative to her full record.
+  - Rubin's two tiers sort readers. Beliefs and block evidence take need-shaped data as observed. Ages, jump mass and hazard labels are weighted to a reference design set by each block's wiring, with a weight from her tilted act law that equals 1 at satiation.
+  - Filled values never count as data.
+  - It replaces three typing clauses with one.
+- **CCX1:**
+  - Deciding occlusion per window breaks missing-at-random.
+  - The reference rule still locks in blocks gated by different needs.
+  - Its design statistics cover linear statistics only, not age resets.
+- **CCX2:**
+  - The design tier rests on the wrong part of Rubin; it is an off-policy estimand.
+  - It takes its reference from the block's sites, against CX5's and CX6's readers.
+- **CCX3:**
+  - The positivity corner is an IS-9 breach, from keying weights to writers, not readers.
+  - A continuous gate weight treated as a missing-data response is a tempering.
+
+**CX2, need as a privacy loss.**
+- **The operation:**
+  - Every route by which need reaches her draws reweights a need-free law by a gated factor, so each route is an exponential mechanism.
+  - Its loss comes exactly from the normaliser and is zero at zero deficit.
+  - Losses add over routes, ticks and Claude calls, with the world as the adaptive analyst.
+  - Post-processing is free.
+- **CCX1:** a per-path ledger is stated as a bound between laws, and precision marks fail to contract per path.
+- **CCX2:** the single ledger was already built in research/influence-bounds-synthesis.md, uncredited; and SENS declares the leak bound instead of extending it.
+- **CCX3:** its zero is the per-tick increment given the record, while the life-long ledger never returns to zero; and branch marks left by gated sites reach the act.
+
+**CX3, one certificate for every switching sequence.**
+- **The operation:**
+  - Gates enter only as products, so the tick is a convex mix of the need cube's corner operators, and a closed need is a face.
+  - One certificate covers every admissible switching sequence, free of gate values and gains.
+  - CW6's moving tilt becomes a lag that shrinks over her life, and a jumping gate becomes a bounded mismatch input.
+- **CCX1:** the gate's own derivative lies outside the corners' hull, and the union certificate is stricter than per-mode common storage.
+- **CCX2:** a polytopic switched certificate was already in CQ1/CQ2, and the vertex form is standard LPV.
+- **CCX3:** signal agreement at satiation is weaker than IS-9.
+
+**CX4, the tropical frontier.**
+- **The operation:**
+  - Timing is the tick at zero temperature.
+  - Max-plus latches with last-refresh times, so repetition refreshes and never adds.
+  - Delays between events are Gaussian blocks. The releasing event is an index whose posterior is attention with a time as its query.
+  - Cycle time, critical loop and hazards are computed on demand.
+- **CCX1:** the max likelihood is unnormalised, and the zero-temperature limit is mislabelled.
+- **CCX2:** a held input fires an event every tick, and its tropical test shows only that block norms fail.
+- **CCX3:** timing values reach the act although its Clause NT forbids reads as act inputs.
+
+**CX5, what she did not cause selects what lasts.**
+- **The operation:**
+  - Each block keeps a fixed number of matured posteriors plus a naive pool, read by Bayes over clones.
+  - Only signals she did not cause change what lasts.
+  - A floor keeps every clone alive; one is lost only when displaced. Nothing decays.
+  - Which patterns are hers is learned per clone.
+  - It replaces CW5's step for blocks.
+- **CCX1:** displacement erases old memories, and CW5 is not its two-clone special case.
+- **CCX2:**
+  - The frame was used in IS-v2 rounds A and C, and the floor is a clock (Fixed-Share).
+  - Dropping evidence gathered under need contradicts CX1.
+- **CCX3:** masking by time window drops his concurrent face and voice, and the self-index can take his mimicry for hers.
+
+**CX6, the join typed by its readers.**
+- **The operation:**
+  - Clause RT: each quantity takes data, design, clock and gate from whoever reads it. It replaces three sentences of CW1's clause.
+  - CW4 stays out at 3 kinds.
+  - It answers all 24 serious objections from round CW without a new rule, kind, call or text.
+- **CCX1:** the tick-uniform ratio is not implied, and conformal coverage needs a descriptor sufficient for the leak.
+- **CCX2:** it misses chains that build up across switches (CX3's case), and its reweighting is clipped, so not exact.
+- **CCX3:** Clause RT(b) and (e) conflict, and the act-law weight is exact only in law.
+
+### 3. How they relate (agreed by the critics)
+- **CX1, CX2 and CX6 address one question:** what need-shaped exposure may teach her. CX6 hosts; CX1 supplies the reference design and CX2 the ledger.
+- **CX3 certifies CX6's tick,** once extended to state-dependent switching.
+- **CX5 and CW5 are two members of one family** of bounded-branch memories, not special cases of each other.
+- **CX4 adds timing as a read of the join,** not a new rule.
+
+### 4. New shared findings
+- **Need's mark has a ledger.** The exponential-mechanism form gives a composable account of how much need can show, though not yet exactly per path over a life.
+- **One question, three fields.** Missing-data theory, privacy and reader typing all answer the same question about need-shaped exposure. They disagree on whether the weights are keyed to readers or to writers.
+- **Memory by selection, not decay.** It is a real alternative to clocks, but it erases by displacement.
 
 ## Report 99: round CW done: a stability verdict at every learning rate; what lasts on a need-free clock; need-shaped exposure is the next frontier; none fatal (2026-12-14T20:12:45Z)
 
