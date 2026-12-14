@@ -19,6 +19,8 @@
 - Tempo not typed per cell, and unproved for non-reversible habits or a moving potential (DE3).
 - Credits: certainty-equivalent learning (DE1); positive-systems theory and round CX (DE2); round CD (DE3); off-policy replay estimators (DE4); Anderson's Gamma need model and Bayesian Hawkes (DE5); the rational-inattention logit (DE6).
 
+**Pace change (operator, 2026-12-15; usage at 69%):** half pace until Wednesday 03:00 KST: at most 4 designers and 2 critics per round, and 1 hour after each report before the next round starts. This round had already started with six designers, so DF3 and DF5 were stopped before writing anything. Their slots stay open for a later round. **DF1, DF2, DF4 and DF6 continue, with 2 critics:** CCDF1 covers mathematics and originality, and CCDF2 covers the goal and principles.
+
 ## Rules for a design
 
 
