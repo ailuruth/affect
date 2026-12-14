@@ -1245,3 +1245,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DD4 | rational analysis of memory (new) | need odds on her own record | 2/2/1 | — |
 | DD5 | ethology of motivation (new) | one occupant of the final common path | 2/2/1 | original (CCDD3); boldest (CCDD2) |
 | DD6 | abstract interpretation (new) | presence as a certified abstraction | 1/2/1 | original (CCDD1) |
+
+## Core-operation round DE (candidates/op-round-DE/) (table written by the coordinator from three critiques, added 2026-12-14T23:47:15Z)
+
+**Round DE (full pace; deepening; 6 designers; 3 critics CCDE1–CCDE3; no validation; 0 fatal). Most original: DE6 (all three). Boldest: DE1 (CCDE2, CCDE3), DE2 (CCDE1). Finding: refining a need must not change the act; one ordered objective; switching-proof contraction for her body; unbiased filing needs conditional weights.**
+
+| Id | Deepens | Core | Serious (CCDE1/2/3) | Named by |
+|---|---|---|---|---|
+| DE1 | DD1 + DD2–DD6 | the join in normal form | 2/2/1 | boldest (CCDE2, CCDE3) |
+| DE2 | DD2 | the body network over a life | 1/1/1 | boldest (CCDE1) |
+| DE3 | DD5 | tempo, preference and circulation of the held act | 2/1/1 | — |
+| DE4 | DD6 | certified presence for a held act, without bias | 1/1/1 | — |
+| DE5 | DD4 | need odds with the full posterior | 2/2/1 | — |
+| DE6 | DD3 | the read and the act on a growing electorate | 1/1/1 | original (all three) |

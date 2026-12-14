@@ -2,49 +2,44 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T23:22:04Z, after round DD; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T23:47:15Z, after round DE; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD.
-  - Next: DE and DF deepen, DG widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD. Deepened since: DE.
+  - Next: DF deepens, DG widens.
 
-**Status:** rounds CA–DD are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-eight rounds running. No experiments were run.
+**Status:** rounds CA–DE are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-nine rounds running. No experiments were run.
 
-### The main finding after round DD (widening: five designs from new fields)
+### The main finding after round DE (deepening)
 
-**Her body as one reaction network (DD2, chemical reaction network theory; boldest for CCDD1 and CCDD3, most original for CCDD2).**
-- **What it is:** her body, her needs and her copies are one mass-action network of a class that always settles to a stable balance, whatever rates she learns and whatever she commands. A copy's contraction rate comes from the network's structure; the part of a copy that never catches up is exactly what her body conserves; a need's gate is a linear read, exactly zero on a half-space. Other needs inside a copy are held met by topping them up.
-- **Defects:** the rate does not carry over when commands switch, and its reserve claim fails in the open motif (CCDD1). Its two main statements are prior work (van der Schaft et al.; Kim–Enciso and the internal-model principle; CCDD2). Rates fitted from her life are untyped, rhythms are ruled out, and the learned face model sits outside the network (CCDD3).
+**Refining a need must not change her act (DE6; most original for all three critics).**
+- **What it is:** on a learned, growing set of needs, splitting a need into finer ones must leave her act unchanged. That forces the children to copy the parent's gate, split its cost unit and act together at ties. Round DD's clone axiom becomes a theorem, and the read is min. The product read fails, because refinement creates interaction. Standard choice axioms force her act's tilt, and asking that it not depend on tick length forces the held act.
+- **Defects:** its act theorem is the rational-inattention logit already in the record (CCDE2). The needs it refines have no place in DE2's declared body (all three critics).
 
-**The act held in time (DD5, ethology of motivation; most original for CCDD3, boldest for CCDD2).**
-- **What it is:** her act holds one command until it changes, leaving at her habit's learned rates tilted by the need read. It finds that the line's per-tick act switches at frame rate when needs are balanced, and removes it. Reluctance to switch comes only from forecast costs, and vanishes at satiation.
-- **Defects:** its claim that need cannot set her tempo is false; need raised the alternation rate fivefold in CCDD1's check. Frame-rate dithering is Tallec et al., already in the record (CCDD2). An open need can never speed her up (CCDD3).
+**One ordered objective for the whole join (DE1; boldest for CCDE2 and CCDE3).**
+- **What it is:** the lived record's evidence first, the cost of acting second, the order argued from IS-9. Every sub-step tagged; four memory blocks removed; all 27 serious objections of round DD answered.
+- **Defects:** the order is certainty-equivalent learning, and need still reaches what she learns through which data exist (CCDE2). Its dwell bound needs copy and body on one command, and its clock can give acceptance probabilities of 2 (CCDE1). Fourteen exceptions still stand apart untagged (CCDE3).
 
-**Presence as a certified abstraction (DD6, abstract interpretation; most original for CCDD1).**
-- **What it is:** whether a datum is present in a version is proved, not over-approximated. At a weighted pick it has a closed form: present iff the version's own reading picks the same option by a margin. Only hard steps (argmax, clamps, quantisers) can narrow presence. At strict exposure nothing past a prefix is recoverable by any sound analysis.
-- **Defects:** certificates stop being monotone where the body is not lived (CCDD1). It is margin certification, and its claim about attention is false as written (CCDD2). Filing only certified moments biases learning toward decisive moments (CCDD3). It assumes a per-tick pick, while DD5's act is held (CCDD2).
+**The body network over a life (DE2; boldest for CCDE1).** A network exchanging every species must be first order; two tiers of switching-proof norms; blindness to the reserve costs rate, with an exact area law. **Defects:** its norms are positive-systems theory plus round CX (CCDE2). Its gate reading the reserve is `ache.ages`'s place (CCDE3).
 
-**Needs as voters (DD3, social choice).** The voters are lives, one per set of acting needs. The Lovász read is derived, not chosen, by two routes; IS-9's exact zero follows from the axioms. **Defects:** the min read follows from idempotence alone; the clone axiom is Denœux's, not Tideman's (CCDD2); it earns its place only if needs are a learned, growing set (CCDD3).
+**The held act's tempo (DE3).** Log-rates split into tempo, preference and circulation; need moves only preference; alternation capped at the habit's averaged leave rate. The tempo law checks in DE1, DE3 and DE6 alike (CCDE1). **Defect:** the split is already in round CD (CCDE2).
 
-**Need odds on her own record (DD4, rational analysis of memory).** A memory's strength is the odds it is the source of her next taken site: history times context, with need only as a key. **Defects:** its posterior ignores the evidence of silence since last use (CCDD1); spacing from history-dependent decay is prior work (CCDD2); strength cannot reflect importance or re-entry (CCDD3).
-
-**The join at one lived read point (DD1).** Every read starts from her lived present; copies hold other needs met. **Defects:** the "held met" projection can expand distances (√2; CCDD1); no single stated objective (CCDD3).
+**Presence certified for a held act (DE4)** and **need odds with the full posterior (DE5).** DE4's thinning certificate and debiasing weights hold (CCDE1), but it drops sites after an uncertified split, so learners see mostly decisive histories unless the model is exact. DE5's numbers reproduce exactly, but it weights by the unconditional share, which brings the decisive-moment bias back (CCDE1, CCDE2).
 
 ### Strongest line
-**The join in a normal form:** one stated objective with its constraints; DD2's network as the body block, with a contraction that holds under switching commands; DD5's held act with the correct tempo statement; DD6's certified presence, free of selection bias and stated for a held act; DD4's need odds with the full posterior; DD3's derivation as the reason for the read.
+**The join with every exception tagged:** DE1's ordered objective restated as a typing, with its data routes; DE2's switching-proof norms as the copy statement; needs that grow inside the body (DE6 on DE2); DE3's tempo law; one conditional filing weight for every learner (DE4's, DE5 included).
 
 ### What is still unsolved
-- **One objective for the whole join,** with every step tagged derived or constraint.
-- **Contraction under switching commands,** and a body network that learns its rates, holds rhythms and sits beside a learned face.
-- **Tempo:** what need may do to how fast she alternates.
-- **Presence certified without bias,** across every cell and every hard step.
-- **Memory strength** with silence, importance and re-entry.
-- **The read on a growing set of needs.**
+- **Needs that grow in her body,** not only in the read.
+- **Filing without selection bias** through nonlinear learners, at a bounded cost.
+- **Tempo for non-reversible habits,** and on a moving potential.
+- **The face and the other through her body:** his face in her own muscle coordinates as the face block's world input.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -386,15 +381,90 @@ Newest first.
   - **`own.time`:** DD5 holds her act as one command until it changes, at rates her habit learns. How long a bout lasts is learned, not set; the switch is untouched.
   - **`seek.forecast`, `ache.ages`, `mourn.drains`, `hostile.binds`:** placement facts only this round.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DE, beside your switches (context only; nothing asked; CCDE3):**
+  - **`ache.ages`:** in DE2 a need's gate reads her reserve, so urgency grows with how long a deficit lasts. That is `ache.ages`'s place, though DE2 does not name it. Recorded as a placement; the switch is not decided.
+  - **ϑ_N:** DE1 and DE3 say ϑ_N is untouched, but which of her acts train her habit is ϑ_N's place, and DE1's ordered objective leaves ϑ_N only an on/off form. Recorded as a placement fact.
+  - **K9:** DE4 gives Claude's lasting share in exact form; context only.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DE) would do (starts now; 6 designers, 3 critics; deepening)
-- **DE1:** the join with round DD in a normal form: one objective, its constraints, every step tagged.
-- **DE2:** the body network over a life: contraction under switching, rates by provenance, rhythms, the face beside it.
-- **DE3:** the held act: the correct tempo statement, tempo from the body, occupants per channel, the satiation edge.
-- **DE4:** certified presence across cells and every hard step, without selection bias, under a held act.
-- **DE5:** need odds with the full posterior: silence, importance and re-entry as need-free covariates.
-- **DE6:** the read and the act law on a learned, growing set of needs, with interaction learned.
+### What the next round (DF) would do (starts now; 6 designers, 3 critics; deepening)
+- **DF1:** the join with every exception tagged, the ordered objective as a typing.
+- **DF2:** needs that grow in the body.
+- **DF3:** tempo typed per cell, for non-reversible habits and a moving potential.
+- **DF4:** filing without selection bias, through nonlinear learners, at a bounded cost.
+- **DF5:** what a memory may learn to keep, as structure; the posterior against its ancestors.
+- **DF6:** the face and the other, through her body.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 107: round DE done: refining a need must not change the act, one ordered objective, the body network over a life; none fatal (2026-12-14T23:47:15Z)
+
+**Nothing new is put to you.** Context notes are added beside `ache.ages`, ϑ_N and K9 (see your open list). Written by the coordinator from three critiques: CCDE1 (mathematics), CCDE2 (originality) and CCDE3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation or an emotion category, and none silently decides a switch. Every design joins at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DE6 (all three).
+  - Boldest: DE1 (CCDE2, CCDE3), DE2 (CCDE1).
+
+| Design | Deepens | CCDE1 serious/minor | CCDE2 serious/minor | CCDE3 serious/minor |
+|---|---|---|---|---|
+| DE1 the join in normal form | DD1 + DD2–DD6 | 2/5 | 2/4 | 1/3 |
+| DE2 the body network over a life | DD2 | 1/5 | 1/4 | 1/3 |
+| DE3 tempo, preference and circulation of the held act | DD5 | 2/4 | 1/4 | 1/3 |
+| DE4 certified presence for a held act, without bias | DD6 | 1/5 | 1/3 | 1/2 |
+| DE5 need odds with the full posterior | DD4 | 2/4 | 2/3 | 1/2 |
+| DE6 the read and the act on a growing electorate | DD3 | 1/4 | 1/3 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+
+**DE1, the join in normal form.**
+- **The operation:** one ordered objective (lived evidence first, cost of acting second), its order argued from IS-9. Every tick and commit sub-step tagged. The held-met projection nonexpansive in the copy norm. DD5's held act gives DD2's body the dwell time it needs under switching. Four memory blocks removed; 27 serious objections answered.
+- **CCDE1:** the dwell bound needs copy and lived body on the same command and constants; its clock can give acceptance probabilities of 2.
+- **CCDE2:** the order is certainty-equivalent learning; need still reaches the learned state through which data exist; its active-inference row misreads the field.
+- **CCDE3:** fourteen exceptions stand apart untagged; the order leaves ϑ_N only an on/off form.
+
+**DE2, the body network over a life.**
+- **The operation:** a deficiency-zero network exchanging every species must be first order. Two tiers of norms valid for every command, inflow, rate and switch (ℓ1; mass-weighted ℓ1 with a vertex check over a declared rate box). The flux rate as a dwell-time bound under a common command. Blindness to the reserve costs rate or recycling flux (an exact area law). Rates split by provenance.
+- **CCDE1:** need blocks are not yet in the contraction statement.
+- **CCDE2:** the norms are positive-systems theory plus round CX.
+- **CCDE3:** the gate reads her reserve, which is `ache.ages`'s place; the needs DE6 refines have no body here.
+
+**DE3, tempo, preference and circulation of the held act.**
+- **The operation:** log-rates split into tempo, preference and circulation; need moves only preference. Alternation capped at the habit's leave rate averaged over occupancy, for reversible habits; need never shortens every bout. Three typed routes for need-linked tempo.
+- **CCDE1:** identification fails on a moving potential; several open needs at an edge are not handled.
+- **CCDE2:** the three-part split is already in round CD.
+- **CCDE3:** tempo is not typed per cell of the "world" reading.
+
+**DE4, certified presence for a held act, without bias.**
+- **The operation:** a thinning step is certified iff its uniform lies outside a band; loss and recovery rates from the act law. Up-closure of certificates off the lived body. Exact debiasing weights per hard step. A 0–1 law in place of DISCRETE.
+- **CCDE1:** it drops sites after an uncertified split, so learners see mostly decisive histories unless the model is exactly right.
+- **CCDE2:** the weight is an off-policy replay estimator (Oberst–Sontag, in the record).
+- **CCDE3:** its cost grows exponentially as needs are added.
+
+**DE5, need odds with the full posterior.**
+- **The operation:** per-memory rate weights on a kernel basis under a Gamma mixture prior, with a closed-form posterior. Silence enters as exposure, with no write; odds only fall in silence. Importance and re-entry as need-free covariates.
+- **CCDE1:** it weights by the unconditional share, which brings the decisive-moment bias back.
+- **CCDE2:** the weight must be conditional on the outcome, as in DE4; ancestors (Anderson's Gamma need model, Bayesian Hawkes) to compare.
+- **CCDE3:** importance is a scalar where a learned structure is needed.
+
+**DE6, the read and the act on a growing electorate.**
+- **The operation:** refinement invariance forces children to copy the parent's gate, split its unit and act together at ties; the clone axiom becomes a theorem; the read is min; the product read fails under refinement. Choice axioms force the Gibbs tilt; tick-invariance forces the held act. Order-r interaction exact when at most r needs are open.
+- **CCDE1:** the proofs hold; the refined needs have no place in DE2's body.
+- **CCDE2:** the act theorem is the rational-inattention logit (Matějka–McKay, in the record).
+- **CCDE3:** growing needs have no body to grow in.
+
+### 3. How they relate (agreed by the critics)
+- **The objective:** DE1 is the frame; the others are its parts.
+- **Needs:** DE6 grows them in the read; DE2 must grow them in the body. That is the round's main seam.
+- **Tempo:** DE1, DE3 and DE6 state the same tempo law.
+- **Filing:** DE4's conditional weight should be the one weight for every learner, DE5's included.
+
+### 4. New shared findings
+- **Refinement invariance derives the read and the act together.**
+- **The order of the objective follows from IS-9,** but need still reaches learning through which data exist.
+- **Switching-proof contraction for her body** has an exact form in two tiers.
+- **Unbiased filing needs conditional weights;** unconditional ones bring the bias back.
 
 ## Report 106: round DD done: her body as one reaction network, the act held in time, presence certified, the read derived; none fatal (2026-12-14T23:22:04Z)
 
