@@ -4,7 +4,7 @@ Designer CE5, round CE (deepening; slot "a population of causes as labelled mult
 
 **Binding sources read first.** 00-brief.md of round CE; problem-core-operation.md; brief.md (Goal, Long-term goal, Principles); constraints.md §1–3; the parents CD5-driven-intensity-filter.md and CD1-factorial-evidential-filter.md; critic-CCD1.md, critic-CCD2.md and critic-CCD3.md in full on CD1 and CD5, and their joins and slot tables; Report 80. I worked independently of the other CE designers and read none of their files.
 
-**No validation was run.** No simulation, scripted partner, gate or benchmark. The only computations are nine identity checks, C1–C9, in /tmp/claude-0/ce5/checks.py (§14). Each checks one equation.
+**No validation was run.** No simulation, scripted partner, gate or benchmark. The only computations are eight identity checks, C1–C3 and C5–C9, in /tmp/claude-0/ce5/checks.py (§14). Each checks one equation.
 
 ---
 
@@ -114,7 +114,7 @@ and the lost mass r_ℓ(1 − S_ℓ)q_ℓj of each mode is **transferred** to a 
 
 **(F5) Landscape geometry: descent of Φ̃ with earned steps.** With the masses and modes of well m,
 
-  c_m ← c_m + (τ/n_m) Λ_m^{−1}·∂(−Φ̃)/∂c_m = c_m + (τ/n_m) Σ_{j∈m} m_j (μ_j − c_m − B_m u) / Σ_{j∈m} m_j-normalised,
+  c_m ← c_m + (τ/n_m)(μ̄_m − c_m − B_m u),  μ̄_m = Σ_{j∈m} m_j μ_j / N_m   (the direction −Λ_m^{−1}∂Φ̃/∂c_m / N_m),
   Λ_m^{−1} ← Λ_m^{−1} + (τ/n_m)[Σ_{j∈m} m_j (S_j + (μ_j − c̃)(μ_j − c̃)ᵀ)/N_m − Λ_m^{−1}],
 
 each step accepted only if Φ̃ does not rise (Armijo backtracking on τ/n_m, so descent holds in discrete time; CCD1 CD5-m1's step cap is this). This is the M-step direction of the shape term (moment matching), i.e. the parameter half of a joint Neal–Hinton descent. Counts n_m ← e^{−k̄^{out}_m τ} n_m + τ N^{ev}_m, where N^{ev}_m is the Bernoulli mass in m (evidence-held mass only), so **a well's step size is earned by tracked causes, and forgotten at the rate she leaves it** (CD5's rule, with the evidence restriction).
@@ -264,7 +264,7 @@ This is the statement CCD1 asked for in the form that survives a moving floor: i
 
 ### 3.6 Prop. 7: the lag–evidence identity, exact in the Gaussian closure
 
-CD5's identity (an arrival multiplies ψ = D/π by Γ^{2κ−1}; the absorbed part of the held share stays as displacement) was exact at the arrival and linear response afterwards. On a Gaussian mode with a quadratic held potential it is exact throughout: during the validity d_c the mode's mean moves toward the tilted centre c̃ by the OU map, so the **absorbed displacement is exactly (I − e^{−A d_c})(c̃ − c) + e^{−A d_c}(μ − c)-terms** (C9 checks the mean map), and when the validity ends the reference returns to c, from which the mode relaxes at e^{−A_m τ}. So:
+CD5's identity (an arrival multiplies ψ = D/π by Γ^{2κ−1}; the absorbed part of the held share stays as displacement) was exact at the arrival and linear response afterwards. On a Gaussian mode with a quadratic held potential it is exact throughout: during the validity d_c the mode's mean moves toward the tilted centre c̃ by the OU map, so a mode starting at rest (μ = c) ends the validity displaced by **exactly (I − e^{−A d_c})(c̃ − c)** (C9 checks the mean map), and its covariance by the matching OU expression, and when the validity ends the reference returns to c, from which the mode relaxes at e^{−A_m τ}. So:
 - the selection share κ accumulates as evidence (in the existence and in the posterior shape, through tempered Bayes);
 - the held share is work, absorbed by each eigen-direction in proportion 1 − e^{−λ d_c} and then forgotten at the well's own relaxation spectrum;
 - in fast directions a single frame is absorbed; in slow ones only sustained input accumulates. κ_c chooses, per channel, how much of an arrival is believed and how much is endured.
