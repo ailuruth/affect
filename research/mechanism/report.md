@@ -2,34 +2,34 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T16:26:24Z, after round CP; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T17:01:17Z, after round CQ; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO widened; CP deepened; CQ deepens; CR widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO widened; CP and CQ deepened; CR widens).
 
-**Status:** rounds CA–CP. No operation is fatal; none names a situation or builds an emotion category (fourteen rounds running). No experiments were run.
+**Status:** rounds CA–CQ. No operation is fatal; none names a situation or builds an emotion category (fifteen rounds running). No experiments were run.
 
-### The main finding after round CP (deepening)
-- **The join with round CO's parts (CP1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 13 with every clause counted apart, and 9 more rows that apply only under a switch or K4 reading. Heavy tails are now closed in every copy and gate; offline perception is narrowed.
-- **Her manner learned by living (CP5, boldest for all three critics):** her habit stops being its own block and becomes her own slot in the one act law she reads every party through, learned only from other parties' acts read through her own body, never from her own draws or Claude's output. It removes a block. Four serious mathematical objections (CCP1), the main one shared by CCP3: after a need closes her timing takes several ticks, not one, to return to the habit (1.198, 1.008, 1.00002 times the habit's rate), which breaks IS-9; repair: reset to the habit whenever no cost is open. Its design weight's variance explodes over long windows, and how much she copies is set, not learned (CCP1, CCP2). Close prior work: round CH's own Prop. 7 and Rao–Shon–Meltzoff on imitation (CCP2).
-- **One upward port for her words (CP4, most original for all three critics):** what a signal literally says enters sensing, speech and recall only as a mixture weighted to undo need. Its need-freeness holds per production, not yet over a stream (CCP1); the direct effect of her words is not identified (CCP2); its strength ceiling is tiny on her displays (CCP3).
-- **Heavy tails as censored conditioning (CP2):** exact Bayes on a coarsened observation; the threshold's ring index must be seen by every copy, or the partition is not ignorable, which both round CO's version and the critics' repair broke. Typed tails go back to Harrison–Stevens 1976 (CCP2).
-- **The lived chart identified (CP3)** and **slow scales corrected (CP6):** each now rests on the tick's own law, with gaps: CP3's identification step needs equal covariances the join's copies do not have (CCP1); CP6 misses a fourth neutral direction (the drift she and he share) and its bound on what an upgrade of Claude can leave is empty in total variation (CCP3).
-- **Picks:** most original CP4 (all three); boldest CP5 (all three).
+### The main finding after round CQ (deepening)
+- **The join with round CP's parts (CQ1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 13–14 counted apart, 11 switch rows shown and uncounted. The separate habit block, the free word key, the grid weights and the calibration draw are gone. It contradicts its siblings in three places (IS-9 per need, exactness over a stream, the chart's site); the sibling's version wins each time (CCQ2, CCQ1).
+- **Her words as a tangent (CQ4, most original for all three critics):** what a signal literally says is never merged into her belief; it rides as a first-order correction, weighted once per production to undo need, read only by her own reads. Need stays out over any horizon, the ceiling no longer vanishes on displays, and only the total effect of her words is identified. Open: a long route (literal → act → world → later gate) is missing from its theorem, and reinterpretation cannot yet move which situation she believes she is in.
+- **The chart identified (CQ5, boldest for all three):** three routes identify her perception up to an affine map under the real predictive, with a confidence sequence; Claude's words enter only as an uninformative regressor, so his voice can be read through hers. It also found CP3's scoring improper (variance shrunk to 0.902).
+- **The mirror slot made exact (CQ2):** IS-9 per tick and per need (the proposed reset fails while another need is open); a bounded design weight over acts, timing, speech and sensing; the copying share learned. Open: the share depends on chart units (0.35 against 0.21), and nothing relationship-specific can form, since she never adopts his own or their pair's manner (CCQ2, CCQ3).
+- **Tails as a multi-process model (CQ3)** and **slow scales completed (CQ6):** CQ3's self-calibrating level is conformal PID's integrator (credit); CQ6's "loop pencil" sorts slow directions but misses oscillatory neutral ones (CCQ1).
+- **Picks:** most original CQ4 (all three); boldest CQ5 (all three).
 
 ### Strongest line
-**CP1 as host** with CP5's mirror slot in place of the frozen habit (with the reset repair), CP2's censored conditioning with the ring index seen by every copy, CP3's chart, CP4's port, and CP6's slow reads.
+**CQ1 as host** with CQ2's present-cost start (IS-9 per need), CQ4's literal tangent (with a bounded thinning estimator), CQ5's chart site and confidence sequence, CQ3's tails and CQ6's slow reads.
 
 ### What is still unsolved
-- The mirror slot made exact: IS-9 at the first satiated tick, a bounded design weight, the copying strength learned.
-- Need-freeness of the word port over a stream, and the causal effect of her words.
-- Stability statements in the right metrics (Hilbert metric for Bayes steps).
-- The chart's identification under the join's real predictive.
-- What an upgrade of Claude can leave, in a metric that can see it; the pair's shared drift.
+- Relationship-specific manner (hers, his, theirs).
+- Reinterpretation beyond first order: moving which situation she believes she is in.
+- Stability and passivity of the whole loop stated in energy terms.
+- A coordinate-free copying share.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -273,15 +273,72 @@ Newest first.
   - **The prior pull on means (CCP3, CCP2):** with the mirror slot, its role shifts to damping the drift she and he share (each learns manner from the other), the neutral direction CP6 misses.
   - **K4 readings (ii) and (iii) (CCP3):** under them her face and voice manner would stay at the population prior, because the mirror slot learns from his face and voice; her timing and composition manner would still be learned by living.
   - **`mourn.drains` and guests (CCP3):** whose acts the mirror slot may learn from decides how wide her manner can become; placement fact only.
+- **Round CQ, beside your switches and recorded questions (context only; nothing asked):**
+  - **ϑ_N (CQ2; CCQ3):** CQ2 narrows what need-driven acts may leave to her own deviation from her usual manner, so they no longer move her forecasts of others. Past need can still tip which stable manner she settles into, through the variance of the design weight.
+  - **The prior pull on means (CCQ3):** with the mirror slot it is mostly redundant wherever the people she learns from differ from one another.
+  - **K4 readings (CQ5; CCQ3):** with CQ5, her own voice is anchored under every reading, so his voice can be read through hers at every reading.
+  - **`mourn.drains` (CCQ3):** with the mirror slot and the word tangent it gains places (whose acts her manner was learned from; literal tangents carried by recalled moments); placement fact only.
 
-### What the next round (CQ) would do (starts now; 6 designers, 3 critics; deepening)
-- **CQ1 (CP1 + CP2–CP6):** the join rewritten once with round CP's parts, the mirror slot in place, the final count.
-- **CQ2 (CP5):** the mirror slot made exact: IS-9 at every tick, a bounded design weight, the copying strength learned, speech and sensing covered, stability in a sufficient condition; what manner could emerge.
-- **CQ3 (CP2):** tails as a multi-process model with the ring index; open stretches bounded per member.
-- **CQ4 (CP4):** the word port over a stream: need-freeness over a life and the causal effects of her words, with a strength ceiling that does not vanish.
-- **CQ5 (CP3):** chart identification under the real predictive, with coverage; his voice read through her own voice.
-- **CQ6 (CP6):** slow scales completed: the shared drift of the pair, per-basin bounds, and what an upgrade can leave in a metric that can see it.
+### What the next round (CR) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
+- **CR1 (new: dyadic data analysis, actor–partner interdependence, social relations model):** her manner, his, and theirs: relationship-specific manner that forms by living.
+- **CR2 (new: rough paths and path signatures):** the tick as a controlled differential equation driven by the stream of experience; what signatures can and cannot see.
+- **CR3 (new: three-factor plasticity and neuromodulation):** the join's typed learning sites read as a brain's eligibility traces and modulatory signals.
+- **CR4 (new: port-Hamiltonian systems and dissipativity):** the dyad and the join as interconnected passive systems; stability from storage functions.
+- **CR5 (new: probability kinematics and Jeffrey conditioning):** reinterpretation beyond first order, able to move which situation she believes she is in, without being evidence.
+- **CR6 (deepening):** the join written once with round CQ's parts.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 93: round CQ done: her words ride as a tangent and never merge into belief; perception identified under the real predictive; IS-9 per need for her manner; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T17:01:17Z)
+
+**Nothing new is put to you.** Context is added beside ϑ_N, the prior pull on means, K4 readings and `mourn.drains` (see your open list). Written by the coordinator from three critiques: CCQ1 (mathematics), CCQ2 (originality), CCQ3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation.
+- **Picks:** most original CQ4 (CCQ1, CCQ2, CCQ3); boldest CQ5 (CCQ1, CCQ2, CCQ3).
+
+| Design | Deepens | CCQ1 serious/minor | CCQ2 serious/minor | CCQ3 serious/minor |
+|---|---|---|---|---|
+| CQ1 the join written once with round CP | CP1 + CP2–CP6 | 3/9 | 3/4 | 1/4 |
+| CQ2 the self slot made exact | CP5 | 1/5 | 2/2 | 1/3 |
+| CQ3 censored multi-process conditioning | CP2 | 1/4 | 1/2 | 0/4 |
+| CQ4 the literal tangent | CP4 | 2/5 | 1/2 | 2/2 |
+| CQ5 the chart identified under the real predictive | CP3 | 1/4 | 1/2 | 1/3 |
+| CQ6 slow scales completed: the loop pencil | CP6 | 1/5 | 1/2 | 0/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CQ1, the join written once with round CP.** Perception through the lived chart with one Gaussian sensor floor; censoring on calibrated cells whose ring index every copy sees; every gate, word weight and act feature read from the need-free filter; words shift the predicted mean by a bounded amount; the act from her own slot of the one law she reads everyone through, exact whenever no cost is open; a priced commit for every structural edit.
+  - CCQ1: the reset gives IS-9 only when every need is satiated; its recall row is unbounded because the Poisson estimator is (repair: a bounded thinning estimator); its chart site tempers by the current innovation, so the score is improper.
+  - CCQ2: three contradictions with CQ2, CQ4 and CQ5; their versions win.
+  - CCQ3: IS-9 fails per need on timing (repair: CQ2's present-cost start).
+- **CQ2, the self slot made exact.** Her manner is her own slot in one party-slotted act law, learned only from others' acts read through her own body; timing as an exact improvement of a start computed from present costs only (IS-9 per tick and per need); a design weight over acts, timing, speech and sensing with a need budget bounding its second moment; the copying share learned by type-II likelihood; ϑ_N's site writes only her own deviation.
+  - CCQ1: identifying the share from one partner rests on an unargued isotropic prior.
+  - CCQ2: the share depends on chart units (0.35 against 0.21); no relationship term.
+  - CCQ3: she never adopts his own or a pair-specific manner, so nothing relationship-specific forms (repair: a pair level).
+- **CQ3, censored multi-process conditioning.** Each observation as a point inside a self-calibrated cap or a ray cell beyond it, under a Harrison–Stevens multi-process family whose noise classes are learned and born or removed by commit; open stretches bounded per member; stability in the Hilbert metric; four routes by which one extreme can leave a mark, each bounded.
+  - CCQ1: a fifth route, the live block write, is missing.
+  - CCQ2: the credit-form level is conformal PID's integrator.
+  - CCQ3: no serious objection; an adversary can hold the cap open most of the time (its own stated limit).
+- **CQ4, the literal tangent.** What a signal literally says is carried as a first-order tangent of the living belief, injected at each recall with weight gate mass × a learned strength × each production draw's likelihood ratio taken once, propagated by the derivative of the evidential filter, read only by her living reads.
+  - CCQ1: its theorem omits the route literal → act → world → later gate; its Prop. B is unbounded (the same estimator).
+  - CCQ2: it cannot reinterpret which situation she is in.
+  - CCQ3: at satiation her act can read past need through the word ratios, per path; reinterpretation cannot move regime, retrieval or other reinterpretations.
+- **CQ5, the chart identified under the real predictive.** One learned bijection per channel group, sited at the exact log probability of the coarsened observation under a need-free copy's predictive; three identification routes (her own last draw, a translation family via Wiener's Tauberian theorem, the span of means and precisions); a confidence sequence over chart and blocks; Claude's words as a weakly exogenous regressor.
+  - CCQ1: the confidence sequence needs each candidate's own predictive.
+  - CCQ2: two of its routes rest on known tools.
+  - CCQ3: under a misspecified plant, each upgrade of Claude reshapes her voice body.
+- **CQ6, slow scales completed: the loop pencil.** The slow Jacobian as gain × (𝒦 − I), 𝒦 a loop pencil weighing each learner's restoring information against the feedback its data get; the shared drift of the pair as a two-learner cycle; per-basin bounds; an upgrade measured between encoded words and its mark as change in her satiated manner.
+  - CCQ1: oscillatory neutral directions are missing and depend on the gains.
+  - CCQ2: the shared drift is written without CQ2's share.
+  - CCQ3: no serious objection.
+
+### 3. How they relate (agreed by the critics)
+- CQ1 is the host; where it differs from CQ2 (IS-9 per need), CQ4 (exactness over a stream) and CQ5 (chart site and coverage), the sibling's version wins. CQ3 and CQ6 plug in unchanged, with CQ6 needing CQ2's share.
+
+### 4. New shared findings
+- **What words literally say can act on her without ever entering belief:** a weighted first-order tangent keeps need out over any horizon.
+- **Perception can be identified from her own acts under the real predictive,** with Claude's words kept uninformative.
+- **The open frontier is relational and higher-order:** relationship-specific manner, reinterpretation that moves the situation she believes she is in, and stability in energy terms.
 
 ## Report 92: round CP done: her manner can be learned from others through her own body; one upward port for her words; heavy tails exact by censoring; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T16:26:24Z)
 

@@ -1063,3 +1063,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CP4 | CO2, CO6 | one upward port, three rows, need undone by likelihood ratio | 1/2/1 | original (all three) |
 | CP5 | CO5, habit | the mirror slot: manner learned from others through her own body | 4/2/2 | boldest (all three) |
 | CP6 | CO1 | slow scales of the join, corrected | 1/3/1 | — |
+
+## Core-operation round CQ (candidates/op-round-CQ/) (table written by the coordinator from three critiques, added 2026-12-14T17:01:17Z)
+
+**Round CQ (full pace; deepening; 6 designers; 3 critics CCQ1–CCQ3; no validation; 0 fatal). Most original: CQ4 (all three). Boldest: CQ5 (all three). Finding: words ride as a tangent and never merge into belief; perception identified under the real predictive; IS-9 per need; the join at 2 rules, 2 kinds of state.**
+
+| Id | Deepens | Core | Serious (CCQ1/2/3) | Named by |
+|---|---|---|---|---|
+| CQ1 | CP1 + CP2–CP6 | the join written once with round CP | 3/3/1 | — |
+| CQ2 | CP5 | the self slot made exact; IS-9 per need; share learned | 1/2/1 | — |
+| CQ3 | CP2 | censored multi-process conditioning | 1/1/0 | — |
+| CQ4 | CP4 | the literal tangent | 2/1/2 | original (all three) |
+| CQ5 | CP3 | the chart identified under the real predictive | 1/1/1 | boldest (all three) |
+| CQ6 | CP6 | slow scales completed: the loop pencil | 1/1/0 | — |
