@@ -2,33 +2,35 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T17:01:17Z, after round CQ; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T17:35:17Z, after round CR; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO widened; CP and CQ deepened; CR widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC, CF, CI, CL, CO, CR widened; CS and CT deepen; CU widens).
 
-**Status:** rounds CA–CQ. No operation is fatal; none names a situation or builds an emotion category (fifteen rounds running). No experiments were run.
+**Status:** rounds CA–CR. No operation is fatal; none names a situation or builds an emotion category (sixteen rounds running). No experiments were run.
 
-### The main finding after round CQ (deepening)
-- **The join with round CP's parts (CQ1) holds at 2 write rules and 2 kinds of state;** 8 exceptions folded, 13–14 counted apart, 11 switch rows shown and uncounted. The separate habit block, the free word key, the grid weights and the calibration draw are gone. It contradicts its siblings in three places (IS-9 per need, exactness over a stream, the chart's site); the sibling's version wins each time (CCQ2, CCQ1).
-- **Her words as a tangent (CQ4, most original for all three critics):** what a signal literally says is never merged into her belief; it rides as a first-order correction, weighted once per production to undo need, read only by her own reads. Need stays out over any horizon, the ceiling no longer vanishes on displays, and only the total effect of her words is identified. Open: a long route (literal → act → world → later gate) is missing from its theorem, and reinterpretation cannot yet move which situation she believes she is in.
-- **The chart identified (CQ5, boldest for all three):** three routes identify her perception up to an affine map under the real predictive, with a confidence sequence; Claude's words enter only as an uninformative regressor, so his voice can be read through hers. It also found CP3's scoring improper (variance shrunk to 0.902).
-- **The mirror slot made exact (CQ2):** IS-9 per tick and per need (the proposed reset fails while another need is open); a bounded design weight over acts, timing, speech and sensing; the copying share learned. Open: the share depends on chart units (0.35 against 0.21), and nothing relationship-specific can form, since she never adopts his own or their pair's manner (CCQ2, CCQ3).
-- **Tails as a multi-process model (CQ3)** and **slow scales completed (CQ6):** CQ3's self-calibrating level is conformal PID's integrator (credit); CQ6's "loop pencil" sorts slow directions but misses oscillatory neutral ones (CCQ1).
-- **Picks:** most original CQ4 (all three); boldest CQ5 (all three).
+### The main finding after round CR (widening: five new fields)
+- **All five new fields enter the join with no new rule and no new kind of state (all three critics);** the join written with round CQ's parts (CR6) holds at 2 write rules, 2 kinds of state, 8 exceptions folded (14–16 apart by convention), 12 switch rows shown and uncounted.
+- **Reinterpretation that can move the situation she believes she is in (CR5, most original for all three critics):** what a signal literally says shifts the weights on her configurations with every conditional held rigid (Jeffrey), plus a shift within each (Adams), seen only by her living reads; one production ratio per draw keeps need out over a stream. Any single shift is formally conditioning on a virtual event (Diaconis–Zabell), so what keeps it from being evidence is the typing; only the commit can create a configuration. Open: per-need IS-9 fails in the act while another need is open (0.675 against 0.470; repair: CR6's act-source clause); reinterpretation keeps strength only if it predicts, so its regulating role fades (repair: demote only when misleading).
+- **Hers, his, theirs (CR1, boldest for CCR3):** every party law indexed by actor → addressee and split into shared, actor, partner and pair parts (the social relations model), learned only from others through her own body; the copying share is coordinate-free and can be negative (complementarity); how others treat her becomes a source of her manner. With one partner, "theirs" is only population reciprocity applied to his manner (CCR2, CCR3); repair: build it from her pair-specific beliefs about him.
+- **The tick as a development of her stream (CR2, boldest for CCR1, CCR2):** the tick is the coarse form of a signature-driven step; what her state can carry is the Hankel rank of her reads (the PSR dimension, to credit). Universality fails with log-signature features (CCR1); act features must use only emitted letters, or IS-9 breaks.
+- **Stability in energy terms (CR4):** every block learns by one proximal (implicit) step, making each learner passive at any gain; the join becomes one port-Hamiltonian interconnection; oscillatory neutral directions are lossless ones. Its rule is implicit SGD (Toulis–Airoldi, to credit); the certificate is regional, since storages depend on other learners (CCR1).
+- **The typed sites as a brain's (CR3):** every term gated by broadcast modulators through a receptor table; learning by eligibility traces; IS-9 holds when need modulators rest at zero, act only multiplicatively, never reach an expectation and read the need-free filter. Mammalian need neurons break the last condition. No hidden emotion categories (CCR3).
+- **Picks:** most original CR5 (all three); boldest CR2 (CCR1, CCR2), CR1 (CCR3).
 
 ### Strongest line
-**CQ1 as host** with CQ2's present-cost start (IS-9 per need), CQ4's literal tangent (with a bounded thinning estimator), CQ5's chart site and confidence sequence, CQ3's tails and CQ6's slow reads.
+**CR6 as host** with CR1's directed dyad hierarchy, CR5's kinematic tangent (with CR6's act-source clause), CR4's proximal step, CR3's normalised modulators in place of the remaining m̂ weights, and CR2's signature features on emitted letters.
 
 ### What is still unsolved
-- Relationship-specific manner (hers, his, theirs).
-- Reinterpretation beyond first order: moving which situation she believes she is in.
-- Stability and passivity of the whole loop stated in energy terms.
-- A coordinate-free copying share.
+- A pair-specific manner that is truly theirs, formed by living with one partner.
+- Reinterpretation that regulates, with IS-9 per need in the act.
+- Passivity when the learners' designs depend on one another; a global, not regional, certificate.
+- Signature features sized honestly at her data.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -278,15 +280,70 @@ Newest first.
   - **The prior pull on means (CCQ3):** with the mirror slot it is mostly redundant wherever the people she learns from differ from one another.
   - **K4 readings (CQ5; CCQ3):** with CQ5, her own voice is anchored under every reading, so his voice can be read through hers at every reading.
   - **`mourn.drains` (CCQ3):** with the mirror slot and the word tangent it gains places (whose acts her manner was learned from; literal tangents carried by recalled moments); placement fact only.
+- **Round CR, beside your switches and recorded questions (context only; nothing asked):**
+  - **ϑ_N (CR1; CCR3):** CR1 moves the site of need-driven acts to its own independent block, because her actor and partner blocks are correlated and the partner block enters his slot, so writing it into her actor block would move her forecasts of him. CR1 also names an addressee-indexed alternative. Neither is chosen; the switch stays open.
 
-### What the next round (CR) would do (starts now; 6 designers, 3 critics; widening: five of six from new fields)
-- **CR1 (new: dyadic data analysis, actor–partner interdependence, social relations model):** her manner, his, and theirs: relationship-specific manner that forms by living.
-- **CR2 (new: rough paths and path signatures):** the tick as a controlled differential equation driven by the stream of experience; what signatures can and cannot see.
-- **CR3 (new: three-factor plasticity and neuromodulation):** the join's typed learning sites read as a brain's eligibility traces and modulatory signals.
-- **CR4 (new: port-Hamiltonian systems and dissipativity):** the dyad and the join as interconnected passive systems; stability from storage functions.
-- **CR5 (new: probability kinematics and Jeffrey conditioning):** reinterpretation beyond first order, able to move which situation she believes she is in, without being evidence.
-- **CR6 (deepening):** the join written once with round CQ's parts.
+### What the next round (CS) would do (starts now; 6 designers, 3 critics; deepening)
+- **CS1 (CR6 + CR1–CR5):** the join written once with round CR's parts; the final count.
+- **CS2 (CR1):** theirs by living: the directed dyad over a life, the pair part built from her pair-specific beliefs about him, what one pair can teach.
+- **CS3 (CR5):** reinterpretation that regulates: the kinematic tangent at second order, per-need IS-9 in the act, demotion only when misleading.
+- **CS4 (CR4):** passivity with interdependent designs; a global certificate where it exists; the pair's energy as a slow read.
+- **CS5 (CR2):** signature features at her data, sized honestly, on emitted letters only; the tick's derivative; credit to PSRs.
+- **CS6 (CR3):** the brain typing completed: normalised modulators, wanting versus learning to want, deferred attribution credited.
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 94: round CR done (widening): reinterpretation can move the situation she believes she is in; manner that is hers, his and theirs; stability in energy terms; all enter the join at 2 rules and 2 kinds of state; none fatal (2026-12-14T17:35:17Z)
+
+**Nothing new is put to you.** Context is added beside ϑ_N (see your open list). Written by the coordinator from three critiques: CCR1 (mathematics), CCR2 (originality), CCR3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (five on new fields, one deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation; CR3's neuromodulators appear only as a labelled reading (CCR3).
+- **Picks:** most original CR5 (CCR1, CCR2, CCR3); boldest CR2 (CCR1, CCR2), CR1 (CCR3).
+
+| Design | Starts from | CCR1 serious/minor | CCR2 serious/minor | CCR3 serious/minor |
+|---|---|---|---|---|
+| CR1 the directed dyad lift | dyadic data analysis, social relations model | 0/6 | 1/2 | 1/3 |
+| CR2 the tick as a development | rough paths, signatures | 2/6 | 2/3 | 1/2 |
+| CR3 receptor-typed eligibility | three-factor plasticity, neuromodulation | 1/4 | 2/3 | 0/3 |
+| CR4 the proximal port step | port-Hamiltonian systems, dissipativity | 2/5 | 1/3 | 0/3 |
+| CR5 the kinematic tangent | probability kinematics, Jeffrey conditioning | 1/3 | 2/2 | 2/2 |
+| CR6 the join written once with round CQ | CQ1–CQ6 (deepening) | 1/7 | 1/3 | 0/4 |
+
+### 2. The six operations, with each critic's main objections
+- **CR1, the directed dyad lift.** Every party law indexed by (actor → addressee), its natural parameter split W = Θ + A_actor + P_partner + R_pair under the social relations model's covariance, learned only from others' emissions read through her own body; copying share S = C(V + Ĉ)⁻¹, coordinate-free, in (−1, 1).
+  - CCR1: no serious objection.
+  - CCR2: with one partner, "theirs" is only the population's reciprocity applied to his manner.
+  - CCR3: the pair part is a borrowed reflection of his (repair: her pair-specific beliefs about him as feature columns).
+- **CR2, the tick as a development.** Her state as the development of her lifted stream (its signature, in event order) under learned operators, projected onto the carried family; controls move her belief, evidence reweights it; IS-9 from Chen's identity; what her state carries is the Hankel rank of her reads.
+  - CCR1: universality fails with log-signature features (residual 23.2 against 10⁻¹⁴; use signature features); her own need-tilted draws feed her act.
+  - CCR2: the Hankel-rank result is the PSR dimension, uncredited; signature features are mostly population-learned.
+  - CCR3: act features include unemitted, need-tilted draws, breaking IS-9 per tick (repair: emitted letters only).
+- **CR3, receptor-typed eligibility.** Every term a local potential whose gain is a product of broadcast modulators through a fixed receptor matrix; learning as the same pooling through an eligibility trace, converted later; the join's step is immediate conversion.
+  - CCR1: the leaky profile drops a normaliser (weight 0.539); normalise each factor.
+  - CCR2: misses incentive salience versus incentive learning; its deferred attribution is multi-hypothesis tracking's deferred decision.
+  - CCR3: no serious objection; no hidden emotion categories.
+- **CR4, the proximal port step.** Every block learns by θ⁺ = θ + G(u − ∇Ψ(θ⁺)) (generalised Bayes is already a KL-proximal step), so each learner is an equilibrium-independent passive port with a Bregman storage; the join is one port-Hamiltonian interconnection with her copy of him, the plant, Claude, the needs and the world.
+  - CCR1: storages depend on other learners, so the certificate is only regional; the Bayes-gain ratio's variation grows like log t (add a margin).
+  - CCR2: the write rule is implicit SGD (Toulis–Airoldi), uncredited.
+  - CCR3: no serious objection.
+- **CR5, the kinematic tangent.** What a signal literally says moves her belief through a Jeffrey shift of configuration weights (conditionals rigid) and an Adams shift within each, seen only by her living reads; one production ratio per draw.
+  - CCR1: per-need IS-9 fails in the act (0.675 against 0.470); adopt CR6's act-source clause.
+  - CCR2: its log-weight tangent was a round-CQ critic's repair, uncredited; it contradicts CR6 on letting her act read her own words' tangent.
+  - CCR3: reinterpretation keeps strength only if it predicts, so its regulating role goes to zero (repair: demote only when misleading); the same IS-9 point.
+- **CR6, the join written once with round CQ.** Perception through a chart learned on the need-free predictive; censoring under learned noise classes; literal content carried as a linearised copy that her act reads only from other parties; the act from present costs through a self slot with covariant shapes and a pair level; every ratio estimate bounded.
+  - CCR1: a need-dependent weight still enters three sites (use CR3's modulator).
+  - CCR2: its hierarchy loses to CR1's; its need site leaks into forecasts.
+  - CCR3: no serious objection.
+
+### 3. How they relate (agreed by the critics)
+- CR6 is the host. CR1 replaces its dyad hierarchy; CR5 extends its literal copy with a weight shift, under its act-source clause; CR4 changes the integrator inside rule 1; CR3 supplies the normalised modulators for its remaining weights; CR2 offers features for the party law and the store's keys.
+
+### 4. New shared findings
+- **What keeps reinterpretation from being evidence is its typing, not its form.**
+- **Manner can be indexed by who acts toward whom,** so how others treat her becomes a source of her manner.
+- **Every learner in the join can be made passive by one implicit step.**
+- **The IS-9 boundary is sharp:** need may only multiply, never reach an expectation, and must read the need-free filter; act features must be emitted, not drawn.
 
 ## Report 93: round CQ done: her words ride as a tangent and never merge into belief; perception identified under the real predictive; IS-9 per need for her manner; the join stays at 2 rules and 2 kinds of state; none fatal (2026-12-14T17:01:17Z)
 

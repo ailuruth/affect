@@ -1076,3 +1076,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CQ4 | CP4 | the literal tangent | 2/1/2 | original (all three) |
 | CQ5 | CP3 | the chart identified under the real predictive | 1/1/1 | boldest (all three) |
 | CQ6 | CP6 | slow scales completed: the loop pencil | 1/1/0 | — |
+
+## Core-operation round CR (candidates/op-round-CR/) (table written by the coordinator from three critiques, added 2026-12-14T17:35:17Z)
+
+**Round CR (full pace; widening, five new fields; 6 designers; 3 critics CCR1–CCR3; no validation; 0 fatal). Most original: CR5 (all three). Boldest: CR2 (CCR1, CCR2), CR1 (CCR3). Finding: reinterpretation can move the situation she believes she is in; manner indexed by who acts toward whom; every learner passive by one implicit step; the join at 2 rules, 2 kinds of state.**
+
+| Id | Starts from | Core | Serious (CCR1/2/3) | Named by |
+|---|---|---|---|---|
+| CR1 | dyadic data analysis | the directed dyad lift: hers, his, theirs | 0/1/1 | boldest (CCR3) |
+| CR2 | rough paths, signatures | the tick as a development of her stream | 2/2/1 | boldest (CCR1, CCR2) |
+| CR3 | three-factor plasticity | receptor-typed eligibility | 1/2/0 | — |
+| CR4 | port-Hamiltonian, dissipativity | the proximal port step | 2/1/0 | — |
+| CR5 | Jeffrey conditioning | the kinematic tangent | 1/2/2 | original (all three) |
+| CR6 | CQ1–CQ6 | the join written once with round CQ | 1/1/0 | — |
