@@ -2,86 +2,86 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T20:44:49Z, after round CX; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T21:10:05Z, after round CY; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
-- **From round CA on,** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
+- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No mechanism names a situation or behaviour, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
   - Widened: CC, CF, CI, CL, CO, CR, CU, CX.
-  - Next: CY and CZ deepen; DA widens.
+  - Deepened since: CY.
+  - Next: CZ deepens; DA widens.
 
-**Status:** rounds CA–CX are done. No operation is fatal, and none names a situation or builds an emotion category. That is twenty-two rounds in a row. No experiments were run.
+**Status:** rounds CA–CY are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-three rounds running. No experiments were run.
 
-### The main finding after round CX (widening: five designs from new fields)
+### The main finding after round CY (deepening)
 
-**Need as a privacy loss (CX2, differential-privacy accounting; most original for CCX1).**
-- Every route by which need reaches her draws reweights a need-free law by a gated factor. Each route is therefore an exponential mechanism.
-- Its privacy loss comes exactly from a normaliser the join already computes. It is zero at zero deficit and adds up over routes, ticks and Claude calls.
-- Objections:
-  - The zero holds per tick given the record, but the life-long ledger never returns to zero, and marks left by gated sites reach the act (CCX3).
-  - A per-path ledger is stated as a bound between laws (CCX1).
-  - The single ledger was already built in research/influence-bounds-synthesis.md, uncredited (CCX2).
+**One site rule: need may decide what a memory sees, never how it counts it (CY2; boldest for all three critics).**
+- A need gate is a response keyed to the memory's readers. A moment enters a memory at weight 1 only if no need outside that memory's reader label shaped it, and a draw passes the gate with every outside gate held at 1.
+- **Why all three critics back it:**
+  - CCY1 re-derived the key result: thinning is need-free exactly when the rule outside the label is constant.
+  - So CY1's, CY3's and CY6's serious objections share one repair: adopt CY2's rule, called **RK**.
+  - Under RK the second moment pair disappears, so the family loses a field rather than gaining one.
+  - Holding outside gates at 1 is as need-free on every run as excluding gated moments, and loses nothing she could learn by living (CCY3).
+- **Its own open edge:** the per-path claim fails for blocks whose gate other needs can reach through her body (CCY1). Need also selects nothing a shared memory learns (CCY2).
 
-**Need-shaped exposure as her own response mechanism (CX1, missing-data theory).**
-- Because she causes her own exposure, it is missing at random relative to her full record. Rubin's two tiers sort the join's readers.
-- Beliefs take need-shaped data as observed. Ages, jump mass and hazard labels are reweighted to a reference design, by a weight read off her act law that equals 1 at satiation.
-- Three typing clauses become one.
-- Objections:
-  - Weights keyed to writers, not readers, open an IS-9 breach (CCX3).
-  - A continuous gate is a tempering, not a missingness response (CCX3).
-  - Deciding occlusion per window breaks missing-at-random (CCX1).
-  - It is an off-policy estimand (CCX2).
+**Timing as first-passage arcs (CY5; most original for CCY2 and CCY3).**
+- An event is the start of a rise, so an input held steady fires once. Delays are inverse Gaussian. Node laws are a normalised noisy-MAX or noisy-MIN.
+- **Defects:**
+  - Its site is unnormalised as parents arrive, and the cold limit holds only at presence 1 (CCY1).
+  - Her act cannot anticipate a reply to what she actually emitted: survival 0.873 against 0.181 (CCY3).
+  - It is a second timing member beside the join's race (CCY2).
 
-**Memory by selection (CX5, immunology; boldest for CCX1 and CCX2, most original for CCX3).**
-- Each block keeps a fixed number of matured posteriors ("clones") plus a naive pool. Reading them is Bayes over the clones, as in softmax attention.
-- Only signals she did not cause change what lasts. Nothing decays; a clone is lost only when displaced.
-- Objections:
-  - Displacement erases old memories, and CW5 is not its two-clone special case (CCX1).
-  - The floor is a Fixed-Share clock, and the frame was used in the IS-v2 line (CCX2).
-  - Masking by time window drops his concurrent face and voice, and the self-index can take his mimicry for hers (CCX3).
+**One log-ratio, three ledgers (CY3; most original for CCY1).**
+- A per-path log-ratio between her life and a never-needy life, read three ways:
+  - a tick increment, exactly zero;
+  - a record ledger, flat while she is satiated and never read;
+  - a mark.
+- **Defects:**
+  - Its isometry fails under linearisation at her own centre (CCY1).
+  - Its exclusion rule locks blocks in (CCY1, CCY3).
+  - Its propose–test–release step is CX6's envelope relabelled (CCY2).
 
-**Timing as the tick at zero temperature (CX4, max-plus; most original for CCX2, boldest for CCX3).**
-- Max-plus latches record when each read coordinate last refreshed. Which earlier event released this one is attention whose query is a time.
-- Cycle times and hazards are computed from learned delays.
-- Objections:
-  - The max likelihood is unnormalised, and the limit is mislabelled (CCX1).
-  - A held input fires an event every tick (CCX2).
-  - Timing values reach the act, against its own clause (CCX3).
+**The lifted polytope (CY4).**
+- Each gate enters as (level, slope) pairs, with storage kept per mode.
+- **Defects:**
+  - Noninterference misses implicit flows (CCY1).
+  - The satiation check misses the commit's choice of structure (CCY3).
+  - Taint chains are textbook information flow (Denning & Denning; CCY2).
 
-**One certificate for every switching sequence (CX3, switched systems).**
-- Need gates enter only as products, so the tick is a convex mix of the need cube's corner operators. A closed need is a face.
-- Objections:
-  - The gate's own derivative lies outside the hull (CCX1).
-  - The certificate is CQ1/CQ2's polytopic form (CCX2).
-  - Its check at satiation is weaker than IS-9 (CCX3).
+**One family of bounded-branch memories (CY6).**
+- A bounded regime filter with dormant slots, so displaced slots can be recalled. CW5 and CX5 are settings of the same family.
+- **Defects:**
+  - It keeps a lock-in corner, and its age reset at drop voids the lifetime bounds (CCY1).
+  - Its selection tier is exclusion (CCY2, CCY3).
 
-**The join typed by its readers (CX6).**
-- Clause RT: each quantity takes its data, design, clock and gate from whoever reads it. The count stays 2/2, with 8 folded and 14 apart.
-- Objections:
-  - Its weight is clipped, so it is exact only in law (CCX2, CCX3).
-  - It misses chains that build up across switches (CCX2).
-  - Two parts of RT conflict (CCX3).
+**The join (CY1).**
+- Need is a recorded response, drawn at weight 1, at 2/2 with 8 folded and 14 apart.
+- **Defects:**
+  - Thinning at the actual gate is a fourth route outside IS-9: one block, same data, means 0.529 and 0.581 under two need histories (CCY3).
+  - Read content shaped by need contradicts its no-mark claim (CCY1).
+  - The repair is CY2's RK.
 
 **Picks:**
-- Most original: CX2 (CCX1), CX4 (CCX2), CX5 (CCX3).
-- Boldest: CX5 (CCX1, CCX2), CX4 (CCX3).
+- Most original: CY3 (CCY1); CY5 (CCY2, CCY3).
+- Boldest: CY2 (all three).
 
 ### Strongest line
-**CX6 as host**, with:
-- one reference design per block, keyed to readers (CX1's two tiers, without the positivity corner);
-- CX2's ledger made exact per path;
-- CX3's certificate extended to state-dependent switching;
-- CX4's timing with a correct likelihood, as features of the need-free twin copy;
-- one family of bounded-branch memories joining CX5's clones and CW5's hazard.
+- **The host:** the join with **CY2's RK as its one site rule**, applied to every reader.
+- **The parts that come with it:**
+  - CY6's memory family, bounded for life;
+  - CY3's ledgers under the actual step;
+  - CY4's certificate with implicit flows and the commit as a reader;
+  - CY5's timing as a counting process she can use for her own acts.
 
 ### What is still unsolved
-- **What she may take of him while she is sounding.** Today's masks drop his concurrent signals.
-- **Response, tempering and weighting:** which one a continuous gate is.
-- **A per-path privacy ledger that is exact in law.**
-- **Memory that neither erases by displacement nor decays by clock.**
+- **Blocks whose gate other needs reach through her body:** where RK's per-path claim stops.
+- **The commit's choice of structure as a reader of need:** implicit flows.
+- **Timing she can use to anticipate replies to what she emitted.**
+- **What need may still select under IS-9.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -371,15 +371,124 @@ Newest first.
     - CX2's privacy ledger holds under either reading of her voiced words.
   - **`own.time`:** whether blocks reached only under need can still be revised. CX1's reweighting, CX5's clones and CX6's need-free clock each leave this to the switch alone.
   - **The prior pull on means:** still open. CX5 has no time-driven forgetting in its reference, so in CX5 what lasts depends on displacement alone.
+- **Round CY, beside your switches and recorded readings (context only; nothing asked; CCY3):**
+  - **IS-9's "world" (a recorded reading, not a switch):** this round reads it in two ways. Nothing is decided.
+  - **`own.time`:** under CY2's site rule, the switch now bites in fewer places. Blocks gated only by their own readers' needs are still revised from need-shaped evidence inside their label; the switch still decides the rest.
+  - **The prior pull on means:** CY6 places the birth centre of a new memory slot on this switch's row.
+  - **`mourn.drains`:** "draining" means three different things in CY1, CY5 and CY6. The search treats them as three placement facts, not one.
+  - **K9 / Q36:** no new fixed text. **ϑ_N:** unmoved.
 
-### What the next round (CY) would do (starts now; 6 designers, 3 critics; deepening)
-- **CY1:** the join written once with round CX's parts (CX6 as host).
-- **CY2:** one reference design per block. Response, tempering or weighting for continuous gates, keyed to readers, exact per path, and no lock-in for blocks gated by different needs (CX1, CX6).
-- **CY3:** the need ledger exact per path and in law over a life (CX2), crediting the repository's earlier influence-bounds synthesis.
-- **CY4:** a certificate when switching depends on state and when the typing itself switches (CX3).
-- **CY5:** timing with a correct likelihood, idempotent at the event level, typed as features of the need-free twin copy (CX4).
-- **CY6:** one family of bounded-branch memories (CX5's clones with CW5's hazard), without erasure by displacement, and what she may take of him while she is sounding.
+### What the next round (CZ) would do (starts now; 6 designers, 3 critics; deepening)
+- **CZ1:** the join written once with CY2's rule (RK) as the one site rule, and Claude's reinterpretation under reader typing.
+- **CZ2:** what need may still select. Decide between holding outside gates at 1 and excluding gated moments; and handle blocks whose gate other needs reach through her body.
+- **CZ3:** timing as a counting process, normalised as parents arrive, that she can use to anticipate replies to what she emitted. One timing family with the join's race.
+- **CZ4:** noninterference with implicit flows, with the commit treated as a reader (CY4).
+- **CZ5:** marks under the actual step: CY3's ledgers with RK, and the isometry under linearisation at her own centre.
+- **CZ6:** the memory family bounded for life: dormancy as storage strength against retrieval strength, no lock-in corner, and self and other separated by physics, completed (CY6).
 - **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+
+## Report 101: round CY done: one site rule (need may choose what a memory sees, never how it counts it) backed by all three critics; none fatal (2026-12-14T21:10:05Z)
+
+**Nothing new is put to you.** Context is added beside IS-9's reading of "world", `own.time`, the prior pull on means, `mourn.drains`, K9 and ϑ_N (see your open list). Written by the coordinator from three critiques: CCY1 (mathematics), CCY2 (originality) and CCY3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers (all deepening) and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic. No design names a situation.
+- **Picks:**
+  - Most original: CY3 (CCY1); CY5 (CCY2, CCY3).
+  - Boldest: CY2 (CCY1, CCY2, CCY3).
+
+| Design | Deepens | CCY1 serious/minor | CCY2 serious/minor | CCY3 serious/minor |
+|---|---|---|---|---|
+| CY1 the join with need as a recorded response | CX6 + CX1–CX5 | 4/4 | 1/4 | 2/4 |
+| CY2 the gate is a response keyed to its readers | CX1, CX6 | 1/4 | 1/3 | 0/4 |
+| CY3 one log-ratio, three ledgers | CX2 | 2/3 | 2/3 | 1/2 |
+| CY4 the lifted polytope and the switched label | CX3 | 2/3 | 1/3 | 1/2 |
+| CY5 first-passage arcs and their cold limit | CX4 | 2/3 | 1/3 | 1/2 |
+| CY6 one family of bounded-branch memories | CX5, CW5 | 2/3 | 1/3 | 1/2 |
+
+### 2. The six operations, with each critic's main objections
+
+**CY1, the join with need as a recorded response.**
+- **The operation:**
+  - A gated site is drawn as a response on the tape's existing uniforms and, if taken, counts at weight 1. This reconciles RT(b) and RT(e).
+  - Memory is ℛ♯ with M branches.
+  - Timing reaches the act only as twin-copy features.
+  - It claims to answer 34 serious objections.
+- **CCY1:**
+  - Need-shaped read content contradicts its no-mark claim.
+  - Lock-in is renamed, not repaired.
+  - Recruitment sums posterior ratios.
+  - The timing site is unnormalised.
+- **CCY2:** thinning at the actual gate leaves past need in memories read at zero deficit. The repair is CY2's rule.
+- **CCY3:**
+  - Need-thinned sites are a fourth route outside IS-9: one block, same data, means 0.529 and 0.581 under two need histories.
+  - Excluding gated sites from what lasts costs learning by living.
+
+**CY2, the gate is a response keyed to its readers.**
+- **The operation:**
+  - A site enters a block at weight 1 only if two things hold:
+    - no need outside the block's reader label shaped it;
+    - a tape uniform passes the gate with every outside gate held at 1.
+  - Outside the label, response, tempering and weighting reduce to one constant, set to 1. Inside it, the gate is a thinning response.
+  - Each block has one record, so every statistic is need-free on every path.
+- **CCY1:** the per-path claim fails for gated blocks whose gate other needs reach through her body. It also re-derived the key result: invariance holds exactly when the rule outside the label is constant.
+- **CCY2:** need selects nothing a shared memory learns, and perception conditioned on need would bring lock-in back.
+- **CCY3:** no serious objection.
+
+**CY3, one log-ratio, three ledgers.**
+- **The operation:** one per-path log-ratio between her life and the never-needy life, read three ways:
+  - the tick increment, exactly zero;
+  - the record ledger, flat while satiated and never read;
+  - the mark, which shared evidence leaves unchanged.
+  - Propose–test–release replaces the declared leak bound.
+- **CCY1:** isometry fails under linearisation at her own centre, and the exclusion rule locks blocks in.
+- **CCY2:** its rule is exclusion, which CY2 beats, and propose–test–release relabels CX6's envelope rule.
+- **CCY3:** it excludes gated sites; holding the gates at 1 loses nothing.
+
+**CY4, the lifted polytope and the switched label.**
+- **The operation:**
+  - Each gate is a six-vertex polytope of (level, slope) pairs, so the gate's own derivative lies inside the hull.
+  - Storage is kept per mode on a fixed automaton of reachable regions.
+  - The satiation check is need noninterference across commits.
+  - CQ1/CQ2 are placed as its one-step quadratic case.
+- **CCY1:** noninterference misses implicit flows; it needs an incremental proof with region-indexed storage.
+- **CCY2:** switched taint chains are textbook information-flow certification (Denning & Denning 1977).
+- **CCY3:** its satiation check does not cover the commit's choice of structure.
+
+**CY5, first-passage arcs and their cold limit.**
+- **The operation:**
+  - An event is the start of a rise above the previous latch value.
+  - Each arc keeps its first and last arrival since the target fired.
+  - Delays are inverse Gaussian.
+  - Node laws are a normalised noisy-MAX, a competing-risk noisy-MIN, or a restart mode.
+  - The act reads only twin-copy latches and survival probabilities.
+- **CCY1:** the site is unnormalised as parents arrive, and the cold limit holds only at presence 1.
+- **CCY2:** it is a second timing member beside the join's race (since CP1), and CT-NOR and NetRate pre-empt its OR node.
+- **CCY3:** the act cannot anticipate a reply to what she actually emitted (2 s survival 0.873 against 0.181).
+
+**CY6, one family of bounded-branch memories.**
+- **The operation:**
+  - A filter over a regime index, cut down to bounded slots plus a dormant set.
+  - A belief tier learns from all admitted evidence; a twin of each slot decides structural change.
+  - A displaced slot goes dormant and can be recalled. Nothing moves with elapsed time alone.
+  - Self features come from physics only, and masks are per sensor.
+- **CCY1:** the c=0 selection tier keeps a lock-in corner, and the age reset at drop voids the lifetime bounds.
+- **CCY2:** its selection tier is exclusion, which CY2 beats.
+- **CCY3:** it excludes gated sites the same way.
+
+### 3. How they relate (agreed by the critics)
+- **CY2's site rule (RK) is the reference.** CY1's, CY3's and CY6's serious objections about need-thinned or need-excluded sites share one repair: adopt RK.
+  - Under RK, the read/design pair (CY1) and the belief/selection pair (CY6) coincide on every block, so the family loses a field (CCY1).
+- **CY4 certifies the join under RK,** once implicit flows and the commit's choice of structure are included.
+- **CY5 joins the join's race** as one timing family.
+
+### 4. New shared findings
+- **The search converges on one site rule.**
+  - What a memory may learn from need-shaped moments is settled by one constant rule outside the reader label, set to 1.
+  - It is need-free on every path, and it loses nothing she could learn by living.
+  - This is the first round in which all three critics name the same design boldest, and one critic finds no serious objection in it.
+- **Where the rule stops:** blocks whose gate other needs reach through her body, and the commit's choice of structure.
 
 ## Report 100: round CX done: need as a privacy loss, exposure as her own response mechanism, memory by selection, timing at zero temperature; none fatal (2026-12-14T20:44:49Z)
 

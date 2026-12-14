@@ -1167,3 +1167,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CX4 | max-plus systems (new) | the tropical frontier | 2/2/1 | original (CCX2); boldest (CCX3) |
 | CX5 | immunology (new) | what she did not cause selects what lasts | 2/3/2 | boldest (CCX1, CCX2); original (CCX3) |
 | CX6 | deepening | the join typed by its readers | 2/2/1 | — |
+
+## Core-operation round CY (candidates/op-round-CY/) (table written by the coordinator from three critiques, added 2026-12-14T21:10:05Z)
+
+**Round CY (full pace; deepening; 6 designers; 3 critics CCY1–CCY3; no validation; 0 fatal). Most original: CY3 (CCY1), CY5 (CCY2, CCY3). Boldest: CY2 (all three). Finding: one site rule (RK): need may choose what a memory sees, never how it counts it; it repairs three siblings' serious objections at once.**
+
+| Id | Deepens | Core | Serious (CCY1/2/3) | Named by |
+|---|---|---|---|---|
+| CY1 | CX6 + CX1–CX5 | the join with need as a recorded response | 4/1/2 | — |
+| CY2 | CX1, CX6 | the gate is a response keyed to its readers (RK) | 1/1/0 | boldest (all three) |
+| CY3 | CX2 | one log-ratio, three ledgers | 2/2/1 | original (CCY1) |
+| CY4 | CX3 | the lifted polytope and the switched label | 2/1/1 | — |
+| CY5 | CX4 | first-passage arcs and their cold limit | 2/1/1 | original (CCY2, CCY3) |
+| CY6 | CX5, CW5 | one family of bounded-branch memories | 2/1/1 | — |
