@@ -186,7 +186,7 @@ Round CX's CX1 slot may restate this from missing-data theory. Here it is only t
 | **CCW2 CW6-S2.** Clause LW is secure multi-execution over subsets of needs, and its label is the essential-variable set | **Credited:** Devriese and Piessens 2010; Austin and Flanagan 2012; Green, Karvounarakis and Tannen 2007 (checked by CCW2 or in the record). D_r is called the **essential variables** of f_r. Restated: routing at the label's gate monomial, with multi-execution done by reweighting draws that already exist | §2.7 |
 | **CCW3 S1.** The reference is undefined until a reading is set | **Repaired:** the (S) label is the reference. It is exact under both readings, and the reading decides only how much regulation reaches her (X4 there), never whether IS-9 holds | §2.7 |
 
-All 25 serious objections against CW1–CW6 (CCW1 6, CCW2 10, CCW3 7, counting CCW3's two against CW1 and two against CW2) are answered above. None is answered by a new rule, kind, call or text.
+All 24 serious objections against CW1–CW6 (CCW1 6, CCW2 10, CCW3 8) are answered above. None is answered by a new rule, kind, call or text.
 
 ### 1.7 Minor objections, with dispositions
 
@@ -793,4 +793,4 @@ No dataset or code was downloaded. No experiment was run.
   - Clause LW with the strict label as the reading-free reference.
   - CW4 left out at 3 kinds.
 - **Count:** 2 write rules, 2 kinds of state; 8 exceptions folded, 14 apart (15–18 by other conventions).
-- **Objections:** all 25 serious objections against CW1–CW6 are answered (§1), none by a new rule, kind, call or text. `own.time` and IS-9's reading of "world" are left open.
+- **Objections:** all 24 serious objections against CW1–CW6 are answered (§1), none by a new rule, kind, call or text. `own.time` and IS-9's reading of "world" are left open.
