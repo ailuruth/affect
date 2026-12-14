@@ -907,3 +907,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | CD4 | CC5 × CC4 | estimated transport: posterior over a lived connection; no-go P1 | 2/1/3 | boldest |
 | CD5 | CC6 + CC3 | driven intensity filter: Poisson intensity of causes on a learned landscape | 2/1/1 | — |
 | CD6 | CC1/CC4/CC6 | random clock: shared subordinator per stretch; what minute data cannot teach | 1/1/1 | original |
+
+## Core-operation round CE (candidates/op-round-CE/) (table written by the coordinator from three critiques, added 2026-12-14T10:30:36Z)
+
+**Round CE (full pace; deepening; 6 designers, 3 critics CCE1–CCE3; no validation; 0 fatal). Most original: CE5 (all three critics). Boldest: CE6 (CCE1, CCE3), CE4 (CCE2). Finding: one family (CE1 host, CE3 laws, CE2 clock, CE6 act); the act must be causal in its command path too; curiosity at rest and replay still lack equations.**
+
+| Id | Parents | Core | Serious (CCE1/2/3) | Named by |
+|---|---|---|---|---|
+| CE1 | CD1 + CD3 | factorial ordered filter: items under a learned chain (total × shares × loadings), causal act | 3/1/1 | — |
+| CE2 | CD6 | renewing random clock: persistent shared speed, innate off-time intensities, host contract | 2/1/1 | — |
+| CE3 | CD2 under CD3 | ordered law filter: posteriors over laws of change under a chain, integer clocks | 2/1/1 | — |
+| CE4 | CD4 | transport item bank: competing laws each transporting her state, earned precision | 2/1/3 | boldest (CCE2) |
+| CE5 | CD5 + CD1 | Poisson multi-Bernoulli causes: untracked causes as her resting landscape | 3/1/2 | original |
+| CE6 | family | intervene, not condition: the causal act and the cut of her own output | 1/2/1 | boldest (CCE1, CCE3) |

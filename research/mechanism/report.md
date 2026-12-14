@@ -2,34 +2,34 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T09:59:46Z, after round CD; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-14T10:30:36Z, after round CE; full pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms, the last line (IS-v2, rounds AT–BB) one named behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC widened; CD and CE deepen; CF widens).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST; every third round widens (CC widened; CD and CE deepened; CF widens).
 
-**Status:** rounds CA–CD. No operation is fatal and none names a situation. No experiments were run.
+**Status:** rounds CA–CE. No operation is fatal and none names a situation (three rounds running). No experiments were run.
 
-### The main finding after round CD (deepening)
-- **The line has converged on one family: a bank of memory filters** (each item a small Bayesian filter with existence on its own clocks), assigned to moments independently (CD1), with stickiness (CD2) or by a learned chain of order between causes (CD3). Each is a special case of the next (all three critics).
-- **Every round-CC serious objection was addressed;** CCD1 found new serious faults in each design, all with closed-form repairs (e.g. CD1's "prediction never raises certainty" fails two ways; CD4's lived posterior overcounts its precision; CD2's fractional clock breaks positivity).
-- **CD6, the random clock (most original, all three critics):** one shared latent per stretch of time re-predicts everything that lived through it. It proves exactly what minute-scale data cannot teach about long absences (see your open list). CCD1: its shared latent vanishes over long gaps as written; a random speed per stretch repairs it.
-- **CD4, estimated transport (boldest, all three):** a posterior over a lived law of change; its no-go result (no state can both exactly undo a retraced path and forget causally) is the round's sharpest argument. Its exact write-and-erase rule was published in Dec 2025 (EFLA).
-- **A seam found (CCD3): the "evidential act."** In CD1, CD3 and CD5 her act picks the face that goes with relieved states, not the face that would bring relief; under a need she would show satiation. The fix is a causal act (CD2's form: her command is an input to the law, not evidence).
-- **Pre-emptions (CCD2):** attention as a Gaussian-mixture posterior (Movellan & Gabbur 2020); EFLA's exact delta rule; the clock algebra of CD2/CD6 in phylogenetics. What survives is how the parts are combined.
+### The main finding after round CE (deepening)
+- **The line holds together as one family:** CE1 (memory items under a learned chain of order) as host, CE3's laws of change as item content, CE2's renewing random clock as its time, CE6's causal act. All three critics name this join the strongest line; CE5 (a filter over a population of causes) is the strongest single operation and the only one with a Lyapunov function on the state actually run, order included.
+- **The act is settled in principle (CE6, boldest for two critics):** she tries a command inside her own law of change and scores it by what it would do to her body's needs; her own face, voice and words never count as evidence about her state. CE6 proves the old "evidential act" bias exactly, and shows that writing her own face as evidence makes her certain with nothing from the world.
+- **But the seam reopens in two places (CCE1, CCE3):** CE1 and CE4 still score acts in the "optimistic" form CE6 warns against; and in CE1, CE3, CE4 and CE5 the route by which her command reaches causes was trained offline on other people's recordings. Repair: every effect of her command starts at zero and is learned by living, except on her own face and voice.
+- **CE5 (most original for all three critics):** the causes she is not tracking are her own resting landscape, so new, dormant and returning causes come from one move, and keeping causes exclusive has an exact price.
+- **Mathematics (CCE1):** every design has 1–3 serious faults, each with a closed-form repair (e.g. CE1's row test counts unaddressed time twice; CE5's Lyapunov function stops decreasing under a held command; CE6's own worked example can cancel an act that helps under every law).
+- **Originality (CCE2):** every serious objection is a missed citation; what survives is how the parts are combined.
 
 ### Strongest line
-**A factorial ordered filter on a random clock:** CD1's additive items under CD3's chain of order, with CD6 as its time law, CD2's laws of change as item content (on integer clocks), and a causal act. CD5 (a filter over a population of causes) is the strongest alternative.
+**CE1 host + CE3 laws + CE2 clock + CE6 act**, with the round's repairs (lived zero-mean command effects; the non-optimistic act everywhere; a separate appraisal channel for Claude's reading of him). CE5 is the strongest alternative.
 
 ### What is still unsolved
-- A causal act across the family, with a boundedness proof.
-- The time layer over long absences (a random speed per stretch; off-time intensities left at your switches).
-- Exact earned precision everywhere (CD1's floor, CD4's posterior).
-- Two causes held at once in the ordered filter (CD3 has one per head).
-- A Lyapunov function on the state actually run (CD5).
+- A stability statement across ticks for the closed loop of act and filter.
+- Two things no design gives an equation for: curiosity when no need is pressing, and replay (CCE3).
+- Her words: cutting them as evidence also throws away Claude's reading of him; a separate appraisal channel, from a pass that does not see her state, is the proposed repair (CCE3).
+- An open place for `seek.forecast` in every design.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -168,15 +168,78 @@ Newest first.
   - **K4:** his face can be kept out of memory in every design; CD6's shared clock is the one leak, closed by a mask (CCD3).
   - **L25/L27:** no objective optimises outcomes through the world; horizon acts value predicted bodily change that runs through his responses, which a narrowed L25 admits (CCD3).
   - **Expressive habits (information only):** CD1–CD3 now learn her expressions by living, so acts taken under a need become habit (CCD3).
+- **Round CE, beside your switches and your K4 question (context only; nothing asked):**
+  - **`seek.forecast` (CCE3):** CE1, CE3, CE4 and CE5 decide it "on" by construction (her act is scored by her command's whole forecast effect, his responses included). CE6 only bounds it. The neutral place to leave it open: score the act by the total effect of her command (on), or by its direct effect with his responses held at their usual law (off). It is independent of K4.
+  - **`own.time` (CCE3):** your switch asks whether she runs while he is away. The designs' off-time quantities answer a narrower question: if she does not run, does her state age? CE2 leaves the off-time clock wholly at your switch; CE3 by default lets lived absences teach it. CCE1 and CCE3 both found that some quantities learned in session (the clock's shape, its loading and reset maps) do reach off-time in CE2, against its claim.
+  - **`mourn.drains` (CCE3):** defaults differ: CE4 prunes laws for good after an absence at a rate learned in session; CE3 overwrites the least-lived law when full; CE1 forgets across an absence which aspects changed together. Each is a default to be moved to your switch.
+  - **`ache.ages` (CCE3):** in every design the need's pull depends on the size of the deficit, not how long it has lasted; under a deficit CE5 believes need-relevant input more, within Bayes.
+  - **K4 (CE1, CE5, CCE3):** with his face kept out, his face becomes an uncontrolled confounder when she learns what her own expressions do.
+  - **Her own face as evidence (CCE2; information only):** the round's rule cuts her own face from evidence about her state entirely; neuroscience's version of the same idea (sensory attenuation) turns it down rather than off. This could later become a question for you; it is not one now.
+  - **Habits (CCE3; information only):** in CE1 and CE3 the self-read reads him through habits written while she was needy, so after long deficits she reads him through a need-shaped repertoire.
 
-### What the next round (CE) would do (starts now; 6 designers, 3 critics; deepening)
-- **CE1:** the factorial ordered filter (CD1 + CD3) with every repair and a causal act.
-- **CE2:** the random clock as the time layer of CE1: a random speed per stretch, an off-time intensity on every axis (left at your switches), the host's Lyapunov contract, a K4 mask on the shared activity.
-- **CE3:** laws of change as item content (CD2) under CD3's chain, on integer clocks; a self-read driven by his trajectory; an act that chooses its law by expected relief.
-- **CE4:** estimated transport (CD4) repaired, as the latent of an item: earned precision, a self-read running her own transport on his movements without writing it, EFLA cited.
-- **CE5:** a filter over a population of causes (CD5) as labelled multi-Bernoulli components joined with CD1's items; a causal act; a Lyapunov function on the state actually run.
-- **CE6:** derivation only: the causal act across the family, its boundedness, and how it differs from the evidential act.
+### What the next round (CF) would do (starts now; 6 designers, 3 critics; widening)
+Five slots start from fields not used so far (used: attention, dynamical systems, Bayesian evidence and clocks, optimal transport, operator theory, path algebra, nonequilibrium physics, multi-target tracking, causal decision theory); one deepens.
+- **CF1 (new field: predictive state representations):** state as predictions of what she will observe if she acts, with no latent causes, so the act is causal by construction (CCE2).
+- **CF2 (new field: hippocampal map models and consolidation):** structure kept apart from content, clones for higher-order order, replay as part of the operation (CCE2, CCE3).
+- **CF3 (new field: categorical cybernetics and string diagrams):** predict, update and act as composable lenses; conditioning, intervention and the `seek.forecast` split as diagram rewrites (all three critics).
+- **CF4 (new field: cellular sheaves):** states and needs as sections of a learned sheaf; disagreement between contexts as a read-out (CCE1, CCE2).
+- **CF5 (new field: developmental robotics):** learning progress as a satiable need, so curiosity follows from the core (CCE3).
+- **CF6 (deepen):** the joined family as one operation with every round-CE repair and a stability statement across ticks, with CE5 as its alternative form.
 - **Critics:** three, each reviewing all six.
+
+## Report 81: round CE done: one family with a causal act; CE5 the most original; the act's seam reopens in the command path and is repairable; none fatal (2026-12-14T10:30:36Z)
+
+**Nothing new is put to you.** Context is added beside `seek.forecast`, `own.time`, `mourn.drains`, `ache.ages` and your K4 question (see your open list). Written by the coordinator from three critiques: CCE1 (mathematics), CCE2 (originality), CCE3 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 6 designers and 3 critics, each critic reviewing all six.
+- **Fatal:** none, from any critic.
+- **Picks:** most original CE5 (all three critics); boldest CE6 (CCE1, CCE3), CE4 (CCE2).
+
+| Design | Parents | CCE1 serious/minor | CCE2 serious/minor | CCE3 serious/minor |
+|---|---|---|---|---|
+| CE1 factorial ordered filter | CD1 + CD3 | 3/5 | 1/3 | 1/5 |
+| CE2 renewing random clock | CD6 | 2/5 | 1/3 | 1/2 |
+| CE3 ordered law filter | CD2 under CD3 | 2/5 | 1/3 | 1/5 |
+| CE4 transport item bank | CD4 | 2/5 | 1/3 | 3/3 |
+| CE5 Poisson multi-Bernoulli causes | CD5 + CD1 | 3/5 | 1/3 | 2/4 |
+| CE6 intervene, not condition | across the family | 1/5 | 2/3 | 1/3 |
+
+### 2. The six operations, with each critic's main objections
+- **CE1, factorial ordered filter.** CD1's additive memory items, each head choosing its active item by a learned chain whose rates are stored as how fast she leaves, where she goes, and how much the move needs its destination touched; order lives only in the "where" part; certainty restated so it holds for every setting; a causal act.
+  - CCE1: the row test counts unaddressed exposure twice; the act is still the optimistic form; its certainty result does not survive CE2's clock in full.
+  - CCE2: the rate form is the standard conjugate prior for such chains, and online switch estimation is Jilkov & Li 2004; the combination and its loadings survive.
+  - CCE3: her output reaches causes through a key map trained offline, so it addresses causes whose usual face it resembles.
+- **CE2, renewing random clock.** One shared speed per stretch that persists and renews at a learned hazard, so the shared latent fades as a power rather than vanishing; an innate off-time intensity on every axis; a contract the host must meet; a cut for your K4 setting.
+  - CCE1: the shared speed's precision is over-certified when a unit's loading is below 1; learned quantities do reach off-time, against its Prop. 8.
+  - CCE2: online learned hazards are Wilson, Nassar & Gold 2010; the idea of an internal clock with variable rate comes from pacemaker timing models.
+  - CCE3: the same Prop. 8 fault, read for `own.time`.
+- **CE3, ordered law filter.** Each item a posterior over its own law of change; a learned chain decides which law holds; every clock counts whole steps, so covariances stay positive; the self-read filters his trajectory through her own laws.
+  - CCE1: each move's split between world and opportunity rates is over-certified; "a sticky bank cannot hold order" fails when context is driven by the active law.
+  - CCE2: its claim that no online relative holds a posterior on switching is false (Jilkov & Li 2004; particle learning).
+  - CCE3: the same offline key-map route as CE1.
+- **CE4, transport item bank.** A bank of competing laws, each carrying its own copy of her state with earned certainty; EFLA cited as the rank-one corner of its write rule.
+  - CCE1: the return property still fails through the base point; its act is optimistic about which law holds.
+  - CCE2: its frame half has neuroscience ancestors (grid-cell path integration as group action; the Tolman–Eichenbaum Machine).
+  - CCE3: her command acts through a connection trained on recorded listeners; her own face echoes as evidence; a calm her cannot read an agitated him.
+- **CE5, Poisson multi-Bernoulli causes.** Untracked causes as her own resting landscape, tracked causes as labelled components; an exact price for exclusivity; a Lyapunov function on the state run, order included.
+  - CCE1: the Lyapunov function stops decreasing under a held command; the act can reach untracked mass; "held information never rises in silence" fails in an under-filled well.
+  - CCE2: order inside the Lyapunov function is the standard H-theorem; ending as return is Williams's recycling; its reading of the untracked part as her landscape survives.
+  - CCE3: command loadings pre-fitted offline; her face and words echo as evidence.
+- **CE6, intervene, not condition.** The act as a predict, not an update, defined once for the family; the evidential bias proved as a covariance; every coordinate computed from her own state cut from the evidence; a commitment time; active inference's expected free energy placed against it.
+  - CCE1: its own worked example for CE3 averages predictions instead of costs, and can cancel an act that helps under every law.
+  - CCE2: the cut descends from reafference and corollary discharge (and sensory attenuation in active inference); the vanishing of one-tick acts is Tallec, Blier & Ollivier 2019, and the commitment is an option in Sutton, Precup & Singh's sense.
+  - CCE3: cutting her own words also throws away Claude's reading of him; a separate appraisal channel repairs it.
+
+### 3. How they relate (agreed by the critics)
+- CE1 contains CD1 and CD3; CE3's item fits CE1 as content; CE2 is the clock of CE1, CE3 and CE5; CE6's act contains every member's act.
+- CE5 contains CE1's item bank but orders wells rather than causes; CE4 can take another design's chain as its prior.
+
+### 4. New shared findings
+- **The act must be causal in its path, not only in its score:** every effect of her command starts at zero and is learned by living, except on her own face and voice.
+- **No echo:** nothing she produces may be scored as evidence about her own state.
+- **Curiosity at rest and replay** still have no equation; round CF gives each a slot.
+- **What is new lies in the combination;** each round finds more ancestors for the parts.
 
 ## Report 80: round CD done: the line converges on a bank of memory filters with order and a random clock; an "evidential act" found and repairable; none fatal (2026-12-14T09:59:46Z)
 
