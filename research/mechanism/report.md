@@ -2,36 +2,39 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T14:47:06Z, after round DP; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T16:18:41Z, after round DQ; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO. Deepened since: DP.
-  - Next: DQ deepens (starts one hour after this report, the last round started at half pace); DR then widens under the daily pace.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO. Deepened since: DP, DQ.
+  - Next: DR widens, at the first daily slot (2026-12-16 14:00 KST; 2 designers and 1 critic); from then on one round a day at 14:00 KST.
 
-**Status:** rounds CA–DP are done. No operation is fatal, and none names a situation or builds an emotion category: forty rounds running. No experiments were run.
+**Status:** rounds CA–DQ are done. No operation is fatal, and none names a situation or builds an emotion category: forty-one rounds running. No experiments were run.
 
-### The main finding after round DP (deepening)
+### The main finding after round DQ (deepening)
 
-**Canalisation on one evidence of consequence (DP2; most original for both critics).**
-- **What it is:** shrinkage split into a size level (a log-concave prior) and a direction level (a function of a depth matrix), so by Brascamp–Lieb the slope is below one at every depth and buffering never amplifies; the price is stated (a large deviation passes minus the buffer's width). Scales and depth stored as matrices, so no basis needs fixing; the evidence's trace is the exact log Bayes factor. One need-free consequence vector (self-view, body values, outside returns read through her body, her own later deviations) serves buffering and memory, so a direction that predicts what follows never deepens and contagion and self-regulation are kept. A learned global–local change filter for release; one clock; a closed-form detection-probability horizon; lasting quantities split by source.
-- **Defects:** the size level's dead zone wipes out small persistent signals (contagion included), against its own claim; evidence summed window by window, so the bar for keeping a direction never falls (+45 pooled against −83 summed); depth now scales down large deviations too; the minimum count breaks its own horizon rule (CCDP1). The small-size cut-off shrinks faint mimicry and needs a 62% larger held push to move her; the K4 table covers only the evidence; its "from him" rule differs from DP1's (CCDP2).
+**Buffering as a width decided by consequence, never a gain (DQ2; most original for both critics).**
+- **What it is:** depth sets only the width of a dead zone; the step is a posterior mean whose penalty acts only on variation her life found inconsequential, so large deviations pass at slope 1 losing at most the width, and directions that predicted something pass near-identity. Evidence is pooled, so the bar for keeping a direction falls with data (0.163 after one window, 0.015 after 250, floor 0.022 from a 1% leak); no direction is ever silenced. One per-increment counterfactual rule for what comes from him.
+- **Defects:** one shared regressor moment makes his absence count as evidence of no consequence; signed shares can make the evidence matrix indefinite; the bound replacing the old strict margin fails, and shrinking raises the ℓ∞ gain to 1.175 (CCDQ1). At a change event release re-closes the dead zone on consequential directions, dulling faint signals again (+15% to +50% held push); its K4 cells are narrower than claimed (CCDQ2).
 
-**One reading that keeps every branch (DP1; boldest for both critics).**
-- **What it is:** what comes from outside is read as the law of her own body's coordinates given the sample, with every branch kept ("the state of hers that would show this"); downstream laws read it only as branch-weighted expectations; one certified atlas per sensor block, plant reads apart, the joint map never certified; branch counts change on critical values of each block's normal endpoint map; one root formula for credit; DO2's closure tokens on a window clock, coupling scored on detrended residuals; his responses as response blocks outside her body map, one table per K4 reading.
-- **Defects:** where a new branch appears the split jumps and the proposal weight blows up; the rule misses the command box's edges; branches from the state and prior mixture sit in no atlas; the gain grows like one over noise where two branches tie (CCDP1). Only need-free states of hers can be read, so a display her body makes only under a deficit has nothing to be read as; a guest's face read under her habit toward him (CCDP2).
+**One continuous reading on a stratified stationarity atlas (DQ1; boldest for both critics).**
+- **What it is:** soft branches (atlas-seeded Laplace components plus a background), each weight with a cubic ramp, so branches are born and die with zero weight and slope and the spread splits exactly into within and between parts; one construction (the stationarity manifold per source stratum) covers box edges, singular strata and branches from her state and prior; the read's gain is an exact covariance, bounded because she reads no finer than she makes; deficit-only states made readable by a prior averaged over her lived deficit tilts; identity per frame with a component for unenrolled faces; Rule FROM by Aumann–Shapley shares.
+- **Defects:** the soft split depends on computational constants (the background share moves the within-branch spread from 1.12 to 2.69); continuity breaks where a minimum reaches a box face without a count change; the hard admission mask cannot give its small-gain certificate; its baseline silently fixes what `mourn.drains` reaches (CCDQ1). The habit slot is undefined for a learned face; its prior rests on need-driven acts beside unwritten switches (CCDQ2).
+
+**The shared seam:** the two "from him" rules are both path methods of cost sharing (Friedman 2004); they disagree wherever his inputs interact with the rest.
 
 ### Strongest line
-**DP2 inside DP1 as one operation:** one continuous, completely certified branch reading of what comes from outside, and canalisation on pooled evidence with a size level that knows which variation is signal, one rule for what comes from him, and every learned part typed per K4 reading.
+**DQ2 inside DQ1 as one operation,** with one axiomatically chosen attribution of what comes from him (its free choices written as placement coordinates beside `mourn.drains`), a soft split free of computational constants, and evidence that keeps his absence from counting as evidence.
 
 ### What is still unsolved
-- **A reading continuous across branch births,** complete at the box edges, and able to read states of hers that occur only under a deficit.
-- **Buffering that keeps faint, persistent signals** such as mimicry and contagion.
-- **One rule for what comes from him,** shared by reading and buffering.
+- **One attribution rule** whose choices are stated as axioms, not hidden in a baseline.
+- **Buffering whose release does not re-dull faint signals.**
+- **Whether new fields** (cost-sharing theory; efficient coding and divisive normalisation) give these a firmer ground.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -455,11 +458,52 @@ Newest first.
   - **K4 and its readings:** DP1 tables his responses per reading (D172, (i), (ii-a), (ii-b), (iii), (P)); DP2's table covers only the evidence, while the rest of what the buffer learns uses his face under every reading (CCDP2). No reading is chosen.
   - **`own.time`:** DP2 routes every world-time increment through one stated clock. Not decided.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DQ, beside your switches (context only; nothing asked; CCDQ2, CCDQ1):**
+  - **`mourn.drains`:** DQ1 and DQ2 each wrote one rule for what comes from him (DQ1: Aumann–Shapley shares by sector, role and path; DQ2: a per-increment counterfactual). Both are path methods of cost sharing; neither is a special case of the other, and they agree only where his inputs and the rest do not interact (0.912 against 1.248 on DQ1's own example). Each rule, and DQ1's baseline, fixes part of what this switch reaches. The repair writes three placement coordinates beside it (his role, the path, who owns joint effects), none chosen. Not decided.
+  - **Guests' templates:** DQ1 infers identity per frame with a component for faces that belong to no one enrolled; its habit slot is undefined for a face learned from data, and filling it would in effect settle this question (CCDQ2). Not decided.
+  - **Whether need-driven acts may be remembered as her acts, and IS-9's 𝔟 cell:** DQ1's prior averages over a tilt family learned from her need-driven acts, and writes two cells on reading the deficit beside 𝔟 and K4b; CCDQ2 finds these questions are touched but not written beside it, and the two cells differ less than claimed. Not decided.
+  - **K4 and its readings:** DQ2's "net" cells are narrower than the full re-run they claim and differ from DQ1's single K4 column. No reading is chosen.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DQ) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
-- **DQ1:** one continuous reading: smooth across branch births, complete at the command box's edges and for branches from the state and prior mixture, bounded gain at ties, able to read deficit-only states of hers without reading need; guests typed apart.
-- **DQ2:** canalisation that keeps faint signals: pooled evidence, a size level that knows which variation is signal, depth that never scales down large deviations, one "from him" rule shared with DQ1, every learned part typed per K4 reading.
-- **Critics:** two, each reviewing both. No experiments: comparisons are on paper. Round DR (widening) follows under the daily pace.
+### What the next round (DR) would do (2026-12-16 14:00 KST; 2 designers, 1 critic; widening)
+- **DR1:** cost-sharing theory and axiomatic attribution (new field): what comes from whom as an axiomatised path method, its free choices stated as placement coordinates, none chosen.
+- **DR2:** efficient coding and divisive normalisation (new field): gain, width and buffering as normalisation by her own lived statistics, bounded by construction.
+- **Critic:** one, reviewing both on mathematics, originality and principles. No experiments: comparisons are on paper.
+
+## Report 119: round DQ done: buffering as a width decided by consequence, one continuous reading; none fatal (2026-12-15T16:18:41Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains`, guests' templates, the need-driven-acts question with IS-9's 𝔟 cell, and K4's readings (see your open list). Written by the coordinator from two critiques: CCDQ1 (mathematics and originality) and CCDQ2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 2 critics, each reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch. DQ2 inside DQ1 stays one operation: 2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment.
+- **Picks:** most original DQ2 (both critics); boldest DQ1 (both critics).
+
+| Design | Deepens | CCDQ1 serious/minor | CCDQ2 serious/minor |
+|---|---|---|---|
+| DQ1 one continuous reading on a stratified stationarity atlas | DP1 | 4/8 | 3/5 |
+| DQ2 depth as width on pooled evidence, one counterfactual for him | DP2 | 4/6 | 3/3 |
+
+### 2. The two operations, with each critic's main objections
+
+**DQ1, one continuous reading.**
+- **The operation:** soft branches with cubic ramps (zero-weight, zero-slope births; the unramped newborn had taken 0.88 of the proposal); the stationarity manifold per source stratum for box edges, singular strata and state/prior branches; the equilibrium atlas on the buffered flow with flip and Neimark–Sacker loci; gain as covariance bounded by her making spread; admission by loop-budget share; a deficit-tilt-averaged prior; per-frame identity; Rule FROM by Aumann–Shapley shares; one K4 column for every fitted quantity.
+- **CCDQ1:** the soft split depends on computational constants; continuity breaks at a box face without a count change (0.556 to 0); the hard admission mask cannot certify small gain; the baseline fixes what `mourn.drains` reaches.
+- **CCDQ2:** the habit slot is undefined for a face learned from data (settling guests' templates in effect); the prior rests on need-driven acts beside unwritten switches; the two deficit cells differ less than claimed.
+
+**DQ2, depth as width on pooled evidence.**
+- **The operation:** depth as dead-zone width only (slope ≤ 1); a penalty only on inconsequential variation; pooled evidence with a falling bar and a leak floor; held push at most +50% on inconsequential directions, +5% then 0 on consequential ones; lived span whitened per block; DP1's horizon, clock and time link; a per-increment counterfactual for him.
+- **CCDQ1:** his absence counts as evidence of no consequence; signed shares make the evidence matrix indefinite; the replacing bound fails (20 against 2), ℓ∞ gain 1.175; the counterfactual is not round DP's shadow.
+- **CCDQ2:** release re-closes the dead zone at change events (+15% to +50% held push); its K4 cells narrower than claimed and different from DQ1's.
+
+### 3. How they relate (agreed by the critics)
+- **One operation:** DQ2 inside DQ1 stays one operation.
+- **Two attribution rules:** both are path methods of cost sharing; neither contains the other; they agree only without interaction.
+
+### 4. New shared findings
+- **Buffering can be a width, never a gain,** decided by consequence.
+- **A reading can be continuous across the birth of a new interpretation,** with births at zero weight and zero slope.
+- **What comes from whom is a cost-sharing problem,** whose free choices belong beside the switches, not inside the mechanism.
 
 ## Report 118: round DP done: one reading that keeps every branch, canalisation on one evidence of consequence; none fatal (2026-12-15T14:47:06Z)
 

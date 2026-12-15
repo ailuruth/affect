@@ -1369,3 +1369,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DP1 | DO1 + DO3 + DO2 | one branch-true reading on a per-block atlas | 4/2 | boldest (both) |
 | DP2 | DO4 + DO1's memory | canalisation on one consequence evidence, one clock, decomposed scope | 5/3 | original (both) |
+
+## Core-operation round DQ (candidates/op-round-DQ/) (table written by the coordinator from two critiques, added 2026-12-15T16:18:41Z)
+
+**Round DQ (half pace, the last started under it; deepening; 2 designers; 2 critics CCDQ1–CCDQ2; no validation; 0 fatal). Most original: DQ2 (both). Boldest: DQ1 (both). Finding: buffering as a width, never a gain; a reading continuous across births; attribution to him is a cost-sharing problem.**
+
+| Id | Deepens | Core | Serious (CCDQ1/2) | Named by |
+|---|---|---|---|---|
+| DQ1 | DP1 | one continuous reading on a stratified stationarity atlas | 4/3 | boldest (both) |
+| DQ2 | DP2 | depth as width on pooled evidence, one counterfactual for him | 4/3 | original (both) |
