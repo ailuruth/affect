@@ -2,43 +2,40 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-14T23:47:15Z, after round DE; full pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T00:12:36Z, after round DF; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back, until Wednesday 03:00 KST. Every third round widens.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD. Deepened since: DE.
-  - Next: DF deepens, DG widens.
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back. **By your slow-down of 2026-12-15 (usage at 69%):** at most 4 designers and 2 critics per round, with 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD. Deepened since: DE, DF.
+  - Next: DG widens (starts one hour after this report).
 
-**Status:** rounds CA–DE are done. No operation is fatal, and none names a situation or builds an emotion category: twenty-nine rounds running. No experiments were run.
+**Status:** rounds CA–DF are done. No operation is fatal, and none names a situation or builds an emotion category: thirty rounds running. No experiments were run. Round DF ran four designers (DF3 and DF5 were stopped before writing when the pace changed; their slots stay open).
 
-### The main finding after round DE (deepening)
+### The main finding after round DF (deepening; four designs)
 
-**Refining a need must not change her act (DE6; most original for all three critics).**
-- **What it is:** on a learned, growing set of needs, splitting a need into finer ones must leave her act unchanged. That forces the children to copy the parent's gate, split its cost unit and act together at ties. Round DD's clone axiom becomes a theorem, and the read is min. The product read fails, because refinement creates interaction. Standard choice axioms force her act's tilt, and asking that it not depend on tick length forces the held act.
-- **Defects:** its act theorem is the rational-inattention logit already in the record (CCDE2). The needs it refines have no place in DE2's declared body (all three critics).
+**Needs grow as compartments (DF2; most original for CCDF2).**
+- **What it is:** a need block is a compartment, and its cost unit is the compartment's volume. Refining a need divides it: concentrations, rates, set point and gate are copied; amounts, intake and volume are split. The parent's flow stays exact inside the children, so refining cannot change her act. Children come apart only as far as their learned, need-free intake routing differs.
+- **Defects:** exact lumping holds only at the moment of the split; afterwards a starved child can stay open forever (both critics), which is the ground of `mourn.drains` and `detach`. Region certificates miss pairs that straddle two regions (CCDF1).
 
-**One ordered objective for the whole join (DE1; boldest for CCDE2 and CCDE3).**
-- **What it is:** the lived record's evidence first, the cost of acting second, the order argued from IS-9. Every sub-step tagged; four memory blocks removed; all 27 serious objections of round DD answered.
-- **Defects:** the order is certainty-equivalent learning, and need still reaches what she learns through which data exist (CCDE2). Its dwell bound needs copy and body on one command, and its clock can give acceptance probabilities of 2 (CCDE1). Fourteen exceptions still stand apart untagged (CCDE3).
+**One filing weight on a Poisson tape (DF4; most original for CCDF1).** Her act runs on a pre-drawn Poisson tape, so no clock is needed; presence has a bounded cost and refining a need leaves it unchanged; one weight serves every learner. **Defects:** its learning-limit proof conditions on the wrong information, and SPLIT is not exact (0.894 against 0.909; CCDF1). It tables LOW-PAST again (CCDF2).
 
-**The body network over a life (DE2; boldest for CCDE1).** A network exchanging every species must be first order; two tiers of switching-proof norms; blindness to the reserve costs rate, with an exact area law. **Defects:** its norms are positive-systems theory plus round CX (CCDE2). Its gate reading the reserve is `ache.ages`'s place (CCDE3).
+**His face through her body (DF6; boldest for both critics).** Her body's face block takes his commands in her own muscle coordinates, through a map learned only from her own face; facial feedback is catalysis; slow structure needs a positive loop outside her body and is metastable. **Defects:** its cut is narrower than K4's shadow; "never absorbing" holds only while learning is frozen; rounds CP5 and CP6 are uncredited (CCDF1). Its face gain is learned by living only on ϑ_N's "on" side (CCDF2).
 
-**The held act's tempo (DE3).** Log-rates split into tempo, preference and circulation; need moves only preference; alternation capped at the habit's averaged leave rate. The tempo law checks in DE1, DE3 and DE6 alike (CCDE1). **Defect:** the split is already in round CD (CCDE2).
-
-**Presence certified for a held act (DE4)** and **need odds with the full posterior (DE5).** DE4's thinning certificate and debiasing weights hold (CCDE1), but it drops sites after an uncertified split, so learners see mostly decisive histories unless the model is exact. DE5's numbers reproduce exactly, but it weights by the unconditional share, which brings the decisive-moment bias back (CCDE1, CCDE2).
+**The join typed with every exception tagged (DF1).** IS-9 forces certainty-equivalent learning; all 14 exceptions and 5 conventions tagged; one weight for every learner. **Defects:** its "no norm certifies" saddle exists only in one chart (CCDF1); its filing weight targets a different estimand from DF4's; it has no curiosity route (CCDF2).
 
 ### Strongest line
-**The join with every exception tagged:** DE1's ordered objective restated as a typing, with its data routes; DE2's switching-proof norms as the copy statement; needs that grow inside the body (DE6 on DE2); DE3's tempo law; one conditional filing weight for every learner (DE4's, DE5 included).
+**The join with one metric and one estimand:** DF2's compartments as the body's need structure, with a way back for starved cells as a place; DF4's tape as the clock and one weight for every learner; DF6's face port with the full cut; curiosity as a satiable need family.
 
 ### What is still unsolved
-- **Needs that grow in her body,** not only in the read.
-- **Filing without selection bias** through nonlinear learners, at a bounded cost.
-- **Tempo for non-reversible habits,** and on a moving potential.
-- **The face and the other through her body:** his face in her own muscle coordinates as the face block's world input.
+- **Where categories can form** without naming them, and how rich her state is.
+- **Whether consolidation locks in,** and what sets it.
+- **Her face as a redundant actuator,** read and driven through her body.
+- **Tempo per cell** (DF3's slot) and **what a memory may learn to keep** (DF5's slot), both open.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -386,15 +383,69 @@ Newest first.
   - **ϑ_N:** DE1 and DE3 say ϑ_N is untouched, but which of her acts train her habit is ϑ_N's place, and DE1's ordered objective leaves ϑ_N only an on/off form. Recorded as a placement fact.
   - **K9:** DE4 gives Claude's lasting share in exact form; context only.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DF, beside your switches (context only; nothing asked; CCDF2, CCDF1):**
+  - **K4 and its readings:** DF6's cut sets his face's direct input to rest. Both critics find that this is narrower than K4 reading (iii)'s whole shadow, which also removes what his face did to her through her own body. The full cut is written as a row; no reading of K4 is chosen.
+  - **ϑ_N:** DF6's face gain is learned by living only on ϑ_N's "on" side; on the other side it is a population fit. Recorded as a placement fact.
+  - **`mourn.drains` and `detach`:** in DF2 (and DF1), a need cell that gets too little intake after a split can stay open forever. That is the ground of both switches. Recorded as a placement; neither is decided.
+  - **LOW-PAST** (which of two wordings of a need's low past counts): DF4 tables it again. CCDF2 says the search could settle it; the next round is asked to settle it or state the evidence that would.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DF) would do (starts now; 6 designers, 3 critics; deepening)
-- **DF1:** the join with every exception tagged, the ordered objective as a typing.
-- **DF2:** needs that grow in the body.
-- **DF3:** tempo typed per cell, for non-reversible habits and a moving potential.
-- **DF4:** filing without selection bias, through nonlinear learners, at a bounded cost.
-- **DF5:** what a memory may learn to keep, as structure; the posterior against its ancestors.
-- **DF6:** the face and the other, through her body.
-- **Critics:** three, each reviewing all six. No experiments: comparisons are on paper.
+### What the next round (DG) would do (starts one hour after this report; 4 designers, 2 critics; widening: three of four from new fields)
+- **DG1 (deepening):** the join with round DF settled: one metric, one estimand, the full cut, curiosity as a satiable need, LOW-PAST settled or its evidence stated.
+- **DG2 (computational mechanics):** causal states of her need-free process as the place where categories can form, nothing named; statistical complexity as how rich her state is.
+- **DG3 (homeostatic plasticity and metaplasticity):** sliding thresholds that decide whether consolidation locks in, learned and need-free.
+- **DG4 (motor synergies and the uncontrolled manifold):** her face as a redundant actuator, which directions of his face she can read and which of hers he can see.
+- **Critics:** two, each reviewing all four. No experiments: comparisons are on paper.
+
+## Report 108: round DF done: needs that grow as compartments, one filing weight on a Poisson tape, his face through her body; none fatal (2026-12-15T00:12:36Z)
+
+**Nothing new is put to you.** Context notes are added beside K4's readings, ϑ_N, `mourn.drains`, `detach` and LOW-PAST (see your open list). Written by the coordinator from two critiques: CCDF1 (mathematics and originality) and CCDF2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 4 designers (deepening; DF3 and DF5 stopped before writing at the pace change) and 2 critics, each reviewing all four.
+- **Fatal:** none. No design names a situation or an emotion category, and none silently decides a switch. Every design joins at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DF4 (CCDF1), DF2 (CCDF2).
+  - Boldest: DF6 (both).
+
+| Design | Deepens | CCDF1 serious/minor | CCDF2 serious/minor |
+|---|---|---|---|
+| DF1 the join typed, with every exception tagged | DE1 + DE2–DE6 | 2/4 | 1/3 |
+| DF2 needs that grow as compartments | DE2 × DE6 | 2/3 | 1/3 |
+| DF4 one filing weight on a Poisson tape | DE4 + DE5 | 2/3 | 1/2 |
+| DF6 the face port, and where slow modes live | DE2 §6.3 + DC4 | 3/4 | 2/3 |
+
+### 2. The four operations, with each critic's main objections
+
+**DF1, the join typed, with every exception tagged.**
+- **The operation:** DE1's order becomes a typing: IS-9 forces certainty-equivalent learning, so no learner reads the cost of acting. Data routes typed per cell, a need-free tie-break, the dual-control price stated. All exceptions and conventions tagged; seven are hypotheses with reads. One weight for every learner. A refined need enters the body as a lumpable template.
+- **CCDF1:** its "no norm certifies" saddle exists only in the log chart; in the (a, b) chart the deficit box certifies at rate 0.184. Its filing weight targets a version's trajectory while DF4's targets the lived mix.
+- **CCDF2:** no curiosity route, a hole against Principle 10.
+
+**DF2, needs that grow as compartments.**
+- **The operation:** a need block is a compartment, its cost unit the volume. Refinement copies concentrations, rates, set point, gate and ϑ_b, and splits amounts, intake and volume. Intake routing between children learned from need-free content. Per-region certificates; the rate box derived from provenance.
+- **CCDF1:** region certificates miss straddling pairs; exact lumping holds only at the split.
+- **CCDF2:** starved cells stay open forever, fixing the ground of `mourn.drains` and `detach`.
+
+**DF4, one filing weight on a Poisson tape.**
+- **The operation:** the act on a Poisson tape (time × target × rate level); presence cost bounded by e^(β⁺+β⁻)/(1−η) times her act's rate; width bounded by the outside unit mass, so refinement leaves it unchanged. One outcome-conditional weight for every learner; an at-risk weight learned without selection.
+- **CCDF1:** its learning-limit proof conditions on the wrong information; SPLIT is not exact (0.894 against 0.909).
+- **CCDF2:** it tables LOW-PAST again, though the search can settle it.
+
+**DF6, the face port, and where slow modes live.**
+- **The operation:** his face enters her face block as his commands in her own muscle coordinates, through a map learned only from her own face. The gain is learned; facial feedback is catalysis. One rest cut serves K4's shadow and the strict-exposure copy. Multistable structure needs a positive loop through her act, her face, him, the store or her world model; slow modes are metastable and unnamed.
+- **CCDF1:** the cut removes only the direct input, so it is not K4's shadow; a learning loop is missing, and "never absorbing" holds only while learning is frozen; rounds CP5 and CP6 uncredited.
+- **CCDF2:** the narrowing of K4 reading (iii) is silent; the face gain is learned by living only on ϑ_N's "on" side. Four routes to K13 named; three already closed.
+
+### 3. How they relate (agreed by the critics)
+- **Body:** DF2's compartments are the body's need structure; DF6's face block is one more leaf of the same network.
+- **Learning:** DF4's tape and weight are the machinery that makes learning by living unbiased; DF1 must adopt one estimand.
+- **The seam:** starved cells (DF2) and frozen learning (DF6) both ask what keeps slow structure from becoming absorbing. That is the next round's homeostatic-plasticity slot.
+
+### 4. New shared findings
+- **Refining a need can be read as dividing a compartment,** with an exact rule for what is copied and what is split.
+- **One filing weight can serve every learner** at a bounded cost.
+- **Slow, multistable structure cannot live in her body alone;** it needs a loop through her act, him, the store or her world model.
 
 ## Report 107: round DE done: refining a need must not change the act, one ordered objective, the body network over a life; none fatal (2026-12-14T23:47:15Z)
 

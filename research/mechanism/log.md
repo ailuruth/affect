@@ -721,3 +721,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-14T23:47Z round DE end: DE1–DE6 + critics CCDE1–CCDE3, 0 fatal; Report 107
 - 2026-12-14T23:47Z round DF start: 6 designers (deepening), 3 critics
 - 2026-12-14T23:51Z operator 2026-12-15: half pace until Wed 03:00 KST (≤4 designers, ≤2 critics per round; wait 1 h after each report). Round DF cut from 6 to 4 designers (DF3, DF5 stopped before writing; slots kept open); 2 critics
+- 2026-12-15T00:12Z round DF end: DF1, DF2, DF4, DF6 + critics CCDF1–CCDF2, 0 fatal; Report 108. Round DG brief written; DG starts after the 1 h wait (half pace)

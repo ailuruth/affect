@@ -1258,3 +1258,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DE4 | DD6 | certified presence for a held act, without bias | 1/1/1 | — |
 | DE5 | DD4 | need odds with the full posterior | 2/2/1 | — |
 | DE6 | DD3 | the read and the act on a growing electorate | 1/1/1 | original (all three) |
+
+## Core-operation round DF (candidates/op-round-DF/) (table written by the coordinator from two critiques, added 2026-12-15T00:12:36Z)
+
+**Round DF (half pace from 2026-12-15; deepening; 4 designers, DF3 and DF5 stopped before writing; 2 critics CCDF1–CCDF2; no validation; 0 fatal). Most original: DF4 (CCDF1), DF2 (CCDF2). Boldest: DF6 (both). Finding: needs grow as compartments; one filing weight on a Poisson tape; slow structure needs a loop outside her body.**
+
+| Id | Deepens | Core | Serious (CCDF1/2) | Named by |
+|---|---|---|---|---|
+| DF1 | DE1 + DE2–DE6 | the join typed, with every exception tagged | 2/1 | — |
+| DF2 | DE2 × DE6 | needs that grow as compartments | 2/1 | original (CCDF2) |
+| DF4 | DE4 + DE5 | one filing weight on a Poisson tape | 2/1 | original (CCDF1) |
+| DF6 | DE2 §6.3 + DC4 | the face port, and where slow modes live | 3/2 | boldest (both) |
