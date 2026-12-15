@@ -1280,3 +1280,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DG2 | computational mechanics (new) | the causal-state quotient | 3/2 | original (CCDG1); boldest (CCDG2) |
 | DG3 | homeostatic plasticity and metaplasticity (new) | plasticity that reads its own use | 4/1 | — |
 | DG4 | motor synergies (new) | the face fibred by its consequences | 4/2 | original (CCDG2); boldest (CCDG1) |
+
+## Core-operation round DH (candidates/op-round-DH/) (table written by the coordinator from two critiques, added 2026-12-15T03:08:53Z)
+
+**Round DH (half pace; deepening; 4 designers; 2 critics CCDH1–CCDH2; no validation; 0 fatal). Most original: DH2 (both). Boldest: DH1 (CCDH1), DH4 (CCDH2). Finding: places feed only a continuous coordinate; memory keeps what its evidence pays for; one schedule and one rigidity rule for the join.**
+
+| Id | Starts from | Core | Serious (CCDH1/2) | Named by |
+|---|---|---|---|---|
+| DH1 | deepening | the join with one schedule and one rigidity rule | 4/1 | boldest (CCDH1) |
+| DH2 | deepening | the morph coordinate and what a memory keeps | 3/2 | original (both) |
+| DH3 | deepening | two-sided use plasticity and a clock per cell | 3/2 | — |
+| DH4 | deepening | the face and voice fibred in their own metric | 3/1 | boldest (CCDH2) |

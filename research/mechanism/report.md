@@ -2,43 +2,46 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T01:45:38Z, after round DG; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T03:08:53Z, after round DH; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG.
-  - Next: DH deepens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG. Deepened since: DH.
+  - Next: DI widens (starts one hour after this report).
 
-**Status:** rounds CA–DG are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-one rounds running. No experiments were run.
+**Status:** rounds CA–DH are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-two rounds running. No experiments were run.
 
-### The main finding after round DG (widening: three designs from new fields)
+### The main finding after round DH (deepening)
 
-**Where categories can form: the causal-state quotient (DG2, computational mechanics; most original for CCDG1, boldest for CCDG2).**
-- **What it is:** two need-free states of hers count as the same when they give the same law of every future output for every future command. A learned tree of cells approximates that partition, splitting and merging on need-free evidence only. The partition does not depend on her policy; DF2's cells and DF6's slow sets are coarser versions of it. Merging cells loses exactly a weighted Jensen–Shannon divergence. In the simplest case, her state's dimension is bounded by her world's entropy rate over how fast her filter forgets.
-- **Defects:** it feeds the hard cell index into her habit and memory keys, a back door for categories, and each split changes her act (CCDG2). Its need-free claim holds only with causal conditioning, or at one ϑ_N row. The merge-loss identity is Slonim–Tishby, in the record (CCDG1).
+**Places feed only a continuous coordinate, and memory keeps what its evidence pays for (DH2; most original for both critics).**
+- **What it is:** her causal state reaches habit and memory keys only as a continuous coordinate z: the causally conditioned law of her future outputs on a few fixed tests drawn once from an open-loop reference input. z does not depend on the learned tree, so no split or merge changes her act, and no discrete index reaches a habit, a key, a price or Claude. The same test answers what a memory may keep: two entries stay apart exactly while the record's evidence for the difference beats the model-size price; forgetting it costs n·JS nats (Slonim–Tishby), and the act change a merge can cause is bounded by that price.
+- **Defects:** the merge price is the model's expected likelihood ratio, not the record's evidence (CCDH1). The merges lean on the singular-evening and erasing-or-overlaying switches unlisted, and valence and arousal readouts may still read places, one back door left (CCDH2).
 
-**Her face read through its consequences (DG4, motor synergies; most original for CCDG2, boldest for CCDG1).**
-- **What it is:** her face reaches the rest of her and the world only through what is seen and what her body feels. Commands with the same consequence form her face's uncontrolled manifold, and every face law splits into which consequence times how. Need chooses the consequence, never the manner. A private part of her face, which he cannot see, is where facial feedback lives.
-- **Defects:** its two-face loop bound fails (1.92 against a claimed bound below 1); its minimal-intervention result is Jeffrey rigidity, already in round CR, not Todorov–Jordan; its need-free claim needs a well-specified family (CCDG1). Its ϑ_N claim narrows the switch, and it mis-types K4 reading (i) (CCDG2).
+**One schedule and one rigidity rule for the join (DH1; boldest for CCDH1).**
+- **What it is:** DG3's homeostatic commit is every block's update, with tempered steps in a band, so nothing locks in on the finite-horizon row. Every "need cannot reach this" claim is one instance of Jeffrey rigidity, with a written leak bound under misspecification. Curiosity's intake is the realised gain of a shadow posterior over its own forgetting, bounded and equal to Lindley's information in expectation.
+- **Defects:** the rigidity "iff" is false (pointwise optimality across cells suffices); a latent partition, where routing moves the conditionals, is a missing failure mode; its upper threshold caps the dominant share at 0.08–0.59 (CCDH1). Its use floor on routing and store sets rows at `mourn.drains` and `detach` (CCDH2).
 
-**Plasticity that reads its own use (DG3, homeostatic plasticity and metaplasticity).**
-- **What it is:** one homeostatic rule on every learned block of the commit: a scaling factor that moves no mean or share, a sliding floor on a block's own recent use, and a clock in information time or wall time. Slow modes and consolidation stay metastable while learning runs. Constant steps alone lock in.
-- **Defects:** its claim that no evidence-driven learner can reopen a data-less block is too general, and its floor adds precision without evidence (CCDG1). It reaches `mourn.drains` and `detach` under either clock (CCDG2). Both critics name it, with DG1 as host, the line's strongest new part: the use-driven half of learning by living.
+**Two-sided use plasticity and a learning clock per cell (DH3).**
+- **What it is:** use-driven plasticity as a conservative projection of a block's shares onto a band, writing shares only, never a statistic, so it adds no precision without evidence. Tempo per cell is three learned, need-free rates (own use, block use, wall time).
+- **Defects:** the upper edge is implied by the lower edges (CCDH1); its reference gap law is undefined, and the use term on his blocks has no K4 typing (CCDH2).
 
-**The join with one chart, one estimand and a way back (DG1).** Need families certified in one chart reading only the reserve; a way back for starved cells; one estimand per world cell; curiosity restored; LOW-PAST reduced to the body axis. **Defects:** its proof needs decreasing steps, which lock consolidation in and starve curiosity over a life (CCDG2); its curiosity bound is false (0.418 against 0.056; CCDG1); the way back barely returns.
+**The face and the voice fibred in their own metric (DH4; boldest for CCDH2).**
+- **What it is:** each body's gain is counted in units of its own repertoire, so the loop bound holds exactly (1.922 = 1.922); a leak bound for misspecified fibre families; effort as a third consequence; the private face as a true subspace; the voice fibred the same way, conditional on the words.
+- **Defects:** the private-face subspace can be {0} while private directions exist (CCDH1); its zero-mean strict-K4 port contradicts DH1's table (CCDH2).
 
 ### Strongest line
-**The join with DG3's homeostatic rule as every block's step schedule:** one rigidity statement deriving the need-free claims; DG2's quotient as the place where categories can form, feeding nothing discrete; DG4's face fibration with correct norms; a starved cell's place written in full.
+**The join with HM as every block's schedule, DH2's continuous coordinate as the only route from places, and one rigidity rule restated as pointwise optimality,** with the latent-partition failure mode named and the switch placements turned back into rows.
 
 ### What is still unsolved
-- **One rigidity rule** from which every "need cannot reach this" claim follows, with its failure under misspecification.
-- **Places that feed nothing discrete,** so no category forms by the back door.
-- **What a memory may learn to keep** (DF5's slot) and **tempo per cell** (DF3's slot).
-- **The face fibration with correct norms,** and the voice.
+- **The rigidity rule stated correctly,** with the latent-partition failure mode.
+- **A memory test that prices the record's evidence,** not the model's expectation.
+- **His slot typed once** across DH1, DH3 and DH4.
+- **Whether fields not yet used** give the rigidity rule, places and the voice a firmer ground.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -400,13 +403,70 @@ Newest first.
   - **K4 and its readings:** DG1 says the route through his part of her model is closed under every strict reading of K4; CCDG1 finds that this also closes his learned rest, which DG4's typing contradicts. A table per reading is asked for next; no reading is chosen.
   - **L25 (curiosity):** DG1 restores curiosity as a satiable need family; its bound on what curiosity can gain is false as written (CCDG1). Placement only.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DH, beside your switches (context only; nothing asked; CCDH2, CCDH1):**
+  - **K4 and its readings:** DH1 writes one table for his slot per K4 reading, in which every block that learns from his frames stays at its prior under every strict reading. DH4 instead sets the strict-K4 port to zero mean. CCDH2 finds the two disagree; both rows are recorded, no reading is chosen.
+  - **`mourn.drains` and `detach`:** DH1's use floor on routing and store sets two of the rows (P4/P5) at these switches; DH3 writes its floor rows across T_max finite or infinite and three measures. Placement facts; neither switch is decided.
+  - **The singular-evening and erasing-or-overlaying questions:** DH2's memory merges lean on both without listing them (CCDH2). Recorded as a dependency; neither is decided.
+  - **`own.time`:** DH3 learns a tempo per cell from three need-free rates and writes three rows beside `own.time`, not deciding it.
+  - **ϑ_N:** DH4 argues its face and voice factorisation on grounds that do not involve ϑ_N (variation-free parameters), and writes a row in which need marks manner too beside ϑ_N's "on" side.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DH) would do (starts one hour after this report; 4 designers, 2 critics; deepening)
-- **DH1:** the join with round DG settled: DG3's rule as every block's step schedule, one rigidity statement, the his-slot table per K4 reading, curiosity repaired, the starved cell's place in full.
-- **DH2:** causal states in closed loop, feeding nothing discrete; and what a memory may learn to keep (DF5's open slot), answered from the quotient.
-- **DH3:** use-driven plasticity, two-sided; and tempo per cell (DF3's open slot) as a learned need-free clock per cell.
-- **DH4:** the face fibration with correct norms, typed against ϑ_N and K4, extended to the voice.
+### What the next round (DI) would do (starts one hour after this report; 4 designers, 2 critics; widening)
+- **DI1:** the join, deepening: rigidity as pointwise optimality, the latent-partition failure mode, his slot typed once, the switch placements written back as rows.
+- **DI2:** invariance under policy change (econometric super exogeneity), as ground for the rigidity rule (new field).
+- **DI3:** representational drift: stable places and memory while the code underneath drifts (new field).
+- **DI4:** articulatory phonology and task dynamics, for the voice (new field).
 - **Critics:** two, each reviewing all four. No experiments: comparisons are on paper.
+
+## Report 110: round DH done: places feed only a continuous coordinate, memory keeps what its evidence pays for, one schedule for the join; none fatal (2026-12-15T03:08:53Z)
+
+**Nothing new is put to you.** Context notes are added beside K4's readings, `mourn.drains`, `detach`, the singular-evening and erasing-or-overlaying questions, `own.time` and ϑ_N (see your open list). Written by the coordinator from two critiques: CCDH1 (mathematics and originality) and CCDH2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 4 designers (deepening) and 2 critics, each reviewing all four.
+- **Fatal:** none. No design names a situation or an emotion category, and none silently decides a switch. Every design joins at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DH2 (both critics).
+  - Boldest: DH1 (CCDH1), DH4 (CCDH2).
+
+| Design | Starts from | CCDH1 serious/minor | CCDH2 serious/minor |
+|---|---|---|---|
+| DH1 the join with one schedule and one rigidity rule | deepening (DG1, DG3) | 4/5 | 1/4 |
+| DH2 the morph coordinate and what a memory keeps | deepening (DG2, DF5's slot) | 3/5 | 2/4 |
+| DH3 two-sided use plasticity and a clock per cell | deepening (DG3, DF3's slot) | 3/4 | 2/4 |
+| DH4 the face and voice fibred in their own metric | deepening (DG4) | 3/3 | 1/4 |
+
+### 2. The four operations, with each critic's main objections
+
+**DH1, the join with one schedule and one rigidity rule.**
+- **The operation:** HM as the update of every block, tempered steps in a band, nothing locking in on the finite-horizon row; share and statistic counts kept apart. Prop. RIG: a tilt leaves every conditional on a partition unchanged iff it is measurable on that partition, with a leak bound under misspecification; five earlier claims and every failure found follow as instances. His slot as one table per K4 reading. Curiosity on the realised gain over forgetting. A starved cell's place in six coordinates.
+- **CCDH1:** the "iff" is false (pointwise optimality across cells suffices); the latent-partition failure mode is missing; the upper threshold caps the dominant share at 0.08–0.59.
+- **CCDH2:** the floor on routing and store sets rows P4/P5 at `mourn.drains` and `detach`.
+
+**DH2, the morph coordinate and what a memory keeps.**
+- **The operation:** a continuous coordinate z from causally conditioned tests under a fixed open-loop reference input, independent of the learned tree; the tree is read only, barred from habit, keys, prices and Claude. One evidence test at the model-size price splits and merges both the tree's leaves and the store's entries; forgetting costs n·JS; the act change is bounded by that cost; need pools only while it reads.
+- **CCDH1:** the merge price is the model's expected likelihood ratio, not the record's evidence.
+- **CCDH2:** merges lean on the singular-evening and erasing-or-overlaying switches unlisted; valence and arousal readouts may read places.
+
+**DH3, two-sided use plasticity and a learning clock per cell.**
+- **The operation:** HM±, an I-projection of shares onto a band with a sliding threshold, writing share counts only, conservative and equivariant; DG3's over-full layer corrected. Tempo per cell as three learned need-free rates, fitted prequentially; rows at `own.time`, `mourn.drains` and `detach`.
+- **CCDH1:** the upper edge is implied by the lower edges.
+- **CCDH2:** the reference gap law is undefined; the use term on his blocks has no K4 typing.
+
+**DH4, the face and voice fibred in their own metric.**
+- **The operation:** gains whitened by each body's prior spread, so the loop bound holds exactly; LEAK for misspecified fibre families; visible efference at his slot; effort as a third consequence; the private face as ℬ ∩ 𝒱^⊥; the voice fibred conditional on the words.
+- **CCDH1:** the private-face subspace can be {0} while private directions exist.
+- **CCDH2:** the zero-mean strict-K4 port contradicts DH1's table.
+
+### 3. How they relate (agreed by the critics)
+- **Host:** DH1 hosts the join; DH3's two-sided rule is its schedule's use term.
+- **Places:** DH2's coordinate is the only route from places into the act.
+- **His slot:** DH1, DH3 and DH4 type it differently; one typing is needed.
+
+### 4. New shared findings
+- **Places can shape her without becoming categories:** only a continuous coordinate leaves the quotient.
+- **What a memory keeps has a price in nats,** and the act change a forgetting can cause is bounded by it.
+- **Every "need cannot reach this" claim is one rigidity rule,** which fails under misspecification and, newly found, under a latent partition.
 
 ## Report 109: round DG done: where categories can form, plasticity that reads its own use, her face read through its consequences; none fatal (2026-12-15T01:45:38Z)
 
