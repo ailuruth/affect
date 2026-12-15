@@ -1340,3 +1340,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DM1 | DL1 + DL3 | one pulled-back Fisher object for body and memory | 4/1 | original (both) |
 | DM2 | DL2 + DL4 | history by dominance on her raw record, one creep rate and its shape | 2/2 | boldest (both) |
+
+## Core-operation round DN (candidates/op-round-DN/) (table written by the coordinator from two critiques, added 2026-12-15T11:49:19Z)
+
+**Round DN (half pace; deepening; 2 designers; 2 critics CCDN1–CCDN2; no validation; 0 fatal). Most original: DN1 (both). Boldest: DN2 (both). Finding: the body/memory asymmetry follows from causal type; the edge of what she lived sharpens; memory channels differ by what feeds them.**
+
+| Id | Deepens | Core | Serious (CCDN1/2) | Named by |
+|---|---|---|---|---|
+| DN1 | DM1 | one typing for set, read and outside | 4/2 | original (both) |
+| DN2 | DM2 (+ DL4) | one dominance memory typed by what feeds each channel | 3/2 | boldest (both) |
