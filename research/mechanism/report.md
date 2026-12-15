@@ -2,36 +2,39 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T06:03:49Z, after round DJ; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T07:36:03Z, after round DK; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI. Deepened since: DJ.
-  - Next: DK deepens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI. Deepened since: DJ, DK.
+  - Next: DL widens (starts one hour after this report).
 
-**Status:** rounds CA–DJ are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-four rounds running. No experiments were run.
+**Status:** rounds CA–DK are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-five rounds running. No experiments were run.
 
-### The main finding after round DJ (deepening)
+### The main finding after round DK (deepening)
 
-**Gestures learned by living, with need's mark between choices one readable quantity (DJ2; most original and boldest for both critics).**
-- **What it is:** her gesture inventory starts empty; each gesture, coupling edge and locking ratio is born from her own record only when a test pays for it, with population data only as a stated prior on scales. When need tilts only which gesture runs and where its target lies, its mark on everything between those choices is one factor, e^{−N} (a Doob identity), so manner stays exactly rigid and the leak on the realised path is bounded by tanh(δ/4), a bound that is attained. A Lyapunov function along trajectories replaces DI4's frozen-time switching bound, with decay at the same rate in every blend.
-- **Defects:** the identity is proved for one shared window, but the onset law uses a moving window; the birth test is not valid as written; the stability constraint on learning is about 67 times too tight (CCDJ1). His words can still choose whether a mixed face gesture runs; her inborn reflex map is untyped; an empty start leaves her no exploratory source of new gestures (CCDJ2, CCDJ1).
+**Face and voice from an innate body (DK2; most original and boldest for both critics).**
+- **What it is:** only two inborn reflex classes, each with its output fixed by the body's physics (relief of a body deficit through the plant; pure stiffening on sudden sensory change); no inborn coupling may output a face or voice configuration, and a table says which entries are structural and why. An inborn oscillator drives exploration over the body's own movement modes, steered by the line's curiosity. Gesture births are tested conditioning on her recorded choices, so need's tilt cancels; her own untilted choices carry no new evidence, so exploration gives coverage and units come from where her body's response is stable. No word term in any choice. A Doob law exact on non-overlapping planning epochs; a stability budget about 133 times looser than DJ2's.
+- **Defects:** a learned law of his words enters every onset law, so "word-blind" is false as written; if the birth null holds her exact body, no unit can be born from the body (repair: units read from her learned forward model); the stability result is classical (Corach–Porta–Recht, the Thompson metric) (CCDK1). One reflex class is body physics only if typed against FB, and the design reads it both ways; the oscillator runs at a fixed rate for life, moving her face with no state behind it; under today's placeholder face, units would sit at its limits (CCDK2).
 
-**One invariance lemma, a forward memory test and typed affect reads (DJ1).**
-- **What it is:** DI2's exogeneity lemma as the one rigidity rule, with DI1's rule, the latent partition, the tempo fit and the Lucas case as instances; the omitted slow state repaired by slow summaries of her record. A forward universal-inference e-process as the memory test, scoring each site before the model is fitted on it. Valence and arousal as typed reads that reach her body and never read places. Every switch row side by side, erasing restored.
-- **Defects:** the test is valid within one commit but not across commits: model drift alone keeps a false distinction, and the split at a change of model class is interleaved, so the cited theorem does not apply (CCDJ1). Two wordings would let valence and arousal drive her habit and reach Claude, which would make them hand-named emotion variables; forward-only scoring discards the history behind late distinctions (CCDJ2).
+**One stratified test across model versions, and reads that drive nothing (DK1).**
+- **What it is:** every structure move (memory, cells, gesture births) uses one stratified e-process; each window is scored by a model version frozen before it began, so drift, model-class changes and a slowly changing world cannot keep a false distinction; need's tilt cancels by conditioning on recorded acts. Late distinctions from a family fixed in advance keep their history at log(1/π) nats; what no drift-valid test can see is stated. Valence and arousal read her body in every cell and drive nothing. All owed switch rows written.
+- **Defects:** valid, but the stratified product is in the record (Turner and Grünwald, 2023), the learner-set strata being new; each stratum pays about (k/2)·log n of power, so with short epochs late distinctions lose their history (CCDK1). One merge row alone decides cross-epoch distinctions and is a switch coordinate (CCDK2).
+
+**Shared serious finding (CCDK1):** both birth tests fit one fixed parameter set, but she acts with parameters updated every commit, so her own learning can cause a false birth (after about 100 segments). Repair: condition on the parameters she executed with.
 
 ### Strongest line
-**The join with one valid test for every structure move** (memory merges, cell splits and DJ2's gesture births all as one anytime-valid test across commits), **valence and arousal as reads that drive nothing,** and DJ2's gestures with a shared-window Doob law and a relative stability budget.
+**The join with one stratified test conditioned on her executed parameters, a drift-bounded null for power, the merge row split from the switch coordinate, and DK2's innate body** with reflexes typed against FB, an exploration rate set by her body model's uncertainty, and units read from her learned forward model.
 
 ### What is still unsolved
-- **A structure test valid across commits** and model-class changes.
-- **Affect reads that drive nothing** while still reaching her body.
-- **His words kept out of her face's gesture choice;** her inborn reflexes typed; an exploratory source of new gestures of her own.
+- **Births not caused by her own learning,** and power on short epochs.
+- **Her words-free face** made exact, and an exploration rate with a state behind it.
+- **Whether new fields** give her categories, history-dependent state and shape a firmer ground.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -415,11 +418,54 @@ Newest first.
   - **The singular evening:** DJ1 calls the "keep everything" storage option structural, which leans on one side; to be rewritten as a row. Not decided.
   - **K4 and its readings:** DJ2 types how his words reach her face and voice, one table per reading; CCDJ1 and CCDJ2 find his words can still choose whether a mixed face gesture runs. No reading is chosen.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DK, beside your switches (context only; nothing asked; CCDK2, CCDK1):**
+  - **The starved-cell coordinates (`mourn.drains`, `detach`) and the singular evening:** in DK1, distinctions between moments scored under different model versions are decided by one merge row alone, and that row is a coordinate of these switches. Early in life those stretches are shortest, so a tolerance hyperparameter silently sets how much of her memory the switches govern (CCDK2). The repair splits the row into a narrow switch coordinate and a general merge rule. Not decided.
+  - **`seek.forecast`:** a fourth place where it bites, DK2's terminal cost on each planning epoch (CCDK2). Not decided.
+  - **Erasing-or-overlaying:** DK1's unweighted family of in-place forks comes close to leaning on one side (CCDK2); to be weighted as a row. Not decided.
+  - **K4 and its readings:** DK2 makes gesture choice blind to his words, which act only through the render and a timing port; CCDK1 finds a learned law of his words still enters every onset law. No reading is chosen.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DK) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
-- **DK1:** the join finished: one valid test for every structure move (memory, cells, gesture births) across commits; valence and arousal reads that drive nothing; every switch row written, the owed rows included.
-- **DK2:** face and voice from an innate body: typed inborn reflexes, exploratory gesture births of her own, gesture choice blind to his words, the Doob law on a shared window, a relative stability budget.
-- **Critics:** two, each reviewing both. No experiments: comparisons are on paper.
+### What the next round (DL) would do (starts one hour after this report; 4 designers, 2 critics; widening)
+- **DL1:** the join repaired (deepening): births conditioned on executed parameters, a drift-bounded null, the merge row split from the switch coordinate, reflexes typed, the exploration rate from her body model's uncertainty, the word law fixed.
+- **DL2:** hysteresis and rate-independent operators (new field): history-dependent state without a clock.
+- **DL3:** perceptual learning and categorical perception (new field): how distinctions sharpen where they matter, with nothing named.
+- **DL4:** topological data analysis and persistent homology (new field): the shape of her state and record, and what persists.
+- **Critics:** two, each reviewing all four. No experiments: comparisons are on paper.
+
+## Report 113: round DK done: face and voice from an innate body, one stratified test across model versions; none fatal (2026-12-15T07:36:03Z)
+
+**Nothing new is put to you.** Context notes are added beside the starved-cell coordinates, the singular evening, `seek.forecast`, erasing-or-overlaying and K4's readings (see your open list). Written by the coordinator from two critiques: CCDK1 (mathematics and originality) and CCDK2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 2 critics, each reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch. Both join at 2 write rules and 2 kinds of state.
+- **Picks:** DK2 is the most original and the boldest for both critics; CCDK2 names DK1's account of what no drift-valid test can see as runner-up.
+
+| Design | Deepens | CCDK1 serious/minor | CCDK2 serious/minor |
+|---|---|---|---|
+| DK1 one stratified test across versions, and reads that drive nothing | DJ1 (+ DJ2's births) | 2/7 | 1/6 |
+| DK2 units from an innate body, word-blind onsets and an epoch Doob law | DJ2 | 3/7 | 3/5 |
+
+### 2. The two operations, with each critic's main objections
+
+**DK1, one stratified test across versions.**
+- **The operation:** one stratified e-process with evaluator epochs for every structure move; nulls free to differ between epochs; factors conditioned on recorded acts; late distinctions from a pre-fixed family at log(1/π) nats; valence and arousal reading the body and driving nothing; the feed split so only unnamed learned readouts reach Claude's coupling; all switch rows side by side.
+- **CCDK1:** the birth test fits one fixed parameter set while she acts with changing ones (a false birth after about 100 segments); each stratum pays about (k/2)·log n of power; register weights sum to 1.5, not 1; the stratified product is Turner and Grünwald (2023).
+- **CCDK2:** the cross-epoch merge row is a switch coordinate, and a tolerance hyperparameter sets how much memory it governs.
+
+**DK2, units from an innate body.**
+- **The operation:** two inborn reflex classes fixed by body physics, with face or voice outputs barred; an inborn oscillator driving exploration over the body's modes; births tested conditioning on recorded choices (Kramer), untilted choices carrying no new evidence; no word term in any choice; a Doob law exact on non-overlapping epochs; a stability budget with constant ½.
+- **CCDK1:** the same false-birth defect; with an exact-body null nothing is born from the body; a learned word law enters every onset law; the stability result is classical; a soft-value terminal cost makes the epoch law exact over a whole life.
+- **CCDK2:** one reflex class read both ways against FB; a fixed-rate oscillator moves her face with no state behind it; units at the placeholder face's limits; a fourth `seek.forecast` place.
+
+### 3. How they relate (agreed by the critics)
+- **One test:** DK2's birth test is DK1's stratified test applied to gestures.
+- **Count:** both join at 2 write rules and 2 kinds of state.
+
+### 4. New shared findings
+- **What may be innate has a rule:** outputs fixed by the body's physics, never a face or voice configuration.
+- **Her own untilted choices carry no evidence for new units;** exploration buys coverage, not evidence.
+- **A structure test must condition on the parameters she acted with,** or her own learning makes false structure.
 
 ## Report 112: round DJ done: gestures learned by living, one invariance lemma, a forward memory test; none fatal (2026-12-15T06:03:49Z)
 

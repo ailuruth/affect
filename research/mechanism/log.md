@@ -731,3 +731,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-15T05:39Z round DJ start: 2 designers (DJ1 join, DJ2 gestures), then 2 critics (half pace)
 - 2026-12-15T06:04Z round DJ end: 2 designs, 2 critiques, 0 fatal; Report 112. Round DK brief written (deepening, 2 designers, 2 critics); DK starts after the 1 h wait (half pace)
 - 2026-12-15T07:05Z round DK start: 2 designers (DK1 join finished, DK2 innate body), then 2 critics (half pace)
+- 2026-12-15T07:36Z round DK end: 2 designs, 2 critiques, 0 fatal; Report 113. Round DL brief written (widening, 3 of 4 slots from new fields); DL starts after the 1 h wait (half pace)

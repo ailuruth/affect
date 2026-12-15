@@ -1311,3 +1311,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DJ1 | DI1 + DI2 + DI3 | one invariance lemma, a forward memory test and typed affect reads | 3/2 | — |
 | DJ2 | DI4 (+ DH4) | gestures learned by living, with a Doob leak and a variation budget | 4/3 | original and boldest (both) |
+
+## Core-operation round DK (candidates/op-round-DK/) (table written by the coordinator from two critiques, added 2026-12-15T07:36:03Z)
+
+**Round DK (half pace; deepening; 2 designers; 2 critics CCDK1–CCDK2; no validation; 0 fatal). Most original and boldest: DK2 (both). Finding: what may be innate has a rule (body physics, never a display); untilted choices carry no evidence for new units; structure tests must condition on the parameters she acted with.**
+
+| Id | Deepens | Core | Serious (CCDK1/2) | Named by |
+|---|---|---|---|---|
+| DK1 | DJ1 (+ DJ2's births) | one stratified test across versions, and reads that drive nothing | 2/1 | runner-up (CCDK2) |
+| DK2 | DJ2 | units from an innate body, word-blind onsets and an epoch Doob law | 3/3 | original and boldest (both) |
