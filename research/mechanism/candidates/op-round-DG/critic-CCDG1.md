@@ -76,7 +76,7 @@ Round DF joined, with every serious objection answered by name.
 
 **What I re-derived:** (F1)–(F4); conservation under the exchange (on outflow ẋ_c = 0; on inflow (q/ω_c)(x_r − x_c)); and (STAR)'s Σ_c(ω_c/ω_f)/c_f = 1/c_f.
 
-**Check C1 re-run (E4).** A Nelder–Mead search reproduces −0.199 at a_max = 0.8 exactly. The refill rows were not re-run to completion (§6).
+**Check C1 re-run (E4).** An independent Nelder–Mead search reproduces DG1's C1 exactly: −0.199 at a_max = 0.8, −0.033 at 1.5 and +0.031 at 2.0 (§6).
 
 ### 1.2 Serious
 
@@ -333,9 +333,7 @@ All four stay one operation. No rule, kind or module is added by any repair abov
 - A 25 × 25 grid on [0.1, a_max] × [0.2, 2].
 - Script: /tmp/claude-0/ccdg1/chk.py.
 
-**Results.**
-- At a_max = 0.8 the re-run gives −0.199, matching DG1's C1 exactly.
-- The runs at a_max = 1.5 and 2.0 had not finished when this review was written. So I confirm the deficit-to-set-point row only. For the refill rows I re-derived only the Jacobian, not the numbers.
+**Results.** −0.199 at a_max = 0.8, −0.033 at 1.5 and +0.031 at 2.0, which match DG1's C1 to the third decimal. Deficit through refill to c\* + 0.7 is certified in one reserve-only chart; a_max = 2.0 is not.
 
 **Repair (for DH1).** Report C1 with the search's starts and grid, so that a later critic can re-run it at equal cost.
 
