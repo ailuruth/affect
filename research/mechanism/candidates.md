@@ -1302,3 +1302,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DI2 | econometric exogeneity and invariance (new) | need as her own intervention and the invariance ledger | 3/2 | original (both) |
 | DI3 | representational drift (new) | anchored keys on a drifting code | 2/3 | — |
 | DI4 | articulatory phonology and task dynamics (new) | the voice as gestures on consequences | 2/2 | boldest (both) |
+
+## Core-operation round DJ (candidates/op-round-DJ/) (table written by the coordinator from two critiques, added 2026-12-15T06:03:49Z)
+
+**Round DJ (half pace; deepening; 2 designers; 2 critics CCDJ1–CCDJ2; no validation; 0 fatal). Most original and boldest: DJ2 (both). Finding: need's mark between her own choices is one readable, bounded quantity; one structure test for memory, cells and gestures; affect reads must drive nothing.**
+
+| Id | Deepens | Core | Serious (CCDJ1/2) | Named by |
+|---|---|---|---|---|
+| DJ1 | DI1 + DI2 + DI3 | one invariance lemma, a forward memory test and typed affect reads | 3/2 | — |
+| DJ2 | DI4 (+ DH4) | gestures learned by living, with a Doob leak and a variation budget | 4/3 | original and boldest (both) |

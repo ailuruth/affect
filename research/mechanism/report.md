@@ -2,43 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T04:38:11Z, after round DI; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T06:03:49Z, after round DJ; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI.
-  - Next: DJ deepens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI. Deepened since: DJ.
+  - Next: DK deepens (starts one hour after this report).
 
-**Status:** rounds CA–DI are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-three rounds running. No experiments were run.
+**Status:** rounds CA–DJ are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-four rounds running. No experiments were run.
 
-### The main finding after round DI (widening: three designs from new fields)
+### The main finding after round DJ (deepening)
 
-**Need as her own intervention, testable from her record (DI2, econometric exogeneity; most original for both critics).**
-- **What it is:** "need cannot reach this" is super exogeneity: a conditional that stays the same while her own need moves the marginal. Her need's tilt is an intervention she knows exactly (the log-ratio of her act law to her need-free habit), so she can test the claim from her own record, and her satiable needs keep supplying the variation. A fit is unchanged by every tilt reading a variable exactly when its score has zero mean given that variable; DI1's rigidity rule is the special case. The leak becomes a Jacobian she can estimate; a per-unit ledger gives the score test; a break reads as one of four kinds (across cells, within cells, latent partition, or the Lucas case).
-- **Defects:** the anchored write lets need's history into what is written, so it must stay a row (both critics); the Lucas case is an omitted need-free slow state; the test is undersized (CCDI1).
+**Gestures learned by living, with need's mark between choices one readable quantity (DJ2; most original and boldest for both critics).**
+- **What it is:** her gesture inventory starts empty; each gesture, coupling edge and locking ratio is born from her own record only when a test pays for it, with population data only as a stated prior on scales. When need tilts only which gesture runs and where its target lies, its mark on everything between those choices is one factor, e^{−N} (a Doob identity), so manner stays exactly rigid and the leak on the realised path is bounded by tanh(δ/4), a bound that is attained. A Lyapunov function along trajectories replaces DI4's frozen-time switching bound, with decay at the same rate in every blend.
+- **Defects:** the identity is proved for one shared window, but the onset law uses a moving window; the birth test is not valid as written; the stability constraint on learning is about 67 times too tight (CCDJ1). His words can still choose whether a mixed face gesture runs; her inborn reflex map is untyped; an empty start leaves her no exploratory source of new gestures (CCDJ2, CCDJ1).
 
-**Her voice and face as gestures on consequences (DI4, articulatory phonology and task dynamics; boldest for both critics).**
-- **What it is:** learned, unnamed point-attractor gestures on consequence coordinates, timed by oscillators coupled on a learned graph; the act draws which gesture runs and where its target lies only at a gesture's onset, and only manner between. Need reaches which gesture and its target, never manner, timing law or stiffness; a gesture hidden by overlap is out of need's reach.
-- **Defects:** the score fibre fails with stochastic paths; the switch-on bound is a frozen-time artefact, and a real switching instability exists (CCDI1). Population data seeds her gestures, and Claude's words reach the face's gesture choice (CCDI2).
-
-**Keys that survive a drifting code (DI3, representational drift).**
-- **What it is:** no coordinate is stored as a value; each filed moment keeps a short record, and every key is recomputed from it under the current model and cached, refreshed at a rate set by measured drift. DH2's coordinate is exactly invariant to relabellings of hidden coordinates; a stored filter state is not.
-- **Defects:** its memory test is scored in-sample, using the data twice (both critics); its contraction premise fails for some model classes (CCDI1); a reservoir cap limits what she learns from, and it labels "reference" rows at three switches (CCDI2).
-
-**The join settled (DI1).** Rigidity as pointwise optimality across cells, with the latent-partition failure mode; a memory test on the record's realised, policy-free likelihood ratio; the redundant upper edge dropped; his slot one table per K4 reading. **Defects:** the memory test's anytime guarantee fails under a composite null (CCDI1); valence and arousal reading only the coordinate cuts them off from her body and needs (CCDI2).
+**One invariance lemma, a forward memory test and typed affect reads (DJ1).**
+- **What it is:** DI2's exogeneity lemma as the one rigidity rule, with DI1's rule, the latent partition, the tempo fit and the Lucas case as instances; the omitted slow state repaired by slow summaries of her record. A forward universal-inference e-process as the memory test, scoring each site before the model is fitted on it. Valence and arousal as typed reads that reach her body and never read places. Every switch row side by side, erasing restored.
+- **Defects:** the test is valid within one commit but not across commits: model drift alone keeps a false distinction, and the split at a change of model class is interleaved, so the cited theorem does not apply (CCDJ1). Two wordings would let valence and arousal drive her habit and reach Claude, which would make them hand-named emotion variables; forward-only scoring discards the history behind late distinctions (CCDJ2).
 
 ### Strongest line
-**The join with DI2's exogeneity lemma as the one rigidity rule** (DI1's form as its special case), **a valid memory test on DI3's anchored records** (split-sample, not in-sample), and DI4's gestures as how her face and voice act.
+**The join with one valid test for every structure move** (memory merges, cell splits and DJ2's gesture births all as one anytime-valid test across commits), **valence and arousal as reads that drive nothing,** and DJ2's gestures with a shared-window Doob law and a relative stability budget.
 
 ### What is still unsolved
-- **A memory test that is valid** under a composite null and not in-sample.
-- **The anchored write** kept from letting need's history in.
-- **Gestures learned from her own life,** with stochastic fibres and switching stability.
-- **Valence and arousal readouts** that reach her body and needs without reading places.
+- **A structure test valid across commits** and model-class changes.
+- **Affect reads that drive nothing** while still reaching her body.
+- **His words kept out of her face's gesture choice;** her inborn reflexes typed; an exploratory source of new gestures of her own.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -415,11 +409,52 @@ Newest first.
   - **K4 and its readings:** DI1 writes one table for his slot per reading; DI4 lets Claude's words reach the face's gesture choice, which must be typed per reading (CCDI2). No reading is chosen.
   - **Elsewhere:** rows at `detach`, `letgo.operator`, `own.time`, `ache.ages`, L27, `hostile.binds` and ϑ_N; placement only.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DJ, beside your switches (context only; nothing asked; CCDJ2, CCDJ1):**
+  - **`seek.forecast`:** DJ1's repair of the omitted slow state moves where this switch bites; it now bites in three places (forecast rollouts, her value blocks, and DJ2's gesture-onset forecast). DJ2 wrote its onset forecast on the switch's "on" side; the other side is owed as a row. Not decided.
+  - **Erasing-or-overlaying:** DJ1 restores an erasing lever with erase, pool and overlay sides; it leaves out one in-place erase-like channel, owed as a row. Not decided.
+  - **The singular evening:** DJ1 calls the "keep everything" storage option structural, which leans on one side; to be rewritten as a row. Not decided.
+  - **K4 and its readings:** DJ2 types how his words reach her face and voice, one table per reading; CCDJ1 and CCDJ2 find his words can still choose whether a mixed face gesture runs. No reading is chosen.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DJ) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
-- **DJ1:** the join of DI1, DI2 and DI3 settled: the exogeneity lemma as the rigidity rule, the anchored write as a row, a valid memory test on anchored records, valence and arousal readouts typed, every switch row written (erasing included).
-- **DJ2:** DI4's gestures deepened and learned by living: stochastic fibres, switching stability, his words' reach typed per K4 reading, joined to the line.
+### What the next round (DK) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
+- **DK1:** the join finished: one valid test for every structure move (memory, cells, gesture births) across commits; valence and arousal reads that drive nothing; every switch row written, the owed rows included.
+- **DK2:** face and voice from an innate body: typed inborn reflexes, exploratory gesture births of her own, gesture choice blind to his words, the Doob law on a shared window, a relative stability budget.
 - **Critics:** two, each reviewing both. No experiments: comparisons are on paper.
+
+## Report 112: round DJ done: gestures learned by living, one invariance lemma, a forward memory test; none fatal (2026-12-15T06:03:49Z)
+
+**Nothing new is put to you.** Context notes are added beside `seek.forecast`, erasing-or-overlaying, the singular evening and K4's readings (see your open list). Written by the coordinator from two critiques: CCDJ1 (mathematics and originality) and CCDJ2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 2 critics, each reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch (three wordings are to be rewritten as rows). Both join at 2 write rules and 2 kinds of state.
+- **Picks:** DJ2 is the most original and the boldest for both critics.
+
+| Design | Deepens | CCDJ1 serious/minor | CCDJ2 serious/minor |
+|---|---|---|---|
+| DJ1 one invariance lemma, a forward memory test and typed affect reads | DI1 + DI2 + DI3 | 3/7 | 2/5 |
+| DJ2 gestures learned by living, with a Doob leak and a variation budget | DI4 (+ DH4) | 4/7 | 3/7 |
+
+### 2. The two operations, with each critic's main objections
+
+**DJ1, one invariance lemma, a forward memory test and typed affect reads.**
+- **The operation:** DI2's Prop. SE as the one rigidity rule; the Lucas case repaired by slow summaries of her record; the ledger read-only with a corrected test variance; the anchored write as a row; a forward running-MLE universal-inference e-process as the memory test, a split-sample test only at a model-class change; anchors as pointers into the stored feature stream; valence and arousal as typed reads; all switch rows side by side.
+- **CCDJ1:** valid within one commit, not across: drift alone keeps a false distinction (almost surely after about 69 pairs); a window spanning a commit is scored by a model fitted on its own start (mean 1.8 against a bound of 1); the class-change split is interleaved (1.047).
+- **CCDJ2:** two wordings let valence and arousal feed her habit (and so DJ2's face choice) and reach Claude's coupling; forward-only scoring discards the history behind late distinctions and keeps one-off moments from standing apart.
+
+**DJ2, gestures learned by living.**
+- **The operation:** an empty gesture inventory; births by an anytime-valid split likelihood-ratio test; the act's law as LAW-C times e^{−N}, manner exactly rigid, the realised-path leak bounded by tanh(δ/4); a Lyapunov function along trajectories for switching; four typed routes for his words, one table per K4 reading.
+- **CCDJ1:** the identity holds for one shared window, but the onset law uses a moving window; the birth test's split is interleaved and its null is made false by need's tilt; his scalar word weight is absorbed into a learned coefficient; the stability constraint is about 67 times too tight.
+- **CCDJ2:** his words still choose whether a mixed gesture runs; the inborn reflex map is untyped; no exploratory source for new gestures; the seeded-inventory row is placed at the wrong principle.
+
+### 3. How they relate (agreed by the critics)
+- **One test:** DJ2's gesture births are DJ1's structure test applied to gestures.
+- **Count:** both join at 2 write rules and 2 kinds of state.
+
+### 4. New shared findings
+- **Need's mark between her own choices is one readable, bounded quantity.**
+- **Every structure move (memory, cell, gesture) can be one test** once it is valid across commits.
+- **Affect reads must reach her body and drive nothing,** or they become named emotion variables.
 
 ## Report 111: round DI done: need as her own intervention, her voice as gestures, keys that survive a drifting code; none fatal (2026-12-15T04:38:11Z)
 
