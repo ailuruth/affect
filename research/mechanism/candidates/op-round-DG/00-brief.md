@@ -44,8 +44,8 @@ Every designer works independently; the critics reconcile them. A designer start
 
 | Critic | Angle | Reviews |
 |---|---|---|
-| CCDG1 | mathematics and internal consistency: shapes, well-definedness, claimed derivations and special cases re-derived, stability, what is learned versus set | DG1–DG4 |
-| CCDG2 | originality against prior work, read in the original (ML, neuroscience, physics, mathematics); what is genuinely new; expressivity against attention, SSMs, memories and each field's own standard operations | DG1–DG4 |
+| CCDG1 | mathematics and internal consistency (shapes, well-definedness, claimed derivations and special cases re-derived, stability, what is learned versus set), and originality against prior work read in the original, with expressivity against attention, SSMs, memories and each field's own standard operations | DG1–DG4 |
+| CCDG2 | the goal and principles: hand-coding (anything that names a situation counts), breadth of what could emerge, fit to brief.md's Principles (emotion from a rich learned state, reading the other through her own body, learning by living), seams | DG1–DG4 |
 
 Each critic:
 - gives the strongest form of each design first;
