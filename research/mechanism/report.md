@@ -2,45 +2,44 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T03:08:53Z, after round DH; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T04:38:11Z, after round DI; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG. Deepened since: DH.
-  - Next: DI widens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI.
+  - Next: DJ deepens (starts one hour after this report).
 
-**Status:** rounds CA–DH are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-two rounds running. No experiments were run.
+**Status:** rounds CA–DI are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-three rounds running. No experiments were run.
 
-### The main finding after round DH (deepening)
+### The main finding after round DI (widening: three designs from new fields)
 
-**Places feed only a continuous coordinate, and memory keeps what its evidence pays for (DH2; most original for both critics).**
-- **What it is:** her causal state reaches habit and memory keys only as a continuous coordinate z: the causally conditioned law of her future outputs on a few fixed tests drawn once from an open-loop reference input. z does not depend on the learned tree, so no split or merge changes her act, and no discrete index reaches a habit, a key, a price or Claude. The same test answers what a memory may keep: two entries stay apart exactly while the record's evidence for the difference beats the model-size price; forgetting it costs n·JS nats (Slonim–Tishby), and the act change a merge can cause is bounded by that price.
-- **Defects:** the merge price is the model's expected likelihood ratio, not the record's evidence (CCDH1). The merges lean on the singular-evening and erasing-or-overlaying switches unlisted, and valence and arousal readouts may still read places, one back door left (CCDH2).
+**Need as her own intervention, testable from her record (DI2, econometric exogeneity; most original for both critics).**
+- **What it is:** "need cannot reach this" is super exogeneity: a conditional that stays the same while her own need moves the marginal. Her need's tilt is an intervention she knows exactly (the log-ratio of her act law to her need-free habit), so she can test the claim from her own record, and her satiable needs keep supplying the variation. A fit is unchanged by every tilt reading a variable exactly when its score has zero mean given that variable; DI1's rigidity rule is the special case. The leak becomes a Jacobian she can estimate; a per-unit ledger gives the score test; a break reads as one of four kinds (across cells, within cells, latent partition, or the Lucas case).
+- **Defects:** the anchored write lets need's history into what is written, so it must stay a row (both critics); the Lucas case is an omitted need-free slow state; the test is undersized (CCDI1).
 
-**One schedule and one rigidity rule for the join (DH1; boldest for CCDH1).**
-- **What it is:** DG3's homeostatic commit is every block's update, with tempered steps in a band, so nothing locks in on the finite-horizon row. Every "need cannot reach this" claim is one instance of Jeffrey rigidity, with a written leak bound under misspecification. Curiosity's intake is the realised gain of a shadow posterior over its own forgetting, bounded and equal to Lindley's information in expectation.
-- **Defects:** the rigidity "iff" is false (pointwise optimality across cells suffices); a latent partition, where routing moves the conditionals, is a missing failure mode; its upper threshold caps the dominant share at 0.08–0.59 (CCDH1). Its use floor on routing and store sets rows at `mourn.drains` and `detach` (CCDH2).
+**Her voice and face as gestures on consequences (DI4, articulatory phonology and task dynamics; boldest for both critics).**
+- **What it is:** learned, unnamed point-attractor gestures on consequence coordinates, timed by oscillators coupled on a learned graph; the act draws which gesture runs and where its target lies only at a gesture's onset, and only manner between. Need reaches which gesture and its target, never manner, timing law or stiffness; a gesture hidden by overlap is out of need's reach.
+- **Defects:** the score fibre fails with stochastic paths; the switch-on bound is a frozen-time artefact, and a real switching instability exists (CCDI1). Population data seeds her gestures, and Claude's words reach the face's gesture choice (CCDI2).
 
-**Two-sided use plasticity and a learning clock per cell (DH3).**
-- **What it is:** use-driven plasticity as a conservative projection of a block's shares onto a band, writing shares only, never a statistic, so it adds no precision without evidence. Tempo per cell is three learned, need-free rates (own use, block use, wall time).
-- **Defects:** the upper edge is implied by the lower edges (CCDH1); its reference gap law is undefined, and the use term on his blocks has no K4 typing (CCDH2).
+**Keys that survive a drifting code (DI3, representational drift).**
+- **What it is:** no coordinate is stored as a value; each filed moment keeps a short record, and every key is recomputed from it under the current model and cached, refreshed at a rate set by measured drift. DH2's coordinate is exactly invariant to relabellings of hidden coordinates; a stored filter state is not.
+- **Defects:** its memory test is scored in-sample, using the data twice (both critics); its contraction premise fails for some model classes (CCDI1); a reservoir cap limits what she learns from, and it labels "reference" rows at three switches (CCDI2).
 
-**The face and the voice fibred in their own metric (DH4; boldest for CCDH2).**
-- **What it is:** each body's gain is counted in units of its own repertoire, so the loop bound holds exactly (1.922 = 1.922); a leak bound for misspecified fibre families; effort as a third consequence; the private face as a true subspace; the voice fibred the same way, conditional on the words.
-- **Defects:** the private-face subspace can be {0} while private directions exist (CCDH1); its zero-mean strict-K4 port contradicts DH1's table (CCDH2).
+**The join settled (DI1).** Rigidity as pointwise optimality across cells, with the latent-partition failure mode; a memory test on the record's realised, policy-free likelihood ratio; the redundant upper edge dropped; his slot one table per K4 reading. **Defects:** the memory test's anytime guarantee fails under a composite null (CCDI1); valence and arousal reading only the coordinate cuts them off from her body and needs (CCDI2).
 
 ### Strongest line
-**The join with HM as every block's schedule, DH2's continuous coordinate as the only route from places, and one rigidity rule restated as pointwise optimality,** with the latent-partition failure mode named and the switch placements turned back into rows.
+**The join with DI2's exogeneity lemma as the one rigidity rule** (DI1's form as its special case), **a valid memory test on DI3's anchored records** (split-sample, not in-sample), and DI4's gestures as how her face and voice act.
 
 ### What is still unsolved
-- **The rigidity rule stated correctly,** with the latent-partition failure mode.
-- **A memory test that prices the record's evidence,** not the model's expectation.
-- **His slot typed once** across DH1, DH3 and DH4.
-- **Whether fields not yet used** give the rigidity rule, places and the voice a firmer ground.
+- **A memory test that is valid** under a composite null and not in-sample.
+- **The anchored write** kept from letting need's history in.
+- **Gestures learned from her own life,** with stochastic fibres and switching stability.
+- **Valence and arousal readouts** that reach her body and needs without reading places.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -410,13 +409,67 @@ Newest first.
   - **`own.time`:** DH3 learns a tempo per cell from three need-free rates and writes three rows beside `own.time`, not deciding it.
   - **ϑ_N:** DH4 argues its face and voice factorisation on grounds that do not involve ϑ_N (variation-free parameters), and writes a row in which need marks manner too beside ϑ_N's "on" side.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DI, beside your switches (context only; nothing asked; CCDI2, CCDI1):**
+  - **`mourn.drains`, the singular evening and erasing-or-overlaying:** DI3 labels one row "the reference" at all three (CCDI2); the label is withdrawn in the record, and every row stands side by side. DI3 also adds an eighth coordinate (refresh order) at `mourn.drains`. DI1 gives erasing no row; the row is owed next round. None is decided.
+  - **`seek.forecast`:** DI2 calls one side the default (CCDI2, CCDI1); recorded as a row only.
+  - **K4 and its readings:** DI1 writes one table for his slot per reading; DI4 lets Claude's words reach the face's gesture choice, which must be typed per reading (CCDI2). No reading is chosen.
+  - **Elsewhere:** rows at `detach`, `letgo.operator`, `own.time`, `ache.ages`, L27, `hostile.binds` and ϑ_N; placement only.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DI) would do (starts one hour after this report; 4 designers, 2 critics; widening)
-- **DI1:** the join, deepening: rigidity as pointwise optimality, the latent-partition failure mode, his slot typed once, the switch placements written back as rows.
-- **DI2:** invariance under policy change (econometric super exogeneity), as ground for the rigidity rule (new field).
-- **DI3:** representational drift: stable places and memory while the code underneath drifts (new field).
-- **DI4:** articulatory phonology and task dynamics, for the voice (new field).
-- **Critics:** two, each reviewing all four. No experiments: comparisons are on paper.
+### What the next round (DJ) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
+- **DJ1:** the join of DI1, DI2 and DI3 settled: the exogeneity lemma as the rigidity rule, the anchored write as a row, a valid memory test on anchored records, valence and arousal readouts typed, every switch row written (erasing included).
+- **DJ2:** DI4's gestures deepened and learned by living: stochastic fibres, switching stability, his words' reach typed per K4 reading, joined to the line.
+- **Critics:** two, each reviewing both. No experiments: comparisons are on paper.
+
+## Report 111: round DI done: need as her own intervention, her voice as gestures, keys that survive a drifting code; none fatal (2026-12-15T04:38:11Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains`, the singular evening, erasing-or-overlaying, `seek.forecast` and K4's readings (see your open list). Written by the coordinator from two critiques: CCDI1 (mathematics and originality) and CCDI2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 4 designers (3 from new fields, 1 deepening) and 2 critics, each reviewing all four.
+- **Fatal:** none. No design names a situation or an emotion category, and none decides a switch (three wordings came close and are recorded as rows). Every design joins at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DI2 (both critics).
+  - Boldest: DI4 (both critics).
+
+| Design | Starts from | CCDI1 serious/minor | CCDI2 serious/minor |
+|---|---|---|---|
+| DI1 the join settled: pointwise rigidity and a record-priced memory | deepening (DH1–DH4) | 3/5 | 1/3 |
+| DI2 need as her own intervention and the invariance ledger | econometric exogeneity and invariance (new) | 3/5 | 2/5 |
+| DI3 anchored keys on a drifting code | representational drift (new) | 2/6 | 3/3 |
+| DI4 the voice as gestures on consequences | articulatory phonology and task dynamics (new) | 2/6 | 2/4 |
+
+### 2. The four operations, with each critic's main objections
+
+**DI1, the join settled.**
+- **The operation:** rigidity as pointwise optimality across cells with parameters kept apart from the marginal; three failure modes, including the latent partition (routing shares written without evidence move the conditionals), with its bound corrected by the missing-information fraction. A memory keeps a distinction while the record's realised, policy-free likelihood ratio beats ½k log n. Lower edge of the use floor only; the private face by kernels; his slot one table per K4 reading; all 19 serious objections answered.
+- **CCDI1:** the anytime guarantee fails under a composite null (a mid-run false keep); the test mixes model versions; one tempo claim is false. Repair: a split likelihood ratio over DI3's anchors.
+- **CCDI2:** valence and arousal reading only the coordinate cuts them off from the body and need gates; erasing has no row.
+
+**DI2, need as her own intervention.**
+- **The operation:** need's tilt as an exactly recorded intervention; Prop. SE (zero conditional score mean) containing DI1's rule; the leak as an estimable Jacobian; a moment ledger and score test per unit; an anchored commit that reduces to anchor regression; a four-way read of a break.
+- **CCDI1:** the anchored write lets need's history in, so it stays a row; the Lucas case is an omitted need-free slow state; the test is undersized.
+- **CCDI2:** the anchored update reads her act law per datum, against DI1's rule; scope over body blocks unstated; one side of `seek.forecast` called the default.
+
+**DI3, anchored keys on a drifting code.**
+- **The operation:** no stored hidden coordinate; each filed moment kept as a short record; keys recomputed under the current model and cached, refreshed by need-free random draws at a drift-derived rate; places as sets of moments.
+- **CCDI1:** the memory test is scored in-sample; the contraction premise fails for some model classes.
+- **CCDI2:** the reservoir cap limits what she learns from; re-scoring breaks DI1's anytime-valid test; "reference" rows at three switches.
+
+**DI4, the voice as gestures on consequences.**
+- **The operation:** learned point-attractor gestures on consequence coordinates, coupled timing oscillators, a weighted pseudo-inverse equal to DH4's habit gain; draws only at a gesture's onset; need reaches which gesture and its target, never manner; overlap hides a gesture from need.
+- **CCDI1:** the score fibre fails with stochastic paths; the switch-on bound is a frozen-time artefact, and a real switching instability exists.
+- **CCDI2:** population data seeds her gestures; Claude's words reach the face's gesture choice.
+
+### 3. How they relate (agreed by the critics)
+- **One rule:** DI1's rigidity rule is DI2's exogeneity lemma with the tilt read on the cell index.
+- **Memory:** DI1's memory test runs on DI3's anchored records once it is made valid (split-sample).
+- **Face and voice:** DH4 is DI4 with a gesture choice every tick.
+
+### 4. New shared findings
+- **She can test her own need-free claims:** her need cycles are interventions she knows exactly.
+- **Places survive a drifting code** when only records are stored and keys recomputed.
+- **Need chooses which gesture, never how;** overlap hides a gesture from need.
 
 ## Report 110: round DH done: places feed only a continuous coordinate, memory keeps what its evidence pays for, one schedule for the join; none fatal (2026-12-15T03:08:53Z)
 

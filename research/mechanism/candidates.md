@@ -1291,3 +1291,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DH2 | deepening | the morph coordinate and what a memory keeps | 3/2 | original (both) |
 | DH3 | deepening | two-sided use plasticity and a clock per cell | 3/2 | — |
 | DH4 | deepening | the face and voice fibred in their own metric | 3/1 | boldest (CCDH2) |
+
+## Core-operation round DI (candidates/op-round-DI/) (table written by the coordinator from two critiques, added 2026-12-15T04:38:11Z)
+
+**Round DI (half pace; widening: 3 of 4 from new fields; 4 designers; 2 critics CCDI1–CCDI2; no validation; 0 fatal). Most original: DI2 (both). Boldest: DI4 (both). Finding: she can test her own need-free claims; places survive a drifting code; need chooses which gesture, never how.**
+
+| Id | Starts from | Core | Serious (CCDI1/2) | Named by |
+|---|---|---|---|---|
+| DI1 | deepening | the join settled: pointwise rigidity and a record-priced memory | 3/1 | — |
+| DI2 | econometric exogeneity and invariance (new) | need as her own intervention and the invariance ledger | 3/2 | original (both) |
+| DI3 | representational drift (new) | anchored keys on a drifting code | 2/3 | — |
+| DI4 | articulatory phonology and task dynamics (new) | the voice as gestures on consequences | 2/2 | boldest (both) |
