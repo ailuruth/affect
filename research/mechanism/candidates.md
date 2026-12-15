@@ -1360,3 +1360,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DO2 | ecological psychology and tau theory (new) | closure invariants read from the flow | 3/3 | boldest (CCDO2) |
 | DO3 | singularity theory of smooth maps (new) | where her body map folds: a certified singular atlas | 3/2 | boldest (CCDO1) |
 | DO4 | canalisation and developmental robustness (new) | canalisation as learned consequence shrinkage | 3/3 | original (both) |
+
+## Core-operation round DP (candidates/op-round-DP/) (table written by the coordinator from two critiques, added 2026-12-15T14:47:06Z)
+
+**Round DP (half pace; deepening; 2 designers; 2 critics CCDP1–CCDP2; no validation; 0 fatal). Most original: DP2 (both). Boldest: DP1 (both). Finding: buffering that never amplifies, at a stated price; reading the other keeps every branch of her body; buffering and memory share one evidence of consequence.**
+
+| Id | Deepens | Core | Serious (CCDP1/2) | Named by |
+|---|---|---|---|---|
+| DP1 | DO1 + DO3 + DO2 | one branch-true reading on a per-block atlas | 4/2 | boldest (both) |
+| DP2 | DO4 + DO1's memory | canalisation on one consequence evidence, one clock, decomposed scope | 5/3 | original (both) |

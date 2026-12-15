@@ -2,42 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T13:13:38Z, after round DO; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T14:47:06Z, after round DP; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO.
-  - Next: DP deepens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO. Deepened since: DP.
+  - Next: DQ deepens (starts one hour after this report, the last round started at half pace); DR then widens under the daily pace.
 
-**Status:** rounds CA–DO are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-nine rounds running. No experiments were run.
+**Status:** rounds CA–DP are done. No operation is fatal, and none names a situation or builds an emotion category: forty rounds running. No experiments were run.
 
-### The main finding after round DO (widening: three designs from new fields)
+### The main finding after round DP (deepening)
 
-**Canalisation as learned consequence shrinkage (DO4, canalisation and developmental robustness; most original for both critics).**
-- **What it is:** each tick her proposed next state is compared with her own lived forecast; the deviation passes through a learned per-direction spike-and-slab posterior mean, so small deviations along directions where her life showed variation leading nowhere are shrunk and large ones pass. Depth is a leaky log Bayes factor on the variation she actually expressed, so a buffer cannot deepen by suppressing itself. Release is local, slow or global (one log-odds rising when many directions deviate together, like a capacitor of hidden variation). Cryptic drift builds inside buffers; assimilation follows. It changes how much her state varies, not where it goes; it is the dual of EWC.
-- **Defects:** the plateau's edge amplifies (slope up to 5.6) and cryptic drift builds exactly there; a size mixture mixed with a direction-level Bayes factor; no fixed basis for per-direction scales (CCDO1). "Consequence" too narrow, so buffering could erode contagion and homeostasis; the depth leak runs on the world clock; depth pools all sources (CCDO2).
+**Canalisation on one evidence of consequence (DP2; most original for both critics).**
+- **What it is:** shrinkage split into a size level (a log-concave prior) and a direction level (a function of a depth matrix), so by Brascamp–Lieb the slope is below one at every depth and buffering never amplifies; the price is stated (a large deviation passes minus the buffer's width). Scales and depth stored as matrices, so no basis needs fixing; the evidence's trace is the exact log Bayes factor. One need-free consequence vector (self-view, body values, outside returns read through her body, her own later deviations) serves buffering and memory, so a direction that predicts what follows never deepens and contagion and self-regulation are kept. A learned global–local change filter for release; one clock; a closed-form detection-probability horizon; lasting quantities split by source.
+- **Defects:** the size level's dead zone wipes out small persistent signals (contagion included), against its own claim; evidence summed window by window, so the bar for keeping a direction never falls (+45 pooled against −83 summed); depth now scales down large deviations too; the minimum count breaks its own horizon rule (CCDP1). The small-size cut-off shrinks faint mimicry and needs a 62% larger held push to move her; the K4 table covers only the evidence; its "from him" rule differs from DP1's (CCDP2).
 
-**Where her body's map folds (DO3, singularity theory; boldest for CCDO1).**
-- **What it is:** a certified atlas of where her learned forward map loses rank (folds, cusps, edges of her image), typed from jets and certified by topological degree across the posterior; units sit on certified strata with tubes; inversion keeps every command branch instead of their mean (which attention would return); credit has a square-root step near a fold; a return beyond her image's edge cannot be hers.
-- **Defects:** for fewer commands than returns, branch counts change on the focal set, not on the critical set; the square-root step is exact only on the stratum; with plant reads in the joint map there are no strata (CCDO1). His responses inside her body map escape K4 (CCDO2).
-
-**Closure invariants read from the flow (DO2, ecological psychology and tau theory; boldest for CCDO2).**
-- **What it is:** learned gaps read only by log-jet invariants (Lee's 1/τ and a bounded τ̇), each rate scaled by the most her own commands could change that gap (generalising Warren's π-numbers and Fajen's ideal-over-maximum); couplings as a posterior over which partner a gap's log is an affine image of; exactly 2m−1 invariants under unknown gains and clock rate; at contact a read coordinate's rate gives the latent gap's.
-- **Defects:** two unrelated steady closures score 19–26 nats of coupling from trend alone; the gauge group is not the one her read gauges induce; no body time unit for gaps she cannot move (CCDO1). Its rate tokens are not typed against the rate-free memory (CCDO2).
-
-**One reading, one clock, one scope (DO1).** One frozen, state-free reading of everything from outside; units certified by ordered singular values with a Weyl complement null; a local consequence head for unlived regions; one detectability horizon; per-basin bounds. **Defects:** its basin-crossing case cannot occur as stated (only one basin past the saddle-node); a posterior-mean reading fails where her map folds (CCDO1); the frozen reading reads nothing true where her body is ambiguous (CCDO2).
+**One reading that keeps every branch (DP1; boldest for both critics).**
+- **What it is:** what comes from outside is read as the law of her own body's coordinates given the sample, with every branch kept ("the state of hers that would show this"); downstream laws read it only as branch-weighted expectations; one certified atlas per sensor block, plant reads apart, the joint map never certified; branch counts change on critical values of each block's normal endpoint map; one root formula for credit; DO2's closure tokens on a window clock, coupling scored on detrended residuals; his responses as response blocks outside her body map, one table per K4 reading.
+- **Defects:** where a new branch appears the split jumps and the proposal weight blows up; the rule misses the command box's edges; branches from the state and prior mixture sit in no atlas; the gain grows like one over noise where two branches tie (CCDP1). Only need-free states of hers can be read, so a display her body makes only under a deficit has nothing to be read as; a guest's face read under her habit toward him (CCDP2).
 
 ### Strongest line
-**The join of DO1 and DO3:** one reading of what comes from outside as a mixture over her body map's branches on a per-block certified singular atlas (DO1's units are DO3's tubes without cores), with DO2's closure invariants typed as rate tokens; and DO4's canalisation inside the join, on one evidence of consequence and one clock.
+**DP2 inside DP1 as one operation:** one continuous, completely certified branch reading of what comes from outside, and canalisation on pooled evidence with a size level that knows which variation is signal, one rule for what comes from him, and every learned part typed per K4 reading.
 
 ### What is still unsolved
-- **A reading that stays true where her body is ambiguous or folds.**
-- **Coupling that is not fooled by trend.**
-- **Buffering that does not erode contagion or self-regulation,** with its clock and sources typed.
+- **A reading continuous across branch births,** complete at the box edges, and able to read states of hers that occur only under a deficit.
+- **Buffering that keeps faint, persistent signals** such as mimicry and contagion.
+- **One rule for what comes from him,** shared by reading and buffering.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -454,11 +449,52 @@ Newest first.
   - **`own.time`:** DO2's coupling counts and DO4's depth leak fade on the world clock without that placement being written (CCDO2). Owed as rows. Not decided.
   - **K4 and its readings:** DO3 places his responses inside her body map, where they would escape K4 (CCDO2); DO1's frozen reading of him uses his habits for any face. No reading is chosen.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DP, beside your switches (context only; nothing asked; CCDP2, CCDP1):**
+  - **`mourn.drains`:** DP2 splits every lasting quantity by source, and switch rows act only on what came from him; CCDP2 finds its rule for "from him" fixes what this switch reaches, and differs from DP1's rule. One rule is owed. Not decided.
+  - **Guests:** DP1 reads a guest's face under her habit toward him (identity averaged by how often she lived it), which would silently settle the guests' templates question (CCDP2). To be written as rows. Not decided.
+  - **K4 and its readings:** DP1 tables his responses per reading (D172, (i), (ii-a), (ii-b), (iii), (P)); DP2's table covers only the evidence, while the rest of what the buffer learns uses his face under every reading (CCDP2). No reading is chosen.
+  - **`own.time`:** DP2 routes every world-time increment through one stated clock. Not decided.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DP) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
-- **DP1:** one reading: DO1's frozen reading as a branch mixture on a per-block singular atlas (DO3), DO2's closure invariants typed as rate tokens against the rate-free memory, his responses kept outside her body map and typed per K4 reading.
-- **DP2:** canalisation inside the join: DO4 on one evidence of consequence (contagion and self-regulation kept), one clock, sources kept apart, the edge amplification repaired; DO1's memory horizon as detection probability.
-- **Critics:** two, each reviewing both. No experiments: comparisons are on paper.
+### What the next round (DQ) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
+- **DQ1:** one continuous reading: smooth across branch births, complete at the command box's edges and for branches from the state and prior mixture, bounded gain at ties, able to read deficit-only states of hers without reading need; guests typed apart.
+- **DQ2:** canalisation that keeps faint signals: pooled evidence, a size level that knows which variation is signal, depth that never scales down large deviations, one "from him" rule shared with DQ1, every learned part typed per K4 reading.
+- **Critics:** two, each reviewing both. No experiments: comparisons are on paper. Round DR (widening) follows under the daily pace.
+
+## Report 118: round DP done: one reading that keeps every branch, canalisation on one evidence of consequence; none fatal (2026-12-15T14:47:06Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains`, guests, K4's readings and `own.time` (see your open list). Written by the coordinator from two critiques: CCDP1 (mathematics and originality) and CCDP2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 2 critics, each reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch. DP2 fits inside DP1 as one operation: 2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment.
+- **Picks:** most original DP2 (both critics); boldest DP1 (both critics).
+
+| Design | Deepens | CCDP1 serious/minor | CCDP2 serious/minor |
+|---|---|---|---|
+| DP1 one branch-true reading on a per-block atlas | DO1 + DO3 + DO2 | 4/9 | 2/4 |
+| DP2 canalisation on one consequence evidence, one clock, decomposed scope | DO4 + DO1's memory | 5/9 | 3/5 |
+
+### 2. The two operations, with each critic's main objections
+
+**DP1, one branch-true reading.**
+- **The operation:** the embedded law of her body's coordinates given the sample, every branch kept, admitted on within-branch spread; importance sampling from atlas-seeded fixed nodes; per-block atlases; branch counts on critical values of each block's normal endpoint map; one root credit formula; RD-Z restated on her state's equilibrium map; DO2's tokens on a window clock with detrended coupling and a cross-window test; his responses outside her body map; a detection-probability horizon; scope by source.
+- **CCDP1:** the split jumps at a branch birth and the proposal weight blows up; the box edges and singular strata are missed; state and prior branches sit in no atlas; the gain blows up at ties, uncaught by admission.
+- **CCDP2:** only need-free states of hers can be read, so a deficit-only display has nothing to be read as; a guest read under her habit toward him.
+
+**DP2, canalisation on one consequence evidence.**
+- **The operation:** two-level shrinkage with a Brascamp–Lieb slope bound (0.9000 against 1.45–5.55 before) and its stated price; matrix scales and depth; one need-free consequence vector for buffering and memory with a √(log n/n) predictivity threshold; a one-tick-late global–local change filter; one clock; closed-form detection horizon; lasting quantities split by source.
+- **CCDP1:** the lived span cannot be split by block as written; the dead zone wipes out small persistent signals; window-summed evidence never lowers the bar; depth scales down large deviations; the minimum count breaks its horizon rule. Both detection formulas confirmed.
+- **CCDP2:** the small-size cut-off shrinks faint mimicry (62% larger push needed); the K4 table covers only the evidence; its "from him" rule fixes what `mourn.drains` reaches and differs from DP1's.
+
+### 3. How they relate (agreed by the critics)
+- **One operation:** DP2 fits inside DP1 once the seams close (DP1's horizon and clock kept; the fold atlas run on the buffered flow).
+- **One rule for what comes from him** is owed to both.
+
+### 4. New shared findings
+- **Buffering can be made never to amplify,** at a stated price for large deviations.
+- **Reading the other must keep every branch of her own body,** and read only through expectations over branches.
+- **What buffers and what remembers can share one evidence of consequence.**
 
 ## Report 117: round DO done: canalisation as learned shrinkage, where her body's map folds, closure invariants from the flow; none fatal (2026-12-15T13:13:38Z)
 
