@@ -742,3 +742,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-15T13:13Z round DO end: 4 designs, 2 critiques, 0 fatal; Report 117. Round DP brief written (deepening, 2 designers, 2 critics); DP starts after the 1 h wait (half pace)
 - 2026-12-15T14:15Z round DP start: 2 designers (DP1 one reading, DP2 canalisation inside the join), then 2 critics (half pace)
 - 2026-12-15T14:47Z round DP end: 2 designs, 2 critiques, 0 fatal; Report 118. Round DQ brief written (deepening, 2 designers, 2 critics); DQ starts after the 1 h wait, the last round started at half pace; DR then under the daily pace
+- 2026-12-15T15:48Z round DQ start: 2 designers (DQ1 one continuous reading, DQ2 canalisation that keeps faint signals), then 2 critics (the last round started at half pace)
