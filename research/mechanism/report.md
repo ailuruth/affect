@@ -2,38 +2,43 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T07:36:03Z, after round DK; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T09:02:08Z, after round DL; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI. Deepened since: DJ, DK.
-  - Next: DL widens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL.
+  - Next: DM deepens (starts one hour after this report).
 
-**Status:** rounds CA–DK are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-five rounds running. No experiments were run.
+**Status:** rounds CA–DL are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-six rounds running. No experiments were run.
 
-### The main finding after round DK (deepening)
+### The main finding after round DL (widening: three designs from new fields)
 
-**Face and voice from an innate body (DK2; most original and boldest for both critics).**
-- **What it is:** only two inborn reflex classes, each with its output fixed by the body's physics (relief of a body deficit through the plant; pure stiffening on sudden sensory change); no inborn coupling may output a face or voice configuration, and a table says which entries are structural and why. An inborn oscillator drives exploration over the body's own movement modes, steered by the line's curiosity. Gesture births are tested conditioning on her recorded choices, so need's tilt cancels; her own untilted choices carry no new evidence, so exploration gives coverage and units come from where her body's response is stable. No word term in any choice. A Doob law exact on non-overlapping planning epochs; a stability budget about 133 times looser than DJ2's.
-- **Defects:** a learned law of his words enters every onset law, so "word-blind" is false as written; if the birth null holds her exact body, no unit can be born from the body (repair: units read from her learned forward model); the stability result is classical (Corach–Porta–Recht, the Thompson metric) (CCDK1). One reflex class is body physics only if typed against FB, and the design reads it both ways; the oscillator runs at a fixed rate for life, moving her face with no state behind it; under today's placeholder face, units would sit at its limits (CCDK2).
+**A memory that forgets by dominance, not by time (DL2, hysteresis and rate-independent operators; most original for both critics).**
+- **What it is:** a bank of play operators on learned, need-free directions of her state; each play is the proximal step of a cost charged per unit of change, not per unit of time. Its state depends only on the order of her dominant past extremes: a smaller swing is wiped out by a larger one, and returning to an earlier turning point restores the earlier state. Readers learn a Preisach density by a convex fit; channels are born and die by the line's one structure test, so she starts with none. Where her body model is hysteretic, it has an exact inverse.
+- **Defects:** it is rate-independent in its input, not in her history, because that input is a time-filtered state, so dwell can still change the result (CCDL1). Its no-creep version is called structural while every release row breaks it (CCDL2).
 
-**One stratified test across model versions, and reads that drive nothing (DK1).**
-- **What it is:** every structure move (memory, cells, gesture births) uses one stratified e-process; each window is scored by a model version frozen before it began, so drift, model-class changes and a slowly changing world cannot keep a false distinction; need's tilt cancels by conditioning on recorded acts. Late distinctions from a family fixed in advance keep their history at log(1/π) nats; what no drift-valid test can see is stated. Valence and arousal read her body in every cell and drive nothing. All owed switch rows written.
-- **Defects:** valid, but the stratified product is in the record (Turner and Grünwald, 2023), the learner-set strata being new; each stratum pays about (k/2)·log n of power, so with short epochs late distinctions lose their history (CCDK1). One merge row alone decides cross-epoch distinctions and is a switch coordinate (CCDK2).
+**The shape of what persists, read only through stable vectorisations (DL4, persistent homology; boldest for both critics).**
+- **What it is:** at each commit her model runs open loop under the need-free reference input; persistent homology on a distance-to-measure filtration of what it visits; the act sees the shape only as persistence images over several time rates, a continuous phase on each persistent loop, and the distance to her world's mass. A feature weighs exactly zero below the stability theorem's error budget; Betti numbers, clusters and Mapper nodes feed nothing.
+- **Defects:** the stability budget is a worst-case bound fed a single estimate (repair: a bootstrap confidence band) (CCDL1); her body is left out of the cloud (CCDL2).
 
-**Shared serious finding (CCDK1):** both birth tests fit one fixed parameter set, but she acts with parameters updated every commit, so her own learning can cause a false birth (after about 100 segments). Repair: condition on the parameters she executed with.
+**One lived metric for every comparison (DL3, perceptual learning).**
+- **What it is:** every comparison between moments uses G = G₀ plus the Fisher information of what follows, over her own posterior of where she is; as a Gaussian kernel this is attention over her record. G − G₀ = Σ⁻¹Cov(E[ζ|z,c])Σ⁻¹, with Feldman–Griffiths–Morgan's perceptual magnet as its one-dimensional case. Exposure sets the ceiling, consequence fills it; the floor G₀ and a never-iterated magnet map keep any category from forming.
+- **Defects:** the floor's weight against the warp is a hidden constant (CCDL1); the metric can sharpen but never blur, and the argument is wrong (CCDL2).
+
+**The join conditioned on what she executed (DL1).** Every factor conditions on her executed parameter version, closing the false-birth defect of both round-DK designs; a measured model-change map keeps power on short epochs under one tested regime assumption; the merge row split from the switch coordinate; exploration following her body model's uncertainty; one word law fixed at birth. **Defects:** with more muscles than perceived dimensions every cell counts as quantal; the null is not the complement; the regime detector misses changes that move with group membership (CCDL1). On a near-linear face under the strict rows, almost nothing is learned (CCDL2).
 
 ### Strongest line
-**The join with one stratified test conditioned on her executed parameters, a drift-bounded null for power, the merge row split from the switch coordinate, and DK2's innate body** with reflexes typed against FB, an exploration rate set by her body model's uncertainty, and units read from her learned forward model.
+**The join with one lived metric for body and memory** (DL1's quantal cells and DL3's metric are the same pulled-back Fisher object), **DL2's dominance memory as the line's one genuinely new state, made rate-independent in her history,** and DL4's shape as a read.
 
 ### What is still unsolved
-- **Births not caused by her own learning,** and power on short epochs.
-- **Her words-free face** made exact, and an exploration rate with a state behind it.
-- **Whether new fields** give her categories, history-dependent state and shape a firmer ground.
+- **Rate-independence in her history,** not just in a filtered input; creep as a learned rate.
+- **A metric that can narrow as well as sharpen,** with its floor learned.
+- **A repertoire on a near-linear face** under the strict rows.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -424,13 +429,67 @@ Newest first.
   - **Erasing-or-overlaying:** DK1's unweighted family of in-place forks comes close to leaning on one side (CCDK2); to be weighted as a row. Not decided.
   - **K4 and its readings:** DK2 makes gesture choice blind to his words, which act only through the render and a timing port; CCDK1 finds a learned law of his words still enters every onset law. No reading is chosen.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DL, beside your switches (context only; nothing asked; CCDL2, CCDL1):**
+  - **`ache.ages`, `mourn.drains`, `detach` and erasing-or-overlaying:** DL2's hysteresis memory forgets by dominance, not by time; it writes a creep row (slow release) at `ache.ages` and `mourn.drains`, witness rows at `detach` and the store's retention, and an erase-by-reset row. CCDL2 finds its no-creep version wrongly called structural; the repair makes creep one learned rate per channel, zero one allowed value. Not decided.
+  - **The singular evening:** DL1 makes its scope an explicit coordinate of that switch row, no longer a hyperparameter. Not decided.
+  - **K4 and its readings:** under the strict rows on today's near-linear face, DL1's repertoire may be almost empty; CCDL2's repair writes out a component that learns from his responses to her, per K4 reading. No reading is chosen.
+  - **ϑ_N:** DL4 keeps the shape of her lived record as a read only, as a row beside ϑ_N; DL3 writes need's route into its metric (which moments she lived) as two rows. Not decided.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DL) would do (starts one hour after this report; 4 designers, 2 critics; widening)
-- **DL1:** the join repaired (deepening): births conditioned on executed parameters, a drift-bounded null, the merge row split from the switch coordinate, reflexes typed, the exploration rate from her body model's uncertainty, the word law fixed.
-- **DL2:** hysteresis and rate-independent operators (new field): history-dependent state without a clock.
-- **DL3:** perceptual learning and categorical perception (new field): how distinctions sharpen where they matter, with nothing named.
-- **DL4:** topological data analysis and persistent homology (new field): the shape of her state and record, and what persists.
-- **Critics:** two, each reviewing all four. No experiments: comparisons are on paper.
+### What the next round (DM) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
+- **DM1:** the join with one lived metric: DL1 repaired and joined with DL3 (quantal cells and the lived metric as one object), able to narrow as well as sharpen, its floor learned; the regime detector within groups; a repertoire on a near-linear face.
+- **DM2:** the dominance memory deepened: DL2 made rate-independent in her history, creep as a learned rate per channel, joined to the line, with DL4's shape (body included) as its read.
+- **Critics:** two, each reviewing both. No experiments: comparisons are on paper.
+
+## Report 114: round DL done: a memory that forgets by dominance, the shape of what persists, one lived metric; none fatal (2026-12-15T09:02:08Z)
+
+**Nothing new is put to you.** Context notes are added beside `ache.ages`, `mourn.drains`, `detach`, erasing-or-overlaying, the singular evening, K4's readings and ϑ_N (see your open list). Written by the coordinator from two critiques: CCDL1 (mathematics and originality) and CCDL2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 4 designers (3 from new fields, 1 deepening) and 2 critics, each reviewing all four.
+- **Fatal:** none. No design names a situation or an emotion category, and none decides a switch. Every design, and all four together, join at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DL2 (both critics).
+  - Boldest: DL4 (both critics).
+
+| Design | Starts from | CCDL1 serious/minor | CCDL2 serious/minor |
+|---|---|---|---|
+| DL1 the join conditioned on what she executed | deepening (DK1, DK2) | 3/5 | 2/6 |
+| DL2 a learned Preisach memory of dominant extremes | hysteresis and rate-independent operators (new) | 1/6 | 1/5 |
+| DL3 the lived metric: consequence Fisher through her own magnet | perceptual learning and categorical perception (new) | 1/6 | 1/5 |
+| DL4 the shape of what persists, read through stable vectorisations | topological data analysis and persistent homology (new) | 1/5 | 1/5 |
+
+### 2. The four operations, with each critic's main objections
+
+**DL1, the join conditioned on what she executed.**
+- **The operation:** every factor conditioned on everything she set, including the parameter version she acted with (false growth 12.0 nats to ≤ 0); forward-model tests and outside-driver tests split; units read from certified regions where her motor noise is below what she perceives; a measured model-change map with a tested regime assumption (price per stratum 0.02–0.10 nats); merge row split; reflex class B need-free on plant variables; exploration by per-direction body uncertainty; one word law fixed at birth.
+- **CCDL1:** Prop. EX is correct and closes round DK's shared defect; every cell is quantal with more muscles than perceived dimensions; the null is not the complement; the regime detector misses group-correlated changes.
+- **CCDL2:** units could come from plateaus of a frozen face-feature extractor; almost nothing is learned on today's face under the strict rows.
+
+**DL2, a learned Preisach memory of dominant extremes.**
+- **The operation:** play operators as rate-independent proximal steps (Mielke); wiping-out and return-point memory; ramp hysterons read by a convex Preisach fit on need-free sites; credit to the governing extremum's tick; channels born and killed by the one structure test; non-expansive; an exact Prandtl–Ishlinskii inverse for a hysteretic body.
+- **CCDL1:** rate-independent in its input, not her history (its input is time-filtered; dwell changes the result).
+- **CCDL2:** no-creep called structural while every release row breaks it; repair: creep as a learned rate per channel.
+
+**DL3, the lived metric.**
+- **The operation:** G = G₀ + consequence Fisher information over her posterior of where she is, used by every comparison; the covariance identity with Feldman–Griffiths–Morgan as its 1-D case; exposure as ceiling, consequence as filling; bi-Lipschitz, never iterated.
+- **CCDL1:** the identity checks out; the floor's relative weight is a hidden constant.
+- **CCDL2:** it can sharpen but never blur; repair: a shrinkage term above a positive floor.
+
+**DL4, the shape of what persists.**
+- **The operation:** persistent homology (H₀, H₁) on a distance-to-measure filtration of open-loop coordinates; persistence images over a ladder of time rates; Perea's circular coordinates as per-tick phases; zero weight below the stability budget; no discrete index feeds anything; no topological loss.
+- **CCDL1:** the budget is a worst-case bound fed one estimate; light rungs certify almost nothing; repair: a bootstrap band.
+- **CCDL2:** her body is left out of the cloud; repair: add body forecasts under the reference input.
+
+### 3. How they relate (agreed by the critics)
+- **One object:** DL1's quantal cells and DL3's metric are the same pulled-back Fisher metric.
+- **New state:** only DL2 adds real state; DL3's and DL4's additions are caches of what is stored.
+- **Count:** all four join at 2 write rules and 2 kinds of state; CCDL2 proposes counting update laws inside the commit as a stricter unity measure.
+
+### 4. New shared findings
+- **A memory can forget by dominance rather than by time.**
+- **Distinctions sharpen by consequence, within a ceiling set by exposure,** without forming a category.
+- **The shape of her world can reach her act only as continuous, certified features.**
 
 ## Report 113: round DK done: face and voice from an innate body, one stratified test across model versions; none fatal (2026-12-15T07:36:03Z)
 

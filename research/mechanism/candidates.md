@@ -1320,3 +1320,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DK1 | DJ1 (+ DJ2's births) | one stratified test across versions, and reads that drive nothing | 2/1 | runner-up (CCDK2) |
 | DK2 | DJ2 | units from an innate body, word-blind onsets and an epoch Doob law | 3/3 | original and boldest (both) |
+
+## Core-operation round DL (candidates/op-round-DL/) (table written by the coordinator from two critiques, added 2026-12-15T09:02:08Z)
+
+**Round DL (half pace; widening: 3 of 4 from new fields; 4 designers; 2 critics CCDL1–CCDL2; no validation; 0 fatal). Most original: DL2 (both). Boldest: DL4 (both). Finding: a memory that forgets by dominance, not time; distinctions sharpen by consequence within an exposure ceiling; shape reaches the act only as certified continuous features.**
+
+| Id | Starts from | Core | Serious (CCDL1/2) | Named by |
+|---|---|---|---|---|
+| DL1 | deepening | the join conditioned on what she executed | 3/2 | — |
+| DL2 | hysteresis and rate-independent operators (new) | a learned Preisach memory of dominant extremes | 1/1 | original (both) |
+| DL3 | perceptual learning and categorical perception (new) | the lived metric | 1/1 | — |
+| DL4 | topological data analysis (new) | the shape of what persists | 1/1 | boldest (both) |
