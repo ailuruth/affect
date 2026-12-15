@@ -1269,3 +1269,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DF2 | DE2 × DE6 | needs that grow as compartments | 2/1 | original (CCDF2) |
 | DF4 | DE4 + DE5 | one filing weight on a Poisson tape | 2/1 | original (CCDF1) |
 | DF6 | DE2 §6.3 + DC4 | the face port, and where slow modes live | 3/2 | boldest (both) |
+
+## Core-operation round DG (candidates/op-round-DG/) (table written by the coordinator from two critiques, added 2026-12-15T01:45:38Z)
+
+**Round DG (half pace; widening: 3 of 4 from new fields; 4 designers; 2 critics CCDG1–CCDG2; no validation; 0 fatal). Most original: DG2 (CCDG1), DG4 (CCDG2). Boldest: DG4 (CCDG1), DG2 (CCDG2). Finding: categories have a place (the causal-state quotient); plasticity that reads its own use; need chooses what her face does, never how.**
+
+| Id | Starts from | Core | Serious (CCDG1/2) | Named by |
+|---|---|---|---|---|
+| DG1 | deepening | the join with one chart, one estimand and a way back | 3/3 | — |
+| DG2 | computational mechanics (new) | the causal-state quotient | 3/2 | original (CCDG1); boldest (CCDG2) |
+| DG3 | homeostatic plasticity and metaplasticity (new) | plasticity that reads its own use | 4/1 | — |
+| DG4 | motor synergies (new) | the face fibred by its consequences | 4/2 | original (CCDG2); boldest (CCDG1) |

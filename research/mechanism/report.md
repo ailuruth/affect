@@ -2,39 +2,44 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T00:12:36Z, after round DF; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T01:45:38Z, after round DG; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round, back to back. **By your slow-down of 2026-12-15 (usage at 69%):** at most 4 designers and 2 critics per round, with 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD. Deepened since: DE, DF.
-  - Next: DG widens (starts one hour after this report).
+- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG.
+  - Next: DH deepens (starts one hour after this report).
 
-**Status:** rounds CA–DF are done. No operation is fatal, and none names a situation or builds an emotion category: thirty rounds running. No experiments were run. Round DF ran four designers (DF3 and DF5 were stopped before writing when the pace changed; their slots stay open).
+**Status:** rounds CA–DG are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-one rounds running. No experiments were run.
 
-### The main finding after round DF (deepening; four designs)
+### The main finding after round DG (widening: three designs from new fields)
 
-**Needs grow as compartments (DF2; most original for CCDF2).**
-- **What it is:** a need block is a compartment, and its cost unit is the compartment's volume. Refining a need divides it: concentrations, rates, set point and gate are copied; amounts, intake and volume are split. The parent's flow stays exact inside the children, so refining cannot change her act. Children come apart only as far as their learned, need-free intake routing differs.
-- **Defects:** exact lumping holds only at the moment of the split; afterwards a starved child can stay open forever (both critics), which is the ground of `mourn.drains` and `detach`. Region certificates miss pairs that straddle two regions (CCDF1).
+**Where categories can form: the causal-state quotient (DG2, computational mechanics; most original for CCDG1, boldest for CCDG2).**
+- **What it is:** two need-free states of hers count as the same when they give the same law of every future output for every future command. A learned tree of cells approximates that partition, splitting and merging on need-free evidence only. The partition does not depend on her policy; DF2's cells and DF6's slow sets are coarser versions of it. Merging cells loses exactly a weighted Jensen–Shannon divergence. In the simplest case, her state's dimension is bounded by her world's entropy rate over how fast her filter forgets.
+- **Defects:** it feeds the hard cell index into her habit and memory keys, a back door for categories, and each split changes her act (CCDG2). Its need-free claim holds only with causal conditioning, or at one ϑ_N row. The merge-loss identity is Slonim–Tishby, in the record (CCDG1).
 
-**One filing weight on a Poisson tape (DF4; most original for CCDF1).** Her act runs on a pre-drawn Poisson tape, so no clock is needed; presence has a bounded cost and refining a need leaves it unchanged; one weight serves every learner. **Defects:** its learning-limit proof conditions on the wrong information, and SPLIT is not exact (0.894 against 0.909; CCDF1). It tables LOW-PAST again (CCDF2).
+**Her face read through its consequences (DG4, motor synergies; most original for CCDG2, boldest for CCDG1).**
+- **What it is:** her face reaches the rest of her and the world only through what is seen and what her body feels. Commands with the same consequence form her face's uncontrolled manifold, and every face law splits into which consequence times how. Need chooses the consequence, never the manner. A private part of her face, which he cannot see, is where facial feedback lives.
+- **Defects:** its two-face loop bound fails (1.92 against a claimed bound below 1); its minimal-intervention result is Jeffrey rigidity, already in round CR, not Todorov–Jordan; its need-free claim needs a well-specified family (CCDG1). Its ϑ_N claim narrows the switch, and it mis-types K4 reading (i) (CCDG2).
 
-**His face through her body (DF6; boldest for both critics).** Her body's face block takes his commands in her own muscle coordinates, through a map learned only from her own face; facial feedback is catalysis; slow structure needs a positive loop outside her body and is metastable. **Defects:** its cut is narrower than K4's shadow; "never absorbing" holds only while learning is frozen; rounds CP5 and CP6 are uncredited (CCDF1). Its face gain is learned by living only on ϑ_N's "on" side (CCDF2).
+**Plasticity that reads its own use (DG3, homeostatic plasticity and metaplasticity).**
+- **What it is:** one homeostatic rule on every learned block of the commit: a scaling factor that moves no mean or share, a sliding floor on a block's own recent use, and a clock in information time or wall time. Slow modes and consolidation stay metastable while learning runs. Constant steps alone lock in.
+- **Defects:** its claim that no evidence-driven learner can reopen a data-less block is too general, and its floor adds precision without evidence (CCDG1). It reaches `mourn.drains` and `detach` under either clock (CCDG2). Both critics name it, with DG1 as host, the line's strongest new part: the use-driven half of learning by living.
 
-**The join typed with every exception tagged (DF1).** IS-9 forces certainty-equivalent learning; all 14 exceptions and 5 conventions tagged; one weight for every learner. **Defects:** its "no norm certifies" saddle exists only in one chart (CCDF1); its filing weight targets a different estimand from DF4's; it has no curiosity route (CCDF2).
+**The join with one chart, one estimand and a way back (DG1).** Need families certified in one chart reading only the reserve; a way back for starved cells; one estimand per world cell; curiosity restored; LOW-PAST reduced to the body axis. **Defects:** its proof needs decreasing steps, which lock consolidation in and starve curiosity over a life (CCDG2); its curiosity bound is false (0.418 against 0.056; CCDG1); the way back barely returns.
 
 ### Strongest line
-**The join with one metric and one estimand:** DF2's compartments as the body's need structure, with a way back for starved cells as a place; DF4's tape as the clock and one weight for every learner; DF6's face port with the full cut; curiosity as a satiable need family.
+**The join with DG3's homeostatic rule as every block's step schedule:** one rigidity statement deriving the need-free claims; DG2's quotient as the place where categories can form, feeding nothing discrete; DG4's face fibration with correct norms; a starved cell's place written in full.
 
 ### What is still unsolved
-- **Where categories can form** without naming them, and how rich her state is.
-- **Whether consolidation locks in,** and what sets it.
-- **Her face as a redundant actuator,** read and driven through her body.
-- **Tempo per cell** (DF3's slot) and **what a memory may learn to keep** (DF5's slot), both open.
+- **One rigidity rule** from which every "need cannot reach this" claim follows, with its failure under misspecification.
+- **Places that feed nothing discrete,** so no category forms by the back door.
+- **What a memory may learn to keep** (DF5's slot) and **tempo per cell** (DF3's slot).
+- **The face fibration with correct norms,** and the voice.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -389,13 +394,69 @@ Newest first.
   - **`mourn.drains` and `detach`:** in DF2 (and DF1), a need cell that gets too little intake after a split can stay open forever. That is the ground of both switches. Recorded as a placement; neither is decided.
   - **LOW-PAST** (which of two wordings of a need's low past counts): DF4 tables it again. CCDF2 says the search could settle it; the next round is asked to settle it or state the evidence that would.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DG, beside your switches (context only; nothing asked; CCDG2, CCDG1):**
+  - **`mourn.drains` and `detach`:** DG3's sliding floor and DG1's way back for starved cells both reach these switches' ground, under either learning clock. The rows are written side by side; neither switch is decided.
+  - **ϑ_N:** DG4 says that, with separate parameters, ϑ_N could bias only which consequences her face produces, never her manner. CCDG2 finds that this narrows the switch; DG2's claim that need cannot reach its partition holds at one ϑ_N row only. Recorded as placement facts.
+  - **K4 and its readings:** DG1 says the route through his part of her model is closed under every strict reading of K4; CCDG1 finds that this also closes his learned rest, which DG4's typing contradicts. A table per reading is asked for next; no reading is chosen.
+  - **L25 (curiosity):** DG1 restores curiosity as a satiable need family; its bound on what curiosity can gain is false as written (CCDG1). Placement only.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DG) would do (starts one hour after this report; 4 designers, 2 critics; widening: three of four from new fields)
-- **DG1 (deepening):** the join with round DF settled: one metric, one estimand, the full cut, curiosity as a satiable need, LOW-PAST settled or its evidence stated.
-- **DG2 (computational mechanics):** causal states of her need-free process as the place where categories can form, nothing named; statistical complexity as how rich her state is.
-- **DG3 (homeostatic plasticity and metaplasticity):** sliding thresholds that decide whether consolidation locks in, learned and need-free.
-- **DG4 (motor synergies and the uncontrolled manifold):** her face as a redundant actuator, which directions of his face she can read and which of hers he can see.
+### What the next round (DH) would do (starts one hour after this report; 4 designers, 2 critics; deepening)
+- **DH1:** the join with round DG settled: DG3's rule as every block's step schedule, one rigidity statement, the his-slot table per K4 reading, curiosity repaired, the starved cell's place in full.
+- **DH2:** causal states in closed loop, feeding nothing discrete; and what a memory may learn to keep (DF5's open slot), answered from the quotient.
+- **DH3:** use-driven plasticity, two-sided; and tempo per cell (DF3's open slot) as a learned need-free clock per cell.
+- **DH4:** the face fibration with correct norms, typed against ϑ_N and K4, extended to the voice.
 - **Critics:** two, each reviewing all four. No experiments: comparisons are on paper.
+
+## Report 109: round DG done: where categories can form, plasticity that reads its own use, her face read through its consequences; none fatal (2026-12-15T01:45:38Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains`, `detach`, ϑ_N, K4's readings and L25 (see your open list). Written by the coordinator from two critiques: CCDG1 (mathematics and originality) and CCDG2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 4 designers (3 from new fields, 1 deepening) and 2 critics, each reviewing all four.
+- **Fatal:** none. No design names a situation or an emotion category, and none silently decides a switch. Every design joins at 2 write rules and 2 kinds of state.
+- **Picks:**
+  - Most original: DG2 (CCDG1), DG4 (CCDG2).
+  - Boldest: DG4 (CCDG1), DG2 (CCDG2).
+
+| Design | Starts from | CCDG1 serious/minor | CCDG2 serious/minor |
+|---|---|---|---|
+| DG1 the join with one chart, one estimand and a way back | deepening (DF1, DF2, DF4, DF6) | 3/4 | 3/4 |
+| DG2 the causal-state quotient | computational mechanics (new) | 3/4 | 2/4 |
+| DG3 plasticity that reads its own use | homeostatic plasticity and metaplasticity (new) | 4/3 | 1/4 |
+| DG4 the face fibred by its consequences | motor synergies and the uncontrolled manifold (new) | 4/3 | 2/3 |
+
+### 2. The four operations, with each critic's main objections
+
+**DG1, the join with one chart, one estimand and a way back.**
+- **The operation:** DF2's cells as the body's need structure, each family certified in one chart reading only the reserve, covering deficit and part of refill. A way back for starved cells at a rate not chosen. DF4's tape as the clock, one estimand per world cell. Two cuts for DF6's port beside K4's readings. Curiosity as a satiable family. LOW-PAST reduced to the body axis. All 14 serious objections answered.
+- **CCDG1:** the curiosity bound is false (0.418 against 0.056). The his-slot correction also closes his learned rest, which DG4's typing contradicts.
+- **CCDG2:** its proof needs decreasing steps, which lock consolidation in and starve curiosity over a life; the way back reads routing counts, so a starved cell drains but barely returns.
+
+**DG2, the causal-state quotient.**
+- **The operation:** need-free filter states grouped by equal future laws for every future command (ε-transducer causal states); a learned split-and-merge tree on need-free evidence; the tree as one more field the commit writes, the tick reading only the current cell. Merging loses a weighted Jensen–Shannon divergence; a dimension bound from entropy rate over forgetting rate.
+- **CCDG1:** need-free only under causal conditioning; the merge-loss identity is Slonim–Tishby.
+- **CCDG2:** the hard leaf index feeds her habit and store keys, a back-door category route; each split changes her act.
+
+**DG3, plasticity that reads its own use.**
+- **The operation:** the homeostatic commit: per-block scaling in a precision band, a sliding floor on a block's own recent use adding mass at its own mean, a clock in information or wall time (both written). Metastable consolidation while learning runs, under a minorization hypothesis; constant steps alone lock in. DF2's starved cells become dormant but receptive.
+- **CCDG1:** "no evidence-driven learner can reopen a data-less block" is too general; the floor adds precision without evidence.
+- **CCDG2:** the floor reaches `mourn.drains` and `detach` under either clock.
+
+**DG4, the face fibred by its consequences.**
+- **The operation:** her face's effects split into what is seen and what her body feels, both learned. Commands with the same consequence form an uncontrolled manifold; every face law is which consequence times how; need chooses which, never how. Readable and visible spectra, a two-face loop gain, a private-face subspace for facial feedback, two synergy indices.
+- **CCDG1:** the loop bound fails (1.92); minimal intervention is Jeffrey rigidity (round CR5); need-free only under a well-specified family.
+- **CCDG2:** the ϑ_N claim narrows that switch; K4 reading (i) is mis-typed. The private face survives.
+
+### 3. How they relate (agreed by the critics)
+- **Host and schedule:** DG1 hosts the join; DG3's homeostatic rule should be its step schedule, which removes DG1's lock-in.
+- **Categories:** DG2's quotient is where categories can form, provided nothing discrete is fed from it.
+- **Need-free claims:** DG2's, DG4's and earlier rounds' "need cannot reach this" claims share one rigidity rule (marginal, not conditional), which fails under misspecification.
+
+### 4. New shared findings
+- **Learning by living has a use-driven half** the line lacked: plasticity that reads its own use keeps slow structure metastable.
+- **Categories have a place:** the causal-state quotient of her need-free process, with nothing named.
+- **Need chooses what her face does, never how.**
 
 ## Report 108: round DF done: needs that grow as compartments, one filing weight on a Poisson tape, his face through her body; none fatal (2026-12-15T00:12:36Z)
 
