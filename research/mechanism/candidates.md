@@ -1331,3 +1331,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | DL2 | hysteresis and rate-independent operators (new) | a learned Preisach memory of dominant extremes | 1/1 | original (both) |
 | DL3 | perceptual learning and categorical perception (new) | the lived metric | 1/1 | — |
 | DL4 | topological data analysis (new) | the shape of what persists | 1/1 | boldest (both) |
+
+## Core-operation round DM (candidates/op-round-DM/) (table written by the coordinator from two critiques, added 2026-12-15T10:27:38Z)
+
+**Round DM (half pace; deepening; 2 designers; 2 critics CCDM1–CCDM2; no validation; 0 fatal). Most original: DM1 (both). Boldest: DM2 (both). Finding: memory distances narrow as well as sharpen; history by dominance exact in event order on memoryless inputs; rainflow cycles are persistence bars.**
+
+| Id | Deepens | Core | Serious (CCDM1/2) | Named by |
+|---|---|---|---|---|
+| DM1 | DL1 + DL3 | one pulled-back Fisher object for body and memory | 4/1 | original (both) |
+| DM2 | DL2 + DL4 | history by dominance on her raw record, one creep rate and its shape | 2/2 | boldest (both) |

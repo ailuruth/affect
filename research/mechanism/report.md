@@ -2,42 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T09:02:08Z, after round DL; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T10:27:38Z, after round DM; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL.
-  - Next: DM deepens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL. Deepened since: DM.
+  - Next: DN deepens (starts one hour after this report).
 
-**Status:** rounds CA–DL are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-six rounds running. No experiments were run.
+**Status:** rounds CA–DM are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-seven rounds running. No experiments were run.
 
-### The main finding after round DL (widening: three designs from new fields)
+### The main finding after round DM (deepening)
 
-**A memory that forgets by dominance, not by time (DL2, hysteresis and rate-independent operators; most original for both critics).**
-- **What it is:** a bank of play operators on learned, need-free directions of her state; each play is the proximal step of a cost charged per unit of change, not per unit of time. Its state depends only on the order of her dominant past extremes: a smaller swing is wiped out by a larger one, and returning to an earlier turning point restores the earlier state. Readers learn a Preisach density by a convex fit; channels are born and die by the line's one structure test, so she starts with none. Where her body model is hysteretic, it has an exact inverse.
-- **Defects:** it is rate-independent in its input, not in her history, because that input is a time-filtered state, so dwell can still change the result (CCDL1). Its no-creep version is called structural while every release row breaks it (CCDL2).
+**One Fisher object for body and memory, with a second look that narrows as well as sharpens (DM1; most original for both critics).**
+- **What it is:** DL1's body cells and DL3's memory metric as one pulled-back Fisher object (Louis's identity). For what she sets (her commands), there is no lived prior, so a unit is certified only where a direction her body resolves on average is unresolved throughout a cell; a frozen face reader enters at its average slope, so its plateaus cannot become units; the null is the true complement. For what she reads (memory keys), a second look adds a floor from her measured key uncertainty and record widths, so the metric narrows where nothing different followed and sharpens where consequences diverged. A general test certifies regions after which any returned response differs, the non-social world included.
+- **Defects:** the relative test still certifies every small cell when the redundancy kernel turns with posture; narrowing follows the record density's peakedness with no background term, so unlived regions narrow as much as lived ones; the asymmetry comes from observation, not causal type; the null is written over a subspace but tested over a cone (CCDM1). His responses are scored in tracker coordinates, not through her body (CCDM2).
 
-**The shape of what persists, read only through stable vectorisations (DL4, persistent homology; boldest for both critics).**
-- **What it is:** at each commit her model runs open loop under the need-free reference input; persistent homology on a distance-to-measure filtration of what it visits; the act sees the shape only as persistence images over several time rates, a continuous phase on each persistent loop, and the distance to her world's mass. A feature weighs exactly zero below the stability theorem's error budget; Betti numbers, clusters and Mapper nodes feed nothing.
-- **Defects:** the stability budget is a worst-case bound fed a single estimate (repair: a bootstrap confidence band) (CCDL1); her body is left out of the cloud (CCDL2).
-
-**One lived metric for every comparison (DL3, perceptual learning).**
-- **What it is:** every comparison between moments uses G = G₀ plus the Fisher information of what follows, over her own posterior of where she is; as a Gaussian kernel this is attention over her record. G − G₀ = Σ⁻¹Cov(E[ζ|z,c])Σ⁻¹, with Feldman–Griffiths–Morgan's perceptual magnet as its one-dimensional case. Exposure sets the ceiling, consequence fills it; the floor G₀ and a never-iterated magnet map keep any category from forming.
-- **Defects:** the floor's weight against the warp is a hidden constant (CCDL1); the metric can sharpen but never blur, and the argument is wrong (CCDL2).
-
-**The join conditioned on what she executed (DL1).** Every factor conditions on her executed parameter version, closing the false-birth defect of both round-DK designs; a measured model-change map keeps power on short epochs under one tested regime assumption; the merge row split from the switch coordinate; exploration following her body model's uncertainty; one word law fixed at birth. **Defects:** with more muscles than perceived dimensions every cell counts as quantal; the null is not the complement; the regime detector misses changes that move with group membership (CCDL1). On a near-linear face under the strict rows, almost nothing is learned (CCDL2).
+**History by dominance on her raw record (DM2; boldest for both critics).**
+- **What it is:** the plays read only memoryless functions of her current record sample, plus earlier-born channels, so dwell, repeats and gaps leave the state exactly unchanged at every depth. One learned creep rate per channel, zero allowed, in a form closed under composition (parallel scan, non-expansiveness and credit kept at every rate). DL4's shape as a read, her body included, with a Monte-Carlo budget band. Rainflow cycles equal the sublevel H₀ bars plus the global range (confirmed by CCDM1).
+- **Defects:** the record's own body, act and consequence sectors run on clocks, so dwell still reaches channels that read them; a one-tick sensor glitch is held as a full extreme (CCDM1). Reading the raw record takes the memory out of her learned state, so it reads his tracker features directly and cannot hold an extreme of her own state; one creep prior serves two switches for every channel (CCDM2).
 
 ### Strongest line
-**The join with one lived metric for body and memory** (DL1's quantal cells and DL3's metric are the same pulled-back Fisher object), **DL2's dominance memory as the line's one genuinely new state, made rate-independent in her history,** and DL4's shape as a read.
+**The join under one causal typing:** DM1's Fisher object stated on the percept side, with a background term, his responses scored through her own body; and DM2's dominance memory with a per-channel input type (outside-input sectors where rate-independence is exact; learned-state channels with their rate dependence stated), glitch gating, and creep coordinates scoped by type.
 
 ### What is still unsolved
-- **Rate-independence in her history,** not just in a filtered input; creep as a learned rate.
-- **A metric that can narrow as well as sharpen,** with its floor learned.
-- **A repertoire on a near-linear face** under the strict rows.
+- **The percept-side certification** that survives a posture-dependent body.
+- **Narrowing that respects what she lived,** with a background term.
+- **A dominance memory of her own state** without losing rate-independence where it matters.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -435,11 +430,51 @@ Newest first.
   - **K4 and its readings:** under the strict rows on today's near-linear face, DL1's repertoire may be almost empty; CCDL2's repair writes out a component that learns from his responses to her, per K4 reading. No reading is chosen.
   - **ϑ_N:** DL4 keeps the shape of her lived record as a read only, as a row beside ϑ_N; DL3 writes need's route into its metric (which moments she lived) as two rows. Not decided.
   - **No new fixed text for Claude** is proposed by any design.
+- **Round DM, beside your switches (context only; nothing asked; CCDM2, CCDM1):**
+  - **`ache.ages` and `mourn.drains`:** DM2 learns one slow-release (creep) rate per memory channel, zero allowed, and writes release rows at both switches; CCDM2 finds one prior on that rate serves both switches for every channel, so its extreme rows would override what her life could show. The repair gives two independent coordinates, each scoped to its own channel type, differing only below the data horizon. Not decided.
+  - **`detach`, erasing-or-overlaying and the singular evening:** DM2 writes each with its effect on a held mark. Not decided.
+  - **K4 and its readings:** DM1 adds a general test for where any returned response differs after her acts (the non-social world included), typed per K4 reading; CCDM2 finds it scores his responses in tracker coordinates rather than through her own body. No reading is chosen.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DM) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
-- **DM1:** the join with one lived metric: DL1 repaired and joined with DL3 (quantal cells and the lived metric as one object), able to narrow as well as sharpen, its floor learned; the regime detector within groups; a repertoire on a near-linear face.
-- **DM2:** the dominance memory deepened: DL2 made rate-independent in her history, creep as a learned rate per channel, joined to the line, with DL4's shape (body included) as its read.
+### What the next round (DN) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
+- **DN1:** the join under one causal typing: DM1 on the percept side, a background term, the null over the cone, his responses through her own body.
+- **DN2:** the dominance memory typed per channel: outside-input and learned-state channels, glitch gating, creep coordinates scoped by type beside `ache.ages` and `mourn.drains`, none decided.
 - **Critics:** two, each reviewing both. No experiments: comparisons are on paper.
+
+## Report 115: round DM done: one Fisher object for body and memory, history by dominance on her raw record; none fatal (2026-12-15T10:27:38Z)
+
+**Nothing new is put to you.** Context notes are added beside `ache.ages`, `mourn.drains`, `detach`, erasing-or-overlaying, the singular evening and K4's readings (see your open list). Written by the coordinator from two critiques: CCDM1 (mathematics and originality) and CCDM2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 2 critics, each reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch. They join as one operation: 2 write rules, 2 kinds of state, 4 update laws in the commit, plus DM2's one tick law and one true-state compartment.
+- **Picks:** most original DM1 (both critics); boldest DM2 (both critics).
+
+| Design | Deepens | CCDM1 serious/minor | CCDM2 serious/minor |
+|---|---|---|---|
+| DM1 one pulled-back Fisher object for body and memory | DL1 + DL3 | 4/6 | 1/7 |
+| DM2 history by dominance on her raw record, one creep rate and its shape | DL2 + DL4 | 2/8 | 2/5 |
+
+### 2. The two operations, with each critic's main objections
+
+**DM1, one Fisher object for body and memory.**
+- **The operation:** one Fisher object via Louis's identity; set coordinates certified against her body's average resolution, with the redundancy kernel as known body and a frozen front end at its average slope; read coordinates with a second-look floor from key uncertainty and record widths; narrowing and sharpening; the regime detector per group; a general response-contingency test typed per K4 reading.
+- **CCDM1:** every small cell certified when the kernel turns with posture (repair: state the test on the percept side); no background term, so unlived regions narrow too (0.278 against 1.667); the asymmetry comes from observation, not causal type; the null over a subspace, tested over a cone. Fisher, Tweedie and floor derivations confirmed.
+- **CCDM2:** his responses scored in tracker coordinates, not through her body (Principle 3).
+
+**DM2, history by dominance on her raw record.**
+- **The operation:** plays reading memoryless functions of the current record sample and earlier-born channels; one creep rate per channel in a composition-closed form; release rows at five switches; DL4's shape as a read with her body's forecasts and a Monte-Carlo band; the rainflow–H₀ link.
+- **CCDM1:** the record's body, act and consequence sectors run on clocks (dwell reaches them, 0.08 against 1.0); a one-tick glitch held as a full extreme (repair: low-confidence samples as gaps). Creep semigroup, non-expansiveness, credit, creep bound and the rainflow link confirmed.
+- **CCDM2:** out of her learned state (reads his tracker features directly; cannot hold her own extremes); one creep prior for two switches and every channel.
+
+### 3. How they relate (agreed by the critics)
+- **One operation:** DM1 + DM2 stay one operation, with DM2's one new tick law and true-state compartment counted.
+- **Typing:** both designs need one causal typing: what is set, what is read, what comes from outside.
+
+### 4. New shared findings
+- **Memory distances can narrow as well as sharpen,** from a second look at the same place.
+- **History by dominance can be exact in the order of events** where its input is memoryless.
+- **Rainflow cycles are persistence bars:** the dominance memory and the shape read describe one object.
 
 ## Report 114: round DL done: a memory that forgets by dominance, the shape of what persists, one lived metric; none fatal (2026-12-15T09:02:08Z)
 
