@@ -1349,3 +1349,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DN1 | DM1 | one typing for set, read and outside | 4/2 | original (both) |
 | DN2 | DM2 (+ DL4) | one dominance memory typed by what feeds each channel | 3/2 | boldest (both) |
+
+## Core-operation round DO (candidates/op-round-DO/) (table written by the coordinator from two critiques, added 2026-12-15T13:13:38Z)
+
+**Round DO (half pace; widening: 3 of 4 from new fields; 4 designers; 2 critics CCDO1–CCDO2; no validation; 0 fatal). Most original: DO4 (both). Boldest: DO3 (CCDO1), DO2 (CCDO2). Finding: buffering by learned shrinkage; inverting her body keeps every branch; time-to-contact read without a clock.**
+
+| Id | Starts from | Core | Serious (CCDO1/2) | Named by |
+|---|---|---|---|---|
+| DO1 | deepening | one reading, one clock, one scope under one typing | 4/3 | — |
+| DO2 | ecological psychology and tau theory (new) | closure invariants read from the flow | 3/3 | boldest (CCDO2) |
+| DO3 | singularity theory of smooth maps (new) | where her body map folds: a certified singular atlas | 3/2 | boldest (CCDO1) |
+| DO4 | canalisation and developmental robustness (new) | canalisation as learned consequence shrinkage | 3/3 | original (both) |

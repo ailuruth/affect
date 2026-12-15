@@ -739,3 +739,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-15T11:28Z round DN start: 2 designers (DN1 one causal typing, DN2 dominance memory per channel), then 2 critics (half pace)
 - 2026-12-15T11:49Z round DN end: 2 designs, 2 critiques, 0 fatal; Report 116. Round DO brief written (widening, 3 of 4 slots from new fields); DO starts after the 1 h wait (half pace)
 - 2026-12-15T12:51Z round DO start: 4 designers (DO1 deepening; DO2–DO4 from new fields), then 2 critics (half pace)
+- 2026-12-15T13:13Z round DO end: 4 designs, 2 critiques, 0 fatal; Report 117. Round DP brief written (deepening, 2 designers, 2 critics); DP starts after the 1 h wait (half pace)

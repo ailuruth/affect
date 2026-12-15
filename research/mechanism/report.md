@@ -2,37 +2,43 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T11:49:19Z, after round DN; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-15T13:13:38Z, after round DO; half pace until 2026-12-16 03:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL. Deepened since: DM, DN.
-  - Next: DO widens (starts one hour after this report).
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO.
+  - Next: DP deepens (starts one hour after this report).
 
-**Status:** rounds CA–DN are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-eight rounds running. No experiments were run.
+**Status:** rounds CA–DO are done. No operation is fatal, and none names a situation or builds an emotion category: thirty-nine rounds running. No experiments were run.
 
-### The main finding after round DN (deepening)
+### The main finding after round DO (widening: three designs from new fields)
 
-**One typing: what she sets, what she reads, what comes from outside (DN1; most original for both critics).**
-- **What it is:** every coordinate is set (her commands), read (her own channels) or outside (delivered by a declared map). The body/memory asymmetry follows from type: a command has no reading of its own, so it can be flat (units); a memory key is the output of a channel that can run again, so it always has a floor; an outside coordinate gets no geometry until her learned reading reads it. Certification on the percept side; a background component, so unlived regions keep their unlived value while a broad lived plateau narrows, and the edge of what she lived sharpens.
-- **Defects:** the flat-cell test certifies every small cell when the image of her forward map curves (repair: ordered singular values) (CCDN1); unlived regions keep their value only under a local consequence prior; her reading of him is a state-dependent filter, so the data-processing argument fails (repair: one per-sample, state-free, frozen reading) (both critics); both switches on the same rows; no clock for gaps longer than any lived (CCDN2).
+**Canalisation as learned consequence shrinkage (DO4, canalisation and developmental robustness; most original for both critics).**
+- **What it is:** each tick her proposed next state is compared with her own lived forecast; the deviation passes through a learned per-direction spike-and-slab posterior mean, so small deviations along directions where her life showed variation leading nowhere are shrunk and large ones pass. Depth is a leaky log Bayes factor on the variation she actually expressed, so a buffer cannot deepen by suppressing itself. Release is local, slow or global (one log-odds rising when many directions deviate together, like a capacitor of hidden variation). Cryptic drift builds inside buffers; assimilation follows. It changes how much her state varies, not where it goes; it is the dual of EWC.
+- **Defects:** the plateau's edge amplifies (slope up to 5.6) and cryptic drift builds exactly there; a size mixture mixed with a direction-level Bayes factor; no fixed basis for per-direction scales (CCDO1). "Consequence" too narrow, so buffering could erode contagion and homeostasis; the depth leak runs on the world clock; depth pools all sources (CCDO2).
 
-**The dominance memory typed by what feeds each channel (DN2; boldest for both critics).**
-- **What it is:** three channel types: outside (read only through her learned reading, history held exactly whatever the duration), her own body, acts and consequences (duration reaching them only through the sector's settling time, bounded), and her own state (need-free latent coordinates, so she can hold how far she herself went). Low-confidence samples dropped as gaps; glitch and noise lemmas. Creep in a fitted class and a slow class; a proof of the rainflow–persistence lemma.
-- **Defects:** no per-sample reading of him exists in the line (both critics); the rows differ near the horizon, not only below it; the own-state settling bound fails for a latent with several stable states, the case that motivates the type (CCDN1); the scope reaches nearly every channel and covers guests (CCDN2).
+**Where her body's map folds (DO3, singularity theory; boldest for CCDO1).**
+- **What it is:** a certified atlas of where her learned forward map loses rank (folds, cusps, edges of her image), typed from jets and certified by topological degree across the posterior; units sit on certified strata with tubes; inversion keeps every command branch instead of their mean (which attention would return); credit has a square-root step near a fold; a return beyond her image's edge cannot be hers.
+- **Defects:** for fewer commands than returns, branch counts change on the focal set, not on the critical set; the square-root step is exact only on the stratum; with plant reads in the joint map there are no strata (CCDO1). His responses inside her body map escape K4 (CCDO2).
+
+**Closure invariants read from the flow (DO2, ecological psychology and tau theory; boldest for CCDO2).**
+- **What it is:** learned gaps read only by log-jet invariants (Lee's 1/τ and a bounded τ̇), each rate scaled by the most her own commands could change that gap (generalising Warren's π-numbers and Fajen's ideal-over-maximum); couplings as a posterior over which partner a gap's log is an affine image of; exactly 2m−1 invariants under unknown gains and clock rate; at contact a read coordinate's rate gives the latent gap's.
+- **Defects:** two unrelated steady closures score 19–26 nats of coupling from trend alone; the gauge group is not the one her read gauges induce; no body time unit for gaps she cannot move (CCDO1). Its rate tokens are not typed against the rate-free memory (CCDO2).
+
+**One reading, one clock, one scope (DO1).** One frozen, state-free reading of everything from outside; units certified by ordered singular values with a Weyl complement null; a local consequence head for unlived regions; one detectability horizon; per-basin bounds. **Defects:** its basin-crossing case cannot occur as stated (only one basin past the saddle-node); a posterior-mean reading fails where her map folds (CCDO1); the frozen reading reads nothing true where her body is ambiguous (CCDO2).
 
 ### Strongest line
-**The join under one typing, with one frozen per-sample reading of what comes from outside,** certification by ordered singular values, a horizon defined by what her data can detect, and own-state channels bounded for a latent with several stable states.
+**The join of DO1 and DO3:** one reading of what comes from outside as a mixture over her body map's branches on a per-block certified singular atlas (DO1's units are DO3's tubes without cores), with DO2's closure invariants typed as rate tokens; and DO4's canalisation inside the join, on one evidence of consequence and one clock.
 
 ### What is still unsolved
-- **A per-sample, state-free reading of him** that keeps Principle 3.
-- **A horizon defined by detectability,** so switch rows truly differ only beyond it.
-- **Own-state memory for a multistable latent.**
-- **Whether new fields** give these a firmer ground.
+- **A reading that stays true where her body is ambiguous or folds.**
+- **Coupling that is not fooled by trend.**
+- **Buffering that does not erode contagion or self-regulation,** with its clock and sources typed.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -442,13 +448,67 @@ Newest first.
   - **Gaps longer than any she has lived:** DN1 has no clock coordinate for them and silently leans on one of DN2's creep cells (CCDN2); owed as a row. Not decided.
   - **K4 and its readings:** both designs score his responses through her own learned reading; both critics find no per-sample, state-free reading of him exists in the line yet. No reading is chosen.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DO, beside your switches (context only; nothing asked; CCDO2, CCDO1):**
+  - **`ache.ages` and `mourn.drains`:** DO1 puts them on separate rows with nine joint cells and one horizon (switch rows may differ only where her record cannot detect the difference); CCDO2 finds its graded scope blends rows into one another, and CCDO1 finds the horizon stated in expectation, not detection probability. DO4 writes neutral rows at both, and at `detach`, erasing and `own.time`; its buffer depth leaks on the world clock. Not decided.
+  - **Guests:** DO1 gives guests two enrolment-label cells; CCDO2 finds the label leaks into her clock. Not decided.
+  - **`own.time`:** DO2's coupling counts and DO4's depth leak fade on the world clock without that placement being written (CCDO2). Owed as rows. Not decided.
+  - **K4 and its readings:** DO3 places his responses inside her body map, where they would escape K4 (CCDO2); DO1's frozen reading of him uses his habits for any face. No reading is chosen.
+  - **No new fixed text for Claude** is proposed by any design.
 
-### What the next round (DO) would do (starts one hour after this report; 4 designers, 2 critics; widening)
-- **DO1:** the join under one typing (deepening): one frozen per-sample reading for outside data, ordered-singular-value certification, a local consequence prior, a detectability horizon, multistable own-state channels, one clock and one scope.
-- **DO2:** ecological psychology and tau theory (new field): information for action read directly from the flow of what she senses, time-to-contact as a general variable.
-- **DO3:** singularity theory of smooth maps (new field): where her body's forward map folds and what that means for units and certification.
-- **DO4:** canalisation and developmental robustness (new field): how a learned state becomes buffered against perturbation over her life.
-- **Critics:** two, each reviewing all four. No experiments: comparisons are on paper.
+### What the next round (DP) would do (starts one hour after this report; 2 designers, 2 critics; deepening)
+- **DP1:** one reading: DO1's frozen reading as a branch mixture on a per-block singular atlas (DO3), DO2's closure invariants typed as rate tokens against the rate-free memory, his responses kept outside her body map and typed per K4 reading.
+- **DP2:** canalisation inside the join: DO4 on one evidence of consequence (contagion and self-regulation kept), one clock, sources kept apart, the edge amplification repaired; DO1's memory horizon as detection probability.
+- **Critics:** two, each reviewing both. No experiments: comparisons are on paper.
+
+## Report 117: round DO done: canalisation as learned shrinkage, where her body's map folds, closure invariants from the flow; none fatal (2026-12-15T13:13:38Z)
+
+**Nothing new is put to you.** Context notes are added beside `ache.ages`, `mourn.drains`, guests, `own.time` and K4's readings (see your open list). Written by the coordinator from two critiques: CCDO1 (mathematics and originality) and CCDO2 (principles). No experiments were run.
+
+### 1. Status
+- **Size:** 4 designers (3 from new fields, 1 deepening) and 2 critics, each reviewing all four.
+- **Fatal:** none. No design names a situation or an emotion category, and none decides a switch. All four together stay one operation: 2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment.
+- **Picks:**
+  - Most original: DO4 (both critics).
+  - Boldest: DO3 (CCDO1), DO2 (CCDO2).
+
+| Design | Starts from | CCDO1 serious/minor | CCDO2 serious/minor |
+|---|---|---|---|
+| DO1 one reading, one clock, one scope under one typing | deepening (DN1, DN2) | 4/7 | 3/4 |
+| DO2 closure invariants read from the flow | ecological psychology and tau theory (new) | 3/5 | 3/4 |
+| DO3 where her body map folds: a certified singular atlas | singularity theory of smooth maps (new) | 3/7 | 2/4 |
+| DO4 canalisation as learned consequence shrinkage | canalisation and developmental robustness (new) | 3/6 | 3/4 |
+
+### 2. The four operations, with each critic's main objections
+
+**DO1, one reading, one clock, one scope.**
+- **The operation:** causal type and clock class as two typing axes; one frozen state-free reading (his signals by inverting her generator, world and lexical features by what they predict in her body, word times on her onset clock); ordered-singular-value certification with a Weyl null; a local consequence head; a detectability horizon; per-basin bounds; one clock and a graded scope with guest cells.
+- **CCDO1:** the basin crossing cannot happen under a held input past the saddle-node; the horizon in expectation, not detection probability; the time link bypasses the one clock; a posterior-mean reading fails at folds.
+- **CCDO2:** the frozen reading is an average and reads nothing true where her body is ambiguous; the graded scope blends switch rows; the guest label leaks into her clock; his habits used for any face.
+
+**DO2, closure invariants read from the flow.**
+- **The operation:** learned gaps read by log-jet invariants; rates in units of her own command authority; coupling as a posterior over affine partners, passing closure times so no clock is read; INV (2m−1 invariants) and SPEC (at contact); births by the one structure test.
+- **CCDO1:** trend alone scores 19–26 nats of coupling; the gauge group mismatched; no body time unit for gaps she cannot move.
+- **CCDO2:** body units break on his sector; rate tokens untyped against the rate-free memory; coupling counts fade on the world clock.
+
+**DO3, where her body map folds.**
+- **The operation:** Thom–Boardman strata by continuation; jets type folds and cusps; degree-based certification; tubes as the ordered-singular-value test; inversion as a mixture over branches; square-root credit near folds; returns beyond her image not hers.
+- **CCDO1:** branch counts change on the focal set; the square-root step exact only on the stratum; no strata with plant reads in the joint map.
+- **CCDO2:** his responses inside her body map escape K4 and the switches; which reading it replaces is unclear.
+
+**DO4, canalisation as learned consequence shrinkage.**
+- **The operation:** deviations from her lived forecast shrunk by a learned per-direction spike-and-slab; depth as a leaky log Bayes factor on expressed variation; local, slow and global release; cryptic drift bounded by buffer width; assimilation by refitting the forecast.
+- **CCDO1:** the plateau edge amplifies (slope up to 5.6), and drift builds there; mixed size and direction levels; no fixed basis.
+- **CCDO2:** "consequence" too narrow (contagion and homeostasis could erode); the depth leak on the world clock; all sources pooled.
+
+### 3. How they relate (agreed by the critics)
+- **Units:** DO1's units are DO3's tubes without cores.
+- **One reading:** DO1's frozen reading, DO3's branch mixture and DO2's tokens are one reading to be joined.
+- **Count:** all four together stay one operation.
+
+### 4. New shared findings
+- **A learned state can be buffered** by shrinking deviations where her life showed variation leading nowhere, and released when many directions move together.
+- **Inverting her body must keep every branch:** the mean of the branches (what attention returns) can be a command that does not produce the return.
+- **Time-to-contact is the general closure variable,** read without any clock.
 
 ## Report 116: round DN done: one typing for set, read and outside; the dominance memory typed per channel; none fatal (2026-12-15T11:49:19Z)
 
