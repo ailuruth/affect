@@ -1378,3 +1378,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DQ1 | DP1 | one continuous reading on a stratified stationarity atlas | 4/3 | boldest (both) |
 | DQ2 | DP2 | depth as width on pooled evidence, one counterfactual for him | 4/3 | original (both) |
+
+## Core-operation round DR (candidates/op-round-DR/) (table written by the coordinator from one critique, added 2026-12-16T05:24:24Z)
+
+**Round DR (daily pace; widening; 2 designers from new fields; 1 critic CCDR1; no validation; 0 fatal). Most original: DR1. Boldest: DR2. Finding: what comes from whom is one family with stated free choices; gain and buffering as shrinkage scaled by her own variation.**
+
+| Id | Starts from | Core | Serious/minor (CCDR1) | Named by |
+|---|---|---|---|---|
+| DR1 | cost-sharing theory | presence ledger, one attribution by axioms | 4/8 | original |
+| DR2 | efficient coding and divisive normalisation | lived normalisation of every gain and width | 3/8 | boldest |

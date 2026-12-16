@@ -2,38 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-15T16:18:41Z, after round DQ; half pace until 2026-12-16 03:00 KST)
+## Summary: where the search stands (updated 2026-12-16T05:24:24Z, after round DR; one round a day at 14:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **By your speed-up of 2026-12-14:** up to 6 designers and 3 critics per round. **By your slow-down of 2026-12-15:** at most 4 designers and 2 critics, 1 hour after each report, until Wednesday 03:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO. Deepened since: DP, DQ.
-  - Next: DR widens, at the first daily slot (2026-12-16 14:00 KST; 2 designers and 1 critic); from then on one round a day at 14:00 KST.
+- **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15 (half pace until Wednesday 03:00 KST). **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR.
+  - Next: DS deepens (2026-12-17 14:00 KST).
 
-**Status:** rounds CA–DQ are done. No operation is fatal, and none names a situation or builds an emotion category: forty-one rounds running. No experiments were run.
+**Status:** rounds CA–DR are done. No operation is fatal, and none names a situation or builds an emotion category: forty-two rounds running. No experiments were run.
 
-### The main finding after round DQ (deepening)
+### The main finding after round DR (widening)
 
-**Buffering as a width decided by consequence, never a gain (DQ2; most original for both critics).**
-- **What it is:** depth sets only the width of a dead zone; the step is a posterior mean whose penalty acts only on variation her life found inconsequential, so large deviations pass at slope 1 losing at most the width, and directions that predicted something pass near-identity. Evidence is pooled, so the bar for keeping a direction falls with data (0.163 after one window, 0.015 after 250, floor 0.022 from a 1% leak); no direction is ever silenced. One per-increment counterfactual rule for what comes from him.
-- **Defects:** one shared regressor moment makes his absence count as evidence of no consequence; signed shares can make the evidence matrix indefinite; the bound replacing the old strict margin fails, and shrinking raises the ℓ∞ gain to 1.175 (CCDQ1). At a change event release re-closes the dead zone on consequential directions, dulling faint signals again (+15% to +50% held push); its K4 cells are narrower than claimed (CCDQ2).
+**What comes from whom is one family with stated free choices (DR1; most original).**
+- **What it is:** every law takes a presence vector over three sources (his samples as driver, his samples as consequence, everything else); a source's presence is the exponent on its likelihood factor, so "absent" needs no reference value. Stated axioms leave the path methods of cost sharing; joint effects are Harsanyi dividends owned by one stated cell. DQ1's and DQ2's rules, and round DP's shadow, are cells or vertices of one table.
+- **Defects (CCDR1):** the main claim also needs a positivity axiom (Friedman 2004; Lundstrom, Huang and Razaviyayn 2022); presence is undefined where a sample enters a clock, a mask or a count; "his absence is never evidence" is not derived from the dummy axiom but from an unstated missing-at-random assumption; the stored joint effects are not exact when forgetting depends on the source.
 
-**One continuous reading on a stratified stationarity atlas (DQ1; boldest for both critics).**
-- **What it is:** soft branches (atlas-seeded Laplace components plus a background), each weight with a cubic ramp, so branches are born and die with zero weight and slope and the spread splits exactly into within and between parts; one construction (the stationarity manifold per source stratum) covers box edges, singular strata and branches from her state and prior; the read's gain is an exact covariance, bounded because she reads no finer than she makes; deficit-only states made readable by a prior averaged over her lived deficit tilts; identity per frame with a component for unenrolled faces; Rule FROM by Aumann–Shapley shares.
-- **Defects:** the soft split depends on computational constants (the background share moves the within-branch spread from 1.12 to 2.69); continuity breaks where a minimum reaches a box face without a count change; the hard admission mask cannot give its small-gain certificate; its baseline silently fixes what `mourn.drains` reaches (CCDQ1). The habit slot is undefined for a learned face; its prior rests on need-driven acts beside unwritten switches (CCDQ2).
-
-**The shared seam:** the two "from him" rules are both path methods of cost sharing (Friedman 2004); they disagree wherever his inputs interact with the rest.
+**Gain and buffering as shrinkage scaled by her own variation (DR2; boldest).**
+- **What it is:** every gain and width in the DQ join set by one law, whose constant is her own lived small variation; a direction is buffered only where she lived variation that predicted nothing; evidence is pooled per block only while that block is observed, and forgotten only along directions where data arrive; release only opens widths; the reader's gain bounded without a mask.
+- **Defects (CCDR1):** it is Bayesian scale-mixture shrinkage (Portilla et al. 2003), not Heeger's divisive normalisation, which acts in the opposite direction on faint signals; combining blocks by noisy-OR depends on how the world is cut into blocks, and its fitted rate can collapse to zero; its width ceiling is too loose by √d per direction.
 
 ### Strongest line
-**DQ2 inside DQ1 as one operation,** with one axiomatically chosen attribution of what comes from him (its free choices written as placement coordinates beside `mourn.drains`), a soft split free of computational constants, and evidence that keeps his absence from counting as evidence.
+**DR2's shrinkage, repaired, inside the DQ join, with DR1's repaired ledger read beside the switches.** The join stays one operation (2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment) once three seams close: the ledger made exact under directional forgetting, drained moments written as presence rows, and one missingness indicator per block kept apart from presence.
 
 ### What is still unsolved
-- **One attribution rule** whose choices are stated as axioms, not hidden in a baseline.
-- **Buffering whose release does not re-dull faint signals.**
-- **Whether new fields** (cost-sharing theory; efficient coding and divisive normalisation) give these a firmer ground.
+- **Buffering that does not depend on how the world is cut into blocks,** with a ceiling per direction.
+- **An exact ledger** under source-dependent forgetting, kept off the live loop.
+- **Whether absence carries meaning,** learned rather than assumed.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -464,11 +463,48 @@ Newest first.
   - **Whether need-driven acts may be remembered as her acts, and IS-9's 𝔟 cell:** DQ1's prior averages over a tilt family learned from her need-driven acts, and writes two cells on reading the deficit beside 𝔟 and K4b; CCDQ2 finds these questions are touched but not written beside it, and the two cells differ less than claimed. Not decided.
   - **K4 and its readings:** DQ2's "net" cells are narrower than the full re-run they claim and differ from DQ1's single K4 column. No reading is chosen.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DR, beside your switches (context only; nothing asked; CCDR1):**
+  - **`mourn.drains`:** DR1 writes what comes from him as four placement coordinates: his role (driver or consequence), the owner of joint effects (five cells: but-for, his alone, equal shares, Aumann–Shapley, serial), the baseline, and the path (direct, through her state, through her learning). DQ1's and DQ2's rules are two cells of this one table; none is chosen. Only the but-for cell keeps every drained quantity a possible record of her life; the others need a stated projection. CCDR1 adds that DR2's floor statistics are within this switch's reach.
+  - **`own.time` × `mourn.drains`:** DR1 adds one sub-coordinate beside both, the clock on which a joint effect is kept. Not decided.
+  - **`ache.ages`:** CCDR1 places DR2's choice of how pooled evidence is forgotten as a sub-cell beside this switch. Not decided.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DR) would do (2026-12-16 14:00 KST; 2 designers, 1 critic; widening)
-- **DR1:** cost-sharing theory and axiomatic attribution (new field): what comes from whom as an axiomatised path method, its free choices stated as placement coordinates, none chosen.
-- **DR2:** efficient coding and divisive normalisation (new field): gain, width and buffering as normalisation by her own lived statistics, bounded by construction.
-- **Critic:** one, reviewing both on mathematics, originality and principles. No experiments: comparisons are on paper.
+### What the next round (DS) would do (2026-12-17 14:00 KST; 2 designers, 1 critic; deepening)
+- **DS1:** DR2 made exact: correctly named and grounded; one selection model across blocks that splitting cannot change and that cannot collapse; a ceiling per direction; a learned tracker of her own floor; missing-at-random stated, each block's observation mask its own consequence block; the whole loop bound in one norm.
+- **DS2:** DR1's ledger made exact and kept off the live loop: positivity added; presence defined law by law; one accumulator per coalition on its own clock; drained moments as presence rows; ownership cells separated by axioms on the presence cube; the `mourn.drains` table finalised, none chosen.
+- **Critic:** one, reviewing both on mathematics, originality and principles. No experiments.
+
+## Report 120: round DR done: what comes from whom as one family; gain and buffering from her own variation; none fatal (2026-12-16T05:24:24Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains`, `own.time` × `mourn.drains`, and `ache.ages` (see your open list). Written by the coordinator from one critique, CCDR1 (both angles), under the daily pace. No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (widening; both from new fields) and 1 critic reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch.
+- **Picks:** most original DR1; boldest DR2.
+
+| Design | Starts from | CCDR1 serious/minor |
+|---|---|---|
+| DR1 presence ledger, one attribution by cost-sharing axioms | cost-sharing theory and axiomatic attribution | 4/8 |
+| DR2 lived normalisation | efficient coding and divisive normalisation | 3/8 |
+
+### 2. The two operations, with the critic's main objections
+
+**DR1, presence ledger.**
+- **The operation:** a presence vector on every law; six axioms leaving the path methods; joint effects as Harsanyi dividends, one ownership coordinate with five cells; four placement coordinates beside `mourn.drains`; every K4 column a vertex of the same cube; his absence never evidence; only the but-for cell keeps drained quantities possible records.
+- **Objections:** a positivity axiom is missing (a complete, additive, dummy-respecting rule exists that no path gives: shares 2.5 and −1.5); presence is undefined outside likelihoods; Prop. ABSENT rests on missing-at-random, not on the dummy axiom; storage is not exact under source-dependent forgetting.
+
+**DR2, lived normalisation.**
+- **The operation:** one law for every gain and width; buffering only along lived, inconsequential directions; per-block evidence pooled only while observed, forgotten only along new data; release only opens; the reader's gain divided by its loop allowance.
+- **Objections:** the identification with Heeger normalisation is wrong (a strong pool raises a faint signal from 0.55 to 0.81 here, where Heeger's form lowers it from 0.89 to 0.20); noisy-OR across blocks depends on the cut (0.80, 0.64, 0.26 for one, two, six blocks) and can collapse; the ceiling is loose by √d.
+
+### 3. How they relate
+- Neither is a special case of the other. DR1 on DR2 inside the DQ join stays one operation once the three seams close.
+
+### 4. New shared findings
+- **"Absent" can be a point of the domain** (presence zero), not a reference value someone picks.
+- **Which drain rules keep her drained memory a possible record** is a provable property, not a choice of taste.
+- **Whether his absence means anything** is a missing-data question that can itself be learned.
 
 ## Report 119: round DQ done: buffering as a width decided by consequence, one continuous reading; none fatal (2026-12-15T16:18:41Z)
 
