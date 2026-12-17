@@ -747,3 +747,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-15T18:00Z pace switch: the half-pace window ends (Wednesday 03:00 KST). From now on one round per day at 14:00 KST with 2 designers and 1 critic, until the operator says otherwise; 2026-12-13 direction unchanged. No round in progress (DQ finished with Report 119). Next: round DR (brief already written) at 2026-12-16 14:00 KST.
 - 2026-12-16T05:00Z round DR start (daily pace; widening; 2 designers DR1 cost-sharing theory, DR2 efficient coding and divisive normalisation; 1 critic CCDR1).
 - 2026-12-16T05:24Z round DR end: 2 designs (DR1 presence ledger by cost-sharing axioms; DR2 lived normalisation), 1 critique (CCDR1); 0 fatal; Report 120. Round DS brief written (deepening; 2 designers, 1 critic) for 2026-12-17 14:00 KST.
+- 2026-12-17T05:00Z round DS start (daily pace; deepening; 2 designers DS1 shrinkage made exact, DS2 ledger made exact off the live loop; 1 critic CCDS1).
