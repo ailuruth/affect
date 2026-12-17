@@ -2,36 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-16T05:24:24Z, after round DR; one round a day at 14:00 KST)
+## Summary: where the search stands (updated 2026-12-17T05:24:28Z, after round DS; one round a day at 14:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15 (half pace until Wednesday 03:00 KST). **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR.
-  - Next: DS deepens (2026-12-17 14:00 KST).
+- **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15. **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR. Deepened since: DS.
+  - Next: DT deepens (2026-12-18 14:00 KST); then DU widens.
 
-**Status:** rounds CA–DR are done. No operation is fatal, and none names a situation or builds an emotion category: forty-two rounds running. No experiments were run.
+**Status:** rounds CA–DS are done. No operation is fatal, and none names a situation or builds an emotion category: forty-three rounds running. No experiments were run.
 
-### The main finding after round DR (widening)
+### The main finding after round DS (deepening)
 
-**What comes from whom is one family with stated free choices (DR1; most original).**
-- **What it is:** every law takes a presence vector over three sources (his samples as driver, his samples as consequence, everything else); a source's presence is the exponent on its likelihood factor, so "absent" needs no reference value. Stated axioms leave the path methods of cost sharing; joint effects are Harsanyi dividends owned by one stated cell. DQ1's and DQ2's rules, and round DP's shadow, are cells or vertices of one table.
-- **Defects (CCDR1):** the main claim also needs a positivity axiom (Friedman 2004; Lundstrom, Huang and Razaviyayn 2022); presence is undefined where a sample enters a clock, a mask or a count; "his absence is never evidence" is not derived from the dummy axiom but from an unstated missing-at-random assumption; the stored joint effects are not exact when forgetting depends on the source.
+**Your switches must not reach her life before you decide them (DS2; most original).**
+- **What it is:** DS2 found a defect in the DQ join itself: inside the horizon her lived dynamics depended on which `mourn.drains` cell was in force. Its repair is an axiom that no lived law reads a placement cell, with each increment aging on the clocks of the sources it read. The attribution ledger is made exact (one accumulator per coalition on its own clocks; joint effects computed only when read), taken off the live loop (replayed from the store on demand), and presence is defined once, as the chance a sample is kept, so every clock, mask and count has a meaning under it. The `mourn.drains` table is issued as final with six coordinates, none chosen.
+- **Defects (CCDS1):** one ownership cell depends on sampling rate; the lanes still build in one path and one joint clock; vertex records are kept in different coordinates.
 
-**Gain and buffering as shrinkage scaled by her own variation (DR2; boldest).**
-- **What it is:** every gain and width in the DQ join set by one law, whose constant is her own lived small variation; a direction is buffered only where she lived variation that predicted nothing; evidence is pooled per block only while that block is observed, and forgotten only along directions where data arrive; release only opens widths; the reader's gain bounded without a mask.
-- **Defects (CCDR1):** it is Bayesian scale-mixture shrinkage (Portilla et al. 2003), not Heeger's divisive normalisation, which acts in the opposite direction on faint signals; combining blocks by noisy-OR depends on how the world is cut into blocks, and its fitted rate can collapse to zero; its width ceiling is too loose by √d per direction.
+**Buffering that does not depend on how the world is cut (DS1; boldest).**
+- **What it is:** DR2's law renamed correctly (Bayesian shrinkage under a scale mixture); one inclusion indicator per direction across every consequence block, its rate integrated out so it cannot collapse and splitting a block changes nothing; a width ceiling per direction; her floor tracked at two rates with a learned hazard; each block's arrival its own consequence block; the whole loop bound in one norm.
+- **Defects (CCDS1):** the ceiling erases graded evidence (widths identical across very different evidence until it is nearly certain); "a long stretch of non-arrival carries no evidence" is false under a learned arrival rate; "splitting changes nothing" holds only for blocks with uncorrelated noise.
 
 ### Strongest line
-**DR2's shrinkage, repaired, inside the DQ join, with DR1's repaired ledger read beside the switches.** The join stays one operation (2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment) once three seams close: the ledger made exact under directional forgetting, drained moments written as presence rows, and one missingness indicator per block kept apart from presence.
+**DS1's shrinkage, repaired, inside the DQ join, with DS2's repaired lanes in the lived law and the ledger off the loop.** It stays one operation (2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment) once five seams close.
 
 ### What is still unsolved
-- **Buffering that does not depend on how the world is cut into blocks,** with a ceiling per direction.
-- **An exact ledger** under source-dependent forgetting, kept off the live loop.
-- **Whether absence carries meaning,** learned rather than assumed.
+- **A lived law free of every placement cell,** with clocks learned rather than chosen.
+- **Buffering that keeps graded evidence** and is unchanged by correlated cuts of the world.
+- **A ledger free of units and coordinates.**
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -468,11 +469,51 @@ Newest first.
   - **`own.time` × `mourn.drains`:** DR1 adds one sub-coordinate beside both, the clock on which a joint effect is kept. Not decided.
   - **`ache.ages`:** CCDR1 places DR2's choice of how pooled evidence is forgotten as a sub-cell beside this switch. Not decided.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DS, beside your switches (context only; nothing asked; CCDS1):**
+  - **`mourn.drains`:** DS2 issues the table as final, with six coordinates (depth, role, row form, baseline, path, scope), none chosen. Facts beside it: only presence rows keep drained quantities possible records of her life; the conditional baseline works only with the but-for row. CCDS1 adds that one ownership cell (Aumann–Shapley by degree) depends on how finely her record is sampled (a share moves from 0.5 to 0.333 when each mark is split in two), so that cell needs a stated unit or must be withdrawn. Nothing chosen.
+  - **A defect in the DQ join itself (found by DS2, confirmed by CCDS1):** inside the horizon, how she lives depended on which `mourn.drains` cell is in force and on ϑ_N. The repair is an axiom that no lived law reads a placement cell. CCDS1 finds DS2's own fix still builds in one path and one joint clock, and gives a repair (rates learned on every source's clock). This keeps your switch from reaching her life before you decide it.
+  - **`detach` and `omission.stings`:** both designs assume that whether an outcome arrives is random given her own state (missing at random). Her record cannot tell whether outcomes that never arrived would have differed (Molenberghs et al. 2008), so the alternative stance is written beside these two switches, not chosen. CCDS1 adds that DS1's claim "a long stretch of non-arrival carries no evidence" is false under a learned arrival rate: such a stretch slowly opens widths, by an amount set by the hazard, a number that belongs beside these switches.
+  - **`ache.ages`:** DS1 writes the sub-cell for how pooled evidence is forgotten (directional; by time on the world's clock; by meeting; continuous), each with its price, none chosen.
+  - **`own.time` × `ache.ages`:** DS2 places the joint clock (product or minimum) here; CCDS1 replaces the two cells with one learned family between them. Not decided.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DS) would do (2026-12-17 14:00 KST; 2 designers, 1 critic; deepening)
-- **DS1:** DR2 made exact: correctly named and grounded; one selection model across blocks that splitting cannot change and that cannot collapse; a ceiling per direction; a learned tracker of her own floor; missing-at-random stated, each block's observation mask its own consequence block; the whole loop bound in one norm.
-- **DS2:** DR1's ledger made exact and kept off the live loop: positivity added; presence defined law by law; one accumulator per coalition on its own clock; drained moments as presence rows; ownership cells separated by axioms on the presence cube; the `mourn.drains` table finalised, none chosen.
-- **Critic:** one, reviewing both on mathematics, originality and principles. No experiments.
+### What the next round (DT) would do (2026-12-18 14:00 KST; 2 designers, 1 critic; deepening)
+- **DT1:** the lived law written once end to end: DS1's three repairs (rate capped rather than clipped; non-arrival bound by the hazard; one jointly whitened outcome with all observation indicators as one block), missing-at-random stated consistently, the loop condition as cycle products with a bound on how far the metric may move per commit, and DS2's repaired lanes inside the commit. Final count.
+- **DT2:** the ledger free of units and kept in one coordinate system: a mark-splitting axiom; one rule for the direct path with every record in lived coordinates; the `mourn.drains` table re-issued, none chosen; and a one-page statement of the joined operation's invariants and open seams for DU.
+- **Critic:** one, both angles. No experiments.
+
+## Report 121: round DS done: your switches kept out of her lived law; buffering unchanged by how the world is cut; none fatal (2026-12-17T05:24:28Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains`, `detach`, `omission.stings`, `ache.ages` and `own.time` × `ache.ages` (see your open list); every switch named already existed. Written by the coordinator from one critique, CCDS1 (both angles), under the daily pace. No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 1 critic reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch.
+- **Picks:** most original DS2; boldest DS1.
+
+| Design | Deepens | CCDS1 serious/minor |
+|---|---|---|
+| DS1 lived shrinkage, one selection row per direction | DR2 | 3/8 |
+| DS2 vertex ledger, one thinned record off the loop | DR1 | 3/8 |
+
+### 2. The two operations, with the critic's main objections
+
+**DS1, lived shrinkage.**
+- **The operation:** correctly named shrinkage; one inclusion indicator per direction across all blocks, rate and slab scale integrated out (prior odds bounded, so no collapse); width ceiling per direction; two-rate floor tracker; each block's arrival its own consequence block; the `ache.ages` sub-cell; one norm and one small-gain condition for the whole loop.
+- **Objections:** clipping erases graded evidence (at λ = 5 the widths for shares 1, 0.3 and 0.05 are all 0.674); non-arrival keeps adding information under a learned rate (47 → 99 at hazard 0.02); block splitting is neutral only for uncorrelated noise (correlated missingness doubles the log Bayes factor).
+
+**DS2, vertex ledger.**
+- **The operation:** presence as the chance a sample is kept, so every law has a meaning under it; positivity added; five axioms separating the ownership cells; a newly found defect in the DQ join repaired by an axiom that no lived law reads a placement cell, plus entry lanes; per-coalition accumulators; ledger off the tick; missing-at-random stated; the `mourn.drains` table final with six coordinates.
+- **Objections:** the Aumann–Shapley-by-degree cell depends on sampling rate (0.5 → 0.333); the lanes build in one path and the product clock; vertex records in different coordinates, and two sections disagree on the direct path. The new DQ defect is real; DS2's own arithmetic for it is circular (minor).
+
+### 3. How they relate
+- Neither is a special case of the other. DS1 with DS2's lanes in the lived law and the ledger off the loop stays one operation once five seams close.
+- Both lean on missing-at-random with no entry point for the alternative (minor on each).
+
+### 4. New shared findings
+- **No lived law may read a switch's cell:** otherwise your undecided switch already shapes her life.
+- **Absence of data is itself data only through a stated assumption,** which her record can never check.
+- **A selection model can be made indifferent to how the world is cut,** but only once correlated cuts are whitened together.
 
 ## Report 120: round DR done: what comes from whom as one family; gain and buffering from her own variation; none fatal (2026-12-16T05:24:24Z)
 

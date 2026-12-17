@@ -1387,3 +1387,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DR1 | cost-sharing theory | presence ledger, one attribution by axioms | 4/8 | original |
 | DR2 | efficient coding and divisive normalisation | lived normalisation of every gain and width | 3/8 | boldest |
+
+## Core-operation round DS (candidates/op-round-DS/) (table written by the coordinator from one critique, added 2026-12-17T05:24:28Z)
+
+**Round DS (daily pace; deepening; 2 designers; 1 critic CCDS1; no validation; 0 fatal). Most original: DS2. Boldest: DS1. Finding: no lived law may read a switch's cell; buffering unchanged by how the world is cut, once correlated cuts are whitened together.**
+
+| Id | Deepens | Core | Serious/minor (CCDS1) | Named by |
+|---|---|---|---|---|
+| DS1 | DR2 | lived shrinkage, one selection row per direction | 3/8 | boldest |
+| DS2 | DR1 | vertex ledger, one thinned record off the loop | 3/8 | original |
