@@ -2,36 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-17T05:24:28Z, after round DS; one round a day at 14:00 KST)
+## Summary: where the search stands (updated 2026-12-18T05:26:51Z, after round DT; one round a day at 14:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15. **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR. Deepened since: DS.
-  - Next: DT deepens (2026-12-18 14:00 KST); then DU widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR. Deepened since: DS, DT.
+  - Next: DU widens (2026-12-19 14:00 KST); then DV and DW deepen.
 
-**Status:** rounds CA–DS are done. No operation is fatal, and none names a situation or builds an emotion category: forty-three rounds running. No experiments were run.
+**Status:** rounds CA–DT are done. No operation is fatal, and none names a situation or builds an emotion category: forty-four rounds running. No experiments were run.
 
-### The main finding after round DS (deepening)
+### The main finding after round DT (deepening)
 
-**Your switches must not reach her life before you decide them (DS2; most original).**
-- **What it is:** DS2 found a defect in the DQ join itself: inside the horizon her lived dynamics depended on which `mourn.drains` cell was in force. Its repair is an axiom that no lived law reads a placement cell, with each increment aging on the clocks of the sources it read. The attribution ledger is made exact (one accumulator per coalition on its own clocks; joint effects computed only when read), taken off the live loop (replayed from the store on demand), and presence is defined once, as the chance a sample is kept, so every clock, mask and count has a meaning under it. The `mourn.drains` table is issued as final with six coordinates, none chosen.
-- **Defects (CCDS1):** one ownership cell depends on sampling rate; the lanes still build in one path and one joint clock; vertex records are kept in different coordinates.
+**The lived law written once, end to end (DT1; most original).**
+- **What it is:** one tick and one commit, every law in order, inside the DQ join with no new law. Widths graded by evidence at every rate (0.674, 0.369, 0.151 where DS1 gave 0.674 three times); one jointly whitened outcome, so no cut of the world changes anything; a bound on how far non-arrival can lower evidence; lane rates on every source's clock. Its sharpest result: a forgetting clock held in one accumulator must be one hazard common to every cohort; the previous critic's clock was a Gumbel–Hougaard copula on elapsed time, which depends on how often she commits (1.189 against 2.000), and DT1 builds a composable version on rates. It also corrects the previous critic's inverted scale factor.
+- **Defects (CCDT1):** near-duplicate inputs again cost almost twice one (repair: weight by each direction's share of the spectrum); an effect lagging her state by a window scores zero (repair: centre on an exponential mean, not within windows); the frame-history seam in her forgetting is inherited (repair: carry the count as an operator by similarity, equivariant to rounding).
 
-**Buffering that does not depend on how the world is cut (DS1; boldest).**
-- **What it is:** DR2's law renamed correctly (Bayesian shrinkage under a scale mixture); one inclusion indicator per direction across every consequence block, its rate integrated out so it cannot collapse and splitting a block changes nothing; a width ceiling per direction; her floor tracked at two rates with a learned hazard; each block's arrival its own consequence block; the whole loop bound in one norm.
-- **Defects (CCDS1):** the ceiling erases graded evidence (widths identical across very different evidence until it is nearly certain); "a long stretch of non-arrival carries no evidence" is false under a learned arrival rate; "splitting changes nothing" holds only for blocks with uncorrelated noise.
+**The ledger free of units, in one coordinate system (DT2; boldest).**
+- **What it is:** presence redefined as the chance a source's whole record is kept, so attribution and rows share one cube; one rule (HOLD) saying what each path re-runs, every record in the lived frame; the `mourn.drains` table re-issued; a one-page statement of the joined operation's invariants and open seams for the widening round. It found the frame-history seam in the lived law, outside its own slot.
+- **Defects (CCDT1):** its clock rows use the elapsed form DT1 shows depends on cadence; the ledger is unit-free only because every unit dependence now sits in the unaudited lived law.
 
 ### Strongest line
-**DS1's shrinkage, repaired, inside the DQ join, with DS2's repaired lanes in the lived law and the ledger off the loop.** It stays one operation (2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment) once five seams close.
+**DT1's lived law inside the DQ join, repaired, with DT2's ledger beside it.** It stays one operation (2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment) once six seams close; no repair adds a law.
 
 ### What is still unsolved
-- **A lived law free of every placement cell,** with clocks learned rather than chosen.
-- **Buffering that keeps graded evidence** and is unchanged by correlated cuts of the world.
-- **A ledger free of units and coordinates.**
+- **Slow effects and near-duplicates** handled without windows or double counting.
+- **Invariance to sampling rate** of the lived law itself.
+- **Directions and outcomes born and retired** with a cost that counts once whatever the dimension.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -476,11 +477,50 @@ Newest first.
   - **`ache.ages`:** DS1 writes the sub-cell for how pooled evidence is forgotten (directional; by time on the world's clock; by meeting; continuous), each with its price, none chosen.
   - **`own.time` × `ache.ages`:** DS2 places the joint clock (product or minimum) here; CCDS1 replaces the two cells with one learned family between them. Not decided.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DT, beside your switches (context only; nothing asked; CCDT1):**
+  - **`mourn.drains`:** DT2 re-issues the table with six coordinates, none chosen, and withdraws the by-degree ownership cell where it equals equal shares. New facts beside it: removing a source can reach content it never entered, through that source's clock, so what this switch reaches is indexed by the `ache.ages` rows (and by the `own.time` rows under two ownership cells). CCDT1 adds that a sensor's sampling rate can still move what this switch reads until the lived law is audited for it (repair: one invariant, with a law-by-law table).
+  - **`detach` and `omission.stings`:** DT1 writes the number that bounds how far a long stretch of non-arrival can lower any direction's evidence (it grows with the learned arrival hazard and saturates under forgetting), and one entry point for the alternative "not missing at random" row, zero under the lived default. CCDT1 finds DT1's and DT2's entry points disagree. Nothing chosen.
+  - **`own.time` × `ache.ages`:** the joint-clock rows are relabelled: the "minimum" row was in fact the fastest-rate clock; a clock on elapsed time depends on how often she commits (DT1, confirmed by CCDT1), so the composable family is on rates. Not decided.
+  - **No new fixed text for Claude** is proposed by either design.
 
-### What the next round (DT) would do (2026-12-18 14:00 KST; 2 designers, 1 critic; deepening)
-- **DT1:** the lived law written once end to end: DS1's three repairs (rate capped rather than clipped; non-arrival bound by the hazard; one jointly whitened outcome with all observation indicators as one block), missing-at-random stated consistently, the loop condition as cycle products with a bound on how far the metric may move per commit, and DS2's repaired lanes inside the commit. Final count.
-- **DT2:** the ledger free of units and kept in one coordinate system: a mark-splitting axiom; one rule for the direct path with every record in lived coordinates; the `mourn.drains` table re-issued, none chosen; and a one-page statement of the joined operation's invariants and open seams for DU.
+### What the next round (DU) would do (2026-12-19 14:00 KST; 2 designers, 1 critic; widening)
+- **DU1:** counting processes and point-process theory (new field): one continuous-time operation in which arrivals, marks and forgetting clocks are all intensities; whether window blindness and cadence dependence vanish without windows; missing-at-random as independent censoring, with the alternative written beside the switches, none chosen.
+- **DU2:** Bayesian nonparametrics and exchangeable feature allocation (new field): directions, lanes, patterns and outcome dimensions born and retired under priors that count once whatever the dimension.
+- **Both respect** DT2's one-page invariants plus four added by CCDT1 (invariance to sampling rate, equivariant carry of every stored statistic, the commit's one objective in a line, the per-direction cost).
 - **Critic:** one, both angles. No experiments.
+
+## Report 122: round DT done: the lived law written once; the ledger free of units; none fatal (2026-12-18T05:26:51Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains`, `detach`, `omission.stings` and `own.time` × `ache.ages` (see your open list); every switch named already existed. Written by the coordinator from one critique, CCDT1 (both angles), under the daily pace. No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 1 critic reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch.
+- **Picks:** most original DT1; boldest DT2.
+
+| Design | Deepens | CCDT1 serious/minor |
+|---|---|---|
+| DT1 lived law once: capped rate, one whitened outcome, rate-copula lanes | DS1 with DS2's lanes | 3/8 |
+| DT2 unit-free ledger, one cube, one frame | DS2 | 2/7 |
+
+### 2. The two operations, with the critic's main objections
+
+**DT1, the lived law once.**
+- **The operation:** one tick, one commit; block rate capped, each direction graded; consequences whitened jointly per observation pattern and all arrival indicators as one block; centred score and a hazard-dependent non-arrival bound; one entry point for the alternative missingness row; lanes on every source's clock combined on rates (Prop. CADENCE); the loop certified by cycle products with a per-commit jump bound.
+- **Objections:** near duplicates cost almost twice again (log BF −3.27 against −1.42 at correlation 0.999; repair gives −1.43); effects lagging by a window score zero; the frame-history seam inherited (error 0.019 under a pure rescale).
+
+**DT2, unit-free ledger.**
+- **The operation:** a mark-splitting axiom; presence per source's whole record; the by-degree cell withdrawn on the cube; HOLD and one frame for every record (Prop. FRAME); HULL per path; random draws keyed by tick, law, purpose and index; the `mourn.drains` table re-issued; invariants and open seams for DU.
+- **Objections:** its clock rows use the cadence-dependent elapsed form, and its "minimum" row is the fastest-rate clock; unit dependence moved into the lived law, unaudited.
+
+### 3. How they relate
+- Neither is a special case of the other. Joined, they stay one operation once six seams close, and none of the critic's repairs adds a law.
+- **Re-derived by the critic:** the previous critic's scale factor was inverted (DT1 right: 0.822 units per window, not 0.076); the elapsed-clock form depends on cadence (DT1 right); DT2's frame-history seam is real and DT1 inherits it.
+
+### 4. New shared findings
+- **A forgetting clock kept in one number must be one hazard shared by everything it ages.**
+- **What the ledger cannot depend on, the lived law must not depend on either:** invariance to sampling rate belongs to the whole operation.
+- **Statistics stored across refits must move with her frame,** or her present depends on the history of refits.
 
 ## Report 121: round DS done: your switches kept out of her lived law; buffering unchanged by how the world is cut; none fatal (2026-12-17T05:24:28Z)
 

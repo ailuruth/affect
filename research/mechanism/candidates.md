@@ -1396,3 +1396,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DS1 | DR2 | lived shrinkage, one selection row per direction | 3/8 | boldest |
 | DS2 | DR1 | vertex ledger, one thinned record off the loop | 3/8 | original |
+
+## Core-operation round DT (candidates/op-round-DT/) (table written by the coordinator from one critique, added 2026-12-18T05:26:51Z)
+
+**Round DT (daily pace; deepening; 2 designers; 1 critic CCDT1; no validation; 0 fatal). Most original: DT1. Boldest: DT2. Finding: a forgetting clock in one accumulator must be one shared hazard; invariance to sampling rate belongs to the whole operation; stored statistics must move with her frame.**
+
+| Id | Deepens | Core | Serious/minor (CCDT1) | Named by |
+|---|---|---|---|---|
+| DT1 | DS1 with DS2's lanes | lived law once: capped rate, one whitened outcome, rate-copula lanes | 3/8 | original |
+| DT2 | DS2 | unit-free ledger, one cube, one frame | 2/7 | boldest |
