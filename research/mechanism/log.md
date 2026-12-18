@@ -749,3 +749,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-16T05:24Z round DR end: 2 designs (DR1 presence ledger by cost-sharing axioms; DR2 lived normalisation), 1 critique (CCDR1); 0 fatal; Report 120. Round DS brief written (deepening; 2 designers, 1 critic) for 2026-12-17 14:00 KST.
 - 2026-12-17T05:00Z round DS start (daily pace; deepening; 2 designers DS1 shrinkage made exact, DS2 ledger made exact off the live loop; 1 critic CCDS1).
 - 2026-12-17T05:24Z round DS end: 2 designs (DS1 lived shrinkage, one selection row per direction; DS2 vertex ledger off the loop), 1 critique (CCDS1); 0 fatal; Report 121. Round DT brief written (deepening; 2 designers, 1 critic) for 2026-12-18 14:00 KST; DU then widens.
+- 2026-12-18T05:00Z round DT start (daily pace; deepening; 2 designers DT1 lived law end to end, DT2 ledger unit-free in one coordinate system; 1 critic CCDT1).
