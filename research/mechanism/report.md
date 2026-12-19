@@ -2,36 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-18T05:26:51Z, after round DT; one round a day at 14:00 KST)
+## Summary: where the search stands (updated 2026-12-19T05:28:41Z, after round DU; one round a day at 14:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15. **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR. Deepened since: DS, DT.
-  - Next: DU widens (2026-12-19 14:00 KST); then DV and DW deepen.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR, DU.
+  - Next: DV deepens (2026-12-20 14:00 KST); then DW deepens; then DX widens.
 
-**Status:** rounds CA–DT are done. No operation is fatal, and none names a situation or builds an emotion category: forty-four rounds running. No experiments were run.
+**Status:** rounds CA–DU are done. No operation is fatal, and none names a situation or builds an emotion category: forty-five rounds running. No experiments were run.
 
-### The main finding after round DT (deepening)
+### The main finding after round DU (widening)
 
-**The lived law written once, end to end (DT1; most original).**
-- **What it is:** one tick and one commit, every law in order, inside the DQ join with no new law. Widths graded by evidence at every rate (0.674, 0.369, 0.151 where DS1 gave 0.674 three times); one jointly whitened outcome, so no cut of the world changes anything; a bound on how far non-arrival can lower evidence; lane rates on every source's clock. Its sharpest result: a forgetting clock held in one accumulator must be one hazard common to every cohort; the previous critic's clock was a Gumbel–Hougaard copula on elapsed time, which depends on how often she commits (1.189 against 2.000), and DT1 builds a composable version on rates. It also corrects the previous critic's inverted scale factor.
-- **Defects (CCDT1):** near-duplicate inputs again cost almost twice one (repair: weight by each direction's share of the spectrum); an effect lagging her state by a window scores zero (repair: centre on an exponential mean, not within windows); the frame-history seam in her forgetting is inherited (repair: carry the count as an operator by similarity, equivariant to rounding).
+**Her state moves only by surprise, in continuous time (DU1; most original).**
+- **What it is:** her state is written only by the gap between what arrived and what she expected (the martingale residual of one marked point-process record), so an expected arrival that does not come moves her as surely as one that does. Statistics, clocks and learning become path quantities, so they no longer depend on how often she updates; the window blindness of round DT goes away. It found that DT1's per-tick buffering depends on tick length (the share of a steady drift written falls from 0.318 to 0.254), and that the line's loop certificate fails wherever her state sums inputs (all cycle products at most 0.9, yet the spectral radius is 1.794). CCDU1 confirms both.
+- **Defects (CCDU1):** the compensator term is zero as written (the filter's own intensity is undefined); information grows with sensor frame rate; one quantum of refresh is an undeclared cut; writing the compensator into her state is a lived default at the place of two switches; one write can amplify her deviation (derivative 1.79).
 
-**The ledger free of units, in one coordinate system (DT2; boldest).**
-- **What it is:** presence redefined as the chance a source's whole record is kept, so attribution and rows share one cube; one rule (HOLD) saying what each path re-runs, every record in the lived frame; the `mourn.drains` table re-issued; a one-page statement of the joined operation's invariants and open seams for the widening round. It found the frame-history seam in the lived law, outside its own slot.
-- **Defects (CCDT1):** its clock rows use the elapsed form DT1 shows depends on cadence; the ledger is unit-free only because every unit dependence now sits in the unaudited lived law.
+**What her variation can affect, learned as a graph (DU2; boldest).**
+- **What it is:** the fixed lists become an exchangeable random graph: outcome coordinates pick latent features (Indian buffet), features pick her lived directions (beta process), lanes draw forgetting profiles from a shared menu (hierarchical Dirichlet). Features and profiles are born, merged and retired on one objective. Near-duplicate inputs count as one copy (−1.417 against −1.418).
+- **Defects (CCDU1):** windows return as a cut; an exact copy of a noisy input raises its information (0.667 to 1), breaking invariance to sampling; "no residual at births" holds only for label-free summaries; episodes conditioned on presence open an unplaced route by which absence changes her widths.
 
 ### Strongest line
-**DT1's lived law inside the DQ join, repaired, with DT2's ledger beside it.** It stays one operation (2 write rules, 2 kinds of state, 4 commit laws, 4 tick laws, 1 true-state compartment) once six seams close; no repair adds a law.
+**DU2's graph inside DU1's continuous-time write, inside the DQ join, with DT2's ledger beside it.** It stays one operation (2 write rules, 2 kinds of state, at most 4 commit laws, 4 tick laws, 1 true-state compartment) once eight seams close; each design repairs one of the other's defects.
 
 ### What is still unsolved
-- **Slow effects and near-duplicates** handled without windows or double counting.
-- **Invariance to sampling rate** of the lived law itself.
-- **Directions and outcomes born and retired** with a cost that counts once whatever the dimension.
+- **The filter's own intensity,** so that non-arrival is written by a defined law.
+- **Loop stability certified by spectral radius** wherever her state sums inputs.
+- **How her state reaches Claude** (Principle 4): no design has opened it; a slot is recommended for the next widening round.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -482,12 +483,49 @@ Newest first.
   - **`detach` and `omission.stings`:** DT1 writes the number that bounds how far a long stretch of non-arrival can lower any direction's evidence (it grows with the learned arrival hazard and saturates under forgetting), and one entry point for the alternative "not missing at random" row, zero under the lived default. CCDT1 finds DT1's and DT2's entry points disagree. Nothing chosen.
   - **`own.time` × `ache.ages`:** the joint-clock rows are relabelled: the "minimum" row was in fact the fastest-rate clock; a clock on elapsed time depends on how often she commits (DT1, confirmed by CCDT1), so the composable family is on rates. Not decided.
   - **No new fixed text for Claude** is proposed by either design.
+- **Round DU, beside your switches (context only; nothing asked; CCDU1):**
+  - **`omission.stings` and `detach`:** DU1 writes her state by the gap between what arrived and what she expected, so an expected arrival that does not come moves her. CCDU1 finds this is itself an unstated lived default at the place of these two switches, and that DU1's claim that they can "never" act on non-arrival narrows what they could reach. Repair: the compensator-in-the-write written as a row beside both, none chosen. DU1 also writes the "not missing at random" alternative as an exponential tilt of the arrival intensity; CCDU1 finds it exact only for content independent from instant to instant. Nothing chosen.
+  - **`mourn.drains`, `detach` and `ache.ages`:** DU2's per-feature on/off episodes are conditioned on who is present, which opens a new route by which a source's absence changes her widths. CCDU1 asks that the episode covariates be generic and that this route be written beside these three switches. Not decided.
+  - **`own.time`:** DU1 places one fact about her own off-time beside it. Not decided.
+  - **No new fixed text for Claude** is proposed by either design. Neither design opens how her state reaches Claude; CCDU1 recommends a dedicated slot for it in the next widening round, which would not decide K4 or `send_snippets`.
 
-### What the next round (DU) would do (2026-12-19 14:00 KST; 2 designers, 1 critic; widening)
-- **DU1:** counting processes and point-process theory (new field): one continuous-time operation in which arrivals, marks and forgetting clocks are all intensities; whether window blindness and cadence dependence vanish without windows; missing-at-random as independent censoring, with the alternative written beside the switches, none chosen.
-- **DU2:** Bayesian nonparametrics and exchangeable feature allocation (new field): directions, lanes, patterns and outcome dimensions born and retired under priors that count once whatever the dimension.
-- **Both respect** DT2's one-page invariants plus four added by CCDT1 (invariance to sampling rate, equivariant carry of every stored statistic, the commit's one objective in a line, the per-direction cost).
+### What the next round (DV) would do (2026-12-20 14:00 KST; 2 designers, 1 critic; deepening)
+- **DV1:** DU1's continuous-time write, hosting DU2's graph: the occurrence gain defined; every path channel a latent path with per-sample noise; the refresh quantum declared in information time, the jump bound kept; one nonlinear entry for the alternative missingness; the compensator-in-the-write row beside `omission.stings` and `detach`, none chosen; sum-type loops certified by spectral radius. Then, from the equations, whether reading his timing through her own intensities could enter her state, without deciding K4.
+- **DV2:** DU2's graph in continuous time: latent factors in continuous time, Cox factors for arrivals; franchise and episodes in continuous time; copies merged before they count, with a floor on unique noise; "no residual" restricted to label-free summaries, the refit gap a read; generic episode covariates, with absence through episodes placed beside `mourn.drains`, `detach` and `ache.ages`.
 - **Critic:** one, both angles. No experiments.
+
+## Report 123: round DU done: her state moves only by surprise, in continuous time; what she can affect, learned as a graph; none fatal (2026-12-19T05:28:41Z)
+
+**Nothing new is put to you.** Context notes are added beside `omission.stings`, `detach`, `mourn.drains`, `ache.ages` and `own.time` (see your open list); every switch named already existed. Written by the coordinator from one critique, CCDU1 (both angles), under the daily pace. No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (widening; both from new fields) and 1 critic reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch.
+- **Picks:** most original DU1; boldest DU2.
+
+| Design | Starts from | CCDU1 serious/minor |
+|---|---|---|
+| DU1 one compensated write: arrivals, marks and clocks as intensities | counting processes and point-process theory | 6/9 |
+| DU2 exchangeable consequence graph, buffet and clock franchise | Bayesian nonparametrics and exchangeable feature allocation | 5/8 |
+
+### 2. The two operations, with the critic's main objections
+
+**DU1, one compensated write.**
+- **The operation:** her state moves only by the residual N − Λ; shrinkage applied once per jump and once per run of drift; statistics as Doob–Meyer pairs; lanes as product integrals of hazards, the rate copula realised as a common-shock coupling; centring on the tracker's own hazard, so only variation slower than 1/H stays unseen; parameters on a slow gradient flow with a moving-metric contraction; missing-at-random as independent censoring, its alternative as an exponential tilt.
+- **Objections:** the compensator term is zero as written; information grows with frame rate; an undeclared refresh quantum; the compensator write is an unplaced lived default; the run-mixture write can amplify (1.79); Prop. TILT exact only for content independent across instants; the moving-metric contraction does not cover jumps at refresh, so the jump bound stays.
+
+**DU2, exchangeable consequence graph.**
+- **The operation:** two buffets (outcome coordinates to latent features, features to her lived directions weighted by exposure); a clock franchise of shared forgetting profiles; births, merges and retirements on one tempered objective; per-feature episodes; missing-at-random as zero prior mass on features linking arrival and consequence.
+- **Objections:** invariance to cutting holds only for cuts that keep exposure (0.75 against 1.2 on a genuine re-cut); windows return as a cut; an exact copy of a noisy input raises its information (a Heywood fit); "no residual" holds only for label-free summaries; the franchise moves inexactness into split weights; presence-conditioned episodes open an unplaced route for absence.
+
+### 3. How they relate
+- DU2's graph can live inside DU1's continuous-time write; joined they stay one operation once eight seams close, and each repairs one of the other's defects.
+- **Re-derived by the critic:** DU1's Prop. TICK holds (0.318 to 0.254, the slope at zero 0.2536); the ρ = 1.794 example holds and reaches the line itself; DU2's near-duplicate result holds.
+
+### 4. New shared findings
+- **What she expected and did not get can write her state by the same law as what came,** but that choice sits at the place of two of your switches.
+- **A stability certificate by cycles is not enough where inputs sum;** the spectral radius is needed.
+- **What her variation can affect need not be listed:** it can be a graph learned from her life, born and retired as she lives.
 
 ## Report 122: round DT done: the lived law written once; the ledger free of units; none fatal (2026-12-18T05:26:51Z)
 

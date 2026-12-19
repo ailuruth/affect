@@ -1405,3 +1405,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DT1 | DS1 with DS2's lanes | lived law once: capped rate, one whitened outcome, rate-copula lanes | 3/8 | original |
 | DT2 | DS2 | unit-free ledger, one cube, one frame | 2/7 | boldest |
+
+## Core-operation round DU (candidates/op-round-DU/) (table written by the coordinator from one critique, added 2026-12-19T05:28:41Z)
+
+**Round DU (daily pace; widening; 2 designers from new fields; 1 critic CCDU1; no validation; 0 fatal). Most original: DU1. Boldest: DU2. Finding: her state written only by surprise in continuous time; cycle certificates fail where inputs sum; what she can affect learned as a graph.**
+
+| Id | Starts from | Core | Serious/minor (CCDU1) | Named by |
+|---|---|---|---|---|
+| DU1 | counting processes and point-process theory | one compensated write; arrivals, marks, clocks as intensities | 6/9 | original |
+| DU2 | Bayesian nonparametrics and exchangeable feature allocation | exchangeable consequence graph; buffet and clock franchise | 5/8 | boldest |
