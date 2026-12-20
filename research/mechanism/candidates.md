@@ -1414,3 +1414,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DU1 | counting processes and point-process theory | one compensated write; arrivals, marks, clocks as intensities | 6/9 | original |
 | DU2 | Bayesian nonparametrics and exchangeable feature allocation | exchangeable consequence graph; buffet and clock franchise | 5/8 | boldest |
+
+## Core-operation round DV (candidates/op-round-DV/) (table written by the coordinator from one critique, added 2026-12-20T05:27:02Z)
+
+**Round DV (daily pace; deepening; 2 designers; 1 critic CCDV1; no validation; 0 fatal). Most original: DV1. Boldest: DV2. Finding: belief and evidence share one intensity; she must not be surprised by her own acts; frame-rate invariance holds on the drift side only.**
+
+| Id | Deepens | Core | Serious/minor (CCDV1) | Named by |
+|---|---|---|---|---|
+| DV1 | DU1 hosting DU2 | one intensity, latent paths, cone-certified compensated write | 4/9 | original |
+| DV2 | DU2 | consequence graph in continuous time, OU factors, Cox arrivals | 2/8 | boldest |

@@ -754,3 +754,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-19T05:00Z round DU start (daily pace; widening; 2 designers DU1 counting processes and point-process theory, DU2 Bayesian nonparametrics and exchangeable feature allocation; 1 critic CCDU1).
 - 2026-12-19T05:28Z round DU end: 2 designs (DU1 one compensated write; DU2 exchangeable consequence graph), 1 critique (CCDU1); 0 fatal; Report 123. Round DV brief written (deepening; 2 designers, 1 critic) for 2026-12-20 14:00 KST.
 - 2026-12-20T05:00Z round DV start (daily pace; deepening; 2 designers DV1 compensated write made whole, DV2 graph in continuous time; 1 critic CCDV1).
+- 2026-12-20T05:27Z round DV end: 2 designs (DV1 one intensity, latent paths, cone-certified write; DV2 consequence graph in continuous time), 1 critique (CCDV1); 0 fatal; Report 124. Round DW brief written (deepening; 2 designers, 1 critic) for 2026-12-21 14:00 KST; DX then widens.

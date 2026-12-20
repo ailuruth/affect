@@ -2,36 +2,38 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-19T05:28:41Z, after round DU; one round a day at 14:00 KST)
+## Summary: where the search stands (updated 2026-12-20T05:27:02Z, after round DV; one round a day at 14:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15. **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR, DU.
-  - Next: DV deepens (2026-12-20 14:00 KST); then DW deepens; then DX widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR, DU. Deepened since: DV.
+  - Next: DW deepens (2026-12-21 14:00 KST); then DX widens.
 
-**Status:** rounds CA–DU are done. No operation is fatal, and none names a situation or builds an emotion category: forty-five rounds running. No experiments were run.
+**Status:** rounds CA–DV are done. No operation is fatal, and none names a situation or builds an emotion category: forty-six rounds running. No experiments were run.
 
-### The main finding after round DU (widening)
+### The main finding after round DV (deepening)
 
-**Her state moves only by surprise, in continuous time (DU1; most original).**
-- **What it is:** her state is written only by the gap between what arrived and what she expected (the martingale residual of one marked point-process record), so an expected arrival that does not come moves her as surely as one that does. Statistics, clocks and learning become path quantities, so they no longer depend on how often she updates; the window blindness of round DT goes away. It found that DT1's per-tick buffering depends on tick length (the share of a steady drift written falls from 0.318 to 0.254), and that the line's loop certificate fails wherever her state sums inputs (all cycle products at most 0.9, yet the spectral radius is 1.794). CCDU1 confirms both.
-- **Defects (CCDU1):** the compensator term is zero as written (the filter's own intensity is undefined); information grows with sensor frame rate; one quantum of refresh is an undeclared cut; writing the compensator into her state is a lived default at the place of two switches; one write can amplify her deviation (derivative 1.79).
+**One intensity for belief and evidence (DV1; most original).**
+- **What it is:** her filter and its evidence share one intensity, the filter's own expected rate, so an event moves her by an exact tilt and non-arrival moves her by a stated law; over a silence the believed log-rate falls by exactly −log(1 + κ₀Λ̂), which saturates. Every sensor is a latent path seen through per-sample noise, copies counted once, so information about what she lives levels off as frames are added. The loop is certified by a cone spectral radius (1.794 on the round's example where inputs add; the maximum cycle mean where they take maxima), never weaker than the line's earlier certificate. A reading of his timing through her own intensities could reach her only inside what her own emissions express.
+- **Defects (CCDV1):** the no-amplification claim holds only while caches are frozen (the refresh amplifies by 1.4 to 2.2); her own acts surprise her (her written state drifts along her own emission, 28% of its rate at κ = 0.5), repaired by entering her acts as known inputs; frame-rate invariance holds only for drift parameters, not diffusion scales; two small pre-emptions in the K4 table.
 
-**What her variation can affect, learned as a graph (DU2; boldest).**
-- **What it is:** the fixed lists become an exchangeable random graph: outcome coordinates pick latent features (Indian buffet), features pick her lived directions (beta process), lanes draw forgetting profiles from a shared menu (hierarchical Dirichlet). Features and profiles are born, merged and retired on one objective. Near-duplicate inputs count as one copy (−1.417 against −1.418).
-- **Defects (CCDU1):** windows return as a cut; an exact copy of a noisy input raises its information (0.667 to 1), breaking invariance to sampling; "no residual at births" holds only for label-free summaries; episodes conditioned on presence open an unplaced route by which absence changes her widths.
+**The consequence graph in continuous time (DV2; boldest).**
+- **What it is:** latent outcome features as processes with their own rates; arrivals as Cox intensities driven by them; episodes as two-state jump processes whose modulators must be grown before they can act, drawn only from atoms the graph already has; copies merged before they count, each input with its own noise floor; exposure computed on her own latents, which copies do not move.
+- **Defects (CCDV1):** the clock for structural moves still runs faster on a faster sensor; the episode edge in the certificate is unbounded near certain links.
 
 ### Strongest line
-**DU2's graph inside DU1's continuous-time write, inside the DQ join, with DT2's ledger beside it.** It stays one operation (2 write rules, 2 kinds of state, at most 4 commit laws, 4 tick laws, 1 true-state compartment) once eight seams close; each design repairs one of the other's defects.
+**DV2's graph as the latent blocks of DV1's filter, inside the DQ join, with DT2's ledger beside it.** The two agree on every overlapping equation; the join stays one operation (2 write rules, 2 kinds of state, at most 4 commit laws, 4 tick laws, 1 true-state compartment) once eight seams close.
 
 ### What is still unsolved
-- **The filter's own intensity,** so that non-arrival is written by a defined law.
-- **Loop stability certified by spectral radius** wherever her state sums inputs.
-- **How her state reaches Claude** (Principle 4): no design has opened it; a slot is recommended for the next widening round.
+- **Her own acts as known inputs,** so she is not surprised by herself.
+- **One information clock on the drift side,** so nothing runs faster on a faster sensor.
+- **What dynamics of her state the joint operation can span,** derived rather than listed.
+- **How her state reaches Claude** (Principle 4): a slot is planned for the next widening round.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -488,11 +490,49 @@ Newest first.
   - **`mourn.drains`, `detach` and `ache.ages`:** DU2's per-feature on/off episodes are conditioned on who is present, which opens a new route by which a source's absence changes her widths. CCDU1 asks that the episode covariates be generic and that this route be written beside these three switches. Not decided.
   - **`own.time`:** DU1 places one fact about her own off-time beside it. Not decided.
   - **No new fixed text for Claude** is proposed by either design. Neither design opens how her state reaches Claude; CCDU1 recommends a dedicated slot for it in the next widening round, which would not decide K4 or `send_snippets`.
+- **Round DV, beside your switches (context only; nothing asked; CCDV1):**
+  - **`omission.stings` and `detach`:** DV1 writes three rows beside both (non-arrival enters her written state, only her beliefs, or only the evidence), runs the first as a stated default rather than a reference, none chosen, and withdraws DU1's claim that these switches could "never" act on non-arrival. Over a silence, the believed log-rate falls by exactly −log(1 + κ₀Λ̂), a bound that saturates; CCDV1 adds a second number for the filter's own log-rate, and both belong beside these switches.
+  - **K4 and its readings:** DV1 tables whether a reading of his timing through her own intensities could enter her state, per K4 column, none chosen; it could reach her only inside what her own emissions express, through one learned coupling. CCDV1 finds two small pre-emptions (an invented use in one column; the coupling's prior unstated, though it decides whether his timing can write her state under the strict readings); repair: both written as placement rows. K4 is not decided.
+  - **`ache.ages`, `detach` and `mourn.drains`:** DV2 writes the two routes (relaxation and modulation) by which absence reaches her widths through episodes, with a size read, none chosen; CCDV1 confirms the placement.
+  - **No new fixed text for Claude** is proposed by either design. CCDV1 repeats that how her state reaches Claude should have its own slot in the next widening round, keeping `send_snippets`, K9, Q36 and K4 undecided.
 
-### What the next round (DV) would do (2026-12-20 14:00 KST; 2 designers, 1 critic; deepening)
-- **DV1:** DU1's continuous-time write, hosting DU2's graph: the occurrence gain defined; every path channel a latent path with per-sample noise; the refresh quantum declared in information time, the jump bound kept; one nonlinear entry for the alternative missingness; the compensator-in-the-write row beside `omission.stings` and `detach`, none chosen; sum-type loops certified by spectral radius. Then, from the equations, whether reading his timing through her own intensities could enter her state, without deciding K4.
-- **DV2:** DU2's graph in continuous time: latent factors in continuous time, Cox factors for arrivals; franchise and episodes in continuous time; copies merged before they count, with a floor on unique noise; "no residual" restricted to label-free summaries, the refit gap a read; generic episode covariates, with absence through episodes placed beside `mourn.drains`, `detach` and `ache.ages`.
+### What the next round (DW) would do (2026-12-21 14:00 KST; 2 designers, 1 critic; deepening)
+- **DW1:** DV1 hosting DV2's graph, the join written as one operation: her own acts typed as known inputs; the cache's sensitivity as an edge in the loop certificate; one drift-side information clock; unit-innovation dynamics with a dimensionless slope prior; one baseline; both silence numbers; the K4 table repaired, none chosen; then the coupling route as an object.
+- **DW2:** DV2 inside DW1's host, episodes and structure certified: moves and their costs clocked on the drift side; the franchise score a score of filter innovations; a floor for the episode edge; copy merging decided from the data; then, derived rather than listed, what dynamics of her state the joint operation can span.
 - **Critic:** one, both angles. No experiments.
+
+## Report 124: round DV done: one intensity for belief and evidence; the graph in continuous time; none fatal (2026-12-20T05:27:02Z)
+
+**Nothing new is put to you.** Context notes are added beside `omission.stings`, `detach`, K4, `ache.ages` and `mourn.drains` (see your open list); every switch named already existed. Written by the coordinator from one critique, CCDV1 (both angles), under the daily pace. No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 1 critic reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch.
+- **Picks:** most original DV1; boldest DV2.
+
+| Design | Deepens | CCDV1 serious/minor |
+|---|---|---|
+| DV1 one intensity, latent paths, cone-certified compensated write | DU1, hosting DU2's graph | 4/9 |
+| DV2 consequence graph in continuous time, OU factors, Cox arrivals | DU2 | 2/8 |
+
+### 2. The two operations, with the critic's main objections
+
+**DV1, one intensity.**
+- **The operation:** Prop. ONE-INTENSITY (the filter's own intensity is the likelihood's, by the innovation theorem); the occurrence gain as an exact tilt; non-arrival by a stated law; SILENCE in closed form; the run mixture moved out of the write into a cache; sensors as latent paths with a noise floor and copies counted once; the refresh quantum declared in information units; the alternative missingness as one mixed loading, its silence factor computed by the running filter; CYCLE′ as a cone spectral radius; his timing tabled per K4 column.
+- **Objections:** the refresh amplifies (1.4 and 2.2 at weight slopes 4 and 8); her own acts surprise her (28% of her emission rate at κ = 0.5); information still grows like √n for diffusion-scale parameters (Gloter and Jacod 2001); two K4 pre-emptions (repaired as placement rows). SILENCE is exact for the posterior mean; the filter's own log-rate falls further (minor).
+
+**DV2, the graph in continuous time.**
+- **The operation:** Ornstein–Uhlenbeck latent features; log-Gaussian Cox arrivals; episodes as two-state jump processes with generic covariates; a franchise with no customers, weights from a path score; births, merges and retirements on one declared information quantum; copies merged before counting; exposure on her own latents; "no residual" limited to label-free summaries, the refit gap a read.
+- **Objections:** the structural clock runs faster on a faster sensor (a born feature's cost grows by about ¼ log n); the episode edge is unbounded near certain links. The critic checked the covariates: nothing designer-chosen and no built-in episode or category.
+
+### 3. How they relate
+- DV2's graph serves as the latent blocks of DV1's filter, and the two agree on every overlapping equation; the join stays one operation once eight seams close.
+- **Re-derived by the critic:** ONE-INTENSITY, the occurrence tilt, OCC-SIGN, SELECT and BUDGET's algebra hold; CYCLE′ gives 1.794, 1.269, 1.067 and 0.900 at q = 1, 2, 4, ∞, never weaker than a cycle certificate.
+
+### 4. New shared findings
+- **Belief and evidence can share one intensity,** so what she expected and what she counts as evidence never drift apart.
+- **She must not be surprised by her own acts:** the line's own-act typing belongs inside the filter.
+- **Invariance to frame rate holds for drift, not for diffusion:** one information clock must be kept on the drift side.
 
 ## Report 123: round DU done: her state moves only by surprise, in continuous time; what she can affect, learned as a graph; none fatal (2026-12-19T05:28:41Z)
 
