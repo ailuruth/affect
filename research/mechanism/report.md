@@ -2,40 +2,41 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T13:42:18Z, after round EJ; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T14:13:42Z, after round EK; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ deepened; next: EK deepens (starts now); EL widens.
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; next: EL widens (starts now).
 
-**Status:** round EJ is done: code base v5, harness v9, and the four new-field operations deepened (coupling under masks, event timing on the grid, the model of the other without collapse, the chain honest at gaps), each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened. **The code base's own lines are unchanged for the third round; two of its combined settings got shorter; EJ3 is the first new-field design to get shorter (−5 %).** On the home card (factor 1.3–2.0, central 1.6) the critics' proposed first sets take about 8–15 days.
+**Status:** round EK is done: code base v6, harness v10 with a decision-ready table of training sets, and the four new-field operations deepened (coupling exact under concurrent writes, events with non-arrival scoped, the model of the other with second order attributable, the chain ready for its lean run), each reviewed by three critics. **None is out;** every operation keeps to three equations, and three of the four new-field operations did not get longer. Nothing was trained; no data was opened. **v6's own lines can be coded as written; its hosted settings need a one-page reconciliation of ten interface items first (no equation changes)** (CCEK2). The critics' proposed first sets take about 10–15 days on the home card.
 
-### The candidates after round EJ
+### The candidates after round EK
 
-| | Kind of state | In words | Size | Length |
+| | Kind of state | In words | Size | Length against EJ parent |
 |---|---|---|---|---|
-| **EJ1** map code base v5 | map of moments × lived futures, optional store; hosts causes, changeability, TD, coupling, chain | EI1 with its two numerical repairs, memory headroom on 24 GB, the no-place list restored, coupling and chain hosted, a fixed-cost matrix exponential as a primitive | ~1.0 M; first wave ~222–341 home-card GPU-h | own lines identical; vol × td −2 %, cause × td −0.3 % |
-| **EJ2** coupling under masks | slopes of who moves whom, certainty per write group | exactly Bayesian when channels are missing; reset only at birth; EH1's certainty setting a special case | ~0.7 M; lean ~38 home GPU-h | +17 % against EI3 |
-| **EJ3** event timing on the grid | flowing state, learned events, compensators | per-frame interval-censored likelihood; a learned non-arrival mark; events as extra rows of the map | ~1.0 M; ~34–40 home GPU-h | −5 % against EI4 |
-| **EJ4** model of the other | her forward and inverse models, bounded | no collapse (clustered start, re-seeding, tempering); second order contains first exactly; `key = inverse` in the code base | ~0.8 M; ~69 home GPU-h (lean ~36) | +4 % against EI5 |
-| **EJ5** chain and momentum | chain of levels per association; masked momentum | during a gap the state only decays; exact nesting of EH1-S at every floor; chain × td in three lines | ~1.3 M; ~117 home GPU-h (lean ~47) | primary form identical; +3 % with momentum |
-| **EJ6** harness v9 (a specification) | — | every budget in both hardware columns (κ = 1.6 assumed, measured in phase 0); full 175-cell Rule A grid; cut trigger cannot fire before the first full run | — | exempt |
+| **EK1** map code base v6 | map of moments × lived futures; hosts causes, changeability, TD, coupling, chain, events as rows, `key = inverse` | EJ1 with a per-row floor, one matrix exponential, coupling's compact backward, compensated slow decays, the owners' hosted lines as written | ~1.0–1.3 M; own runs ~99 home GPU-h | own lines identical; hosted coupling +6.7 %, momentum +0.9 % |
+| **EK2** coupling, exact | slopes of who moves whom, certainty per write group | each closing moment writes on its own, so order never matters; Principle 3's strong form chosen by fidelity only; a coupling of change timing (J-a) | ~0.7–0.94 M; lean ~50 home GPU-h | +1.9 % |
+| **EK3** events, scoped | flowing state, learned events, compensators | every state jump ends the scored interval (exact likelihood); non-arrival scoped to his; one frozen event head | ~1.0 M; ~70 home GPU-h (lean ~19) | identical |
+| **EK4** second order attributable | her forward and inverse models; shared body reading R | an `order = 1+` arm separates capacity from perspective; the strong form of Principle 3 as one setting in the code base | ~0.83 M (+0.19 M joined); ~139 home GPU-h (lean ~58) | identical (join −1.2 %) |
+| **EK5** chain, lean-ready | chain of levels; share-normalised momentum | one exponential with v6; compensated slow decays; `gap_rates` with `leak_only` | ~1.3 M; lean ~44 home GPU-h | primary identical; +4.8 % with momentum |
+| **EK6** harness v10 (a specification) | — | re-priced blocks; complete Rule A list; a K4 flip check that chooses no reading; the critics' sets side by side, unranked | — | exempt |
 
-### The main findings of round EJ
-- **Most promising: EJ1 (all three); among the new fields, EJ2 (CCEJ1, CCEJ2). Boldest: EJ4 (all three); EJ3's non-arrival mark close behind (CCEJ1, CCEJ3).**
-- **EJ1:** one serious mathematical repair (CCEJ1): the vol × td floor uses the row group's baseline, so on quieter rows a calibrated model is pushed to its floor (a per-row baseline). Its fp32 matrix exponential loses accuracy at the slowest levels; EJ5's version is accurate, so v6 uses one exponential with one coupling cap (CCEJ1, CCEJ2).
-- **Memory:** coupling with certainty per group fits 24 GB only with a compact backward for its fp64 step (one custom function); EJ2's main arm then likely drops to batch 48 at home (CCEJ2). Files disagree on "group" (5 or 10) and on three encodings (CCEJ2).
-- **EJ3:** when the non-arrival mark fires the state jumps between change events, breaking the scored likelihood (treat each non-arrival frame as a censored boundary) (CCEJ1); its non-arrival row also covers her own non-arrival (scope it to his) (CCEJ3).
-- **EJ4:** order 2+ against order 1 confounds perspective with extra capacity (an `order = 1+` arm at equal parameters) (CCEJ1). Its Principle 3 repair is sound (CCEJ3).
-- **EJ6:** several runs priced low (coupling 40→56, events 24→45, model of the other 44→70 data-centre GPU-h) and Rule A misses some arms (CCEJ2); Rule A chooses arms on one K4 reading's streams only (a flip check) (CCEJ3).
-- **Data fact for every design** (CCEJ2): gap lengths are drawn synthetically, so how carry-over should depend on gap length cannot be learned from the data; labelled, with a baseline that ignores gap length.
-- **Joins in three lines:** one shared body-map reading for EJ2's inverse regressor and EJ4's inverse key (all three); EJ3's events as rows of EH1's map (all three); a new coupling of change timing, EJ2's lines with EJ3's marks as regressor (CCEJ1); chain × td (CCEJ1, CCEJ2).
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** EJ1's map family with EH2 inside (all three); then, by critic: EJ2 lean and EJ3's gate (CCEJ1, ~151 data-centre GPU-h central, ~242 home); EJ2 lean and EJ3 hosted with EH4-C and an EH3 arm (CCEJ2, ~218, ~350 home, ~15 days); EJ4's inverse key hosted and EJ5's chain lean (CCEJ3, ~170, ~11–12 days).
+### The main findings of round EK
+- **Most promising: EK1 (all three); among the new fields, EK2 (CCEK1). Boldest: EK2 (CCEK2, CCEK3) or EK4 (CCEK1); each is the other's runner-up.**
+- **One body map is not yet one:** EK2 and EK4 agree that her body reading learns only from its own pairing term and is then frozen, so one copy can serve every host; but the files write it at d = 32 and d = 16 with two pairing terms, and EK4's does not train the pooled reading the hosts use (one map at d = 32, one pairing term) (CCEK1 serious, CCEK3).
+- **EK1's floor again:** the per-row floor is still biased where a row's noise changes with context (a floor in calibration units; no line changes) (CCEK1 serious). Its bf16 carry fails its own test at year-scale rates (an fp32 carry, as EK5 does) (CCEK2).
+- **Memory:** EK2's forward keeps the full certainty under autograd (+4–8 GiB), so the ten-group coupling does not fit as written; split v6's compact backward in two and test the saved bytes. With the repairs, every run keeps ≥1.8 GiB headroom with a display (CCEK2).
+- **Interfaces:** ten items differ between v6 and the owners' files, the worst a slot collision between the non-arrival code and `hold_stat`; five different gap-blind definitions (one definition, crossed {clocked, blind} × {context, static}) (CCEK1, CCEK2).
+- **Principles:** EK4's strong-form setting still lets his stored raw futures reach her context through the map's prior read and row-group summaries (compute those from her rows only, or relabel) (CCEK3 serious); the harness lists `leak_only` as "reported only", which would settle part of `own.time` in code (a neutral, settable sub-row) (CCEK3 serious).
+- **Harness v10:** its table is already stale against the EK files (re-summed: about 11.7 / 15.5 / 14.5 days for the EJ critics' sets); its run order contradicts EK3's frozen head and omits R's pre-fit (CCEK2).
+- **Joins in three lines:** one frozen R at d = 32 for every host (all three); J-a and events + `key = inverse` checked (CCEK1, CCEK2); new: the chain addressed through her body map (J-d, CCEK1); the chain written only at change events (CCEK3).
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** all three take v6's map family with EH2 inside, plus EK4's `key = inverse` join; then the coupling's lean set (CCEK1 ~181 data-centre GPU-h, ~12 days; CCEK2 ~188, ~12.5 days, or ~10.7 without the coupling) or EK5's chain lean with EK2 and EK3 as gates (CCEK3 ~208, ~14 days).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -589,14 +590,71 @@ Newest first.
   - **K4:** shares, the word clause at factor 1 and both (iii) forms hold everywhere. The harness chooses architecture arms on one reading's streams only, which tilts them toward it; a no-cost flip check is proposed. No reading is chosen.
   - **`seek.forecast`:** new guarded routes this round (EJ2's candidate frame through her body map, EJ3's withheld change and substituted marks, EJ4's doors around his expectation of her, EJ5's counterfactual absence length), each labelled broader than "off". No entrant yet computes the record's "off".
   - **The floor and the prior pull** unchanged; **ϑ_N** still has no effect anywhere. **The final training set is yours.** No objective term rewards his expressions. No new fixed text for Claude.
+- **Round EK, beside your switches (context only; nothing asked; mainly CCEK3):**
+  - **`own.time`:** EK5 makes "only what she holds fades" trainable in the chain (`leak_only`, drawn ½ per life). EK1 and EK6 tabulate it as "reported only"; in that form every live chain run would keep her state moving during an absence by architecture choice (repair: a labelled sub-row value settable live, no default). By their lines the entrants differ on this ground by construction: EH1-S and EK4's slots move across an absence; C, the coupling and the events only fade toward priors; the chain can do both. `leak_only` keeps the chain's own leaks; it is not the stopped clock. The gap-blind baseline never runs live and decides nothing.
+  - **The permanence floor:** under the gap-blind baseline the files treat the floor four ways; one rule (the floor on the real elapsed time) is proposed.
+  - **`omission.stings`:** EK3 scopes the drawn row to his non-arrival and makes its likelihood exact; every unrepresentable stance is labelled. Stand-alone "off" writes nothing at the moment of non-arrival, but the next change writes from a state shaped by the quiet span's length. In the coupling of change timing his event rows are written with zero shares by construction; a whole-group mask would make "unwritten" representable there too.
+  - **K4:** the harness's flip check chooses no reading; extending it to tie-breaks removes the remaining tilt toward the D172 reading. It cannot be read at gate scale, because gate runs never train under strict readings (CCEK2).
+  - **The singular evening:** EK4's box at "off" is printed and raised if it bites; in EK4 the last pre-gap context sets where her state goes over an absence.
+  - **`mourn.drains` and `partner_maps`:** in EK4 her body map is one map for every partner and is never drained; the drain reaches his slots only. `partner_maps` takes an input slot only if chained lives change partner.
+  - **`seek.forecast`:** eight new guarded routes this round, each labelled broader than "off". No entrant computes the record's "off", because none generates her own acts.
+  - **ϑ_N:** still no effect anywhere, for the same reason; a slot for her own acts is opened in round EL.
+  - **The final training set is yours;** the harness's decision-ready table ranks none. No objective term rewards his expressions. No new fixed text for Claude.
 
-### What the next round (EK) does (starts now; 6 designers, 3 critics; deepening)
-- **EK1:** code base v6, frozen for coding: the per-row floor, one matrix exponential, ten-group coupling with its compact backward, events as rows and `key = inverse` behind the interface.
-- **EK2:** coupling exact and comparable, with the coupling of change timing and the shared body-map reading.
-- **EK3:** events with non-arrival as a censored boundary, scoped to his non-arrival.
-- **EK4:** the model of the other with `order = 1+` and the shared reading as the strong form of Principle 3.
-- **EK5:** the chain ready for the lean run, with `leak_only` and one exponential.
-- **EK6:** harness v10: re-priced, the full Rule A list, the K4 flip check, new route rows, a decision-ready table of training sets in both columns.
+### What the next round (EL) does (starts now; 6 designers, 3 critics; widening: four of six from new fields)
+- **EL1:** code base v7 and harness v11 in one file, frozen and codable (the reconciliation, one body map, the floor, memory and interface repairs, a fresh decision-ready table).
+- **EL2:** Principle 3 complete at three lines (his rows in her coordinates; marks through her body map).
+- **EL3 (new: motor control):** her own acts through an efference copy, the first place ϑ_N can act.
+- **EL4 (new: interoception and allostasis):** body variables to regulate, learned by prediction only.
+- **EL5 (new: rough paths and controlled differential equations):** time as a path, with what it can and cannot learn under the synthetic gap law.
+- **EL6 (new: test-time-trained memory):** a memory whose weights are trained by a learned inner loss as the conversation goes.
+
+## Report 136: round EK done: all six in; v6 nearly codable; one body map to settle; next a widening round (2026-12-21T14:13:42Z)
+
+**Nothing new is put to you.** Context notes are added beside `own.time`, the permanence floor, `omission.stings`, K4, the singular evening, `mourn.drains` and `partner_maps`, `seek.forecast`, ϑ_N and the final training set (see your open list). Written by the coordinator from three critiques: CCEK1 (mathematics), CCEK2 (trainability on the home card) and CCEK3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EK1 code base v6, EK6 harness v10, EK2–EK5 deepening the four new fields), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting (CCEH1's script, recounted by CCEK1). **EK1:** own lines identical to EJ1; longer only where it hosts the owners' lines (coupling 366, +6.7 %; momentum 321, +0.9 %); new `key = inverse` setting 486 / 405 label-normalised. **EK2:** 367 (+1.9 %). **EK3:** identical (268). **EK4:** identical (401); its join 485 / 404, 1.2–1.5 % shorter. **EK5:** primary and chain × td identical; with momentum 330 (+4.8 %). The same join is printed as 485, 491 and 500 in three files; one display of R settles it.
+- **Picks:** most promising EK1 (all three); boldest EK2 (CCEK2, CCEK3) or EK4 (CCEK1).
+
+| Design | Equations | Length against EJ parent | CCEK1 serious | CCEK2 main objections | CCEK3 serious |
+|---|---|---|---|---|---|
+| EK1 code base v6 | 3 per setting | own lines =; hosted +6.7 % / +0.9 % | 1 (floor) | ten interface items; bf16 carry; fp64 gap transient | 0 |
+| EK2 coupling, exact | 3 | +1.9 % | 1 (R, shared) | forward keeps full Σ (+4–8 GiB) | 0 |
+| EK3 events, scoped | 3 | = | 0 | run order vs frozen head | 0 |
+| EK4 second order | 3 | = (join −1.2 %) | 1 (R, shared) | R at d = 16 vs 32 | 1 |
+| EK5 chain, lean-ready | 2 (3 with momentum) | = (+4.8 %) | 0 | — | 0 |
+| EK6 harness v10 | exempt | — | 0 | table stale; run order; flip check at gate scale | 1 |
+
+### 2. The designs, with the critics' main objections
+**EK1, code base v6.** Every line it owns unchanged; each vol × td row floored on its own running baseline; the two-rate step as a double `where` over two exact branches; one matrix exponential (EJ5's increment form, degree 8 in fp32 on frames, 12 in fp64 on gaps); every per-frame forget as a compensated increment; the coupling's ten-group lines hosted with a custom backward that saves only the packed certainty; EJ5's momentum line hosted; `events = channels` and `key = inverse` through one shared reading R; non-arrival scoped to his event rows; one `zf` signature; a gap-blind baseline cell. After the reserved-memory rule the highest peak is the chain at 20.7 GiB reserved. Objections: the per-row floor is biased where a row's noise changes with context (E[Z²] 0.80 at a 4:1 within-row ratio; a floor in calibration units, where-list only) (CCEK1 S1); its momentum normalisation undoes K4 write shares (host EK5's form) (CCEK1); its degree-12 bound at one day is about 7·10⁻⁷, not 10⁻⁹ (CCEK1); ten interface items differ from the owners' files, the worst a slot collision between the non-arrival code and `hold_stat` (a one-page v6.1 reconciliation with bit-for-bit tests) (CCEK2); the bf16 carry fails its own 1e-3 test at year-scale rates (TwoSum with an fp32 carry); the fp64 gap path runs on the whole batch (run it on the gapped streams only) (CCEK2); S's `floor_scope` still owed (CCEK2).
+
+**EK2, coupling, exact.** Each closing moment writes on its own (`writers = each`) with every innovation capped first, so the result is the same in any order at every level; pooled writers kept only by a fixed exactness rule; Principle 3's strong form chosen by fidelity, weak forms reported with their price; the lean arm qualifies only if calibrated in every group, reading and level; J-a, the coupling of change timing, in the same three lines with EK3's frozen marks as regressor (labelled weak form). Objections: its forward saves the unpacked certainty under autograd, so the ten-group arm does not fit 24 GB as written (split v6's backward in two; test saved bytes over the whole step) (CCEK2); concurrent writers assume independent noise though their windows overlap (CCEK1); it drops her own voice activity under the strong form (use EK4's mask) (CCEK3); J-a can become a strong form if its marks read her body map, and a whole-group mask would make "unwritten" representable for his non-arrival (CCEK3).
+
+**EK3, events, scoped.** Every frame where the state jumps, a fired non-arrival mark included, ends the scored interval; dropout frames neutral; the flow in fp64 increment form; event rows store a share ratio; one frozen event head H* gives one exact comparison between stand-alone and hosted forms; the `nonarrival` row reaches only his mark, hers a reported arm. Objections: its leaky clamp can feed a negative probability into a log (CCEK1); its join figure is stale (485, not 491) (CCEK1); the harness runs hosted events before the stand-alone run that trains H* (CCEK2).
+
+**EK4, second order attributable.** `order = 1+` with the same parameters and state as 2+, only the context differing, so 1 → 1+ → 2+ separates capacity from perspective; responsibilities no sharper than the Bayes posterior, frozen late; a second contraction log; under `ctx_other = inverse` her own voice activity kept and his zeroed; one fidelity rule; R pre-fit once and frozen; Principle 3's strong form as one setting, `p3_form = strong`. Objections: R written at d = 16 with a pairing term that does not train the pooled reading the hosts use (d = 32, one pairing term on the pooled reading) (CCEK1 serious, CCEK3); the strong-form setting claims his frames reach her context only through R, but his rows' stored raw futures feed it through the map's prior read and the row-group summaries (compute those from her rows only, or relabel) (CCEK3 serious); 1+ against 2+ is not a nested comparison (CCEK1).
+
+**EK5, the chain, lean-ready.** Momentum weight normalised by validity share within v6's write groups, leaving K4 and `self_write` unnormalised so K4's write shares survive; one `expm_fixed` shared with v6; leaks as expm1 with compensated addition at the deep levels; three passivity certificates for chain × td; `gap_rates` three-valued (`context`, `static`, `leak_only`), `leak_only` drawn per life; the synthetic gap law stated: the chain can learn what to carry across a session boundary and that useful content must sit deep, not how carry-over should fall with elapsed time. Objections: `leak_only` is not the stopped clock, since the chain's own leaks still act (correct the sentence) (CCEK3); its stability certificate also holds over time, only the yield step is uncertified (CCEK1).
+
+**EK6, harness v10.** New-field blocks re-priced; one owner per hosted line; the complete Rule A list (175 base cells, ~190 with event cells × non-arrival levels); registry rows for the new routes; one fidelity rule for every Principle-3 arm; the synthetic-gap label and a label-only blind arm; the K4 flip check (each Rule A winner re-scored against its runner-up under all six readings, reversals reported "reading-dependent: both kept"); the cut trigger armed only after the first full run. Decision-ready table (data-centre GPU-h; home days at κ 1.6): CCEJ1's set 164, 10.9; CCEJ2's 222, 14.8; CCEJ3's 208, 13.9; none ranked. Objections: the table is stale against the EK files (re-summed 175 / 233 / 217, about 11.7 / 15.5 / 14.5 days) (CCEK2); hosted events run before EK3's head is trained, and R's pre-fit and J-a's head are missing from the run order (CCEK2); the flip check cannot be read at gate scale and tie-breaks escape it (CCEK2, CCEK3); `leak_only` as "reported only" settles part of `own.time` in code (a neutral sub-row) (CCEK3 serious); the permanence floor treated four ways under the blind baseline (one rule) (CCEK3); eight new routes still need registry rows (CCEK3).
+
+### 3. Joins and special cases (each three lines)
+- **One frozen body reading R at d = 32** shared by EK2's regressor, EK4's key and every strong form (all three).
+- **EK2 contains v6's hosted coupling, which contains EH1-C/slot** (CCEK2).
+- **J-a** (EK2's lines with EK3's frozen marks) and **`events = channels` + `key = inverse`** checked (CCEK1, CCEK2); J-a with marks that read her body map would be a strong form (CCEK3).
+- **New:** J-d, the chain addressed through her body map, two lines primary (376 tokens), three with momentum (CCEK1); the chain written only at change events (CCEK3); the gap-blind baseline is the constant-Δt limit of every clocked form (CCEK2). Refused: coupling × chain (CCEK3).
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h central | Home card (κ 1.6) |
+|---|---|---|---|
+| CCEK1 | v6's map family with EH2; EK2 coupling lean; EK4's key join lean; one frozen R | ~181 (129–234) | ~290 h, ~12.1 days |
+| CCEK2 | v6.1 map family with EH2; EK4's key join lean; EK2 coupling lean | ~188 (133–248) | ~301 h, ~12.5 days (~10.7 without the coupling) |
+| CCEK3 | EK1 C and S with EH2; EK4's key, both forms, with the context repair; EK5's chain lean; EK2 and EK3 as gates | ~208 | ~14 days |
+
+### 5. Round EL
+A widening round: four of six designers start from new fields, each chosen because a critic found something no entrant can represent. EL1 merges code base v7 and harness v11 (all three critics' repairs, a fresh table); EL2 completes Principle 3 (CCEK3; CCEK1's one body map). New fields: motor control and efference copy, the first place ϑ_N can act and the first computable direct-effect form of `seek.forecast` (CCEK3); interoception and allostasis, body variables to regulate (CCEK3, for Principles 2 and 6); rough paths and controlled differential equations, time as a path under the synthetic gap law (CCEK1, CCEK3); test-time-trained memory (CCEK2). Proposed but not slotted this time: Koopman operators, closed-loop identification, exponential-family writes, online changepoint state, chunkwise-parallel recurrences, coupling functions.
 
 ## Report 135: round EJ done: all six in; the code base nearly frozen for coding; the first new-field design gets shorter (2026-12-21T13:42:18Z)
 

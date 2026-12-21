@@ -1559,3 +1559,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EJ4 | EI5 | bounded forward and inverse models | 3 (+4.4 %) | 1/0 | ~0.8 M |
 | EJ5 | EI6 | chain of levels, masked momentum | 2–3 (= / +2.6 %) | 0/0 | ~1.3 M |
 | EJ6 | EI2 | harness v9 (specification) | exempt | 0/1 | — |
+
+## Short-operation round EK (candidates/op-round-EK/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T14:13:42Z)
+
+**Round EK (6 designers incl. code base v6 and harness v10; 3 critics CCEK1–CCEK3; nothing trained; none out). Most promising: EK1 (all three). Boldest: EK2 (CCEK2, CCEK3) or EK4 (CCEK1).**
+
+| Id | Parent | State | Equations (length vs parent) | Serious (CCEK1/CCEK3) | Params |
+|---|---|---|---|---|---|
+| EK1 | EJ1 (+ EJ2–EJ5 hosted) | map code base v6 | 3 per setting (own lines =; hosted +6.7 % / +0.9 %) | 1/0 | ~1.0–1.3 M |
+| EK2 | EJ2 | coupling, exact concurrent writes | 3 (+1.9 %) | 1/0 | ~0.7–0.94 M |
+| EK3 | EJ3 | events, non-arrival scoped | 3 (=) | 0/0 | ~1.0 M |
+| EK4 | EJ4 | forward and inverse models, order 1+ | 3 (=) | 1/1 | ~0.83 M |
+| EK5 | EJ5 | chain, share-normalised momentum | 2–3 (= / +4.8 %) | 0/0 | ~1.3 M |
+| EK6 | EJ6 | harness v10 (specification) | exempt | 0/1 | — |
