@@ -1546,3 +1546,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EI4 | continuous-time event models | flow, learned events, intensities | 3 (+27 %) | 1/2/2 | ~1.0 M |
 | EI5 | internal models of the other | forward and inverse models, his expectation of her | 3 (+41 %) | 1/2/1 | ~0.8 M |
 | EI6 | persistence across timescales | chain of levels per association, momentum | 2–3 (−6 % / +15 %) | 1/1/0 | ~1.3 M |
+
+## Short-operation round EJ (candidates/op-round-EJ/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T13:42:18Z)
+
+**Round EJ (6 designers incl. code base v5 and harness v9; 3 critics CCEJ1–CCEJ3; nothing trained; none out). Most promising: EJ1 (all three). Boldest: EJ4 (all three).**
+
+| Id | Parent | State | Equations (length vs parent) | Serious (CCEJ1/CCEJ3) | Params |
+|---|---|---|---|---|---|
+| EJ1 | EI1 (+ EI3, EI6 hosted) | map code base v5 | 3 per setting (own lines =; −2.0 % / −0.3 %) | 1/0 | ~1.0 M |
+| EJ2 | EI3 | coupling, certainty per write group | 3 (+17 %) | 0/0 | ~0.7 M |
+| EJ3 | EI4 | flow, learned events, non-arrival mark | 3 (−5.3 %) | 1/1 | ~1.0 M |
+| EJ4 | EI5 | bounded forward and inverse models | 3 (+4.4 %) | 1/0 | ~0.8 M |
+| EJ5 | EI6 | chain of levels, masked momentum | 2–3 (= / +2.6 %) | 0/0 | ~1.3 M |
+| EJ6 | EI2 | harness v9 (specification) | exempt | 0/1 | — |

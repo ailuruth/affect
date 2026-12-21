@@ -2,37 +2,41 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T13:11:15Z, after round EI; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T13:42:18Z, after round EJ; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; next: EJ deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ deepened; next: EK deepens (starts now); EL widens.
 
-**Status:** round EI is done: the code base v4, harness v8, and four operations from new fields (dyadic coupling, event timing, internal models of the other, persistence across timescales), each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened. **The first pick (EI1, the code base) can now be coded with the store on and every hosted setting** (CCEI2), after two numerical repairs (CCEI1). **A hardware correction:** every GPU-hour figure so far was in data-centre-class hours; on a 24 GB home card CCEI2 estimates ×1.3–2.0, so the first wave is about 9–14 days, not 6–7.
+**Status:** round EJ is done: code base v5, harness v9, and the four new-field operations deepened (coupling under masks, event timing on the grid, the model of the other without collapse, the chain honest at gaps), each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened. **The code base's own lines are unchanged for the third round; two of its combined settings got shorter; EJ3 is the first new-field design to get shorter (−5 %).** On the home card (factor 1.3–2.0, central 1.6) the critics' proposed first sets take about 8–15 days.
 
-### The candidates after round EI
+### The candidates after round EJ
 
 | | Kind of state | In words | Size | Length |
 |---|---|---|---|---|
-| **EI1** map code base v4 | map of moments × lived futures, optional store; hosts causes, changeability, TD, causes of futures | EH1 with the last certainty failure solved directly, records held once instead of copied per checkpoint, EH3's and EH4's repairs as settings | ~1.0 M; own runs ~54 GPU-h; first wave ~155–169 central | own lines identical to EH1 |
-| **EI2** harness v8 (a specification) | — | Rule A the only arm rule; the (pull, floor) row; six guarded routes to the forecast handle; sets 145–191 GPU-h | — | exempt |
-| **EI3** a dyadic coupling state (new field) | slopes of who moves whom, at each delay, with joint certainty | each pair's own influence, separated from each person's momentum; EH1's certainty setting is a special case | ~0.7–1.0 M; ~32 GPU-h | −13 % to +14 % against EH1-C (by comparator) |
-| **EI4** continuous-time events (new field) | a flowing state with learned events and closed-form intensities | when each person's next change comes; exact over any gap | ~1.0 M; ~16–20 GPU-h | +27 % against EH4-C |
-| **EI5** internal models of the other (new field) | her forward and inverse models; his state in her coordinates; optionally his expectation of her | reads him as "where I would have to be to show that" (Principle 3) | ~0.8 M; ~33 GPU-h | +41 % against EH1-S |
-| **EI6** persistence across timescales (new field) | a chain of levels under every association; optional slow momentum of her own surprise | long-tailed forgetting; old content returning after a revision; a slow state that is not a forecast | ~1.3 M; ~47–59 GPU-h | −6 to −10 % (two lines), +12–15 % with momentum |
+| **EJ1** map code base v5 | map of moments × lived futures, optional store; hosts causes, changeability, TD, coupling, chain | EI1 with its two numerical repairs, memory headroom on 24 GB, the no-place list restored, coupling and chain hosted, a fixed-cost matrix exponential as a primitive | ~1.0 M; first wave ~222–341 home-card GPU-h | own lines identical; vol × td −2 %, cause × td −0.3 % |
+| **EJ2** coupling under masks | slopes of who moves whom, certainty per write group | exactly Bayesian when channels are missing; reset only at birth; EH1's certainty setting a special case | ~0.7 M; lean ~38 home GPU-h | +17 % against EI3 |
+| **EJ3** event timing on the grid | flowing state, learned events, compensators | per-frame interval-censored likelihood; a learned non-arrival mark; events as extra rows of the map | ~1.0 M; ~34–40 home GPU-h | −5 % against EI4 |
+| **EJ4** model of the other | her forward and inverse models, bounded | no collapse (clustered start, re-seeding, tempering); second order contains first exactly; `key = inverse` in the code base | ~0.8 M; ~69 home GPU-h (lean ~36) | +4 % against EI5 |
+| **EJ5** chain and momentum | chain of levels per association; masked momentum | during a gap the state only decays; exact nesting of EH1-S at every floor; chain × td in three lines | ~1.3 M; ~117 home GPU-h (lean ~47) | primary form identical; +3 % with momentum |
+| **EJ6** harness v9 (a specification) | — | every budget in both hardware columns (κ = 1.6 assumed, measured in phase 0); full 175-cell Rule A grid; cut trigger cannot fire before the first full run | — | exempt |
 
-### The main findings of round EI
-- **Most promising: EI1 (all three); among the new fields, EI3 (CCEI2). Boldest: EI5 (all three; EI6 close behind for CCEI3).**
-- **EI1:** every earlier trainability item is closed (CCEI2). Two numerical repairs remain (CCEI1): in changeability-on-TD the noise floor sits inside the standardisation, pinning changeability to its floor on slow rows; and EH1's two-rate step overflows to NaN in fp32 on a one-day gap (confirmed from EI6's report; a stable closed form is given). Its 19.5 GB peak leaves only 1.5–3 GB on a 24 GB card (sliced solves; a rule on reserved memory) (CCEI2).
-- **The new fields each have one or two repairable defects:** EI3's shared certainty per bin breaks under row masks, so unwritten rows become overconfident (certainty per write group) (CCEI1); EI4 applies a continuous-time likelihood to events on a 0.1-s grid, biasing rates (fitted 5.5 for a true 8), and events coincide in ~19 % of frames (an interval-censored per-frame likelihood) (CCEI1, CCEI2); EI5's selection among her models will collapse onto one and its write is unbounded (tempering, re-seeding, bounds), and its second-order slot is a flag, not a nesting (CCEI1, CCEI2); EI6's momentum input is a constant offset during gaps, so a long absence resets the slow state instead of letting it decay (mask and centre it), and its matrix exponential needs a fixed-cost form (CCEI1, CCEI2).
-- **Data facts for every design** (CCEI2): the loader's pitch channel is missing when unvoiced and must be cleaned before any filter; persistence beyond a minute can be learned only from gaps inside the same 60-s training chunk.
-- **Joins in three lines:** EI3 and EI6 inside EI1 as settings; EI4's learned events as channels of EH1's map; EI5's inverse as EH1's key; EI3 using EI5's inverse reading as its regressor (CCEI1, CCEI2, CCEI3).
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** EI1's map family with EH2 inside (all three); third, by critic: EH4's certainty pair (CCEI2, CCEI3), EI3 lean (CCEI1), EH5's precision family (CCEI1), EI6's chain hosted (CCEI3). About 163–169 GPU-hours central in data-centre-class hours (116–220), about 220–338 on the home card. No new-field design enters the first wave as a full pick for CCEI2; EI3's and EI4's gates run within it.
+### The main findings of round EJ
+- **Most promising: EJ1 (all three); among the new fields, EJ2 (CCEJ1, CCEJ2). Boldest: EJ4 (all three); EJ3's non-arrival mark close behind (CCEJ1, CCEJ3).**
+- **EJ1:** one serious mathematical repair (CCEJ1): the vol × td floor uses the row group's baseline, so on quieter rows a calibrated model is pushed to its floor (a per-row baseline). Its fp32 matrix exponential loses accuracy at the slowest levels; EJ5's version is accurate, so v6 uses one exponential with one coupling cap (CCEJ1, CCEJ2).
+- **Memory:** coupling with certainty per group fits 24 GB only with a compact backward for its fp64 step (one custom function); EJ2's main arm then likely drops to batch 48 at home (CCEJ2). Files disagree on "group" (5 or 10) and on three encodings (CCEJ2).
+- **EJ3:** when the non-arrival mark fires the state jumps between change events, breaking the scored likelihood (treat each non-arrival frame as a censored boundary) (CCEJ1); its non-arrival row also covers her own non-arrival (scope it to his) (CCEJ3).
+- **EJ4:** order 2+ against order 1 confounds perspective with extra capacity (an `order = 1+` arm at equal parameters) (CCEJ1). Its Principle 3 repair is sound (CCEJ3).
+- **EJ6:** several runs priced low (coupling 40→56, events 24→45, model of the other 44→70 data-centre GPU-h) and Rule A misses some arms (CCEJ2); Rule A chooses arms on one K4 reading's streams only (a flip check) (CCEJ3).
+- **Data fact for every design** (CCEJ2): gap lengths are drawn synthetically, so how carry-over should depend on gap length cannot be learned from the data; labelled, with a baseline that ignores gap length.
+- **Joins in three lines:** one shared body-map reading for EJ2's inverse regressor and EJ4's inverse key (all three); EJ3's events as rows of EH1's map (all three); a new coupling of change timing, EJ2's lines with EJ3's marks as regressor (CCEJ1); chain × td (CCEJ1, CCEJ2).
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** EJ1's map family with EH2 inside (all three); then, by critic: EJ2 lean and EJ3's gate (CCEJ1, ~151 data-centre GPU-h central, ~242 home); EJ2 lean and EJ3 hosted with EH4-C and an EH3 arm (CCEJ2, ~218, ~350 home, ~15 days); EJ4's inverse key hosted and EJ5's chain lean (CCEJ3, ~170, ~11–12 days).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -576,14 +580,70 @@ Newest first.
   - **EI1 attached switches the record says have no place anywhere** (`hostile.binds`, L25/L27, `protest.valued`, `omission.stings` and others) to existing settings, which would answer them quietly; the no-place list is to be restored (CCEI3).
   - **`seek.forecast`:** new routes to the forecast handle — a counterfactual event of hers (EI4), his expectation of her and a planning loop through her generator (EI5), a depth head and the probes (EI6) — all guarded and labelled broader than "off".
   - **K4:** met with the word clause at factor 1 everywhere; in EI5 none of his streams reaches her own generator or manner under any reading. **ϑ_N:** still no effect anywhere (EI5 generates her features, not her acts). **No objective term rewards his expressions. No new fixed text for Claude.**
+- **Round EJ, beside your switches (context only; nothing asked; mainly CCEJ3):**
+  - **`omission.stings`:** EJ3 gives it its first drawn written-state level, a learned non-arrival mark on half the streams; standalone EJ3 is the only entrant where "non-arrival is not written" is representable. As written its "on" also covers her own non-arrival, which is outside the switch (repair: his mark only, hers a reported arm). In every entrant that writes by innovation on continuous features, a predicted movement that does not come is written by construction, so "no place" there means "not separable", not "not written". EJ3's belief side is "missing at random" by construction. His not returning between sessions is not representable in any trained entrant, because gaps in training are synthetic.
+  - **`own.time`:** EJ5's new `gap_rates` does not set the absence clock, but in both its arms what she holds keeps deepening and returning during an absence; a `leak_only` value would make "only fades" representable. EJ2's random-walk arm erodes certainty without bound over an absence.
+  - **`mourn.drains` and `partner_maps`:** EJ2 now resets only at a life's birth, so neither is decided by code any more. Whether `partner_maps` can be contrasted in training depends on whether chained lives change partner (measured in phase 0).
+  - **The singular evening:** EJ4's slot bound caps a moment at every level, "off" included (its bite is logged). Under EJ5's `gap_rates = context`, the last frame before an absence sets the whole absence's rates (logged).
+  - **Erasing or overlaying:** hold alone is protection, not overlay; `write_depth = top` approximates overlay only when the chain is read at its top. EJ2, EJ3 and EJ4 erase only (labelled).
+  - **K4:** shares, the word clause at factor 1 and both (iii) forms hold everywhere. The harness chooses architecture arms on one reading's streams only, which tilts them toward it; a no-cost flip check is proposed. No reading is chosen.
+  - **`seek.forecast`:** new guarded routes this round (EJ2's candidate frame through her body map, EJ3's withheld change and substituted marks, EJ4's doors around his expectation of her, EJ5's counterfactual absence length), each labelled broader than "off". No entrant yet computes the record's "off".
+  - **The floor and the prior pull** unchanged; **ϑ_N** still has no effect anywhere. **The final training set is yours.** No objective term rewards his expressions. No new fixed text for Claude.
 
-### What the next round (EJ) does (starts now; 6 designers, 3 critics; deepening)
-- **EJ1:** code base v5: the two numerical repairs, memory headroom on the home card, the no-place list restored, coupling and chain hosted.
-- **EJ2:** the dyadic coupling state, Bayesian under masks, reset only at birth, with EI5's inverse as an arm.
-- **EJ3:** event timing on the 0.1-s grid, neutral at "off", with its join into EH1's map.
-- **EJ4:** the model of the other without collapse, with a testable second order and `key = inverse` inside EH1.
-- **EJ5:** the chain and momentum, honest at gaps, at fixed cost.
-- **EJ6:** harness v9: home-card hours, the full Rule A grid, every new-field row filled (a specification).
+### What the next round (EK) does (starts now; 6 designers, 3 critics; deepening)
+- **EK1:** code base v6, frozen for coding: the per-row floor, one matrix exponential, ten-group coupling with its compact backward, events as rows and `key = inverse` behind the interface.
+- **EK2:** coupling exact and comparable, with the coupling of change timing and the shared body-map reading.
+- **EK3:** events with non-arrival as a censored boundary, scoped to his non-arrival.
+- **EK4:** the model of the other with `order = 1+` and the shared reading as the strong form of Principle 3.
+- **EK5:** the chain ready for the lean run, with `leak_only` and one exponential.
+- **EK6:** harness v10: re-priced, the full Rule A list, the K4 flip check, new route rows, a decision-ready table of training sets in both columns.
+
+## Report 135: round EJ done: all six in; the code base nearly frozen for coding; the first new-field design gets shorter (2026-12-21T13:42:18Z)
+
+**Nothing new is put to you.** Context notes are added beside `omission.stings`, `own.time`, `mourn.drains` and `partner_maps`, the singular evening, erasing or overlaying, K4, `seek.forecast`, the floor and pull, ϑ_N and the final training set (see your open list). Written by the coordinator from three critiques: CCEJ1 (mathematics), CCEJ2 (trainability on the home card) and CCEJ3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EJ1 code base v5, EJ6 harness v9, EJ2–EJ5 deepening the four new fields), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting (CCEH1's token script, recounted by CCEJ1). **EJ1:** own lines (S 273, C 354, cause, vol, td, td-C) identical to EI1 token for token; vol × td 297 (−2.0 %), cause × td 315 (−0.3 %); hosted coupling 343 (+12 % against EI3), chain identical (+2 % with momentum). **EJ2:** 360 (+17 % against EI3, all of it the masking repair); its inverse arm 482. **EJ3:** 268 (−5.3 % against EI4: the grid likelihood needs only compensator differences, so the intensity leaves line 2). **EJ4:** 401 (+4.4 % against EI5); `key = inverse` counts inside its read line, +39 % on C and +50 % on S, still three lines (CCEJ1's ruling). **EJ5:** primary form 245, identical to EI6; 315 with momentum (+2.6 %); chain × td 296, new.
+- **Picks:** most promising EJ1 (all three); boldest EJ4 (all three).
+
+| Design | Equations | Length against EI parent | CCEJ1 serious/minor | CCEJ2 main objections | CCEJ3 serious |
+|---|---|---|---|---|---|
+| EJ1 map code base v5 | 3 per setting | own lines =; −2.0 % / −0.3 % | 1/3 | exponential, memory, encodings | 0 |
+| EJ2 coupling under masks | 3 | +17 % | 0/4 | compact fp64 backward; "group" count | 0 |
+| EJ3 event timing on the grid | 3 | −5.3 % | 1/3 | priced low (24→45) | 1 |
+| EJ4 model of the other | 3 | +4.4 % | 1/3 | peak re-priced; priced low (44→70) | 0 |
+| EJ5 chain and momentum | 2 (3 with momentum) | = (+2.6 %) | 0/3 | fused doubling kernel | 0 |
+| EJ6 harness v9 | exempt | — | 0/3 | re-pricing; Rule A list incomplete | 1 |
+
+### 2. The designs, with the critics' main objections
+**EJ1, the map code base v5.** Eleven settings, each in three lines: S, C (both write forms, store off or on), cause, vol, td-spread, td-C/slot, td-C/delta, vol × td, cause × td, coupling (EI3) and chain (EI6). The vol × td gain now runs from the clocked evidence with the floor on the predictive variance; EH1's two-rate step is overflow-free at a one-day gap in fp32; the leave-one-out guard is built from prefixes and suffixes in 8 slices (EI1's 47 MB buffer was really 466 MB); inputs are cleaned before any filter; a fixed-cost matrix exponential is a core primitive (fp32 on frames, fp64 on gaps); EH1's no-place list is restored verbatim with a lint; memory rule reads reserved memory with a batch-48 fallback. Peak on 24 GB 16.8–21.1 GiB reserved (1.4–6.7 GiB headroom); every other run type keeps ≥3.9 GiB. Objections: the vol × td floor uses the row group's baseline, so on quieter rows a calibrated model sits at its floor (E[Z²] = 0.40 at a 4:1 noise ratio; a per-row baseline) (CCEJ1 S1); its claim that any subgradient convention is correct is false (a double `where`); its fp32 exponential loses accuracy at the slowest levels (about 2.3× the true loss at the deepest level in a made-up check), while EJ5's is exact to print precision (one `expm_fixed`, one coupling cap) (CCEJ1, CCEJ2); slow decays in fp32 drift (a 3-day rate runs 7 % fast; decays slower than ~40 days vanish on frames) (CCEJ1); "group" means 5 groups in EJ1 and 10 in EJ2, and EJ1 and EJ6 disagree on three encodings (CCEJ2).
+
+**EJ2, the coupling state, Bayesian under masks.** The write mask moved from the innovation into the evidence; one certainty per write group (10 groups: each person × face, head, pitch, other voice, words), so the update is exactly Bayesian and a group with no valid data keeps its prior width; certainty per person is the lean arm, eligible only if calibrated. EH1-C is its lattice with flags set. The state resets only at a life's birth; new partners go through `partner_maps`, drawn half and half. A `regressor = inverse` arm uses EI5's paired modules (482 tokens). Objections: the per-group main arm fits 24 GB only if its fp64 step saves the certainty in compact form (one custom backward), and then likely drops to batch 48 at home (CCEJ2); its fidelity rule lets loss demote the strong form of Principle 3 (one rule for every such arm: strong form by fidelity, weak form reported with its price) (CCEJ3). CCEJ1 rules it right on the exact random-walk form, where CCEI1 was wrong.
+
+**EJ3, event timing on the grid.** An interval-censored per-frame likelihood from the same closed-form compensator, coincident events scored as a product; the threshold ranks a normalised statistic on a fixed ruler; at every level the gates see only whether any change fired; NaN pitch never reaches the convolution; a `nonarrival` row beside `omission.stings` (½ beliefs and evidence only, ½ a learned non-arrival mark that writes), two stances labelled not representable; events as 8 extra rows per person in EH1's map (1,022 rows), EH1's lines unchanged. Objections: when the non-arrival mark fires, the state jumps between change events, breaking the scored likelihood (treat each non-arrival frame as a censored boundary and restart) (CCEJ1 S1); the row's "on" also switches on her own non-arrival, and the hosted "beliefs and evidence" level still writes non-arrival through the 65 feature rows (his mark only in the row; hers as a reported arm; hosted levels relabelled) (CCEJ3 serious); priced low (24 → 45 data-centre GPU-h) (CCEJ2). CCEJ3 rules its hosted weight heads reading which marks fired at the present frame are context, not size, given a causality test.
+
+**EJ4, the model of the other, without collapse.** Responsibilities tempered per present channel; modules started from K-means clusters of her frames; a dead or starved module replaced by a copy of the busiest (never live); at least two effective modules is an alive condition; precision normalised so the gain alone sets the step; slots bounded in a box with a contraction log; `order = 2+` contains order 1 exactly; EI5's "only through the inverse" claim withdrawn and a `ctx_other = inverse` arm added; `key = inverse` inside EH1, reproducing EH1's key exactly at χ = 1. Objections: 2+ against 1 confounds perspective with capacity (an `order = 1+` arm) (CCEJ1 S1); the slot box caps a moment even at "off" (log its bite) (CCEJ3); its peak and budget re-priced (44 → 70 data-centre GPU-h) (CCEJ2). CCEJ3 finds the Principle 3 repair sound, with one rewording.
+
+**EJ5, the chain and momentum, honest at gaps.** The momentum input is masked on gap steps and masked rows and centred on a running mean per level, so during a gap the slow state only decays; couplings bounded; a fixed-cost exponential accurate in both precisions; a test-only flag makes EH1-S exact at every floor level; a gap-chunk gradient log; `write_depth` and `drain_depth` labelled sub-rows; a new `gap_rates` arm; chain × td written in three lines (chain × td with momentum refused at four). Objections: momentum should be normalised by shares (CCEJ1); `gap_rates` keeps her state moving during an absence in both arms (a `leak_only` value) (CCEJ3); its exponential should become the single one in v6 (all three).
+
+**EJ6, harness v9.** Every budget in both columns with κ = 1.6 assumed (1.3–2.0) and measured in phase 0 per run type; the full 175-cell Rule A grid (the 55-cell form only as a labelled cut step); every EI cell filled and EJ cells marked pending; EI1 and v8 reconciled; the normaliser independent of the keep setting; routes R7–R10 named; input validity a harness rule; the cut trigger cannot fire before the first full run. Sets: A 155 (≈10 days on the home card), A+ 170, B 181, C 190, D 205 data-centre GPU-h central. Objections: several runs priced low and Rule A misses arms (~190 cells); card speed should be timed on the real data path (CCEJ2); Rule A chooses arms on one K4 reading's streams only (a pre-registered flip check at no training cost) (CCEJ3 serious); the new routes (R7-i, R8′, R8-h, D6–D9, R-χ5) need registry rows; the momentum-centre rule contradicts itself (CCEJ3).
+
+### 3. Joins and special cases (each three lines)
+- **EJ2 contains EH1-C** as a special case (CCEJ2).
+- **One shared body-map reading** for EJ2's inverse regressor and EJ4's inverse key (all three).
+- **EJ3's events as rows of EH1's map** (all three); with `key = inverse` as well (CCEJ3).
+- **New:** coupling of change timing, EJ2's three lines with EJ3's marks as the regressor, 295 tokens displayed (CCEJ1); the chain with `writer_times = events` (CCEJ3); chain × td (CCEJ1, CCEJ2). Refused: coupling × chain (CCEJ3).
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h central | Home card (κ 1.6) |
+|---|---|---|---|
+| CCEJ1 | EJ1's map family with EH2 inside; EJ2 lean; EJ3's gate (optional EH5-P lean) | ~151 (107–196) | ~242 h, ~8–13 days |
+| CCEJ2 | EJ1's map family with EH2, EH4-C and an EH3 arm; EJ2 lean hosted; EJ3 hosted | ~218 | ~350 h, ~15 days (12–18) |
+| CCEJ3 | EJ1 (C and S) with EH2 inside; EJ4's `key = inverse` hosted (χ = 1, and χ = 0 with `ctx_other = inverse`); EJ5's chain lean; gates for EJ2 lean and EJ3 hosted | ~170 | ~11–12 days |
+
+### 5. Round EK
+A deepening round (the next widening round is EL). It starts before 2026-12-23 03:00 KST, so it has 6 designers and 3 critics. The slots are the critics' six-designer versions (CCEJ1, CCEJ2 §6, CCEJ3 §7), merged: code base v6 frozen for coding; coupling with the shared reading and the coupling of change timing; events with non-arrival as a censored boundary and scoped; the model of the other with `order = 1+`; the chain ready for its lean run; harness v10 with a decision-ready table of training sets.
 
 ## Report 134: round EI done: four new fields, none out; the first pick codable in full; budgets corrected for the home card (2026-12-21T13:11:15Z)
 
