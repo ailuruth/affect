@@ -2,37 +2,38 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T12:34:29Z, after round EH; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T13:11:15Z, after round EI; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; next: EI widens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; next: EJ deepens (starts now).
 
-**Status:** round EH is done: four deepened operations, one new join (causes of discounted futures) and harness v7, each reviewed by three critics. **None is out;** every operation keeps to three equations and none got shorter (0–14 % longer, all from repairs or the join). Nothing was trained; no data was opened. **The first pick (EH1, the code base) can be coded now with the store off;** the store-on path needs one more numerical guard and the long runs need two-level checkpointing to fit one 24 GB GPU.
+**Status:** round EI is done: the code base v4, harness v8, and four operations from new fields (dyadic coupling, event timing, internal models of the other, persistence across timescales), each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened. **The first pick (EI1, the code base) can now be coded with the store on and every hosted setting** (CCEI2), after two numerical repairs (CCEI1). **A hardware correction:** every GPU-hour figure so far was in data-centre-class hours; on a 24 GB home card CCEI2 estimates ×1.3–2.0, so the first wave is about 9–14 days, not 6–7.
 
-### The candidates after round EH
+### The candidates after round EI
 
-| | Kind of state | In words | Size | Against its EG parent |
+| | Kind of state | In words | Size | Length |
 |---|---|---|---|---|
-| **EH1** map code base v3 | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots), optional store | EG1 with B in fp64, birth context stored, trackers as state; hosts causes, changeability, TD and changeability-on-TD as settings | ~1.0 M; ~61 GPU-h first wave, ~92 with the store | own lines identical; +2.3 % with hosted settings |
-| **EH2** causes, safe and scale-free | causes in natural parameters, inside EH1 | log-posterior carry, a precision fix in the likelihood (found by its designer), overlay that does not drift over a life | ~0.97 M; ~45 GPU-h inside EH1 (CCEH2) | +1.7 % |
-| **EH3** causes of discounted futures (new join) | causes whose content is TD-learned futures | one cause per moment by construction; can keep apart contexts that look alike but lead to different futures | ~0.97 M; ~14 GPU-h as an arm of EH1 | +14 % on EG3-C; +4 % on EG2 |
-| **EH4** TD on the lived part | map of TD-learned futures with certainty, spread or changeability | surprise measured on what was newly lived, the same on every timescale | ~1.0–1.1 M; ~39 GPU-h; ~4.5–8 hosted | identical lines (+6 % in the changeability arm, counted per level) |
-| **EH5** changeability and precision | EG4's and EG5's families in one file | centred at every level; a third (moment-matched) certainty arm; a choice rule that can choose | ~1.0 M each; ~47 and ~43 GPU-h | +6 % (V); 0 % and +7 % (P) |
-| **EH6** harness v7 (a specification) | — | trackers specified, one settings input, Rule A for every arm choice, budget sets A–D | sets 132–172 GPU-h central (CCEH2: 137–180) | exempt |
+| **EI1** map code base v4 | map of moments × lived futures, optional store; hosts causes, changeability, TD, causes of futures | EH1 with the last certainty failure solved directly, records held once instead of copied per checkpoint, EH3's and EH4's repairs as settings | ~1.0 M; own runs ~54 GPU-h; first wave ~155–169 central | own lines identical to EH1 |
+| **EI2** harness v8 (a specification) | — | Rule A the only arm rule; the (pull, floor) row; six guarded routes to the forecast handle; sets 145–191 GPU-h | — | exempt |
+| **EI3** a dyadic coupling state (new field) | slopes of who moves whom, at each delay, with joint certainty | each pair's own influence, separated from each person's momentum; EH1's certainty setting is a special case | ~0.7–1.0 M; ~32 GPU-h | −13 % to +14 % against EH1-C (by comparator) |
+| **EI4** continuous-time events (new field) | a flowing state with learned events and closed-form intensities | when each person's next change comes; exact over any gap | ~1.0 M; ~16–20 GPU-h | +27 % against EH4-C |
+| **EI5** internal models of the other (new field) | her forward and inverse models; his state in her coordinates; optionally his expectation of her | reads him as "where I would have to be to show that" (Principle 3) | ~0.8 M; ~33 GPU-h | +41 % against EH1-S |
+| **EI6** persistence across timescales (new field) | a chain of levels under every association; optional slow momentum of her own surprise | long-tailed forgetting; old content returning after a revision; a slow state that is not a forecast | ~1.3 M; ~47–59 GPU-h | −6 to −10 % (two lines), +12–15 % with momentum |
 
-### The main findings of round EH
-- **Most promising: EH1 (all three). Boldest: EH3 (all three).**
-- **EH1's remaining defects are two** (CCEH1, CCEH2): even in fp64, with two dominant writers beside a held slot the certainty increment can be 31× off and negative (solve the leave-one-out form directly when the writers' shares sum past 0.99, new test); stored contexts are copied at every checkpoint boundary, so the long runs need 25–29 GB (two-level checkpointing, as EH2 already does).
-- **One serious defect in each of EH3 and EH4, each repairable:** EH3's filing scores the present context twice on slow rows, so filing confirms itself and a contradicting long-range outlook cannot open a new cause (filing and writing on one observation model as the main arm) (CCEH1; CCEH3 finds the same loop leaning on `cause_birth`); it also uses the old surprise statistic and three of its four assumed interfaces do not match (CCEH2). EH4's new statistic is calibrated only if features are independent within a regime; for 100-ms features with lag-one autocorrelation 0.5–0.95 it is off by a factor of up to 12, varying by channel (a running normaliser), and nothing keeps its fastest timescale near one frame (a gate condition) (CCEH1, CCEH2).
-- **Confirmed by re-derivation:** EH2's finding that EG2's likelihood cancelled by up to 3,300 nats, and its fix; EH5's moment-matched arm and its corrected gains, and why it amplifies more (CCEH1).
-- **EH5's long ring would take 6.5–32 GB** unless written in place (CCEH2); **EH6's pending cells are already stale** and its budget sets run 5–8 GPU-hours low (CCEH2).
-- **Picks for the home desktop (proposed, not decided):** EH1 and EH2 inside it (all three); EH4's certainty pair (all three); then EH5's precision family (first wave for CCEH1, first of the second wave for CCEH2 and CCEH3); EH3 as an arm once its parts pass their gates (CCEH2). About 132–151 GPU-hours central (93–197), plus 23–41 for the store tier; about six days on one GPU.
+### The main findings of round EI
+- **Most promising: EI1 (all three); among the new fields, EI3 (CCEI2). Boldest: EI5 (all three; EI6 close behind for CCEI3).**
+- **EI1:** every earlier trainability item is closed (CCEI2). Two numerical repairs remain (CCEI1): in changeability-on-TD the noise floor sits inside the standardisation, pinning changeability to its floor on slow rows; and EH1's two-rate step overflows to NaN in fp32 on a one-day gap (confirmed from EI6's report; a stable closed form is given). Its 19.5 GB peak leaves only 1.5–3 GB on a 24 GB card (sliced solves; a rule on reserved memory) (CCEI2).
+- **The new fields each have one or two repairable defects:** EI3's shared certainty per bin breaks under row masks, so unwritten rows become overconfident (certainty per write group) (CCEI1); EI4 applies a continuous-time likelihood to events on a 0.1-s grid, biasing rates (fitted 5.5 for a true 8), and events coincide in ~19 % of frames (an interval-censored per-frame likelihood) (CCEI1, CCEI2); EI5's selection among her models will collapse onto one and its write is unbounded (tempering, re-seeding, bounds), and its second-order slot is a flag, not a nesting (CCEI1, CCEI2); EI6's momentum input is a constant offset during gaps, so a long absence resets the slow state instead of letting it decay (mask and centre it), and its matrix exponential needs a fixed-cost form (CCEI1, CCEI2).
+- **Data facts for every design** (CCEI2): the loader's pitch channel is missing when unvoiced and must be cleaned before any filter; persistence beyond a minute can be learned only from gaps inside the same 60-s training chunk.
+- **Joins in three lines:** EI3 and EI6 inside EI1 as settings; EI4's learned events as channels of EH1's map; EI5's inverse as EH1's key; EI3 using EI5's inverse reading as its regressor (CCEI1, CCEI2, CCEI3).
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** EI1's map family with EH2 inside (all three); third, by critic: EH4's certainty pair (CCEI2, CCEI3), EI3 lean (CCEI1), EH5's precision family (CCEI1), EI6's chain hosted (CCEI3). About 163–169 GPU-hours central in data-centre-class hours (116–220), about 220–338 on the home card. No new-field design enters the first wave as a full pick for CCEI2; EI3's and EI4's gates run within it.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -565,14 +566,71 @@ Newest first.
   - **`seek.forecast`:** no entrant values her acts. The causes-of-futures join opens a second route to the forecast handle (the cause posterior at a counterfactual code), which the guard must also cover.
   - **K4:** in the cause designs his discounted responses decide where her moments are filed (an index, not credit); under (i) his covered rows leave filing. The word clause is met at factor 1 everywhere; (iii)'s two forms are drawn and labelled in every file.
   - **ϑ_N:** still no effect anywhere. **No new fixed text for Claude** is proposed. The order in which training runs are cut is engineering, not a question for you (CCEH3).
+- **Round EI, beside your switches (context only; nothing asked; mainly CCEI3):**
+  - **The final training set is yours** (brief.md S0, Q16); the critics only propose. The order in which runs are cut stays engineering.
+  - **The prior pull on means:** for the first time its "off" can be trained, in three new-field designs (EI3, EI4, EI6; EI5 only partly). The joint (pull, floor) row is neutral; "pull off with a floor above zero" is undefined in these designs and is not drawn.
+  - **The permanence floor:** EI6 realises it exactly as a uniform leak; half-life, one-month and one-year columns are now in the code base and the harness.
+  - **`omission.stings`:** EI4 (event timing) gives it its first place in an architecture — a change that does not arrive counts as evidence — but cannot yet write it into the stored state, which would fix the switch by construction; repair: a learned non-arrival mark, or levels labelled "not representable".
+  - **Erasing or overlaying:** EI6 adds a depth form (`write_depth`), a labelled sub-row of this switch, not a new question; its "top" level approximates overlay by blending and return, not by keeping the old content apart. EI3, EI4 and EI5 erase only.
+  - **`mourn.drains` and `partner_drain`:** EI6 adds `drain_depth` as a scope sub-row; EI5 drains his slots only. EI3 currently wipes the whole state at a new partner, which decides `partner_maps` and `mourn.drains` by code (repair: reset only at a life's birth).
+  - **EI1 attached switches the record says have no place anywhere** (`hostile.binds`, L25/L27, `protest.valued`, `omission.stings` and others) to existing settings, which would answer them quietly; the no-place list is to be restored (CCEI3).
+  - **`seek.forecast`:** new routes to the forecast handle — a counterfactual event of hers (EI4), his expectation of her and a planning loop through her generator (EI5), a depth head and the probes (EI6) — all guarded and labelled broader than "off".
+  - **K4:** met with the word clause at factor 1 everywhere; in EI5 none of his streams reaches her own generator or manner under any reading. **ϑ_N:** still no effect anywhere (EI5 generates her features, not her acts). **No objective term rewards his expressions. No new fixed text for Claude.**
 
-### What the next round (EI) does (starts now; 6 designers, 3 critics; widening: four of six from new fields)
-- **EI1:** code base v4, frozen: EH1's two repairs, with EH3's and EH4's repairs folded in as settings.
-- **EI2:** harness v8, reconciled and re-priced (a specification).
-- **EI3 (new field):** dyadic coupling dynamics: a state of who moves whom, at which lag, how strongly now.
-- **EI4 (new field):** continuous-time event models: when each person's next change comes.
-- **EI5 (new field):** internal models of the other: reading him through her own inverse model, and his expectation of her.
-- **EI6 (new field):** persistence across timescales: synaptic consolidation cascades and mood as momentum.
+### What the next round (EJ) does (starts now; 6 designers, 3 critics; deepening)
+- **EJ1:** code base v5: the two numerical repairs, memory headroom on the home card, the no-place list restored, coupling and chain hosted.
+- **EJ2:** the dyadic coupling state, Bayesian under masks, reset only at birth, with EI5's inverse as an arm.
+- **EJ3:** event timing on the 0.1-s grid, neutral at "off", with its join into EH1's map.
+- **EJ4:** the model of the other without collapse, with a testable second order and `key = inverse` inside EH1.
+- **EJ5:** the chain and momentum, honest at gaps, at fixed cost.
+- **EJ6:** harness v9: home-card hours, the full Rule A grid, every new-field row filled (a specification).
+
+## Report 134: round EI done: four new fields, none out; the first pick codable in full; budgets corrected for the home card (2026-12-21T13:11:15Z)
+
+**Nothing new is put to you.** Context notes are added beside the final training set (yours), the prior pull (now trainable "off" in three designs), the permanence floor, `omission.stings` (its first architectural place), erasing or overlaying, `mourn.drains` and `partner_drain`, the no-place list, `seek.forecast`, K4 and ϑ_N (see your open list). Written by the coordinator from three critiques: CCEI1 (mathematics), CCEI2 (trainability) and CCEI3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EI1 code base v4 and EI2 harness v8 deepened; EI3–EI6 from new fields), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting (CCEH1's token script). **EI1:** its own lines identical to EH1; vol × td +2 %; cause × td +4–6 %. **EI3:** −13 % against EH1-C (designer, CCEI2, CCEI3) or +14 % against EH1-C/slot with its prediction written out (CCEI1's ruled comparator). **EI4:** +27 % against EH4-C. **EI5:** +41 % against EH1-S, the longest of the round. **EI6:** two lines, 6–10 % shorter than EH1-S, which it contains exactly; +12–15 % with its momentum line. (td-C is quoted as 193 tokens in some files and 223 in others; this report uses each critic's own figure.)
+- **Picks:** most promising EI1 (all three); boldest EI5 (all three).
+
+| Design | Equations | Length | CCEI1 serious/minor | CCEI2 serious/minor | CCEI3 serious |
+|---|---|---|---|---|---|
+| EI1 map code base v4 | 3 per setting | own lines same as EH1 | 2/3 | 0/6 | 1 |
+| EI2 harness v8 | exempt | — | 0/2 | 3/4 | 0 |
+| EI3 dyadic coupling state | 3 | −13 % / +14 % (comparator) | 1/3 | 0/4 | 1 |
+| EI4 continuous-time events | 3 | +27 % | 1/4 | 2/5 | 2 |
+| EI5 internal models of the other | 3 | +41 % | 1/3 | 2/4 | 1 |
+| EI6 persistence across timescales | 2 (3 with momentum) | −6 to −10 % (+12–15 %) | 1/3 | 1/5 | 0 |
+
+### 2. The designs, with the critics' main objections
+**EI1, the map code base v4.** The certainty update solved directly where the writers' shares sum past 0.99 (T26‴); ring records segmented and append-only, so held once rather than copied per checkpoint; the key ring written in place with a generation counter; two-level checkpointing; trackers without host sync; three shared TD functions; one vol × td module; EH3 with one observation model as its main arm; EH4's statistic with a running normaliser and a gate on τ₁; an "outlook" keep form; `hold_stat` by fidelity; a `pull_means` code path. It can be coded with the store on and every hosted setting (CCEI2). Objections: in vol × td the noise floor sits inside the (1 − κ) standardisation and, without the evidence clock in the gain, κ ≈ 1 on slow rows, so changeability sits at its floor there (gain from the clocked evidence, floor on the predictive variance) (CCEI1 S1); EH1's two-rate step overflows in fp32 above |ρ|Δt ≈ 88.7, i.e. on a one-day gap when the plastic rate exceeds the elastic (a stable closed form) (CCEI1 S2, confirming EI6); one memory figure 10× low and the 19.5 GB peak leaves 1.5–3 GB on the home card (sliced solves; a reserved-memory rule with a smaller-batch fallback) (CCEI2); its settings table attaches no-place switches to existing settings (restore the list) (CCEI3).
+
+**EI2, harness v8.** Rule A the only arm rule (EH5's rule folded in); a 40-slot settings input; the joint (pull, floor) row in five cells; floor columns; overlay down to 10⁻⁴; six guarded routes to the forecast handle; sets A 145, A+ 160, B 167, C 176, D 191 GPU-hours central, store +32. Objections: every budget is in data-centre-class hours — ×1.3–2.0 on a 24 GB home card, and its cut rule would fire before the first full run (re-base it) (CCEI2); Rule A's 55 cells pool keep-set cells over floor levels against its own rule — the full grid is 175 (CCEI2); pending EI1 and EI3–EI6 cells are stale, and EI1 and EI2 disagree on encodings, a function signature, a checkpoint threshold and two fidelity rules (CCEI2); its normaliser depends on the keep setting; κ_t's speaker and floor one-hots are hand-made turn categories and must be stated (CCEI3).
+
+**EI3, a dyadic coupling state (relationship science, TVP-VARs, coordination dynamics).** Per horizon bin a matrix of slopes from both people's recent movement (lag filters of a shared learned projection) to what each does, pulled toward a learned population coupling and corrected by a rank-1 Kalman step; one joint certainty in fp64; an actor–partner read. EH1's certainty setting is a special case with two switches flipped. Feasible on Seamless as is, ~10–13 GB, ~32 GPU-hours (CCEI2). Objections: row masks break the identity it rests on (one shared certainty per bin equals a per-row Kalman step), so unwritten rows grow overconfident (certainty per write group, per person as the lean arm) (CCEI1); a new partner wipes the whole state, deciding `partner_maps` and `mourn.drains` by code (reset at birth only) (CCEI3); direction is predictive, not causal (stated).
+
+**EI4, continuous-time events (point processes, neural CDEs).** A non-negative state that flows in closed form between frames (a day-long gap is one exact step) and jumps at learned events (a learned filter crossing the person's own percentile); closed-form intensities for 16 learned event types; the read adds expected counts by any horizon. Objections: a continuous-time likelihood on a 0.1-s grid at up to ~8 events per second is biased (fitted 5.5 for 8), and events coincide in ~19 % of frames (an interval-censored per-frame likelihood) (CCEI1, CCEI2); the threshold must rank a normalised statistic (CCEI2); at "off" its write gates read which of the 16 markers fired, i.e. the moment's size (at "off" they see only whether any event fired) (CCEI3); it cannot write non-arrival into the stored state, fixing `omission.stings` by construction (a learned non-arrival mark, or levels labelled not representable) (CCEI3).
+
+**EI5, internal models of the other (MOSAIC; theory of mind).** Her 16 forward models predict each source frame; a softmax over their errors gates paired learned inverses, so his frame becomes "where I would have to be to show that"; her manner learned from her own frames; a second-order slot (his expectation of her) seen only by his seat; no ring, 4–8 GB. Objections: the responsibility softmax will collapse onto one module (temper it, initialise by clustering, re-seed dead modules) and the write is unbounded (normalise the precision, bound the slots) (CCEI2); order 1 is a flag, not a nesting, so the second-order slot's effect cannot be attributed (an "order 2+" arm that contains order 1 exactly) (CCEI1); his raw frames reach her context outside the inverse, so the Principle 3 claim is stronger than the file (correct the wording; a `ctx_other = inverse` arm) (CCEI3).
+
+**EI6, persistence across timescales (Benna–Fusi chain; mood as momentum).** Under every association a chain of six levels linked by learned forward, back-flow and leak rates, stepped exactly by a matrix exponential per gap; new evidence lands at a learned depth; an optional slow momentum of her own surprise that scales learning, with valence- and arousal-like probes (labelled probes, not valence, CCEI3). It reproduces EH1's size setting exactly at two levels; a positive diagonal SSM is booked as a baseline. Objections: during gaps and on masked rows the momentum input is a constant offset, so a long absence resets the slow state instead of letting it decay (mask and centre on a running mean) (CCEI1); the matrix exponential needs a fixed-cost form with bounded couplings, re-priced ~59 GPU-hours (CCEI2).
+
+### 3. Joins and special cases (each three lines)
+- **EI3 inside EI1** as `second = coupling`; **EI6 inside EI1** as `second = chain` (all three).
+- **EI4's learned events as channels of EH1's map,** scored at its bins (CCEI1, CCEI2).
+- **EI5's inverse as EH1's key** (`key = inverse`) (all three).
+- **New:** EI3 with EI5's inverse reading as its regressor (CCEI2).
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks |
+|---|---|
+| CCEI1 | EI1 with EH2 inside (~54 + 41 GPU-h); EI3 lean (~21); EH5's precision family (~23). ~163 central (116–212) with harness and evaluation |
+| CCEI2 | EI1's map family; EH2 inside; EH4's certainty pair; EH3 as a conditional arm. ~169 central (118–220) in data-centre-class hours, ~220–338 on the home card. No new-field design as a full first-wave pick; EI3's and EI4's gates run within it and take the first two second-wave slots |
+| CCEI3 | EH1 (C and S) with EH2 inside; EH4's certainty pair hosted; EI6's chain as a hosted arm; EH5's precision family in the second wave if the chain is not taken |
+
+### 5. Round EJ
+A deepening round (the next widening round is EL). The six slots are the critics' (CCEI1, CCEI2 §6, CCEI3 §7), merged: code base v5; each new-field design deepened on its serious objections and its join into the code base; harness v9 re-based on the home card.
 
 ## Report 133: round EH done: the first pick nearly frozen; causes of discounted futures; none out (2026-12-21T12:34:29Z)
 

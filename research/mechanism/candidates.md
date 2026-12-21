@@ -1533,3 +1533,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EH4 | EG3 | TD on the lived part | 3 per arm (same; A ~+6 %) | 1/1/1 | ~1.0–1.1 M |
 | EH5 | EG4 + EG5 | changeability and precision, consistent at every level | 3 per family and arm (+6 %; 0/+7 %) | 0/2/1 | ~1.0 M each |
 | EH6 | harness | harness v7 (specification) | exempt | 0/3/2 | — |
+
+## Short-operation round EI (candidates/op-round-EI/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T13:11:15Z)
+
+**Round EI (6 designers incl. harness v8, four from new fields; 3 critics CCEI1–CCEI3; nothing trained; none out). Most promising: EI1 (all three). Boldest: EI5 (all three).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEI1/2/3) | Params |
+|---|---|---|---|---|---|
+| EI1 | EH1 (+ EH3, EH4) | map code base v4 | 3 per setting (own lines same) | 2/0/1 | ~1.0 M |
+| EI2 | harness | harness v8 (specification) | exempt | 0/3/0 | — |
+| EI3 | dyadic coupling dynamics | coupling slopes with joint certainty | 3 (−13 % / +14 %) | 1/0/1 | ~0.7–1.0 M |
+| EI4 | continuous-time event models | flow, learned events, intensities | 3 (+27 %) | 1/2/2 | ~1.0 M |
+| EI5 | internal models of the other | forward and inverse models, his expectation of her | 3 (+41 %) | 1/2/1 | ~0.8 M |
+| EI6 | persistence across timescales | chain of levels per association, momentum | 2–3 (−6 % / +15 %) | 1/1/0 | ~1.3 M |
