@@ -1585,3 +1585,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EL4 | interoception and allostasis | 8 satiable slow body variables per seat | 3 (+15 %) | 0/0 | +0.10 M |
 | EL5 | rough paths and CDEs | linear neural CDE on both people's paths | 3 (+11–13 %) | 1/2 | ~0.2 M core |
 | EL6 | test-time-trained memory | per-conversation network, learned inner loss | 3 (+12 %) | 1/0 | +0.32 M |
+
+## Short-operation round EM (candidates/op-round-EM/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T15:17:29Z)
+
+**Round EM (6 designers incl. code base v8 + harness v12; 3 critics CCEM1–CCEM3; nothing trained; none out). Most promising: EM1 as v8.1 (CCEM2), EM2 (CCEM3) or EM6 (CCEM1). Boldest: EM3 (all three).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEM1/CCEM3) | Notes |
+|---|---|---|---|---|---|
+| EM1 | EL1 | code base v8 + harness v12 | 3 per setting (identical) | 1/1 | staged phase 0 |
+| EM2 | EL2 | Principle 3 hosted | 3 (= / +2 tokens) | 0/1 | per-target mask |
+| EM3 | EL3 + EL4 | her acts hosted; J-ae | 3 (729 / 790) | 2/1 | need-free twin |
+| EM4 | EL4 | body variables inside the chain (J-b2) | 3 (+17.5 %) | 1/0 | log-space rates |
+| EM5 | EL5 | linear neural CDE, repaired | 3 (+8 %) | 1/0 | "off" is off |
+| EM6 | EL6 | test-time memory split by person | 3 (+11.4 %) | 1/1 | Gauss–Newton step |
