@@ -19,3 +19,28 @@ Received in chat on 2026-12-13 (KST). It ends the IS-v2 line of rounds AT–BB a
 - constraints.md, where it concerns signals, channels and typing (what the operation reads and writes), not where it presumes particular behaviours.
 - The operator's switches are never decided by the search.
 - The security and repository rules (write only under research/mechanism/; no downloads, datasets or experiments).
+
+# Change of direction and pace (operator decision, 2026-12-21; binding)
+
+Received in chat on 2026-12-21 (KST). It ends the line of rounds DU–DW (DW1/DW2 inside the DQ join, with its eleven seams), which is kept as history. The round DX brief written before it is superseded and not run.
+
+## Direction (the operator's words, kept close)
+
+1. **Stop deepening the current line** (DW1/DW2 inside the DQ join, with its eleven seams). Keep it as history.
+2. **Two new hard requirements for every design:**
+   - **Short:** the whole operation is written in at most three equations, the way attention is softmax(QKᵀ/√d)V. A design that cannot be written that short is out. Critics check first whether a revision made the equations longer or shorter.
+   - **Learned, not derived:** the operation is a differentiable, parametrised operation trained end to end on real interaction data (Seamless Interaction, which is already extracted, and similar). Designers do not derive behavioural laws by hand; every behaviour must come from what the trained operation could learn. Each design states what it is trained on and with what objective.
+3. **The 2026-12-13 rules still hold:** no named situations or behaviours in a mechanism; no simulations or scripted partners; every objection with a repair; comparison with attention, state-space models, memory networks and other existing operations.
+4. **First round: consolidation.** Read reports 1–125 and pull out only the ingredients that could live inside a short, trained operation (for example a structure, an update form, a state type). List them with where they came from and drop the rest. Then 2–3 candidates written short from those ingredients. Later rounds widen and deepen those candidates, every third round with at least half the designers starting from new fields or viewpoints.
+5. **Implementable.** When the home desktop arrives, the best 2–3 candidates will be trained and compared on real data. Each candidate is written so it can be implemented directly: shapes, parameters, objective, training data.
+
+## Pace
+
+- Until the weekly reset on Wednesday 03:00 KST: up to 6 designers and 3 critics per round, each critic reviewing every design. Each round starts as soon as the previous report is written, but no round runs between 01:00 and 09:00 KST.
+- From Wednesday 03:00 KST: one round per day at 14:00 KST with 2 designers and 1 critic, until the operator says otherwise.
+- Log when each round starts and ends. On a usage limit, write where it stopped and resume from there at the next wake.
+
+## How this sits with earlier rules (coordinator's note)
+
+- "No experiments" still means the search itself runs no training and touches no data: designs name the training data and objective for the operator's later runs on the home desktop. Designers may read the data documentation and loader code (training/data/README.md, training/data/loader.py, research/data-prep/) for shapes, but never the data.
+- The operator's switches are still never decided by the search; a switch that a trained operation would need set is written as a configuration the operator chooses.
