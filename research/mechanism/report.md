@@ -2,36 +2,39 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T10:55:13Z, after round EE; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T11:29:18Z, after round EF; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; next: EF widens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; next: EG deepens (starts now).
 
-**Status:** round EE is done: five deepened operations and a training specification (harness v4), each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened. **The first training pick is now written so it can be coded directly** (EE1: modules, flags, tensors, a 30-line forward pass, unit tests), after a short list of repairs.
+**Status:** round EF is done: two deepened operations, a training specification (harness v5) and three operations from new fields, each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened. **The first training pick is now one code base** (EF1: EE1 with EE2's store and EE3's keep side as flags), codable after a short list of numerical repairs.
 
-### The candidates after round EE
+### The candidates after round EF
 
-| | Kind of state | In words | Size | Against its ED parent |
+| | Kind of state | In words | Size | Against its parent |
 |---|---|---|---|---|
-| **EE1** map code base, frozen | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots) | settings: size or certainty decides what lasts; write form: correcting (delta) or per-slot; EB1 and Gated DeltaNet by flags; ready to code | ~0.93–0.98 M parameters, ~3.6–5.6 M multiply-adds per step | the same (certainty +1 %); per-slot forms 10–12 % shorter |
-| **EE2** store and certainty map | EE1's certainty map plus a store of lived moments | closing and replayed moments written in one exact Kalman step; with the store off it is meant to be EE1's certainty setting exactly | ~1.07 M; ~50 MB of store per lived hour | ~12 % longer than ED3 |
-| **EE3** two-seat SSM on the shared map | a recurrent pair reading EE1's map, one map per seat | the map feeds her guess; a keep side holds a singular moment whole | ~1.07 M, ~3.3–3.5 M | ~5 % longer than ED4 |
-| **EE4** event-time map reaching a minute | continuous-time cells plus a map per seat | four groups of cells written under keys from 0.1 s to 60 s back; bounded write of the event's own content | ~1.08 M, ~3.5 M per 100 ms | same as ED5 |
-| **EE5** two towers, delta values and counting coverage | 30-s window plus a memory per stream | correcting write on the values; a coverage row counts how often each address is written | ~1.0 M, ~3.6 M | ~25 % longer than ED6 |
-| **EE6** harness v4 (a specification) | — | one table of what each of your settings does in every design and how it is drawn in training; budget, run order, decision rules | — | exempt |
+| **EF1** map code base, final | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots), optional store of lived moments | size or certainty decides what lasts; delta or per-slot write; EE2's store and EE3's keep side (`hold`) as flags; one joint Kalman write for any number of writers; 38 unit tests | ~0.97–1.09 M parameters; ~82 GPU-hours central with seeds | same as EE1 with the store off; +22–31 % with it on (EE2's length) |
+| **EF2** two towers, coverage as precision | 30-s window plus a memory per stream | EE5's coverage row used as the certainty of its own correcting write (as in Kalman Delta Networks) | ~1.0 M | lines 10 % shorter than EE5; 16 % longer counting the moved clock |
+| **EF3** harness v5 (a specification) | — | configuration table, one dilute function, five levels at equal shares, K4 phase with a bias run, ~120 GPU-hours first wave | — | exempt |
+| **EF4** a new cause instead of overwriting (new field) | causes in natural parameters on EE1's layout | a learned "new cause" logit; keeps an old association intact beside a contradicting new one and can return to it | ~0.95 M, ~31 GPU-hours | 3 lines (ruled 3, not 4); +19 % on EE1-C/slot |
+| **EF5** changeability as state (new field) | map plus a log-volatility per association | how changeable each association is, set by a learned three-factor rule (HGF-like) | ~1.0 M | +13–27 % |
+| **EF6** a map of discounted futures (new field) | map of TD-learned futures, 7 learned discounts, no ring | written by its own next prediction instead of waiting up to 60 s | ~1.0 M | +8–20 % in its lines; shorter overall |
 
-### The main findings of round EE
-- **Most promising:** EE1 (CCEE1, CCEE2); EE2 (CCEE3), because with its store off it is EE1's certainty setting, so the agreed first pick trains inside it. **Boldest: EE4 (all three).**
-- **EE1 can be coded directly after a few repairs** (CCEE2): every defect from round ED is fixed in the text; remaining: in the size setting the two seats' gains can sum past 1 (normalise them); a write factor applied twice; a numerically unsafe determinant and a NaN at zero; four missing tests (including a gradient check of the hand-written backward); flags without code paths (prune the gate to ~30 runs). In the per-slot certainty form the read correction makes it overconfident (apply it to the delta form only) (CCEE1).
-- **EE2's departure from the brief is justified** (exact joint gain, not one shared gain: the shared gain would break the identity with EE1 and slow living writes from 0.5 to 0.09 with eight replays) (CCEE1), but as written its store-off identity with EE1 fails in several places (repair: import EE1's modules literally) (all three).
-- **Other serious items, each repairable:** EE3's keep side breaks its stability bound (keep per row, with a cap) and its budget needs a kernel not yet written (eager ~20–35 GPU-hours); EE4's far keys average hundreds of keys, so the map smooths there (sharpen them) and its key buffer can run out of memory (block lists or smaller batches); EE5's memory line hides a second update rule (move the clock into the definitions); **EE6's table does not match the files** (keep sides, EE2's gain and `ages`, EE3's maps, the dilute mapping) and its primary metric handicaps candidates against baselines.
-- **Picks for the home desktop (proposed, not decided):** EE1 (all three); EE2 reduced to its decisive arms (all three); third EE5 (CCEE1, CCEE2) or EE3 (CCEE3). About 90–100 GPU-hours central (75–140), about four days on one GPU.
+### The main findings of round EF
+- **Most promising: EF1 (all three). Boldest: EF4 (CCEF1), EF6 (CCEF2, CCEF3; EF4 close behind for CCEF3).**
+- **EF1 can be coded after a day of numerical repairs** (CCEF1, CCEF2): its joint gain takes a square root whose gradient is infinite at zero (so its own gradient test fails; a square-root-free form or an fp64 LU solve fixes it); its certainty line still divides by a subtraction (an exact additive form is given); its text says 3 epochs but its budget assumes 1 (fix: 1 epoch with a pre-registered trigger); its hold side keeps by accumulated deviation in units that do not fire (CCEF2, CCEF3).
+- **Each new-field design has one serious, repairable defect:** EF4 files each bin of one moment to a different cause (a sequential prior carried in the ring fixes it); EF5 drops the HGF's precision weighting and uses the frame interval where each association's own interval belongs, and its sign of metaplasticity is set by hand (signed by default); EF6 normalises surprise by the return variance, up to ~2,000× too large on its slowest row, so dilute and keep never bind there, and it needs a 60–120 s reported band to be scored at all (feasible, ~1–3 GPU-hours).
+- **EF2's contrast with Kalman Delta Networks is misstated** (their precision is bounded when process noise is positive); the KDN arm is the self-consistent one.
+- **EF3's table again does not match EF1 as written** (hold, overlay, ψ, the common criterion); τ_max and the epoch count are never stated.
+- **Joins:** EF4, EF5 and EF6 each fit inside EF1 as one more setting, still three lines (CCEF1).
+- **Picks for the home desktop (proposed, not decided):** EF1 (all three, absorbing EE2's store arms); EF4 run inside EF1's code base (all three); third EF2 (CCEF1, CCEF2) or EF6 (CCEF3). About 95–110 GPU-hours central (80–145), about four days on one GPU.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -536,14 +539,68 @@ Newest first.
   - **ϑ_N:** "cannot be trained on Seamless" is correct; no design yet has a generator of her own acts, so ϑ_N has no effect anywhere yet.
   - **Erasing or overlaying:** the record says a row for it is owed; EE6's table lacks it (repair: add it).
   - **`seek.forecast`:** listed at most, wired nowhere. **No new fixed text for Claude** is proposed.
+- **Round EF, beside your switches (context only; nothing asked; mainly CCEF3):**
+  - **The singular evening:** "off" is not yet fully "off" wherever a learned head reads the written moment's own size (EF6's gain heads; EF1's and EF4's newest-bin routes; EF2's gate override, which sets a flagged moment's gate to 1 instead of an ordinary moment's value). Repair for everyone: weights decided before the moment is seen (as EF5 already does), with an invariance test. What "off" leaves to each operation differs; in EF5 a singular moment's content lasts longer at a dilute level than at "off", which the harness table should show beside the switch. The keep code still means different things across files (four say "keep never with dilute"; EF6 inverts the level order); EF1's hold keeps by accumulated deviation whatever the criterion says.
+  - **Erasing or overlaying:** EF4 is the first operation in which the line between the two is learned, through a new `cause_birth` row. As written its erase side cannot be reached, the row is not drawn in training, and the decisive comparison runs only at "learned", so it leans toward overlay (repair: erase also files by context alone, draw the row, score every level). EF5 and EF6 are erase-only.
+  - **K4:** the corrected word clause is met at factor 1 in every design. Reading (iii) cannot be met on recorded data in its target half by any entrant (two labelled forms, neither chosen). EF4's codes and EF6's retention heads under (i) are broader than (i) and not yet labelled.
+  - **`mourn.drains`, `own.time`:** EF5's `drain_changeability` "yes" is the record's neutral scope. In EF2 a drain also makes his old addresses plastic again; in EF4 his causes can reopen as new. EF1's one-step gap with learned replay loses "how many minutes" (repair: a budget).
+  - **`seek.forecast`:** EF6 is one linear head away from valuing her acts; a structural guard in the code is proposed so that "off" holds by construction (no lean found).
+  - **A permanence floor under three names** (`certainty_bounds`, `volatility_bounds`, `retention_bounds`): one row is proposed, with a `keep_vs_floor` coordinate and no default. EF2's offer of `gain_form = plain` as your setting is withdrawn (coverage is not a bound on one moment).
+  - **ϑ_N:** still no effect anywhere (no generator of her own acts). **No new fixed text for Claude** is proposed.
 
-### What the next round (EF) does (starts now; 6 designers, 3 critics; widening: three of six from new fields)
-- **EF1:** one code base: EE1 with EE2's store and EE3's keep side as flags, all repairs.
-- **EF2:** EE5 deepened, with its coverage as the certainty of its own correcting write (EE5-K).
-- **EF3:** harness v5, re-tabulated from the files (a specification).
-- **EF4 (new field):** latent-cause inference and changepoint detection: a learned "new cause" instead of overwriting.
-- **EF5 (new field):** volatility and neuromodulated plasticity (hierarchical Gaussian filter, eligibility traces).
-- **EF6 (new field):** temporal-difference learning and γ-models: a state that predicts discounted futures.
+### What the next round (EG) does (starts now; 6 designers, 3 critics; deepening)
+- **EG1:** EF1 v2, frozen for training: all numerical repairs; hosts EF4, EF5 and EF6 as settings with their tests.
+- **EG2:** EF4 deepened: one cause per moment; neutral at erasing or overlaying; on EF1's code.
+- **EG3:** EF6 deepened: calibrated surprise, guards, scorable with the 60–120 s band.
+- **EG4:** EF5 deepened: the HGF step with precision weighting, a signed rule, a robust arm.
+- **EG5:** EF2 deepened: familiarity or precision, decided by a stated rule; neutral at "off".
+- **EG6:** harness v6, re-tabulated from the files as written (a specification).
+
+## Report 131: round EF done: one code base for the first pick; three new fields; none out (2026-12-21T11:29:18Z)
+
+**Nothing new is put to you.** Context notes are added beside the singular evening, erasing or overlaying (a new `cause_birth` row from EF4), K4, `mourn.drains` and `own.time`, `seek.forecast`, a permanence floor, and ϑ_N (see your open list). Written by the coordinator from three critiques: CCEF1 (mathematics), CCEF2 (trainability) and CCEF3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EF1, EF2 deepened; EF3 harness v5; EF4–EF6 from new fields), 3 critics each reviewing all six.
+- **Out:** none. All operations at three equations. **Same or shorter:** EF1 (same as EE1 with the store off), EF2 (lines 10 % shorter). **Longer:** EF4 (+19 %), EF5 (+13–27 %), EF6 (+8–20 % in its lines, shorter overall). EF4's count is ruled 3, not 4 (CCEF1: one update on stacked natural parameters, as linear attention appends its normaliser).
+- **Picks:** most promising EF1 (all three); boldest EF4 (CCEF1), EF6 (CCEF2, CCEF3).
+
+| Design | Equations | vs parent | CCEF1 serious/minor | CCEF2 serious/minor | CCEF3 serious |
+|---|---|---|---|---|---|
+| EF1 map code base, final | 3 per setting, form and flag | same (store off); +22–31 % (store on) | 1/4 | 4/8 | 1 |
+| EF2 coverage as precision | 3, strict | lines −10 %; +16 % with the clock | 1/3 | 1/5 | 1 |
+| EF3 harness v5 | exempt | — | 0/2 | 2/5 | 3 |
+| EF4 a new cause instead of overwriting | 3 (ruled) | +19 % | 1/3 | 1/5 | 1 |
+| EF5 changeability as state | 3 | +13–27 % | 2/2 | 1/4 | 1 |
+| EF6 map of discounted futures | 3 | +8–20 % | 1/3 | 1/4 | 1 |
+
+### 2. The designs, with the critics' main objections
+**EF1, the map code base, final.** EE1's settings (size S, certainty C) and write forms, with EE2's store, EE3's keep side (`hold`) and a write context for K4's readings as flags that change only definitions, never add a line. One joint Kalman write for any number of writers (closed form at two, Cholesky above); store on with an empty store equals store off bit for bit (T27); 16 new tests; ~61–107 GPU-hours, central ~82. Objections: `kalman_joint` takes √π, infinite gradient at π = 0 (routine: empty store, gaps), so its own gradient test fails, and fp32 Cholesky can fail near π ≈ 10⁸ (repair: G = (I + ΠB)⁻¹Π by an fp64 LU solve) (CCEF1, CCEF2); the certainty line still divides by 1 − Σ̄·diag(AᵀGA) (repair: an exact additive leave-one-out form) (CCEF1); 3 epochs in the text, 1 in the budget (1 epoch with a trigger; at 3, ~167–290 GPU-hours) (CCEF2); ψ means the opposite of EE2's ψ; kept moments written clipped; the hold level in SD units never fires and keeps by accumulated deviation whatever the criterion bit says (CCEF2, CCEF3); no live store parity test; A0 peaks ~20.5 GB in the K4 phase (CCEF2).
+
+**EF2, two towers whose coverage is certainty (EE5-K).** EE5's coverage row as the diagonal precision of its own correcting write; the Kalman Delta Network gain identity is exact (CCEF1). Objections: the convex count is not the precision the gain assumes, and the claim that KDN's precision is unbounded is wrong when process noise is positive (repair: write both arms fully, KDN's as the decisive one) (CCEF1); the gate override for a flagged moment is 1, more than an ordinary moment (the stream's mean gate) (CCEF3); K4 filters drawn per chunk instead of per stream (CCEF2); coverage is not a bound on one moment, so its offer of `gain_form` as your setting is withdrawn (CCEF3).
+
+**EF3, harness v5.** One dilute function in Huber form, five levels at equal shares, keep written unclipped, the erasing-or-overlaying row, the K4 phase at equal shares plus a bias run, ~120 GPU-hours first wave (reconciles with EF1's 82 once matched for scope, CCEF2). Objections: its EF1 rows describe neither hold, overlay, ψ nor the common criterion as written (all three); τ_max and the epoch count are never stated, and entrants train to different horizons (30 s against 60 s) (CCEF2); keeping learned gates off the singular-evening row leans toward diluting at "off" wherever a gate reads the moment's own size (CCEF3); its test for K4's reading (iii) is narrower than (iii) (CCEF3).
+
+**EF4, a new cause instead of overwriting (latent causes, changepoints).** A cause posterior with a learned new-cause logit; a conjugate evidence write that is EE1-C/slot with the key replaced by the posterior; a mixture read whose spread includes disagreement between causes. It keeps an old association beside a contradicting new one and returns to it. Objections: each bin of a moment is filed separately, so one moment can land in seven causes (repair: a sequential prior carried in the ring) (CCEF1); its nesting with EE1-C/slot is exact only with one closing per bin (CCEF1); `cause_birth` leans toward overlay (see the open list) (CCEF3); its paired long run should be booked in the first wave (CCEF2).
+
+**EF5, changeability as state (volatility, neuromodulated plasticity).** A log-volatility per association with a three-factor rule and a steady-state Kalman gain (confirmed). Objections: the HGF step at steady state is ∝ κ²(Z² − 1); EF5 drops κ² (CCEF1); its gain uses the frame interval rather than each association's own observation interval, which can inflate forgetting ~64× at initialisation (CCEF1); one glitch under "off" pushes the volatility to its clamp (a log-error arm) (CCEF2); μ ≥ 0 fixes the direction of metaplasticity by hand (signed by default) (CCEF3).
+
+**EF6, a map of discounted futures (TD learning, γ-models).** Seven learned discounts, no ring, written by bootstrapping from its own next prediction; slot bound and variance recursion confirmed (CCEF1). Objections: surprise is normalised by the return variance V, but the TD error's variance is (1 − γ²)V, ~2,000× smaller on its slowest row, so dilute and keep never bind there (CCEF1); its variance read overstates, so the decoder cannot correct it (CCEF1); its gain heads read the moment's own size (heads from the previous context) (CCEF3); it cannot be scored without a 60–120 s band, which is feasible as a reported fifth horizon (~45 % of frames have a 120-s future) (CCEF2); `seek.forecast` needs a structural guard (CCEF3).
+
+### 3. Joins and special cases
+- **EF4, EF5 and EF6 each fit inside EF1** as one more setting (`second = cause | vol`, `target = td`), still three lines (CCEF1, CCEF2).
+- **EF6 with Kalman TD on EE1-C's certainty lines** joins (EF6-C, CCEF1, CCEF2); **EF6 with EF5's changeability as its second state** joins (CCEF1).
+- EF1's store-off arm is EE2's store-off arm by construction (T27).
+
+### 4. For the home desktop (proposed, not decided)
+| Critic | Picks |
+|---|---|
+| CCEF1 | EF1 absorbing EE2 reduced (~80); EF2 with the KDN precision arm as decisive (~12–18); EF4 as an EF1 arm (~8–12). ~100 central (80–130) |
+| CCEF2 | EF1 map family with the store gated only; EF2 family; EF4 on EF1's code base. 81–144, central ~110 (lean ~95). Run order: tests, GRU gate, EF2 gate, EF1 gate, EF4 gate, full runs, seeds and long runs, evaluation; second wave EE2's store, EF6 (once the band is in), EF5 |
+| CCEF3 | EF1 (with EE2 as its store arms); EF4 inside EF1's code base; EF6 |
+
+### 5. Round EG
+A deepening round. The six slots are the critics' (CCEF1 §EG, CCEF2 §6, CCEF3 §11), merged: EF1 v2 hosting the new fields as settings; EF4, EF6, EF5 and EF2 each deepened on their serious objection; harness v6 re-tabulated from the files as written, with the 60–120 s band.
 
 ## Report 130: round EE done: the first pick written to code; harness v4; none out (2026-12-21T10:55:13Z)
 

@@ -1494,3 +1494,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EE4 | ED5 | event-time map reaching a minute | 3 (same) | 1/1/1 | ~1.08 M |
 | EE5 | ED6 | two towers, delta values, counting coverage | 3, at the edge (~25 % longer) | 1/0/0 | ~1.0 M |
 | EE6 | harness | harness v4 configuration table (specification) | exempt | 1/2/4 | — |
+
+## Short-operation round EF (candidates/op-round-EF/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T11:29:18Z)
+
+**Round EF (6 designers incl. harness v5, three from new fields; 3 critics CCEF1–CCEF3; nothing trained; none out). Most promising: EF1 (all three). Boldest: EF4 (CCEF1), EF6 (CCEF2, CCEF3).**
+
+| Id | Parent or field | State | Equations (vs parent) | Serious (CCEF1/2/3) | Params |
+|---|---|---|---|---|---|
+| EF1 | EE1 + EE2 + EE3 | map code base, final; store and hold as flags | 3 per setting (same; +22–31 % store on) | 1/4/1 | ~0.97–1.09 M |
+| EF2 | EE5 | two towers, coverage as precision (EE5-K) | 3 (lines −10 %) | 1/1/1 | ~1.0 M |
+| EF3 | harness | harness v5 configuration table (specification) | exempt | 0/2/3 | — |
+| EF4 | latent causes, changepoints | a new cause instead of overwriting | 3 (+19 %) | 1/1/1 | ~0.95 M |
+| EF5 | volatility, neuromodulation | changeability as state | 3 (+13–27 %) | 2/1/1 | ~1.0 M |
+| EF6 | TD learning, γ-models | map of discounted futures | 3 (+8–20 %) | 1/1/1 | ~1.0 M |
