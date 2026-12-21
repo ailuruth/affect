@@ -1507,3 +1507,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EF4 | latent causes, changepoints | a new cause instead of overwriting | 3 (+19 %) | 1/1/1 | ~0.95 M |
 | EF5 | volatility, neuromodulation | changeability as state | 3 (+13–27 %) | 2/1/1 | ~1.0 M |
 | EF6 | TD learning, γ-models | map of discounted futures | 3 (+8–20 %) | 1/1/1 | ~1.0 M |
+
+## Short-operation round EG (candidates/op-round-EG/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T12:04:18Z)
+
+**Round EG (6 designers incl. harness v6; 3 critics CCEG1–CCEG3; nothing trained; none out). Most promising: EG1 (all three). Boldest: EG2 (CCEG1), EG3 (CCEG2, CCEG3).**
+
+| Id | Deepens | State | Equations (vs parent) | Serious (CCEG1/2/3) | Params |
+|---|---|---|---|---|---|
+| EG1 | EF1 | map code base v2; hosts cause, vol, td | 3 per setting (same; certainty line +7–15 %) | 1/2/1 | ~1.0 M |
+| EG2 | EF4 | one cause per moment, inside EG1 | 3 (+6–9 %) | 1/1/2 | ~0.97 M |
+| EG3 | EF6 | TD futures, calibrated and guarded | 3 per arm (−7 % to +10 %) | 1/1/2 | ~1.0–1.1 M |
+| EG4 | EF5 | changeability with the HGF step | 3 (−4 % to +3 %) | 1/1/2 | ~1.03 M |
+| EG5 | EF2 | familiarity or precision | 3 per arm (+1–3 %) | 1/1/1 | ~1.0 M |
+| EG6 | harness | harness v6 configuration table (specification) | exempt | 0/3/1 | — |

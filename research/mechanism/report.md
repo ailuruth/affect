@@ -2,38 +2,38 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T11:29:18Z, after round EF; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T12:04:18Z, after round EG; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; next: EG deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG deepened; next: EH deepens (starts now).
 
-**Status:** round EF is done: two deepened operations, a training specification (harness v5) and three operations from new fields, each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened. **The first training pick is now one code base** (EF1: EE1 with EE2's store and EE3's keep side as flags), codable after a short list of numerical repairs.
+**Status:** round EG is done: five deepened operations and harness v6, each reviewed by three critics. **None is out;** every operation keeps to three equations, each 1–15 % longer than its parent, all of it from repairs asked for. Nothing was trained; no data was opened. **The first pick (EG1, the code base) can be coded now with the store off;** the store-on path needs one precision fix.
 
-### The candidates after round EF
+### The candidates after round EG
 
-| | Kind of state | In words | Size | Against its parent |
+| | Kind of state | In words | Size | Against its EF parent |
 |---|---|---|---|---|
-| **EF1** map code base, final | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots), optional store of lived moments | size or certainty decides what lasts; delta or per-slot write; EE2's store and EE3's keep side (`hold`) as flags; one joint Kalman write for any number of writers; 38 unit tests | ~0.97–1.09 M parameters; ~82 GPU-hours central with seeds | same as EE1 with the store off; +22–31 % with it on (EE2's length) |
-| **EF2** two towers, coverage as precision | 30-s window plus a memory per stream | EE5's coverage row used as the certainty of its own correcting write (as in Kalman Delta Networks) | ~1.0 M | lines 10 % shorter than EE5; 16 % longer counting the moved clock |
-| **EF3** harness v5 (a specification) | — | configuration table, one dilute function, five levels at equal shares, K4 phase with a bias run, ~120 GPU-hours first wave | — | exempt |
-| **EF4** a new cause instead of overwriting (new field) | causes in natural parameters on EE1's layout | a learned "new cause" logit; keeps an old association intact beside a contradicting new one and can return to it | ~0.95 M, ~31 GPU-hours | 3 lines (ruled 3, not 4); +19 % on EE1-C/slot |
-| **EF5** changeability as state (new field) | map plus a log-volatility per association | how changeable each association is, set by a learned three-factor rule (HGF-like) | ~1.0 M | +13–27 % |
-| **EF6** a map of discounted futures (new field) | map of TD-learned futures, 7 learned discounts, no ring | written by its own next prediction instead of waiting up to 60 s | ~1.0 M | +8–20 % in its lines; shorter overall |
+| **EG1** map code base v2 | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots), optional store | EF1 with every numerical repair; hosts causes (EG2), changeability (EG4) and discounted futures (EG3) as settings behind tested interfaces | ~1.0 M (+70 k store); ~57 GPU-h first wave, ~86 with the store | same except the certainty line (+7–15 %) |
+| **EG2** one cause per moment | causes in natural parameters, inside EG1 | each moment's belief carried across its bins; erase, overlay and learned all reachable | ~0.97 M; ~40 GPU-h alone, ~13–17 inside EG1 | +6–9 % |
+| **EG3** TD futures, calibrated | map of TD-learned futures; certainty, spread or changeability as second state | surprise on the TD error's own scale; a guard against valuing her acts | ~1.0–1.1 M; ~44 GPU-h | main arm −7 % to +10 %; changeability arm +13–19 % |
+| **EG4** changeability, HGF step | map plus a log-volatility per association | the HGF's own step, each association's own interval, sign learned | ~1.03 M; ~38 GPU-h | −4 % to +3 % |
+| **EG5** familiarity or precision | 30-s window plus a memory per stream | count and Kalman-Delta-Network precision written fully, a pre-registered rule between them | ~1.0 M; ~32 GPU-h | +1–3 % |
+| **EG6** harness v6 (a specification) | — | tables from the files, 60 s and 1 epoch for all, a 60–120 s reported band, G1–G5 as rules, every switch row without default | ~115–117 GPU-h (CCEG2: 20–30 too low) | exempt |
 
-### The main findings of round EF
-- **Most promising: EF1 (all three). Boldest: EF4 (CCEF1), EF6 (CCEF2, CCEF3; EF4 close behind for CCEF3).**
-- **EF1 can be coded after a day of numerical repairs** (CCEF1, CCEF2): its joint gain takes a square root whose gradient is infinite at zero (so its own gradient test fails; a square-root-free form or an fp64 LU solve fixes it); its certainty line still divides by a subtraction (an exact additive form is given); its text says 3 epochs but its budget assumes 1 (fix: 1 epoch with a pre-registered trigger); its hold side keeps by accumulated deviation in units that do not fire (CCEF2, CCEF3).
-- **Each new-field design has one serious, repairable defect:** EF4 files each bin of one moment to a different cause (a sequential prior carried in the ring fixes it); EF5 drops the HGF's precision weighting and uses the frame interval where each association's own interval belongs, and its sign of metaplasticity is set by hand (signed by default); EF6 normalises surprise by the return variance, up to ~2,000× too large on its slowest row, so dilute and keep never bind there, and it needs a 60–120 s reported band to be scored at all (feasible, ~1–3 GPU-hours).
-- **EF2's contrast with Kalman Delta Networks is misstated** (their precision is bounded when process noise is positive); the KDN arm is the self-consistent one.
-- **EF3's table again does not match EF1 as written** (hold, overlay, ψ, the common criterion); τ_max and the epoch count are never stated.
-- **Joins:** EF4, EF5 and EF6 each fit inside EF1 as one more setting, still three lines (CCEF1).
-- **Picks for the home desktop (proposed, not decided):** EF1 (all three, absorbing EE2's store arms); EF4 run inside EF1's code base (all three); third EF2 (CCEF1, CCEF2) or EF6 (CCEF3). About 95–110 GPU-hours central (80–145), about four days on one GPU.
+### The main findings of round EG
+- **Most promising: EG1 (all three). Boldest: EG2 (CCEG1), EG3 (CCEG2, CCEG3).**
+- **EG1's remaining defects are two** (CCEG1, CCEG2): with more than two writers one matrix is built in fp32 before the fp64 solve, so certainty can be ~7× wrong or negative and the run stops (build it in fp64); fixing weights at a moment's birth leaves far-bin heads ungraded on 60 % of streams (store the birth context and recompute at closing).
+- **One numerical or calibration defect per other design, each repairable:** EG2's carry takes the log of a bf16 probability (NaN on underflow; its exact nesting test also cannot pass) — store log-posteriors; EG3's surprise on slow rows measures key jitter, not lived content (use the fresh part, test on switching keys); EG4's robust bracket is centred only at "off", biasing changeability by level (a consistency constant per level); EG5's precision arm is the overconfident mean-field one (add a moment-matched arm) and its choice rule would almost never choose (count only significant flips).
+- **EG6 was written before EG1–EG5 landed:** stale pending cells, input layouts that do not match, no tracker specification, and a budget 20–30 GPU-hours low (CCEG2); its permanence-floor levels lean (see the open list) (CCEG3).
+- **A new join in three lines: causes of discounted futures** (EG2 × EG3): under TD each moment closes once, so it is one cause per moment by construction (CCEG1, CCEG3).
+- **Picks for the home desktop (proposed, not decided):** EG1 (all three); EG2 inside EG1 (all three); EG3's certainty arm (all three, hosted in EG1 for two); EG5 (CCEG1, CCEG2). About 89–135 GPU-hours central (lean ~118 by CCEG2), plus ~22–40 for the store tier if it earns its place at the gate; about four to six days on one GPU.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -547,14 +547,69 @@ Newest first.
   - **`seek.forecast`:** EF6 is one linear head away from valuing her acts; a structural guard in the code is proposed so that "off" holds by construction (no lean found).
   - **A permanence floor under three names** (`certainty_bounds`, `volatility_bounds`, `retention_bounds`): one row is proposed, with a `keep_vs_floor` coordinate and no default. EF2's offer of `gain_form = plain` as your setting is withdrawn (coverage is not a bound on one moment).
   - **ϑ_N:** still no effect anywhere (no generator of her own acts). **No new fixed text for Claude** is proposed.
+- **Round EG, beside your switches (context only; nothing asked; mainly CCEG3):**
+  - **The permanence floor:** the levels first proposed ({none, 1 h, 10 min}) lean toward "none": every other level wipes everything lived across an overnight gap, so the scored cost would be the cost of erasing. Repair: levels that span the gap law (for example none, 1 per week, 1 per day, 1 per hour), none chosen. The prior pull on means is built into every entrant and acts on the same rate as the floor, from the opposite end.
+  - **The singular evening:** in EG4, a log1p error form at "off" is a bound on one moment (a dilute level by another name); the squared form is the "off" form. Some forgetting-rate heads can still see the present moment at "off"; the files' "neutral at off" columns must say so.
+  - **Erasing or overlaying / `cause_birth`:** in EG2 all three levels are now reachable, drawn and scored, so it is neutral in training; erase is exact, while overlay at a fixed setting drifts toward erase as she lives longer (repair: a scale-free overlay level).
+  - **`mourn.drains`:** under one shared map, a drain on his rows also drains what his seat wrote there about her (EG1, EG4); with per-partner maps the object is his alone.
+  - **`seek.forecast`:** EG3's guard forbids any act path, which is broader than the record's "off" form (the direct effect); it is labelled broader. No entrant can yet compute the narrower form.
+  - **K4 (iii):** the "excluded" form removes her channels from his read as well as her targets, which is faithful on recorded data and costs his rows the conditioning on her context.
+  - **ϑ_N:** still no effect anywhere. **No new fixed text for Claude** is proposed.
 
-### What the next round (EG) does (starts now; 6 designers, 3 critics; deepening)
-- **EG1:** EF1 v2, frozen for training: all numerical repairs; hosts EF4, EF5 and EF6 as settings with their tests.
-- **EG2:** EF4 deepened: one cause per moment; neutral at erasing or overlaying; on EF1's code.
-- **EG3:** EF6 deepened: calibrated surprise, guards, scorable with the 60–120 s band.
-- **EG4:** EF5 deepened: the HGF step with precision weighting, a signed rule, a robust arm.
-- **EG5:** EF2 deepened: familiarity or precision, decided by a stated rule; neutral at "off".
-- **EG6:** harness v6, re-tabulated from the files as written (a specification).
+### What the next round (EH) does (starts now; 6 designers, 3 critics; deepening)
+- **EH1:** EG1 v3, frozen: the fp64 fix, birth context stored, trackers specified, EG3's certainty arm as the hosted TD setting.
+- **EH2:** EG2 numerically safe and scale-free at overlay.
+- **EH3:** the new join: causes of discounted futures (EG2 × EG3).
+- **EH4:** EG3 on the lived part of the TD error, with its key route shown.
+- **EH5:** EG4 and EG5 made consistent at every level, with a choice rule that can choose.
+- **EH6:** harness v7, re-tabulated from EG1–EG5 as written, re-priced (a specification).
+
+## Report 132: round EG done: the first pick codable with the store off; a new join; none out (2026-12-21T12:04:18Z)
+
+**Nothing new is put to you.** Context notes are added beside the permanence floor (its proposed levels lean), the singular evening, erasing or overlaying and `cause_birth`, `mourn.drains`, `seek.forecast`, K4 (iii) and ϑ_N (see your open list). Written by the coordinator from three critiques: CCEG1 (mathematics), CCEG2 (trainability) and CCEG3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EG1–EG5 deepened operations, EG6 harness v6), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting or arm. Counted on one token footing (CCEG1): EG1 the same except its certainty line (+7–15 %); EG2 +6–9 %; EG3 −7 % to +10 % (its changeability arm +13–19 %); EG4 −4 % to +3 %; EG5 +1–3 %. EG2's stacked η and its line (1), now a recurrence over a moment's bins, each count as one equation (CCEG1).
+- **Picks:** most promising EG1 (all three); boldest EG2 (CCEG1), EG3 (CCEG2, CCEG3).
+
+| Design | Equations | vs parent | CCEG1 serious/minor | CCEG2 serious/minor | CCEG3 serious |
+|---|---|---|---|---|---|
+| EG1 map code base v2 | 3 per setting | same; certainty line +7–15 % | 1/5 | 2/6 | 1 |
+| EG2 one cause per moment | 3 | +6–9 % | 1/4 | 1/5 | 2 |
+| EG3 TD futures, calibrated | 3 per arm | −7 % to +10 % (A arm +13–19 %) | 1/3 | 1/3 | 2 |
+| EG4 changeability, HGF step | 3 | −4 % to +3 % | 1/4 | 1/4 | 2 |
+| EG5 familiarity or precision | 3 per arm | +1–3 % | 1/3 | 1/3 | 1 |
+| EG6 harness v6 | exempt | — | 0/3 | 3/4 | 1 |
+
+### 2. The designs, with the critics' main objections
+**EG1, the map code base v2.** Square-root-free joint gain G = (I + ΠB)⁻¹Π by fp64 LU with a fallback, finite at π = 0; the additive leave-one-out certainty line (closed form at J = 2); 1 epoch with a trigger (3 epochs refused at ~170–300 GPU-h); ψ as EE2's; kept moments unclipped; hold by accumulated deviation at its own percentile; weights fixed at a moment's birth; tests T23–T50; causes, changeability and TD hosted behind interfaces. Every CCEF2 item is closed (CCEG2); the identities re-derive (CCEG1). Objections: at J > 2 the matrix 𝐀diag(Σ̄)𝐀ᵀ is built in fp32 before the cast, so the certainty increment is wrong from π ≈ 10⁶ and the run stops on its own assertion (build it in fp64, one new test) (CCEG1, CCEG2); far-bin weight heads get no gradient on 60 % of streams (store the birth context in each ring record and recompute at closing) (CCEG2); the hosted TD setting lacks EG3's evidence clock (overcounts up to 4,000× on the slowest row) and its interface test would fail against EG3's main arm; EG1 refuses vol × td, which EG3 writes in three lines (CCEG1, CCEG2); hold works as a quota, so its tracker should run over unheld entries (CCEG3).
+
+**EG2, one cause per moment.** A moment's earlier posterior is the prior for its next bin; responsibilities pooled per closing make the nesting with EE1-C/slot exact with up to four closings per bin (re-derived, CCEG1); the full posterior carried; `cause_birth`'s erase side reachable, drawn at equal shares, scored at every level; peaks 13.5–18.5 GB confirmed (CCEG2). Objections: the carry takes the log of a bf16 probability, so an underflowing cause gives NaN in the backward pass (store log-posteriors) (CCEG1), and its decisive nesting test cannot pass bit for bit (bypass the table in that case) (CCEG2); overlay at a fixed A drifts toward erase as counts grow (α = A_rel·(N + 1)) (CCEG3); the far-bin gradient cut at chunk boundaries is honest and should be reported from the L = 1,200 run (CCEG2).
+
+**EG3, TD futures, calibrated.** Surprise on the TD error's own variance; the variance read through a learned non-negative B(τ); weights decided at the previous step; a structural `seek.forecast` guard; EG3-C (TD on certainty lines, with an evidence clock) as the main arm beside the averager; the 60–120 s band and a carry-across-gaps metric. The most trainable map (CCEG2). Objections: on slow rows the TD error is almost all shift in outlook, so the calibrated statistic measures key jitter, hidden by a test with a constant key (compute surprise from the fresh part; test on switching keys) (CCEG1); the guard is broader than "off" (label it); the bootstrap key is an index, not a weight, so not a lean, but the size-and-persistence column must show its route with an invariance check; K4 shares should be (0.4, 0.2, 0.4) (CCEG3).
+
+**EG4, changeability with the HGF step.** The κ²-weighted step re-derived against Mathys et al. 2011 eqs. 30, 32, 34 (CCEG1); each association's own observation interval from the ring; signed μ initialised at 0 (neutral, CCEG3); a centred log1p error arm. Objections: the bracket is centred only at "off", so changeability is biased by level (a consistency constant per level; the same bracket sits in EG3's changeability arm and EG1's interface) (CCEG1); log1p at "off" is a bound on one moment, so the squared form must be the "off" form (CCEG3); the far-bin cut hits μ, its distinctive quantity (CCEG2).
+
+**EG5, familiarity or precision.** The count and KDN's bounded precision each written fully (KDN read in the original, CCEG1); a pre-registered rule to choose between them; the stream's mean gate at "off". Objections: the precision arm's certainty is the mean-field (reverse-KL) one, overconfident, which explains its amplification (add a moment-matched forward-KL arm, equal to EF1-C's certainty line at J = 1) (CCEG1); the choice rule needs the same sign in every level cell with three seeds, so it almost always falls to its tie-break (count only significant flips) (CCEG2); a tie goes to KDN only if both arms are null at every level; where the result depends on the level keep both (CCEG3).
+
+**EG6, harness v6.** Tables rebuilt from the EF files with pending columns for EG1–EG5; τ_max = 60 s and 1 epoch for all; the reported 60–120 s band; G1–G5 as rules; every switch with a row and no default; reading (iii)'s "excluded" form faithful (CCEG3). Objections: pending cells stale against EG1–EG5 as written, input layouts (35, 32, 32, 41, 17 slots) not its 39, no specification of the running-percentile trackers every entrant needs, and a budget 20–30 GPU-hours low (CCEG2); the permanence-floor levels lean toward "none" (CCEG3).
+
+### 3. Joins and special cases
+- **EG2 inside EG1** as `second = cause` (all three).
+- **New: causes of discounted futures (EG2 × EG3),** three lines; under TD each moment has one closing, so one cause per moment holds by construction (CCEG1, CCEG3).
+- **EG3-A** (EG4's changeability on a TD target) is three lines; EG1 must support vol × td (CCEG1, CCEG3).
+- EG5's moment-matched arm equals EF1-C's certainty line at J = 1 (CCEG1).
+
+### 4. For the home desktop (proposed, not decided)
+| Critic | Picks |
+|---|---|
+| CCEG1 | EG1 (~57 GPU-h); EG2 inside EG1 (~13); EG5 with three arms plus EG3-C (~19). ~89 central, ~117 with the store tier |
+| CCEG2 | EG1 map family with the store gated and the EG3-C pair hosted; EG2 inside EG1; EG5 arms K and C. 99–180, central ~135 (lean ~118); +22–40 for the store tier if it beats the store-off arm at the gate. Run order: tests, GRU gate, EG5 gate, EG1 map gate, then EG2 and the EG3-C pair after C/slot passes, store gate, baselines, full runs, seeds, long runs, evaluation |
+| CCEG3 | EG1; EG2 inside EG1; EG3-C |
+
+### 5. Round EH
+A deepening round (the next widening round is EI). The six slots are the critics' (CCEG1, CCEG2 §6, CCEG3 §10), merged: EG1 v3 frozen; EG2 numerically safe and scale-free; the new join of causes and discounted futures; EG3 on the lived part of its error; EG4 and EG5 made consistent at every level; harness v7.
 
 ## Report 131: round EF done: one code base for the first pick; three new fields; none out (2026-12-21T11:29:18Z)
 
