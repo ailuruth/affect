@@ -1520,3 +1520,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EG4 | EF5 | changeability with the HGF step | 3 (−4 % to +3 %) | 1/1/2 | ~1.03 M |
 | EG5 | EF2 | familiarity or precision | 3 per arm (+1–3 %) | 1/1/1 | ~1.0 M |
 | EG6 | harness | harness v6 configuration table (specification) | exempt | 0/3/1 | — |
+
+## Short-operation round EH (candidates/op-round-EH/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T12:34:29Z)
+
+**Round EH (6 designers incl. a new join and harness v7; 3 critics CCEH1–CCEH3; nothing trained; none out). Most promising: EH1 (all three). Boldest: EH3 (all three).**
+
+| Id | Deepens | State | Equations (vs parent) | Serious (CCEH1/2/3) | Params |
+|---|---|---|---|---|---|
+| EH1 | EG1 | map code base v3; hosts cause, vol, td, vol × td | 3 per setting (own lines same; +2.3 % overall) | 1/1/0 | ~1.0 M |
+| EH2 | EG2 | causes, numerically safe and scale-free | 3 (+1.7 %) | 0/1/1 | ~0.97 M |
+| EH3 | EG2 × EG3 | causes of discounted futures (new join) | 3 (+14 % on EG3-C) | 1/1/1 | ~0.97 M |
+| EH4 | EG3 | TD on the lived part | 3 per arm (same; A ~+6 %) | 1/1/1 | ~1.0–1.1 M |
+| EH5 | EG4 + EG5 | changeability and precision, consistent at every level | 3 per family and arm (+6 %; 0/+7 %) | 0/2/1 | ~1.0 M each |
+| EH6 | harness | harness v7 (specification) | exempt | 0/3/2 | — |

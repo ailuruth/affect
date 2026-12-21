@@ -2,37 +2,38 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T12:04:18Z, after round EG; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T12:34:29Z, after round EH; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG deepened; next: EH deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; next: EI widens (starts now).
 
-**Status:** round EG is done: five deepened operations and harness v6, each reviewed by three critics. **None is out;** every operation keeps to three equations, each 1–15 % longer than its parent, all of it from repairs asked for. Nothing was trained; no data was opened. **The first pick (EG1, the code base) can be coded now with the store off;** the store-on path needs one precision fix.
+**Status:** round EH is done: four deepened operations, one new join (causes of discounted futures) and harness v7, each reviewed by three critics. **None is out;** every operation keeps to three equations and none got shorter (0–14 % longer, all from repairs or the join). Nothing was trained; no data was opened. **The first pick (EH1, the code base) can be coded now with the store off;** the store-on path needs one more numerical guard and the long runs need two-level checkpointing to fit one 24 GB GPU.
 
-### The candidates after round EG
+### The candidates after round EH
 
-| | Kind of state | In words | Size | Against its EF parent |
+| | Kind of state | In words | Size | Against its EG parent |
 |---|---|---|---|---|
-| **EG1** map code base v2 | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots), optional store | EF1 with every numerical repair; hosts causes (EG2), changeability (EG4) and discounted futures (EG3) as settings behind tested interfaces | ~1.0 M (+70 k store); ~57 GPU-h first wave, ~86 with the store | same except the certainty line (+7–15 %) |
-| **EG2** one cause per moment | causes in natural parameters, inside EG1 | each moment's belief carried across its bins; erase, overlay and learned all reachable | ~0.97 M; ~40 GPU-h alone, ~13–17 inside EG1 | +6–9 % |
-| **EG3** TD futures, calibrated | map of TD-learned futures; certainty, spread or changeability as second state | surprise on the TD error's own scale; a guard against valuing her acts | ~1.0–1.1 M; ~44 GPU-h | main arm −7 % to +10 %; changeability arm +13–19 % |
-| **EG4** changeability, HGF step | map plus a log-volatility per association | the HGF's own step, each association's own interval, sign learned | ~1.03 M; ~38 GPU-h | −4 % to +3 % |
-| **EG5** familiarity or precision | 30-s window plus a memory per stream | count and Kalman-Delta-Network precision written fully, a pre-registered rule between them | ~1.0 M; ~32 GPU-h | +1–3 % |
-| **EG6** harness v6 (a specification) | — | tables from the files, 60 s and 1 epoch for all, a 60–120 s reported band, G1–G5 as rules, every switch row without default | ~115–117 GPU-h (CCEG2: 20–30 too low) | exempt |
+| **EH1** map code base v3 | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots), optional store | EG1 with B in fp64, birth context stored, trackers as state; hosts causes, changeability, TD and changeability-on-TD as settings | ~1.0 M; ~61 GPU-h first wave, ~92 with the store | own lines identical; +2.3 % with hosted settings |
+| **EH2** causes, safe and scale-free | causes in natural parameters, inside EH1 | log-posterior carry, a precision fix in the likelihood (found by its designer), overlay that does not drift over a life | ~0.97 M; ~45 GPU-h inside EH1 (CCEH2) | +1.7 % |
+| **EH3** causes of discounted futures (new join) | causes whose content is TD-learned futures | one cause per moment by construction; can keep apart contexts that look alike but lead to different futures | ~0.97 M; ~14 GPU-h as an arm of EH1 | +14 % on EG3-C; +4 % on EG2 |
+| **EH4** TD on the lived part | map of TD-learned futures with certainty, spread or changeability | surprise measured on what was newly lived, the same on every timescale | ~1.0–1.1 M; ~39 GPU-h; ~4.5–8 hosted | identical lines (+6 % in the changeability arm, counted per level) |
+| **EH5** changeability and precision | EG4's and EG5's families in one file | centred at every level; a third (moment-matched) certainty arm; a choice rule that can choose | ~1.0 M each; ~47 and ~43 GPU-h | +6 % (V); 0 % and +7 % (P) |
+| **EH6** harness v7 (a specification) | — | trackers specified, one settings input, Rule A for every arm choice, budget sets A–D | sets 132–172 GPU-h central (CCEH2: 137–180) | exempt |
 
-### The main findings of round EG
-- **Most promising: EG1 (all three). Boldest: EG2 (CCEG1), EG3 (CCEG2, CCEG3).**
-- **EG1's remaining defects are two** (CCEG1, CCEG2): with more than two writers one matrix is built in fp32 before the fp64 solve, so certainty can be ~7× wrong or negative and the run stops (build it in fp64); fixing weights at a moment's birth leaves far-bin heads ungraded on 60 % of streams (store the birth context and recompute at closing).
-- **One numerical or calibration defect per other design, each repairable:** EG2's carry takes the log of a bf16 probability (NaN on underflow; its exact nesting test also cannot pass) — store log-posteriors; EG3's surprise on slow rows measures key jitter, not lived content (use the fresh part, test on switching keys); EG4's robust bracket is centred only at "off", biasing changeability by level (a consistency constant per level); EG5's precision arm is the overconfident mean-field one (add a moment-matched arm) and its choice rule would almost never choose (count only significant flips).
-- **EG6 was written before EG1–EG5 landed:** stale pending cells, input layouts that do not match, no tracker specification, and a budget 20–30 GPU-hours low (CCEG2); its permanence-floor levels lean (see the open list) (CCEG3).
-- **A new join in three lines: causes of discounted futures** (EG2 × EG3): under TD each moment closes once, so it is one cause per moment by construction (CCEG1, CCEG3).
-- **Picks for the home desktop (proposed, not decided):** EG1 (all three); EG2 inside EG1 (all three); EG3's certainty arm (all three, hosted in EG1 for two); EG5 (CCEG1, CCEG2). About 89–135 GPU-hours central (lean ~118 by CCEG2), plus ~22–40 for the store tier if it earns its place at the gate; about four to six days on one GPU.
+### The main findings of round EH
+- **Most promising: EH1 (all three). Boldest: EH3 (all three).**
+- **EH1's remaining defects are two** (CCEH1, CCEH2): even in fp64, with two dominant writers beside a held slot the certainty increment can be 31× off and negative (solve the leave-one-out form directly when the writers' shares sum past 0.99, new test); stored contexts are copied at every checkpoint boundary, so the long runs need 25–29 GB (two-level checkpointing, as EH2 already does).
+- **One serious defect in each of EH3 and EH4, each repairable:** EH3's filing scores the present context twice on slow rows, so filing confirms itself and a contradicting long-range outlook cannot open a new cause (filing and writing on one observation model as the main arm) (CCEH1; CCEH3 finds the same loop leaning on `cause_birth`); it also uses the old surprise statistic and three of its four assumed interfaces do not match (CCEH2). EH4's new statistic is calibrated only if features are independent within a regime; for 100-ms features with lag-one autocorrelation 0.5–0.95 it is off by a factor of up to 12, varying by channel (a running normaliser), and nothing keeps its fastest timescale near one frame (a gate condition) (CCEH1, CCEH2).
+- **Confirmed by re-derivation:** EH2's finding that EG2's likelihood cancelled by up to 3,300 nats, and its fix; EH5's moment-matched arm and its corrected gains, and why it amplifies more (CCEH1).
+- **EH5's long ring would take 6.5–32 GB** unless written in place (CCEH2); **EH6's pending cells are already stale** and its budget sets run 5–8 GPU-hours low (CCEH2).
+- **Picks for the home desktop (proposed, not decided):** EH1 and EH2 inside it (all three); EH4's certainty pair (all three); then EH5's precision family (first wave for CCEH1, first of the second wave for CCEH2 and CCEH3); EH3 as an arm once its parts pass their gates (CCEH2). About 132–151 GPU-hours central (93–197), plus 23–41 for the store tier; about six days on one GPU.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -555,14 +556,69 @@ Newest first.
   - **`seek.forecast`:** EG3's guard forbids any act path, which is broader than the record's "off" form (the direct effect); it is labelled broader. No entrant can yet compute the narrower form.
   - **K4 (iii):** the "excluded" form removes her channels from his read as well as her targets, which is faithful on recorded data and costs his rows the conditioning on her context.
   - **ϑ_N:** still no effect anywhere. **No new fixed text for Claude** is proposed.
+- **Round EH, beside your switches (context only; nothing asked; mainly CCEH3):**
+  - **The permanence floor:** the levels now span the training gap law ({none, 1 per week, 1 per day, 1 per hour}). A training life holds only days of gaps, so 1 per week will score as nearly free; live, it halves anything unrefreshed in about five days. A slower level would be identifiable only live. The harness should show half-life, one-month and one-year columns beside each level.
+  - **The prior pull on means:** built into every entrant, and its "off" is never trained, so it cannot be set without a training run; a drawn cell (pull off, no floor) or a plain label would show what it costs (CCEH3). It acts on the same rate as the floor, from the other end.
+  - **Erasing or overlaying / `cause_birth`:** overlay is now scale-free, so its meaning no longer drifts over a life. The trained overlay levels all start well above erase's birth odds, so the scored contrast mixes "kept apart" with "new causes are cheap" until a near-erase level and one diagnostic cell are added. In the causes-of-futures join (EH3), filing leans toward the cause a moment led to, so the same overlay setting opens fewer causes there than in EH2.
+  - **The singular evening:** in the TD designs the dilute side bounds single frames, never revisions of outlook; with EG3's "whole" criterion withdrawn, the keep side reads only frame-level surprise until an outlook form returns. What hold measures (deviation or certainty) is a matter of fidelity to this switch, decided by how much of what is held traces to a kept moment, not by training loss, and not yours to set.
+  - **`mourn.drains`:** `drain_changeability` is the record's neutral scope under per-partner maps and a mixed object under one shared map; per-partner maps also change how every association learns.
+  - **`seek.forecast`:** no entrant values her acts. The causes-of-futures join opens a second route to the forecast handle (the cause posterior at a counterfactual code), which the guard must also cover.
+  - **K4:** in the cause designs his discounted responses decide where her moments are filed (an index, not credit); under (i) his covered rows leave filing. The word clause is met at factor 1 everywhere; (iii)'s two forms are drawn and labelled in every file.
+  - **ϑ_N:** still no effect anywhere. **No new fixed text for Claude** is proposed. The order in which training runs are cut is engineering, not a question for you (CCEH3).
 
-### What the next round (EH) does (starts now; 6 designers, 3 critics; deepening)
-- **EH1:** EG1 v3, frozen: the fp64 fix, birth context stored, trackers specified, EG3's certainty arm as the hosted TD setting.
-- **EH2:** EG2 numerically safe and scale-free at overlay.
-- **EH3:** the new join: causes of discounted futures (EG2 × EG3).
-- **EH4:** EG3 on the lived part of the TD error, with its key route shown.
-- **EH5:** EG4 and EG5 made consistent at every level, with a choice rule that can choose.
-- **EH6:** harness v7, re-tabulated from EG1–EG5 as written, re-priced (a specification).
+### What the next round (EI) does (starts now; 6 designers, 3 critics; widening: four of six from new fields)
+- **EI1:** code base v4, frozen: EH1's two repairs, with EH3's and EH4's repairs folded in as settings.
+- **EI2:** harness v8, reconciled and re-priced (a specification).
+- **EI3 (new field):** dyadic coupling dynamics: a state of who moves whom, at which lag, how strongly now.
+- **EI4 (new field):** continuous-time event models: when each person's next change comes.
+- **EI5 (new field):** internal models of the other: reading him through her own inverse model, and his expectation of her.
+- **EI6 (new field):** persistence across timescales: synaptic consolidation cascades and mood as momentum.
+
+## Report 133: round EH done: the first pick nearly frozen; causes of discounted futures; none out (2026-12-21T12:34:29Z)
+
+**Nothing new is put to you.** Context notes are added beside the permanence floor, the prior pull on means, erasing or overlaying and `cause_birth`, the singular evening, `mourn.drains`, `seek.forecast`, K4 and ϑ_N (see your open list). Written by the coordinator from three critiques: CCEH1 (mathematics), CCEH2 (trainability) and CCEH3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EH1, EH2, EH4, EH5 deepened; EH3 a new join; EH6 harness v7), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting or arm (CCEH1's token script, one footing). **Identical to the parent:** EH1's own lines, EH4's C and V lines, EH5's two old precision arms. **Longer:** EH2 +1.7 %; EH5-V and EH4-A ~+6 % with the level centre counted per level; EH5's new arm +7 %; EH1's hosted cause setting +8 %; EH3 +14 % against EG3-C (+4 % against EG2). Trackers without learned parameters keep the count at 3 (CCEH1).
+- **Picks:** most promising EH1 (all three); boldest EH3 (all three).
+
+| Design | Equations | vs parent | CCEH1 serious | CCEH2 serious/minor | CCEH3 serious |
+|---|---|---|---|---|---|
+| EH1 map code base v3 | 3 per setting | own lines same; +2.3 % overall | 1 | 1/5 | 0 |
+| EH2 causes, safe and scale-free | 3 | +1.7 % | 0 | 1/4 | 1 |
+| EH3 causes of discounted futures | 3 | +14 % (EG3-C), +4 % (EG2) | 1 | 1/5 | 1 |
+| EH4 TD on the lived part | 3 per arm | same; A arm ~+6 % | 1 | 1/3 | 1 |
+| EH5 changeability and precision | 3 per family and arm | +6 % (V); 0 / +7 % (P) | 0 | 2/3 | 1 |
+| EH6 harness v7 | exempt | — | 0 | 3/4 | 2 |
+
+### 2. The designs, with the critics' main objections
+**EH1, the map code base v3.** B built in fp64 from fp64 inputs (the designer's check reproduced EG1's defect: 112× off and negative in 105 of 300 cases); each ring record stores its birth context and keys and weights are recomputed at closing, so far-bin heads train on every stream; trackers as state with reset, warm-up and parity; hold's tracker over unheld entries; one `td_evidence`; vol × td supported; every CCEG2 item closed (CCEH2). Objections: at J > 2 with two dominant writers beside a held slot the increment q/(1 − Σ̄q) is still 31× off and negative in 13 of 40 cases at πΣ̄ = 10⁸ — the error bound omits the condition number (solve the leave-one-out form directly when Σ̄q > 0.99; test T26‴) (CCEH1); contexts versioned at every checkpoint push the L = 1,200 runs to ~25–29 GB and one store arm to ~19–21 GB (two-level checkpointing in the core) (CCEH2); trackers' warm-up, host syncs inside compiled segments, mismatched TD interfaces, a missing settings slot (CCEH2); its vol × td where-list disagrees with EH4's by up to 10⁷ on the slowest row (one module) (CCEH1); `hold_stat` is the search's to decide by fidelity, not yours and not by loss (CCEH3).
+
+**EH2, causes, numerically safe and scale-free.** Log-posteriors in fp32; nesting exact by bypass; a new finding: EG2's likelihood expanded the square and cancelled by 1.6–3,300 nats between competing causes, fixed by computing the residual first (confirmed, CCEH1); likelihood tempered by pooling share; overlay's new-cause mass A_rel·(N + 1), so it no longer drifts over a life; two-level checkpointing so the long run fits. Objections: its decisive comparison borrows seeds EH1 never books, so its real cost inside EH1 is ~45 GPU-hours central, not 38 (CCEH2); the overlay span starts far above erase, so the scored contrast mixes two effects (extend it down to ~10⁻⁴, four scoring points and a diagnostic cell) (CCEH3).
+
+**EH3, causes of discounted futures (new join).** Latent causes whose content is TD-learned futures; under TD each moment closes once, so one cause per moment holds by construction, with no carry table, no ring and no far-bin gradient cut. It can keep apart contexts that look alike but lead to different futures, and overlay at the reach of the discounts. Objections: on slow rows filing scores the present context twice, so it confirms itself by hundreds to thousands of nats and a contradicting outlook cannot open a new cause (filing and writing on one observation model, `lik_temper = phi`, as the main arm) (CCEH1); the same loop leans on `cause_birth` (choose filing arms by Rule A, add a fresh-part filing arm, report realised birth rates) and opens a second route to the forecast handle the guard must cover (CCEH3); it uses the per-row surprise form EH4 showed biased, and three of four assumed interfaces do not match (mapping table in CCEH2).
+
+**EH4, TD on the lived part.** A fresh-part surprise statistic z_f (the present frame against the fastest row's one-step forecast, the same on every timescale); B at a lower envelope; the key and rate routes shown in every cell; the guard labelled broader than "off"; the changeability arm centred at every level with Huber's constants (confirmed: 0.9205 at ℓ = 2, 0.6227 at ν = 1). Objections: z_f is calibrated only for features independent within a regime; at lag-one autocorrelation 0.5–0.95 its mean square is 0.08–0.68 by channel (a running no-gradient normaliser) (CCEH1); nothing keeps τ₁ near one frame (τ₁ ≤ 0.3 s as a gate condition, plus a self-normalised arm) (CCEH2); with "whole" withdrawn the keep side reads only frame-level surprise (an "outlook" keep form) (CCEH3).
+
+**EH5, changeability and precision.** V: the level-consistent bracket, squared at "off", far bins trained, both seats in τ from a 409.6-s key ring. P: a moment-matched (forward-KL) arm equal to EF1-C's certainty line at J = 1, the corrected gains μβ/n*, a two-stage choice rule; it found that the forward-KL arm amplifies more than the mean-field one, explained by CCEH1. Objections: the key ring, versioned per checkpoint, takes 6.5–32 GB (write it in place) (CCEH2); the choice rule understates its familywise error and duplicates the harness's Rule A, and its cells pool over floor levels and keep criteria (CCEH2, CCEH3); log1p at a dilute level must be a labelled level, never a replacement (CCEH3).
+
+**EH6, harness v7.** Trackers specified (128 log bins, population table until warm, tests TR1–TR7); one 39-slot settings input; Rule A for any arm choice; the permanence floor at levels spanning the gap law; budget sets A–D (132, 150, 158, 172 GPU-hours central). Objections: pending cells already stale against EH1–EH5; every EH file warms trackers differently; sets re-priced at 137, 157, 165, 180 (CCEH2); the prior pull's untrained "off" leans toward "on"; the weekly floor level needs half-life, month and year columns (CCEH3).
+
+### 3. Joins and special cases
+- **EH3 is the hub of the EH2 and EH4 corners** and fits inside EH1 as cause × td (all three).
+- **EH4's changeability arm and EH5-V are EH1's vol setting;** one vol × td module (CCEH1, CCEH2).
+- **New:** EH1's certainty lines on TD targets (CCEH1).
+
+### 4. For the home desktop (proposed, not decided)
+| Critic | Picks |
+|---|---|
+| CCEH1 | EH1; EH2 inside EH1; EH5's precision family with its three arms; EH4's certainty pair as a cheap shared arm. ~132 central (93–171) |
+| CCEH2 | EH1, store gated; EH2 inside EH1; EH4's certainty pair, with EH3 booked as an arm once its three corners pass their gates. 109–197, central ~151 (lean ~121; ~138 without EH3); +23–41 for the store tier; EH5's precision family first in the second wave |
+| CCEH3 | EH1; EH2 inside EH1; EH4's certainty pair; EH5's precision family first in the second wave |
+
+### 5. Round EI
+The ninth round under the 2026-12-21 direction, so it widens: four of six designers start from new fields. The critics proposed ten new fields between them. Taken where they converged: **dyadic coupling dynamics** (relationship science and econometrics, CCEH1; coordination dynamics, CCEH3); **continuous-time event models** (neural point processes and controlled differential equations, CCEH1; Hawkes processes, CCEH2); **internal models of the other** (paired forward and inverse models, CCEH3; theory of mind, CCEH1); **persistence across timescales** (synaptic consolidation cascades, CCEH2; persistent-state neuroscience, CCEH1; mood as momentum, CCEH3). Two slots deepen: the code base v4 with EH3's and EH4's repairs folded in, and harness v8. Kept for later: Koopman operator learning; allostasis and homeostatic learning (Seamless has no interoceptive signal, so it would train only through the forecast).
 
 ## Report 132: round EG done: the first pick codable with the store off; a new join; none out (2026-12-21T12:04:18Z)
 
