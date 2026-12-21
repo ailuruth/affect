@@ -1481,3 +1481,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | ED4 | EC3 | two-seat SSM, error-correcting | 3 (~10 % longer) | 1/0/0 | ~0.98 M |
 | ED5 | EC4 ⊕ map | event time relaxing to a lived map (J-M) | 3 (~12 % longer) | 1/1/1 | ~1.0 M |
 | ED6 | EC5 | two towers, selective correcting memory | 3 per layer (~5 % longer) | 1/0/0 | ~1.0 M |
+
+## Short-operation round EE (candidates/op-round-EE/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T10:55:13Z)
+
+**Round EE (6 designers incl. harness v4; 3 critics CCEE1–CCEE3; nothing trained; none out). Most promising: EE1 (CCEE1, CCEE2), EE2 (CCEE3). Boldest: EE4 (all three).**
+
+| Id | Deepens | State | Equations (vs parent) | Serious (CCEE1/2/3) | Params |
+|---|---|---|---|---|---|
+| EE1 | ED1 + ED2 | map code base, frozen; size/certainty × delta/per-slot | 3 per setting (same) | 1/1/1 | ~0.93–0.98 M |
+| EE2 | ED3 | store and certainty map, exact joint gain | 3 (~12 % longer) | 1/1/1 | ~1.07 M |
+| EE3 | ED4 | two-seat SSM on the shared map, keep side | 3 (~5 % longer) | 1/1/0 | ~1.07 M |
+| EE4 | ED5 | event-time map reaching a minute | 3 (same) | 1/1/1 | ~1.08 M |
+| EE5 | ED6 | two towers, delta values, counting coverage | 3, at the edge (~25 % longer) | 1/0/0 | ~1.0 M |
+| EE6 | harness | harness v4 configuration table (specification) | exempt | 1/2/4 | — |
