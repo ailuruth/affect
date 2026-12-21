@@ -1442,3 +1442,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EA1 | two-seat innovation SSM, fixed size | 3 | 3/3/4 | ~1.74 M |
 | EA2 | store of lived futures, read by attention | 3 (repaired) | 3/4/4 | ~0.73 M |
 | EA3 | elastoplastic two-seat fast weights | 3 (rewritten) | 2/3/3 | ~0.58 M |
+
+## Short-operation round EB (candidates/op-round-EB/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T09:25:32Z)
+
+**Round EB (6 designers; 3 critics CCEB1–CCEB3; nothing trained; none out). Most promising: EB3 (all three). Boldest: EB4 (all three).**
+
+| Id | Deepens | State | Equations (vs parent) | Serious (CCEB1/CCEB3) | Params |
+|---|---|---|---|---|---|
+| EB1 | EA3 | elastoplastic map, exact | 3 (shorter by count) | 2/2 | ~0.59 M |
+| EB2 | EA2 | store of lived futures, keys recomputed | 3 (~32 % longer) | 2/2 | ~1.31 M |
+| EB3 | EA3 + EA2 | map of lived futures (late write, up to 60 s) | 3 (shorter) | 2/2 | ~0.85 M |
+| EB4 | EA2 + EA3 | store and map joined by learned replay | 3 (shorter) | 2/2 | ~0.93 M |
+| EB5 | EA1 | two-seat SSM with plastic surprise map | 3 (~25 % longer) | 2/2 | ~1.50 M |
+| EB6 | — | shared harness and handles to Claude (specification) | exempt | 1/2 | — |

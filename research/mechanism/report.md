@@ -2,34 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T09:02:48Z, after round EA; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T09:25:32Z, after round EB; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
-- Rounds CA–DW searched for one general core operation, derived by hand. **By your decision of 2026-12-21 that line (DU–DW, inside the DQ join) is stopped and kept as history** (problem-core-operation.md, last section).
-- **From round EA on:** every design is **short** (the whole operation in at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on real interaction data, with its training data and objective stated), written so it can be implemented directly. The 2026-12-13 rules still hold.
+- Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
+- **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - Round EA consolidated; next: EB deepens the candidates (starts now).
+  - EA consolidated; EB deepened; next: EC widens (starts now).
 
-**Status:** round EA is done. Its three extractors read reports 1–125 and kept about 95 ingredients (state types, write forms, read forms, objectives), each cited to its report; everything else was dropped (hand-derived laws, named situations, certificates, ledgers, switch placements). Three short candidates were written from them, and three critics reviewed each. **None is out:** all fit in three equations (EA3 after an exact rewrite), none names a situation or an emotion category, and every objection has a repair. Nothing was trained; no data was opened.
+**Status:** round EB is done: five deepened operations and one shared training specification, each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened.
 
-### The three candidates
+### The candidates after round EB
 
-| | Kind of state | Three equations, in words | Size |
-|---|---|---|---|
-| **EA1** two-seat innovation SSM | fixed-size recurrent (256 complex modes and a hysteresis bank per seat) | predict the other person; write the bounded, whitened surprise into a learned linear recurrence; a slow bank of largest swings sets how long each mode holds | ~1.74 M parameters, ~3.7 M multiply-adds per frame |
-| **EA2** store of lived futures | a growing store read by attention | read the store with precision-weighted attention; a recurrent present state takes the recall; each moment is stored with what actually happened to both people in the 4 s after it, with learned lifetime and use | ~0.73 M parameters, ~8 M multiply-adds per frame |
-| **EA3** elastoplastic two-seat fast weights | one 64×128 associative map | write every surprise of either person by the delta rule; small changes stay in an elastic part that fades in seconds, only the excess over a learned threshold becomes lasting; read both people's futures from the map | ~0.58 M parameters, ~1.2 M multiply-adds per frame |
+| | Kind of state | In words | Size | Against its EA parent |
+|---|---|---|---|---|
+| **EB1** elastoplastic map, exact | one fast-weight map with an elastic and a plastic part | write every surprise of either person; small changes stay elastic and are capped at a learned size, the excess lasts; a learned consolidation step | ~0.59 M parameters, ~1.3 M multiply-adds per frame | shorter by count (4 → 3), same length in symbols |
+| **EB2** store of lived futures, recomputed | a growing store read by attention | each moment stored with what followed for both people; keys recomputed from raw inputs at read | ~1.31 M, ~22 M | about 32 % longer |
+| **EB3** map of lived futures | one map of moments × futures up to 60 s | EB1's map written late, with what actually followed as its target | ~0.85 M, ~5.3 M | shorter than both parents |
+| **EB4** store and map joined by replay | a store and a lasting map | exact moments and consolidated columns compete in one read; learned replay moves moments into the map, also while he is away | ~0.93 M, ~4.5 M | shorter than either parent |
+| **EB5** two-seat SSM with a plastic surprise map | fixed-size recurrent pair plus a map | stable coupled seats; surprise about him written into a plastic map | ~1.50 M, — | about 25 % longer |
+| **EB6** shared harness (a specification) | — | one loss for all entrants (69 channels, 0.1–30 s, bottleneck, InfoNCE), live-parity inputs, session cache, five baselines at matched size, ~80–120 GPU-hours, decision rule fixed in advance | — | exempt |
 
-All three read him through her own model (one set of weights run in two seats), let her own acts enter as known inputs, and train on the Seamless train split by the likelihood of both people's next features at several horizons (0.1 to 5 s), with a contrast against a mismatched partner.
-
-### The main findings of round EA
-- **Most promising:** EA3 (CCEA1, CCEA2): the cleanest new idea (forgetting set by the size of what was written: a Moreau split of the fast-weight write), cheapest to train, and its decisive baseline, Gated DeltaNet, is an exact special case, so one training run answers whether the new part helps. EA2 (CCEA3): what lasts is learned from use, and it learns by living most literally.
-- **Boldest:** EA2 (CCEA1, CCEA2): its stored values are what actually followed, and it reads him through the outcomes of her own life; also the hardest to train. EA3 (CCEA3).
-- **Serious defects, all repairable:** EA1's two coupled seats are unstable as a pair and a steady drive is amplified up to ~3000×; EA2's use term lets one slot take every read, older keys learn only within 60 s, and its read builds a 26 GB tensor; EA3's split depends on the key basis and its durable part changes with frame rate, and both seats writing at once can reach an eigenvalue of −1.
-- **Shared:** a good forecaster is not yet the state the Principles ask for (Seamless has no body variables, the state may learn only turn phase); repair with no new equation: a bottleneck term, turn phase as a known input, her output head named as a habit prior. The data loader cannot chain interactions within a session as written (a ~65 GB session cache and a stream iterator are needed), and some inputs leak a little future.
+### The main findings of round EB
+- **Most promising: EB3, all three critics**, trained as one code base with **EB1 as its one-bin special case** (CCEB1 shows EB1 ⊂ EB3 exactly), so one run asks whether the late write helps and whether the size split helps; Gated DeltaNet comes from the same code by settings.
+- **Boldest: EB4, all three critics:** consolidation by learned, content-addressed replay inside the forward pass, including during absence.
+- **Serious defects, all repairable without a new equation:** EB1's elastic part may forget slower than its lasting part, and its keys are not really sparse (sparsemax or top-k keys); EB2's read is exactly masked softmax attention (rewritten that way it gets shorter and trainable with a standard kernel) and its precision term can collapse the read (a floor); EB3's 60-s ring is bigger than its map and gets no gradient (store keys, keep the ring attached within a chunk) and it writes offline speech into the state; EB4 sums unmatched values in its read (coverage normalisation) and fixes replay and consolidation by training constants (sample them, tie to a configuration); EB5's write gain is tied to retention so slow rows cannot learn within a session (a separate gain) and its write is one frame late (delayed keys).
+- **The harness (EB6) is sufficient and fair after four changes (CCEB2):** a shared linear path from every entrant's state to the forecast, outside the bottleneck (all three critics flagged that the bottleneck penalises the map designs); read-only history handles; a 60-s lookahead; equal truncation and gap handling for each candidate and its baseline. Also: gap steps carry presence 0; delayed futures are cut at the end of an interaction; checkpointing to fit 24 GB.
+- **Picks for the home desktop:** EB3 with EB1 and the Gated DeltaNet arms (all three); EB4 (CCEB2, CCEB3); EB5 or its join with EB3's late write (all three); EB2 in its masked-attention form (CCEB1), else in a second wave. Estimated 80–100 GPU-hours.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -505,15 +508,71 @@ All three read him through her own model (one set of weights run in two seats), 
   - **The singular evening:** EA1's fixed cap on surprise (c = 3) sits at this question; the cap becomes a configuration.
   - **ϑ_N (whether need-driven acts may be remembered as hers):** EA2's store would decide it by what it writes; the X-files had also turned the need-free feedback into a fixed rule. Both become configurations.
   - **How her state reaches Claude:** no candidate yet says what of its state could reach Claude; the next round names the handle in each, deciding nothing. **No new fixed text for Claude** is proposed.
+- **Round EB, beside your switches (context only; nothing asked; mainly CCEB3):**
+  - **K4 and ϑ_N:** a configuration in all six designs; nothing decided.
+  - **`own.time` and `mourn.drains`:** EB1, EB3, EB4 and EB5 merge them into one configuration row, and in EB1 and EB3 what happens to held content over a long gap is set by the order of operations rather than by a learned rate or your setting. Repair, adding no equation: two separate rows (and a `partner_drain` row) and an exact two-rate decay step across a gap. Absence gaps are trained only up to 10 minutes.
+  - **The singular evening:** EB1, EB4 and EB5 keep fixed clips on the data (5–8 SD) even when their influence caps are set to off; EB3 averages what follows a moment within a slot and keeps no place for one singular moment. Repair: the data clips follow the same configuration.
+  - **`seek.forecast` (and L27):** EB6's handles exclude scoring her drafts by his forecast response; that form is listed as yours, not proposed.
+  - **How her state reaches Claude:** EB6 names, for each design, which quantities could drive the three existing interfaces (draft score, snippet choice, timing); nothing is decided about `send_snippets`, K9 or Q36. **No new fixed text for Claude** is proposed.
 
-### What the next round (EB) does (starts now; 6 designers, 3 critics; deepening)
-- **EB1:** EA3 deepened (strict three lines; sparse non-negative keys; elapsed-time write gain; the two seats' writes balanced; a learned consolidation leak; a chunkwise parallel training form).
-- **EB2:** EA2 deepened (store raw inputs and recompute keys; bounded use; eviction by reachable logit; mixtures per block with presence; horizons not fixed at 4 s; the sign fixed).
-- **EB3:** the map of lived futures (EA3's map written a few seconds late, with what actually followed as its target).
-- **EB4:** a complementary pair (EA2's store with EA3's lasting map), in three equations.
-- **EB5:** EA1 rebuilt (stable coupled seats, normalised gain, a trainable slow part).
-- **EB6:** the shared objective and training harness, and what of each state could reach Claude (deciding nothing).
-- **Critics:** mathematics; trainability; goal and principles (with a standing checklist for K4, ϑ_N, `own.time` / `mourn.drains` and the singular evening).
+### What the next round (EC) does (starts now; 6 designers, 3 critics; widening: three of six from new fields)
+- **EC1:** the map family as one code base (EB3 with EB1 as its arm), all repairs.
+- **EC2:** EB4 deepened toward a three-line join with EB3, its store-only arm written as EB2's masked-attention form.
+- **EC3:** EB5 repaired and joined with EB3's late write (delayed keys, so it anticipates).
+- **EC4 (new field):** the dyad as mutually exciting point processes in continuous time.
+- **EC5 (new field):** two-stream, full-duplex spoken-dialogue models, and their shortest state that can run for months.
+- **EC6 (new field):** per-association certainty or importance as state (adaptive filtering and Bayesian fast weights; consolidation in continual learning).
+- **The harness changes** above bind every EC design; critics keep their angles.
+
+## Report 127: round EB done: five deepened operations and the shared harness; none out (2026-12-21T09:25:32Z)
+
+**Nothing new is put to you.** Context notes are added beside K4, ϑ_N, `own.time` / `mourn.drains`, the singular evening and `seek.forecast` (see your open list). Written by the coordinator from three critiques: CCEB1 (mathematics), CCEB2 (trainability) and CCEB3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EB1–EB5 operations, EB6 the shared harness), 3 critics each reviewing all six.
+- **Out:** none. Every operation is at three equations. **Shorter** than the EA parent: EB1 and EB3 (EA3's four assignments become three), EB4 (shorter than either parent). **Longer:** EB2 (about 32 %, all in its first line) and EB5 (about 25 %).
+- **Picks:** most promising EB3 (all three); boldest EB4 (all three).
+
+| Design | Equations | vs EA parent | CCEB1 serious/minor | CCEB2 verdict | CCEB3 serious/minor |
+|---|---|---|---|---|---|
+| EB1 elastoplastic map, exact | 3 | shorter by count | 2/4 | in; most directly implementable | 2/5 |
+| EB2 store of lived futures | 3 (at the edge) | ~32 % longer | 2/4 | in; costliest (3.5–7 h per epoch) | 2/6 |
+| EB3 map of lived futures | 3 | shorter | 2/4 | in after four recipe repairs | 2/5 |
+| EB4 store and map by replay | 3 | shorter | 2/4 | in once the harness gives a history handle | 2/5 |
+| EB5 two-seat SSM, plastic map | 3 | ~25 % longer | 2/3 | in after its sampling source and checkpointing | 2/4 |
+| EB6 harness | exempt | — | 1/3 | sufficient and fair after H1, H3, H4, H5 | 2/4 |
+
+### 2. The designs, with the critics' main objections
+**EB1, the elastoplastic map made exact.** Three lines (map, elastic part, read); exact elapsed-time write gain; the two seats' gains balanced; a learned consolidation step (off as ablation); Gated DeltaNet at τ = ∞ and τ = 0. Objections: nothing forces the elastic part to forget faster than the lasting part (repair: λ's rate as γ's plus a softplus); ReLU and L2 normalisation do not make keys sparse, so whether a write lasts depends on key spread (repair: sparsemax or top-k keys); a threshold that dips for one frame moves elastic content into the lasting part (repair: a static threshold by default); the gap order decides what happens over long absences (repair: an exact two-rate decay step); it holds only next-frame associations (EB3 fixes that).
+
+**EB2, the store of lived futures made trainable.** Raw inputs stored and keys recomputed; mass only falls; eviction by reachable logit; per-block mixtures. Objections: its read is exactly masked softmax attention (CCEB1), so it can be rewritten shorter, without the use trace, and trained with a standard kernel, a one-layer case of EB6's whole-session Transformer; its precision term has no lower bound (repair: a floor); its value read builds a large masked tensor (repair: settled and filling records read separately); it stores offline speech in its values (repair: live streams in the state, offline only in the loss); nothing consolidates (repair: treat it as the store half of EB4, or sample capacity in training).
+
+**EB3, the map of lived futures.** EB1's map written up to 60 s late with what actually followed for both people as target; strictly three lines; shorter than both parents. Objections: its ring of past contexts is larger than its map and is detached, so the encoder gets no gradient from late writes (repair: store keys, keep the ring attached within a chunk, invalidate it at a gap; an eligibility-trace arm); it writes an offline speech share into the map (repair: a live speech row); it samples its bottleneck code inside the recurrence, so it writes with noisy keys in training and clean ones live (repair: no noise on the state path); its memory estimate is about 5× too low (repair: checkpointing); it averages what follows a moment within a slot, with no room for one singular moment (named beside the singular evening).
+
+**EB4, store and map joined by learned replay.** Exact moments and consolidated columns compete in one softmax; a learned, content-addressed replay writes moments into the map, also during absence; its map converges to a regression of lived futures weighted by what gets replayed (CCEB1). Objections: the read sums masked partial futures with full columns (repair: coverage normalisation); replay during absence is trained at 8 steps per gap and store dropout fixes how much she consolidates (repair: sample both; tie dropout to a `store_persistence` configuration); frame-rate dropout shifts the read (repair: a lived-time weight in standing); the transfer path needs store dropout from the chained stage on to get gradient.
+
+**EB5, the two-seat SSM with a plastic surprise map.** Stable coupled seats with the cleanest proof of the round; the surprise weight is exactly a Student-t score. Objections: the write gain is tied to retention, so at 1-h retention it is 2.8·10⁻⁵ per frame and slow rows cannot learn within a session (repair: a separate gain); the write is one frame out of alignment (repair: delayed keys); its configured floor is really an untrained shift (repair: a true floor); only surprise about him is written, never her own acts (repair: the other seat's innovation through `self_write`); scheduled sampling has no source (repair: the other seat's in-loop head); ~40 GB of saved state without checkpointing; missing citation of Ba et al. 2016.
+
+**EB6, the shared harness.** Its mathematics is correct (CCEB1). Changes for fairness (CCEB2): H1 a shared linear path from every entrant's state to the forecast, outside the 64-d bottleneck, results reported with and without it; H3 read-only history handles, covered by the leak test; H4 a 60-s lookahead; H5 equal truncation and gap handling within each candidate–baseline pair. For single-seed entrants the decision rule uses the GRU's seed spread. CCEB1: its relevance score lacks a normaliser. CCEB3: its hand-coded turn one-hots should come from live streams; absence gaps are trained only up to 10 minutes.
+
+### 3. Joins and special cases
+- **EB1 ⊂ EB3 exactly** (one bin, a one-frame delay, her own rows); Gated DeltaNet ⊂ EB1.
+- **EB3's late write is EB4's replay with a fixed, content-free choice** of which past moment writes; CCEB1 proposes the three-line join of EB3 and EB4 (one read over a ring of episodes and the map's columns; a map written by late and replayed writes; the yield).
+- **EB4 with transfer off is roughly EB2's core claim**, at about a third of EB2's cost; EB2 is a one-layer masked-attention model.
+- **EB5 with EB3's late write** (J-B, CCEB3; also CCEB2 and CCEB1) bridges the vector and the map designs in three lines.
+- EB3's size split cannot be added to EB4's store and map within three lines (CCEB2).
+
+### 4. For the home desktop (proposed, not decided)
+| Critic | Picks |
+|---|---|
+| CCEB1 | EB3 with the EB1 arm; EB5 with a separate write gain and delayed keys; EB2 as masked attention (EB4 to EC first) |
+| CCEB2 | the map family (EB3, EB1 arm, Gated DeltaNet arms); EB4 with its store-only and map-only arms; EB5. EB2 in a second wave |
+| CCEB3 | EB3 (with EB1 and Gated DeltaNet); EB4; EB5 or J-B |
+
+About 80–100 GPU-hours after the harness changes, within EB6's plan.
+
+### 5. Round EC
+Third round under the new direction, so at least half its designers start from new fields. The three critics proposed nine new fields between them; two fields were named by two critics each (point processes in continuous time; full-duplex dialogue models), and two critics converged on per-association certainty or importance from different fields (adaptive filtering; continual learning). These three are taken. Kept for a later widening round: tag-and-capture (cellular neuroscience), online Koopman operators, path signatures.
 
 ## Report 126: round EA done: consolidation of reports 1–125; three short trained candidates; none out (2026-12-21T09:02:48Z)
 
