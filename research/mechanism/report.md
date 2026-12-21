@@ -2,37 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-20T05:27:02Z, after round DV; one round a day at 14:00 KST)
+## Summary: where the search stands (updated 2026-12-21T05:36:00Z, after round DW; one round a day at 14:00 KST)
 
 **History:**
 - Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
 - **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
 - **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15. **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR, DU. Deepened since: DV.
-  - Next: DW deepens (2026-12-21 14:00 KST); then DX widens.
+  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR, DU. Deepened since: DV, DW.
+  - Next: DX widens (2026-12-22 14:00 KST), with one slot on how her state reaches Claude; then DY and DZ deepen.
 
-**Status:** rounds CA–DV are done. No operation is fatal, and none names a situation or builds an emotion category: forty-six rounds running. No experiments were run.
+**Status:** rounds CA–DW are done. No operation is fatal, and none names a situation or builds an emotion category: forty-seven rounds running. No experiments were run.
 
-### The main finding after round DV (deepening)
+### The main finding after round DW (deepening)
 
-**One intensity for belief and evidence (DV1; most original).**
-- **What it is:** her filter and its evidence share one intensity, the filter's own expected rate, so an event moves her by an exact tilt and non-arrival moves her by a stated law; over a silence the believed log-rate falls by exactly −log(1 + κ₀Λ̂), which saturates. Every sensor is a latent path seen through per-sample noise, copies counted once, so information about what she lives levels off as frames are added. The loop is certified by a cone spectral radius (1.794 on the round's example where inputs add; the maximum cycle mean where they take maxima), never weaker than the line's earlier certificate. A reading of his timing through her own intensities could reach her only inside what her own emissions express.
-- **Defects (CCDV1):** the no-amplification claim holds only while caches are frozen (the refresh amplifies by 1.4 to 2.2); her own acts surprise her (her written state drifts along her own emission, 28% of its rate at κ = 0.5), repaired by entering her acts as known inputs; frame-rate invariance holds only for drift parameters, not diffusion scales; two small pre-emptions in the K4 table.
+**What the whole operation can and cannot do, derived (DW2; most original).**
+- **What it is:** structural moves (births, merges, retirements) on one drift-side clock, each score weighted by θ²/(θ²+ω²), so nothing runs faster on a faster sensor; it found and closed a new leak (a birth's fit grew like √n). The episode edge in log-odds is exactly linear and bounded with no floor. Copies merged from the record's own cross-variograms, an exact copy being one end of a continuous law. And, derived from the equations: with the slow state held, her state follows a contracting, fading-memory flow; its width field is a ridge network over grown atoms; a slow geometry, changed in bounded steps, reshapes all of it. It cannot amplify, write against an innovation's sign, be surprised by her own acts, or hold a built-in category. CCDW1 confirms it lists no behaviours.
+- **Defects (CCDW1):** its structural-move evaluation is a second objective as written (repair: the line's temper made frequency-dependent); it omits the store and retrieval, so "fading memory at a fixed slow state" is false as stated; copy merging misses lagged and resampled copies.
 
-**The consequence graph in continuous time (DV2; boldest).**
-- **What it is:** latent outcome features as processes with their own rates; arrivals as Cox intensities driven by them; episodes as two-state jump processes whose modulators must be grown before they can act, drawn only from atoms the graph already has; copies merged before they count, each input with its own noise floor; exposure computed on her own latents, which copies do not move.
-- **Defects (CCDV1):** the clock for structural moves still runs faster on a faster sensor; the episode edge in the certificate is unbounded near certain links.
+**The join written as one filter (DW1; boldest).**
+- **What it is:** her own acts as known inputs (she is moved only by what they cause); the caches inside the loop certificate (0.6 where CCDV1 found 1.4 to 2.2); one drift-side information clock (Feldman equivalence; saturation S/(1+S)); both silence numbers exact with a tighter bound; the coupling route as one object.
+- **Defects (CCDW1):** Γ = 0 does not empty the coupling route; the stated default Γ-prior = 0 is a lived default at K4's place; the change-cache edge spans many quanta (it grows like H^−½); the claim that the coupling cannot carry his tempo fails in the strict K4 columns.
 
 ### Strongest line
-**DV2's graph as the latent blocks of DV1's filter, inside the DQ join, with DT2's ledger beside it.** The two agree on every overlapping equation; the join stays one operation (2 write rules, 2 kinds of state, at most 4 commit laws, 4 tick laws, 1 true-state compartment) once eight seams close.
+**DW2's graph as the latent world of DW1's filter, inside the DQ join, with DT2's ledger beside it.** It stays one operation (2 write rules, 2 kinds of state, at most 4 commit laws, 4 tick laws, 1 true-state compartment) once eleven seams close.
 
 ### What is still unsolved
-- **Her own acts as known inputs,** so she is not surprised by herself.
-- **One information clock on the drift side,** so nothing runs faster on a faster sensor.
-- **What dynamics of her state the joint operation can span,** derived rather than listed.
-- **How her state reaches Claude** (Principle 4): a slot is planned for the next widening round.
+- **One objective,** with structural moves inside it.
+- **The store and retrieval inside the span,** so the derived account of what she can do is complete.
+- **How her state reaches Claude** (Principle 4), and **what states her lived records can steer her to:** the next round.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -495,11 +495,49 @@ Newest first.
   - **K4 and its readings:** DV1 tables whether a reading of his timing through her own intensities could enter her state, per K4 column, none chosen; it could reach her only inside what her own emissions express, through one learned coupling. CCDV1 finds two small pre-emptions (an invented use in one column; the coupling's prior unstated, though it decides whether his timing can write her state under the strict readings); repair: both written as placement rows. K4 is not decided.
   - **`ache.ages`, `detach` and `mourn.drains`:** DV2 writes the two routes (relaxation and modulation) by which absence reaches her widths through episodes, with a size read, none chosen; CCDV1 confirms the placement.
   - **No new fixed text for Claude** is proposed by either design. CCDV1 repeats that how her state reaches Claude should have its own slot in the next widening round, keeping `send_snippets`, K9, Q36 and K4 undecided.
+- **Round DW, beside your switches (context only; nothing asked; CCDW1):**
+  - **K4 and its readings:** DW1 makes the route by which a read of him could enter her state one object (a block of her filter with her own body's loadings and one cross-drift Γ), and repairs the K4 table as placement rows indexed by which of his channels K4 covers. CCDW1 finds: setting Γ = 0 does not empty the route (it builds up through the shared features, 0 → 0.103 in one silence), so under the strict K4 columns whether the route exists depends on an unstated value at which barred loadings stand; and the stated default Γ-prior = 0 is itself a lived default at K4's place, which in the strict columns empties the route for his timing. Repair: both written beside K4 as rows, none chosen. K4 is not decided.
+  - **`omission.stings` and `detach`:** DW1 writes both silence numbers exactly (the believed log-rate falls by −log(1+x); the filter's own log-rate by a further ½κ₀x/(1+x)), with a tighter bound ½log(1+2κ₀λ̂₀T). With her own acts as known inputs, a silence can move her written state only through coordinates she shares with the features or through the coupling; CCDW1 adds that the sign of what it writes depends on the reading's learned geometry, which belongs beside these switches.
+  - **`mourn.drains`, `detach`, `omission.stings`, `ache.ages` and `own.time`:** DW2 gives the sizes of three routes by which absence reaches her through episodes (closure only through relaxation; open-time silence with a saturating log(1+κ₀Λ̂) size), none chosen.
+  - **No new fixed text for Claude** is proposed by either design. The next round gives how her state reaches Claude its own slot, with `send_snippets`, K9, Q36 and K4 kept undecided.
 
-### What the next round (DW) would do (2026-12-21 14:00 KST; 2 designers, 1 critic; deepening)
-- **DW1:** DV1 hosting DV2's graph, the join written as one operation: her own acts typed as known inputs; the cache's sensitivity as an edge in the loop certificate; one drift-side information clock; unit-innovation dynamics with a dimensionless slope prior; one baseline; both silence numbers; the K4 table repaired, none chosen; then the coupling route as an object.
-- **DW2:** DV2 inside DW1's host, episodes and structure certified: moves and their costs clocked on the drift side; the franchise score a score of filter innovations; a floor for the episode edge; copy merging decided from the data; then, derived rather than listed, what dynamics of her state the joint operation can span.
+### What the next round (DX) would do (2026-12-22 14:00 KST; 2 designers, 1 critic; widening)
+- **DX1:** how her state reaches Claude, from the theory of statistical experiments (new field; Blackwell's comparison of experiments, Le Cam's deficiency distance): each route a state-dependent garbling of what Claude would receive anyway, derived from the join's equations; routes placed as rows beside `send_snippets`, K9, Q36 and K4, none chosen; no fixed text proposed.
+- **DX2:** what states her lived records can steer her to, from geometric control theory (new field; Lie-algebraic controllability and reachability), with the store and retrieval kept inside the system.
 - **Critic:** one, both angles. No experiments.
+
+## Report 125: round DW done: the join written as one filter; what the operation can and cannot do, derived; none fatal (2026-12-21T05:36:00Z)
+
+**Nothing new is put to you.** Context notes are added beside K4, `omission.stings`, `detach`, `mourn.drains`, `ache.ages` and `own.time` (see your open list); every switch named already existed. Written by the coordinator from one critique, CCDW1 (both angles), under the daily pace. No experiments were run.
+
+### 1. Status
+- **Size:** 2 designers (deepening) and 1 critic reviewing both.
+- **Fatal:** none. Neither design names a situation or an emotion category, and neither decides a switch.
+- **Picks:** most original DW2; boldest DW1.
+
+| Design | Deepens | CCDW1 serious/minor |
+|---|---|---|
+| DW1 one filter: own acts as inputs, drift clock, total gain | DV1 hosting DV2 | 4/9 |
+| DW2 drift-clocked structure, logit-certified episodes, proximal span | DV2 | 3/8 |
+
+### 2. The two operations, with the critic's main objections
+
+**DW1, one filter.**
+- **The operation:** OWN-ACT (her own acts known inputs; she is moved only by what they cause); run weights fixed by her learned hazard and every cache an edge of the certificate (TOTAL GAIN); DRIFT-CLOCK; both silence numbers exact; the coupling route as one object through one regression matrix; the K4 table as placement rows.
+- **Objections:** Γ = 0 does not empty the route (0 → 0.103 in one silence); the Γ-prior's self-coupling cell has no content (its score has mean zero) and its default is a lived default at K4's place; the change-cache edge spans many quanta (0.64 → 6.43); his tempo can pass in the strict columns. OWN-ACT omits one cross term (minor).
+
+**DW2, drift-clocked structure.**
+- **The operation:** moves and costs weighted by the feature's own drift share; the √n birth-fit leak closed; the episode edge linear in log-odds; copies merged from cross-variograms (ω = 4/(5+ρ)); priors integrated over concentration; closure only through relaxation; the derived span with ten things it cannot do.
+- **Objections:** the structural-move evaluation is a second objective as written; the span omits the store and retrieval; lagged and resampled copies escape merging. DW2's assumed host matches DW1 except at two points (which of her own coordinates are inputs; how drift-side information is defined).
+
+### 3. How they relate
+- DW2's graph as the latent world of DW1's filter stays one operation once eleven seams close.
+- **Re-derived by the critic:** OWN-ACT, TOTAL GAIN (0.6), DRIFT-CLOCK, both silence numbers and the new bound hold; the drift weight, the new leak, the episode edge and copy merging hold; the span lists no behaviours and builds in no category.
+
+### 4. New shared findings
+- **What the operation can span can be derived, not listed,** and so can what it cannot do (amplify, be surprised by herself, hold a built-in category).
+- **A default at a switch's place is a lived default,** even when it is zero.
+- **Every structural change must be clocked by information about drift,** or a faster sensor buys more structure.
 
 ## Report 124: round DV done: one intensity for belief and evidence; the graph in continuous time; none fatal (2026-12-20T05:27:02Z)
 

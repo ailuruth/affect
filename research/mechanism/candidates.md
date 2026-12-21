@@ -1423,3 +1423,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DV1 | DU1 hosting DU2 | one intensity, latent paths, cone-certified compensated write | 4/9 | original |
 | DV2 | DU2 | consequence graph in continuous time, OU factors, Cox arrivals | 2/8 | boldest |
+
+## Core-operation round DW (candidates/op-round-DW/) (table written by the coordinator from one critique, added 2026-12-21T05:36:00Z)
+
+**Round DW (daily pace; deepening; 2 designers; 1 critic CCDW1; no validation; 0 fatal). Most original: DW2. Boldest: DW1. Finding: what the operation can and cannot do, derived; a zero default at a switch's place is still a lived default; structure clocked by drift information.**
+
+| Id | Deepens | Core | Serious/minor (CCDW1) | Named by |
+|---|---|---|---|---|
+| DW1 | DV1 hosting DV2 | one filter: own acts as inputs, drift clock, total gain | 4/9 | boldest |
+| DW2 | DV2 | drift-clocked structure, logit-certified episodes, proximal span | 3/8 | original |
