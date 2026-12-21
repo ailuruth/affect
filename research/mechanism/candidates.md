@@ -1455,3 +1455,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EB4 | EA2 + EA3 | store and map joined by learned replay | 3 (shorter) | 2/2 | ~0.93 M |
 | EB5 | EA1 | two-seat SSM with plastic surprise map | 3 (~25 % longer) | 2/2 | ~1.50 M |
 | EB6 | — | shared harness and handles to Claude (specification) | exempt | 1/2 | — |
+
+## Short-operation round EC (candidates/op-round-EC/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T09:50:04Z)
+
+**Round EC (6 designers, 3 from new fields; 3 critics CCEC1–CCEC3; nothing trained; none out). Most promising: EC1 (CCEC1, CCEC2), EC6 (CCEC3). Boldest: EC4 (CCEC2, CCEC3), EC6 (CCEC1).**
+
+| Id | From | State | Equations (vs parent) | Serious (CCEC1/2/3) | Params |
+|---|---|---|---|---|---|
+| EC1 | EB3 + EB1 | map family, one code base | 3 (state lines shorter) | 1/2/0 | ~0.97 M |
+| EC2 | EB4 ⊕ EB3 | store and map joined, one read | 3 (same count) | 2/2/1 | ~0.92 M |
+| EC3 | EB5 + EB3 | two-seat SSM that anticipates | 3 (~26 % longer) | 1/1/1 | ~0.94 M |
+| EC4 | new: point processes | two-seat neural Hawkes over learned units | 3 (~5 % shorter) | 1/2/2 | ~1.0 M |
+| EC5 | new: dialogue models | two towers, 30-s window, compressive memory | 3 per layer | 1/1/1 | ~1.0 M |
+| EC6 | new: adaptive filtering | certainty-weighted map (Kalman) | 3 (not longer) | 1/1/0 | ~0.91 M |

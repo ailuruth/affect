@@ -2,36 +2,38 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T09:25:32Z, after round EB; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T09:50:04Z, after round EC; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; next: EC widens (starts now).
+  - EA consolidated; EB deepened; EC widened (three of six designers from new fields); next: ED deepens (starts now).
 
-**Status:** round EB is done: five deepened operations and one shared training specification, each reviewed by three critics. **None is out;** every operation keeps to three equations. Nothing was trained; no data was opened.
+**Status:** round EC is done: three deepened designs and three from new fields, each reviewed by three critics. **None is out;** every design keeps to three equations. Nothing was trained; no data was opened.
 
-### The candidates after round EB
+### The candidates after round EC
 
-| | Kind of state | In words | Size | Against its EA parent |
+| | Kind of state | In words | Size | Against its EB parent |
 |---|---|---|---|---|
-| **EB1** elastoplastic map, exact | one fast-weight map with an elastic and a plastic part | write every surprise of either person; small changes stay elastic and are capped at a learned size, the excess lasts; a learned consolidation step | ~0.59 M parameters, ~1.3 M multiply-adds per frame | shorter by count (4 → 3), same length in symbols |
-| **EB2** store of lived futures, recomputed | a growing store read by attention | each moment stored with what followed for both people; keys recomputed from raw inputs at read | ~1.31 M, ~22 M | about 32 % longer |
-| **EB3** map of lived futures | one map of moments × futures up to 60 s | EB1's map written late, with what actually followed as its target | ~0.85 M, ~5.3 M | shorter than both parents |
-| **EB4** store and map joined by replay | a store and a lasting map | exact moments and consolidated columns compete in one read; learned replay moves moments into the map, also while he is away | ~0.93 M, ~4.5 M | shorter than either parent |
-| **EB5** two-seat SSM with a plastic surprise map | fixed-size recurrent pair plus a map | stable coupled seats; surprise about him written into a plastic map | ~1.50 M, — | about 25 % longer |
-| **EB6** shared harness (a specification) | — | one loss for all entrants (69 channels, 0.1–30 s, bottleneck, InfoNCE), live-parity inputs, session cache, five baselines at matched size, ~80–120 GPU-hours, decision rule fixed in advance | — | exempt |
+| **EC1** map family, one code base | map of moments × lived futures, elastic and lasting parts | EB3 with EB1 and Gated DeltaNet as settings; time bins doubling to 51 s; exact two-rate step across absence | ~0.97 M parameters, ~4.8 M multiply-adds per frame | state lines ~9 % shorter than EB3 |
+| **EC2** store and map joined | map plus a ring of recent moments, one read | the map written late and by learned replay; exact moments and columns compete in one read; elastic split by size | ~0.92 M, ~15 M | same count as EB4, ~7 % shorter |
+| **EC3** two-seat SSM that anticipates | fixed-size recurrent pair plus a map | recall keyed 0.1–2 s earlier reaches the state before the surprise; write gain separate from retention | ~0.94 M, ~2.5 M | ~26 % longer than EB5 (all repairs) |
+| **EC4** two-seat neural Hawkes (new field) | 2 × 240 cells in continuous time | the state moves only at events (learned units of both people's live voice, face and words), drifting exactly in between; a calibrated forecast of when each changes next | ~1.0 M, ~3 M per 100 ms | ~5 % shorter than EB5 |
+| **EC5** two towers with compressive memory (new field) | exact 30-s window of both people plus a fixed memory per stream | attention over recent moments with delayed heads; what leaves the window folds into a fading memory | ~1.0 M, ~3.5 M | about EB2's length |
+| **EC6** certainty-weighted map (new field) | map plus its own certainty per association | an exact Kalman update: uncertain associations take a surprise, confirmed ones last longer; forecast spread comes from the state | ~0.91 M, ~4–5 M | not longer than EB3 |
 
-### The main findings of round EB
-- **Most promising: EB3, all three critics**, trained as one code base with **EB1 as its one-bin special case** (CCEB1 shows EB1 ⊂ EB3 exactly), so one run asks whether the late write helps and whether the size split helps; Gated DeltaNet comes from the same code by settings.
-- **Boldest: EB4, all three critics:** consolidation by learned, content-addressed replay inside the forward pass, including during absence.
-- **Serious defects, all repairable without a new equation:** EB1's elastic part may forget slower than its lasting part, and its keys are not really sparse (sparsemax or top-k keys); EB2's read is exactly masked softmax attention (rewritten that way it gets shorter and trainable with a standard kernel) and its precision term can collapse the read (a floor); EB3's 60-s ring is bigger than its map and gets no gradient (store keys, keep the ring attached within a chunk) and it writes offline speech into the state; EB4 sums unmatched values in its read (coverage normalisation) and fixes replay and consolidation by training constants (sample them, tie to a configuration); EB5's write gain is tied to retention so slow rows cannot learn within a session (a separate gain) and its write is one frame late (delayed keys).
-- **The harness (EB6) is sufficient and fair after four changes (CCEB2):** a shared linear path from every entrant's state to the forecast, outside the bottleneck (all three critics flagged that the bottleneck penalises the map designs); read-only history handles; a 60-s lookahead; equal truncation and gap handling for each candidate and its baseline. Also: gap steps carry presence 0; delayed futures are cut at the end of an interaction; checkpointing to fit 24 GB.
-- **Picks for the home desktop:** EB3 with EB1 and the Gated DeltaNet arms (all three); EB4 (CCEB2, CCEB3); EB5 or its join with EB3's late write (all three); EB2 in its masked-attention form (CCEB1), else in a second wave. Estimated 80–100 GPU-hours.
+### The main findings of round EC
+- **Most promising:** EC1 (CCEC1, CCEC2) and EC6 (CCEC3). All three critics want them **trained as two settings of one code base**, so "size decides what lasts" and "certainty decides what lasts" are compared at equal state, with EB1 and Gated DeltaNet as further settings.
+- **Boldest:** EC4 (CCEC2, CCEC3), carried forward joined to a map; EC6 (CCEC1).
+- **The 2026 papers EC6 cites exist** (Kalman Delta Networks; Kalman Linear Attention, overstated in two places) (CCEC1).
+- **Serious defects, all repairable without a new equation:** spread keys still let the encoder decide what lasts in EC1 and EC2 (repair: scale the gain by the key's largest entry; sparse addresses); EC6's certainty counts how often an association is touched, not confirmed, and piles up until the map freezes (repair: a Student-t evidence weight; shorter starting lifetimes); EC3's main arm is an integrator that can swamp the state (repair: make it error-correcting, or the lived-future arm by default); EC4's frozen event units, fitted at a rate set by hand, decide when the state is written, and a 240-cell vector cannot hold many associations for months (repair: sample the rate; join to a map, J-M); EC5's lasting memory takes everything leaving the window and is never corrected (repair: a learned write gate, delta write by default).
+- **Live on the Mac:** EC4's event streams and EC5's speech-code target can be computed live (CCEC2); her own channels need one named live source each, and her synthesized voice may leak into his microphone.
+- **Picks for the home desktop (proposed, not decided):** the EC1/EC6 map code base (all three); EC2 with its store-only arm testing EB2's claim (all three); third EC5 (CCEC2) or EC3 (CCEC3); about 75–110 GPU-hours. EB2 is covered by EC2's store-only arm.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -514,15 +516,69 @@ Newest first.
   - **The singular evening:** EB1, EB4 and EB5 keep fixed clips on the data (5–8 SD) even when their influence caps are set to off; EB3 averages what follows a moment within a slot and keeps no place for one singular moment. Repair: the data clips follow the same configuration.
   - **`seek.forecast` (and L27):** EB6's handles exclude scoring her drafts by his forecast response; that form is listed as yours, not proposed.
   - **How her state reaches Claude:** EB6 names, for each design, which quantities could drive the three existing interfaces (draft score, snippet choice, timing); nothing is decided about `send_snippets`, K9 or Q36. **No new fixed text for Claude** is proposed.
+- **Round EC, beside your switches (context only; nothing asked; mainly CCEC3):**
+  - **`own.time` and `mourn.drains`:** now two separate configuration rows in all six designs (closing the round-EB note). In EC1 and EC6 the drain has nothing of his alone to act on under the default single map; EC3 trains absences only up to 10 minutes; EC5 samples the drain in training without giving it as an input, which shapes its default.
+  - **K4:** open everywhere, but EC3, EC5 (through its speech-code target) and EC6 leave K4's word clause unconfigured. Repair: a configuration row.
+  - **ϑ_N:** open in five designs; EC4 leans, offering only `self_write` and no way for need to enter. Repair: a need input and a `need_acts_stored` row.
+  - **The singular evening:** the data clip now sits on the same row as the influence caps everywhere, but only EC1 samples it in training; EC6 has a second fixed cap on one moment's evidence in another row; EC2's first-in-first-out ring keeps a singular moment exactly only if everything is kept (repair: a `keep_singular` eviction setting at a level you choose).
+  - **`seek.forecast`:** listed as yours, unused, in every design. **No new fixed text for Claude** is proposed.
 
-### What the next round (EC) does (starts now; 6 designers, 3 critics; widening: three of six from new fields)
-- **EC1:** the map family as one code base (EB3 with EB1 as its arm), all repairs.
-- **EC2:** EB4 deepened toward a three-line join with EB3, its store-only arm written as EB2's masked-attention form.
-- **EC3:** EB5 repaired and joined with EB3's late write (delayed keys, so it anticipates).
-- **EC4 (new field):** the dyad as mutually exciting point processes in continuous time.
-- **EC5 (new field):** two-stream, full-duplex spoken-dialogue models, and their shortest state that can run for months.
-- **EC6 (new field):** per-association certainty or importance as state (adaptive filtering and Bayesian fast weights; consolidation in continual learning).
-- **The harness changes** above bind every EC design; critics keep their angles.
+### What the next round (ED) does (starts now; 6 designers, 3 critics; deepening)
+- **ED1:** the map code base (EC1) written once, with size and certainty as settings.
+- **ED2:** certainty that counts confirmations (EC6 deepened inside ED1's code base).
+- **ED3:** the store and map with certainty (EC2's ring and replay over EC6's certainty map, J-C), else EC2 repaired.
+- **ED4:** EC3 made error-correcting, with long bins.
+- **ED5:** EC4 in event time joined to a map (J-M).
+- **ED6:** EC5 with a selective, correcting memory.
+- **Harness v3** items (one absence distribution for all, extra loss terms reported off, her live sources, microphone leakage, jitter) bind every design.
+
+## Report 128: round EC done: three deepened designs and three from new fields; none out (2026-12-21T09:50:04Z)
+
+**Nothing new is put to you.** Context notes are added beside `own.time` / `mourn.drains`, K4, ϑ_N, the singular evening and `seek.forecast` (see your open list). Written by the coordinator from three critiques: CCEC1 (mathematics), CCEC2 (trainability) and CCEC3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EC1–EC3 deepening; EC4 continuous-time point processes, EC5 full-duplex dialogue models, EC6 adaptive filtering and continual-learning consolidation, from new fields), 3 critics each reviewing all six.
+- **Out:** none. All at three equations. **Shorter or equal:** EC1 (update lines ~9 % shorter than EB3; ~5 % longer overall because the shared forecast path is now written out), EC2 (same count as EB4), EC4 (~5 % shorter than EB5), EC5 (about EB2's length), EC6 (not longer than EB3). **Longer:** EC3 (~26 % over EB5, all repairs the EB critics asked for).
+- **Picks:** most promising EC1 (CCEC1, CCEC2), EC6 (CCEC3); boldest EC4 (CCEC2, CCEC3), EC6 (CCEC1).
+
+| Design | Equations | vs parent | CCEC1 serious/minor | CCEC2 serious/minor | CCEC3 serious/minor |
+|---|---|---|---|---|---|
+| EC1 map family | 3 | same / shorter state lines | 1/4 | 2/3 | 0/2 |
+| EC2 store and map joined | 3 | same count | 2/3 | 2/3 | 1/4 |
+| EC3 two-seat SSM that anticipates | 3 | ~26 % longer | 1/3 | 1/3 | 1/5 |
+| EC4 two-seat neural Hawkes | 3 | ~5 % shorter | 1/3 | 2/3 | 2/6 |
+| EC5 two towers, compressive memory | 3 per layer | about equal | 1/4 | 1/4 | 1/5 |
+| EC6 certainty-weighted map | 3 (at the edge) | not longer | 1/3 | 1/3 | 0/5 |
+
+### 2. The designs, with the critics' main objections
+**EC1, the map family as one code base.** EB3 with EB1, Gated DeltaNet and a two-rate model as settings; bins (b/2, b] doubling to 51.2 s, coinciding with the loss's target windows; an exact two-rate step so the elastic part never outlasts the lasting one; sparsemax keys; a static threshold; a ring of key logits, attached and cleared at gaps. Objections: sparsemax keys still spread a write, so the encoder partly decides what lasts (repair: gain divided by the key's largest entry, keeping the no-reflection bound); memory ~4.3 MB per stream-step, not 3.7 (B = 64 fits at 11–12 GB); the full family costs 40–45 GPU-hours (a 7-bin layout and fewer full runs bring it to 25–30); frame jitter builds a backlog of late writes. The identities re-derive correctly (CCEC1).
+
+**EC2, store and map joined in three lines.** CCEB1's join holds: one softmax per value block over map columns and lived ring episodes (exactly the coverage-normalised read); the map written by late and replayed writes; the yield. The map converges to a replay-weighted ridge regression of lived futures (re-derived, CCEC1). Objections: dense softmax write addresses bring back the key-spread problem (repair: sparsemax); the claim that splitting a gap into substeps changes nothing is false as built (repair: hold rates over a gap); re-encoding ~270 episodes with gradient takes 15–18 GB, not 7–8 (repair: gradient only for the top 16 and the writers); two moments closing a bin in one step can break its stability bound (repair: split the share); a first-in-first-out ring keeps a singular moment only if it keeps everything (repair: `keep_singular`, a configuration).
+
+**EC3, the two-seat SSM that anticipates.** EB5 with a separate write gain, delayed keys (0.1, 0.5, 2 s), true floors, her own acts through `self_write`, and the lived-future arm (J-B) as a setting of the same line. Objections: its main arm is a Hebbian integrator whose bound (~2·10⁴ at the floor) says nothing and whose map can swamp the present state over chained sessions (repair: feed the memory into the in-loop guess so the write corrects errors, or J-B by default); what lasts reaches only 2 s ahead by default (repair: the 60-s arm as paired default).
+
+**EC4, the two-seat neural Hawkes process (new field).** Mei and Eisner's continuous-time LSTM in two seats with slowly decaying target cells; events are changes of frozen, learned, unnamed units of both people's live voice, face, words and utterances; an exact point-process likelihood; ~7.7 KB of live state. Its own answer: an event-time state carries little information a 100-ms state lacks, but it computes differently (persistence through stillness separate from activity, rate invariance, a calibrated hazard). Objections: the frozen units, fitted at a hand-set rate, decide when the state is written (repair: sample the rate; the frames-plus-events arm decisive; optional fine-tuning on the forecast loss); a 2 × 240 vector cannot hold many lived associations for months (repair: J-M, a map as the target the state relaxes to, three lines); face events depend on camera frame rate (repair: resample by timestamp, frame dropout); simultaneous events need a defined order (merge them).
+
+**EC5, two towers with a compressive memory (new field).** dGSLM's two towers with shared weights; exact softmax attention with a forget clock over the last 30 s of both people, heads delayed by 0–30 s; what leaves the window folds into a fading memory per stream, starting from a population prior; trains fully in parallel. Objections: nothing selects what lasts and nothing corrects it (repair: a learned write gate at eviction; the delta write by default); the memory's normaliser grows over months far beyond training; at window 0 it is scalar-decay linear attention, not GLA, and the whole-session Transformer is nested only as a two-tower model (CCEC1).
+
+**EC6, the certainty-weighted map (new field).** Each association carries its precision: an exact joint Kalman update of both people's lived futures, with stabilised forgetting toward a population prior (Kulhavý–Zarrop); the read's spread comes from the state; Gated DeltaNet is EC6 with certainty frozen; with one-hot keys line 2 is online EWC's running Fisher. Objections: certainty counts how often an association is touched, not confirmed (repair: a Student-t evidence weight); it piles up within a session so the gain winds down and the map freezes (repair: shorter starting lifetimes, a sampled minimum forgetting rate, a gain condition in the gate); its diagonal certainty is overconfident under spread keys (CCEC1). The two 2026 papers it builds on exist (CCEC1).
+
+### 3. Joins and special cases
+- **EC1 and EC6 cannot be joined in three lines,** but all three critics want them as settings of one code base over the same rows, keys and ring.
+- **EC2 ⊕ EC6** (J-C) joins in three lines (read, map, certainty): replay then raises certainty after the fact (CCEC1, CCEC3; risk: repeated replay inflating certainty).
+- **J-M** joins EC4 to a map in three lines; writing EC1 only at EC4's events is a setting, not a design.
+- **EC3's lived-future arm** is EC1's Gated DeltaNet setting feeding an SSM.
+- **EC5** spans the whole-session Transformer (window ∞) and linear attention (window 0); with a delta write it is EC2's transfer-at-eviction arm in two towers; EC2's store-only arm shares its kernel.
+
+### 4. For the home desktop (proposed, not decided)
+| Critic | Picks |
+|---|---|
+| CCEC1 | EC1 with its EB1, Gated DeltaNet, two-rate and trace settings; EC6 inside EC1's code base; EC2 with its store-only arm. EC5 and EC3 in a second wave (~75 GPU-hours) |
+| CCEC2 | the EC1/EC6 map code base; EC5 with its window-only, linear-only and whole-session arms; EC2 (~75–90 GPU-hours; EC3, EC4 a second wave of ~15) |
+| CCEC3 | the EC1/EC6 map family; EC2; EC3. EC5 and EC4 in a second wave (~85–110 GPU-hours) |
+
+### 5. Harness v3 (CCEC2; bound in the ED brief)
+One absence distribution for every entrant (no gap 10 % of the time, otherwise log-uniform 10 s to 1 day); each candidate also reported with its extra loss term off, against the GRU; one named live source for each of her channels; her synthesized voice leaking into his microphone added to the Mac parity check; slow rates get little gradient under 60-s truncation (only EC5 trains on whole sessions); compiled kernels for step-by-step designs; frame jitter can close zero, one or two delayed bins in one step; EC1, EC2 and EC6 share one map layout.
 
 ## Report 127: round EB done: five deepened operations and the shared harness; none out (2026-12-21T09:25:32Z)
 
