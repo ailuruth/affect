@@ -1572,3 +1572,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EK4 | EJ4 | forward and inverse models, order 1+ | 3 (=) | 1/1 | ~0.83 M |
 | EK5 | EJ5 | chain, share-normalised momentum | 2–3 (= / +4.8 %) | 0/0 | ~1.3 M |
 | EK6 | EJ6 | harness v10 (specification) | exempt | 0/1 | — |
+
+## Short-operation round EL (candidates/op-round-EL/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T14:46:48Z)
+
+**Round EL (6 designers incl. code base v7 + harness v11, four from new fields; 3 critics CCEL1–CCEL3; nothing trained; none out). Most promising: EL1 (CCEL1, CCEL2) or EL2 (CCEL3). Boldest: EL3 (CCEL2, CCEL3) or EL5 (CCEL1).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEL1/CCEL3) | Params |
+|---|---|---|---|---|---|
+| EL1 | EK1 + EK6 | code base v7 + harness v11 | 3 per setting (+0.7 %) | 1/1 | ~1.0–1.3 M |
+| EL2 | EK4 + EK2 + EK3 | Principle 3 complete (her body map reads him) | 3 (= / +22–27 %) | 1/1 | ~1.0 M + frozen R |
+| EL3 | motor control (efference copy) | generator of her acts, efference re-entry | 3 (hosted 650) | 0/2 | +0.66 M |
+| EL4 | interoception and allostasis | 8 satiable slow body variables per seat | 3 (+15 %) | 0/0 | +0.10 M |
+| EL5 | rough paths and CDEs | linear neural CDE on both people's paths | 3 (+11–13 %) | 1/2 | ~0.2 M core |
+| EL6 | test-time-trained memory | per-conversation network, learned inner loss | 3 (+12 %) | 1/0 | +0.32 M |
