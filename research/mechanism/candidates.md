@@ -1468,3 +1468,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EC4 | new: point processes | two-seat neural Hawkes over learned units | 3 (~5 % shorter) | 1/2/2 | ~1.0 M |
 | EC5 | new: dialogue models | two towers, 30-s window, compressive memory | 3 per layer | 1/1/1 | ~1.0 M |
 | EC6 | new: adaptive filtering | certainty-weighted map (Kalman) | 3 (not longer) | 1/1/0 | ~0.91 M |
+
+## Short-operation round ED (candidates/op-round-ED/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T10:22:29Z)
+
+**Round ED (6 designers; 3 critics CCED1–CCED3; nothing trained; none out). Most promising: ED1 (CCED1, CCED2), ED2 as ED1's certainty setting (CCED3). Boldest: ED5 (CCED2, CCED3), ED3 (CCED1).**
+
+| Id | Deepens | State | Equations (vs parent) | Serious (CCED1/2/3) | Params |
+|---|---|---|---|---|---|
+| ED1 | EC1 + EC6 | one map code base, size and certainty settings | 3 per setting (~10 % longer) | 1/3/1 | ~0.93–0.97 M |
+| ED2 | EC6 | certainty that counts confirmations | 3 (~2 % shorter) | 2/2/0 | ~0.94–1.03 M |
+| ED3 | EC2 ⊕ EC6 | store and certainty map (J-C) | 3 (~20 % longer than EC2) | 2/2/1 | ~1.06 M |
+| ED4 | EC3 | two-seat SSM, error-correcting | 3 (~10 % longer) | 1/0/0 | ~0.98 M |
+| ED5 | EC4 ⊕ map | event time relaxing to a lived map (J-M) | 3 (~12 % longer) | 1/1/1 | ~1.0 M |
+| ED6 | EC5 | two towers, selective correcting memory | 3 per layer (~5 % longer) | 1/0/0 | ~1.0 M |

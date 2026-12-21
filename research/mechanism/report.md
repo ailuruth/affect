@@ -2,37 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T09:50:04Z, after round EC; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-21T10:22:29Z, after round ED; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened (three of six designers from new fields); next: ED deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED deepened; next: EE deepens (starts now); EF widens.
 
-**Status:** round EC is done: three deepened designs and three from new fields, each reviewed by three critics. **None is out;** every design keeps to three equations. Nothing was trained; no data was opened.
+**Status:** round ED is done: six deepened designs, each reviewed by three critics. **None is out;** every design keeps to three equations (five grew 5–20 % to pay for repairs). Nothing was trained; no data was opened. **The search is converging:** all three critics now name the same first pick for training.
 
-### The candidates after round EC
+### The candidates after round ED
 
-| | Kind of state | In words | Size | Against its EB parent |
+| | Kind of state | In words | Size | Against its EC parent |
 |---|---|---|---|---|
-| **EC1** map family, one code base | map of moments × lived futures, elastic and lasting parts | EB3 with EB1 and Gated DeltaNet as settings; time bins doubling to 51 s; exact two-rate step across absence | ~0.97 M parameters, ~4.8 M multiply-adds per frame | state lines ~9 % shorter than EB3 |
-| **EC2** store and map joined | map plus a ring of recent moments, one read | the map written late and by learned replay; exact moments and columns compete in one read; elastic split by size | ~0.92 M, ~15 M | same count as EB4, ~7 % shorter |
-| **EC3** two-seat SSM that anticipates | fixed-size recurrent pair plus a map | recall keyed 0.1–2 s earlier reaches the state before the surprise; write gain separate from retention | ~0.94 M, ~2.5 M | ~26 % longer than EB5 (all repairs) |
-| **EC4** two-seat neural Hawkes (new field) | 2 × 240 cells in continuous time | the state moves only at events (learned units of both people's live voice, face and words), drifting exactly in between; a calibrated forecast of when each changes next | ~1.0 M, ~3 M per 100 ms | ~5 % shorter than EB5 |
-| **EC5** two towers with compressive memory (new field) | exact 30-s window of both people plus a fixed memory per stream | attention over recent moments with delayed heads; what leaves the window folds into a fading memory | ~1.0 M, ~3.5 M | about EB2's length |
-| **EC6** certainty-weighted map (new field) | map plus its own certainty per association | an exact Kalman update: uncertain associations take a surprise, confirmed ones last longer; forecast spread comes from the state | ~0.91 M, ~4–5 M | not longer than EB3 |
+| **ED1** one map code base | map of moments × lived futures (910 rows, 7 bins to 60 s, 128 slots), with a size or a certainty setting | one code base: "size decides what lasts" and "certainty decides what lasts" as two settings, with EB1 and three exact Gated DeltaNet forms as flags; modules, flags, tensors and a 30-line forward pass written out | ~0.93–0.97 M parameters, ~3.6–4.8 M multiply-adds per step | state lines the same; ~10 % longer overall (the read now gives a spread from the state) |
+| **ED2** certainty that counts confirmations | map plus its certainty per association | certainty grows only when a surprise-weighted observation confirms an association; overlapping windows counted once per second; exact per-slot certainty | ~0.94–1.03 M, ~9–12 M | lines ~2 % shorter than EC6 |
+| **ED3** store and certainty map (J-C) | map with certainty plus a ring of recent moments | one read over moments and columns; one pooled Kalman step writes closing and replayed moments, so replay raises certainty after the fact, with a guard against inflation | ~1.06 M, ~14–21 M | ~20 % longer than EC2, ~5 % shorter than EC6 |
+| **ED4** two-seat SSM, error-correcting | fixed-size recurrent pair plus a map | the map feeds her guess, and each entry moves part way toward what actually followed; every entry stays between the population map and lived values | ~0.98 M, ~2.9 M | ~10 % longer than EC3 |
+| **ED5** event time relaxing to a lived map | continuous-time cells plus one map per person | between events her state relaxes toward what the map recalls for the last event; each event corrects the map | ~1.0 M, ~2.9 M per 100 ms | ~12 % longer than EC4 |
+| **ED6** two towers, correcting memory | 30-s window of both people plus a fixed memory per stream | a learned gate decides what leaving the window is kept; each memory column a mix of the prior and what was written, so it stays bounded over months | ~1.0 M, ~3.5 M | ~5 % longer than EC5 |
 
-### The main findings of round EC
-- **Most promising:** EC1 (CCEC1, CCEC2) and EC6 (CCEC3). All three critics want them **trained as two settings of one code base**, so "size decides what lasts" and "certainty decides what lasts" are compared at equal state, with EB1 and Gated DeltaNet as further settings.
-- **Boldest:** EC4 (CCEC2, CCEC3), carried forward joined to a map; EC6 (CCEC1).
-- **The 2026 papers EC6 cites exist** (Kalman Delta Networks; Kalman Linear Attention, overstated in two places) (CCEC1).
-- **Serious defects, all repairable without a new equation:** spread keys still let the encoder decide what lasts in EC1 and EC2 (repair: scale the gain by the key's largest entry; sparse addresses); EC6's certainty counts how often an association is touched, not confirmed, and piles up until the map freezes (repair: a Student-t evidence weight; shorter starting lifetimes); EC3's main arm is an integrator that can swamp the state (repair: make it error-correcting, or the lived-future arm by default); EC4's frozen event units, fitted at a rate set by hand, decide when the state is written, and a 240-cell vector cannot hold many associations for months (repair: sample the rate; join to a map, J-M); EC5's lasting memory takes everything leaving the window and is never corrected (repair: a learned write gate, delta write by default).
-- **Live on the Mac:** EC4's event streams and EC5's speech-code target can be computed live (CCEC2); her own channels need one named live source each, and her synthesized voice may leak into his microphone.
-- **Picks for the home desktop (proposed, not decided):** the EC1/EC6 map code base (all three); EC2 with its store-only arm testing EB2's claim (all three); third EC5 (CCEC2) or EC3 (CCEC3); about 75–110 GPU-hours. EB2 is covered by EC2's store-only arm.
+### The main findings of round ED
+- **Most promising: ED1 with ED2 as its certainty setting (all three critics).** ED1's own certainty setting and ED2 are different operations under one name; merged, they give one code base comparing size and certainty at equal state.
+- **Boldest:** ED5 (CCED2, CCED3); ED3 (CCED1).
+- **Serious defects, all repairable without a new equation:** ED1's certainty setting counts overlapping far windows as fresh evidence (~450× in the last bin; repair: ED2's per-second evidence clock), and as written it produces NaN at the first step and after gaps, and pushes its ring twice under checkpointing (guards; a precomputed closing schedule); ED2 and ED3 do not use ED1's layout (a flag); diagonal certainty drifts overconfident under a recurring spread key (repair: scale the read's variance by the key's participation ratio); ED3's mean moves part way while its certainty credits all the evidence (repair: ED2's certainty line, same length); ED4's per-slot write cannot combine slots (sharper keys; the delta write in the first wave); ED5's write feeds on its own output and its map reaches only ~70 ms ahead (ED4's write; delayed event keys); ED6's default is the published Gated Slot Attention form, not the correcting write asked for.
+- **One write form recurs:** ED4's and ED6's defaults are the same per-slot write (NTM's erase-and-add with tied vectors); it becomes a fourth setting of the map code base.
+- **Picks for the home desktop (proposed, not decided):** ED1 with ED2 as its certainty setting (all three); ED3 (all three); third ED4 (CCED1, CCED3) or ED6 (CCED2); about 70–105 GPU-hours.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -522,15 +522,63 @@ Newest first.
   - **ϑ_N:** open in five designs; EC4 leans, offering only `self_write` and no way for need to enter. Repair: a need input and a `need_acts_stored` row.
   - **The singular evening:** the data clip now sits on the same row as the influence caps everywhere, but only EC1 samples it in training; EC6 has a second fixed cap on one moment's evidence in another row; EC2's first-in-first-out ring keeps a singular moment exactly only if everything is kept (repair: a `keep_singular` eviction setting at a level you choose).
   - **`seek.forecast`:** listed as yours, unused, in every design. **No new fixed text for Claude** is proposed.
+- **Round ED, beside your switches (context only; nothing asked; mainly CCED3):**
+  - **The singular evening:** the data clip is sampled including "off" in all six designs, and no second fixed cap remains. But in ED1 and ED3 the learned confirmation weight sits outside your row, so your "off" multiplies on top of it rather than replacing it; ED3's replay with that weight would by default consolidate ordinary moments and dilute singular ones, learned from the data's glitch statistics. ED3's `keep_singular` is trained at one level only; ED4 has no "keep" side and names the learned weight as the default, which leans toward diluting. Repairs: "off" overrides the learned weight; a separate learned weight for replays; `keep_singular` sampled at several levels; a keep side in ED4.
+  - **K4:** a configuration in all six, but only ED4 maps the word clause to the two readings on record; ED6 calls another choice "the readings on record" (a provenance error); ED1 labels an input mask as a reading when it is a broader third reading. Repair: one table of K4's readings for every design (next round).
+  - **ϑ_N:** a `need_acts_stored` row in all six.
+  - **`own.time` and `mourn.drains`:** separate rows in all six. `partner_drain` acts on something of his alone in ED3, ED4, ED5 and ED6; under one shared map (ED1, ED2) nothing is his alone, which a per-partner map setting fixes.
+  - **`seek.forecast`:** listed, not wired, everywhere. **No new fixed text for Claude** is proposed.
 
-### What the next round (ED) does (starts now; 6 designers, 3 critics; deepening)
-- **ED1:** the map code base (EC1) written once, with size and certainty as settings.
-- **ED2:** certainty that counts confirmations (EC6 deepened inside ED1's code base).
-- **ED3:** the store and map with certainty (EC2's ring and replay over EC6's certainty map, J-C), else EC2 repaired.
-- **ED4:** EC3 made error-correcting, with long bins.
-- **ED5:** EC4 in event time joined to a map (J-M).
-- **ED6:** EC5 with a selective, correcting memory.
-- **Harness v3** items (one absence distribution for all, extra loss terms reported off, her live sources, microphone leakage, jitter) bind every design.
+### What the next round (EE) does (starts now; 6 designers, 3 critics; deepening)
+- **EE1:** the map code base, frozen (ED1 with ED2 as its certainty setting; all repairs; the per-slot write as a setting).
+- **EE2:** the store and certainty map (ED3) on the frozen layout, its certainty line repaired, the singular-evening repairs.
+- **EE3:** the two-seat SSM (ED4) on the shared layout, with a keep side and the delta write as a setting.
+- **EE4:** the event-time map (ED5) with a bounded write and a reach of a minute.
+- **EE5:** the two towers (ED6) with the correcting write and counting.
+- **EE6:** harness v4, a specification: one table of what each of your settings means for every design, plus the training fixes and the run order.
+
+## Report 129: round ED done: six deepened designs; the first training pick agreed; none out (2026-12-21T10:22:29Z)
+
+**Nothing new is put to you.** Context notes are added beside the singular evening, K4, ϑ_N, `own.time` / `mourn.drains` and `seek.forecast` (see your open list). Written by the coordinator from three critiques: CCED1 (mathematics), CCED2 (trainability) and CCED3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers, 3 critics each reviewing all six.
+- **Out:** none. All at three equations. **Shorter:** ED2 (lines ~2 % shorter than EC6). **Longer:** ED1 (~10 %, the read), ED3 (~20 % over EC2, ~5 % under EC6), ED4 (~10 %), ED5 (~12 %), ED6 (~5 %, definitions only); in each case the growth pays for repairs the EC critics asked for.
+- **Picks:** most promising ED1 (CCED1, CCED2) and ED2 as ED1's certainty setting (CCED3); boldest ED5 (CCED2, CCED3), ED3 (CCED1).
+
+| Design | Equations | vs parent | CCED1 serious/minor | CCED2 serious/minor | CCED3 serious/minor |
+|---|---|---|---|---|---|
+| ED1 one map code base | 3 per setting | ~10 % longer | 1/4 | 3/5 | 1/3 |
+| ED2 certainty that counts confirmations | 3 (at the edge) | ~2 % shorter | 2/3 | 2/4 | 0/4 |
+| ED3 store and certainty map | 3 | ~20 % longer than EC2 | 2/3 | 2/4 | 1/3 |
+| ED4 two-seat SSM, error-correcting | 3 | ~10 % longer | 1/3 | 0/4 | 0/3 |
+| ED5 event time to a lived map | 3 | ~12 % longer | 1/3 | 1/4 | 1/3 |
+| ED6 two towers, correcting memory | 3 per layer | ~5 % longer | 1/3 | 0/4 | 0/2 |
+
+### 2. The designs, with the critics' main objections
+**ED1, one map code base.** Two settings of three lines each, sharing the read: size (EC1, the write key divided by its largest entry) and certainty (EC6, with a Student-t confirmation weight); EB1 and three exact Gated DeltaNet forms by flags; the shared layout (910 rows = 2 people × 7 bins to 60 s × 65 live channels; 128 slots; a 64-s ring); modules, ~20 flags, every tensor and a 30-line forward pass; ~27–34 GPU-hours for the family. Objections: the certainty setting counts overlapping far-bin windows as new evidence every step, ~450× in the 15–60 s bin, which freezes the map (repair: ED2's evidence clock φ = min(1, ΔT/w)) (all three); it cannot quite be coded as written: 0/0 at the first step and after gaps, a sqrt at 0 in the gradient, and a ring changed in place inside checkpointed steps (repair: guards and a precomputed closing schedule) (CCED2); its confirmation weight is misnamed (it is the predictive Student-t score weight, not one variational iteration) and needs a floor (CCED1); its K4 reading labels are imprecise (CCED3).
+
+**ED2, certainty that counts confirmations.** EC6 with a Student-t weight on each row's surprise in its own uncertainty, an evidence factor counting overlapping windows once per second, exact per-slot certainty, a sampled minimum forgetting rate, and a closed-form lifetime under inconsistent evidence (re-derived, CCED1). Objections: it does not use ED1's layout (68 channels, other bins, closing moments written separately) (all three); its exact certainty is exact only on the first touches, and diagonal certainty drifts overconfident under a recurring spread key (125 against an exact 1.33 after 2,000 touches in a private check, not evidence; repair: the read's variance scaled by the key's participation ratio) (CCED1).
+
+**ED3, store and certainty map (J-C).** EC2's ring and replay over EC6's certainty map in three lines; one pooled Kalman step for closing and replayed moments (exact for one writer, conservative for disjoint addresses, never reflecting; re-derived); a guard so replay of what the map already holds adds almost nothing; the store-only arm testing EB2's claim. Objections: the pooled mean moves part way while the certainty line credits all the evidence (repair: ED2's certainty line with a scalar gain, the same length, so ED3 then contains ED2) (CCED1); replay with the confirmation weight consolidates ordinary moments and dilutes singular ones by default (repair: your "off" overrides the learned weight; a separate weight for replays) (CCED3); not on ED1's layout, and its store-only arm is not ED1's certainty setting (CCED1, CCED2).
+
+**ED4, the two-seat SSM made error-correcting.** The map's rows feed her in-loop guess; each entry moves part way toward what actually followed (the lived-future write by default); every entry stays between the population map and lived values for any rate, clock, gap or order (|M| ≤ 8 at the 8-SD clip, against EC3's ~2·10⁴; re-derived). Objections: the per-slot write cannot combine slots, so with ~8-slot keys the map is a smoother of slot means (repair: sharper keys; the delta write in the first wave) (CCED1); no "keep" side at the singular evening and the learned weight named as default (CCED3).
+
+**ED5, event time relaxing to a lived map (J-M).** EC4's continuous-time cells relax toward what a map recalls for the last event; each event corrects the map; one map per person, so `partner_drain` has his alone. Objections: the stored value is a learned function of the state, so the write feeds on its own output, bounded only by decay (repair: ED4's write) (CCED1); the lasting map reaches only one event ahead, ~70 ms (repair: event keys delayed by ~0.5, 5 and 30 s) (CCED3); its chunks span 60 s of observed time while its comparison arms span 60–180 s (repair: chunks in observed seconds) (CCED2); at one slot it is EC4 with tied gates, not EC4 or Mei–Eisner as claimed (CCED1).
+
+**ED6, two towers with a selective, correcting memory.** A learned gate at eviction; each memory column a convex mix of the prior and what was written, so the read stays bounded at any age with no clip (re-derived); nesting claims corrected; K4 in four groups. Objections: the default write is the published Gated Slot Attention form, not the delta write asked for (repair: delta on value rows with a convex normaliser row) (CCED1); the memory no longer counts how often an address is written (repair: a coverage gain) (CCED3); a provenance error in the K4 readings (CCED3).
+
+### 3. Shared findings
+- **ED1–ED3 layout:** only ED1 matches what it fixed; ED2 and ED3 differ in channels (68), bins, closing rule and key source. Until a flag aligns them, size and certainty are not compared at equal state.
+- **Harness:** frame-rate decimation drawn per chunk can close three to six moments per bin and step (repair: per stream, or ED1's pooled closing rule everywhere) (CCED2).
+- **Joins:** ED2 is a setting of ED1's certainty setting; ED3 with its repaired line contains ED2; ED4's and ED6's writes are one per-slot rule (a `write_form = slot | delta` flag); ED5's arm A8 is ED1 written only at events; size and certainty together take four assignments, so they stay two settings.
+
+### 4. For the home desktop (proposed, not decided)
+| Critic | Picks |
+|---|---|
+| CCED1 | ED1 with ED2's choices as its certainty setting, GDN, EB1 and slot-write arms (~35 GPU-hours); ED3 with the repaired line (~25, ~10 shared); ED4 (~15). ED6, then ED5, in a second wave. ~70–75 |
+| CCED2 | ED1 with ED2 as its certainty setting; ED6 with its baselines; ED3 reduced to its decisive arms. ~70–105, central ~85 (3½–4½ days). Second wave ED4 lean and ED5 (~22–25). Run order: unit and leak tests, GRU gate, ED6, ED1, ED3 gates, baselines, full runs, then extras-off, seeds, long runs, evaluation |
+| CCED3 | ED1 with ED2 as its certainty setting (~45–50); ED3 (~15–25 more); ED4 (~15–25). ED5 and ED6 in a second wave. ~80–95 |
 
 ## Report 128: round EC done: three deepened designs and three from new fields; none out (2026-12-21T09:50:04Z)
 
