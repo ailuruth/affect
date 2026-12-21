@@ -1432,3 +1432,13 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|---|---|
 | DW1 | DV1 hosting DV2 | one filter: own acts as inputs, drift clock, total gain | 4/9 | boldest |
 | DW2 | DV2 | drift-clocked structure, logit-certified episodes, proximal span | 3/8 | original |
+
+## Short-operation round EA (candidates/op-round-EA/) (consolidation under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-21T09:02:48Z)
+
+**Round EA (3 extractors over reports 1–125; 3 candidates; 3 critics CCEA1–CCEA3; nothing trained; none out). Most promising: EA3 (CCEA1, CCEA2), EA2 (CCEA3). Boldest: EA2 (CCEA1, CCEA2), EA3 (CCEA3).**
+
+| Id | State | Equations | Serious (CCEA1/2/3) | Params |
+|---|---|---|---|---|
+| EA1 | two-seat innovation SSM, fixed size | 3 | 3/3/4 | ~1.74 M |
+| EA2 | store of lived futures, read by attention | 3 (repaired) | 3/4/4 | ~0.73 M |
+| EA3 | elastoplastic two-seat fast weights | 3 (rewritten) | 2/3/3 | ~0.58 M |

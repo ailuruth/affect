@@ -2,36 +2,35 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T05:36:00Z, after round DW; one round a day at 14:00 KST)
+## Summary: where the search stands (updated 2026-12-21T09:02:48Z, after round EA; your 2026-12-21 direction)
 
 **History:**
-- Rounds C–BB built and tested mechanisms. The last line, IS-v2 (rounds AT–BB), named one behaviour at a time. **By your decision of 2026-12-13 that line is stopped and kept as history** (problem-core-operation.md).
-- **From round CA on:** the goal is one general core operation, with the depth of attention, that builds and changes her internal state from experience. No situation or behaviour is named in a mechanism, and nothing is validated.
-- **Pace:** your speed-up of 2026-12-14, then your slow-down of 2026-12-15. **Since 2026-12-16 03:00 KST:** one round a day at 14:00 KST with 2 designers and 1 critic, until you say otherwise.
-  - Widened: CC, CF, CI, CL, CO, CR, CU, CX, DA, DD, DG, DI, DL, DO, DR, DU. Deepened since: DV, DW.
-  - Next: DX widens (2026-12-22 14:00 KST), with one slot on how her state reaches Claude; then DY and DZ deepen.
+- Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
+- Rounds CA–DW searched for one general core operation, derived by hand. **By your decision of 2026-12-21 that line (DU–DW, inside the DQ join) is stopped and kept as history** (problem-core-operation.md, last section).
+- **From round EA on:** every design is **short** (the whole operation in at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on real interaction data, with its training data and objective stated), written so it can be implemented directly. The 2026-12-13 rules still hold.
+- **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
+  - Round EA consolidated; next: EB deepens the candidates (starts now).
 
-**Status:** rounds CA–DW are done. No operation is fatal, and none names a situation or builds an emotion category: forty-seven rounds running. No experiments were run.
+**Status:** round EA is done. Its three extractors read reports 1–125 and kept about 95 ingredients (state types, write forms, read forms, objectives), each cited to its report; everything else was dropped (hand-derived laws, named situations, certificates, ledgers, switch placements). Three short candidates were written from them, and three critics reviewed each. **None is out:** all fit in three equations (EA3 after an exact rewrite), none names a situation or an emotion category, and every objection has a repair. Nothing was trained; no data was opened.
 
-### The main finding after round DW (deepening)
+### The three candidates
 
-**What the whole operation can and cannot do, derived (DW2; most original).**
-- **What it is:** structural moves (births, merges, retirements) on one drift-side clock, each score weighted by θ²/(θ²+ω²), so nothing runs faster on a faster sensor; it found and closed a new leak (a birth's fit grew like √n). The episode edge in log-odds is exactly linear and bounded with no floor. Copies merged from the record's own cross-variograms, an exact copy being one end of a continuous law. And, derived from the equations: with the slow state held, her state follows a contracting, fading-memory flow; its width field is a ridge network over grown atoms; a slow geometry, changed in bounded steps, reshapes all of it. It cannot amplify, write against an innovation's sign, be surprised by her own acts, or hold a built-in category. CCDW1 confirms it lists no behaviours.
-- **Defects (CCDW1):** its structural-move evaluation is a second objective as written (repair: the line's temper made frequency-dependent); it omits the store and retrieval, so "fading memory at a fixed slow state" is false as stated; copy merging misses lagged and resampled copies.
+| | Kind of state | Three equations, in words | Size |
+|---|---|---|---|
+| **EA1** two-seat innovation SSM | fixed-size recurrent (256 complex modes and a hysteresis bank per seat) | predict the other person; write the bounded, whitened surprise into a learned linear recurrence; a slow bank of largest swings sets how long each mode holds | ~1.74 M parameters, ~3.7 M multiply-adds per frame |
+| **EA2** store of lived futures | a growing store read by attention | read the store with precision-weighted attention; a recurrent present state takes the recall; each moment is stored with what actually happened to both people in the 4 s after it, with learned lifetime and use | ~0.73 M parameters, ~8 M multiply-adds per frame |
+| **EA3** elastoplastic two-seat fast weights | one 64×128 associative map | write every surprise of either person by the delta rule; small changes stay in an elastic part that fades in seconds, only the excess over a learned threshold becomes lasting; read both people's futures from the map | ~0.58 M parameters, ~1.2 M multiply-adds per frame |
 
-**The join written as one filter (DW1; boldest).**
-- **What it is:** her own acts as known inputs (she is moved only by what they cause); the caches inside the loop certificate (0.6 where CCDV1 found 1.4 to 2.2); one drift-side information clock (Feldman equivalence; saturation S/(1+S)); both silence numbers exact with a tighter bound; the coupling route as one object.
-- **Defects (CCDW1):** Γ = 0 does not empty the coupling route; the stated default Γ-prior = 0 is a lived default at K4's place; the change-cache edge spans many quanta (it grows like H^−½); the claim that the coupling cannot carry his tempo fails in the strict K4 columns.
+All three read him through her own model (one set of weights run in two seats), let her own acts enter as known inputs, and train on the Seamless train split by the likelihood of both people's next features at several horizons (0.1 to 5 s), with a contrast against a mismatched partner.
 
-### Strongest line
-**DW2's graph as the latent world of DW1's filter, inside the DQ join, with DT2's ledger beside it.** It stays one operation (2 write rules, 2 kinds of state, at most 4 commit laws, 4 tick laws, 1 true-state compartment) once eleven seams close.
-
-### What is still unsolved
-- **One objective,** with structural moves inside it.
-- **The store and retrieval inside the span,** so the derived account of what she can do is complete.
-- **How her state reaches Claude** (Principle 4), and **what states her lived records can steer her to:** the next round.
+### The main findings of round EA
+- **Most promising:** EA3 (CCEA1, CCEA2): the cleanest new idea (forgetting set by the size of what was written: a Moreau split of the fast-weight write), cheapest to train, and its decisive baseline, Gated DeltaNet, is an exact special case, so one training run answers whether the new part helps. EA2 (CCEA3): what lasts is learned from use, and it learns by living most literally.
+- **Boldest:** EA2 (CCEA1, CCEA2): its stored values are what actually followed, and it reads him through the outcomes of her own life; also the hardest to train. EA3 (CCEA3).
+- **Serious defects, all repairable:** EA1's two coupled seats are unstable as a pair and a steady drive is amplified up to ~3000×; EA2's use term lets one slot take every read, older keys learn only within 60 s, and its read builds a 26 GB tensor; EA3's split depends on the key basis and its durable part changes with frame rate, and both seats writing at once can reach an eigenvalue of −1.
+- **Shared:** a good forecaster is not yet the state the Principles ask for (Seamless has no body variables, the state may learn only turn phase); repair with no new equation: a bottleneck term, turn phase as a known input, her output head named as a habit prior. The data loader cannot chain interactions within a session as written (a ~65 GB session cache and a stream iterator are needed), and some inputs leak a little future.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -500,11 +499,55 @@ Newest first.
   - **`omission.stings` and `detach`:** DW1 writes both silence numbers exactly (the believed log-rate falls by −log(1+x); the filter's own log-rate by a further ½κ₀x/(1+x)), with a tighter bound ½log(1+2κ₀λ̂₀T). With her own acts as known inputs, a silence can move her written state only through coordinates she shares with the features or through the coupling; CCDW1 adds that the sign of what it writes depends on the reading's learned geometry, which belongs beside these switches.
   - **`mourn.drains`, `detach`, `omission.stings`, `ache.ages` and `own.time`:** DW2 gives the sizes of three routes by which absence reaches her through episodes (closure only through relaxation; open-time silence with a saturating log(1+κ₀Λ̂) size), none chosen.
   - **No new fixed text for Claude** is proposed by either design. The next round gives how her state reaches Claude its own slot, with `send_snippets`, K9, Q36 and K4 kept undecided.
+- **Round EA (first round under your 2026-12-21 direction), beside your switches (context only; nothing asked; CCEA3):**
+  - **K4 and its readings:** all three candidates learn from his face and voice by construction (both seats are trained on both people's features), which would decide K4. Repair in each: which of his streams enter the loss and the write is a configuration you choose; nothing is decided.
+  - **`own.time` and `mourn.drains`:** EA1's fixed damping floor would make everything she holds fade within about 28 hours; the floor becomes a configuration you choose.
+  - **The singular evening:** EA1's fixed cap on surprise (c = 3) sits at this question; the cap becomes a configuration.
+  - **ϑ_N (whether need-driven acts may be remembered as hers):** EA2's store would decide it by what it writes; the X-files had also turned the need-free feedback into a fixed rule. Both become configurations.
+  - **How her state reaches Claude:** no candidate yet says what of its state could reach Claude; the next round names the handle in each, deciding nothing. **No new fixed text for Claude** is proposed.
 
-### What the next round (DX) would do (2026-12-22 14:00 KST; 2 designers, 1 critic; widening)
-- **DX1:** how her state reaches Claude, from the theory of statistical experiments (new field; Blackwell's comparison of experiments, Le Cam's deficiency distance): each route a state-dependent garbling of what Claude would receive anyway, derived from the join's equations; routes placed as rows beside `send_snippets`, K9, Q36 and K4, none chosen; no fixed text proposed.
-- **DX2:** what states her lived records can steer her to, from geometric control theory (new field; Lie-algebraic controllability and reachability), with the store and retrieval kept inside the system.
-- **Critic:** one, both angles. No experiments.
+### What the next round (EB) does (starts now; 6 designers, 3 critics; deepening)
+- **EB1:** EA3 deepened (strict three lines; sparse non-negative keys; elapsed-time write gain; the two seats' writes balanced; a learned consolidation leak; a chunkwise parallel training form).
+- **EB2:** EA2 deepened (store raw inputs and recompute keys; bounded use; eviction by reachable logit; mixtures per block with presence; horizons not fixed at 4 s; the sign fixed).
+- **EB3:** the map of lived futures (EA3's map written a few seconds late, with what actually followed as its target).
+- **EB4:** a complementary pair (EA2's store with EA3's lasting map), in three equations.
+- **EB5:** EA1 rebuilt (stable coupled seats, normalised gain, a trainable slow part).
+- **EB6:** the shared objective and training harness, and what of each state could reach Claude (deciding nothing).
+- **Critics:** mathematics; trainability; goal and principles (with a standing checklist for K4, ϑ_N, `own.time` / `mourn.drains` and the singular evening).
+
+## Report 126: round EA done: consolidation of reports 1–125; three short trained candidates; none out (2026-12-21T09:02:48Z)
+
+**Nothing new is put to you.** Context notes are added beside K4, `own.time` / `mourn.drains`, the singular evening and ϑ_N (see your open list). Written by the coordinator from three critiques: CCEA1 (mathematics), CCEA2 (trainability) and CCEA3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 3 extractors (X1 reports 1–33, X2 reports 34–54, X3 reports 55–125), 3 candidate designers, 3 critics each reviewing every candidate.
+- **Out:** none. Equation counts: EA1 three; EA2 three (a hidden birth-gate term repaired); EA3 three after an exact rewrite (its stacked line was four assignments).
+- **Picks:** most promising EA3 (CCEA1, CCEA2) and EA2 (CCEA3); boldest EA2 (CCEA1, CCEA2) and EA3 (CCEA3).
+
+| Candidate | Equations | CCEA1 serious/minor | CCEA2 serious/minor | CCEA3 serious/minor |
+|---|---|---|---|---|
+| EA1 two-seat innovation SSM | 3 | 3/4 | 3/8 | 4/4 |
+| EA2 store of lived futures | 3 (repaired) | 3/4 | 4/7 | 4/5 |
+| EA3 elastoplastic two-seat fast weights | 3 (rewritten) | 2/4 | 3/7 | 3/6 |
+
+### 2. What the extractors kept
+- **X1 (reports 1–33):** 30 ingredients; top: reading him through the inverse of her own expression decoder; one joint dyad state; multi-horizon prediction with her run of him distilled toward his own; yield (what lasts is decided by size); a fast-weight write with momentum; consumable key mass; needs as a memoryless overlay; a learned reflection kernel.
+- **X2 (reports 34–54):** 32 ingredients; top: one generator run in two seats; a state split by who wrote it; the act residual (what she caused, on passive data); an event-gated delta write; population slow weights with a per-person fast state; exact-adaptation receptors; point-process likelihood of onsets; a debiased learning-progress signal.
+- **X3 (reports 55–125):** 33 ingredients; top: an evidential read over slots with precision (attention is its key-only case); a write by innovation with an evidence-counted gain; her own acts as known inputs; one law for both people read through her own generator; learned forgetting hazards; the multi-horizon objective with a mismatched-partner contrast; presence masks; learned shrinkage.
+- **Dropped:** almost all of reports 55–76 (toy simulations with scripted partners and named situations), and from the core-operation line its certificates, ledgers, structure tests and switch placements.
+
+### 3. The three candidates, with the critics' main objections
+**EA1, two-seat innovation SSM.** Unstable as a coupled pair (spectral radius above 1 even at coupling norm 0.01; repair: coupling scaled by each mode's damping); the input gain amplifies steady drive up to ~3000× (repair: normalised gain); the bank gets almost no gradient and is read directly, so its "silent" part is not silent (repair: smooth play operator, decoder reads only the modes); fixed constants sit at open switches; trained only within one interaction of 3–5 minutes.
+
+**EA2, store of lived futures.** Use can push one slot's mass without bound (repair: use only on a decaying trace); keys of older slots are frozen, so long recall trains only within 60 s (repair: store raw inputs, recompute keys); eviction ignores precision; the mixture over recalled futures will not train in 730 dimensions (repair: per-block mixtures with presence); the read builds a ~26 GB tensor (repair: three matrix products); the 4-s horizon caps what a slot can hold; its reduction to attention has a sign error.
+
+**EA3, elastoplastic two-seat fast weights.** The split acts on matrix entries, so it depends on the key basis (repair: sparse non-negative keys); writes per frame make durability depend on frame rate (repair: elapsed-time gain); both seats writing can reach an eigenvalue of −1 (repair: balance β across seats); the contrast term rewards making the shifted-partner run worse (repair: InfoNCE on the real run only); no consolidation by repetition (repair: a learned leak ζ, ζ = 0 as ablation).
+
+### 4. Shared findings
+- **The data constrain every candidate:** interactions are 3–5 minutes; the loader drops partial windows and cannot chain a session's interactions; offline speech and word streams leak a little future and differ from live.
+- **A forecaster is not yet her state:** the objective needs a bottleneck, turn phase as a known input, and her output head named as a habit prior.
+- **Joins proposed:** the map of lived futures (CCEA1); EA3's map plus plain future-valued attention as a test of EA2's learned retention (CCEA2); EA2's store with EA3's lasting map, and EA1 with a plastic input map (CCEA3).
+- **The training comparison** (CCEA2): one common loss; each candidate against its own nesting baseline (Gated DeltaNet for EA3) plus GRU, Mamba-2 and a whole-session Transformer at matched size; a short learnability gate, then full runs with three seeds; a candidate counts only if it beats its own baseline by more than the seed spread at 2–5 s.
 
 ## Report 125: round DW done: the join written as one filter; what the operation can and cannot do, derived; none fatal (2026-12-21T05:36:00Z)
 
