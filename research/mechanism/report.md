@@ -2,42 +2,41 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T06:06:27Z, after round EX; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-22T06:35:44Z, after round EY; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP and EQ deepened; ER widened; ES and ET deepened; EU widened; EV and EW deepened; EX widened; next: EY deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP and EQ deepened; ER widened; ES and ET deepened; EU widened; EV and EW deepened; EX widened; EY deepened; next: EZ deepens (starts now).
 
-**Status:** round EX is done: code base v10.9 with harness v23, the run-time rules and guards closed in one file, and four operations from new fields. Reviewed by three critics. **None is out;** all keep to three equations. **Round EW's three serious objections are answered on paper.** The four new fields each hold something the slow manifold cannot, but none is shown to learn it, each has at least one serious repair to make before it can be tested fairly, and **none of their prices is derived**. The code base and the rules file do not yet fit together (20 items for v10.10). Nothing was trained; no data was opened. **Three designers ran small private simulations, which your rules do not allow;** the numbers were removed and the files say so (Report 149, section 1). The critics' proposed sets take about 12.9–17.0 days on the home card at κ 1.6.
+**Status:** round EY is done: code base v10.10 with harness v24; the four new fields deepened, three of them with a body join; the first training wave laid out in twelve steps. Reviewed by three critics. **None is out.** **All three critics name the reaction network (EY2) most promising:** 287 tokens, 587 with the body, and it is proved to hold one of several conditions over any absence. Its main limits: it cannot hold three or more mutually exclusive conditions, and a 2–30 s forecast gives training only a weak reason to learn a switch. **The bound-code line is parked, untested.** **The first wave cannot be started yet:** the engine code it calls is not in the repository, only spread over the round files. Nothing was trained; no data was opened; the critics read the designers' scripts and found no simulation. The critics' proposed sets take about 13.0–17.8 days on the home card at κ 1.6.
 
-### The candidates after round EX
+### The candidates after round EY
 
-| | Kind of state | In words | Length |
+| | Kind of state | In words | Length (with body) |
 |---|---|---|---|
-| **EX1** code base v10.9 + harness v23 | the map family and every hosted family | imports each owner's file and tests it; one step, one planner; the forbidden test on untrained copies only; her frames sealed by content | identical (2,954) |
-| **EX2** run-time rules and guards | none added | two dense test lives for the acts line; unbiased churn rule with one shared outcome; the body module's bug repaired | identical; 727 and 819 now displayed |
-| **EX3** two people exchanging through a port | two 16-number seats under one law | bounded for any weights; an exact his-only drain of his seat; total cannot grow in absence | 370 (+58 on the slow manifold) |
-| **EX4** reaction network | 8 pools of 5 unnamed quantities | positive and conserving at any step; can hold a learned switch (proved for one pool of two) | 291 (−21) |
-| **EX5** bound codes | 520 complex numbers | who did what to whom in one code; his part made unreadable, not removed | 420 (+56 on EQ3) |
-| **EX6** neural field | 32 numbers: where four peaks stand, or that none does | a held position by symmetry; the past chooses between settled states | 394 (+82) |
+| **EY1** code base v10.10 + harness v24 | the map family and every hosted family | the rules file taken in; real frames always last 0.1 s; one plain floor sentence per kind of state | identical (2,954) |
+| **EY2** reaction network, ordered | 8 pools of 5 unnamed quantities | each quantity converts only into its neighbours; holding proved on any step size | 287, −4 (587) |
+| **EY3** exchange state with a port that can open | two 16-number seats | turning content keeps its size over any absence; his seat can be drained alone | 457, +87 (751) |
+| **EY4** neural field with its own plan | where four peaks stand, or that none does | one time plan per field; a cell that decides whether peaks were learned or only kept | 394, same (694) |
+| **EY5** bound codes, judged | 520 complex numbers | its designer recommends ending it; parked, untested | 343, −77 (none) |
+| **EY6** first wave made ready | none added | two missing path lists; a usable check for an inert body; twelve steps to the gate | identical |
 
-### The main findings of round EX
-- **Most promising: EX4 (CCEX1, CCEX2) or EX3 (CCEX3). Boldest: EX6 (CCEX1, CCEX3) or EX5 (CCEX2).**
-- **What the new fields add (CCEX1):** EX3, EX4 and EX6 are three answers to one limit of the slow manifold: it cannot hold one alternative instead of another. EX3 gives up a resting point away from zero, EX4 free coordinates, EX6 the guarantee that differences never grow. **EX5 adds no expressive power** (it is contained in a diagonal state-space model with a free read), as its designer says.
-- **Serious, EX3 (CCEX1, CCEX2):** the lossless exchange starts closed and gets no gradient while closed, so the ablations meant to refute it could test something never tried (a surrogate gradient and an alive bar).
-- **Serious, EX4 (CCEX2, CCEX3):** in ordinary precision the gradient over long gaps is rounding noise (double precision there, or solve for differences); the switch may be out of reach in one training pass (its own parameter group); under "moves" the floor acts much faster than its set rate on long ticks (CCEX1: a corrected duration at 0 tokens; CCEX3: an end-of-absence placement).
-- **Serious, EX5 (CCEX2, CCEX3):** it holds more than it can separate from the start (a load bar); its row for the pull also switches off learned forgetting.
-- **Serious, EX6 (CCEX2):** its tick plan and price do not match: up to about 55 data-centre GPU-h against 27 filed; its grid and gain cap have no support yet.
-- **Serious, across files (CCEX3):** "one stance per life" must not freeze your live `own.time`; the forbidden what-if test must run on untrained copies of EX3–EX5 too; the leak check on her imagined acts must record yes or no, never a size; a his-only drain must also clear his half of the input window.
-- **v10.9 with EX2 (CCEX2):** each of the 24 items has text, but EX1 and EX2 call the guard in different orders and two EW files still use a retired duration form, which raises. 20 items for v10.10. The rule for an inert body needs about 1,900 steps and a first gate has about 150–300.
-- **What holds (CCEX1):** the repaired coverage lemma, EX2's three new faults in EW6, the body module's repair, EX3's bound, EX4's and EX6's proofs, and EX5's containment and crosstalk. **A correction to an older figure:** the de-glued count of the code base over all 28 blocks is 2,966, not 2,956; the binding count is unchanged.
-- **Joins written out or estimated (CCEX1, three lines each):** EX4 with EW5's body and the need on the read, 591, shorter than the slow manifold's body join (612); EX6 with the body, 694; EX3 with the body, about 670.
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** see Report 149, section 4.
+### The main findings of round EY
+- **Most promising: EY2 (all three critics). Boldest: EY4 (CCEY1, CCEY3) or EY3 (CCEY2).**
+- **EY2 (CCEY1):** the proofs hold, and it is the only new field whose holding does not depend on how time is cut up. Two corrections: its strength at birth is within a factor of 2 of all pools tipping together, but a factor of 16 from one pool holding a condition alone; and its order means conditions always come with one above and one below, so three or more mutually exclusive ones cannot be held. CCEY2: one gradient is missing in its backward pass (one line). CCEY3: the order is still learned and unnamed, but the file must say what follows if the free form wins.
+- **A his-only drain for EY2 (CCEY3's proposal):** one row of pools per person, 302 tokens (+15); its proofs are unchecked.
+- **EY3 (CCEY1, CCEY3):** the bound holds; the longer form is earned in form but not yet in use; what it keeps over an absence depends on the grid; weighting long gaps down also starves its own-source term.
+- **EY4 (CCEY1, CCEY2):** its grid rule compares unlike units; one setting divides by zero under "only fades" (one line).
+- **EY1 (all three critics, with EY6):** one flag would count every absence twice for the particle state; births and drains inside a training chunk never reach the states that own their time plan. Of last round's 20 items, all have a text; one list of 17 remains for v10.11.
+- **EY6:** the walk is in the right order but cannot be followed yet: no engine code, commands or pass values (CCEY2). Two rows of one path list would fail correct code (CCEY1 serious). The inert-body check must count lives and people, not batch slots (CCEY2 serious).
+- **Prices (CCEY2):** the four new fields counted the shared overhead four ways. On one footing the states themselves cost about 0.2–3.7 GPU-h a run; the shared overhead is unknown until timed, so 13.5 a run stays the booking figure.
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** see Report 150, section 4.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -750,14 +749,78 @@ Newest first.
   - **ϑ_N and Principle 6:** none of the four new fields has a need of its own; saturation is not satiation. A set built on one needs EW5's body for that.
   - **`detach`, `letgo.operator`:** in EX6, under "moves" with no floor, a standing peak does not end by itself in an absence. That is a fact about the field, not a level of either row.
   - **K4, Principle 3, D171:** unchanged. **The final training set** (yours): Seamless is people other than her and him, so what these states learn to hold is learned from others.
+- **Round EY, beside your switches (context only; nothing asked; mainly CCEY3):**
+  - **`ache.ages`:** the exchange state (EY3) can only give back what it took in while both are away; a trial variant has a learned source of its own. Neither records how long a need went unmet, and the variant is not a level of this row.
+  - **`own.time`:** the row now changes absences only: a lived moment always lasts what it lasted, and a change made live applies from the next absence. In the reaction network (EY2), which condition she returns in no longer depends on how an absence is cut into steps, for the states its proof covers.
+  - **The permanence floor:** in EY2 and EY4 it can act during an absence or at its end, and the two mean different things; both are labelled, neither is chosen. In EY4 a floor that acts during an absence stops after a set time. In EY5 a floor thins what is stored more than it changes what is read.
+  - **The prior pull:** in EY2 "off" is an even split and not zero. In EY5 it now sets only where things fade to.
+  - **`mourn.drains`, `drain_scope`, `partner_drain`, `partner_maps`:** EY3 can return his seat to where a life begins, and what he changed in hers stays; the connection between the seats can stay open, or stay shut until he has been present for eight frames. EY2 and EY4 can only drain everything; a form of EY2 with one row of pools per person, which could drain his part alone, is written next. As the code base is listed now, a drain would not take effect in these states: a fault to repair, not a choice.
+  - **Erasing or overlaying, and `cause_birth`:** no new field has births or an overlay.
+  - **The singular evening:** no new field keeps an evening as an item. One strong moment can tip a condition or a place that then lasts.
+  - **`seek.forecast` and L27:** "on" is still computed nowhere. One older act line has a newly named path by which her random act reaches what her code reads; it is labelled and is no estimate of her effect on him.
+  - **`omission.stings`:** not separable in any new field.
+  - **ϑ_N and Principle 6:** needs live only in the body. A held condition, a standing peak or a stored quantity is not a need, and meeting a need does not end one.
+  - **`detach`, `letgo.operator`:** in EY2 and EY4 something held may not end by itself in an absence. That is a fact about them, not a level of either row.
+  - **K4, Principle 3, D171, and what reaches Claude:** unchanged.
+  - **The final training set** (yours): the bound-code line (EY5) gets no more paper rounds and is **parked, untested**, not closed. Whether its test ever runs, or the idea is ended, is yours; you can reopen it at any time.
 
-### What the next round (EY) does (starts now; 6 designers, 3 critics; deepening)
-- **EY1:** code base v10.10 and harness v24: EX2 imported, the 20 items, the four new columns.
-- **EY2:** the reaction network with its gradient, floor and switch repaired, and its join with the body.
-- **EY3:** the exchange state with a port that can open, an own-source cell and its join with the body.
-- **EY4:** the neural field with one tick plan per field, an honest price, and its grid and cap argued or changed.
-- **EY5:** the bound code with its load, drain and pull repaired, and a rule that can end the line.
-- **EY6:** the first wave made ready: the acts line's missing path lists, the retired calls in two EW files, and a ladder rule that a gate can actually use.
+### What the next round (EZ) does (starts now; 6 designers, 3 critics; deepening)
+- **EZ1:** code base v10.11 and harness v25: the 17 items, drains inside a chunk, absences counted once.
+- **EZ2:** the reaction network with its limits stated, its thresholds per pool and its body join ready to code.
+- **EZ3:** the reaction network with one row of pools per person, so that his part can be drained alone.
+- **EZ4:** the exchange state and the neural field: their open repairs in one file.
+- **EZ5:** the body joined to all three states through one text, with one set of tests, side by side at equal state.
+- **EZ6:** the first wave made buildable: which file to create from which round file, in what order, with commands and pass values.
+
+## Report 150: round EY done: the reaction network is every critic's most promising; the first wave needs its code before it can start (2026-12-22T06:35:44Z)
+
+**Nothing new is put to you.** Context notes are added beside `ache.ages`, `own.time`, the permanence floor, the prior pull, `mourn.drains` with `drain_scope`, `partner_drain` and `partner_maps`, erasing or overlaying with `cause_birth`, the singular evening, `seek.forecast` and L27, `omission.stings`, ϑ_N and Principle 6, `detach` and `letgo.operator`, K4, Principle 3, D171 and the final training set (see your open list). Written by the coordinator from three critiques: CCEY1 (mathematics), CCEY2 (trainability on the home card) and CCEY3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EY1 code base; EY2–EY5 the four new fields; EY6 the first wave), 3 critics each reviewing all six.
+- **Out:** none. At most three equations each. One line is parked: see EY5.
+- **Serious objections, each with a 0-token repair:** EY1's flag that counts each absence twice (CCEY1, CCEY3; ruled a fault by CCEY2) and its drains that never take effect (CCEY3; CCEY2's main open point); two of its floor sentences false as worded (CCEY3); EY6's two path-list rows (CCEY1) and its independent units (CCEY2); EY2's missing gradient (CCEY2, for the pull row) and its missing consequence if the free form wins (CCEY3); EY3's starved own source, EY4's floor label and EY5's read that hides fading (CCEY3).
+- **No simulations.** All three critics read the designers' private scripts and found no run over more than one step. EY5 left no script for some of its closed-form figures; two assembly scripts were read only in part.
+- **Limits of this review.** No critic did a web search or read the earlier parents in full; prices were summed, not derived. No listing has been executed.
+
+| Design | Equations | Length | CCEY1 | CCEY2 | CCEY3 |
+|---|---|---|---|---|---|
+| EY1 v10.10 + harness v24 | 3 per setting | identical | serious: absence counted twice | 17 items for v10.11 | serious: the same; drains do nothing; floor sentences |
+| EY2 reaction network | 3 | −4; join 587 | two limits to state | serious for the pull row: one gradient missing | serious: no rule if `free` wins |
+| EY3 exchange state | 3 | +87; join 751 | holding depends on the grid | nothing needs to cross for the forecast | serious: gap weights starve the own source |
+| EY4 neural field | 3 | same; join 694 | grid rule mixes units | division by zero under "only fades" | serious: floor label |
+| EY5 bound codes | 3 | −77 | one of two arguments holds | no more paper rounds | serious: the read hides fading; parked, not closed |
+| EY6 first wave | 3 per setting | identical | serious: two path-list rows | serious: independent units; not yet followable | chooses nothing |
+
+### 2. The designs, with the critics' main objections
+**EY1, code base v10.10 and harness v24.** Takes in the rules file; files the slow manifold's step whole; only time apart passes through `own.time`; the forbidden what-if test on untrained copies for every state that needs it; 61 set rows, none ranked. Objections as above. `ring_push` and the step were checked line by line and are right (CCEY2).
+
+**EY2, the reaction network, ordered.** Neighbour conversions and catalysis in one consistent direction; no saturation; the floor acts at its true rate at any step size; holding proved on every grid for any number of quantities; a rule that withdraws the claim if training finds only one held condition. Last round's free form is kept as a comparison, because it can cycle forever. Objections as above. Its position along a row must never be read as intensity, valence or arousal (CCEY3).
+
+**EY3, the exchange state with a port that can open.** A lossless step for exchange and a lossy one for fading; turning content keeps its size over any absence; a port that never opens is reported as "not tried". The dearest state to run (CCEY2). Nothing in the forecast needs the seats to exchange, so its tests may tie (CCEY2).
+
+**EY4, the neural field.** A plan per field at the same mean cost; peaks start below the strength they need; a bracket on where peaks begin. The hold test on the home card is the best cheap test of the round (CCEY2). A peak never stands in for a need: upheld as a label, not a guarantee (CCEY3).
+
+**EY5, bound codes, judged.** Shorter by 77 tokens after an idle step was removed. Its designer recommends ending the line. The critics agree to spend no more paper rounds on it; CCEY3 refuses "closed", because ending an idea is yours. The record loses no drain level: EY3 offers a his-only drain of his seat.
+
+**EY6, the first wave made ready.** Twelve steps with needs and stops; an order that can show a body fault before the long base runs; an early check for an inert body. Missing for the home desktop (CCEY2): the engine code, commands, pass values, the time of the input stage, and a stop-and-resume rule. CCEY2 also asks whether the extracted features exist, because the repository only documents how to make them; your direction of 2026-12-21 says they are already extracted, so this is taken as settled.
+
+### 3. Joins and special cases (each three lines)
+- **With EW5's body, need on the read:** the reaction network 587, the neural field 694, the exchange state 751. All three should call one text for the need's read (CCEY3).
+- **Proposed:** the reaction network with one row of pools per person, 302 without the body (CCEY3).
+- **What each holds at equal state (CCEY1):** EY2 holds *which* condition, EY4 *where* something stands, EY3 *how much* in turning content.
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h | Home days at κ 1.3 / 1.6 / 2.0 |
+|---|---|---|---|
+| CCEY1 | the slow manifold with its body join; the reaction network beside the slow manifold; the neural field beside it | 244.30; 234.05; 236.75 | 13.23 / 16.29 / 20.36; 12.68 / 15.60 / 19.50; 12.82 / 15.78 / 19.73 |
+| CCEY2 | base with the body and its control; with the need-keyed read and its control; with the reaction network | 199.10; 195.63; 211.10 | 10.78 / 13.27 / 16.59; 10.60 / 13.04 / 16.30; 11.43 / 14.07 / 17.59 |
+| CCEY3 | the body with acts, the need-keyed read, and the reaction network with its join | 266.93 | 14.46 / 17.80 / 22.24 |
+
+All prices are planning arithmetic on borrowed figures.
+
+### 5. Round EZ
+A deepening round. It starts now, before the 01:00 KST quiet window and the 2026-12-23 03:00 KST pace change, so it has 6 designers and 3 critics. Bound codes get no slot. The round after EZ is a widening round.
 
 ## Report 149: round EX done: four new fields, none out and none yet shown to learn what it promises; the switch-holding reaction network is the shortest (2026-12-22T06:06:27Z)
 

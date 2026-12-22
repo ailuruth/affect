@@ -1741,3 +1741,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EX4 | new: reaction networks | 8 pools of 5 converting quantities | 3 (291) | 0/2/1 | holds a switch (proved for S = 2) |
 | EX5 | new: vector symbolic computing | bound code, 520 complex | 3 (420) | 0/1/1 | inside a diagonal state-space model |
 | EX6 | new: dynamic neural fields | four peaks on learned tori | 3 (394) | 0/1/0 | price up to twice as filed |
+
+## Short-operation round EY (candidates/op-round-EY/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T06:35:44Z)
+
+**Round EY (6 designers incl. code base v10.10 + harness v24; 3 critics CCEY1–CCEY3; nothing trained; none out; EY5's line parked, untested). Most promising: EY2 (all three). Boldest: EY4 (CCEY1, CCEY3) or EY3 (CCEY2).**
+
+| Id | Parent | State | Equations (length; join) | Notes |
+|---|---|---|---|---|
+| EY1 | EX1, EX2 | code base v10.10 + harness v24 | 3 per setting (identical) | 17 items for v10.11 |
+| EY2 | EX4 | reaction network, ordered | 3 (287; 587) | holding proved on any grid; no three-way exclusion |
+| EY3 | EX3 | exchange state, port that can open | 3 (457; 751) | his seat can be drained alone |
+| EY4 | EX6 | neural field, one plan per field | 3 (394; 694) | learned-or-kept cell |
+| EY5 | EX5 | bound code, judged | 3 (343; none) | parked, untested |
+| EY6 | EW5, EW6, EW3, EW4 | first wave made ready | 3 per setting (identical) | engine code still to be written |
