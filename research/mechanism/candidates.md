@@ -1754,3 +1754,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EY4 | EX6 | neural field, one plan per field | 3 (394; 694) | learned-or-kept cell |
 | EY5 | EX5 | bound code, judged | 3 (343; none) | parked, untested |
 | EY6 | EW5, EW6, EW3, EW4 | first wave made ready | 3 per setting (identical) | engine code still to be written |
+
+## Short-operation round EZ (candidates/op-round-EZ/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T06:59:13Z)
+
+**Round EZ (6 designers incl. code base v10.11 + harness v25; 3 critics CCEZ1–CCEZ3; nothing trained; none out). Most promising: EZ2 (all three). Boldest: EZ3 (CCEZ2, CCEZ3) or EZ4's neural field (CCEZ1).**
+
+| Id | Parent | State | Equations (length; join) | Notes |
+|---|---|---|---|---|
+| EZ1 | EY1 | code base v10.11 + harness v25 | 3 per setting (identical) | 27 items for v10.12 |
+| EZ2 | EY2 | reaction network, ready to code | 3 (287; 580 in EZ5's text) | holds only near balance |
+| EZ3 | EY2, CCEY3 | reaction network, one row per person | 3 (300; 607) | his part drained alone, can refill |
+| EZ4 | EY3, EY4 | exchange state; neural field | 3 each (457; 394) | PH-u's birth to repair |
+| EZ5 | EY2–EY4, EW5 | three body joins | 3 each (580 / 670 / 741) | one need read; hold test to repair |
+| EZ6 | EY6 | first wave, buildable | 3 per setting (identical) | 29 files to create |

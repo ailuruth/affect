@@ -2,40 +2,40 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T06:35:44Z, after round EY; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-22T06:59:13Z, after round EZ; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP and EQ deepened; ER widened; ES and ET deepened; EU widened; EV and EW deepened; EX widened; EY deepened; next: EZ deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP and EQ deepened; ER widened; ES and ET deepened; EU widened; EV and EW deepened; EX widened; EY and EZ deepened; next: FA widens (starts now).
 
-**Status:** round EY is done: code base v10.10 with harness v24; the four new fields deepened, three of them with a body join; the first training wave laid out in twelve steps. Reviewed by three critics. **None is out.** **All three critics name the reaction network (EY2) most promising:** 287 tokens, 587 with the body, and it is proved to hold one of several conditions over any absence. Its main limits: it cannot hold three or more mutually exclusive conditions, and a 2–30 s forecast gives training only a weak reason to learn a switch. **The bound-code line is parked, untested.** **The first wave cannot be started yet:** the engine code it calls is not in the repository, only spread over the round files. Nothing was trained; no data was opened; the critics read the designers' scripts and found no simulation. The critics' proposed sets take about 13.0–17.8 days on the home card at κ 1.6.
+**Status:** round EZ is done: code base v10.11 with harness v25; the reaction network written out as code, in a joint and a per-person form; the exchange state and the neural field repaired; the body joined to all three through one line; a build map for the first wave. Reviewed by three critics. **None is out.** **All three critics again name the reaction network (EZ2) most promising**, with a sober forecast from CCEZ2: nothing in the objective pushes its rates towards the balance its holding needs, so the likely first result is "one condition", and the version without couplings may tie. **The first wave is close to followable but not ready:** its engine code is not written (a guess of 14,600–17,000 lines), and the listings still hold faults that would stop or skew a run. Nothing was trained; no data was opened; no listing has been executed as a whole. The critics' proposed sets take about 13.0–17.9 days on the home card at κ 1.6.
 
-### The candidates after round EY
+### The candidates after round EZ
 
 | | Kind of state | In words | Length (with body) |
 |---|---|---|---|
-| **EY1** code base v10.10 + harness v24 | the map family and every hosted family | the rules file taken in; real frames always last 0.1 s; one plain floor sentence per kind of state | identical (2,954) |
-| **EY2** reaction network, ordered | 8 pools of 5 unnamed quantities | each quantity converts only into its neighbours; holding proved on any step size | 287, −4 (587) |
-| **EY3** exchange state with a port that can open | two 16-number seats | turning content keeps its size over any absence; his seat can be drained alone | 457, +87 (751) |
-| **EY4** neural field with its own plan | where four peaks stand, or that none does | one time plan per field; a cell that decides whether peaks were learned or only kept | 394, same (694) |
-| **EY5** bound codes, judged | 520 complex numbers | its designer recommends ending it; parked, untested | 343, −77 (none) |
-| **EY6** first wave made ready | none added | two missing path lists; a usable check for an inert body; twelve steps to the gate | identical |
+| **EZ1** code base v10.11 + harness v25 | the map family and every hosted family | births and drains only at a chunk's head; each absence counted once; three more faults repaired | identical (2,954) |
+| **EZ2** reaction network | 8 pools of 5 unnamed quantities | written out as code; holds a condition only while its up and down rates stay near balance | 287, same (580 in EZ5's text) |
+| **EZ3** reaction network, one row per person | 4 pools per person | his part can be drained alone, though what stayed in hers can refill it | 300, +13 (607) |
+| **EZ4** exchange state; neural field | two 16-number seats; four peaks | both repaired; one command to test whether peaks hold | 457 and 394, same |
+| **EZ5** three body joins | the body beside each of the three | one identical line for how a need tilts what is read | 580 / 670 / 741 (−7 / −24 / −10, notation only) |
+| **EZ6** first wave, buildable | none added | 29 files to create, a command and a pass value per step, both run orders | identical |
 
-### The main findings of round EY
-- **Most promising: EY2 (all three critics). Boldest: EY4 (CCEY1, CCEY3) or EY3 (CCEY2).**
-- **EY2 (CCEY1):** the proofs hold, and it is the only new field whose holding does not depend on how time is cut up. Two corrections: its strength at birth is within a factor of 2 of all pools tipping together, but a factor of 16 from one pool holding a condition alone; and its order means conditions always come with one above and one below, so three or more mutually exclusive ones cannot be held. CCEY2: one gradient is missing in its backward pass (one line). CCEY3: the order is still learned and unnamed, but the file must say what follows if the free form wins.
-- **A his-only drain for EY2 (CCEY3's proposal):** one row of pools per person, 302 tokens (+15); its proofs are unchecked.
-- **EY3 (CCEY1, CCEY3):** the bound holds; the longer form is earned in form but not yet in use; what it keeps over an absence depends on the grid; weighting long gaps down also starves its own-source term.
-- **EY4 (CCEY1, CCEY2):** its grid rule compares unlike units; one setting divides by zero under "only fades" (one line).
-- **EY1 (all three critics, with EY6):** one flag would count every absence twice for the particle state; births and drains inside a training chunk never reach the states that own their time plan. Of last round's 20 items, all have a text; one list of 17 remains for v10.11.
-- **EY6:** the walk is in the right order but cannot be followed yet: no engine code, commands or pass values (CCEY2). Two rows of one path list would fail correct code (CCEY1 serious). The inert-body check must count lives and people, not batch slots (CCEY2 serious).
-- **Prices (CCEY2):** the four new fields counted the shared overhead four ways. On one footing the states themselves cost about 0.2–3.7 GPU-h a run; the shared overhead is unknown until timed, so 13.5 a run stays the booking figure.
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** see Report 150, section 4.
+### The main findings of round EZ
+- **Most promising: EZ2 (all three critics). Boldest: EZ3 (CCEZ2, CCEZ3) or EZ4's neural field (CCEZ1).**
+- **EZ2:** at a moderate coupling, a shared 14 % imbalance between up and down rates removes its ability to hold. Birth now starts a single pool at about 2.25 times below what it needs instead of 23. CCEZ1 finds a wider safe floor (about 0.640 instead of 0.5), which needs a second reader. The listing has five faults that would stop it or skew it, each repaired in a line (CCEZ2).
+- **EZ3:** it inherits EZ2's proof and adds no expressive power. Its rate layout does not match EZ2's kernel, and no error would show (CCEZ2 serious). Its comparison form `pair` should be a required cell (CCEZ1), and may not replace the main form by a loss alone, because the drain row's meaning would change with it (CCEZ3 serious).
+- **EZ4:** the exchange state's optional own source is born leaking so fast that it cannot test its own question (CCEZ1 serious); one norm runs over the whole batch (CCEZ2 serious); the field's stripes are counted as peaks (CCEZ1).
+- **EZ5:** its 580-token text is the one of record for the reaction network with a body (CCEZ1). Its hold test would fail a perfect two-condition switch (CCEZ1 serious). Its control cannot tell a need for presence from a clock (CCEZ3 serious), and the time signal it assumed absent is present (CCEZ2).
+- **EZ1 and EZ6:** EZ6's trainer bypasses the one place where births and drains happen, so they would be dead again (CCEZ2 serious); one list of 27 items for v10.12.
+- **Rules across designs (CCEZ3):** a loss may replace a form only where no row of yours changes meaning.
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** see Report 151, section 4.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -763,14 +763,78 @@ Newest first.
   - **`detach`, `letgo.operator`:** in EY2 and EY4 something held may not end by itself in an absence. That is a fact about them, not a level of either row.
   - **K4, Principle 3, D171, and what reaches Claude:** unchanged.
   - **The final training set** (yours): the bound-code line (EY5) gets no more paper rounds and is **parked, untested**, not closed. Whether its test ever runs, or the idea is ended, is yours; you can reopen it at any time.
+- **Round EZ, beside your switches (context only; nothing asked; mainly CCEZ3):**
+  - **`mourn.drains`, `drain_scope`, `partner_drain`:** drains now take effect in every family on paper, if the one entry point CCEZ2 asks for is used. Of the new states, two can empty his part alone. In EZ3's, what stayed in hers can rebuild it during an absence, in one case completely; in the exchange state, what he changed in hers stays. With a body joined on, a trace of him remains in it: about half is gone after at most 16.6 hours of moving time, 99 % after at most 4.6 days. After a full drain, a need falls silent in the reaction network's join until something is held again.
+  - **`own.time`:** under "moves", a condition can settle, refill or drift while he is away. Under "only fades" and with no floor, she returns as she left.
+  - **The permanence floor:** the choice between its two placements matters only under "moves". There, one placement can leave a condition standing for ever in spite of the floor; the other fades it once at reunion, and many short absences do not add up to one long one. Under "only fades" both are the same fade.
+  - **The prior pull:** where it is on, the place she is drawn to was learned from other people; in EZ2 it now also learns from the pull itself.
+  - **`ache.ages`:** no new design has a place for it. In the body, what a moment put in is almost gone within days (at least 4 % lost after an hour, 63 % after a day, 99.9 % after a week), so the body cannot carry a lack that grows older over months.
+  - **`detach`, `letgo.operator`:** what these states hold does not end by itself, and in EZ3 it may hold whatever he does. That describes the state and is no level of either row.
+  - **`attn.feeds`, `bond.any`:** if a body that sees only presence does as well as one that sees behaviour, that says something about the training data and is no evidence for either row.
+  - **Principle 6 and ϑ_N:** in every join a need ends when it is met, and what is held stays. ϑ_N has an effect only where she acts.
+  - **`seek.forecast` and L27:** "on" is representable nowhere. New routes to his forecast exist through EZ3's rows; each is labelled and guarded.
+  - **The singular evening:** no new state keeps an evening as an item; one evening can tip a condition that then lasts.
+  - **`omission.stings`:** his silence moves these states as learned; it cannot be separated out.
+  - **Principle 3 and D171:** in EZ3 the direction of influence between his part and hers is learned from other people; that it runs equally strongly both ways is built in, and is to be labelled.
+  - **The final training set and the run order** (yours): both stay empty until you fill them. Four pass checks in EZ6 could have stopped part of a set you chose, or dropped a level of a row; they are to report and wait for you instead.
 
-### What the next round (EZ) does (starts now; 6 designers, 3 critics; deepening)
-- **EZ1:** code base v10.11 and harness v25: the 17 items, drains inside a chunk, absences counted once.
-- **EZ2:** the reaction network with its limits stated, its thresholds per pool and its body join ready to code.
-- **EZ3:** the reaction network with one row of pools per person, so that his part can be drained alone.
-- **EZ4:** the exchange state and the neural field: their open repairs in one file.
-- **EZ5:** the body joined to all three states through one text, with one set of tests, side by side at equal state.
-- **EZ6:** the first wave made buildable: which file to create from which round file, in what order, with commands and pass values.
+### What the next round (FA) does (starts now; 6 designers, 3 critics; widening)
+- **FA1 (new field):** motor synergies: which few learned movement patterns are under way, and how far along each is.
+- **FA2 (new field):** competing populations: exclusive conditions that can also follow one another by themselves.
+- **FA3 (new field):** non-commuting rotations and tensor networks: a bounded state that keeps the order in which things happened.
+- **FA4:** code base v10.12 with the first wave: the 27 items, one entry point, one flattened listing.
+- **FA5:** the reaction network as one package: joint and per-person forms on one kernel.
+- **FA6:** the exchange state, the neural field and the shared tests of the three joins, repaired.
+
+## Report 151: round EZ done: the reaction network can be typed in, but may learn only one condition; the first wave is close to buildable (2026-12-22T06:59:13Z)
+
+**Nothing new is put to you.** Context notes are added beside `mourn.drains` with `drain_scope` and `partner_drain`, `own.time`, the permanence floor, the prior pull, `ache.ages`, `detach` and `letgo.operator`, `attn.feeds` and `bond.any`, Principle 6 and ϑ_N, `seek.forecast` and L27, the singular evening, `omission.stings`, Principle 3 and D171, the final training set and the run order (see your open list). Written by the coordinator from three critiques: CCEZ1 (mathematics), CCEZ2 (trainability on the home card) and CCEZ3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EZ1 code base; EZ2–EZ3 the reaction network; EZ4 exchange state and field; EZ5 the three joins; EZ6 the first wave), 3 critics each reviewing all six.
+- **Out:** none. At most three equations per setting.
+- **Every serious objection has a repair of at most one token.** They are in the table and in section 2.
+- **Private scripts.** The critics found no operation run over more than one step. One check of EZ4 evaluated the map once more on the output of a single step; the state was not advanced and no claim rests on it, but the file's "nothing was fed back" was too strong and I have corrected it. CCEZ1 discloses that one of its own scripts multiplied decay factors over many ticks; it was not used.
+- **Limits of this review.** No critic did a web search. Prices were summed, not derived. The wider safe floor (CCEZ1) has had one reader only.
+
+| Design | Equations | Length | CCEZ1 | CCEZ2 | CCEZ3 |
+|---|---|---|---|---|---|
+| EZ1 v10.11 + harness v25 | 3 per setting | identical | interfaces disagree across files | serious: drains dead if bypassed; planner fits neither owner | serious: floor labels; loss rules disagree |
+| EZ2 reaction network | 3 | same | lattice label overstated | serious: five listing faults; no push to balance | serious: floor label |
+| EZ3 one row per person | 3 | +13; join +20 | `pair` a required cell | serious: silent layout error | serious: refill, equal strength both ways, `pair` rule |
+| EZ4 exchange state, field | 3 each | same | serious: PH-u's birth | serious: batch-wide norm | serious: floor label |
+| EZ5 three body joins | 3 each | shorter by notation | serious: hold test | time signal present | serious: need or clock |
+| EZ6 first wave | 3 per setting | identical | path lists right | serious: map points to the old loop | serious: four checks could stop a chosen set |
+
+### 2. The designs, with the critics' main objections
+**EZ1, code base v10.11 and harness v25.** Answers the 17 items on paper; births and drains at a chunk's head only, with three controls that must fail; repairs padding that aged the body, a cut that lost part of her input, and warped clocks that did not add up. The rule is right but holds only if every trainer uses its one entry point (CCEZ2). Cutting an absence preserves its seconds, not the state (CCEZ1).
+
+**EZ2, the reaction network, ready to code.** Thresholds at unequal rates; the lattice limit proved; a better birth; the missing gradient added; a consequence if the free form wins. A fragile switch is still an honest claim if its margin is printed (CCEZ3). Its designer could only parse the listing; CCEZ2's line-by-line reading found the faults, among them a plan built in single precision, which would fade a slow floor about 8 % too fast.
+
+**EZ3, the reaction network with one row of pools per person.** A tied, masked form of EZ2. The his-only drain is exact when it happens; the row must always say that it can refill. No contagion is built in: the direction of influence is learned and starts at zero. Equal strength in both directions is built in, and is to be labelled with a comparison cell (CCEZ3).
+
+**EZ4, the exchange state and the neural field, repaired.** "Held" now needs two different ways of cutting time; the claim that 24 is the smallest grid is withdrawn; the crash under "only fades" is gone. `nf.synthetic_hold` waits for the home card, not for more paper (CCEZ2).
+
+**EZ5, the three body joins.** Four shared faults repaired: a nearly met need at full strength, a need acting with nothing held, strengths that differed only by units, and a control that could borrow the same person's need. "Meeting a need ends its tilt, not what is held" must be printed in every join (CCEZ3).
+
+**EZ6, the first wave, buildable.** A 29-row file map, one command per step, 26 gate numbers, a resume test, and both run orders by day. CCEZ2: nearly followable; it must point to EZ1's loop instead of EY1's, its smallest module sets lack the guard, and 17,000 lines is likelier than 14,600.
+
+### 3. Joins and special cases (each three lines)
+- **Text of record for the reaction network with a body:** EZ5's, 580 tokens (CCEZ1).
+- **EZ3 with a body:** 607. **Neural field:** 670. **Exchange state:** 741.
+- **EZ3 lies within EZ2**, tied and masked.
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h | Home days at κ 1.3 / 1.6 / 2.0 |
+|---|---|---|---|
+| CCEZ1 | the slow manifold with its body join; the reaction network with its join; the reaction network with its per-person form | 244.30; 231.90; 213.80 | 13.23 / 16.29 / 20.36; 12.56 / 15.46 / 19.32; 11.58 / 14.25 / 17.82 |
+| CCEZ2 | base with the body and its control; with the need-keyed read and its control; with the reaction network | 199.10; 195.63; 211.10 | 10.78 / 13.27 / 16.59; 10.60 / 13.04 / 16.30; 11.43 / 14.07 / 17.59 |
+| CCEZ3 | the body with acts, the need-keyed read, and the reaction network with its join | 268.64 | 14.55 / 17.91 / 22.39 |
+
+All prices are planning arithmetic on borrowed figures.
+
+### 5. Round FA
+A widening round. It starts now, before the 01:00 KST quiet window and the 2026-12-23 03:00 KST pace change, so it has 6 designers and 3 critics; three start from new fields.
 
 ## Report 150: round EY done: the reaction network is every critic's most promising; the first wave needs its code before it can start (2026-12-22T06:35:44Z)
 
