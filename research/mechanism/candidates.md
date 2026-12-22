@@ -1936,3 +1936,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FM4 | sign languages | open spans | ending together in reserve |
 | FM5 | the opposite of this search | the strongest graded state | the yardstick for claims |
 | FM6 | critics of round FL | why people turn | needs words: the operator's decision |
+
+## Short-operation round FN (candidates/op-round-FN/) (deepening the rival; design only; table written by the coordinator from three critiques, added 2026-12-22T10:50:47Z)
+
+**Round FN (6 designers; 3 critics CCFN1–CCFN3; nothing trained; none out). All three critics: the rival replaces the operation of round FL, wholly and for both people, on condition that round FO attacks the step that gives her unshown amounts of her own. Most promising: FN1 (two), FN3 (one). Boldest: FN5 (all three). Carried on: amounts and places in one guess, form of critic-CCFN1 §5 with two small repairs (Report 165); the operation of round FL stays as the yardstick.**
+
+| Id | The question | Notes |
+|---|---|---|
+| FN1 | the rival on one page | the form carried on |
+| FN2 | which moods still get a place | no gap; the exact price of a place |
+| FN3 | what one guess forgets | the ties |
+| FN4 | can an amount decide what a look does | yes; slower opens quicker; the push; its while is struck |
+| FN5 | amounts only | unshown amounts of her own; no silent "both" |
+| FN6 | how strongly, as an amount | four shared strengths |

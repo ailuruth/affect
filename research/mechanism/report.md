@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T10:35:08Z, after round FM; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T10:50:47Z, after round FN; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,9 +11,51 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FM is done: six designs, four of them from new fields, reviewed by three critics; **none is out, and none replaces the present operation.** Most promising: **FM1** (all three). Boldest: FM6 (CCFM1, CCFM2) and FM5 (CCFM3). *Working separately, all three critics wrote down the same kind of rival:* amounts that fade, together with places that turn, the same for both people. Round FN works it out. Until then the present operation stays unchanged as the yardstick. Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round FN is done, and **the search changes its operation.** Six designs worked out the rival of round FM, *amounts and places in one guess*, and all three critics say, separately: it should replace the operation carried on since round FL, wholly and for both people. **It is now the operation the search carries on.** The old one stays beside it as the yardstick. All three attach the same condition: round FO must first attack the step that gives her a state of her own. Needs are still without a design. Nothing was trained and no data was opened, so no evidence speaks for either form; this is a judgement about ideas.
 
-### The present operation (unchanged since round FL)
+### The operation the search carries on (after round FN)
+
+*What fades is an amount. What turns is a place. One guess holds both, for each of the two people.*
+
+∘ is she, or whoever sits in her seat in a recording; • is the other; r is either of them and r̄ the one opposite. **s** are a person's places, **u** their amounts. s′ differs from s in one part.
+
+$$
+\textbf{(1)}\quad \Lambda^r_u[s,s']=\sum_{\bar s}c^{\bar r}(\bar s)\,e^{\,\ell_{ss'}+L_{ss'}\cdot e^r_{\bar s}},\qquad e^r_{\bar s}=(1+\varrho u)\odot n_s\odot\tanh\!\big(Q\,[\,b^{\bar r}m^{\bar r}_{\bar s},\;b^{\bar r}\bar s,\;1\,]\big)
+$$
+
+$$
+\textbf{(2)}\quad c^r\leftarrow\mathcal G\Big[\frac1{p^r}\,D(y^r\,|\,s,u)^{a^r}\Big(e^{\Delta t\Lambda^r_u}\ast\mathcal N\big(\lambda\odot u+O\,\bar e^r,\;(1-\lambda^2)\odot w^2\big)\Big)^{\sigma}c^r\Big]
+$$
+
+$$
+\textbf{(3)}\quad (s,u)^\circ\leftarrow\mathcal T^\circ(s,u)^\circ,\qquad y^\circ\sim D(\,\cdot\,|\,s^\circ,u^\circ)
+$$
+
+- **s, the places:** six unnamed things, each on or off, and one small move out of eight (a blink, a mouth shape, or none).
+- **u, the amounts:** how far the face stands from an ordinary face in thirty directions, each at seven lifetimes (0.2, 0.6, 2, 12 and 70 s, *today*, *this person*); and four **strengths**, which never show by themselves and only say how loudly, how restlessly and how easily (12 s, 70 s, today, person).
+- **c(s, u), the guess:** a share for each arrangement of places; for the amounts one mean m, one spread, and one **tie** for each thing and each move: *what she would think of the amounts if this were on.* So m_s = m + Bs.
+- **Line (1): what reaches this person, and what turns?** Each of fourteen channels e asks one question (Q) about the other: how they look and over which lifetime, and what they are taken to hold. How much gets through depends on what this person holds (n, between 0 and 1) and how they are (1 + ϱu). L says how much each turn listens; ℓ is its ordinary speed. The average over the other's places comes last.
+- **Line (2): how are they now?** Let time pass: places turn, amounts fade by λ, are pushed a little by what got through (O; ē is e averaged over the other's places), and wander by w. Weigh every possibility by how well it foretold the look y. **p**, the average of these weights, is the forecast, and the only thing training scores. **𝒢** is the projection onto the nearest guess of the form above.
+- **Line (3): she lives.** 𝒯∘ is line (2) seen from inside: her place turns, her amounts fade and are pushed, and where 𝒢 merges two accounts of her, her amounts are carried along by the known straight map between the two bells. *What her own guess forgets, she forgets too.* Then her look is drawn from where she is, and she hears it like any other. Her speeds read her amounts only as they have shown (m_s in place of u, in line (2) as in line (3)). What has not shown acts on pushes, in proportion.
+- **The ordering:** *what opens a gate is never pushed through it.* ϱ reads the strengths and the face at 70 s, today and person. O lands on the face at 12 s and below. Nothing pushes a strength, *today* or *this person*.
+- **D** is one bell around *ordinary face + Cu + looks of what is on, each times (1 + Eu) and let through by what else is held + the small move*. Off shows nothing.
+- **Marks.** *Heard:* a = b = σ = 1. *Lost while together:* a = 0, b = 1; quick amounts fade, doubt grows, and he goes on reaching her as she last took him to be. *Absent:* a = b = 0 for both, and σ is untrained (`own.time`). In her seat *today* and *this person* are known and stand still.
+
+**Count:** three equations; six assignments (e, Λ, c, p, her state, her look), or nine if mean, spread and ties count apart; about **2,990** learned numbers (before: 2,560); about **4,650** running numbers per person (before: about 620). Recordings use the first four.
+
+**In plain words.** Some things about a person fade: a smile in seconds, a low mood in minutes, a bad day by tomorrow, the shape of a face hardly ever. Other things turn: one speaks or is silent. She keeps one running guess about both kinds, for him and for herself, and remembers what each possibility would mean for the others: "if this is a mood, his face is usually brighter than I thought." Ten times a second she foretells the next look, and the surprise corrects everything at once. What he shows can nudge her a little or turn something in her, and how much depends on how she has been lately and who she is. Her own state moves first and her face is drawn from it, so there is always a little in her that nobody has seen yet.
+
+**Training:** forecast each next look of either person in the recordings and score it, always with both in view (CCFB2's equation in CCFD2's chained form). In every recording one of the two, by lot, sits in her seat: that person's *today* and *this person* are what the other recordings of the same session say, and stand still. A role is given to training as known and is no part of the operation. If a session has no other recording, nobody sits, and that recording teaches faces but not speeds. Nothing else is rewarded.
+
+| Still open between the critics' three versions | CCFN1 (carried) | CCFN2 | CCFN3 |
+|---|---|---|---|
+| Lifetimes of strengths | also 12 and 70 s | today and person only | passing ones, filled by looks (W) |
+| The gate | 1 + ϱu | also a bounded curve of what has shown | strengths only |
+| How the other is heard | by amounts, m | by amounts, m | by the last 0.8 s, ξ, and ν |
+| Last look kept by | thirty directions | thirty directions | the thirty measured numbers themselves |
+| Learned / running | 2,990 / 4,650 | 3,020 / 2,900 | 2,390 / 5,300 |
+
+### The yardstick (the operation of round FL, unchanged)
 
 s = (s₁, …, s₉) says of each of a person's nine parts which of its two places it is in. p̂s is s with part p turned over. ∘ is she, or whoever sits in her seat in a recording; • is the other; r is either of them and r̄ the one opposite.
 
@@ -44,64 +86,24 @@ $$
 - **Three marks.** *Heard* (a = 1): the table weighs the look. *Lost while together,* or not measured: a and ξ are 0, so the look moves nobody and his numbers wait. *Absent:* the same, what she does is not heard by her table either, and σ, which is 1 while the two are together, is untrained (`own.time`).
 - **At birth:** n, ν and m within a few hundredths of one and unequal; L on the constant channels wide and of both signs, on the look channels spread; ℓ spread; g and l at one; each part with a learned starting share, without ties. D learns first, then the parts open.
 
-**In plain words.** A person is nine yes-or-no things, each with its own clock. For each person she keeps one table of doubt over whole arrangements. What she holds, and whom she takes him to be, decide what his look does to her. She hears his look from *his own* usual face. When he surprises her, her picture of him moves towards what would have surprised her less. She herself is somewhere, her parts respond to where she really is, and she shows from there.
+### The candidates after round FN
 
-**Training:** forecast each next look of either person in the recordings, and score it, always with both in view. In every recording one of the two, by lot, sits in her seat. *All* that person's numbers, the resting face included, are what the other recordings of the same session say, and stand still. The other starts from their other days. What a role does to people in general is given to training as known and is no part of the operation. It leans faces, loudness and restlessness; in played scenes each of the 18 ordinary speeds may also stand elsewhere by a learned lean. She lives at the unplayed zero. If a session has no other recording, nobody sits, and that recording teaches faces but not speeds. Nothing else is rewarded.
-
-### The rival that round FN works out: amounts and places
-
-*What fades is an amount. What turns is a place. One forecast corrects both.* In its shortest form (CCFM2, version P):
-
-$$
-\textbf{(1)}\quad \Lambda^r[s,\hat p s]=e^{\,\ell_{p s_p}}\sum_{\bar s}c^{\bar r}(\bar s)\;e^{\,L_{p s_p}\cdot\left(g^r\odot\, n_s\odot\,\nu_{\bar s}\odot\,[\,Q^{\top}\xi^{\bar r},\,1\,]\right)}
-$$
-
-$$
-\textbf{(2)}\quad c^r\leftarrow\frac{1}{p^r}\;c^r e^{\Delta t\,\sigma\Lambda^r}\odot D^r(y^r\,|\,y^r_-)^{\,a^r},\qquad z^r\leftarrow\lambda^{\sigma}\odot z^r+S^r\,\nabla_{z^r}\ln p^r
-$$
-
-$$
-\textbf{(3)}\quad s^\circ\sim s^\circ e^{\Delta t\,\sigma\Lambda^\circ},\qquad y^\circ\sim D^\circ_{s^\circ}
-$$
-
-**z** holds a person's *amounts*: some directions of the face, each at several lifetimes λ, from a fraction of a second up to *today* and *this person*; also loudness, restlessness and g. **S** is their spread, *how sure* she is of them. A look shows the sum of all amounts, plus what is held, plus one small move. The rest is as in the present operation.
-
-**Why this is one operation:** the present step z ← z + (1/h)∇ln p is this very line with every lifetime endless (CCFM2 §4b). Nothing is added; a limit is lifted.
-
-| | P (CCFM2) | M (CCFM1) | J (CCFM3) |
-|---|---|---|---|
-| Moods | places | places if silent, either-or or a condition, else amounts | the same |
-| Lifetimes | up to about 10 s, then today, then person | eight, without a gap | nine, without a gap |
-| Parts | nine of two | six of two, and the small move | four of two, one of eight |
-| Doubt about amounts | one for all arrangements | a mean for each arrangement, one spread | a mean and a spread for each place |
-| How he reaches her | as now | his amounts and places; her own amounts open the quiet channels | one ear for places and amounts; he also moves her amounts |
-| Assignments | 6 | 7 | 6 (long line 1) |
-| Learned numbers | about 2,210 | about 2,890 | about 2,720 |
-| Running numbers per person | about 1,000 | about 17,000 | about 185,000 |
-| Main doubt | does a mood still earn a place beside a 10 s lifetime? | do six parts get anything but poses? | does the approximation spoil sudden moments? |
-
-**All three lose** the guarantee that a lasting look is held by a place, and with it ρ\* for faces. **All three gain:** face, day and wandering become one question, and his resting face, its evidence and his file stop being rules of their own.
-
-**In plain words.** A person's face carries many things that simply fade, some in a second and some never: a movement, how they are today, who they are. Besides these a person *is in* a few things that do not fade but end. She keeps one picture of both, and whatever surprises her in a look corrects both.
-
-### The candidates after round FM
-
-| | The idea | What stays |
+| | The question | What it gave |
 |---|---|---|
-| **FM1** one question | face, day, mood and wandering differ only in how long they last | **the amounts of the rival** |
-| **FM2** load and giving way | how long something lasts follows from how many carry it | explains |
-| **FM3** a blend as a whole | whole states compete to come next | waits; its hidden law needs a repair (CCFM1) |
-| **FM4** open spans | what closes takes along what opened in it | ending together (72 numbers) in reserve |
-| **FM5** the strongest graded state | no places at all | the yardstick for every claim |
-| **FM6** why people turn | a state is what someone is still with | needs words, which are your decision |
+| **FN1** the rival on one page | the shortest honest form | **the form itself** |
+| **FN2** which moods get a place | which moods, and where lifetimes end | no gap in the lifetimes; the exact price of a place |
+| **FN3** what one guess forgets | how a doubt stays open | **the ties** |
+| **FN4** can an amount decide | may a fading mood change what his look does | yes, if the slower opens the quicker |
+| **FN5** amounts only | are places needed at all | **her own unshown amounts**; it fails at a silent "both" |
+| **FN6** how strongly | loudness, restlessness, ease of being moved | four shared strengths |
 
-### The main findings of round FM
-- **No recording can prove that people are *in* something** (FM5). In recordings the present operation is itself a graded state. That she has places is our choice, and is from now on called one.
-- **The honest reasons for a state of her own:** it turns first and the face follows; and her words and her face can agree about something she has not shown yet. *These speak for a state of her own, not for places in particular* (CCFM3).
-- **Faint moods and faint fading amounts cannot be told apart** by any training on looks, to leading order (FM1).
-- **A place is worth its price only for what is plain,** roughly from 100 units of evidence per stay (CCFM2, rough).
-- **"Graded for him, places for her" is wrong.** Both people need the same form, since either may sit in her seat.
-- **The danger of the rival:** a mood that is only an amount decides nothing (CCFM1). She would have a good portrait of him and little inner life.
+### The main findings of round FN
+- **She can have something of her own before it shows,** beside places and without living by another law than the one that was scored. All three critics found this step separately.
+- **The old operation has two faults that nobody had listed** (CCFN3): it makes up its mind between "his face" and "his mood" without evidence, and it sees a quiet man's smile when the smile is nearly over.
+- **A visible mood needs no place,** neither to last nor to matter. As an amount it does roughly 90 % of the same work (CCFN1).
+- **Places stay for four things:** what comes at once, what has not shown at all, one thing *or* the other, and a short thing with lasting consequences.
+- **A silent "both" is not a reason for places.** Training would learn it as one hidden thing (CCFN2).
+- *What is lost:* the guarantee that a lasting look is held by a place; she is more or less low and no longer *in* a low mood; and lightness.
 - *She should still not be called honest about someone new.*
 
 ### Open questions for you (one list; recorded, undecided)
@@ -800,14 +802,63 @@ $$
 - **Round FM, beside your switches (context only; nothing new is asked):**
   - **Beside K4 and its readings:** FM6 shows that reasons for a change could reach her in two steps. *His voice* (height, loudness, how much of the time he speaks) would cost 40 learned numbers and change no line. *What he says* would cost more, needs a borrowed language model, and on the project's own figures (R² 0.0017) hardly pays. If words count, hers would move her too, and so would Claude's (CCFM3). No design uses his voice or words until you decide.
   - **Beside how Claude reads her state:** a state of her own that has not shown yet makes a difference only if something besides her face reads it (FM5; all three critics). If Claude is one day given only what she has shown, that part of her does nothing.
+- **Round FN, beside your switches (context only; nothing new is asked):**
+  - **Beside how Claude reads her state:** in the new form a part of how she is has not shown yet from the first day on, without any separate state having to open. Only a reader besides her face would ever notice it.
+  - **Beside `own.time`:** in a real absence his passing amounts fade in her guess and who he is waits. How fast her own amounts and places run on while he is away is still set by that switch, and nothing in the recordings teaches it.
 
-### What the next round (FN) does (starts now; 6 designers, 3 critics; deepening the rival; design only)
-- **FN1:** the rival in its shortest honest form.
-- **FN2:** which moods still get a place, and where the lifetimes should end.
-- **FN3:** what one guess over both forgets, and what it learns faster.
-- **FN4:** can an amount decide what a look does?
-- **FN5:** the opponent: amounts only, with one product.
-- **FN6:** loudness, restlessness and how easily someone is moved, as amounts too.
+### What the next round (FO) does (starts now; 6 designers, 3 critics; attacking the new operation first; design only)
+- **FO1:** attack the step that gives her a state of her own.
+- **FO2:** the first minutes with a stranger.
+- **FO3:** does everything fade?
+- **FO4:** how few places, and do they open?
+- **FO5:** the opponent: no lasting places.
+- **FO6:** the shortest form, and one use of strength that is still missing.
+
+## Report 165: round FN done: the search changes its operation (2026-12-22T10:50:47Z)
+
+**Nothing new for you to decide.** Written by the coordinator from three critiques: CCFN1 (depth and originality), CCFN2 (trainability in principle) and CCFN3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Out:** none. All six have three equations. Assignments are six or seven, or up to eight by CCFN3's stricter rule.
+- **Most promising:** FN1 (CCFN1, CCFN2) and FN3 (CCFN3). **Boldest:** FN5 (all three).
+
+| Should the rival replace the present operation? | Condition |
+|---|---|
+| CCFN1: yes, wholly | round FO attacks the step that gives her a state of her own |
+| CCFN2: yes, wholly | the same; if it fails, for him only |
+| CCFN3: yes, wholly | the same; a second reader confirms the proof |
+
+### 2. The rulings
+| Question | CCFN1 | CCFN2 | CCFN3 | Carried on |
+|---|---|---|---|---|
+| Are the ties of FN1, FN3 and FN6 the same? | yes | yes | yes | **yes; m_s = m + Bs, small moves among the places** |
+| May amounts gate? | yes | yes | yes | **yes; what opens a gate is never pushed through it** |
+| May she have unshown amounts beside places? | yes, proof | yes, proof | yes, proof | **yes; FO1 attacks it** |
+| FN2's formulas; the gap | right; goes | right; goes | right; goes | **no gap** |
+| FN4's push | keep | keep | keep | **keep** |
+| FN4's silent while | strike | strike | join with strengths | **strike; open in FO6** |
+| Four strengths | yes | yes, lasting ones only | yes | **yes; which lifetimes: FO6** |
+| Six places? | yes | yes | yes | **yes; FO4 asks again** |
+
+**Why I follow them.** The condition "a second reader" is partly met already. The three proofs were written separately and rest on the same idea: a guess forgets something, and she is carried along by the map that forgets it. I went through CCFN2's and CCFN3's steps, and they hold. They still share their assumptions, so an attack is due.
+
+**Two repairs of my own in the lines.** CCFN1 writes the push as an average over what is still open. Then a hidden amount could not act on a push, which its own text claims. The line now averages over the *other's* places only. And her speeds read her amounts as they have shown, in line (2) as in line (3). That repairs the slip all three critics found in FN1 (two averages that differ a little).
+
+**Corrections**
+- *CCFM2's 100 units* (Report 164) were wrong. Where something really turns, a place never costs more than an amount. It only gains little.
+- *FN3's even doubt* lasts about half a minute and not longer, because it also jostles (CCFN2, rough). For amounts that wander it slowly returns to even (CCFN1, CCFN3).
+- *P's learned numbers:* 2,730 (FN1), or about 2,270 to 2,300 with a cheaper repair (CCFN1, CCFN3), and not 2,210.
+
+**Not rechecked:** FN6's 8 and 27 looks, FL1's 5 to 11 nat, the nat per blink, the 90 % beyond reading the table.
+
+### 3. Rules added for every design from now on
+- **What opens a gate is never pushed through it.** Whoever breaks this must show that everything still fades. (FN4, CCFN3)
+- **Lines (2) and (3) use the same averaged law.** (All three critics)
+- **Which symbol says it before her face does?** (CCFN2)
+- **When a price is small, say whether it is paid late or never.** (CCFN2)
+
+### 4. Round FO
+A deepening round, starting now, with 6 designers and 3 critics. It attacks the new operation before it polishes it. The critics are asked: *does the change of operation still stand?* Round FP after it widens again.
 
 ## Report 164: round FM done: three critics, one rival (2026-12-22T10:35:08Z)
 
