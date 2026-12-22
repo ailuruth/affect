@@ -1728,3 +1728,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EW4 | EV4 | unnamed categories; J-cat-b; J-cat-b·n; J-sm·cat | 3 (546; 704; new 793, 701) | 1 (shared)/0 | rules ordered |
 | EW5 | EV5 | need family first-wave freeze | 3 (identical) | 0/0 | eight named sets, none chosen |
 | EW6 | EV6 | acts line hosted | 3 (1,020; 725) | 1 (shared)/0 | coverage guard to be repaired |
+
+## Short-operation round EX (candidates/op-round-EX/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T06:06:27Z)
+
+**Round EX (6 designers incl. code base v10.9 + harness v23, four from new fields; 3 critics CCEX1–CCEX3; nothing trained; none out). Most promising: EX4 (CCEX1, CCEX2) or EX3 (CCEX3). Boldest: EX6 (CCEX1, CCEX3) or EX5 (CCEX2).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEX1/CCEX2/CCEX3) | Notes |
+|---|---|---|---|---|---|
+| EX1 | EW1 | code base v10.9 + harness v23 | 3 per setting (identical) | 0/list of 20/2 | imports owners' files |
+| EX2 | EW6, EW4, EW5 | run-time rules and guards | 3 (identical) | 0/0/1 | coverage guard repaired |
+| EX3 | new: port-Hamiltonian systems | two seats exchanging through a port | 3 (370) | 1/1/shared | bounded for any weights |
+| EX4 | new: reaction networks | 8 pools of 5 converting quantities | 3 (291) | 0/2/1 | holds a switch (proved for S = 2) |
+| EX5 | new: vector symbolic computing | bound code, 520 complex | 3 (420) | 0/1/1 | inside a diagonal state-space model |
+| EX6 | new: dynamic neural fields | four peaks on learned tori | 3 (394) | 0/1/0 | price up to twice as filed |
