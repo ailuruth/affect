@@ -2128,3 +2128,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GB2 | a turn leaves a fading mark | in: a usual length, no beat |
 | GB3 | a turn read backwards | true fault, cure too weak; first in reserve |
 | GB4 | a pace set by the other | reserve; "goes as it came" gets two conditions |
+
+## Short-operation round GC (candidates/op-round-GC/) (one question, one weeding, two empty pages; design only; table written by the coordinator from three critiques, added 2026-12-22T15:15:31Z)
+
+**Round GC (4 designers; 3 critics CCGC1–CCGC3; nothing trained). Most promising: GC2 (three). Boldest: GC3 (three). Carried on: without H, without κ at 12 s, small moves end at a common speed; six assignments, about 1,922 learned (Report 180).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GC1 | sixteen ties between her things and his | works; first in reserve |
+| GC2 | weeding | H, two rules, a miscount out; E stays until read |
+| GC3 | substances that use each other up | no rival; names the gap; waits with needs |
+| GC4 | a living mixture | no rival; one entry with GB4 |
