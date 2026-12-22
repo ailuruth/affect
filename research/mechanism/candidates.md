@@ -1637,3 +1637,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EP4 | EO5 | contingency, final | 3 (285, identical) | 1/0 | sustained bleed owed |
 | EP5 | EO6 | influence, final | 3 (567, +3.3 %) | 1/0 | leverage and ridge owed |
 | EP6 | EO3 + EO5 | timed contingency (J-tc) | 3 (560 / 663) | 0/0 | clock per person |
+
+## Short-operation round EQ (candidates/op-round-EQ/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T02:22:51Z)
+
+**Round EQ (6 designers incl. code base v10.2 + harness v16; 3 critics CCEQ1–CCEQ3; nothing trained; none out). Most promising: EQ6 (CCEQ1, CCEQ3) or EQ2 (CCEQ2). Boldest: EQ5 (all three).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEQ1/CCEQ3) | Notes |
+|---|---|---|---|---|---|
+| EQ1 | EP1 | code base v10.2 + harness v16 | 3 per setting (identical) | 0/0 | guard must admit EQ5 (CCEQ2 serious) |
+| EQ2 | EP2 | test-time memory with her acts, frozen | 3 (723 / 805) | 0/0 | span only as gate cells |
+| EQ3 | EP3 | Koopman, frozen | 3 (285, identical) | 0/0 | `learned` separable |
+| EQ4 | EP4 | contingency, frozen | 3 (285, identical) | 0/0 | three-layer bleed repair |
+| EQ5 | EP5 | influence, frozen | 3 (618, +9.0 %) | 0/0 | exact partial solve |
+| EQ6 | EP6 | timed contingency, final | 3 (560 / 663, identical) | 0/0 | J-tc-inn with compensator |
