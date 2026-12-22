@@ -1832,3 +1832,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FE4 | FD1, FD5 | doubt that parts share | reserve |
 | FE5 | FD6, FD2 | small acts that do not add up | already within the table |
 | FE6 | FD4, FD5 | what a look has come to do | his own dictionary goes to FF5 |
+
+## Short-operation round FF (candidates/op-round-FF/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T08:44:01Z)
+
+**Round FF (6 designers; 3 critics CCFF1–CCFF3; nothing trained; none out). Most promising: FF4 (all three). Boldest: FF5 (all three). Carried on: the operation in the summary of report.md, three equations and six assignments.**
+
+| Id | Builds on | The idea | Notes |
+|---|---|---|---|
+| FF1 | FE1, FE2 | what is seen needs no witness | marks leave the rates; training questions |
+| FF2 | FE1, FE4, FE5 | where, but not how fast | alternative for how parts hear each other; tested in FG5 |
+| FF3 | FE1 | what only she knows | rates read guesses; pair set aside |
+| FF4 | FE3, FE4 | a first use for hidden things | hearing is the read turned round |
+| FF5 | FE6 | his own dictionary | resting face and loudness in z |
+| FF6 | FE3 | cases that follow one another | reading of order; turned aim in reserve |

@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T08:28:38Z, after round FE; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T08:44:01Z, after round FF; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,53 +11,53 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FE is done: six designs deepened one operation, reviewed by three critics; **none is out.** All three critics name **FE1** most promising. Two name FE3 the boldest and one FE6. Two critics, working apart, wrote the same operation in three equations and six assignments, and **the search carries it on.** Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round FF is done: six designs tested and changed the one operation, reviewed by three critics; **none is out.** All three critics name **FF4** most promising and **FF5** the boldest, and all three wrote nearly the same operation: again six assignments, with one table fewer. They differ in one place, how parts of her hear each other. Needs are still without a design. Nothing was trained and no data was opened.
 
-### The operation the search carries on (from FE1, as CCFE1 and CCFE2 shortened it)
-
-$$
-\textbf{(1)}\quad u^r=\frac{z^r_{1:8}}{z^r_{9:16}}\odot Q^{\top}\xi^{\bar r},\qquad \Lambda^r[k,i]=e^{\,L_{ki}\cdot(\omega^r,\,\omega^{\bar r},\,u^r)}\prod_{q}\big(M^{q}_{ki}\cdot c_q\big)
-$$
+### The operation the search carries on (after round FF)
 
 $$
-\textbf{(2)}\quad c^r\leftarrow\mathrm{norm}\Big(c^r e^{\Delta t[\,\sigma\Lambda^r+\mathrm{diag}(E\xi^r+h^rFu^r)]}\Big),\qquad z^r\leftarrow z^r+v^r\Delta t\,\psi\big(\xi^r,\xi^{\bar r},c^r,c^{\bar r}\big)
+\textbf{(1)}\quad u^r=g^r\odot Q^{\top}\xi^{\bar r},\qquad \Lambda^r[k,i]=e^{\,\ell_{ki}+L_{ki}\cdot u^r}\prod_q\big(M^q_{ki}\cdot c_q\big)
 $$
 
 $$
-\textbf{(3)}\quad p\big(Y^r_j\mid Y^r_{<j}\big)=\sum_{s}c^r(s)\,D(s,\eta^r)_j,\qquad s^\circ\sim s^\circ e^{\Delta t\,\sigma\Lambda^\circ_s}
+\textbf{(2)}\quad c^r\leftarrow\mathrm{norm}\Big(c^r e^{\Delta t[\,\sigma\Lambda^r+h^r\mathrm{diag}(Fu^r)]}\odot\big\langle D^r_s(y^r\,|\,y^r_-)\big\rangle\Big),\qquad z^r\leftarrow z^r+v^r\Delta t\,\psi\big(\xi^r,\xi^{\bar r},c^r,c^{\bar r}\big)
+$$
+
+$$
+\textbf{(3)}\quad p\big(y^r\,|\,\text{shown before}\big)=\sum_s c^r(s)\,D^r_s(y^r\,|\,y^r_-),\qquad s^\circ\sim s^\circ e^{\Delta t\,\sigma\Lambda^\circ}
 $$
 
 Six assignments (u, Λ, c, z, read, s), five of them trained. The diagonal of Λ makes each row sum to zero.
 
 - **r** is a person and r̄ the other; ∘ marks her. **c** is the guess about a person: four pools of five shares, each share saying *how sure*. **s** is where she herself is: one place in each pool.
-- **ξ** is what a person shows, with one entry more that is 1 while that person is seen (CCFE3), so a still face can say something. ξ is zero when the person is not seen. **ω** is *seen*, *hidden* or *absent*, one mark per person.
-- **Λ** says how fast each place turns into each other place. The marks and his acts drive it, and so does the average over what is held elsewhere (q: her three other pools, and the four pools held for him). No pool reads itself.
-- **E** is what a person's own look tells about that person. **F** is what the partner's look tells, and **h** is 1 only in recordings and only while r is withheld from the model.
-- **z** holds the numbers that belong to this pair. In living only his are written. His row reads her guess about herself, never her place.
-- **σ** is 1 while the two are together. Apart, it is untrained (`own.time`).
+- **y** is what a person shows in the newest 100 ms, in fixed measured numbers, and **y₋** what the same person showed just before. **ξ** sums up a person's last 0.8 s and has one entry that is 1 while that person is seen.
+- **D** says how someone at places s would look next. It is a bell curve around C_s + κ⊙(y₋ − C_s), with C_s = b + P(l⊙μ_s), shifted by the scene η. Without a y₋ it stands on C_s at its full width. **⟨D⟩** averages it over where the person's other pools may be, and is 1 while the person is not seen. The same D foretells a look (line 3) and hears it (line 2).
+- **Λ** says how fast each place turns into each other place: a base speed ℓ, what the other's look does (L), and an average over what is held elsewhere (M; q runs over the person's three other pools and the four held for the other). No pool reads itself. All rates read guesses, hers too.
+- **z** holds the numbers of this pair, each with its evidence: **b** the resting face, **l** how loudly the person shows, **g** how much each channel of the other's look moves them. ψ reads the guess from before the look is heard. In living only his are written. His row reads her guess about herself, never her place.
+- **F** is what the partner's look tells, used only in recordings while a person is withheld from the model (h = 1). **σ** is 1 while the two are together; apart, it is untrained (`own.time`).
 
-**In plain words.** What a person shows tells about that person. What the other one does *moves* that person. She keeps a guess about him, a guess about how she herself looks, and a place where she really is. One learned table drives all three.
+**In plain words.** What a person shows tells about that person, and she hears it with the same description she would use to foretell it. What the other one does *moves* that person. She keeps a guess about him, with a few numbers of his own, and a guess about how she herself looks. And she is somewhere. Her words come from there.
 
-**Training:** forecast held-back behaviour of either person in the recordings, piece by piece (CCFB2's objective, chained). Nothing else is rewarded.
+**Training:** forecast each next moment of either person in the recordings, and score it. Some stretches are hidden. Nothing else is rewarded.
 
-### The candidates after round FE
+### The candidates after round FF
 
-| | The idea | What stays | Main weakness |
+| | The idea | What stays | What is set aside |
 |---|---|---|---|
-| **FE1** guess and course | she is somewhere, beside a guess of how she looks | the frame of the operation | from outside, nobody could tell her place from a guess, in the simplest case |
-| **FE2** what fixes the quantities | when "told" and "changed" mean one thing | every rate is read with its range | nothing she never shows can be settled |
-| **FE3** a case that lasts | a past governs as long as she comes back to it in time | a pool of five may become this by itself | recordings of minutes may hold too few cases |
-| **FE4** shared doubt | parts pass on how well each foresaw what came | held in reserve | no pull at birth; her picture of him never reached her |
-| **FE5** small acts | small acts fade only through a place she returns from | the table can already do it | the recordings pay very little for it |
-| **FE6** what a look does | a small dictionary about him | what *his own* look says, as numbers for the pair | eight assignments |
+| **FF1** what is seen needs no witness | score her in the condition she will live in | a shorter rate; the questions training must ask | – |
+| **FF2** where, not how fast | parts draw each other, or hurry each other | the first alternative to the averaged product; a way to read trained tables | haste |
+| **FF3** what only she knows | what she does must be heard, or come from a place | her rates read her guess | doubt about him read twice |
+| **FF4** a first use | to hear is to foretell, turned round | the hearing | its number β |
+| **FF5** his own dictionary | his resting face and loudness, in the hearing | both, inside z | her looks as an experiment |
+| **FF6** cases that follow | order is already in the table | a way to read order from the weights | the turned aim, first in reserve |
 
-### The main findings of round FE
-- **What is seen needs no witness (CCFE1 and CCFE2, independently).** His look *tells* about her only while the model cannot see her. While she is seen, his effect on her must be learned as change, and change is what she lives by.
-- **Known things are learned first (CCFE2).** If the state already knows a hidden thing, using it pays from the first step. If it must infer the thing from its own effects, there is no pull at birth and little pay when the effect is weak. Every new hidden thing needs a first use.
-- **Another part may decide where she is drawn, not how fast she leaves (CCFE1; I rechecked the proof).** That is the exact condition under which her doubt stays honest when parts of her hear each other.
-- **Averaged rates are better than shares in an exponent,** but they rule out false firmness only for a single voice. With seven voices the threshold is nearly the same (CCFE1; rechecked).
-- **A still face must be able to say something (CCFE3; rechecked for its simple case).** FD5 and most designs of this round forbade it without saying so.
-- **In living, her looks work like an experiment on him (FE6; CCFE1 agrees, with a condition).** So living can teach what recordings cannot.
+### The main findings of round FF
+- **She must hear a look as she would show it (FF4, FF5; all three critics).** Otherwise training books "I expected this look" as his influence on her, and in living that pushes her the wrong way. It also lets two models with the same forecasts give her two different lives (CCFF3; I rechecked the example).
+- **Where her place changes what is heard, it does so by exactly the amount the forecast is wrong about her (FF3).** So her place earns its length only through what nobody hears, above all her words.
+- **The read must know the person's own last look (FF5; all three critics agree).** Otherwise training first spends her inner parts on copying the present face (CCFF2).
+- **Other parts keep her doubt exact if and only if they offer places at a steady rate (FF2).**
+- **A plain pool already holds every order of conditions,** and knows what comes next but not when (FF6).
+- **The largest open point is about the data (CCFF2):** in clips of three to five minutes, training may spend the pools on who is speaking and leave the slow ones nearly empty.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -731,14 +731,59 @@ Six assignments (u, Λ, c, z, read, s), five of them trained. The diagonal of Λ
 - **Round FE, beside your switches (context only; nothing new is asked):**
   - **Beside "may living with him change how she herself is moved?":** FE3 shows that a version of this already fits the standing rule. While a case stands, it decides what his next act does to her, and he can bring her to live by another case. The law itself stays as trained (CCFE3).
   - **Her own acts and herself:** the operation carried on says that what she shows never changes her. This is a choice of form. FE2 and CCFE3 have a longer version that lifts it.
+- **Round FF, beside your switches (context only; nothing new is asked):**
+  - **Beside `own.time`:** no recording contains a person who cannot see the other (FF3). "Hidden" in training only means hidden from the model. So the speeds learned there are those of someone in company, and nothing learned says how she is when alone.
+  - **Beside your question on living and herself:** what living may teach stays the numbers about him. They now also hold his resting face and how loudly he shows things.
 
-### What the next round (FF) does (starts now; 6 designers, 3 critics; deepening; design only)
-- **FF1:** what is seen needs no witness: does his effect really move into change?
-- **FF2:** where, but not how fast: which ways of hearing each other keep doubt honest?
-- **FF3:** what only she knows, and when not knowing matters.
-- **FF4:** a first use for hidden things.
-- **FF5:** his own dictionary, and her looks as an experiment.
-- **FF6:** cases that follow one another, and an act whose aim turns.
+### What the next round (FG) does (starts now; 6 designers, 3 critics; widening; design only)
+- **FG1** (new: music and metre): knowing *when*, and not only what comes next.
+- **FG2** (new: acting and the mask): what she shows may differ from what she holds, and may come to change her.
+- **FG3** (new: structures that hold themselves up): parts that support each other last longer, with honest doubt.
+- **FG4** (new: animals pulled two ways): opposed pulls bring out a third thing.
+- **FG5** (deepening): how parts hear each other, product against draws.
+- **FG6** (deepening): hearing as foretelling: drift, faint slow conditions, and his dictionary.
+
+## Report 157: round FF done: to hear is to foretell, turned round (2026-12-22T08:44:01Z)
+
+**Nothing new for you to decide.** Written by the coordinator from three critiques: CCFF1 (depth and originality), CCFF2 (trainability in principle) and CCFF3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Out:** none. The operation keeps its length. The telling table E and the marks in the rates go. A memory of the last look and two groups of numbers about him come.
+- **Needs** were left out again, while the question about FB2 is with you.
+
+| Design | Equations | Assignments (range over the critics) | CCFF1: is it true? | CCFF2: would training get there? | CCFF3: hand-coded? |
+|---|---|---|---|---|---|
+| FF1 | 3 | 6 | yes; "also in slow pools" is narrower | only slow pools that show plainly | no new law |
+| FF2 | 3 | 6, one condition | yes; "only if" is the strong part | a quick part cannot leave something lasting | forbids that agreement makes anything last |
+| FF3 | 3–4 | 7 | yes | doubt read twice is paid very little | acts most where nothing was scored |
+| FF4 | 3 | 6 | the deepest single finding of the round | better taught than what it replaces | Principle 3, written out |
+| FF5 | 3 | 8–9; dictionary alone 6 | one fault in the line, repaired | dictionary yes, experiment never | his numbers read her place; repaired |
+| FF6 | 3 | 6 | yes | the turn is paid little | one unlisted law |
+
+### 2. The rulings
+| Question | CCFF1 | CCFF2 | CCFF3 | Carried on |
+|---|---|---|---|---|
+| Hear with the read turned round? | yes | yes | yes | **yes** |
+| How is a lasting look kept from counting many times? | memory of the last look | memory, and β near one | memory, no β | **memory, no β** |
+| How do parts hear each other? | added draws | averaged product | averaged product | **averaged product; FG5 tests the draws** |
+| Keep her place? What do her rates read? | yes; the guess | yes; the guess | yes; the guess | **yes; the guess** |
+| Read doubt about him twice? | no | no | no | **no** |
+| May the marks leave the rates? | yes | yes | yes | **yes** |
+
+**The one open disagreement.** CCFF1 warns that once her rates read her guess, a guess that talks itself into firmness becomes a stuck life, and that only draws exclude this. CCFF2 and CCFF3 answer that draws make a slow part forget, and that agreement could then never make anything last. CCFF1's own version lets the drawing rate hear his look, which may meet part of CCFF2's objection. No critic has seen the others' versions. FG5 compares them.
+
+### 3. The answer to the question about J
+CCFF3 withdraws the request for J. My reason in Report 156 was incomplete. *His* telling no longer divides forecast from life, but *her own look's* telling still could, whenever she hears a look differently from how she would show it. The new hearing closes this, as long as her pools show in separate aspects of a look. **What remains open:** how far guess and place drift apart when they share an aspect (FG6).
+
+### 4. Rules added for every design from now on
+- **One table foretells and hears.** No separate telling table.
+- **The read sees the asked person's own last look,** never the partner's.
+- **All rates read guesses.** What she does is either heard by the state or comes from her place.
+- **Training must ask:** moments with both seen; moments where she was plain and he then acts; one hidden; both hidden; and some with the asked person's numbers at their start.
+- **For each new part, ask what is left for it** once the last look, the resting face and the scene have been used (CCFF2).
+
+### 5. Round FG
+A widening round, starting now, with 6 designers (four from new fields) and 3 critics. Rounds FH and FI deepen.
 
 ## Report 156: round FE done: one operation, six assignments (2026-12-22T08:28:38Z)
 
