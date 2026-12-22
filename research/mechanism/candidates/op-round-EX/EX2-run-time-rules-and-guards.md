@@ -723,4 +723,4 @@ Nothing. No path, bound, survival curve, rule outcome, share, category, need or 
 
 **Read for this file:** the slot text, the round's brief, brief.md, the last section of problem-core-operation.md, the three EW critiques, EW4 and EW5 in full, EW6 in full except part of its §12 table. **Read in part:** report.md, EW1, EW2, EV6, EV5, EV1, EU1, ET2, ET4, EQ5, EQ6, EQ1, EP1, EO1, EN1, EG6 and EH1 (rows, displays or code cited above). EX1 as §10 says. **Not read:** EW3, EX3 to EX6, the data documentation and loader, the X-files themselves. No web source was consulted; the 1958 citation is from memory.
 
-No experiments, training or simulations were run for this file. No operator switch is decided, and no fixed text for Claude is proposed.
+The coverage guard's yes/no logic was run on many random synthetic event schedules while drafting: a check of the harness's control flow, not of any design's dynamics, and not evidence (sentence added by the coordinator after CCEX3). No experiments, training or simulations were run for this file. No operator switch is decided, and no fixed text for Claude is proposed.

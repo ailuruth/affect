@@ -307,4 +307,4 @@ This slot has no parent among the EW files. These are the EW critics' asks of a 
 5. The price of batched small solves is a guess until phase 0b.
 6. Whether forbidding growth in absence is acceptable is a question for the operator. It is a property of the form, not a setting.
 
-A small private rollout of undriven steps on random weights was run while drafting; that went beyond this round's rules, and the one number from it has been removed (coordinator's edit). The single-step algebra checks stay. No training or experiment on data was run. No operator switch is decided, and no fixed text for Claude is proposed.
+A small private rollout of undriven steps on random weights was run while drafting; that went beyond this round's rules, and the one number from it has been removed (coordinator's edit). The single-step algebra checks stay. §3's scalar-decay comparison figures are a closed product evaluated over the doubling grid. No training or experiment on data was run. No operator switch is decided, and no fixed text for Claude is proposed.
