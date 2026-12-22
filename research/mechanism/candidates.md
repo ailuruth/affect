@@ -2079,3 +2079,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FX4 | strike P or halve it | stands, without its gate and 36 numbers |
 | FX5 | homes for lasting differences | k in; E stays beside it |
 | FX6 | what never fades | place for λ_M, at 1; operator's rows touched |
+
+## Short-operation round FY (candidates/op-round-FY/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T14:10:51Z)
+
+**Round FY (6 designers; 3 critics CCFY1–CCFY3; nothing trained). No different operation found. Most promising: FY3, FY6, FY2 (one each). Boldest: FY5 (three). Carried on: silence off in line (2), one bracket for O and P; openness in a thing out; κ₀ on strengths of today; six assignments, about 2,070 to 2,085 learned, 2,510 running (Report 176).**
+
+| Id | Starts from | Notes |
+|---|---|---|
+| FY1 | the light on two faces | reserve, with readings from other partners; grain feigns it |
+| FY2 | haemoglobin, one balance | balance out; its find about silence in |
+| FY3 | countercurrent | law into the words; C in reserve |
+| FY4 | interpreter | cover α first in reserve |
+| FY5 | an empty page | loses as a whole; strike of q, q̄ in |
+| FY6 | the whole | repairs in; sentence for the operator completed |
