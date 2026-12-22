@@ -1884,3 +1884,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FI4 | FH4, FG6 | a face not yet known | first in reserve, with FI3's still part and FH6 |
 | FI5 | FH1, FH5 | what hiding is for | short skip; draw goes |
 | FI6 | FG3, FH5, FF3 | the smallest operation | n and ν in place of M |
+
+## Short-operation round FJ (candidates/op-round-FJ/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T09:45:08Z)
+
+**Round FJ (6 designers, five from new fields; 3 critics CCFJ1–CCFJ3; nothing trained; none out, none in the lines). Most promising: FJ6 (CCFJ1, CCFJ2), FJ5 (CCFJ3). Boldest: FJ5 (CCFJ1), FJ2 (CCFJ2), FJ4 (CCFJ3). Carried on: the operation in the summary of report.md, three equations and six assignments (four in recordings), with a limit on how long a face carries itself and one person per recording in her seat.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FJ1 | pictures with two readings | one reading at a time | explains; divisor aside |
+| FJ2 | partner dance, roles | what belongs to the two | warning taken (two seats); state aside |
+| FJ3 | language change, translation | signs that wear down | aside; repaired form last in reserve |
+| FJ4 | cells, settled ground | not there at birth | locks explain; starting shares taken; origin aside |
+| FJ5 | editing of texts, aspect | when the past changes its meaning | explains; rows aside |
+| FJ6 | FI4, FI3, FH6 | who he is, as a mood that never leaves | first in reserve, small form |

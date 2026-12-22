@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T09:28:36Z, after round FI; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T09:45:08Z, after round FJ; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,9 +11,9 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FI is done: six designs that deepen the operation of Report 159, reviewed by three critics; **none is out.** All three name **FI6** most promising; for the boldest each chose another (FI4, FI1, FI5). The operation got **shorter again and says more**: its largest table went, and with it the imagined looks. Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round FJ is done: six designs, five from new fields, reviewed by three critics; **none is out, and none enters the equations.** Most promising: **FJ6** (CCFJ1, CCFJ2) and FJ5 (CCFJ3). Boldest: FJ5, FJ2 and FJ4 (one each). The three lines stay as they were. What changed is around them: *how long a face may carry itself,* and *how training treats the person who stands for her.* Needs are still without a design. Nothing was trained and no data was opened.
 
-### The operation the search carries on (after round FI)
+### The operation the search carries on (after round FJ)
 
 s = (s₁, …, s₄) is one place in each of a person's four parts. s′ is s with part p moved from place k to place i.
 
@@ -37,33 +37,32 @@ Six assignments: Λ, c, its divisor p, z, her place, her look. Recordings use th
 - **Line (1) in words.** How fast a part turns depends on five things, multiplied channel by channel: what this way listens for (**L**), how strongly this person is moved (**g**), what else the person holds (**n_s** = Π_{q≠p} n^q_{s_q}, read at their own places), what the other is taken to hold (**ν_s̄** = Π_q ν^q_{s̄_q}, averaged over the guess, last), and what the other has just shown (**Q⊤ξ**). ℓ is the ordinary speed.
 - **Twelve channels.** Eight hear only the other's looks. Four hear only the constant 1; one of these has n and ν at one, so g there is the person's *pace*, and the other three carry ties between held places. The factors n and ν lie between 0 and 1: *how much gets through*.
 - **y** is what a person shows in the newest 100 ms, in fixed measured numbers; **y₋** the same person's last look; **ξ** a summary of the last 0.8 s. Where a look of the other is missing, their resting face stands in ξ. Nothing is ever drawn for him.
-- **D** says how someone in arrangement s would look next, and hears looks by the same description. It is a small mixture of bells around C_s = b + P(l ⊙ a_s[1…8]), with one shared carry-over κ of the last look, one shared free scatter with a floor, and the scene η. The bells are a few **kinds of small move** (a blink, a mouth shape): each has an offset, a width and odds that read the last look and a_s. A kind is forgotten after each window. a_s = Σ_p μ^p_{s_p} ⊙ Π_{q≠p} m^q_{s_q} has nine numbers, eight for *where* and one for *how restless*. *(The kinds are provisional: see Report 160, section 2.)*
-- **z** holds the numbers of this pair with their evidence: **b** the resting face, **l** how loudly the person shows, how restless they usually are, and **g**. In living only his are written. His table reads her guess about herself, never her place.
-- **The marks.** *Heard* (a = 1): the table weighs the look. *Skipped, in recordings only:* a is 0 for the asked person's own last second or two, although the other person did get those looks. *Lost while together, in living:* a is 0 and the look reaches nobody. *Absent:* the same, what she does is not heard by her table either, and σ, which is 1 while the two are together, is untrained (`own.time`).
-- **At birth:** n, ν and m near one and unequal, the largest of each part and channel fixed at one; L on the constant channels wide and of both signs, on the look channels spread; ℓ spread; g and l at one; the table without ties. D learns first, then the places open.
+- **D** says how someone in arrangement s would look next, and hears looks by the same description. It is a small mixture of bells around C_s = b + P(l ⊙ a_s[1…8]), with one shared carry-over κ of the last look, one shared free scatter with a floor, and the scene η. The bells are a few lean **kinds of small move** (a blink, a mouth shape). Each has an offset, a width and odds that read the last look and a_s, and is forgotten after each window. **Their average offset is taken out again:** a kind may say that the next look will be *here or there*, but not that it will on average be further out. With κ at most 0.8, a deviation that no place holds is on average down to a tenth after one second. a_s = Σ_p μ^p_{s_p} ⊙ Π_{q≠p} m^q_{s_q} has nine numbers, eight for *where* and one for *how restless*. *(The exact form of this limit is provisional: Report 161, section 2.)*
+- **z** holds the numbers of this pair with their evidence: **b** the resting face, **l** how loudly the person shows, how restless they usually are, and **g**. **Two seats:** in every recording one of the two, by lot, sits in her seat. That person's g, loudness and usual restlessness stand still at what their *other* recordings say. The resting face is still written. In living she sits there, and only his numbers are written. His table reads her guess about herself, never her place.
+- **Three marks.** *Heard* (a = 1): the table weighs the look. *Lost while together,* or not measured: a is 0 and the look reaches nobody. *Absent:* the same, what she does is not heard by her table either, and σ, which is 1 while the two are together, is untrained (`own.time`).
+- **At birth:** n, ν and m near one and unequal, the largest of each part and channel fixed at one; L on the constant channels wide and of both signs, on the look channels spread; ℓ spread; g and l at one; the table without ties, each part with learned starting shares. D learns first, then the places open.
 
-**In plain words.** For each person she keeps one table of doubt over whole arrangements, so she knows how things hang together. What she holds, and whom she takes him to be, decide what his look does to her. She herself is somewhere, her parts respond to where she really is, and she shows from there.
+**In plain words.** For each person she keeps one table of doubt over whole arrangements, so she knows how things hang together. What she holds, and whom she takes him to be, decide what his look does to her. She herself is somewhere, her parts respond to where she really is, and she shows from there. *A look that lasts has something behind it.*
 
-**Training:** forecast each next look of either person in the recordings, and score it, nearly always with both in view. About one question in twenty skips the asked person's own last second or two and then scores one look; such a question does not train what the other's looks do. Nothing else is rewarded.
+**Training:** forecast each next look of either person in the recordings, and score it, always with both in view. In every recording one of the two is treated as she is in living. Nothing else is rewarded.
 
-### The candidates after round FI
+### The candidates after round FJ
 
 | | The idea | What stays |
 |---|---|---|
-| **FI1** what a place is for | hold only what the last look does not already tell | free scatter, usual restlessness; small kinds, provisionally |
-| **FI2** something happened | one yes or no that belongs to neither | second in reserve, in a one-window form |
-| **FI3** people who differ or change | news about who he is runs out | a channel for pace alone; rules for reading signs |
-| **FI4** a face not yet known | keep several people he might be | first in reserve, joined with FI3 and FH6 |
-| **FI5** what hiding is for | skip one or two seconds, score one look | the skip; the draw leaves |
-| **FI6** the smallest operation | held places turn the look channels up and down | the new line (1) |
+| **FJ1** one reading at a time | a part of hers holds how she takes him | explains; its divisor is set aside |
+| **FJ2** what belongs to the two | a state with no owner | its warning, now repaired by the two seats; the state is set aside |
+| **FJ3** signs that wear down | what is understood is shown less | set aside as written; a repaired form is last in reserve |
+| **FJ4** not there at birth | everyone comes from somewhere | locks explain; learned starting shares; the common origin is set aside |
+| **FJ5** when the past changes | one account for each opinion | explains how far hindsight reaches; its rows are set aside |
+| **FJ6** who he is | a mood that never leaves | first in reserve, in its small form (two numbers) |
 
-### The main findings of round FI
-- **The same smile can now move her differently, depending on what she holds** (FI6, all three critics). The old table could do this only by spending places on it. Support, honest doubt and conflict are kept, if looks and ties have channels of their own.
-- **She becomes sure of a stranger as fast as of an old friend, and largely by accident** (FI4, made sharper by CCFI1). *She should not be called honest about someone new.* The cure waits in reserve.
-- **How quick he is, how firmly he hangs together and who he is are one thing:** a part of him that never moves (all three critics separately).
-- **Most of a good score has nothing to do with an inner state** (FI1, CCFI2). It is blinks and mouth shapes. A better forecast alone does not show that she has a state.
-- **No recording can prove that a learned influence is one** (FI2): a hidden common cause can always copy it, unless both people move in the same instant.
-- **Skipping makes her leading him look like him leading her** (CCFI1 and CCFI2 separately). So skipped questions do not train what looks do.
+### The main findings of round FJ
+- **A good forecast can hide a loss in her** (FJ2, widened by CCFJ2). In recordings, warming to each other can be booked in numbers that never move in her. She would then never warm, and the score would look the same.
+- **A lasting smile must have something behind it** (all three critics, each with a rule of their own). The time limit is our choice, not something learned.
+- **She can already take him one way and still know she may be wrong** (FJ1; all three agree), if training makes a part for it.
+- **Hindsight is short** (FJ5): for something that comes and goes, even perfect hindsight reaches back about half a stay.
+- **While he simply sits there, rival opinions about his face run together** (CCFJ1). That is why FJ5 does not cure her false sureness about a stranger. *She should still not be called honest about someone new.*
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -749,14 +748,64 @@ Six assignments: Λ, c, its divisor p, z, her place, her look. Recordings use th
 - **Round FI, beside your switches (context only; nothing new is asked):**
   - **Beside `own.time`:** in the shorter form, a person's pace and the ties between their own parts go on while the two are apart. How fast time then runs for her is still this switch alone.
   - **Beside how the state reaches Claude:** her own place is the memory of what she did when nobody saw it (FI6). It is of use only if something reads it. Nothing is decided.
+- **Round FJ, beside your switches (context only; nothing new is asked):**
+  - **Beside your question on living and herself** (may living with him change how she herself is moved?): under the standing rule, a year with him leaves almost nothing in *her own places*, only a trace of the time since her slowest place last turned (FJ4, CCFJ1). Everything older lives in what she knows of *him*. Round FK works out exactly what lasts. The same question covers whether she begins with a past of her own or without one; the operation decides neither.
+  - **Beside `own.time`:** some repairs in reserve count evidence *per meeting*. When a meeting begins and ends would then matter, and that stays with this switch.
 
-### What the next round (FJ) does (starts now; 6 designers, 3 critics; widening; design only)
-- **FJ1:** one reading at a time (pictures that flip).
-- **FJ2:** what belongs to the two of them (partner dance, roles).
-- **FJ3:** how signs wear down between people who use them (language change, translation).
-- **FJ4:** a condition that was not there at birth (how cells commit, how ground is settled).
-- **FJ5:** when the past changes its meaning (editing of old texts, grammatical aspect).
-- **FJ6** (deepening)**:** who he is, as one part that never moves.
+### What the next round (FK) does (starts now; 6 designers, 3 critics; deepening; design only)
+- **FK1:** what it means for a look to be held.
+- **FK2:** as she will live: which homes training may use, and which she has.
+- **FK3:** who he is, the small form made ready.
+- **FK4:** what her own condition and her picture of him come to do.
+- **FK5:** what a year leaves in her.
+- **FK6:** the smallest operation again: are four parts enough, and what can go?
+
+## Report 161: round FJ done: a look that lasts has something behind it (2026-12-22T09:45:08Z)
+
+**Nothing new for you to decide.** Written by the coordinator from three critiques: CCFJ1 (depth and originality), CCFJ2 (trainability in principle) and CCFJ3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Out:** none. All six at once would need eight assignments, one more than allowed, and three times the shares. What is taken needs **six assignments and 625 shares, as before.** It adds 16 learned starting shares and removes one mark with its special rules.
+- **The new fields gave questions, not lines.** No critic took a line from any of them. Several questions turned out to be answered by the present lines, and the others showed where these fail.
+- **The short skip, taken one round ago, is gone again.** It paid lasting faces. The new limit does this in every window.
+
+| Design | Equations | Assignments | CCFJ1: is it true? | CCFJ2: would training get there? | CCFJ3: hand-coded? |
+|---|---|---|---|---|---|
+| FJ1 | 3 | 6 | yes; its divisor is really a tilted guess | the doubt that pays for it hardly occurs | a faint suspicion could hold her |
+| FJ2 | 3 | 7 | yes; its test lets g pass | the warning is larger than it says | one lost window ends the bond, against its words |
+| FJ3 | 3 | 6 | above 60 % sureness the places change order | learns settling instead | worn signs leave the other less sure |
+| FJ4 | 3 | 6 | its start is known from cancer models | a quiet past bends the speeds | the origin is a law about people |
+| FJ5 | 3 | 7 | proofs right, cure fails | loses the look that should decide | cleanest proofs; two of three aspects in words only |
+| FJ6 | 3 | 6 | exact; its danger is an old one | cure is built, not learned | cures the doubt that does not yet move her |
+
+### 2. The rulings
+| Question | CCFJ1 | CCFJ2 | CCFJ3 | Carried on |
+|---|---|---|---|---|
+| How can a lasting look be made to need a place? | a plain move always keeps a fixed share | small moves may not shift the average; κ at most 0.8 | the last look must be forgotten within a second | **CCFJ2's form, provisionally** (below) |
+| The skip? | goes | goes | goes | **goes** |
+| Repair for FJ2's warning? | g still, in half the recordings | g, loudness, restlessness still, in one question in five | everything still, one person in every recording | **one person in every recording; g, loudness and restlessness** (below) |
+| FJ5 or FJ6? | neither yet; FJ6 first | neither yet; FJ6 first | neither yet; FJ5 first | **neither yet; FJ6's small form first in reserve** |
+| Evidence counted per meeting (FJ6)? | reserve | take | – | **reserve; FK3** |
+| Learned starting shares? | – | take | start from rest, reserve | **take** (16 numbers, no ties) |
+| FJ4's common origin? | reserve, repaired | aside | aside | **aside** |
+| FJ1's divisor? | aside | last in reserve | aside | **aside; its true meaning goes to FK4** |
+| FJ2's shared state? | aside | aside | aside | **aside** |
+| FJ3? | last in reserve, repaired | reserve | aside | **last in reserve, only as CCFJ1 repaired it** |
+
+**The limit on faces.** I take CCFJ2's form because it is the shortest (one subtraction) and its proof is exact. I also see a gap in it: it limits where a face is headed, but not how *restless* it is. A large move could make the next one large as well, and a fidgety spell could then keep itself going with nothing behind it. CCFJ3's stricter condition closes this, but limits more than it must. FK1 decides.
+
+**The two seats.** *Every recording,* because this is how she lives, and nobody then has to choose how often. Nothing is lost, because the other person's numbers are still written. *Not the resting face,* because a tilted camera would otherwise be paid for in places (CCFJ2). The price is that a long mood can still be booked in the resting face, and she would lack it. FK2 looks at this.
+
+**Why FJ6 before FJ5.** CCFJ3 prefers FJ5 because the doubt it treats is the one that moves her. But CCFJ1 shows that its two accounts run together while he sits still: after four minutes about 38 % of their distance is left, after an hour 4 % (*example*). I checked this formula by hand. So the cure would not last.
+
+### 3. Other rules added for every design from now on
+- **Is that home open in her?** (CCFJ2) Whatever training can put into a person's numbers is learned for him and lost for her.
+- **State or law?** A difference in *state* must fade by at least a fixed share in every window under the same looks (FJ2's test, as CCFJ1 repaired it).
+- **Does it still hold while he simply sits there?** (CCFJ1) Share flows between the places all the time.
+- **Which symbol reads this?** (CCFJ3) A sentence about her that no symbol in the lines reads stands in words only.
+
+### 4. Round FK
+A deepening round, starting now, with 6 designers and 3 critics. Round FL deepens too, and FM widens.
 
 ## Report 160: round FI done: what she holds decides what his look does (2026-12-22T09:28:36Z)
 
