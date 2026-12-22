@@ -1962,3 +1962,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FO4 | how few places | looseness; places are for what lasts seconds |
 | FO5 | no lasting places | the honest opponent |
 | FO6 | the shortest form | the size; restlessness as a place |
+
+## Short-operation round FP (candidates/op-round-FP/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T11:28:37Z)
+
+**Round FP (6 designers; 3 critics CCFP1–CCFP3; nothing trained; none out). Most promising: FP6 (all three). Boldest: FP3 (all three). No rival to the whole operation (two of three; CCFP1: FP3's lot). Carried on: critic-CCFP3 §5 with three openings instead of seven (Report 167).**
+
+| Id | Starts from | Notes |
+|---|---|---|
+| FP1 | stemmatics | least squares with an order of descent; in reserve |
+| FP2 | knitting | a stack with levels; not a rival |
+| FP3 | reference in stories | a list of tokens, one meant at a time, by lot; to be deepened |
+| FP4 | the simplification | what is covered grows uncertain; taken |
+| FP5 | fading in a life | the line between bond and fault; both repairs taken |
+| FP6 | the queue for places | deep ears onto the passing strengths; taken |

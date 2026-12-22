@@ -843,3 +843,5 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-22T10:50Z round FO start (attacking the new operation; design only; 6 designers FO1–FO6; 3 critics CCFO1–CCFO3).
 - 2026-12-22T11:10Z round FO end: 6 designs, design only (FO1 somebody of her own, FO2 first minutes, FO3 does everything fade, FO4 how few places, FO5 no lasting places, FO6 the shortest form), 3 critiques (CCFO1–CCFO3); none out; all three critics: the change of operation stands, for him and for her; Report 166. Round FP brief written; needs (FB2) wait for the operator's answer.
 - 2026-12-22T11:10Z round FP start (widening; design only; 6 designers FP1–FP6; 3 critics CCFP1–CCFP3).
+- 2026-12-22T11:28Z round FP end: 6 designs, design only (FP1 shared errors, FP2 live loops, FP3 what a smile is about, FP4 out of a wrong story, FP5 fading in a life, FP6 who gets the places), 3 critiques (CCFP1–CCFP3); none out; repairs from FP4, FP5 and FP6 taken; Report 167. Round FQ brief written; needs (FB2) wait for the operator's answer.
+- 2026-12-22T11:28Z round FQ start (deepening; design only; 6 designers FQ1–FQ6; 3 critics CCFQ1–CCFQ3).
