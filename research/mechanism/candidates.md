@@ -2027,3 +2027,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FT4 | snow to ice, short | passage closed; how long a look stays goes in, provisionally |
 | FT5 | moiré and map without a clock | belief times her own movement; not taken; *who leads* closed |
 | FT6 | free twins | what no recording can teach; five sizes out |
+
+## Short-operation round FU (candidates/op-round-FU/) (attacking; design only; table written by the coordinator from three critiques, added 2026-12-22T12:55:41Z)
+
+**Round FU (6 designers; 3 critics CCFU1–CCFU3; nothing trained). Most promising: FU5 (two critics), FU4 (one). Boldest: FU1 (two), FU5 (one). Carried on: the operation of round FT without how long a look stays, without her hidden part, without separate deep ears, and with one χ between none and all; six assignments, about 2,129 learned (Report 172).**
+
+| Id | Starts from | Notes |
+|---|---|---|
+| FU1 | attack: talk and room | twins for both signs of χ and for quick answers; the direction is our choice |
+| FU2 | attack: the joint hold | a joint bound; every smile ends; strikes B |
+| FU3 | attack: the right man | right on average; one χ in place of four |
+| FU4 | attack: how long | an amount says *heavy*, not *how long*; strikes B |
+| FU5 | attack: no hidden part | falls back by λ on average for any weights; six assignments |
+| FU6 | attack: the deep ears | the push stays, the separate ears go; a muscle has no opposite |
