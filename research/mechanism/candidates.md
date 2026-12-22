@@ -1806,3 +1806,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FC4 | FB4, FB5, FB6 | one law of lasting change | too long for a join; kept as theory |
 | FC5 | FB1, CCFB1 | held by movement | analysis of FB1's form |
 | FC6 | FB5, FB1 | openness: what I hold times what you hold | one term for a join |
+
+## Short-operation round FD (candidates/op-round-FD/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T08:15:10Z)
+
+**Round FD (6 designers, four from new fields; 3 critics CCFD1–CCFD3; nothing trained; none out). Most promising: FD5 (all three). Boldest: FD3 (all three). Joins (all three): FC2's table, held as a guess about him and lived as a course for herself.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FD1 | error-correcting codes | agreement of parts; how often a voice is counted | instrument for reading false firmness |
+| FD2 | limited memory | she is at one place | keep the lived course, drop the price |
+| FD3 | precedent in law; writing of history | what it was, against what is now | only new ability of the round |
+| FD4 | common ground; shared traces | one table for the pair | ingredient; one direction only in living |
+| FD5 | FC2, FC1 | the table that the moment writes | take her own look out of the rates |
+| FD6 | FB1, FC6, CCFC2 | a state that is somewhere | its questions are kept for every design |

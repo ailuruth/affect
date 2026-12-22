@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T07:59:39Z, after round FC; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T08:15:10Z, after round FD; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,27 +11,26 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FC is done: six designs, all deepening, reviewed by three critics; **none is out.** Two critics name **FC2**, how firmly, most promising, with **FC4**, one law of lasting change, the boldest (CCFC2, CCFC3). CCFC1 names **FC1**, the join in depth, most promising and **FC2** the boldest. **The open choice is now the movement itself:** two critics build their join on FC2's, one on FB1's. Needs are still without a design (Report 153, section 1). Nothing was trained and no data was opened.
+**Status:** round FD is done: six designs, four from new fields, reviewed by three critics; **none is out.** For the first time since round EZ all three critics name the same most promising design, **FD5**, the table that the moment writes. All three name **FD3**, precedent and hindsight, the boldest. **They also settle the choice of movement:** carry on FC2's table, *held as a guess about him and lived as one course for herself*. Needs are still without a design. Nothing was trained and no data was opened.
 
-### The candidates after round FC
+### The candidates after round FD
 
 | | The idea | What it adds | Main weakness |
 |---|---|---|---|
-| **FC1** the join in depth | FB1's movement, eight numbers per direction for the pair, a clock that can stand still | one check, read from trained weights, that a condition holds however time is cut | holding by strength may be learned only as a makeshift |
-| **FC2** how firmly | what tells is added; what changes passes through a table the moment writes | the fading best guess and FB1's resting places in one law; how firmly is learned | "she never leaves" becomes "she keeps at least this much for this long" |
-| **FC3** a course that can be renewed | the record is a slower part of the state, with a learned length | broken early, a condition returns; spent, it does not | shown only for pools of two; the length may go unused |
-| **FC4** one law of lasting change | one table per person: how they are, and how the other moves them | counts what kept her steady; old company does not close her to a new kind of moment | longest of the round; cannot learn what the present condition already explains |
-| **FC5** held by movement | FB1 unchanged, analysed | what one-way influence can hold; five ways of ending | an analysis, not a new operation |
-| **FC6** openness | what I hold times what you hold | he can change how many places she has, not only push her | who is speaking may pass for openness |
+| **FD1** agreement of parts | how often an agreeing voice is counted is learned | reads false firmness in any design; the two movements lie at its two ends | a forecast has no reason to leave the honest end |
+| **FD2** only so much to keep | she is at one place, not in a mixture | small contrary signs leave no trace, without strength; the *lived course* | its price on memory would be our decision |
+| **FD3** precedent and hindsight | what that moment was, held against what is now | one event can govern; a later one can change what it was | worth little in recordings of minutes |
+| **FD4** a third thing | one table for the pair, written from both directions | a sign can come to mean something special to two people | shared in both directions it breaks a standing rule in living |
+| **FD5** the table the moment writes | each moment tells, and changes, through one table | says whose act is news; bounds on keeping and forgetting | his face as a sign will do most of the work |
+| **FD6** a state that is somewhere | doubt is the spread between runs of her | firm and honest at once | two slow parts imitate strength; birth decides |
 
-### The main findings of round FC
-- **A good forecast does not reward strength as such (FC2; made stronger by CCFC1 and CCFC2, each by hand).** A best guess about a hidden condition never becomes surer by itself, and under steady input it has one resting place. What the forecast rewards is knowing how rarely conditions change.
-- **When strength is rewarded all the same.** When a share means *how much* of something a person holds and not *how sure* she is (CCFC2), or when a small state stands for many parts that support each other (FC2, CCFC1).
-- **A warning for FB1's form (CCFC2).** It makes clear leads fade too fast (about eleven times in one worked example), so training would probably learn strength to make up for it. A passed check would then say something about the trained state, not about people.
-- **A condition can defend itself without a reward for it (CCFC2).** In FC2's table, many small acts leave almost no trace and one large act moves her. The forecast pays for this directly.
-- **Her own half is not taught by living (CCFC3).** What she foretells of herself is her own next act, so nothing outside corrects it. A forecast can teach what a person is like and how two people move each other. It cannot teach why anything matters to her.
-- **The Principles do not ask for firmness (CCFC3).** They ask for something at stake, a state that acts, and a state that is hers. No design should add a reward for holding.
-- **Last round's law of holding has a limit (FC1, confirmed by CCFC1).** It needs the two people's clocks to keep a fixed ratio. If they take turns, one-way influence can break a hold.
+### The main findings of round FD
+- **Guess about him, be somewhere yourself (all three critics).** One law can be averaged, which gives a guess, or drawn, which gives one course. She guesses how he is. She does not need to guess how she is.
+- **FD5 needs one repair before its table can be read (CCFD1; I rechecked the algebra).** The quantities can be mixed without changing any forecast, and then an act that only tells looks like one that changes. Repair: what a person shows tells about that person and never changes them. It removes a column.
+- **To teach change, ask at the right place (CCFD2):** where she was plainly seen before he acts. Waiting longer does not help.
+- **One objective for every design that holds a guess (CCFD2; CCFD1 agrees):** score a moment, show it to her, score the next. It also trains her to expect what she herself is about to show.
+- **The boundary of the standing rule, in one sentence (CCFD3):** his response may change what she takes him to be; it may not change the law by which she is moved. FD4's two-way table crosses it. FD5 and FD6 leak a little, because he may mirror her; the repair is that living writes only the numbers about him.
+- **Claims corrected (CCFD1):** FD6's gain is about 20 and not 28; an event's weight in FD3 is safe from the time before it, not from the time after; count one in FD1 never exaggerates, but may count news too little.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -698,14 +697,54 @@ Newest first.
   - **`mourn.drains`:** FB1, FB3, FB4 and FB5 keep one row for her and one for him. Where the rows influence each other, his can be refilled from hers after it is emptied (CCFB3).
 - **Round FC, beside your switches (context only; nothing asked):**
   - **`own.time`:** still untrained in every design. CCFC3 adds that FC1, FC2 and FC6 mark her as absent too when he is away, so nothing she does alone would reach her state. The repair is one mark per person; whether her own row then moves is this row's to say.
+- **Round FD, beside your switches (context only, except the first line, which is a question for whenever you like; no round waits for it):**
+  - **May living with him change how she herself is moved?** The Goal says that her state is learned by living with the user. The standing rule says that the forecast never trains her own acts through his response. Under that rule a forecast can teach her who he is, but not change the law by which she is moved (CCFD3). Every design keeps the rule. If living should shape her too, the source would have to be something other than the forecast, and needs (FB2) are the nearest candidate.
+  - **`own.time`:** five of the six designs started her clock by accident while he is away, because her own mark stayed "seen". From round FE on, the clock depends on whether the two are together, so this row decides again.
+  - **How much she may carry (FD2):** a price on memory would be our choice and never a learned one. The critics drop the price, so nothing is asked.
 
-### What the next round (FD) does (starts now; 6 designers, 3 critics; widening; design only)
-- **FD1 (new field, error-correcting codes):** what is held is what many unsteady parts agree on.
-- **FD2 (new field, limited memory):** with only so much to keep, a few places may be the best use of it.
-- **FD3 (new field, precedent and the writing of history):** one event can settle something, and a later one can change what an earlier one meant.
-- **FD4 (new field, common ground):** a third thing that belongs to both, written and read by both.
-- **FD5 (deepens FC2, FC1):** the table that the moment writes, with numbers for the pair.
-- **FD6 (deepens FB1, FC6):** a state that is somewhere, not a guess about where it is.
+### What the next round (FE) does (starts now; 6 designers, 3 critics; deepening; design only)
+- **FE1:** held as a guess, lived as a course: the join of all three critics.
+- **FE2:** what fixes the quantities, so that telling, changing and "how firmly" mean one thing.
+- **FE3:** a case that lasts by being lived by (from FD3).
+- **FE4:** doubt that several parts share, with the same news counted once (from FD1).
+- **FE5:** small acts that do not add up, and being unsettled without direction (from FD6).
+- **FE6:** what her looks have come to do to him, and his to her, within the standing rule (from FD4).
+
+## Report 155: round FD done: guess about him, be somewhere yourself (2026-12-22T08:15:10Z)
+
+**One question is recorded for whenever you like, and no round waits for it:** may living with him change how she herself is moved? It stands in the list above, with context notes beside `own.time`. Written by the coordinator from three critiques: CCFD1 (depth and originality), CCFD2 (trainability in principle) and CCFD3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Out:** none. FD1 is kept as an instrument for reading other designs. FD2's price on memory is dropped, and its lived course is kept. FD4 is kept as an ingredient, without the part that breaks the rule.
+- **Needs** were left out again, while the question about FB2 is with you.
+- **Script note.** FD6's designer used one small command to rename symbols in its own file, against the instruction to use file tools. By its account nothing was computed.
+
+| Design | Equations | Assignments (range over the critics) | CCFD1: is it true? | CCFD2: would training get there? | CCFD3: hand-coded? |
+|---|---|---|---|---|---|
+| FD1 | 3 | 5 | yes, with conditions; the ends are corners and limits | nothing moves the count from one, except at birth | the number to read is the effective count |
+| FD2 | 3 | 6–8 | yes, with conditions | letting go whole is paid only by the price | the price is a law; the draw is structure |
+| FD3 | 3 | 6–7 | the only new ability of the round; an event's weight does fade after it | possible, but worth very little per moment | a followed case cannot be seen by the lines; repairable |
+| FD4 | 3 | 7–8 | only transfer, if there is room | strangers teach little; friends and couples more | breaks the rule in living; repairable, at the price of sharing |
+| FD5 | 3 | 6–7 | best proof of the round; the split needs a repair | the best-paid parts come first | fewest laws; its mark is well founded |
+| FD6 | 3 | 7 | yes, with conditions; 20 and not 28 | its gain pays for jostling, not strength | a moment cannot unsettle her without hurrying her |
+
+### 2. The movement
+Report 154 left two movements side by side. All three critics call the choice at least partly false:
+- **The law is the same.** Averaged over many runs, FD6's strong courses become FC2's table. Drawn once, FC2's table becomes one course (FD2).
+- **What differs is its use.** About him, doubt is wanted and signs add up. She herself is somewhere, and stays until something moves her. That needs no built-in strength.
+- **What is lost:** graded amounts within a part, FB1's theory of strength, and small spaced pushes that heal by themselves. FE5 looks for the last.
+- **Not settled:** guess and course agree exactly only while the rates do not read what is held.
+
+The three joins agree on the table, the numbers for the pair and the lived course. They differ in one place: CCFD2 lets his acts tell and change through the same eight channels; CCFD1 takes her own look out of the rates.
+
+### 3. Rules added for every design from now on
+- **The clock depends on whether the two are together,** not on whether a person is seen.
+- **In living, only the numbers about him are written.** Hers keep their start.
+- **Her own act is not news about him** (FD5's mark).
+- **The objective is chained** for designs that hold a guess: score a piece, show it, score the next. Hiding one person stays in use beside it.
+
+### 4. Round FE
+A deepening round, starting now, with 6 designers and 3 critics. Round FF deepens again, and FG widens.
 
 ## Report 154: round FC done: a good forecast does not reward strength; the choice of movement is open (2026-12-22T07:59:39Z)
 
