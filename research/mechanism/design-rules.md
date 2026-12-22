@@ -1,0 +1,141 @@
+# Rules for a design file (after round GD, 2026-12-22T15:31:13Z)
+
+These are questions to designers and critics. They are not part of the operation (operation.md). Some speak of parts that no longer exist (a read, a seat); those apply only if such a part returns.
+
+## What a design file contains, and nothing else
+
+1. **The operation** in at most three equations, first. Standard primitives may be used by name. Count honestly how many assignments are packed into the lines, and aim for **seven or fewer**.
+2. **What is learned:** state, inputs, outputs and parameters, with shapes in prose.
+3. **The training data and the objective,** and why training would lead to the ability the design claims.
+4. **How it differs** from attention, state-space models, memory networks and the nearest earlier design: what it can represent that they cannot, or a plain statement that it cannot. Look for close relatives by web search.
+
+Hand proofs and reasoning that support these belong with them. Answer the critics' objections to the designs you build on in the text, where they apply. A file a person can read in ten minutes.
+
+**Not in a file:** code, pseudo-code, listings, interfaces, test procedures, prices, token counts, tables of settings.
+
+## Rules
+
+- **Learned, not derived;** no named situation, behaviour or emotion category; nothing rewards the other person's expressions, and the forecast never trains her own acts through his response.
+- **The question to ask of every constant, sign, range and tied weight** (from CCFA3): *what could no training result ever show, because this forbids it?* Free it, or say plainly that it is form and why.
+- **What the recordings are** (research/seamless-interaction.md): 100 ms windows of two people, recordings of about three to five minutes, each from a new prompt. Session order, order within a session and dates were **not** released. So: order and consequence can be learned only inside one recording; joining recordings teaches only what is the same in both; nothing here teaches what longer time apart does. Say in one sentence what your design leaves to the form for a real absence.
+- **Nothing is ever drawn for him, and nothing is hidden or skipped on purpose.** Every question is asked in full view.
+- **The objective** is CCFB2's one equation (section 1.3 of op-round-FB/critic-CCFB2.md), with CCFD2's chained form (section 2.0 of op-round-FD/critic-CCFD2.md): score a piece, show it, score the next. Say what it pays for that neither a portrait of the two people nor a slow graded state would already give.
+- **"She" is only a label in the recordings.** Weights shared by all pairs cannot show that one person is moved more than the other. Such a claim needs numbers that belong to the pair, starting from a learned value and not from zero.
+- **Heard, lost and absent are three marks,** and they must appear in the lines, not only in the words. The speed in a real absence is untrained: say so.
+- **Say what a share means:** *how sure* she is, or *how much* of something a person holds. A best guess never grows surer by itself (FC2, CCFC1, CCFC2), so strength is paid only in the second meaning or where a small state stands for many parts.
+- **The read is not told how much time has passed.** The state itself must carry it.
+- **What living may change:** the states, and the lasting numbers *about him*. *His response may change what she takes him to be; it may not change the law by which she is moved* (CCFD3). So her own lasting numbers keep their start, and shared weights never move. Her own act is not news about him.
+- **The clock depends on whether the two are together,** not on whether someone is seen. Each person has their own mark, and the other's mark must reach the lines too. Her clock while he is away is the operator's `own.time`.
+- **What a rate reads.** A rate may read the places of its own table and strengths that never show by themselves. Everything about the other person it reads as a guess, averaged last. No share stands in an exponent. No part reads itself; a thing and its marks are one part. Ask of every average that remains: *whose law changes when the model looks away?*
+- **One table foretells and hears.** A look is heard with the same D that foretells it. No separate telling table.
+- **The read sees the asked person's own last look,** never the partner's. What she does is either heard by the state or comes from her place.
+- **What training asks:** always both people in view. A session's recordings are gone through in a row, in an order drawn by lot, and what was learned about both people is carried on with its doubt (see Training above). Nobody has a role. The next look of either person is scored, shown, and the next one scored.
+- **Who ended the stay,** the person or the scene? (CCFK2 §2.0) More than half of the recordings with measured faces are played scenes.
+- **Does each pay count the other homes,** also where they win only in part? (CCFK1)
+- **Before calling something forbidden, try to build it from what there is.** (CCFK3)
+- **Do two symbols claim the same thing?** (CCFL3)
+- **Does whatever you hold pay for its turns?** A thing that changes f times in N windows costs about f·(ln(N/f) + 1) nat to foretell (CCFL2 §2.0).
+- **Which piece would become unnecessary?** Remove more than you add. (CCFL1)
+- **A part is reached only through gates that parts before it open or close,** and what goes through may not explain it in two ways. What a speed reads, nothing she is in may shut; what no speed reads, anything she is in may shut. (FO3, FP6, FQ6, CCFQ2)
+- **Does it show without him?** What he leaves in a look does. What he leaves in an openness does not. (CCFQ1)
+- **Could a level explain it as well?** A steady push cannot tell answering from a standing look. Say what varies. (CCFQ1)
+- **Is a new thing paid while it is still faint?** (CCFQ2)
+- **Who else wants the seat?** A waiting time that names no competitors is a lower bound. (CCFQ1, CCFQ2)
+- **Does the doubt stay open?** Where two causes explain one look, say what keeps them apart and what settles it. (FR2)
+- **A part may go without wander only if something before it wanders** and can take up what it leaves unexplained. (CCFR1)
+- **Which law would training bend** to make up for what a simplification counts wrongly? (CCFR2)
+- **How she counts may differ between training and life only where no law reads the count.** (FR6)
+- **A tie is a condition, not a spread.** (CCFR3)
+- **Say "his looks", not "his deeds",** and ask of every slow effect how much of it could be the room. (FQ4, FR5)
+- **Could one of the two write it alone?** Ask this of everything that is said to belong to both, with fading switched on and with guesses in place of faces. (CCFS2, CCFS3)
+- **Write by surprises what is found out, by whole looks what use makes.** (FS1, FV4)
+- **Turn all looks over.** What must change sign, and what may not? (FS1, CCFS2)
+- **Is there a free twin** that gives all the same looks and says something else about her? (FS2)
+- **Give the wander together with every claim about two people keeping something up.** (FS6)
+- **What does turn-taking in talk do with it?**
+- **What she believes about him must not act on her by itself,** only on what he shows. (CCFT1, CCFT3)
+- **Is it a twin for every watcher, or only in recordings?** The second sort is a decision about how she lives, and must be called one. (FT6)
+- **Do the session's other recordings already hold it?** They are with the same partner. (CCFT1, CCFT2)
+- **Does her own look push her own strength by more than the news in it?** Then she does not surely forget. (CCFT3, FU5)
+- **What does his own past not already foretell?** Only that is evidence about his answering. (CCFT1, CCFT2, CCFT3)
+- **If a number stands in two places of a line, which place is paid?** (CCFT2)
+- **Would the score pay for what the words beside the symbol say,** or for a neighbour that is easier to see? (CCFU2)
+- **Is it a second name for something already there?** (CCFU1, CCFU2, CCFU3)
+- **Must it come at once and stay?** Then it is a place, not an amount. An amount that is only pushed, with a fixed lifetime, goes exactly as it came. (FU4, GB4, CCGB2)
+- **Sizes, times and patterns are learned; who moves whom is form.** Say which of the two your claim is. (CCFU3)
+- **What never fades in her must be known to her.** (FU5)
+- **A range that is needed goes into the form,** so that she lives by the law that was trained. (CCFU2, CCFU3)
+- **Does it survive the other changes?** Name the proofs it leans on. (CCFU1, CCFU2, CCFU3)
+- **In whose measure is it told, and does the grain stay outside?** (FV2)
+- **Would the same loss or gain appear in a world where the thing does not exist?** Then it measures nothing. (CCFV2, CCFV3)
+- **What does it do with a man who just sits there with a pleasant face?** (CCFV3)
+- **Could the camera say it?** (CCFV2)
+- **Did the row ask for it?** Agreement between two who were asked the same thing is one voice. (CCFV1, CCFV3)
+- **Does every lasting difference have a home that stands still?** If not, it comes back as a mood in her. (FW2)
+- **If two unknowns explain the same look, do they know of each other?** (FW3)
+- **Does training reach this number?** If not, she lives by the value it was born with. (CCFW2, CCFW3)
+- **Is this number fed by what it is named after?** (CCFX3)
+- **Could recordings turn it off?** If no result could speak against it, it is ours, and must be very dear to stay. (CCFX1, CCFX3)
+- **Is there a door?** A difference without a home comes back as a mood only where something passing reads the same place. (FX5)
+- **Does the sentence say more than the claim?** (CCFX3)
+- **Does a given number touch a switch of the operator?** Permanence floors, the prior pull on means and `own.time` among them. (CCFX1)
+- **Say nothing with silence.** What pushes must vanish when the other shows nothing. (FY2)
+- **Equal readings of him.** A proof that compares two evenings says whether she reads him alike in both. (three critics)
+- **Does the other person see it?** What only our camera sees can feign a tie between two faces. (CCFY1, CCFY3)
+- **Which of her own past is not read?** What foretells her next look, is not in the lines and goes along with his looks is booked as his doing. (CCFY3)
+- **Born at zero proves nothing.** What acts only through something not yet found out starts small, unequal and not at zero. (FY6)
+- **What he shows, or what she takes him to show?** Every sentence says which. (three critics of round FZ)
+- **Add up the table.** Whoever strikes or adds something says which numbers go with it, everywhere. (FZ6)
+- **A comes, B comes, A goes, B goes.** Does your law leave something over when things cover each other? (CCFZ3)
+- **How late is it learned, and who bids first?** (FZ6)
+- **Eight ways.** Ears see and push through eight shared ways of a face, not thirty directions. (three critics of round FZ)
+- **Whose property is it?** Ask of every sentence about her whether it is one about our bookkeeping. (CCGA3)
+- **"It tends toward a target" is not "it comes back".** Say what the target depends on. (GA4)
+- **When is it known?** A proof about training says which look has been shown when the next one is foretold. (CCGA1)
+- **An order drawn by lot carries nothing.** (CCGA2)
+- **One speed, one number; several speeds, a strength.** (GA3)
+- **How many windows does it take to be seen?** A cure that works inside one window does not reach what takes four. (CCGB3)
+- **Who foresaw it?** Whatever is learned from "first this one, then that one" may be foreseeing. (GB3)
+- **Can training refuse it?** A term with a number of free sign may ask what nobody has shown. A term without one may not. (CCGB1, CCGB2)
+- **What was already fixed there?** Leaving something out is also a law. (CCGB3)
+- **Is it that one time, or a finer table?** (three critics)
+- **When may a symbol go that training could have used?** If in her only chance moves it, and what it teaches about him has another road; or if it is a second name. A small guessed size is no reason. (CCGC1, CCGC3)
+- **Does it read him, or does it say what a look does to her?** Of the first sort we have enough. (three critics of round GC)
+- **Does its end give back what its beginning took?** (CCGC2, CCGC3)
+- **What starts as a product of small things never starts.** (CCGC2)
+- **Which later table would settle it?** If one would, do not settle it by argument. (three critics of round GC)
+
+
+- **Three tests of fading:** both looks given; she lives and he does not answer; both live. (FP5) Say in which your claim holds, and whether it needs equal readings of him.
+- **Whose is it?** What does not forget once her readings of him are fixed is a fault. What forgets then, and holds only while he answers, is theirs. (FP5, CCFP3)
+- **Does anything he does ever change it?** A part of her that only chance moves is weather. (FP6)
+- **Is there a slope at the margin,** or is a way out only paid once it is wide enough? (CCFP2)
+- **How does a wrong story end here, and who pays for it?** (CCFO2)
+- **Weigh first, then simplify.** (FO1, FO2)
+- **Lines (2) and (3) use the same averaged law.** (critics of round FN)
+- **Which symbol says it before her face does?** (CCFN2)
+- **When a price is small, say whether it is paid late or never.** (CCFN2)
+- **Would FM5 say it as well?** If so, name our reason for the form. (CCFM2)
+- **Is this an argument for a state of her own, or for places?** (CCFM3)
+- **Does it fade or does it turn,** and what would she lose if it were the other? (CCFM1)
+- **Can this form tell deaf from firm?** (FM3)
+- **Count every learned number,** also those of parts you leave unspecified.
+- **Known laws of the operation,** which are form or on purpose, and which a rival may escape: two men she takes for the same, with the same looks, move her the same; two people never turn together for one unseen reason; a visible mood does not change how soon something turns; he does not change her *today* or her nature.
+- **Is that home open in her?** (CCFJ2 §2.0) Whatever training can put into a person's numbers is learned for him and lost for her.
+- **State or law?** A difference in state must fade by at least a fixed share in every window under the same looks (CCFJ1 on FJ2).
+- **Does it still hold while he simply sits there,** with share flowing between the places? (CCFJ1 on FJ5)
+- **Which symbol in the lines reads this?** (CCFJ3) A sentence about her that no symbol reads stands in words only.
+- **Would the last look alone tell it?** Then it earns no place (FI1 §3.1).
+- **Say what is left for a new part** once the last look, the resting face and the known scene have been used.
+- **Does a new ability pay for its own numbers?** (tool 2 in section 2.0 of op-round-FG/critic-CCFG2.md)
+- **Say how each new part is paid** (section 2.0 of op-round-FE/critic-CCFE2.md): from the first step, or only after it has been inferred from its own effects. If the second, name its first use.
+- **What else would training rather do with your state?** In faces, speaking, gaze, tilted heads and slow wandering bid before moods (CCFK2, CCFL1, CCFL3).
+- **Every sign must hold the second time, in the same person** (FI3), and in one life rather than on average (CCFI1). Whatever says how people *differ* is learned from about 1,300 people, not from 21,532 interactions (CCFI2).
+- **Add no reward for holding, firmness or change.** The Principles ask for none.
+- **No simulations, experiments or data access; no scripts, not even private ones.** Algebra is by hand and shown. What cannot be shown by hand is written as open.
+- **No operator switch decided;** if the operation depends on one, say so in a sentence. No fixed text for Claude.
+
+Rules above that speak of places, amounts, tables, gates or rates apply where your operation has such things. An operation without them answers the question behind the rule in its own terms.
+- **Could a stranger build it from the text alone?** (three critics of round GD)
+- **Forbidden for good, or only in every window?** (CCGD1, CCGD3)
+- **Does a stiff face or a doubt feign it?** (CCGD2, GD4)

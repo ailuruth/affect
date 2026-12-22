@@ -2139,3 +2139,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GC2 | weeding | H, two rules, a miscount out; E stays until read |
 | GC3 | substances that use each other up | no rival; names the gap; waits with needs |
 | GC4 | a living mixture | no rival; one entry with GB4 |
+
+## Short-operation round GD (candidates/op-round-GD/) (one form, one weeding of words, one empty page, one small rival; design only; table written by the coordinator from three critiques, added 2026-12-22T15:31:13Z)
+
+**Round GD (4 designers; 3 critics CCGD1–CCGD3; nothing trained). Most promising: GD2 (three). Boldest: GD4 (two), GD3 (one). Carried on: the same three equations with a new text (operation.md), about 1,911 learned; GD4 as second candidate (Report 181).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GD1 | a look that meets what is there | four numbers; small; reserve |
+| GD2 | the operation in plain words | becomes the text of record |
+| GD3 | one table of what stood opposite what | no rival; one limit, one note |
+| GD4 | what shows is all there is | second candidate, a measuring stick |
