@@ -1988,3 +1988,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FQ4 | the common cause | split by gaze not taken; its sentence taken |
 | FQ5 | two who answer | bounds, run-up, pause; the tie taken; Claim 3 corrected by CCFQ1 |
 | FQ6 | shielding | the ordering in one sentence taken; ranks in reserve |
+
+## Short-operation round FR (candidates/op-round-FR/) (attacking; design only; table written by the coordinator from three critiques, added 2026-12-22T12:04:31Z)
+
+**Round FR (6 designers; 3 critics CCFR1–CCFR3; nothing trained). Most promising: FR5 (two of three), FR3 (one). Boldest: FR6, FR4, FR5 (one each). No rival to the whole operation. The lot is closed. Carried on: critic-CCFR3 §5 with the prompt's centre for both people (Report 169).**
+
+| Id | Attacks | Notes |
+|---|---|---|
+| FR1 | openness in a thing | split into a still and a fading part; "about something" withdrawn |
+| FR2 | the tie of round FQ | false certainty; the tie gets its second half |
+| FR3 | what she hides | 𝒯 struck; the small hidden part stays |
+| FR4 | self-holding stories about him | a bound; small at the sizes expected; rule for 𝒢 |
+| FR5 | a common scene learned as answering | a formula and a limit; *today* nearly known in training |
+| FR6 | the table | the table stays; the lot closed for good |
