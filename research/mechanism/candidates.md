@@ -2150,3 +2150,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GD2 | the operation in plain words | becomes the text of record |
 | GD3 | one table of what stood opposite what | no rival; one limit, one note |
 | GD4 | what shows is all there is | second candidate, a measuring stick |
+
+## Short-operation round GE (candidates/op-round-GE/) (a stranger and a spark; design only; table written by the coordinator from one critique, added 2026-12-22T15:46:10Z)
+
+**Round GE (2 designers; 1 critic CCGE1; nothing trained). Carried on: κ reads the new place; seventeen sentences of operation.md put right; about 1,911 learned (Report 182).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GE1 | rebuild the operation from its text alone | frame right, three details wrong; text corrected |
+| GE2 | one opener that reads her own face | a trace may grow and evenings meet; reserve |

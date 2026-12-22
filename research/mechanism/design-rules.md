@@ -139,3 +139,6 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Could a stranger build it from the text alone?** (three critics of round GD)
 - **Forbidden for good, or only in every window?** (CCGD1, CCGD3)
 - **Does a stiff face or a doubt feign it?** (CCGD2, GD4)
+- **Does a count fit two readings?** Then say which one is meant. (GE1)
+- **Which looks could hold her exactly here, mixtures included?** (GE2, CCGE1)
+- **In which line does an opening stand, and what else reads it there?** (CCGE1)

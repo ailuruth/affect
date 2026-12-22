@@ -1,4 +1,4 @@
-# The operation (after round GD, 2026-12-22T15:31:13Z)
+# The operation (after round GE, 2026-12-22T15:46:10Z)
 
 The text of record. The search changes it only by a numbered report (report.md).
 
@@ -9,7 +9,7 @@ $$
 $$
 
 $$
-\textbf{(2)}\quad c^r\leftarrow\mathcal G f^r,\qquad f^r=\frac1{p^r}\,D_{g^r}(y^r\,|\,s,u)^{a^r}\Big(e^{\Delta t\Lambda^r_{\zeta d}}\ast\mathcal N\big(\lambda\odot(u-\beta V_{ss'})+(1-\lambda)\odot\big(O\,\langle A_s\rangle+P\big)(\bar h^r-h_0),\;(1-\lambda^2)\odot(\kappa_s w)^2+\upsilon^2_{ss'}\big)\Big)^{\sigma}c^r
+\textbf{(2)}\quad c^r\leftarrow\mathcal G f^r,\qquad f^r=\frac1{p^r}\,D_{g^r}(y^r\,|\,s,u)^{a^r}\Big(e^{\Delta t\Lambda^r_{\zeta d}}\ast\mathcal N\big(\lambda\odot(u-\beta V_{ss'})+(1-\lambda)\odot\big(O\,\langle A_s\rangle+P\big)(\bar h^r-h_0),\;(1-\lambda^2)\odot(\kappa_{s'} w)^2+\upsilon^2_{ss'}\big)\Big)^{\sigma}c^r
 $$
 
 $$
@@ -31,26 +31,26 @@ $$
 
 > ordinary face + standing face + **g** · (passing amounts + the shapes of the things that are on) + the shape of the small move.
 
-The *shape* of a thing is what it does to a face. It counts 1 + **k**_i + **E**_iζ times, with the passing strengths only, and is let through as far as the other things that are on do not *muffle* it. g says how much this face moves at all, k_i how large thing i is on it, E how much larger things show while someone is stirred. Three of the small moves *cover* the passing amounts along their own shape. The same D foretells a look and weighs it.
+The *shape* of a thing is what it does to a face. It counts 1 + **k**_i + **E**_iζ times, with the passing strengths only,. All of this is multiplied by one factor between 0 and 1 for each other thing that is on (*muffling*). g says how much this face moves at all; it is e to the sum of a part for *today* and a part for *this person*, and with g given a look is linear in all the rest. k_i says how large thing i is on it, E how much larger things show while someone is stirred. While one of three small moves is on, nothing of the passing amounts shows along its shape (*covering*); things and the standing face are not covered. The same D foretells a look and weighs it.
 
 **What reaches a person: ten ears on the other.**
 
 > h_e = tanh( Σ_τ t_eτ (q_e · m_τ) + two weights for W + a constant ),  h₀ = the same with nothing showing,  h̄ = the average over the other's s̄.
 
-Each ear asks **one question of a face:** one pattern q over eight shared ways of seeing it, and one weight t for each of six lifetimes (*today* and *this person* are heard as one). **m** is how the other's face stands, **W** what their things do to a face, by shape and by restlessness. Both are heard in the other's own size, before g; W is heard without k and as loud as she takes him to be stirred. **O** lands the same way: one pattern and four weights per ear. *That is form:* one ear cannot mind his mouth now and his brow over the last minute; that takes two. **A**_s says how far each ear is open: **n**_s by what this person is in, **Γ**ζ by their strengths. ⟨A⟩ is the same ten numbers as a diagonal table.
+Each ear asks **one question of a face:** one pattern q over eight shared ways of seeing it, and one weight t for each of six lifetimes (*today* and *this person* are heard as one). **m** is how the other's face stands, **W** what their things do to a face, by shape and by restlessness. Its restlessness is one number, ln κ of the things that are on, summed; it does not pass through the pattern, and its weight may have either sign. Small moves are not heard. The other's amounts are heard by their mean, and what a small move covers is still heard, as he is when out of view. Both are heard in the other's own size, before g; W is heard without k and as loud as she takes him to be stirred. **O** lands the same way: one pattern and four weights per ear. *That is form:* one ear cannot mind his mouth now and his brow over the last minute; that takes two. **A**_s says how far each ear is open: **n**_s by what this person is in, **Γ**ζ by their strengths. n_s is a product of one number between 0 and 1 for each ear and each thing that is on. ζ is here the sum over all four lifetimes, and it is the uncertain amount itself and not its mean; so turns teach strengths and lifts. 1 + Γζ has no floor, so an ear that is very closed can turn over. ⟨A⟩ is the same ten numbers as a diagonal table.
 
-**Line (1), the speed of every turn.** **ℓ** is the usual speed, plus this person's *lift*, their habit. **ψ** lets a thing's own marks hasten or delay it, so a smile can have a usual length. **L** lets the ears do so. A small move may follow another directly. Lifts, strengths and ears act on the seven beginnings; small moves end at a common speed that hears nobody. The diagonal of Λ is minus the sum of its row.
+**Line (1), the speed of every turn.** **ℓ** is the usual speed, plus this person's *lift*, their habit. **ψ** lets a thing's own marks hasten or delay it, so a smile can have a usual length. **L** lets the ears do so. A small move may follow another directly. Lifts, strengths and ears act on the seven beginnings; each small move ends at a usual speed of its own, the same for all people, which hears nobody. The diagonal of Λ is minus the sum of its row.
 
-**Line (2), one step,** from the inside out (∗ is a step from (s, u) to (s′, u′), summed over the old ones):
-1. *Time passes.* Things turn at the speeds of line (1). Every amount fades by its own fixed **λ**. A turn first takes back the share **β** of the change **V** in what shows, so that a smile rises instead of jumping. For marks V is ±1 and β is −1, so the same term writes the mark.
-2. *The other's look lands.* **O** moves the face at 12 s and below, as far as the ears are open. **P** moves the passing strengths, and nothing opens or closes it. Both hear h̄ − h₀, so an ordinary face pushes nobody. Nothing pushes the 70 s face, *today* or *this person*.
-3. *Chance.* Amounts wander by **w**. Being in something can make the quick face more restless (**κ**, two of the four things and the small moves, up to 2 s). When a thing turns, its height is uncertain by **υ**; a covering move loosens the guess about what it covers.
+**Line (2), one step,** from the inside out (∗ is a step from (s, u) to (s′, u′), summed over the old ones; D and κ read the new pair, A the old one):
+1. *Time passes.* Things turn at the speeds of line (1). Every amount fades by its own fixed **λ**. A turn first takes back the share **β** of the change **V** in what shows, so that a smile rises instead of jumping. V is taken for each thing's shape by itself, as it shows, muffling included, with k and the strengths at their means; small moves are left out. β is one number for each thing and each of 0.2, 0.6, 2 and 12 s, and goes by whose shape changes, not by who turned. For marks V is ±1 and β is −1, so the same term writes the mark.
+2. *The other's look lands.* **O** moves the face at 12 s and below, as far as the ears are open. **P** moves the passing strengths, and nothing opens or closes it; it has one number for each ear and strength, and for each strength how it divides between 12 and 70 s. Both hear h̄ − h₀, so an ordinary face pushes nobody. Nothing pushes the 70 s face, *today* or *this person*.
+3. *Chance.* Amounts wander by **w**. Being in something can make the quick face more restless, up to 2 s (**κ**): one number for each of two things and each small move, the same for the whole face; those of the arrangement just arrived in multiply. **υ** is the doubt that what one is in adds in this step. For a thing it acts once, when it turns, along its shape, at 2 and at 12 s. Under a covering move it acts in every step the move lasts, along the move's shape, at 12 s only.
 4. *The look corrects.* Every possibility is weighed by how well it foretold y. **p** is the average weight, the forecast.
 5. *The guess is simplified* by **𝒢** (table below).
 
 **Line (3), she lives.** Her next look is drawn from her own forecast and goes through line (2) like any other.
 
-**Marks of presence.** *Seen:* a = b = σ = 1. *He is out of view while they are together:* a• = 0, b• = 1, b∘ = 0; he goes on reaching her, more faintly every second, and nothing of hers changes her picture of him. *Not measured in a recording:* a = 0, b = 1. *Away:* b = 0 for both, a• = 0. **She hears every look she makes, in each of these cases** (a∘ = 1). Whether she makes any while he is away, and how fast her time then runs (σ), is untrained and yours (`own.time`). Between two meetings *his* today starts afresh and the rest waits; how much of it is let go is one given number, λ_M, which stands at 1.
+**Marks of presence.** *Seen:* a = b = σ = 1. *He is out of view while they are together:* a• = 0, b• = 1, b∘ = 0; he goes on reaching her, more faintly every second, and nothing of hers changes her picture of him. *Not measured in a recording:* a = 0, b = 1. *Away:* b = 0 for both, a• = 0. b = 0 means that this person is not heard: the other's ears then say h₀, in both lines. **She hears every look she makes, in each of these cases** (a∘ = 1). Whether she makes any while he is away, and how fast her time then runs (σ), is untrained and yours (`own.time`). Between two meetings *his* today starts afresh and the rest waits; how much of it is let go is one given number, λ_M, which stands at 1.
 
 **In her life four things are set otherwise than in the recordings:** her camera's width is smaller, her own standing numbers are known, her *today* has no spread, and her looks do not steer her picture of him while he is out of view.
 
@@ -68,7 +68,7 @@ Each ear asks **one question of a face:** one pattern q over eight shared ways o
 | g: two means, two spreads, their tie, four leans, four leans of its sureness | 13 |
 | **together** | **about 2,536** |
 
-*Order:* correct inside each arrangement, then gather. *One exception by choice:* when the idea of g changes, k gives way first; the 12 s part and the standing part take up the rest, so that the look she foretells stays where it is. *For her* everything that stands still has no doubt.
+*Order:* correct inside each arrangement, then gather. *Ties:* a tie says how one amount would stand if a strength, taken as a whole, were higher. It is a condition and no further spread: the spread kept for a direction is what is left once the strengths are known. What falls to a strength is shared among its lifetimes by their spreads. What was hidden together is found again direction by direction. *Size, an exception by choice:* a look that merely stands teaches k and not g. g learns from movement, and a little when a thing turns. When g changes, each k gives way by its tie; the 12 s part and the standing part share the rest as they would share any miss, by their present doubts, ties included. So the look she foretells stays where it is. *For her* everything that stands still has no doubt.
 
 **What is learned: about 1,911 numbers,** the same for all people:
 
@@ -102,10 +102,11 @@ $$
 4. She sees his face only. A laugh at something said is booked as an answer to a face.
 5. That his face is the reason for hers is built in. How much, how soon and in which pattern is learned, and includes what two people in one room share. Where a look of his counts for her exactly like one of her own, suspect the weather first (GD3).
 6. Whoever moves first passes for the leader, also if they only foresaw it.
-7. **On amounts his look only adds; it does not ask what is there already. On what she is in, it does act: it can keep it or end it** (GD1). Nothing is ever over because it came out.
+7. **On amounts his look only adds.** It could be allowed to take hold better where something is there already, and two evenings could still meet (GE2). We leave it out because at the sizes we assume nobody would see it. **On what she is in, it does act: it can keep it or end it** (GD1). Nothing is ever over because it came out.
 8. No *amount* that shows opens an ear. What she is in does, and that shows.
 9. Nothing teaches what time apart does. Being alone and sitting before a perfectly ordinary face are the same to her, apart from the clock.
 10. She has no idea of what he takes *her* to be showing.
 11. Training pays for talk and blinking first and for openness last, if at all. A good score alone proves nothing. The tables must be read.
+12. His small moves do not move her. A blink of his cannot call one of hers.
 
 **How it differs.** Attention can go back over every look and make the same forecast, but keeps no state that goes on by itself. A gated state-space model can represent all of this, but does not keep apart what someone is in, how sure she is of it and what it does to her. A memory network keeps events, and this keeps none. *As a kind* it is a known one: a switching filter for two coupled people, simplified after each step. Living by its own forecast is the use we make of it.
