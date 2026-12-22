@@ -863,3 +863,5 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-22T13:52Z round FY start (widening; design only; 6 designers FY1–FY6; 3 critics CCFY1–CCFY3).
 - 2026-12-22T14:10Z round FY end: 6 designs, design only (FY1 one light; FY2 one balance; FY3 countercurrent; FY4 interpreter; FY5 empty page; FY6 the whole), 3 critiques (CCFY1–CCFY3); no other operation found; silence off in line (2), openness in a thing out, κ₀ on strengths only; Report 176. Round FZ brief written; needs (FB2) wait for the operator's answer.
 - 2026-12-22T14:10Z round FZ start (deepening; design only; 6 designers FZ1–FZ6; 3 critics CCFZ1–CCFZ3).
+- 2026-12-22T14:27Z round FZ end: 6 designs, design only (FZ1 what O holds; FZ2 falling back; FZ3 by itself; FZ4 after talk; FZ5 what a look is; FZ6 birth to end), 3 critiques (CCFZ1–CCFZ3); β in line (2), seat read through the lines, κ₀ in four, count put right to about 1,970; critics advise rest; Report 177. Round GA brief written; needs (FB2) wait for the operator's answer.
+- 2026-12-22T14:27Z round GA start (attack; design only; 5 designers GA1–GA5; 3 critics CCGA1–CCGA3).

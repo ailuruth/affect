@@ -2092,3 +2092,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FY4 | interpreter | cover α first in reserve |
 | FY5 | an empty page | loses as a whole; strike of q, q̄ in |
 | FY6 | the whole | repairs in; sentence for the operator completed |
+
+## Short-operation round FZ (candidates/op-round-FZ/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T14:27:38Z)
+
+**Round FZ (6 designers; 3 critics CCFZ1–CCFZ3; nothing trained). Most promising: FZ3 (two), FZ5 (one). Boldest: FZ5 (two), FZ3 (one). Carried on: −βV in line (2); the seat read through line (2) and D; κ₀ in four; the whole birth clause; six assignments, about 1,970 learned (count put right), 2,510 running (Report 177).**
+
+| Id | The question | Notes |
+|---|---|---|
+| FZ1 | what O holds | lines stay; sentences in |
+| FZ2 | falling back when she also believes | exact, toward what she takes him to show |
+| FZ3 | what goes on by itself | β in; R waits |
+| FZ4 | the seconds after talk | cover first in reserve; exchange not even |
+| FZ5 | what she takes a look to be | double count cured; exponent waits |
+| FZ6 | from birth to the end | κ₀ in four; birth clause; count 1,951 |
