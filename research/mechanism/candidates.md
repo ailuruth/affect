@@ -1819,3 +1819,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FD4 | common ground; shared traces | one table for the pair | ingredient; one direction only in living |
 | FD5 | FC2, FC1 | the table that the moment writes | take her own look out of the rates |
 | FD6 | FB1, FC6, CCFC2 | a state that is somewhere | its questions are kept for every design |
+
+## Short-operation round FE (candidates/op-round-FE/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T08:28:38Z)
+
+**Round FE (6 designers; 3 critics CCFE1–CCFE3; nothing trained; none out). Most promising: FE1 (all three). Boldest: FE3 (CCFE2, CCFE3), FE6 (CCFE1). Carried on: the operation in the summary of report.md, three equations and six assignments, from section 5 of CCFE1.**
+
+| Id | Builds on | The idea | Notes |
+|---|---|---|---|
+| FE1 | FD5, FD2 | held as a guess, lived as a course | the frame; its J is dropped |
+| FE2 | FD5, CCFD1 | what fixes the quantities | instrument: rates are read with a range |
+| FE3 | FD3 | a case that lasts by being lived by | a pool of five may hold the smallest case |
+| FE4 | FD1, FD5 | doubt that parts share | reserve |
+| FE5 | FD6, FD2 | small acts that do not add up | already within the table |
+| FE6 | FD4, FD5 | what a look has come to do | his own dictionary goes to FF5 |
