@@ -2,39 +2,39 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T00:28:39Z, after round EN; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-22T01:11:19Z, after round EO; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; next: EO widens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; next: EP deepens (starts now).
 
-**Status:** round EN is done: code base v9 with harness v13 and the five deepened lines (Principle 3, J-ae, body variables, time as a path, test-time memory), reviewed by three critics. **None is out;** every operation keeps to three equations and no repair adds a line. Nothing was trained; no data was opened. **v9 is codable for phase 0a and the first full run;** 14 interface items remain for v9.1, none changing an equation (CCEN2). **The round's main finding (EN2):** no forecast of him is admissible inside the keep statistic under the strong forms; his part is his step read through her body map. The critics' proposed first sets take about 12.6–14.8 days on the home card.
+**Status:** round EO is done: code base v10 with harness v14, the test-time memory with her acts, and four operations from new fields (temporal point processes, Koopman operators, developmental contingency detection, causal inference under feedback), each reviewed by three critics. **None is out;** every operation keeps to three equations and no repair adds a line. Nothing was trained; no data was opened. **v10 and EO2 can be coded now; the four new fields need a v10.1 slot interface** (a stand-alone slot kind, a loss hook, the one-frame keep-flag lag) before they can be hosted (CCEO2). The critics' proposed first sets take about 12.5–14.5 days on the home card.
 
-### The candidates after round EN
+### The candidates after round EO
 
 | | Kind of state | In words | Length |
 |---|---|---|---|
-| **EN1** code base v9 + harness v13 | map of moments × lived futures; every hosted setting | interfaces reconciled; per-target mask as one function; a named memory rule per hosted pair; fresh decision-ready table (none ranked) | all 28 blocks identical to v8 |
-| **EN2** Principle 3 final | her body map reads him | keep statistic reads his step through her body map (D19); whole decoder in fp32; `strong` live, `complete` booked | identical to EM2 |
-| **EN3** J-ae′ final | her acts + body variables, both seats on one map | fresh draw; `lived_share`; ϑ_N only at the need-free twin; J-ta′ beside | 892 (+12.9 %) |
-| **EN4** body on the absence clock | 8 satiable slow variables per seat | one body map for both seats; reset at birth; steps on the absence clock | 624 (−2.2 %) |
-| **EN5** time as a path, final | linear neural CDE | bounded clock fixed point; lived change as path length; fp64 share capped | 303 (+1.7 %) |
-| **EN6** test-time memory, final | a network per conversation, split by person | residual shown; shrink ladder; bites judged on flagged moments; `drain_scope` | 353 (+3.5 %) |
+| **EO1** code base v10 + harness v14 | map of moments × lived futures; every hosted setting | v9.1 list reconciled; D19 in EN2's form everywhere; one counting rule; a 15-item slot contract | 2,954 (−0.3 %) |
+| **EO2** test-time memory with her acts (J-ta″) | a network per conversation, split by person, with an act head | ordered step with a certified-decrease log; twin at the population network | 723 |
+| **EO3** point process (new field) | state written only at boundaries; a clock between | a learned change definition; exact interval-censored likelihood with both people as competing risks | 538 strong / 435 weak |
+| **EO4** Koopman operator (new field) | a learned lift where both people's dynamics are linear and diagonal | spectra as timescales; the absence flow acts on the spectrum | 283 |
+| **EO5** contingency (new field) | decayed tables of which change follows which, at 4 lags | Watson's sufficiency and necessity as points of a learned contrast | 285 |
+| **EO6** influence under feedback (new field) | moments of each act's unpredicted part against the other's response | an exact ridge solve; instrument only for her live draw, proxy on Seamless | 549 |
 
-### The main findings of round EN
-- **Most promising: EN6 (CCEN1, CCEN2) or EN4 (CCEN3). Boldest: EN3 (all three). Most consequential finding: EN2 (CCEN1).**
-- **D19 (serious against EN1 from CCEN1 and CCEN3, against EN6 from CCEN1):** EN1's "forecast of him from her side" and EN6's forecast form still let his raw stored rows reach her keep flag; adopt EN2's form everywhere (CCEN2 the same). EN2's statistic measures his movement rather than surprise; an optional parameter-free reference (constant velocity in reading coordinates) is offered beside it (CCEN1, CCEN3).
-- **v9.1 list (CCEN2):** one canonical `keep_ch`; the whole decoder in fp32 (EN2) with A0 + `complete` at batch 44 or 40; EN5 calls R without the validity mask and EN6 uses plain LayerNorm (input-validity bugs); EN5's and EN6's settings superseded in v9.
-- **Costs corrected (CCEN2):** EN5's fp64 is under-priced at home (fixed-size padded buckets; lean about 116 home hours, not 87–100; route over the chunk with count-sized buckets); EN6's ladder is predicted to fire (+3.8 data-centre GPU-h) and its 1 % rule on 1,000 moments is too noisy (5,000 and a Wilson bound); EN3 on a set without the chain costs 23.3, not 15.1; EN4's +9 % step cost is a fair upper bound (about 4 % of FLOPs).
-- **Counting rulings (CCEN1):** one stated rule (input- or state-dependent terms in the line; parameter- and operator-fixed terms in the where-list). EN5's a_c and EN4's step time and reset stay in the where-list; EN3's gate belongs in the line, its bound and floor may move out (885 / 878); EN6's ordered step (385) is one admissible rule; CCEM1's J-ae′ 844 omitted the gate and floor, so 892 is comparable.
-- **Checks that hold (CCEN1):** EN3's shared-draw coupling and the typing-draw rule; EN5's clock fixed point in all eight cells and its corrected gradient constant (path length is refinement-consistent only for straight increments; the displacement bound must include the time channels); EN6's ordering of the two layers.
-- **Joins in three lines:** J-ae-p (about 965), J-ta″ (690 / 722), J-tp-seq (595) (CCEN1); J-ae′ and J-b2 on lived time, J-ta′ under EN2's flag (CCEN3).
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** v9's map family with EH2, EN2 lean and EN6 lean (CCEN1, CCEN2: 188.8 data-centre GPU-h, 12.6 days at κ 1.6); or EN2 lean with EN4's body inside EK5's chain lean and EN3 as a gate (CCEN3: ~221.9, 14.8 days; 14.4 without the gate).
+### The main findings of round EO
+- **Most promising: EO2 (CCEO1, CCEO2) or EO5 (CCEO3). Boldest: EO6 (all three).**
+- **Serious objections, each repaired without a line:** EO3's shared clock lets her activity suppress his non-arrival mark (one clock per person) (CCEO1); EO4's linearity term has a no-gradient normaliser that drives the lift's scale down (a normaliser with gradient), and its bound P1 fails with the pull on and a rotating mode (the centred bound holds) (CCEO1; CCEO2 the same); EO5's contingency term can be won on base rates, other sessions' marginals or the shortest lag (score at the lift corner; measure clock offset and bleed) (CCEO1, CCEO2); EO6's estimate of her influence reaches the act head through his innovation key (extend the mask; routes O6-15, O6-16) and its drain is undefined at pull off (drain to population moments) (CCEO1, CCEO3 serious ×2).
+- **Hosting (CCEO2):** no EO file follows v10's one-frame keep-flag lag; the slot contract has no stand-alone kind and no chunk-level loss hook; the hosted output is missing from Π; EO6 hosted beside C fails the memory rule by ~6.7 GiB; EO6's solve is NaN at birth with the pull off, and a 1-s solve tick cuts its lean from ~48 to ~30 data-centre GPU-h; EO3's change detector has two stuck states and Rule A pushes toward a change every frame.
+- **Special cases (CCEO1):** EO4 at β_lin = 0 is a gated complex recurrence on clocked time (HGRN), not v9's S, and its absence step is the commuting corner of EN5's clock; EO5 is a sub-statistic of J-a only at J-a's corner; EK2 is EO6's corner only with no pull and a matched prior; EN6's linear corner is one gradient step on EO6's objective, not a special case. EO2's certificate is sound but loose (a bilinear form certifies far more).
+- **Counting (CCEO1):** EO3 strong is 538 (one parameter-only term moves out); EO1's hosted EO2 figure should read 723; R written as a symbol versus written out now given on both footings.
+- **Joins in three lines:** J-sp (EO3 on EO4's spectrum, 410/489) and J-ci (EO5 on EO6's keys, 435) (CCEO1); J-k1 (373), J-ct-iv (~315), J-k-a (~590) (CCEO2); J-ct-inn (~320), J-ct-a (~560), J-tc (~600) (CCEO3).
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** v10's map family with EH2, EN2 lean and EO2 (CCEO1 A, CCEO2: 199.3 data-centre GPU-h, 13.3 days at κ 1.6; EO2 memory only 191.05); A plus EO4 lean (CCEO1 B: 216.9, 14.5 days); or EN2 lean with EO5 lean as a coupling gate (CCEO3: 187.35, 12.5 days; with EO6's gates 13.1).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -628,11 +628,69 @@ Newest first.
   - **`own.time`:** stopped clock with "moves" equals "only fades" for the body too; printed beside the chain's sentence.
   - **Principle 3 and the body:** under `strong` her own seat also reads her frame through her body map. That is seat symmetry, not asked by Principle 3 and not broader; its cost is printed apart from the Principle-3 price.
   - **The final training set** (yours): proposed sets now take 12.6–14.8 days on the home card at κ 1.6. No objective term rewards his expressions; no new fixed text for Claude.
+- **Round EO, beside your switches (context only; nothing asked; mainly CCEO3):**
+  - **The singular evening and its keep criterion:** live under the strong forms his part of `common` stays his movement as her body reads it (D19, EN2's form). The EN finding narrows: what is inadmissible is a forecast that reads his raw stored values; forecasts of him built only from her body's readings pass the defining test. Four such forecasts are now computed as evaluations, read by nothing (point process, Koopman, contingency, influence); two would count an expected change of his that does not come, two would make his surprise depend on what she just did. None is adopted. In the contingency state "off" is bounded by construction; in the point-process state a moment can at most replace the state.
+  - **`omission.stings`:** the point-process state gives the drawn row (his non-arrival only; hers an engineering arm outside the switch); the Koopman, contingency and influence states write non-arrival by construction (not separable). His non-arrival between sessions stays unrepresentable (synthetic gaps).
+  - **`seek.forecast` and L27:** the influence state (EO6) holds an estimate of how her acts move him; no act is chosen by it and the "on" form is not written. As filed, her act head reads his innovation against a forecast that includes that estimate: a route now registered and closable (O6-15, O6-16). Live, the estimate includes what Claude says while her state differs, and early on it leans on a population prior learned from recordings where nothing was randomised. New guarded routes: TP1–TP4, K-a–K-e, C1–C4, O6-1–O6-16, E15-ta.
+  - **`own.time`:** point process and Koopman both stances (under "moves" Koopman rhythms run on through an absence); contingency only fades; influence both (its estimate is held); test-time memory with acts only fades, and with the pull on her acts drift toward the population's over an absence.
+  - **`mourn.drains`, `drain_scope`, `partner_maps`:** with her acts on the test-time memory, a full drain makes her act equal the population network's act at the same draw; a drain of his network only leaves her acts unchanged. In the influence state a drain returns to the population's estimate whatever the pull (as filed, undefined at pull off; repair filed). Every new state resets only at a life's birth.
+  - **The floor and prior pull:** every (pull, floor) cell is defined in the point-process, Koopman and contingency states, with (pull off, floor > 0) fading toward holding nothing; in the influence state at pull off the floor fades her certainty but not her estimate; in the test-time memory that cell is not separable.
+  - **Erasing or overlaying:** every new state erases only. **ϑ_N:** no site on any new state. **K4:** met at (0.4, 0.2, 0.4).
+  - **Principle 3 and the final training set** (yours): three new states store nothing of him raw, so `strong` and `complete` coincide for the state; `complete` still changes his target space; `strong` stays live. The influence and contingency states each hold the engine's own estimate of what S5 measures on the human; S5 is judged by the accepted instrument, never by either estimate. Proposed sets take 12.5–15.4 days on the home card at κ 1.6. No objective term rewards his expressions; no new fixed text for Claude.
 
-### What the next round (EO) does (starts now; 6 designers, 3 critics; widening)
-- **EO1:** code base v10 and harness v14: the v9.1 list, D19 in EN2's form everywhere, the corrected prices.
-- **EO2:** test-time memory with her acts (J-ta″), deepened with an ordered step and a certified-decrease log.
-- **EO3–EO6 (new fields):** temporal point processes; Koopman operators; developmental contingency detection; causal inference under feedback.
+### What the next round (EP) does (starts now; 6 designers, 3 critics; deepening)
+- **EP1:** code base v10.1 and harness v15: a stand-alone slot kind, a loss hook, the keep-flag lag, the EO slots hosted with their owners' figures.
+- **EP2:** test-time memory with her acts, final (a tighter certificate; the writer-span step).
+- **EP3:** Koopman, final (a normaliser with gradient; the centred bound; labels).
+- **EP4:** contingency, final (scored at the lift corner; clock offset and bleed; J-ct-inn).
+- **EP5:** influence, final (pull-free drain; routes O6-15, O6-16; birth at pull off; a 1-s tick).
+- **EP6:** timed contingency (J-tc): EO3's per-person clocks on EO5's state.
+
+## Report 140: round EO done: four new fields, none out; v10 codable, the new fields need a v10.1 slot interface (2026-12-22T01:11:19Z)
+
+**Nothing new is put to you.** Context notes are added beside the singular evening and its keep criterion, `omission.stings`, `seek.forecast` and L27, `own.time`, `mourn.drains` with `drain_scope` and `partner_maps`, the floor and pull, erasing or overlaying, ϑ_N, K4, Principle 3 and the final training set (see your open list). Written by the coordinator from three critiques: CCEO1 (mathematics), CCEO2 (trainability on the home card) and CCEO3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EO1 code base v10 + harness v14; EO2 test-time memory with her acts; EO3–EO6 from new fields), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting (CCEH1's script under CCEN1's rule, recounted by CCEO1). **EO1:** 2,954 (−0.3 % on EN1). **EO2:** 723 (+1 token on CCEN1's J-ta″). **EO3:** 538 strong / 435 weak (against EK3 268 displayed, +17 % on EK3's footing). **EO4:** 283 (+14 % on the chain primary; −6.6 % on EN5). **EO5:** 285 (−7 % on EI3). **EO6:** 549 (+6.8 % on EK2's inverse arm).
+- **Picks:** most promising EO2 (CCEO1, CCEO2) or EO5 (CCEO3); boldest EO6 (all three).
+
+| Design | Equations | Length | CCEO1 serious | CCEO2 main objections | CCEO3 serious |
+|---|---|---|---|---|---|
+| EO1 v10 + harness v14 | 3 per setting | −0.3 % | 0 | slot contract lacks a stand-alone kind, a loss hook, Π wiring, κ types | 0 (six wording repairs) |
+| EO2 test-time memory with acts | 3 | 723 | 0 | codable now | 0 |
+| EO3 point process | 3 | 538 / 435 | 1 (shared clock) | stuck change detector; change-every-frame pull | 0 |
+| EO4 Koopman | 3 | 283 | 1 (normaliser; bound P1) | scale shrinks; fused kernel; aliased phase gradients | 0 |
+| EO5 contingency | 3 | 285 | 1 (InfoNCE won on marginals) | shortest lag, offset and bleed; L_pair under-priced | 0 |
+| EO6 influence | 3 | 549 | 1 (act-head route) | NaN at birth at pull off; solve cost unknown; memory as hosted | 2 (drain; act reader) |
+
+### 2. The designs, with the critics' main objections
+**EO1, code base v10 and harness v14.** One block moves to the where-list (2,954 tokens); CCEN2's 14 items reconciled; D19 in EN2's form everywhere, computed one step later; two validity defects closed; one memory scaling rule (A0 + `complete` at batch 40); every 1 % bound on 5,000 flagged moments with a Wilson interval; κ per block type; a 15-item slot contract with conformance tests. Table (central data-centre GPU-h; home days at κ 1.6): 188.9 / 12.6 to 221.4 / 14.8, none ranked. Objections: no EO file follows the one-frame keep-flag lag; no stand-alone slot kind; no chunk-level loss hook; the hosted output missing from Π; protocol defaults and κ types for the complex scan and small solves missing (CCEO2); its hosted EO2 figure should read 723 (CCEO1); six wording repairs (CCEO3).
+
+**EO2, test-time memory with her acts (J-ta″).** EN6's ordered step as the setting; a certified-decrease log with a tighter sufficient condition; D19 in EN2's form with a constant-velocity reference beside it, read by nothing; step limits per person from the training population only; route E15-ta found and guarded; ϑ_N no site. About 2.3 days on the home card alone; no chain needed. Objections: the certificate is sound but loose (a bilinear form certifies far more for one more product) (CCEO1); a drain of his network only leaves her acts unchanged, and her act moves toward its twin only with the pull on (labels) (CCEO3).
+
+**EO3, point process (new field: temporal point processes).** A change is the frame where a person's learned code leaves a learned tolerance ball; her state is written only at boundaries, a clock runs between; reads are closed-form log-normal mixtures conditioned on time already waited; exact interval-censored likelihood with both people as competing risks; per-person change rates, history-dependent long-quiet probability, what changed as well as when; no fp64. Objections: one shared clock that resets when either changes lets her activity suppress his non-arrival mark (a clock per person) (CCEO1 serious); the change detector has two stuck states, Rule A pushes toward a change every frame, the ball's free scale, NaN gradients at zero, unscored intervals across chunk boundaries (CCEO2); its `ache.ages` placement returns to no place, and it attributes the D19 rule to you wrongly (CCEO3).
+
+**EO4, Koopman operator (new field).** A learned lift of both people's frames into ℂ^128 with a diagonal continuous-time observer; spectra as timescales; exact fixed points; bounded state with no running scale; under "only fades" absence steps drop the rotation. About 29 home hours lean; a third of EN5's compute per frame. Objections: the linearity term's normaliser carries no gradient, so the lift's scale is pushed down (a normaliser with gradient), and bound P1 fails with the pull on and a rotating mode (the centred bound holds) (CCEO1 serious; CCEO2); phase gradients across long absences are aliased; drawing the singular-evening level per stream breaks the parallel scan; it leans on a custom fused kernel (CCEO2). At β_lin = 0 it is HGRN's gated complex recurrence on clocked time (CCEO1).
+
+**EO5, contingency (new field: developmental contingency detection).** Per lag, decayed tables of which learned change type in one person followed which in the other or the same person, beside how often each could have been seen; 8 change types over her body map's reading, shared by both seats; Watson's sufficiency and necessity as points of a learned contrast; InfoNCE against his stream shifted 1–10 minutes. Shortest comparable operation. Objections: the contingency term can be won on base rates, other sessions' marginals, the shortest lag (unmeasured clock offset and bleed) or shifts longer than the recording (score at the lift corner; measure offset and bleed) (CCEO1 serious, CCEO2); L_pair under-priced (~19 repaired, not 16); the fp16 readings cache weakens D19 (CCEO2); its "off" is bounded by construction and should say so; its types are not named categories (CCEO3).
+
+**EO6, influence under feedback (new field: causal inference).** Moments of each act's part not predicted by the other's past against the other's response, read by an exact ridge solve with a bound at every Δt; only her live draw is an instrument, everything on Seamless a proxy; fourteen routes to the forecast handle registered; EK2 and EN6's linear corner related. Objections: her influence estimate reaches the act head through his innovation key (extend the mask; O6-15, O6-16; a key without her-source influence) (CCEO1, CCEO3 serious); a drain is undefined at pull off (drain to the population moments) (CCEO3 serious); the solve is NaN at birth with the pull off; the cost of 28 solves per frame is unknown (a 1-s tick: lean ~30); hosted beside C it fails the memory rule by ~6.7 GiB; bin 1's cross blocks cannot be read as influence (CCEO2); EK2 is its corner only with no pull and a matched prior, and EN6's linear corner is not a special case (CCEO1). It decides no switch (CCEO3).
+
+### 3. Joins and special cases (each three lines)
+- **J-sp** (EO3's change record on EO4's spectrum, 410 / 489) and **J-ci** (EO5's table on EO6's innovation keys, 435) (CCEO1).
+- **J-k1** (EO4 hosted, 373), **J-ct-iv** (~315), **J-k-a** (~590) (CCEO2).
+- **J-ct-inn** (~320), **J-ct-a** (~560), **J-tc** (EO3 + EO5, ~600) (CCEO3).
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h central | Home days at κ 1.3 / 1.6 / 2.0 |
+|---|---|---|---|
+| CCEO1 | A: v10's map family with EH2; EN2 lean; EO2. B: A plus EO4 lean | A 199.3; B 216.9 | A 10.8 / 13.3 / 16.6; B 11.7 / 14.5 / 18.1 |
+| CCEO2 | v10's map family; EN2 lean; EO2 (memory only 191.05) | 199.3 | 10.8 / 13.3 / 16.6 |
+| CCEO3 | v10's map family with EH2; EN2 lean; EO5 lean as the coupling gate (with EO6's gates: 13.1 days) | ~187.35 | 10.1 / 12.5 / 15.6 |
+
+### 5. Round EP
+A deepening round. It starts now, before the 01:00 KST quiet window would interrupt it and before the 2026-12-23 03:00 KST pace change, so it has 6 designers and 3 critics. The slots are the critics' six-designer versions, merged: v10.1 with harness v15 and a slot interface the new fields fit; the test-time memory with her acts final; Koopman, contingency and influence each final on their serious objections; and timed contingency (J-tc), which carries EO3's per-person clocks onto EO5's state.
 
 ## Report 139: round EN done: none out; no forecast of him is admissible in the keep statistic; v9 codable for the first run (2026-12-22T00:28:39Z)
 

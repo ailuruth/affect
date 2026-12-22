@@ -1611,3 +1611,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EN4 | EM4 | body on the absence clock | 3 (624, −2.2 %) | 0/0 | one body map for both seats |
 | EN5 | EM5 | time as a path, final | 3 (303, +1.7 %) | 0/0 | bounded clock fixed point |
 | EN6 | EM6 | test-time memory, final | 3 (353, +3.5 %) | 1/0 | shrink ladder; `drain_scope` |
+
+## Short-operation round EO (candidates/op-round-EO/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T01:11:19Z)
+
+**Round EO (6 designers incl. code base v10 + harness v14, four from new fields; 3 critics CCEO1–CCEO3; nothing trained; none out). Most promising: EO2 (CCEO1, CCEO2) or EO5 (CCEO3). Boldest: EO6 (all three).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEO1/CCEO3) | Notes |
+|---|---|---|---|---|---|
+| EO1 | EN1 | code base v10 + harness v14 | 3 per setting (2,954, −0.3 %) | 0/0 | slot contract |
+| EO2 | EN6 + EN3 | test-time memory with her acts (J-ta″) | 3 (723) | 0/0 | codable now |
+| EO3 | temporal point processes | state at boundaries; competing-risks likelihood | 3 (538 / 435) | 1/0 | clock per person owed |
+| EO4 | Koopman operators | diagonal linear dynamics in a learned lift | 3 (283) | 1/0 | normaliser with gradient owed |
+| EO5 | developmental contingency detection | decayed contingency tables at 4 lags | 3 (285) | 1/0 | shortest comparable |
+| EO6 | causal inference under feedback | influence from unpredicted act parts | 3 (549) | 1/2 | instrument only live |
