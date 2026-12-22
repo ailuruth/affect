@@ -2117,3 +2117,14 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GA3 | strike the strengths | one of four goes; lifts in |
 | GA4 | refute falling back | proof stands, sentence shrinks |
 | GA5 | every answer at once | limit struck; witness refused |
+
+## Short-operation round GB (candidates/op-round-GB/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T15:01:10Z)
+
+**Round GB (4 designers; 3 critics CCGB1–CCGB3; nothing trained). Most promising: GB2 (two), GB3 (one). Boldest: GB1 (three). Carried on: ψ·d, the mark a turn leaves on its own thing (16 numbers); six assignments, about 1,958 learned (Report 179).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GB1 | cases beside habits | reserve, behind his own table of answers |
+| GB2 | a turn leaves a fading mark | in: a usual length, no beat |
+| GB3 | a turn read backwards | true fault, cure too weak; first in reserve |
+| GB4 | a pace set by the other | reserve; "goes as it came" gets two conditions |

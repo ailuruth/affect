@@ -867,3 +867,5 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-22T14:27Z round GA start (attack; design only; 5 designers GA1–GA5; 3 critics CCGA1–CCGA3).
 - 2026-12-22T14:45Z round GA end: 5 designs, design only (GA1 strike beta; GA2 break the seat; GA3 strike the strengths; GA4 refute falling back; GA5 no dead time), 3 critiques (CCGA1–CCGA3); person's habits in, fourth strength, seat and κ₀ out, about 1,942 learned; Report 178. Round GB brief written; needs (FB2) wait for the operator's answer.
 - 2026-12-22T14:45Z round GB start (widening; design only; 4 designers GB1–GB4; 3 critics CCGB1–CCGB3).
+- 2026-12-22T15:01Z round GB end: 4 designs, design only (GB1 case law; GB2 two drummers; GB3 the accompanist; GB4 thixotropy), 3 critiques (CCGB1–CCGB3); marks and ψ in, about 1,958 learned; Report 179. All critics advise rest. Round GC brief written; needs (FB2) wait for the operator's answer.
+- 2026-12-22T15:01Z round GC start (one question of form, one weeding, two empty pages; design only; 4 designers GC1–GC4; 3 critics CCGC1–CCGC3).
