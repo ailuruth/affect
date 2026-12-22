@@ -1975,3 +1975,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FP4 | the simplification | what is covered grows uncertain; taken |
 | FP5 | fading in a life | the line between bond and fault; both repairs taken |
 | FP6 | the queue for places | deep ears onto the passing strengths; taken |
+
+## Short-operation round FQ (candidates/op-round-FQ/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T11:46:27Z)
+
+**Round FQ (6 designers; 3 critics CCFQ1–CCFQ3; nothing trained; none out). Most promising: FQ5 (two of three), FQ2's small form (one). Boldest: FQ1 (all three). No rival to the whole operation. Carried on: critic-CCFQ1 §5 with CCFQ2's tie to each strength as a whole (Report 168).**
+
+| Id | Starts from | Notes |
+|---|---|---|
+| FQ1 | FP3's lot | one rival story beside the likeliest; a variant; hiding only what never shows is taken |
+| FQ2 | FP3's list | small form taken: an openness for each thing; list dropped |
+| FQ3 | FP3's return | the own look of a thing; first in reserve |
+| FQ4 | the common cause | split by gaze not taken; its sentence taken |
+| FQ5 | two who answer | bounds, run-up, pause; the tie taken; Claim 3 corrected by CCFQ1 |
+| FQ6 | shielding | the ordering in one sentence taken; ranks in reserve |
