@@ -1702,3 +1702,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EU4 | new field: line attractors, slow manifolds | 32-number slow state | 3 (312, −34 % against J-vp) | 1/0 | no attractor as set up |
 | EU5 | new field: differentiable SMC | 16 weighted hypotheses | 3 (495, +10.7 % against Setting C) | 1/0 | dropped mass to carry |
 | EU6 | new field: constructed emotion, category learning | up to 64 unnamed categories | 3 (488, +40 % against EH2) | 0/1 | rebirth on inherited slot |
+
+## Short-operation round EV (candidates/op-round-EV/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T05:09:46Z)
+
+**Round EV (6 designers incl. code base v10.7 + harness v21; 3 critics CCEV1–CCEV3; nothing trained; none out). Most promising: EV5 (CCEV2, CCEV3) or EV2 (CCEV1). Boldest: EV3 (CCEV1, CCEV2) or EV4 with J-cat-b (CCEV3).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEV1/CCEV3) | Notes |
+|---|---|---|---|---|---|
+| EV1 | EU1 | code base v10.7 + harness v21 | 3 per setting (identical) | 1/0 | body still two texts (with EV5) |
+| EV2 | EU4 | slow manifold run-ready; hard-tanh variant; J-sm·𝒮 | 3 (312; 322; 612) | 0/0 | forgetting bound proved |
+| EV3 | EU5 | particle state final; J-ps·sm | 3 (495; 543) | 0/0 | unbiased at any strength |
+| EV4 | EU6 | unnamed categories final; J-cat-b | 3 (546, +12 %; 704) | 0/0 | no remnant |
+| EV5 | EU2 | need family frozen | 3 (identical) | 1/0 (shared) | module of record |
+| EV6 | EU3 | acts line frozen; J-ct-ag·h | 3 (1,020; 725) | 0/0 | crossings formed nowhere |
