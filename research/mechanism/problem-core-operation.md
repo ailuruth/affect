@@ -44,3 +44,24 @@ Received in chat on 2026-12-21 (KST). It ends the line of rounds DU–DW (DW1/DW
 
 - "No experiments" still means the search itself runs no training and touches no data: designs name the training data and objective for the operator's later runs on the home desktop. Designers may read the data documentation and loader code (training/data/README.md, training/data/loader.py, research/data-prep/) for shapes, but never the data.
 - The operator's switches are still never decided by the search; a switch that a trained operation would need set is written as a configuration the operator chooses.
+
+# Design only, no code (operator decision, 2026-12-22; binding)
+
+Received in chat on 2026-12-22. It corrects how the search read point 5 ("Implementable") of the 2026-12-21 decision.
+
+## The decision (the operator's words)
+
+> Stop writing code (operator, 2026-12-22). The search is design only. No code base, no harness, no listings, no build maps, no file lists, no run commands, and no fixing faults in code. My line of 2026-12-21 "write each candidate so it can be implemented directly" meant the design states its shapes, parameters, objective and training data in prose and equations, not code. Code is written only when the home desktop arrives and I say so.
+>
+> - Freeze code base v10.11, harness v25 and EZ6's build map as history; do not revise them.
+> - Each design is the operation in at most three equations, what is learned, the training data and objective, and how it differs from attention, state-space models and memory networks. Nothing else.
+> - Critics judge depth, originality, consistency, trainability in principle, and hand-coding. They do not review code.
+> - Spend the rounds on the ideas: widen and deepen the operations themselves (EZ2's reaction network and the others), not their implementation.
+> - Keep the pace as set (until 2026-12-23 03:00 KST as now, then one round a day at 14:00 with 2 designers and 1 critic).
+
+## What this replaces (coordinator's note)
+
+- Rule 7 of the round briefs since EB (pseudo-code, batching, baselines) and every slot for a code base, harness, listing, build map or run order.
+- The critic angle "implementability on the home card". The second critic now judges trainability in principle.
+- Code base v10.11, harness v25 (EZ1) and the build map (EZ6) are frozen as history, with their open faults unrepaired. CCEZ2's 27-row list for v10.12 is not worked on.
+- Still in force: at most three equations; learned, not derived; no named situation or behaviour; no simulations; every objection with a repair; the operator's switches never decided; the pace.

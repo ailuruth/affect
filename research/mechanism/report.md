@@ -778,13 +778,14 @@ Newest first.
   - **Principle 3 and D171:** in EZ3 the direction of influence between his part and hers is learned from other people; that it runs equally strongly both ways is built in, and is to be labelled.
   - **The final training set and the run order** (yours): both stay empty until you fill them. Four pass checks in EZ6 could have stopped part of a set you chose, or dropped a level of a row; they are to report and wait for you instead.
 
-### What the next round (FA) does (starts now; 6 designers, 3 critics; widening)
+### What round FA does (running; design only since your decision of 2026-12-22)
+**Code has stopped.** Code base v10.11, harness v25 and the build map are frozen as history. Each design is now only the operation in at most three equations, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks. The critics no longer review code.
 - **FA1 (new field):** motor synergies: which few learned movement patterns are under way, and how far along each is.
-- **FA2 (new field):** competing populations: exclusive conditions that can also follow one another by themselves.
-- **FA3 (new field):** non-commuting rotations and tensor networks: a bounded state that keeps the order in which things happened.
-- **FA4:** code base v10.12 with the first wave: the 27 items, one entry point, one flattened listing.
-- **FA5:** the reaction network as one package: joint and per-person forms on one kernel.
-- **FA6:** the exchange state, the neural field and the shared tests of the three joins, repaired.
+- **FA2 (new field):** competing populations: conditions that exclude each other and can give way to one another by themselves.
+- **FA3 (new field):** non-commuting rotations: a bounded state that keeps the order in which things happened.
+- **FA4 (new field):** immune memory: can one rare event be kept without a flag that says "keep"?
+- **FA5:** the reaction network as an idea: how it could learn to hold a condition when nothing now rewards that.
+- **FA6:** the exchange state and the neural field as operations, and what a need adds to a state that holds something.
 
 ## Report 151: round EZ done: the reaction network can be typed in, but may learn only one condition; the first wave is close to buildable (2026-12-22T06:59:13Z)
 
@@ -835,6 +836,8 @@ All prices are planning arithmetic on borrowed figures.
 
 ### 5. Round FA
 A widening round. It starts now, before the 01:00 KST quiet window and the 2026-12-23 03:00 KST pace change, so it has 6 designers and 3 critics; three start from new fields.
+
+*Changed during the round by your decision of 2026-12-22 (design only, no code); see the summary.*
 
 ## Report 150: round EY done: the reaction network is every critic's most promising; the first wave needs its code before it can start (2026-12-22T06:35:44Z)
 
