@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T07:25:25Z, after round FA; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T07:43:12Z, after round FB; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,115 +11,28 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FA is done. Four designs came from new fields, two deepened earlier ones. Reviewed by three critics; **none is out.** Two critics name **FA5**, the reaction network rebuilt on an energy, most promising; the third names **FA2**, competing conditions. All three name **FA6**, holding until met, the boldest. **All three critics, asked separately, propose the same join: FA5 with FA2's one-way influence,** so that holding a condition and handing over to the next are two separate learned parts of one operation. Nothing was trained and no data was opened.
+**Status:** round FB is done: five designs, all deepening, reviewed by three critics; **none is out.** A sixth, FB2 (needs with an object), was not written (Report 153, section 1). Two critics name **FB1**, hold and hand over, most promising (CCFB1, CCFB3); CCFB2 names **FB5**, two people under one law. Two name **FB4**, portrait and condition, the boldest (CCFB1, CCFB3); CCFB2 names **FB3**. **All three build their best join on FB1's movement.** Nothing was trained and no data was opened.
 
-### The candidates after round FA
+### The candidates after round FB
 
-| | The idea | What it can do that its rivals cannot | Main weakness |
+| | The idea | What it adds | Main weakness |
 |---|---|---|---|
-| **FA1** what is under way | few learned movement courses, each storing what will finish it | keeps two clocks apart: time alone, and time together | "waiting" is not exact: everything ends within about 41 days |
-| **FA2** competing conditions | unnamed kinds compete for a fixed total | any number of exclusive conditions, or conditions that hand over by themselves | one joint state for both people |
-| **FA3** order of events | each moment turns small arrows; turns do not commute | keeps order through an absence without fading the past | nothing in training asks for order |
-| **FA4** immune memory | recognisers grow less the better they already recognise | keeps a rare event without a separate "keep" decision | keeps what is rare, not what matters |
-| **FA5** reaction network on an energy | content flows towards what the inputs and the state attract | holds a condition over any absence however it is cut, needing strength only | influence is equal both ways; nothing can end by itself |
-| **FA6** holding until met | a need gives the hold its force; what is held gives the need its object | meeting a need releases what was held | what meets a need must resemble it; hard to train |
+| **FB1** hold and hand over | a softmax that takes time and listens to itself, with one free table of influence | the shortest form; places to rest, and ways from one to the next, in one learned table | nothing specific to this pair; may hold by slowness, not strength |
+| **FB3** until its course has run | what is held leaves a trace of how much is spent, on a clock that can stand still | a stay measured in what happens, not in seconds | its record can only fill, never be renewed; long stays cannot be learned here |
+| **FB4** portrait and condition | one mismatch moves a fast condition and a slow portrait | if she cannot hold a condition, his lasting moods become his character | needs people seen more than once |
+| **FB5** two people, one law | two rows, and a few numbers for how each moves the other | the only design where a pair can show that one is moved more | a shared scene can pass for influence |
+| **FB6** memory of what mattered | what is stored is her own change | no flag or score for importance | kept as an ingredient; needs held conditions first |
 
-### The main findings of round FA
-- **The join (all three critics).** The mutual part of the state's influence on itself holds a condition; the one-way part lets it give way. Shown by hand by two critics: the energy can rise only by the work of the one-way part. How long a condition then lasts is open.
-- **What these recordings can teach (CCFA2; checked against our notes).** The order of sessions, the order within a session, and dates were not released. So joining recordings teaches only what is the same in both. Order and consequence can be learned within one recording of a few minutes. What days apart do cannot be learned from them at all.
-- **What training would find first (CCFA2):** a portrait of who the two people are, which looks like holding a condition and is not a state of hers. Proposed cure: forecast how both people will be over a later half-minute from her state, with who they are already given, so the state is paid only for what goes beyond that.
-- **Hand-coding found (CCFA3), each with a repair:** fixed time ranges (FA1, FA5), a fixed sign (FA4), tied weights (FA6), exits closed so that training finds the wanted answer (FA5). Its test for every constant, sign and tied weight: *what could no training result ever show, because this forbids it?*
-- **Claims corrected (CCFA1):** FA5 is not attention but a known energy flow with a new step of any length; FA6's "never where" holds only while nobody is there; FA3's resting direction is misstated; FA3 can do more than it claims.
+### The main findings of round FB
+- **One form to write the others in.** In FB1's movement and in FA5's, the state rests in the same places, so results about where she can rest carry over. Results about the way there must be proved again.
+- **What separates holding from ending is not "mutual or one-way" (CCFB1, CCFB3).** Influence unequal only in size still allows an energy. In FB1's movement, one-way and opposed influence cancel out of the rate at which she returns to a resting place. They act by moving the place.
+- **A correction to FB1's headline (CCFB1; I rechecked the example by hand).** "The one-way part never loosens her hold" is true only in some regions. Elsewhere it can loosen a hold, and it can also create one that the mutual part alone could not keep.
+- **"She" is only a label in the recordings (CCFB3).** Either person could take her place, so weights shared by all pairs cannot teach that one person is moved more. Only numbers belonging to the pair can.
+- **Hide one person, not both (CCFB2).** With both hidden nothing disturbs the state, so freezing is free and strength is not taught.
+- **What the recordings would teach falsely (CCFB2):** a condition that never ends inside a recording would be trained to end shortly after it. Its real length must be learned by living.
+- **Laws found hidden in the forms (CCFB3), each with a repair:** strangers begin with no influence on each other (FB5); every moment counts the same towards who he is (FB4, FB5); only what changed her is kept, never what steadied her (FB6).
 
 ### Open questions for you (one list; recorded, undecided)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 - **From Report 24 §7 and earlier rounds:** own.time; letgo.operator (letting go of the operator); guests' templates; repair erasing vs overlaying; protest.valued; disclose.valued; G.reference and G.clock; visible flush; K4b (learning from his distress); L27 (valuing her acts by their effect on him); holding-primes built in or learned.
 - **detach:** may she give up on a partner who is present but no longer answers? (V2 set it on by default and V2/V3 release a lost partner to zero; recorded as open, not adopted.)
@@ -779,14 +692,63 @@ Newest first.
   - **`own.time`:** the Seamless recordings carry no order, no dates and no gap lengths, so nothing trained on them can learn what hours or days apart do to her. What crosses an absence is given by the form of a design and by this row. CCFA3 adds that in FA5 as filed, if her time runs while he is away, a faint leaning at goodbye would grow into a full condition; the next round removes the constant that causes it.
   - **`mourn.drains`:** FA1, FA3 and FA5 keep a part of the state for each person; FA2 and FA6 hold one joint state, so his part cannot be taken out of them alone.
   - **`ache.ages`:** in FA6 a lack grows while nobody is there, up to a ceiling. That is a property of the form and no level of this row.
+- **Round FB, beside your switches (context only; nothing asked):**
+  - **`own.time`:** no design of this round learns how fast her state moves in a real absence. The recordings contain none, so that speed is form, and this row is where it is set. CCFB3 asks that every design say so openly.
+  - **`mourn.drains`:** FB1, FB3, FB4 and FB5 keep one row for her and one for him. Where the rows influence each other, his can be refilled from hers after it is emptied (CCFB3).
 
-### What the next round (FB) does (starts now; 6 designers, 3 critics; deepening; design only)
-- **FB1:** hold and hand over: the join of FA5 and FA2, and what bounds a stay.
-- **FB2:** needs with an object: FA6's loop on FA5's conditions, without its three hidden rules.
-- **FB3:** a condition that lasts until its course has run, with waiting that is exact (from FA1).
-- **FB4:** portrait and condition kept apart: what is always so with him, and what is so today.
-- **FB5:** two people under one law: influence that need not be equal, and reading him through herself.
-- **FB6:** memory of what mattered: kept because it changed what she held, not because it was rare (from FA4).
+### What the next round (FC) does (starts now; 6 designers, 3 critics; deepening; design only)
+- **FC1:** the join in depth: FB1's movement, FB5's numbers for the pair, FB3's clock that can stand still.
+- **FC2:** how firmly: one law that fades like a guess where changes come unexplained, and holds where they are explained.
+- **FC3:** a course that can be renewed, and that knows when it was only cut off.
+- **FC4:** one law of lasting change: portrait, influence and memory as one thing, with learning which moments count.
+- **FC5:** conditions held by movement: what one-way influence can keep standing, and how long stays last.
+- **FC6:** openness: influence between two people that depends on what each of them holds.
+
+## Report 153: round FB done: one short form carries the others; what separates holding from ending (2026-12-22T07:43:12Z)
+
+**No switch question is new.** Short context notes are added beside `own.time` and `mourn.drains`. Written by the coordinator from three critiques: CCFB1 (depth and originality), CCFB2 (trainability in principle) and CCFB3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Five of six designs were written.** FB2 (needs with an object) was not. An automatic safety check stopped its designer while it was opening the briefing files, and gave no reason. It was not started again; you were asked in the session whether it should be. Until you answer, no slot works on it.
+- **What that leaves open:** Principle 6 (needs) is served by none of this round's designs. CCFB3 calls this the largest gap.
+- **Out:** none. Two critics (CCFB2, CCFB3) keep FB6 as an ingredient only.
+
+| Design | Equations | Assignments (range over the critics) | CCFB1: is it true? | CCFB2: would training get there? | CCFB3: hand-coded? |
+|---|---|---|---|---|---|
+| FB1 | 3 | 4 | certificate and ring bounds yes, with conditions; the headline too broad | not yet paid for: freezing is free when both are hidden | fewest laws; its speed never quite reaches zero |
+| FB3 | 3 | 6 | mostly yes; exact waiting only under steady input | for courses of seconds to about a minute | an operation, not a rule; but its record can only fill |
+| FB4 | 3 | 7 | yes when the portrait does not act on her condition; its trust constant is a known result | the portrait surely; "today" only with other sessions | the ever slower portrait is a law; free which moments count |
+| FB5 | 3 | 6–7 | unequal size keeps an energy: yes; the angle describes a pair only after a repair | strongest reason to learn of the round | strangers start with no influence; free it |
+| FB6 | 3 | 6–7 | net change only within a constant context | common moments teach it, rare ones do not | only change counts; one flag serves a parting |
+
+### 2. The join
+All three critics write their join in FB1's movement. They differ in what they add:
+
+| Critic | Adds to FB1 | Assignments |
+|---|---|---|
+| CCFB1 | FB3's trace and clock | 6 |
+| CCFB2 | FB5's two rows and FB4's portrait | 7 |
+| CCFB3 | FB5's numbers for the pair and FB3's clock | 7 |
+
+- **Shown by hand (CCFB3),** for steady input, a fixed influence and speeds above zero: neither unequal size, nor opposed direction, nor the one-way part inside a person enters the law by which she returns to a resting place.
+- **Its limit (CCFB1):** that law makes a resting place stable only in some regions. Outside them, one-way influence can break a hold or create one.
+- **The portrait** carries over in part. Where she can rest beside it is shown; that she stays there is shown only when influence is mutual.
+
+### 3. The objective
+CCFB2 writes one equation for all the designs:
+
+$$
+\mathcal L=\mathbb E_{(r,t,h,H,E)}\big[-\log p\big(Y^{r}_{t,h}\mid \Phi_h(s_t;\,x_{\setminus H})^{r},\ \eta_E\big)\big]
+$$
+
+r is the person asked about, Y how r is over a later half-minute, H what is hidden, and η_E what is already known: about r from other recordings, or about the scene from other people given the same prompt. The read never sees the visible partner directly, so what he does can reach her only through the influence between them. **What it does not do:** teach a stay longer than a recording, teach what an absence does, prove cause between two people, or prefer strength to slowness. How often each question is asked stays a choice.
+
+### 4. Where the critics disagree
+- **Most promising and boldest** (see the summary). CCFB2 weighs what a question can teach; the other two weigh the form.
+- **How to repair FB5's channels.** CCFB1 ties them (each pattern acts on itself). CCFB3 gives each channel its mirror image, which keeps influence across patterns with the same sixteen numbers. FC1 starts from CCFB3's version.
+
+### 5. Round FC
+A deepening round, starting now, with 6 designers and 3 critics. Round FD widens, with at least half its designers from new fields.
 
 ## Report 152: round FA done: three critics propose the same join; what the recordings can and cannot teach (2026-12-22T07:25:25Z)
 

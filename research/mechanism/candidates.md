@@ -1780,3 +1780,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FA4 | immune memory | growth that slows with recognition | kept as a factor |
 | FA5 | EZ2, EZ3 | reaction network on an energy | holds by strength alone |
 | FA6 | EZ4, EZ5 | a need and what is held shape each other | three hidden rules to remove |
+
+## Short-operation round FB (candidates/op-round-FB/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T07:43:12Z)
+
+**Round FB (5 designs, FB2 not written; 3 critics CCFB1–CCFB3; nothing trained; none out). Most promising: FB1 (CCFB1, CCFB3) or FB5 (CCFB2). Boldest: FB4 (CCFB1, CCFB3) or FB3 (CCFB2). All joins use FB1's movement.**
+
+| Id | Parent | The idea | Notes |
+|---|---|---|---|
+| FB1 | FA5, FA2 | hold and hand over with one free table of influence | the form the others are written in |
+| FB2 | FA6, FA5 | needs with an object | not written (safety stop) |
+| FB3 | FA1, FA5 | until its course has run | free the record so it can be renewed |
+| FB4 | FA5, CCFA2 | portrait and condition | free which moments count |
+| FB5 | FA2, FA5 | two people, one law | start from learned influence; mirrored channels |
+| FB6 | FA4, FA5 | memory of what mattered: her own change | ingredient |
