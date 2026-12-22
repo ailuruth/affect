@@ -785,3 +785,5 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-21T14:47Z round EM start (deepening; 6 designers EM1–EM6; 3 critics CCEM1–CCEM3).
 - 2026-12-21T15:18:06Z: round EM ended (Report 138; none out). Round EN brief fixed; EN starts at 2026-12-22 09:00 KST (00:00 UTC), after the 01:00–09:00 KST quiet window.
 - 2026-12-22T00:00Z round EN start (deepening; 6 designers EN1–EN6; 3 critics CCEN1–CCEN3).
+- 2026-12-22T00:29Z round EN end: 6 files (EN1 code base v9 + harness v13, EN2 Principle 3 final, EN3 J-ae′ final, EN4 body on the absence clock, EN5 time as a path final, EN6 test-time memory final), 3 critiques (CCEN1–CCEN3); none out; most promising EN6 (CCEN1, CCEN2) or EN4 (CCEN3), boldest EN3 (all three); Report 139. Round EO brief written (widening; 6 designers EO1–EO6, four from new fields; 3 critics).
+- 2026-12-22T00:29Z round EO start (widening; 6 designers EO1–EO6, four from new fields; 3 critics CCEO1–CCEO3).

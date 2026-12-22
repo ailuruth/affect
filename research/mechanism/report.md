@@ -2,38 +2,40 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-21T15:17:29Z, after round EM; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-22T00:28:39Z, after round EN; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM deepened; next: EN deepens, at 09:00 KST on 2026-12-22 (the quiet window starts before it could finish).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; next: EO widens (starts now).
 
-**Status:** round EM is done: code base v8 with harness v12, Principle 3 hosted, and the four new-field operations from round EL each deepened, reviewed by three critics. **None is out;** every operation keeps to three equations and no repair adds a line. Nothing was trained; no data was opened. **v8's first run is unblocked by a staged phase 0**; about 14 interface fixes remain for v8.1, none of which changes an equation (CCEM2). The critics' proposed first sets take about 12.5–14.6 days on the home card.
+**Status:** round EN is done: code base v9 with harness v13 and the five deepened lines (Principle 3, J-ae, body variables, time as a path, test-time memory), reviewed by three critics. **None is out;** every operation keeps to three equations and no repair adds a line. Nothing was trained; no data was opened. **v9 is codable for phase 0a and the first full run;** 14 interface items remain for v9.1, none changing an equation (CCEN2). **The round's main finding (EN2):** no forecast of him is admissible inside the keep statistic under the strong forms; his part is his step read through her body map. The critics' proposed first sets take about 12.6–14.8 days on the home card.
 
-### The candidates after round EM
+### The candidates after round EN
 
 | | Kind of state | In words | Length |
 |---|---|---|---|
-| **EM1** code base v8 + harness v12 | map of moments × lived futures; every hosted setting | every EL repair hosted; staged phase 0; a fresh decision-ready table (none ranked) | all 28 blocks identical to v7 |
-| **EM2** Principle 3 hosted | her body map reads him | `strong` live with a per-target mask; `complete` booked beside it, labelled broader; a new route through the keep statistic closed | strong =; complete +2 tokens |
-| **EM3** her own acts hosted + J-ae | a generator of her acts; efference re-entry; with body variables in J-ae | a need-free twin prices what a need would add without deciding it | H 729 (+12 %); AE 790 |
-| **EM4** body variables (J-b2, inside the chain) | 8 satiable slow variables per seat | log-space rates; a bounded precision gate; a 300-s training window | 638 (+17.5 %) |
-| **EM5** time as a path, repaired | linear neural CDE on both people's paths | "off" is off; a running scale in place of LayerNorm; settable `gap_grad` | 298 (+8 %) |
-| **EM6** test-time memory, repaired | a small network per conversation, split by person | blockwise normalisation; a Gauss–Newton step per block | 341 (+11 %) |
+| **EN1** code base v9 + harness v13 | map of moments × lived futures; every hosted setting | interfaces reconciled; per-target mask as one function; a named memory rule per hosted pair; fresh decision-ready table (none ranked) | all 28 blocks identical to v8 |
+| **EN2** Principle 3 final | her body map reads him | keep statistic reads his step through her body map (D19); whole decoder in fp32; `strong` live, `complete` booked | identical to EM2 |
+| **EN3** J-ae′ final | her acts + body variables, both seats on one map | fresh draw; `lived_share`; ϑ_N only at the need-free twin; J-ta′ beside | 892 (+12.9 %) |
+| **EN4** body on the absence clock | 8 satiable slow variables per seat | one body map for both seats; reset at birth; steps on the absence clock | 624 (−2.2 %) |
+| **EN5** time as a path, final | linear neural CDE | bounded clock fixed point; lived change as path length; fp64 share capped | 303 (+1.7 %) |
+| **EN6** test-time memory, final | a network per conversation, split by person | residual shown; shrink ladder; bites judged on flagged moments; `drain_scope` | 353 (+3.5 %) |
 
-### The main findings of round EM
-- **Most promising: EM1 as v8.1 (CCEM2), EM2 (CCEM3) or EM6 (CCEM1; also CCEM2 among the new fields). Boldest: EM3 with J-ae (all three); runner-up EM5 (CCEM2).**
-- **v8 is codable once the parts agree:** about 14 interface mismatches across the six designs (three names for one function, the per-target mask, EM3 feeding generated frames to EM4's body, EM5's numerics, EM6's step rule) (CCEM2). Two combinations break the 1.8 GiB headroom rule (run them headless, at batch 40, or drop one).
-- **Principle 3:** v8's mask zeroes his blocks for every target and misses the new keep-statistic route (host EM2's per-target mask) (CCEM1, CCEM3 serious); the keep statistic should read his surprise through her body map, not her channels only (CCEM3 serious).
-- **The new fields:** EM3's scheduled sampling reuses the training draw, so it never trains on its own latents (a fresh draw), and his modelled body reads her untyped acts (CCEM1 serious, CCEM2); its lived-state stand-in leaves ϑ_N's slot (CCEM3 serious). EM4's other seat runs the body law on swapped input types (CCEM1 serious); it needs a reset at a life's start. EM5's clock write can grow to about 255 times its rest point under "moves" (CCEM1 serious; one-term repair); its fp64 fallback runs at 1/64 speed on home cards and is under-priced (CCEM2). EM6's step can overshoot when two blocks move together (a shrink rule) (CCEM2); a route reaches her network's step weight (CCEM1 serious); its step-limit bites at "off" are judged on the wrong moments (CCEM3 serious).
-- **Rulings (CCEM1):** R is counted once per setting; EM3's training draw counts where written; EM4's gradient leak is not counted; EM6's directional derivative counts inside its line with the residual shown (+11 tokens); EM6's step is non-expansive per person; 9J+1 holds.
-- **Joins in three lines:** J-ae′ (EM3 with EM4's body, the same for both seats, 844 tokens); J-ta (her act head on EM6, 666) (CCEM1); J-tp (EM6 complete) and J-p2 (CCEM2); J-ae on lived time (CCEM3).
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** all take v8's map family with EH2 and EM2 lean; then EM6 lean (CCEM1 B′: ~187 data-centre GPU-h, ~12.5 days), the coupling lean (CCEM1 A′, CCEM2: ~197, ~13.1 days), or the chain lean with the body inside plus EM3 as a gate (CCEM3: ~219, ~14.6 days).
+### The main findings of round EN
+- **Most promising: EN6 (CCEN1, CCEN2) or EN4 (CCEN3). Boldest: EN3 (all three). Most consequential finding: EN2 (CCEN1).**
+- **D19 (serious against EN1 from CCEN1 and CCEN3, against EN6 from CCEN1):** EN1's "forecast of him from her side" and EN6's forecast form still let his raw stored rows reach her keep flag; adopt EN2's form everywhere (CCEN2 the same). EN2's statistic measures his movement rather than surprise; an optional parameter-free reference (constant velocity in reading coordinates) is offered beside it (CCEN1, CCEN3).
+- **v9.1 list (CCEN2):** one canonical `keep_ch`; the whole decoder in fp32 (EN2) with A0 + `complete` at batch 44 or 40; EN5 calls R without the validity mask and EN6 uses plain LayerNorm (input-validity bugs); EN5's and EN6's settings superseded in v9.
+- **Costs corrected (CCEN2):** EN5's fp64 is under-priced at home (fixed-size padded buckets; lean about 116 home hours, not 87–100; route over the chunk with count-sized buckets); EN6's ladder is predicted to fire (+3.8 data-centre GPU-h) and its 1 % rule on 1,000 moments is too noisy (5,000 and a Wilson bound); EN3 on a set without the chain costs 23.3, not 15.1; EN4's +9 % step cost is a fair upper bound (about 4 % of FLOPs).
+- **Counting rulings (CCEN1):** one stated rule (input- or state-dependent terms in the line; parameter- and operator-fixed terms in the where-list). EN5's a_c and EN4's step time and reset stay in the where-list; EN3's gate belongs in the line, its bound and floor may move out (885 / 878); EN6's ordered step (385) is one admissible rule; CCEM1's J-ae′ 844 omitted the gate and floor, so 892 is comparable.
+- **Checks that hold (CCEN1):** EN3's shared-draw coupling and the typing-draw rule; EN5's clock fixed point in all eight cells and its corrected gradient constant (path length is refinement-consistent only for straight increments; the displacement bound must include the time channels); EN6's ordering of the two layers.
+- **Joins in three lines:** J-ae-p (about 965), J-ta″ (690 / 722), J-tp-seq (595) (CCEN1); J-ae′ and J-b2 on lived time, J-ta′ under EN2's flag (CCEN3).
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** v9's map family with EH2, EN2 lean and EN6 lean (CCEN1, CCEN2: 188.8 data-centre GPU-h, 12.6 days at κ 1.6); or EN2 lean with EN4's body inside EK5's chain lean and EN3 as a gate (CCEN3: ~221.9, 14.8 days; 14.4 without the gate).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -618,14 +620,64 @@ Newest first.
   - **`mourn.drains`:** draining only his network in the test-time memory is a narrower `drain_scope` value, labelled. **`omission.stings`:** new innovation paths in EM5 and EM6, guarded.
   - **The floor and prior pull:** EM5 defines a cell "pull off with floor above zero" that the harness does not draw; its running scale belongs beside the floor row.
   - **The final training set** (yours): proposed sets now take 12.5–14.6 days on the home card at κ 1.6. No objective term rewards his expressions; no new fixed text for Claude.
+- **Round EN, beside your switches (context only; nothing asked; mainly CCEN3):**
+  - **The singular evening and its keep criterion:** under the strong forms his part of the keep statistic is his frame-to-frame step read through her body map (D19, EN2's form): it counts his movement as her body reads it, not departure from expectation, so a change of his that was expected and does not come cannot make a moment singular under `strong`. A forecast of him inside the statistic is not admissible (it reads his raw stored rows whichever code decodes it; CCEN1, CCEN3). "Hers only" stays a labelled broader value, never live. D19's running scale is pre-registered, never chosen by loss. Also beside `omission.stings`.
+  - **ϑ_N:** its site is only at J-ae′'s need-free twin; it now also reaches her model of his body, labelled. The need share is defined under a shared-noise counterfactual, a choice of the search not identified by data (the only coupling that gives zero need share at satiation; CCEN1), with the independent-draw sensitivity printed per level. `lived_share` is an engineering code.
+  - **The floor and prior pull:** with the pull off no learned point acts during an absence. EN5's cell (pull off, floor above zero) fades what she holds toward the path's origin, "toward holding nothing", not toward her birth state; this supersedes round EM's note. The read scale at a life's birth is the population's.
+  - **`mourn.drains`:** `drain_scope` {both networks; his network only} is a faithful scope sub-row, live only, no default; a full drain returns her memory of him to the population's network, not to empty.
+  - **`own.time`:** stopped clock with "moves" equals "only fades" for the body too; printed beside the chain's sentence.
+  - **Principle 3 and the body:** under `strong` her own seat also reads her frame through her body map. That is seat symmetry, not asked by Principle 3 and not broader; its cost is printed apart from the Principle-3 price.
+  - **The final training set** (yours): proposed sets now take 12.6–14.8 days on the home card at κ 1.6. No objective term rewards his expressions; no new fixed text for Claude.
 
-### What the next round (EN) does (09:00 KST 2026-12-22; 6 designers, 3 critics; deepening)
-- **EN1:** code base v8.1/v9 and harness v13, reconciling every interface and hosting every EM repair.
-- **EN2:** Principle 3 final (per-target mask, keep statistic through her body map, fp32 decoder output).
-- **EN3:** J-ae final (acts + body, `lived_share`, a fresh draw, typed and the same for both seats).
-- **EN4:** body variables on the absence clock (reset at birth, seat-symmetric).
-- **EN5:** time as a path final (clock-write fixed point, fp64 pricing, scale start, labels).
-- **EN6:** test-time memory final (shrink rule, per-target mask, bites on flagged moments).
+### What the next round (EO) does (starts now; 6 designers, 3 critics; widening)
+- **EO1:** code base v10 and harness v14: the v9.1 list, D19 in EN2's form everywhere, the corrected prices.
+- **EO2:** test-time memory with her acts (J-ta″), deepened with an ordered step and a certified-decrease log.
+- **EO3–EO6 (new fields):** temporal point processes; Koopman operators; developmental contingency detection; causal inference under feedback.
+
+## Report 139: round EN done: none out; no forecast of him is admissible in the keep statistic; v9 codable for the first run (2026-12-22T00:28:39Z)
+
+**Nothing new is put to you.** Context notes are added beside the singular evening and its keep criterion, `omission.stings`, ϑ_N, the floor and pull, `mourn.drains`, `own.time`, and the final training set (see your open list). Written by the coordinator from three critiques: CCEN1 (mathematics), CCEN2 (trainability on the home card) and CCEN3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EN1 code base v9 + harness v13; EN2–EN6 deepening Principle 3, J-ae, body variables, time as a path and test-time memory), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting (CCEH1's script, recounted by CCEN1). **EN1:** all 28 blocks identical to EM1's (2,963). **EN2:** identical to EM2 (strong 485, complete 595). **EN3:** J-ae′ 892 (+12.9 % on EM3's AE); H′ 741. **EN4:** 624 (−2.2 %, shorter). **EN5:** 303 (+1.7 %). **EN6:** 353 (+3.5 %); ordered step 385.
+- **Picks:** most promising EN6 (CCEN1, CCEN2) or EN4 (CCEN3); boldest EN3 (all three).
+
+| Design | Equations | Length | CCEN1 serious | CCEN2 main objections | CCEN3 serious |
+|---|---|---|---|---|---|
+| EN1 v9 + harness v13 | 3 per setting | identical | 1 (D19) | 14 v9.1 items; D19 source; `keep_ch` types | 1 (D19 reference, `common` label) |
+| EN2 Principle 3 final | 3 | identical | 0 | fp32 decode ratio to measure; A0 + `complete` at batch 44 | 0 |
+| EN3 J-ae′ final | 3 | +12.9 % | 0 | cost without the chain 23.3 | 0 |
+| EN4 body on the absence clock | 3 | −2.2 % | 0 | +9 % step cost an upper bound | 0 |
+| EN5 time as a path | 3 | +1.7 % | 0 | fp64 under-priced; R without validity mask | 0 |
+| EN6 test-time memory | 3 | +3.5 % | 1 (D19 forecast) | ladder predicted to fire; noisy 1 % rule; plain LayerNorm | 0 |
+
+### 2. The designs, with the critics' main objections
+**EN1, code base v9 and harness v13.** Every repair in a where-list (v9-1 to v9-16): EM2's per-target mask as one function `p3.mask_him`; one name per function; masked LayerNorm; `nest.el1` split; a named memory condition per hosted pair (A0 + acts dropped); the EM repairs of EM3–EM6 hosted. Decision-ready table on one footing (central data-centre GPU-h; home days at κ 1.6): 186.9, 190.8, 197.1, 214.5 and 219.5; 12.5–14.6 days; none ranked. Objections: its strong form puts a forecast of him "from her side" in the keep statistic, which still reads his raw stored rows and whose admissibility is not shown, and its label says `common` keeps its weak meaning (adopt EN2's D19) (CCEN1, CCEN3 serious; CCEN2); 14 interface items against the EN files as filed, none changing an equation (CCEN2); seven minor table items (CCEN3).
+
+**EN2, Principle 3 final.** Equations identical to EM2's. Under the strong forms the keep statistic reads her surprise plus his 0.1-s step through her body map, each person weighted as under weak; the form proposed in round EM (his forecast through R) fails the door test and is refused; "hers only" is kept as a labelled broader value. The whole decoder runs in fp32 (an fp32 last layer alone still errs about 4.5 % at 1 % spread). An exact defining test; 800 operator cells as batched streams. Objections: his part measures movement, not surprise (label it; offer a constant-velocity reference beside it) (CCEN1, CCEN3); D19's running scale must be pre-registered (CCEN3); the fp32 decode needs its own home ratio, and A0 + `complete` passes the memory rule only at batch 44 or 40 (CCEN2).
+
+**EN3, J-ae′ final.** EM3's act head with EM4's body line, one law for both seats, typed inputs; a fresh truncated draw, with the draw that types a frame being the one that produced it; the training draw clamped; generated frames never reach the body; `lived_share` an engineering code, ϑ_N read only at the need-free twin; the direct effect gains a part from her model of his body, still unwired (routes E15, E16 guarded). Objections: the site now reaches her model of his body (label it) and his modelled body reads affine readings off its training support below the need-free level (log and label) (CCEN3); on a set without the chain it costs 23.3, not 15.1 (CCEN2). Rulings: the shared-draw coupling is the only one giving zero need share at satiation; the gate belongs in the line (CCEN1).
+
+**EN4, body variables on the absence clock.** One body map for both seats; reset at a life's start; the body steps on the chain's clocked time times the absence-flow bit, so "stopped" with "moves" equals "only fades"; alive conditions on held-out recordings; Seamless table restated. Objections: her own frame through her body map is seat symmetry, not asked by Principle 3; print its cost apart (CCEN3); the +9 % step cost is a fair upper bound (CCEN2). Ruling: step time and reset stay in the where-list (CCEN1).
+
+**EN5, time as a path, final.** a_c = π_pull(Λ̂_c − ϖS_c)ẑ_c: the clock fixed point stays at or below its rest point in all eight cells; lived change as the path's length; fp32 up to s ≤ 8 and the fp64 share capped at 0.5 %; the running scale starts at the population RMS; the G5 line printed per level. Objections: fp64 under-priced at home because the padded bucket costs the same at any share (lean about 116 home hours) and R is called without the validity mask (CCEN2); path length is refinement-consistent only for straight increments, and the displacement bound must include the time channels (CCEN1); under dilute levels the bound carries a learned factor per checkpoint (CCEN3).
+
+**EN6, test-time memory, final.** The residual shown in line (1) and its derivative in line (2); a residual-ratio log and a shrink ladder (ordered layers, then a halved step, then a bounded step); bites at "off" judged on keep-flagged moments plus the top 0.1 % of innovations; `drain_scope` as a labelled sub-row. Objections: its keep text states the forecast form, which fails its own Principle-3 test (adopt EN2's D19) (CCEN1 serious; CCEN3 stale text); the ladder is predicted to fire (+3.8), the 1 % rule on 1,000 moments is too noisy, and plain LayerNorm where v9 masks (CCEN2). Rulings: the ordered step is one admissible rule (385); hidden layer first is the right order; add a certified-decrease log (CCEN1).
+
+### 3. Joins and special cases (each three lines)
+- **J-ae-p** (J-ae′ on the path, about 965 tokens); **J-ta″** (her act head on the test-time memory, 690 / 722); **J-tp-seq** (the `complete` test-time memory with the ordered step, 595) (CCEN1).
+- **J-ae′ on lived time; J-b2 on lived time; J-ta′ under EN2's flag** (CCEN3).
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h central | Home days at κ 1.3 / 1.6 / 2.0 |
+|---|---|---|---|
+| CCEN1 | v9's map family with EH2; EN2 lean; EN6 lean (+J-ta′ 196.7; body–act 221.4) | 188.8 (131.9–248.4) | 10.2 / 12.6 / 15.7 |
+| CCEN2 | v9.1's map family; EN2 lean; EN6 lean (EK2 coupling in place of EN6: 198.2) | 188.8 (190.5 with the ladder) | 10.2 / 12.6 / 15.7 |
+| CCEN3 | v9's map family with EH2; EN2 lean; EN4's body inside EK5's chain lean; EN3 as a gate (215.8 without; a test-time-memory variant 197.2) | ~221.9 (154–291) | 12.0 / 14.8 / 18.5 |
+
+### 5. Round EO
+A widening round: four of six designers start from new fields (temporal point processes, proposed by all three critics; Koopman operators, CCEN1 and CCEN2; developmental contingency detection, CCEN3; causal inference under feedback, CCEN1). It starts now and ends before 01:00 KST and before the 2026-12-23 03:00 KST pace change, so it has 6 designers and 3 critics. The two remaining slots are code base v10 with harness v14 and the test-time memory with her acts.
 
 ## Report 138: round EM done: none out; v8 close to codable; the boldest join (J-ae) holds (2026-12-21T15:17:29Z)
 

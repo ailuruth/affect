@@ -1598,3 +1598,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EM4 | EL4 | body variables inside the chain (J-b2) | 3 (+17.5 %) | 1/0 | log-space rates |
 | EM5 | EL5 | linear neural CDE, repaired | 3 (+8 %) | 1/0 | "off" is off |
 | EM6 | EL6 | test-time memory split by person | 3 (+11.4 %) | 1/1 | Gauss–Newton step |
+
+## Short-operation round EN (candidates/op-round-EN/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T00:28:39Z)
+
+**Round EN (6 designers incl. code base v9 + harness v13; 3 critics CCEN1–CCEN3; nothing trained; none out). Most promising: EN6 (CCEN1, CCEN2) or EN4 (CCEN3). Boldest: EN3 (all three).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEN1/CCEN3) | Notes |
+|---|---|---|---|---|---|
+| EN1 | EM1 | code base v9 + harness v13 | 3 per setting (identical) | 1/1 | D19 reference to replace |
+| EN2 | EM2 | Principle 3 final | 3 (identical) | 0/0 | D19: his step through her body map |
+| EN3 | EM3 + EM4 | J-ae′ final | 3 (892, +12.9 %) | 0/0 | ϑ_N only at the need-free twin |
+| EN4 | EM4 | body on the absence clock | 3 (624, −2.2 %) | 0/0 | one body map for both seats |
+| EN5 | EM5 | time as a path, final | 3 (303, +1.7 %) | 0/0 | bounded clock fixed point |
+| EN6 | EM6 | test-time memory, final | 3 (353, +3.5 %) | 1/0 | shrink ladder; `drain_scope` |
