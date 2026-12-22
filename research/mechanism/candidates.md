@@ -1897,3 +1897,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FJ4 | cells, settled ground | not there at birth | locks explain; starting shares taken; origin aside |
 | FJ5 | editing of texts, aspect | when the past changes its meaning | explains; rows aside |
 | FJ6 | FI4, FI3, FH6 | who he is, as a mood that never leaves | first in reserve, small form |
+
+## Short-operation round FK (candidates/op-round-FK/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T10:01:46Z)
+
+**Round FK (6 designers; 3 critics CCFK1–CCFK3; nothing trained; none out). Most promising: FK1 (CCFK1), FK6 (CCFK2), FK2 (CCFK3). Boldest: FK5 (CCFK1), FK2 (CCFK2), FK6 (CCFK3). Carried on: the operation in the summary of report.md, three equations and six assignments (four in recordings), 512 shares per person, about 2,500 learned numbers.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FK1 | CCFJ1–3 §4g, FI1 | what it means for a look to be held | taken: D from two neighbouring looks |
+| FK2 | FJ2, CCFJ1–3 | as she will live | taken: the seat's numbers from the same session |
+| FK3 | FJ6, FI4 | who he is, made ready | first in reserve |
+| FK4 | FI6, FJ1, FJ4 | what condition and picture do | explains: the late answer |
+| FK5 | FJ4, FJ5 | what a year leaves in her | explains |
+| FK6 | FI6, CCFJ2, CCFJ3 | the smallest operation, again | taken: nine parts of two, six quiet channels |
