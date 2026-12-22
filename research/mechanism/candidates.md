@@ -1650,3 +1650,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EQ4 | EP4 | contingency, frozen | 3 (285, identical) | 0/0 | three-layer bleed repair |
 | EQ5 | EP5 | influence, frozen | 3 (618, +9.0 %) | 0/0 | exact partial solve |
 | EQ6 | EP6 | timed contingency, final | 3 (560 / 663, identical) | 0/0 | J-tc-inn with compensator |
+
+## Short-operation round ER (candidates/op-round-ER/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T03:02:44Z)
+
+**Round ER (6 designers, four from new fields, incl. code base v10.3 + harness v17; 3 critics CCER1–CCER3; nothing trained; none out). Most promising: ER1 (CCER3), ER2 (CCER2) or ER3 (CCER1). Boldest: ER3 (CCER3) or ER4 (CCER1, CCER2).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCER1/CCER3) | Notes |
+|---|---|---|---|---|---|
+| ER1 | allostasis and homeostatic RL | satiable body variables, valued ring | 3 (526, +20 % on J-b1) | 1/0 | ϑ_N's first site |
+| ER2 | spoken-dialogue turn-taking | voice-activity projection with memory | 3 (464, −35 % on EQ6) | 1/0 | leak test |
+| ER3 | sequential testing | e-process bank on timed contingency | 3 (941, +32 %) | 1/0 | anytime-valid evidence |
+| ER4 | complementary learning systems | replay-written tagged store | 3 (461, +10–20 %) | 0/0 | Principle 10 |
+| ER5 | EQ1 | code base v10.3 + harness v17 | 3 per setting (identical) | 1/0 | one guard definition |
+| ER6 | EQ4, EQ5, EQ6 | guards closed; J-tc-a | 3 (J-tc-a 1,038) | 0/0 | ghost draw |
