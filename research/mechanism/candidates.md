@@ -2040,3 +2040,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FU4 | attack: how long | an amount says *heavy*, not *how long*; strikes B |
 | FU5 | attack: no hidden part | falls back by λ on average for any weights; six assignments |
 | FU6 | attack: the deep ears | the push stays, the separate ears go; a muscle has no opposite |
+
+## Short-operation round FV (candidates/op-round-FV/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T13:13:19Z)
+
+**Round FV (6 designers; 3 critics CCFV1–CCFV3; nothing trained). Most promising: FV2 (all three). Boldest: FV3 (two), FV4 (one). Carried on: the operation of round FU with one still number per person for how much a face moves, as the unit of everything passing on it; loudness reads only what passes; six assignments, about 2,131 learned (Report 173).**
+
+| Id | Starts from | Notes |
+|---|---|---|
+| FV1 | a tree in steady wind | how far she was moved is written into her *today*; waits behind the operator's question |
+| FV2 | eyes growing used to the dark | one unit per face, grain outside; taken |
+| FV3 | mast years | too soon to be an answer; one strike for both; first in reserve |
+| FV4 | a footpath across a meadow | use changes, finding out teaches; the path in reserve |
+| FV5 | dormant seeds | a covered share already holds back; sentences only |
+| FV6 | a fire kept by two | a whole operation of 770 numbers; forgets alone, can hold together; one question kept |

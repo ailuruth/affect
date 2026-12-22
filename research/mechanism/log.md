@@ -855,3 +855,5 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-22T12:39Z round FU start (attacking; design only; 6 designers FU1–FU6; 3 critics CCFU1–CCFU3).
 - 2026-12-22T12:55Z round FU end: 6 attacks, design only (FU1 talk and room, FU2 the joint hold, FU3 the right man, FU4 how long, FU5 no hidden part, FU6 the deep ears), 3 critiques (CCFU1–CCFU3); how long a look stays, her hidden part and the separate deep ears go, one number for being answered; six assignments; Report 172. Round FV brief written; needs (FB2) wait for the operator's answer.
 - 2026-12-22T12:55Z round FV start (widening; design only; 6 designers FV1–FV6; 3 critics CCFV1–CCFV3).
+- 2026-12-22T13:13Z round FV end: 6 designs, design only (FV1 tree in wind, FV2 eyes in the dark, FV3 mast years, FV4 a footpath, FV5 dormant seeds, FV6 a fire kept by two), 3 critiques (CCFV1–CCFV3); one still number for how much a face moves goes in, loudness reads only what passes; Report 173. Round FW brief written; needs (FB2) wait for the operator's answer.
+- 2026-12-22T13:13Z round FW start (deepening; design only; 6 designers FW1–FW6; 3 critics CCFW1–CCFW3).
