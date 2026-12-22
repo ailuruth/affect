@@ -2105,3 +2105,15 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FZ4 | the seconds after talk | cover first in reserve; exchange not even |
 | FZ5 | what she takes a look to be | double count cured; exponent waits |
 | FZ6 | from birth to the end | κ₀ in four; birth clause; count 1,951 |
+
+## Short-operation round GA (candidates/op-round-GA/) (attack; design only; table written by the coordinator from three critiques, added 2026-12-22T14:45:09Z)
+
+**Round GA (5 designers; 3 critics CCGA1–CCGA3; nothing trained). Most promising: GA2 (two), GA3 (one). Boldest: GA3 (two), GA2 (one). Carried on: ℓ^r (15 lifts) for the fourth strength; nobody sits, a session in a row, prompts read through the lines, κ₀ out; six assignments, about 1,942 learned (Report 178).**
+
+| Id | The attack | Notes |
+|---|---|---|
+| GA1 | strike β | fails; β and k's shares stay |
+| GA2 | break the seat | succeeds, with two repairs |
+| GA3 | strike the strengths | one of four goes; lifts in |
+| GA4 | refute falling back | proof stands, sentence shrinks |
+| GA5 | every answer at once | limit struck; witness refused |
