@@ -849,3 +849,5 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-22T11:46Z round FR start (attacking; design only; 6 designers FR1–FR6; 3 critics CCFR1–CCFR3).
 - 2026-12-22T12:04Z round FR end: 6 designs, design only (FR1 open in what, FR2 the still man, FR3 what is hers, FR4 the detour through explaining, FR5 the common scene, FR6 two seats), 3 critiques (CCFR1–CCFR3); 𝒯 struck, the lot closed, the tie completed, openness split, *today* nearly known in training; Report 169. Round FS brief written; needs (FB2) wait for the operator's answer.
 - 2026-12-22T12:04Z round FS start (widening; design only; 6 designers FS1–FS6; 3 critics CCFS1–CCFS3).
+- 2026-12-22T12:22Z round FS end: 6 designs, design only (FS1 lichen, FS2 perfume, FS3 snow to ice, FS4 sheepdog, FS5 map projection, FS6 moiré), 3 critiques (CCFS1–CCFS3); no other operation; one entry goes in (the deep ears hear the other's guessed strengths); Report 170. Round FT brief written; needs (FB2) wait for the operator's answer.
+- 2026-12-22T12:22Z round FT start (deepening; design only; 6 designers FT1–FT6; 3 critics CCFT1–CCFT3).

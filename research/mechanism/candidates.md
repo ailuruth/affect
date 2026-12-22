@@ -2001,3 +2001,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FR4 | self-holding stories about him | a bound; small at the sizes expected; rule for 𝒢 |
 | FR5 | a common scene learned as answering | a formula and a limit; *today* nearly known in training |
 | FR6 | the table | the table stays; the lot closed for good |
+
+## Short-operation round FS (candidates/op-round-FS/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T12:22:46Z)
+
+**Round FS (6 designers from six unused fields; 3 critics CCFS1–CCFS3; nothing trained). Most promising: FS1. Boldest: FS6 (both by all three). No rival to the whole operation. Carried on: the operation of round FR with one new entry, the other's guessed strengths heard by the deep ears (critic-CCFS2 §5; Report 170).**
+
+| Id | Starts from | Notes |
+|---|---|---|
+| FS1 | lichen | a pair's table, written by surprises; the rival to deepen; its χ goes in |
+| FS2 | perfume | showing uses up; the free twin is kept as a tool |
+| FS3 | snow to ice | a passage between lifetimes; reserve, short form |
+| FS4 | sheepdog | a field around his look; closed |
+| FS5 | map projection | a frame turned by both; outside; cannot replace openness in a thing |
+| FS6 | moiré | step of two quick courses; waits for faces that keep time |

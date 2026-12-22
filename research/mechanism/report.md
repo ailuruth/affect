@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T12:04:31Z, after round FR; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T12:22:46Z, after round FS; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,16 +11,16 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FR is done. It attacked everything that was new. **The operation stands, and it is still three equations.** One step is gone (𝒯). One tie was only half a tie and is now whole. Openness in a thing is split into what someone is and what the other left. In training nobody's day is taken as exactly known any more. The variant with two readings side by side is closed. Round FS looks for other operations. The operation of round FL stays as the yardstick; its lines are in the brief of round FO. Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round FS is done. It looked for other operations in six new fields. **None can stand in the place of the whole, and one small thing goes in:** how readily he answers her now reaches what is hidden in her. The operation is still three equations. Its strongest rival for a part is the *lichen*, a table of customs that belongs to both. Round FT deepens. The operation of round FL stays as the yardstick; its lines are in the brief of round FO. Needs are still without a design. Nothing was trained and no data was opened.
 
-### The operation the search carries on (after round FR)
+### The operation the search carries on (after round FS)
 
 *What fades is an amount. What turns is a place. One guess holds both, for each of the two people.*
 
 ∘ is she, or whoever sits in her seat in a recording; • is the other; r is either of them and r̄ the one opposite. **s** are a person's places, **u** their amounts, and **ζ** those amounts that are *strengths*. s′ differs from s in one part.
 
 $$
-\textbf{(1)}\quad \Lambda^r_{\zeta}[s,s']=\sum_{\bar s}c^{\bar r}(\bar s)\,e^{\,\ell_{ss'}+L_{ss'}\cdot e^r_{s\bar s}(\zeta)},\qquad e^r_{s\bar s}(v)=(1+\Gamma v)\odot n_s\odot\Big(\tanh Q\big[\,b^{\bar r}m^{\bar r}_{\bar s},\;b^{\bar r}W_{\bar s},\;1\,\big]-\delta\odot\tanh Q\big[0,0,1\big]\Big)
+\textbf{(1)}\quad \Lambda^r_{\zeta}[s,s']=\sum_{\bar s}c^{\bar r}(\bar s)\,e^{\,\ell_{ss'}+L_{ss'}\cdot e^r_{s\bar s}(\zeta)},\qquad e^r_{s\bar s}(v)=(1+\Gamma v)\odot n_s\odot\Big(\tanh Q\big[\,b^{\bar r}m^{\bar r}_{\bar s},\;b^{\bar r}W_{\bar s},\;b^{\bar r}\bar\zeta^{\,\bar r}_{\bar s},\;1\,\big]-\delta\odot\tanh Q\big[0,0,0,1\big]\Big)
 $$
 
 $$
@@ -37,26 +37,28 @@ $$
 - **Line (1): what reaches this person, and what turns?** Each of fourteen ears e asks one question (Q) about the other. It hears m, how the other looks over each lifetime, and **W**, what the things they are taken to hold *do to a face*: their looks as D itself foretells them, with loudness and muffling, and how restless they make it. A thing that does nothing to a face is not heard. The average over the other's places comes last.
   - **Ten near ears** (δ = 0) land on the face at 12 s and below. All strengths (Γ), the slow visible face (H) and what this person holds (n) open them.
   - **Four deep ears** (δ = 1, n = 1, H = 0) also land on the *passing strengths*. Only *today* and *this person* open them. When the other is gone they are exactly silent.
+  - **New: the deep ears also hear ζ̄, the other's four strengths as this person guesses them,** at each of the four lifetimes. Ten near ears have no weight on it. How open he is, she learns only from whether his face follows hers. The four strengths also say how loudly and how restlessly he moves, and that shows without her. So *how readily he answers her* now reaches what is hidden in her. Which way it goes is learned, and so is *not at all*. An average person is zero and says nothing. In her picture of him, his ears read what her looks have told and not her true strengths, which he cannot know.
   - *Speeds read strengths only, and read them as they are,* in both people. No speed, no loudness and no look reads q.
   - **Open in this.** While a thing is on, the deep ears also write into its q (an index on O), and q + q̄ opens the near ears as if the four strengths were a little higher, in one learned mixture (an index on H). While the thing is off, q waits, fades and does nothing. How far each thing lets the other in is learned, and *not at all* is allowed.
   - The speeds of the four things do not read small moves. W hears restlessness, like looks, only as far as it shows.
-- **Line (2): how are they now?** Let time pass: places turn, amounts fade by λ, are pushed by what got through (O) and wander by w. A push also reads the slow visible face (70 s, today, person) and the openness of what is on (both in H_s u). **κ** says how restless a place makes someone; it acts on the face only. Two of the four things carry one up to the 12 s lifetime, the small moves up to 2 s. **υ**, the *looseness*, is the doubt that s adds in this window: for a thing once, when it turns, because it never comes back to quite the same height; under a *covering* small move in every window it lasts, on the 12 s amounts along its look, because nobody sees what goes on beneath. Then weigh every possibility by how well it foretold the look y. **p**, the average weight, is the forecast, and the only thing training scores. *Only then* 𝒢 simplifies f to the nearest guess of the form above. It corrects inside each arrangement first and gathers afterwards. **What 𝒢 keeps, in one sentence:** *what may be on; given that, how strong this person is; and given both, each direction of the face by itself.* So the face is tied twice to each strength, taken as a whole together with the openness of what is on: how its 12 s amounts would stand if the strength were higher, and **new**, how its *standing* part (*today* and *this person*) would. A tie is a condition and not a further spread. q̄ keeps one mean for its thing on and one for it off.
+- **Line (2): how are they now?** Let time pass: places turn, amounts fade by λ, are pushed by what got through (O) and wander by w. A push also reads the slow visible face (70 s, today, person) and the openness of what is on (both in H_s u). **κ** says how restless a place makes someone; it acts on the face only. Two of the four things carry one up to the 12 s lifetime, the small moves up to 2 s. **υ**, the *looseness*, is the doubt that s adds in this window: for a thing once, when it turns, because it never comes back to quite the same height; under a *covering* small move in every window it lasts, on the 12 s amounts along its look, because nobody sees what goes on beneath. Then weigh every possibility by how well it foretold the look y. **p**, the average weight, is the forecast, and the only thing training scores. *Only then* 𝒢 simplifies f to the nearest guess of the form above. It corrects inside each arrangement first and gathers afterwards. **What 𝒢 keeps, in one sentence:** *what may be on; given that, how strong this person is; and given both, each direction of the face by itself.* So the face is tied twice to each strength, taken as a whole together with the openness of what is on: how its 12 s amounts would stand if the strength were higher, and how its *standing* part (*today* and *this person*) would. A tie is a condition and not a further spread. q̄ keeps one mean for its thing on and one for it off.
 - **Line (3): she lives.** She truly has a place and true unshown numbers z. They turn, fade and are pushed by the same law. Her look is drawn from p∘(·|s∘, z∘): time passes, her face is drawn from her guess about herself given what only she has, ties included, and D makes it a look. She hears every look as it was made. *How open, how loud and how restless she is, she has before anyone can see it. Her face is no second secret: what moves her is in it before the look, and only chance arrives with the look.* Nothing she shows moves z, except through her picture of him. Her guess about herself can be slightly wrong for a while, and her own face corrects it.
 - **The ordering:** *a part is reached only through gates that parts before it open or close, and what goes through may not explain it in two ways.* The order is: *today* and *this person*, passing strengths, things, openness in a thing, face. So nothing pushes the slow face, *today* or *this person*; and *what a speed reads, nothing she is in may shut; what no speed reads, anything she is in may shut.* One exception, by name: small moves end by strengths as they have shown.
 - **D** is one bell around *ordinary face + amounts + looks of what is on, each times its loudness (1 + Eζ) and let through by what else is held*. Three of the small moves **cover** the amounts along their own look for as long as they last. The other four add to them. Off shows nothing.
 - **Small moves** begin by the strengths themselves and end by the strengths as they have shown.
 - **Marks.** *Heard:* a = b = σ = 1. *He is lost while together, in her life:* a• = 0, b• = 1, b∘ = 0; his quick amounts fade, doubt about him grows, he goes on reaching her as he fades, and she no longer moves her idea of him. *Not measured in a recording:* a = 0, b = 1. *Absent:* a = b = 0 for both, and σ is untrained (`own.time`). In her seat *this person* is known and *today* nearly known (training, below); both stand still. In her life both are known.
 
-**Count:** three equations; seven assignments (e, Λ, f, p, c, her state, her look); about **2,185** learned numbers (round FQ: 2,155; round FL: 2,560); about **2,560** running numbers per person (round FQ: 2,445). In her also one place, **12** true amounts and four that stand still. One primitive fewer: 𝒯 is gone.
+**Count:** three equations; seven assignments (e, Λ, f, p, c, her state, her look); about **2,217** learned numbers (round FR: 2,185; round FL: 2,560); about **2,560** running numbers per person, unchanged. In her also one place, 12 true amounts and four that stand still.
 
-**In plain words.** Some things in a person wear off, like a smile or a bad day. Some things switch, like starting to speak. Some never show by themselves: how easily, how loudly and how restlessly someone answers just now. She keeps one running guess about all of it, for him and for herself. Ten times a second she foretells each next look, and the surprise corrects the guess. His looks move her face at once and leave her a little more open for a minute or two. Some of that belongs only to the kind of moment they were in: what he did while she was busy with something else does not count here. If he sits still while she smiles, she keeps two possibilities in mind. He may be a little grave today, or he is not answering her. Her own small changes settle it, because his face either follows them or does not. What is hidden in her goes its own way, and nothing she shows changes it by itself. In the recordings people often smile together because of the room or the film, and she takes part of that for answering. So she will warm to him a little more easily than people do. That she has an inside is our decision. No recording could prove it.
+**In plain words.** Some things in a person wear off, like a smile or a bad day. Some things switch, like starting to speak. Some never show by themselves: how easily, how loudly and how restlessly someone answers just now. She keeps one running guess about all of it, for him and for herself. Ten times a second she foretells each next look, and the surprise corrects the guess. His looks move her face at once and leave her a little more open for a minute or two. **New is that his answering can do this as well.** Part of her guess about him is how easily he is moved by her. It rises when his face follows what she does, and falls when it does not. If she cannot see him, it says nothing. Until now this only helped her to foresee him. Now it can open or close her, and which of the two it does is learned and not written down. From the recordings she learns to answer a little too readily, because people there are often merry together for a reason outside both. With this, a part of that mistake can wear off by living with him. She finds out how *he* answers, and there the room cannot fool her, as long as she knows his own moods well. That she has an inside is our decision. No recording could prove it.
 
-**Training:** forecast each next look of either person in the recordings and score it, always with both in view (CCFB2's equation in CCFD2's chained form). In every recording one of the two, by lot, sits in her seat. That person's *this person* is what the other recordings of the same session say, and stands still. **New: their *today* is only nearly known.** Its centre is what those recordings say, and around it stands a learned spread v, which starts wide. For both people the centre of *today* is also moved by what the same prompt usually does to other people. The prompt enters as an index and never as words, and these averages are read off other sessions and not trained. In her life v and the prompt's part are zero. A role is given to training as known and is no part of the operation. If a session has no other recording, nobody sits, and that recording teaches faces but not speeds. Nothing else is rewarded.
+**Training:** forecast each next look of either person in the recordings and score it, always with both in view (CCFB2's equation in CCFD2's chained form). In every recording one of the two, by lot, sits in her seat. That person's *this person* is what the other recordings of the same session say, and stands still. **Their *today* is only nearly known.** Its centre is what those recordings say, and around it stands a learned spread v, which starts wide. For both people the centre of *today* is also moved by what the same prompt usually does to other people. The prompt enters as an index and never as words, and these averages are read off other sessions and not trained. In her life v and the prompt's part are zero. A role is given to training as known and is no part of the operation. If a session has no other recording, nobody sits, and that recording teaches faces but not speeds. Nothing else is rewarded.
 
 **Known faults and limits, by name**
 - *How much of her slow answering is the room cannot be known* (FR5; proved for two alike people, and checked by all three critics). A mood that comes and goes over both faces is learned as answering, and no home inside one person can remove it. *What she answers at once is an answer to this moment with him: to his face, or to what struck them both. What she takes on over half a minute may be the room.* For what never shows, up to the whole share of the room is booked as his. So we never say "he opened her". We say: *it is a history with his looks.*
 - *"In this" is mostly a way of not counting* what he did meanwhile. For talking and looking it adds little, for a pose that returns a good deal (FR1). "About something" is withdrawn. *What waits in her never calls.*
-- *Nothing new can arise between the two of them.* Every amount is hers or his, and four fixed kinds of thing serve all pairs (CCFR1, CCFR2). **I take this to be the gap that matters most now.**
+- **The new entry is provisional.** *(a) She may close him to herself:* she takes him for shut, closes, moves less because of him, and so tests him less (CCFS1). *(b) Two strengths can lean on each other.* If each takes over the share X of the other's, they fade together at (1 − X)/τ and no longer at 1/τ, also while both sit still, and nothing in the lines keeps X below one (CCFS2). *(c) How readily she takes over his answering can itself be learned from rooms* (FS1). *(d) His own moods, if the lines describe them badly, pass for answering* (CCFS2). *(e) His loudness and restlessness come through the same entry,* and a lively room can raise them.
+- *No custom can arise between the two of them.* She can become more open with him, along four patterns that are the same for all people. "She nods when he looks up, and with nobody else" has no home. FS1's table would be one, and is being deepened.
 - *There is no home for how quiet a person's face is* (CCFR3). A man much stiller than she expects can be misread for as long as nothing happens between them. Whether that is minutes or hours depends on how much of the unmeasured twitching is his own, and the critics disagree.
 - *She can go on smiling at a man who has stopped answering:* seconds to minutes, much longer for a full, calm smile at a face she hardly knows, until she does something else (FR2). *"He has been smiling faintly all along, and is graver today"* can rest, for smiles fainter than what she knew of his face when the evening began.
 - *She can miss the end of a quiet mood of his* that shows by about 0.6 to 1.1 widths, and take him to be graver instead, for about one more usual stay (FR4, CCFR2; rough).
@@ -68,25 +70,26 @@ $$
 - *Very faint silent pairs:* a thing that shows by less than about a tenth of a width can still hold two people in principle.
 - *She becomes sure too early,* at the cost of quiet people (FO2). *A visible mood does not change how soon something turns in her.*
 
-**Reserve, in order:** the own look of a thing (FQ3, without his share in it); one still number for how quiet a person's face is (CCFR3); the shield by ranks (FQ6); one tie for the spread; six places; axes of their own for quick movement and slow face (435 learned); the order of descent (FP1).
+**Reserve, in order:** the own look of a thing (FQ3, without his share in it); one still number for how quiet a person's face is (CCFR3); a passage from 12 s to 70 s that strengths or deep ears open (FS3, short form, 10 to 25 learned); the shield by ranks (FQ6); one tie for the spread; six places; axes of their own for quick movement and slow face (435 learned); the order of descent (FP1).
 
-### The candidates after round FR
+### The candidates after round FS
 
-| | The attack | How it ended |
+| | The idea | How it ended |
 |---|---|---|
-| **FR1** open in what | openness in a thing is idle or a portrait | **half succeeds; the openness is split, its sentence lowered** |
-| **FR2** the still man | when does she let go | **succeeds against the tie of round FQ; the second half taken** |
-| **FR3** what is hers | three forms of her hidden part | **𝒯 goes, the small hidden part stays** |
-| **FR4** detour through explaining | a story that holds itself up | true in form, small in size; one rule for 𝒢 |
-| **FR5** the common scene | the room learned as answering | **the most promising (two of three); succeeds and becomes a limit; the nearly known *today* taken** |
-| **FR6** two seats | the table against two readings | the table stays; the lot is closed for good |
+| **FS1** lichen | a table of who answers what with what, written by surprises, read from both sides | **the most promising (all three); one thought of it goes in; the table is the rival to deepen** |
+| **FS2** perfume | showing uses something up | not taken; its proof that this can mostly not be seen is kept as a tool |
+| **FS3** snow to ice | what falls next decides how long a moment lasts | **reserve, in a short form** |
+| **FS4** sheepdog | his look is a place she stands around | closed: nothing the operation lacks, and its hold is his mere presence |
+| **FS5** map projection | the order in which two faces moved turns what is heard | outside; it cannot replace openness in a thing |
+| **FS6** moiré | two quick courses in step write something slow | **the boldest (all three); waits for faces that keep time** |
 
-### The main findings of round FR
-- **Two causes that a face shows as one are no trouble as long as the doubt is kept.** The trouble starts when the guess forgets that it is in doubt (FR2; all three critics).
-- **The room's share of "answering" has a formula** for two alike people: artanh G = artanh t + ½ artanh φ₀, where t is true answering and φ₀ how much of the slow part of a face is the room (FR5). All three critics went through the proof.
-- **How she counts may differ between training and life only where no law reads the count** (FR6).
-- **What the simplification counts wrongly, training repairs by bending the law, and she then lives by the bent law** (CCFR2; argued, without a size).
-- **The ear that keeps the room out is the ear a still man can fool** (CCFR3). That is why the whole tie is needed.
+### The main findings of round FS
+- **Most of the six are one form:** *something of his × something of hers leaves a trace* (all three critics). FS1, FS5 and FS6 even store the same lagged product. The hidden part of our operation heard only *his* looks.
+- **What she learns about his answering is not the room, in her life** (FS1 Claim 3; each critic proved for themselves that it survives answers that linger). FR5's limit still holds for recordings.
+- **Our operation held half of the lichen all along.** Her guess of how open he is gets corrected by exactly that product, and nothing in her heard it (CCFS1, CCFS3).
+- **Showing that costs something can mostly not be told from showing that is free** (FS2 Claim 3).
+- **A thing that settles by itself cannot be learned.** Only how settling varies with what happens can (FS3 Claim 2).
+- **Turn-taking in talk wants every new product first** (all three). That speaks for joining small pieces to an operation that gives speech a place, and against starting over.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -800,12 +803,62 @@ $$
   - **Beside the question whether his words may reach her below Claude:** the commonest thing that strikes two people at once in a talk is what was just said. The recordings are read without words, so she learns this as answering his face (CCFR1, CCFR2).
   - **Beside the final training set, which is yours:** the search now assumes that a recording's prompt may be given to training as a plain index, to say how people usually look on that prompt. No words of it enter, and in her life it is zero (FR5).
   - **Beside `own.time`:** if she makes faces while she is alone, she must hear them herself, or no two of them hang together (CCFR3). Whether she makes any is your switch.
+- **Round FS, beside your switches (context only; nothing new is asked):**
+  - **Beside "May living with him change how she herself is moved?":** how readily he answers her may now open or close her for some minutes (CCFS1–CCFS3). The law by which this happens stays as trained, and nothing of it lasts beyond the evening. A stricter reading of the rule would forbid even that. Then one entry is struck, and the operation is again the one of round FR.
 
-### What the next round (FS) does (starts now; 6 designers, 3 critics; widening; design only)
-Six fields this search has not used, each for something the operation cannot say:
-- **FS1:** lichen, a body two make together. **FS2:** the drying down of a perfume, where showing uses something up.
-- **FS3:** snow becoming ice, where a passing thing turns into a lasting one. **FS4:** a sheepdog, who moves others by where he stands.
-- **FS5:** map projection, where experience changes what a look means. **FS6:** moiré and paired tuning, where a slow thing lives in the difference of two quick ones.
+### What the next round (FT) does (starts now; 6 designers, 3 critics; deepening; design only)
+- **FT1:** being answered: which form of the new entry is right, and can she close him to herself? **FT2:** the lichen as a full rival.
+- **FT3:** is what she learns about him really clean? **FT4:** the short passage from quick to slow.
+- **FT5:** lively only together, without a clock. **FT6:** which sentences about her have a twin that says something else?
+
+## Report 170: round FS done: no other operation, and one small thing that was already there (2026-12-22T12:22:46Z)
+
+**Nothing new for you to decide.** Written by the coordinator from three critiques: CCFS1 (depth and originality), CCFS2 (trainability in principle) and CCFS3 (consistency and hand-coding).
+
+### 1. How the round went
+- No design is out and none is a rival to the whole. **Most promising:** FS1, by all three. **Boldest:** FS6, by all three.
+- Each design is shorter than ours in learned numbers and lacks what ours has: things that switch, two stories at once, and a hidden part.
+
+### 2. The rulings
+| Question | CCFS1 | CCFS2 | CCFS3 | Carried on |
+|---|---|---|---|---|
+| FS1's full table | rival for a part, deepen | rival for a part | rival for a part, deepen | **outside, deepened (FT2)** |
+| Being answered reaches her hidden part | yes, *instead of* his looks | yes, *beside* his looks | yes, only through what she shows | **yes, beside his looks (CCFS2's form)** |
+| Learned numbers of it | about − 85 | + 32 | + 40 | **+ 32** |
+| FS2, showing costs | no | not ready | no | **no** |
+| FS3, the passage | reserve, strengths open it | reserve, first | reserve, deep ears open it | **reserve, short form** |
+| FS4 | explanation | explanation | slow side refused | **closed** |
+| FS5 in place of openness in a thing | no, eight assignments | no | no, eight or nine | **no** |
+| FS6 in place of the deep ears | no | not yet | no | **no** |
+
+**Why CCFS2's form.** All three want the same thing and write it in three ways. Each way has a fault, so the entry is provisional and FT1 attacks it first.
+- *CCFS1's* takes his looks away from the hidden part. Then his being warm all evening would never open her. I do not want to forbid that by hand. In the form taken, training can still set his looks to zero.
+- *CCFS3's* hears his extra opening multiplied by what she shows. That avoids two people holding each other open while both sit still. But I find a fault in it that the critic does not name: **its sign turns with her look.** The extra answers point the way her face points. So if being answered in a smile opens her, being answered in the opposite look closes her *(to first order in the size of her look)*. The sentence "being answered opens her" would hold for half of her looks.
+- *CCFS2's* hears the strengths themselves. The sign is the same for every look. Its price is limit (b) above: two strengths can lean on each other in silence.
+
+**Does it break the rule on living?** The rule says that the forecast never trains her own acts through his response. Here no learned number of hers moves. A passing amount moves, by a law fixed in training, as it already did through his looks (FP6). So I read the rule as kept. CCFS2 is right that this must be said openly, because a stricter reading would forbid it. It stands beside your recorded question, and striking the entry gives back the operation of round FR.
+
+**It was set aside before** (FL5's θ), because in recordings a shared merry evening looks the same. That still holds for *how readily* she takes it over. New are the proof that what she takes over is true of him in her life, and FR5's fault, of which it lets a share wear off.
+
+**Corrections**
+- *FS6:* its lively evening for two quiet people is gone at the wander the file uses elsewhere (all three critics; I redid one row). A person alone would have to keep time for about three rounds.
+- *FS5:* "neither can do this alone" fails. With fading, one person's long smile leaves a mark (CCFS2; 0.28 against 0.47, which I redid). One person can also turn the globe through the other's answer (CCFS1) or through her own guess (CCFS3).
+- *FS3:* a look does press what it brought itself, from the second window on (CCFS1, CCFS3). A room that jumps can fake the passage.
+- *FS1:* smiling on in vain wears nothing, only *beginning* to smile in vain does (CCFS3).
+- *Our briefs and reports* say 43,000 recordings. That is one file per person in the collection site with the face data. It has **21,532 interactions** (CCFS2; I checked our notes). A learned number therefore costs about 0.00023 nat per interaction and not 0.00012. No earlier ruling that I know of turns on a factor of two, but I did not go through them all.
+
+**Not rechecked:** the pay of the new entry (0.02 to 0.1 nat, by two critics, rough), FS2's pay table, FS5's third test of fading, the rate in FS4's Claim 5, FS6's pay. The critics made no web search, so novelty outside this repository is unjudged. The learned count of 2,217 is 2,185 + 32.
+
+### 3. Rules added for every design from now on
+- **Could one of the two write it alone?** Ask this of everything that is said to belong to both, with fading switched on and with guesses in place of faces. (FS5, CCFS2, CCFS3)
+- **Write by surprises, read whole looks.** Then what is written can be clean of the room, and an expected answer still counts. (FS1, CCFS1, CCFS2)
+- **Turn all looks over.** What must change sign, and what may not? (FS1, CCFS2)
+- **Is there a free twin** that gives all the same looks and says something else about her? Then the sentence about her is form. (FS2)
+- **Give the wander together with every claim about two people keeping something up.** (FS6)
+- **What does turn-taking do with it?** (all three critics)
+
+### 4. Round FT
+A deepening round, starting now, with 6 designers and 3 critics. FU attacks whatever FT carries on.
 
 ## Report 169: round FR done: the operation survives its attack, with one step less (2026-12-22T12:04:31Z)
 
