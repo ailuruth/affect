@@ -1624,3 +1624,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EO4 | Koopman operators | diagonal linear dynamics in a learned lift | 3 (283) | 1/0 | normaliser with gradient owed |
 | EO5 | developmental contingency detection | decayed contingency tables at 4 lags | 3 (285) | 1/0 | shortest comparable |
 | EO6 | causal inference under feedback | influence from unpredicted act parts | 3 (549) | 1/2 | instrument only live |
+
+## Short-operation round EP (candidates/op-round-EP/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T01:44:08Z)
+
+**Round EP (6 designers incl. code base v10.1 + harness v15; 3 critics CCEP1–CCEP3; nothing trained; none out). Most promising: EP2 (CCEP1, CCEP2) or EP6 (CCEP3). Boldest: EP5 (all three).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEP1/CCEP3) | Notes |
+|---|---|---|---|---|---|
+| EP1 | EO1 | code base v10.1 + harness v15 | 3 per setting (identical) | 0/0 | family protocol to fit |
+| EP2 | EO2 | test-time memory with her acts, final | 3 (723 / 792) | 0/0 | writer-span step an arm |
+| EP3 | EO4 | Koopman, final | 3 (285, +2) | 0/0 | plain-PyTorch scan |
+| EP4 | EO5 | contingency, final | 3 (285, identical) | 1/0 | sustained bleed owed |
+| EP5 | EO6 | influence, final | 3 (567, +3.3 %) | 1/0 | leverage and ridge owed |
+| EP6 | EO3 + EO5 | timed contingency (J-tc) | 3 (560 / 663) | 0/0 | clock per person |

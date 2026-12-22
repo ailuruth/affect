@@ -2,38 +2,40 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T01:11:19Z, after round EO; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-22T01:44:08Z, after round EP; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; next: EP deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP deepened; next: EQ deepens (starts now).
 
-**Status:** round EO is done: code base v10 with harness v14, the test-time memory with her acts, and four operations from new fields (temporal point processes, Koopman operators, developmental contingency detection, causal inference under feedback), each reviewed by three critics. **None is out;** every operation keeps to three equations and no repair adds a line. Nothing was trained; no data was opened. **v10 and EO2 can be coded now; the four new fields need a v10.1 slot interface** (a stand-alone slot kind, a loss hook, the one-frame keep-flag lag) before they can be hosted (CCEO2). The critics' proposed first sets take about 12.5–14.5 days on the home card.
+**Status:** round EP is done: code base v10.1 with harness v15 and the five lines from round EO deepened (test-time memory with her acts, Koopman, contingency, influence, and timed contingency joining point process and contingency), reviewed by three critics. **None is out;** every operation keeps to three equations and no repair adds a line. Nothing was trained; no data was opened. **v10.1 gives the new families a slot kind, a loss hook and the keep-flag lag, but its family protocol does not yet fit any family as filed** (six interface items, CCEP2). Two serious objections remain, each with repairs: the influence state still carries her influence through the leverage and the ridge (CCEP1), and the contingency dead time does not guard sustained bleed (CCEP1). The critics' proposed first sets take about 12.05–14.7 days on the home card.
 
-### The candidates after round EO
+### The candidates after round EP
 
 | | Kind of state | In words | Length |
 |---|---|---|---|
-| **EO1** code base v10 + harness v14 | map of moments × lived futures; every hosted setting | v9.1 list reconciled; D19 in EN2's form everywhere; one counting rule; a 15-item slot contract | 2,954 (−0.3 %) |
-| **EO2** test-time memory with her acts (J-ta″) | a network per conversation, split by person, with an act head | ordered step with a certified-decrease log; twin at the population network | 723 |
-| **EO3** point process (new field) | state written only at boundaries; a clock between | a learned change definition; exact interval-censored likelihood with both people as competing risks | 538 strong / 435 weak |
-| **EO4** Koopman operator (new field) | a learned lift where both people's dynamics are linear and diagonal | spectra as timescales; the absence flow acts on the spectrum | 283 |
-| **EO5** contingency (new field) | decayed tables of which change follows which, at 4 lags | Watson's sufficiency and necessity as points of a learned contrast | 285 |
-| **EO6** influence under feedback (new field) | moments of each act's unpredicted part against the other's response | an exact ridge solve; instrument only for her live draw, proxy on Seamless | 549 |
+| **EP1** code base v10.1 + harness v15 | map of moments × lived futures; hosted and stand-alone families | `Family` slot kind, chunk loss hook, declared keep-flag lag, Π wiring, κ block types | identical to v10 (2,954) |
+| **EP2** test-time memory with her acts, final | a network per conversation with an act head | bilinear certificate; a writer-span Gauss–Newton step as an engineering arm | 723 (line) / 792 (span) |
+| **EP3** Koopman, final | diagonal linear dynamics in a learned lift | normaliser with gradient; centred bound; half-period gradient cut; plain-PyTorch scan | 285 (+2 tokens) |
+| **EP4** contingency, final | decayed contingency tables | lift-corner score; dead time measured in phase 0; J-ct-inn | 285 (identical) |
+| **EP5** influence, final | influence from unpredicted act parts | key without her-source columns; pull-free drain and birth at S₀; 1-s solve tick | 567 (+3.3 %) |
+| **EP6** timed contingency (J-tc) | change record with a clock per person on a contingency table | exact per-frame likelihood; 5 % pre-registered change grain | 560 weak / 663 strong |
 
-### The main findings of round EO
-- **Most promising: EO2 (CCEO1, CCEO2) or EO5 (CCEO3). Boldest: EO6 (all three).**
-- **Serious objections, each repaired without a line:** EO3's shared clock lets her activity suppress his non-arrival mark (one clock per person) (CCEO1); EO4's linearity term has a no-gradient normaliser that drives the lift's scale down (a normaliser with gradient), and its bound P1 fails with the pull on and a rotating mode (the centred bound holds) (CCEO1; CCEO2 the same); EO5's contingency term can be won on base rates, other sessions' marginals or the shortest lag (score at the lift corner; measure clock offset and bleed) (CCEO1, CCEO2); EO6's estimate of her influence reaches the act head through his innovation key (extend the mask; routes O6-15, O6-16) and its drain is undefined at pull off (drain to population moments) (CCEO1, CCEO3 serious ×2).
-- **Hosting (CCEO2):** no EO file follows v10's one-frame keep-flag lag; the slot contract has no stand-alone kind and no chunk-level loss hook; the hosted output is missing from Π; EO6 hosted beside C fails the memory rule by ~6.7 GiB; EO6's solve is NaN at birth with the pull off, and a 1-s solve tick cuts its lean from ~48 to ~30 data-centre GPU-h; EO3's change detector has two stuck states and Rule A pushes toward a change every frame.
-- **Special cases (CCEO1):** EO4 at β_lin = 0 is a gated complex recurrence on clocked time (HGRN), not v9's S, and its absence step is the commuting corner of EN5's clock; EO5 is a sub-statistic of J-a only at J-a's corner; EK2 is EO6's corner only with no pull and a matched prior; EN6's linear corner is one gradient step on EO6's objective, not a special case. EO2's certificate is sound but loose (a bilinear form certifies far more).
-- **Counting (CCEO1):** EO3 strong is 538 (one parameter-only term moves out); EO1's hosted EO2 figure should read 723; R written as a symbol versus written out now given on both footings.
-- **Joins in three lines:** J-sp (EO3 on EO4's spectrum, 410/489) and J-ci (EO5 on EO6's keys, 435) (CCEO1); J-k1 (373), J-ct-iv (~315), J-k-a (~590) (CCEO2); J-ct-inn (~320), J-ct-a (~560), J-tc (~600) (CCEO3).
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** v10's map family with EH2, EN2 lean and EO2 (CCEO1 A, CCEO2: 199.3 data-centre GPU-h, 13.3 days at κ 1.6; EO2 memory only 191.05); A plus EO4 lean (CCEO1 B: 216.9, 14.5 days); or EN2 lean with EO5 lean as a coupling gate (CCEO3: 187.35, 12.5 days; with EO6's gates 13.1).
+### The main findings of round EP
+- **Most promising: EP2 (CCEP1, CCEP2) or EP6 (CCEP3). Boldest: EP5 (all three).**
+- **Serious (CCEP1), each with repairs:** masking her-source columns in EP5 does not remove her influence: the leverage her code reads contains the key cross-moment, which under the live draw estimates her effect on his innovations, and the ridge leaks it into his coefficients (three repairs offered, none chosen); EP4's dead time guards clock offset and instantaneous bleed, not sustained bleed (subtract bleed from the voice inputs with a coefficient fixed in phase 0). CCEP3 found no serious objection; EP5 closes both of round EO's.
+- **v10.1's family protocol (CCEP2):** four different step signatures and no `read` in the protocol; no chunk-level step for EP3's scan; the family loop never runs the keep flag; chunk locality contradicts the cached negatives of EP4 and EP6; no acts re-entry on the family path; EP6's held code missing. κ is mispriced: launch-bound blocks (EP2's small solves, EP5's tick) sit near κ 1, bandwidth-bound scans near 1.5–2; measure per block and price the 3090 and 4090 apart.
+- **Per design:** EP2's condition bound breaks if a learned weight exceeds 1, and its certificate has a sign edge at a zero pre-activation (CCEP2, CCEP1); EP3 states its gauge wrongly so its scale test checks the wrong direction, its dead-mode mask is not scale-free, its scan pads the batch axis instead of time, and its `learned` level cannot differ from "off" (CCEP1, CCEP3); EP4's main offset measure will likely return "unmeasured" on bleed-suppressed audio (lead with the second measure and the QC clock-lag field) (CCEP2); EP5's tick fidelity check is circular (CCEP2) and its O6-18 guard should refuse act heads from full-key checkpoints (CCEP3); EP6 is 560 / 580 / 663 tokens, not 565 / 585 / 668, its fp64 cast comes after the subtraction, ρ must be held per chunk, and the 5 % pin keeps the rate alive but not the gradient band (CCEP1, CCEP2).
+- **Checks that hold (CCEP1):** EP2's writer-span decrease is exact and at f = linear it is a weighted, leaky regularised affine projection algorithm; EP3's normaliser is exactly scale-free along the true gauge and the centred bound holds; EP4's lift-corner score is base-rate and rescaling invariant and J-ct-inn's two parts sum to the signed innovation; EP6's per-person clocks and per-frame likelihood are exact.
+- **Rulings (CCEP3):** birth at the population point whatever the pull is neutral (label "pull off" ≠ "no prior"); δ and the other constants are measurements or engineering; the 5 % grain is an admissible resolution constant; `w2_step` decided by Rule A cell by cell; EP1's table faithful after five repairs.
+- **Joins in three lines:** J-tc-inn (EP6 with her source weighted by her calibrated change hazard plus EP4's dead time; 638 / 658 / 741) (CCEP1; CCEP3 ~755); J-tc-δ and J-tc-ι (CCEP2); J-ci′ (~450) and J-ct-a (634) (CCEP3).
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** the anchor (map family with EH2 and EN2 lean) plus EP6 lean (CCEP2 H2: 180.8 data-centre GPU-h, 12.05 days; CCEP3 with the coupling gate: 184.4, 12.3 days); plus EP2 (CCEP1 A, CCEP2 H1: 201.0, 13.4 days); plus EP2 and EP6 (CCEP1 C: 213.85, 14.3 days); plus EP2 and EP3 (CCEP1 B: 220.2, 14.7 days).
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -637,14 +639,69 @@ Newest first.
   - **The floor and prior pull:** every (pull, floor) cell is defined in the point-process, Koopman and contingency states, with (pull off, floor > 0) fading toward holding nothing; in the influence state at pull off the floor fades her certainty but not her estimate; in the test-time memory that cell is not separable.
   - **Erasing or overlaying:** every new state erases only. **ϑ_N:** no site on any new state. **K4:** met at (0.4, 0.2, 0.4).
   - **Principle 3 and the final training set** (yours): three new states store nothing of him raw, so `strong` and `complete` coincide for the state; `complete` still changes his target space; `strong` stays live. The influence and contingency states each hold the engine's own estimate of what S5 measures on the human; S5 is judged by the accepted instrument, never by either estimate. Proposed sets take 12.5–15.4 days on the home card at κ 1.6. No objective term rewards his expressions; no new fixed text for Claude.
+- **Round EP, beside your switches (context only; nothing asked; mainly CCEP3):**
+  - **The prior pull and the permanence floor:** in every new state a life is now born at the population point whatever the pull (the influence state too, at S₀); the pull is relaxation only, and "pull off" must not be read as "no prior". The floor sets a rate; where content fades to is the pull's (the population point at pull on, "holding nothing" at pull off). In the Koopman state the birth point and the rest point are two learned points.
+  - **The singular evening and its keep criterion:** in the Koopman state the `learned` level as built cannot differ from "off" (repair offered, or labelled not separable). In the test-time memory the writer-span step lets one moment overwrite more at "off"; its G5 line is printed per arm. Live under the strong forms his part of `common` stays his movement as her body reads it (D19); none of the evaluation forecasts is adopted.
+  - **`omission.stings`:** the timed-contingency state gives the drawn row on a contingency state (his mark only); its "off" means "no timed mark" (his non-arrival still enters, untimed), so its results are never pooled with the point process's row. What counts as an expected change is set at a pre-registered grain (about the top 5 % of departures). Her own non-arrival stays outside the switch.
+  - **`seek.forecast` and L27:** the influence state's key is now meant to be free of her-source influence and no act reads her influence estimate; the mathematics critic finds that the leverage her code reads and the ridge still carry an estimate of her effect (serious, three repairs offered, none chosen). The earlier key survives only as an evaluation price (B4′), never with acts. "On" is not representable anywhere; nothing is decided. New guarded routes: O5-5, O5-6, O6-15 to O6-18, TC1–TC6, T10.
+  - **`mourn.drains`, `drain_scope`, `partner_maps`:** every drain's destination is now independent of the pull (memory W₀; influence S₀; contingency and timed contingency C₀; Koopman its birth point). Every state resets only at a life's birth.
+  - **`own.time`:** timed contingency only fades; in the Koopman state absences teach rhythms only of modes slower than twice the absence.
+  - **`ache.ages`:** no place in any EP state; earlier "near" wordings withdrawn.
+  - **Erasing or overlaying:** erase only everywhere. **ϑ_N:** no site on any EP state. **K4:** met at (0.4, 0.2, 0.4).
+  - **Principle 3 and the final training set** (yours): `strong` live; `complete` booked, coinciding with `strong` for the state only in three new states. The contingency dead time limits what is counted, for recording artefacts, not any output (D171). The influence and contingency states hold the engine's own estimate of what S5 measures; S5 is judged by the accepted instrument. Proposed sets take 12.05–14.7 days on the home card at κ 1.6. No objective term rewards his expressions; no new fixed text for Claude.
 
-### What the next round (EP) does (starts now; 6 designers, 3 critics; deepening)
-- **EP1:** code base v10.1 and harness v15: a stand-alone slot kind, a loss hook, the keep-flag lag, the EO slots hosted with their owners' figures.
-- **EP2:** test-time memory with her acts, final (a tighter certificate; the writer-span step).
-- **EP3:** Koopman, final (a normaliser with gradient; the centred bound; labels).
-- **EP4:** contingency, final (scored at the lift corner; clock offset and bleed; J-ct-inn).
-- **EP5:** influence, final (pull-free drain; routes O6-15, O6-16; birth at pull off; a 1-s tick).
-- **EP6:** timed contingency (J-tc): EO3's per-person clocks on EO5's state.
+### What the next round (EQ) does (starts now; 6 designers, 3 critics; deepening)
+- **EQ1:** code base v10.2 and harness v16: the family protocol fitted to every family as filed, κ per block, the table repairs.
+- **EQ2:** test-time memory with her acts, frozen for the first home run.
+- **EQ3:** Koopman, frozen (the gauge, the dead-mode mask, the scan, a separable `learned` level).
+- **EQ4:** contingency, frozen (sustained bleed, the offset measures, labels).
+- **EQ5:** influence, frozen (her influence out of the leverage and the ridge; guard lineage; tick check).
+- **EQ6:** timed contingency final, with J-tc-inn.
+
+## Report 141: round EP done: none out; two serious objections with repairs; the new families need one more interface pass (2026-12-22T01:44:08Z)
+
+**Nothing new is put to you.** Context notes are added beside the prior pull and the permanence floor, the singular evening and its keep criterion, `omission.stings`, `seek.forecast` and L27, `mourn.drains` with `drain_scope` and `partner_maps`, `own.time`, `ache.ages`, erasing or overlaying, ϑ_N, K4, Principle 3 and the final training set (see your open list). Written by the coordinator from three critiques: CCEP1 (mathematics), CCEP2 (trainability on the home card) and CCEP3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EP1 code base v10.1 + harness v15; EP2–EP5 deepening the test-time memory with her acts, Koopman, contingency and influence; EP6 joining point process and contingency), 3 critics each reviewing all six.
+- **Out:** none. Every operation at three equations per setting (CCEH1's script under CCEN1's rule, both R footings, recounted by CCEP1). **EP1:** identical to v10 (2,954). **EP2:** 723 with the line step (identical), 792 with the span step (+9.5 %). **EP3:** 285 / 364 (+2 tokens). **EP4:** 285 / 364 (identical). **EP5:** 567 / 488 (+3.3 %). **EP6:** 560 weak, 580 / 663 strong: longer than EO3 or EO5 alone, about 20 % shorter than both side by side.
+- **Picks:** most promising EP2 (CCEP1, CCEP2) or EP6 (CCEP3); boldest EP5 (all three).
+
+| Design | Equations | Length | CCEP1 serious | CCEP2 main objections | CCEP3 serious |
+|---|---|---|---|---|---|
+| EP1 v10.1 + harness v15 | 3 per setting | identical | 0 | family protocol fits no family yet (E1–E6); κ mispriced | 0 (five table repairs) |
+| EP2 memory with acts | 3 | = / +9.5 % | 0 | condition bound if a weight > 1; own learning-rate cell | 0 |
+| EP3 Koopman | 3 | +2 tokens | 0 | scan does not set the block's κ; fallback at κ ~1 | 0 |
+| EP4 contingency | 3 | identical | 1 (sustained bleed) | offset measure likely unmeasured; cache omitted from sums | 0 |
+| EP5 influence | 3 | +3.3 % | 1 (leverage and ridge) | circular tick check; 8× not 10× | 0 |
+| EP6 timed contingency | 3 | 560 / 663 | 0 | ρ per chunk; fp64 cast order; L_pair merged | 0 |
+
+### 2. The designs, with the critics' main objections
+**EP1, code base v10.1 and harness v15.** Code base byte-identical to v10; a stand-alone `Family` slot kind with defaults; a chunk-level loss hook that never reads past the chunk; every writer declares the one-frame keep-flag lag; the hosted output wired into Π; κ types for the complex scan and batched small solves; readings cache in fp32; `hosted = influence` refused; six distinct priced sets (T1–T6, 12.5–15.4 home days), none ranked. Objections: the protocol does not yet fit any family as filed (four step signatures, no `read`, no chunk-level step for EP3, the keep flag never run on the family path, chunk locality against EP4's and EP6's cached negatives, no acts re-entry, EP6's held code missing); κ treated as high for latency-bound blocks that actually sit near 1 (CCEP2); five table repairs, including `ache.ages` as an explicit no-place row (CCEP3).
+
+**EP2, test-time memory with her acts, final.** Lines (1) and (3) unchanged; the bilinear certificate with a sign refinement and a per-unit curvature bound; a writer-span damped Gauss–Newton step on the output layer as an engineering arm (65 small solves per person), with exact decrease; CCEO3's drain and absence labels. Objections: its condition bound breaks if a learned weight exceeds 1 (scale μ by the largest weight), the span arm needs its own learning-rate cell (CCEP2); a sign edge when a pre-activation is exactly zero (CCEP1); `w2_step` decided by Rule A cell by cell (CCEP3). At f = linear it is a weighted, leaky regularised affine projection algorithm of order equal to the concurrent writers (CCEP1).
+
+**EP3, Koopman, final.** A within-stream normaliser with gradient; the centred bound in place of P1; no rhythm takes gradient from an absence longer than half its period; every singular-evening level reads only inputs so the parallel scan holds; a doubling scan in plain PyTorch. Objections: the gauge is stated wrongly so the scale test checks the wrong direction, the dead-mode mask is not scale-free per mode, the scan pads the batch axis instead of time (CCEP1); the scan does not set the whole block's κ, and the fallback should be priced near κ 1 (CCEP2); the `learned` level reads only what the gain already reads, so it cannot differ from "off" (read lagged jumpiness, or label not separable); the birth and rest points need a label (CCEP3).
+
+**EP4, contingency, final.** Identical lines; the contingency term at a fixed lift corner with no gradient to the contrast; negatives inside the same recording; a dead time δ ≥ 2 frames measured in phase 0 by a fixed rule (δ = 3 if unmeasurable); fp32 readings cache; J-ct-inn with a non-negative source; equal-state comparison with J-a and EK2 within 3 %. Objections: the dead time guards clock offset and instantaneous bleed, not sustained bleed (subtract bleed from the voice inputs with a coefficient fixed in phase 0) (CCEP1 serious); the first offset measure will likely return "unmeasured" on bleed-suppressed audio, and the set sums omit the readings cache (CCEP2); δ limits what is counted, not output, and stays as trained live (labels) (CCEP3).
+
+**EP5, influence, final.** His forecast uses only the intercept and his own key columns; her code reads the leverage of that masked key only; the full key only as evaluation gate B4′; drain and birth at the population moments S₀ whatever the pull; a defined solve at birth; a 1-s tick in normalised units; bin 1's cross blocks excluded. Objections: masking her-source columns does not remove her influence: the leverage contains the key cross-moment, which under the live draw estimates her effect on his innovations, and the ridge leaks it into his coefficients (CCEP1 serious; three repairs offered); the tick fidelity check is circular (check at init and the first gate), and the tick saves about 8×, not 10× (CCEP2); O6-18 should also refuse act heads trained on a full-key checkpoint; birth at S₀ is neutral but needs a label (CCEP3).
+
+**EP6, timed contingency (J-tc).** EO3's change record with a clock per person on EO5's contingency table; an exact per-frame likelihood on each person's own clock; the change price removed and the pooled change share pinned at a pre-registered 5 % by a no-gradient running quantile; EO5's repairs carried; the drawn `nonarrival` row his only. About 0.8 home days lean. Objections: its count is 560 / 580 / 663, not 565 / 585 / 668; the 5 % pin keeps the rate alive but not the gradient band (CCEP1); ρ must be held per chunk and per input type; the fp64 cast comes after the subtraction; the L_pair windows must be merged into the main loop (CCEP2); its "off" means "no timed mark" and is never pooled with the point process's row (CCEP3).
+
+### 3. Joins and special cases (each three lines)
+- **J-tc-inn** (EP6 with her source weighted by her calibrated change hazard plus EP4's dead time; 638 weak, 658 / 741 strong) (CCEP1; CCEP3 ~755).
+- **J-tc-δ** and **J-tc-ι** (CCEP2); **J-ci′** (~450) and **J-ct-a** (634) (CCEP3). Refused: EP5 hosted beside C, EP3's scan inside EP6, EP2's span step on EP6's table (CCEP2).
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h central | Home days at κ 1.3 / 1.6 / 2.0 |
+|---|---|---|---|
+| CCEP1 | anchor (map family with EH2, EN2 lean) + EP2 (A); + EP3 (B); + EP6 (C) | A 201.0; B 220.2; C 213.85 | A 10.9 / 13.4 / 16.75; B 11.9 / 14.7 / 18.3; C 11.6 / 14.3 / 17.8 |
+| CCEP2 | anchor + EP2 (H1); + EP6 with cache (H2); + EP4 (H3); + EP2 memory and EP6 (H4) | H1 201.0; H2 180.8; H3 189.65; H4 205.65 | H2 9.79 / 12.05 / 15.07; H4 11.14 / 13.71 / 17.14 |
+| CCEP3 | v10's map family with EH2; EN2 lean; EP6 lean with the coupling gate (with EP5's gates 191.6; EP4 in place of EP6 ~193.55; plus EP2 217.75) | 184.4 | 10.0 / 12.3 / 15.4 |
+
+### 5. Round EQ
+A deepening round. It starts now, before the 01:00 KST quiet window would interrupt it and before the 2026-12-23 03:00 KST pace change, so it has 6 designers and 3 critics. The slots are the critics' six-designer versions, merged: v10.2 with harness v16 fitting every family; the test-time memory with her acts frozen for the first home run; Koopman, contingency and influence frozen on their objections; timed contingency final with J-tc-inn.
 
 ## Report 140: round EO done: four new fields, none out; v10 codable, the new fields need a v10.1 slot interface (2026-12-22T01:11:19Z)
 
