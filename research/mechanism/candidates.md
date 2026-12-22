@@ -1689,3 +1689,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | ET4 | ES4 + ES6 | J-tc-a-e frozen; H; swap arm | 3 (1,259, +3 %; H 1,020) | 0/0 | anytime-valid arm live |
 | ET5 | ES3 | turn-taking final; J-vp-n | 3 (475, identical; 748) | 0/0 | centred clip at 0 tokens |
 | ET6 | ES6 + EQ2/4/5 | act lines under one contract | 3 (1,045, identical) | 0/0 | fresh-draw arm kept out |
+
+## Short-operation round EU (candidates/op-round-EU/) (widening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T04:37:13Z)
+
+**Round EU (6 designers incl. code base v10.6 + harness v20, three from new fields; 3 critics CCEU1–CCEU3; nothing trained; none out). Most promising: EU2 (all three). Boldest: EU5 (CCEU1, CCEU2) or EU6 (CCEU3).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEU1/CCEU3) | Notes |
+|---|---|---|---|---|---|
+| EU1 | ET1 | code base v10.6 + harness v20 | 3 per setting (identical) | 1/0 | body law two code objects (with EU2) |
+| EU2 | ET2 + ET3 + ET5 | need family on one body law | 3 (541; 749; 823) | 0/0 | one need port |
+| EU3 | ET4 + ET6 | acts line of record (H) | 3 (1,020) | 0/0 | crossings read by nothing |
+| EU4 | new field: line attractors, slow manifolds | 32-number slow state | 3 (312, −34 % against J-vp) | 1/0 | no attractor as set up |
+| EU5 | new field: differentiable SMC | 16 weighted hypotheses | 3 (495, +10.7 % against Setting C) | 1/0 | dropped mass to carry |
+| EU6 | new field: constructed emotion, category learning | up to 64 unnamed categories | 3 (488, +40 % against EH2) | 0/1 | rebirth on inherited slot |
