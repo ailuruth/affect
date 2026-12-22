@@ -2066,3 +2066,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FW4 | do near states stay near | nearly always; closed |
 | FW5 | what lingers in her | how long, not how strong; words only |
 | FW6 | what a year changes | she knows him and is not changed; two rules restored |
+
+## Short-operation round FX (candidates/op-round-FX/) (attack; design only; table written by the coordinator from three critiques, added 2026-12-22T13:52:56Z)
+
+**Round FX (6 designers; 3 critics CCFX1–CCFX3; nothing trained). Most promising: FX1 (two), FX2 (one). Boldest: FX3 (two), FX1 (one). Carried on: lines (1) and (2) shorter by the gate and one factor; one sentence for sixty ties; a size for each thing beside E; width read from slow shimmer; a place for forgetting between meetings, set to none; six assignments, about 2,088 to 2,099 learned, 2,601 running (Report 175).**
+
+| Id | The attack | Notes |
+|---|---|---|
+| FX1 | strike the gate | falls; an evening and a gate add up |
+| FX2 | the ties of size | sixty fall; sureness leans too |
+| FX3 | a camera whose shimmer lasts | g stands, its width is read slowly; off on smoothed looks |
+| FX4 | strike P or halve it | stands, without its gate and 36 numbers |
+| FX5 | homes for lasting differences | k in; E stays beside it |
+| FX6 | what never fades | place for λ_M, at 1; operator's rows touched |
