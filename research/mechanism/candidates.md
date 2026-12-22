@@ -2014,3 +2014,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FS4 | sheepdog | a field around his look; closed |
 | FS5 | map projection | a frame turned by both; outside; cannot replace openness in a thing |
 | FS6 | moiré | step of two quick courses; waits for faces that keep time |
+
+## Short-operation round FT (candidates/op-round-FT/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T12:39:14Z)
+
+**Round FT (6 designers; 3 critics CCFT1–CCFT3; nothing trained). Most promising: FT2. Boldest: FT6 (both by all three). Carried on: the operation of round FR with his guessed strengths in the gate of the near ears (χ, four numbers) and the lifetime of 12 s looks read from strengths (B, four numbers); five free sizes out (Report 171).**
+
+| Id | Starts from | Notes |
+|---|---|---|
+| FT1 | the entry of round FS | hears only what stands in him; not taken; its floor is kept as a tool |
+| FT2 | lichen | what was found out opens the near ears; short half taken; θ in reserve |
+| FT3 | is it clean? | rooms teach moods too short; a named limit; own part in reserve |
+| FT4 | snow to ice, short | passage closed; how long a look stays goes in, provisionally |
+| FT5 | moiré and map without a clock | belief times her own movement; not taken; *who leads* closed |
+| FT6 | free twins | what no recording can teach; five sizes out |
