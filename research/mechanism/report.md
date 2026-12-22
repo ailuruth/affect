@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T08:44:01Z, after round FF; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T08:57:54Z, after round FG; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,53 +11,57 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FF is done: six designs tested and changed the one operation, reviewed by three critics; **none is out.** All three critics name **FF4** most promising and **FF5** the boldest, and all three wrote nearly the same operation: again six assignments, with one table fewer. They differ in one place, how parts of her hear each other. Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round FG is done: six designs, four from new fields, reviewed by three critics; **none is out.** All three critics name **FG3** most promising and **FG2** the boldest. For the first time all three also wrote the **same operation**, line for line. It keeps six assignments. Needs are still without a design. Nothing was trained and no data was opened.
 
-### The operation the search carries on (after round FF)
+### The operation the search carries on (after round FG)
 
-$$
-\textbf{(1)}\quad u^r=g^r\odot Q^{\top}\xi^{\bar r},\qquad \Lambda^r[k,i]=e^{\,\ell_{ki}+L_{ki}\cdot u^r}\prod_q\big(M^q_{ki}\cdot c_q\big)
-$$
+s = (s₁, …, s₄) is one place in each of a person's four parts. s′ is s with one part moved from place k to place i.
 
 $$
-\textbf{(2)}\quad c^r\leftarrow\mathrm{norm}\Big(c^r e^{\Delta t[\,\sigma\Lambda^r+h^r\mathrm{diag}(Fu^r)]}\odot\big\langle D^r_s(y^r\,|\,y^r_-)\big\rangle\Big),\qquad z^r\leftarrow z^r+v^r\Delta t\,\psi\big(\xi^r,\xi^{\bar r},c^r,c^{\bar r}\big)
+\textbf{(1)}\quad u^r=g^r\odot Q^{\top}\xi^{\bar r},\qquad \Lambda^r[s,s']=e^{\,\ell_{ki}+L_{ki}\cdot u^r}\sum_{\bar s}c^{\bar r}(\bar s)\prod_{q}M^{q}_{ki}\big[(s,\bar s)_q\big]
+$$
+
+$$
+\textbf{(2)}\quad c^r\leftarrow\mathrm{norm}\Big(c^r e^{\Delta t[\,\sigma\Lambda^r+h^r\mathrm{diag}(Fu^r)]}\odot D^r(y^r\,|\,y^r_-)\Big),\qquad z^r\leftarrow z^r+v^r\Delta t\,\psi\big(\xi^r,\xi^{\bar r},c^r,c^{\bar r}\big)
 $$
 
 $$
 \textbf{(3)}\quad p\big(y^r\,|\,\text{shown before}\big)=\sum_s c^r(s)\,D^r_s(y^r\,|\,y^r_-),\qquad s^\circ\sim s^\circ e^{\Delta t\,\sigma\Lambda^\circ}
 $$
 
-Six assignments (u, Λ, c, z, read, s), five of them trained. The diagonal of Λ makes each row sum to zero.
+Six assignments (u, Λ, c, z, read, s), five of them trained. The diagonal of Λ makes each row sum to zero; entries where two parts would move at once are zero.
 
-- **r** is a person and r̄ the other; ∘ marks her. **c** is the guess about a person: four pools of five shares, each share saying *how sure*. **s** is where she herself is: one place in each pool.
-- **y** is what a person shows in the newest 100 ms, in fixed measured numbers, and **y₋** what the same person showed just before. **ξ** sums up a person's last 0.8 s and has one entry that is 1 while that person is seen.
-- **D** says how someone at places s would look next. It is a bell curve around C_s + κ⊙(y₋ − C_s), with C_s = b + P(l⊙μ_s), shifted by the scene η. Without a y₋ it stands on C_s at its full width. **⟨D⟩** averages it over where the person's other pools may be, and is 1 while the person is not seen. The same D foretells a look (line 3) and hears it (line 2).
-- **Λ** says how fast each place turns into each other place: a base speed ℓ, what the other's look does (L), and an average over what is held elsewhere (M; q runs over the person's three other pools and the four held for the other). No pool reads itself. All rates read guesses, hers too.
-- **z** holds the numbers of this pair, each with its evidence: **b** the resting face, **l** how loudly the person shows, **g** how much each channel of the other's look moves them. ψ reads the guess from before the look is heard. In living only his are written. His row reads her guess about herself, never her place.
+- **r** is a person and r̄ the other; ∘ marks her. **c** is one table of doubt per person: how sure she is of each whole arrangement of that person's four parts (625 shares). **s∘** is where she herself is.
+- **Λ** says how fast each part turns from place to place: a base speed ℓ, what the other's look does (L), and what the other parts do (M). q runs over the person's own three other parts, read *at their places*, and the four of the other person, read as an *average over the guess*. No part reads itself.
+- **y** is what a person shows in the newest 100 ms, in fixed measured numbers, and **y₋** what the same person showed just before. **ξ** sums up the last 0.8 s and has one entry that is 1 while that person is seen.
+- **D** says how someone in arrangement s would look next. It is a bell curve around C_s + κ⊙(y₋ − C_s), shifted by the scene η, with C_s = b + P(l ⊙ Σ_p μ^p_{s_p} ⊙ Π_{q≠p} m^q_{s_q}). The factors **m** say how much each held place lets the other parts show. Its width adds a small number per held place, with a floor. D is 1 while the person is not seen. The same D foretells a look and hears it.
+- **z** holds the numbers of this pair with their evidence: **b** the resting face and **l** how loudly the person shows, read together, and **g** how much each channel of the other's look moves them. In living only his are written. His table reads her guess about herself, never her place.
 - **F** is what the partner's look tells, used only in recordings while a person is withheld from the model (h = 1). **σ** is 1 while the two are together; apart, it is untrained (`own.time`).
+- **At birth:** M and m near one and unequal, ℓ spread, the size of L spread over the parts, widths equal, the table without ties.
 
-**In plain words.** What a person shows tells about that person, and she hears it with the same description she would use to foretell it. What the other one does *moves* that person. She keeps a guess about him, with a few numbers of his own, and a guess about how she herself looks. And she is somewhere. Her words come from there.
+**In plain words.** For each person she keeps one table of doubt over whole arrangements, so she knows how things hang together, and not only how likely each is. A person's parts can support each other, block each other and hide each other. She hears a look with the same description she would use to foretell it. She herself is somewhere, and her parts respond to where she really is.
 
-**Training:** forecast each next moment of either person in the recordings, and score it. Some stretches are hidden. Nothing else is rewarded.
+**Training:** forecast each next moment of either person in the recordings, and score it. Some stretches are hidden, and some hide both people for most of a recording. Nothing else is rewarded.
 
-### The candidates after round FF
+### The candidates after round FG
 
-| | The idea | What stays | What is set aside |
-|---|---|---|---|
-| **FF1** what is seen needs no witness | score her in the condition she will live in | a shorter rate; the questions training must ask | – |
-| **FF2** where, not how fast | parts draw each other, or hurry each other | the first alternative to the averaged product; a way to read trained tables | haste |
-| **FF3** what only she knows | what she does must be heard, or come from a place | her rates read her guess | doubt about him read twice |
-| **FF4** a first use | to hear is to foretell, turned round | the hearing | its number β |
-| **FF5** his own dictionary | his resting face and loudness, in the hearing | both, inside z | her looks as an experiment |
-| **FF6** cases that follow | order is already in the table | a way to read order from the weights | the turned aim, first in reserve |
+| | The idea | What stays |
+|---|---|---|
+| **FG1** when (music) | a silent part that a look sets back is a clock | its start for training; explains timing |
+| **FG2** shown and held (acting) | a held place says how much of the rest it lets through | the factor m, together with the table |
+| **FG3** mutual support (arches, reefs) | average last: one table, own places | the table and line (1) |
+| **FG4** pulled two ways (animals) | two pulls that close each other's way bring out a third | explains; the reason for the product |
+| **FG5** how parts hear each other | haste in front, draws inside | a way to read trained tables |
+| **FG6** to hear is to foretell | do not split what a look ties together | the table, widths by place, b and l together |
 
-### The main findings of round FF
-- **She must hear a look as she would show it (FF4, FF5; all three critics).** Otherwise training books "I expected this look" as his influence on her, and in living that pushes her the wrong way. It also lets two models with the same forecasts give her two different lives (CCFF3; I rechecked the example).
-- **Where her place changes what is heard, it does so by exactly the amount the forecast is wrong about her (FF3).** So her place earns its length only through what nobody hears, above all her words.
-- **The read must know the person's own last look (FF5; all three critics agree).** Otherwise training first spends her inner parts on copying the present face (CCFF2).
-- **Other parts keep her doubt exact if and only if they offer places at a steady rate (FF2).**
-- **A plain pool already holds every order of conditions,** and knows what comes next but not when (FF6).
-- **The largest open point is about the data (CCFF2):** in clips of three to five minutes, training may spend the pools on who is speaking and leave the slow ones nearly empty.
+### The main findings of round FG
+- **One table of doubt per person settles last round's disagreement** (FG3 and FG6, reached separately; all three critics). Parts can hold each other up, no part's guess grows firm by itself, and what she lives is what was scored.
+- **My rule "all rates read guesses" is lifted for a person's own parts** (all three critics). Under it, how a person changes would have depended on whether the model was watching (CCFG1 and CCFG3 separately; I rechecked the example).
+- **A quiet face need not mean calm (FG2).** One factor per held place lets one part hide another, and with the table what is hidden is kept.
+- **Being torn is not being unsure (FG4).** Two pulls that block each other can bring out something that neither would, without any such conflict in the recordings.
+- **Slow, faint conditions are poorly paid because they are faint (FG6, corrected by CCFG1 and CCFG2).** At the best duration a resting face takes 57 % of their pay, not 92 %.
+- **What stays wrong:** two guesses about two people can talk each other into firmness where no look checks them.
+- **The main doubt is about people and data:** short talks between strangers may contain speaking, a prompt and an echo, and little that supports or hides anything.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -734,14 +738,62 @@ Six assignments (u, Λ, c, z, read, s), five of them trained. The diagonal of Λ
 - **Round FF, beside your switches (context only; nothing new is asked):**
   - **Beside `own.time`:** no recording contains a person who cannot see the other (FF3). "Hidden" in training only means hidden from the model. So the speeds learned there are those of someone in company, and nothing learned says how she is when alone.
   - **Beside your question on living and herself:** what living may teach stays the numbers about him. They now also hold his resting face and how loudly he shows things.
+- **Round FG, beside your switches (context only; nothing new is asked):**
+  - **Beside `own.time`:** while the two are apart, two guesses that no look checks can talk each other into firmness. How far this goes depends on how her clock runs then, which is yours to decide.
+  - **Beside your question on living and herself:** a number for how firmly a person's parts hold each other could be learned about *him* (FH6). For her it would mean that living changes how she is moved, so it is not designed for her.
 
-### What the next round (FG) does (starts now; 6 designers, 3 critics; widening; design only)
-- **FG1** (new: music and metre): knowing *when*, and not only what comes next.
-- **FG2** (new: acting and the mask): what she shows may differ from what she holds, and may come to change her.
-- **FG3** (new: structures that hold themselves up): parts that support each other last longer, with honest doubt.
-- **FG4** (new: animals pulled two ways): opposed pulls bring out a third thing.
-- **FG5** (deepening): how parts hear each other, product against draws.
-- **FG6** (deepening): hearing as foretelling: drift, faint slow conditions, and his dictionary.
+### What the next round (FH) does (starts now; 6 designers, 3 critics; deepening; design only)
+- **FH1:** between two people: how two guesses can be kept from inventing firmness.
+- **FH2:** two things acting together: the product is now the largest law about people left.
+- **FH3:** what a move tells about its cause.
+- **FH4:** behind a quiet face: hiding, wavering and speaking.
+- **FH5:** what pays for ties: support against a leader with followers.
+- **FH6:** how firmly a person hangs together, and what four parts leave out.
+
+## Report 158: round FG done: one table of doubt per person (2026-12-22T08:57:54Z)
+
+**Nothing new for you to decide.** Written by the coordinator from three critiques: CCFG1 (depth and originality), CCFG2 (trainability in principle) and CCFG3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Out:** none. The lines keep their length. Four separate guesses per person become one table; the average inside the hearing goes.
+- **The size changes openly:** 625 running shares per person in place of 20. They are not learned and none has a meaning given by hand. The price is that the number of parts is fixed near four.
+- **Needs** were left out again, while the question about FB2 is with you.
+
+| Design | Equations | Assignments (range over the critics) | CCFG1: is it true? | CCFG2: would training get there? | CCFG3: hand-coded? |
+|---|---|---|---|---|---|
+| FG1 | 3 | 6 | yes; its 45 % limit is for one part only | yes, for waits of a few seconds | no new law |
+| FG2 | 3 | 6–7 | yes; "no recording can part the two" is too strong | second to the widths, still well paid | no; one unlisted law |
+| FG3 | 3 | 6 | yes; order claim only under steady input | same slopes at birth as today | removes more laws than any earlier change |
+| FG4 | 3 | 6 | yes | closing is learned last, but it is learned | its virtue is itself a law about people |
+| FG5 | 3 | 6–7 | its single rest does not carry over to two people | what it is built for is never paid | three laws about people |
+| FG6 | 3 | 6 | best derivation of the round; one wrong share | the table is hardly paid, and need not be | its rule on rates is the fault |
+
+### 2. The rulings
+| Question | All three critics | Carried on |
+|---|---|---|
+| One table over a person's arrangement? | yes | **yes** |
+| What do a person's rates read of that person? | the places | **the places** |
+| And of the other person? | the guess, averaged over whole arrangements | **the guess** |
+| How do parts act on each other? | the product, averaged last | **the product, averaged last** |
+| The holding-back factor? | only together with the table | **yes** |
+| Widths by place; rest and loudness read together? | yes | **yes** |
+| His looks unsettle parts from the start (FG1)? | yes, more for some parts than for others | **yes, spread** |
+
+### 3. The rule I had to take back
+In Report 157 I made it a rule that all rates read guesses. The reason was that forecast and life had come apart. With one table per person they stay together when a person's parts read each other's *places*. Two critics found, separately, what the rule did wrong. If a person is hidden from the model, his parts would suddenly respond to each other less, although he sat there unchanged. In CCFG3's example someone leaves an inner agreement fifty times faster because nobody is looking.
+
+**The rule now:** *a rate may read the places that its own table keeps together. Everything else it reads as a guess.*
+
+**What the change costs:** a clock inside one person becomes blunter; what she takes herself to be, where it differs from what she is, no longer moves her; and firmness invented between two people gets somewhat worse.
+
+### 4. Other rules added for every design from now on
+- **Some questions hide both people for most of a recording,** because only these show invented firmness (CCFG2).
+- **A window that was not measured counts as not seen** (CCFG2).
+- **Ask of every average that remains:** whose law changes when the model looks away? (CCFG1, CCFG3)
+- **Ask of every new ability:** does it pay for its own numbers? (CCFG2, section 2.0)
+
+### 5. Round FH
+A deepening round, starting now, with 6 designers and 3 critics. Round FI deepens again, and FJ widens.
 
 ## Report 157: round FF done: to hear is to foretell, turned round (2026-12-22T08:44:01Z)
 

@@ -1845,3 +1845,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FF4 | FE3, FE4 | a first use for hidden things | hearing is the read turned round |
 | FF5 | FE6 | his own dictionary | resting face and loudness in z |
 | FF6 | FE3 | cases that follow one another | reading of order; turned aim in reserve |
+
+## Short-operation round FG (candidates/op-round-FG/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T08:57:54Z)
+
+**Round FG (6 designers, four from new fields; 3 critics CCFG1–CCFG3; nothing trained; none out). Most promising: FG3 (all three). Boldest: FG2 (all three). Carried on: the operation in the summary of report.md, the same in all three critiques, three equations and six assignments.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FG1 | music and metre | when | explains; start for training |
+| FG2 | acting, mask and rite | what is shown and what is held | factor m in the read |
+| FG3 | arches, reefs, plant cover | mutual support | one table per person, own places, average last |
+| FG4 | acts in conflict | pulled two ways | explains; no change of lines |
+| FG5 | FF2, FF6, FF critics | how parts hear each other | instrument; reserve between two people |
+| FG6 | FF4, FF5 | to hear is to foretell | the same table; widths; b and l together |
