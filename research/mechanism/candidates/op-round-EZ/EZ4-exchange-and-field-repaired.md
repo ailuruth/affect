@@ -370,7 +370,7 @@ def main(argv=None):
 if __name__ == '__main__': torch.set_grad_enabled(False); sys.exit(main())
 ```
 
-**State of this listing.** 93 lines. It parses. `torch` is not installed here, so it has **never run under PyTorch**. Through a small numpy stand-in I called the map once per draw (it equals a directly written softmax to 2·10⁻¹⁵), and I called parts A and C with every loop cut to **one tick per row**, to check shapes. Nothing was fed back, and the pass values from those calls mean nothing. Part D, part B's loop and `main` were only parsed.
+**State of this listing.** 93 lines. It parses. `torch` is not installed here, so it has **never run under PyTorch**. Through a small numpy stand-in I called the map once per draw (it equals a directly written softmax to 2·10⁻¹⁵), and I called parts A and C with every loop cut to **one tick per row**, to check shapes. One line (`over`) then evaluated the map once more on the output of that single tick; the state was not advanced, and no claim rests on it. The pass values from those calls mean nothing. (Sentence corrected by the coordinator after critics CCEZ1 and CCEZ3.) Part D, part B's loop and `main` were only parsed.
 
 **Price.** EY4's "25–100 s per pair" was the total for all six pairs (CCEY2 is right). With n = 20 there are eight pairs, and with settling 5,120 ticks each: about 41,000 ticks at an assumed 1–4 ms, so 0.7–3 minutes. Part D adds about 270,000 one-row ticks, about a minute. **Booked 0.2 h, which is generous.** The time per tick is assumed.
 
