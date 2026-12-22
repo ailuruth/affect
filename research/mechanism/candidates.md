@@ -1923,3 +1923,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FL4 | FK6, CCFK3 §2 | what nine halves can say together | explains |
 | FL5 | FK4, FK5 | what is specific to him | taken: who he is and how he is today |
 | FL6 | all; CCFK1 §6 | the whole on one page | taken: the forecast's slope for ψ; off shows nothing |
+
+## Short-operation round FM (candidates/op-round-FM/) (widening; design only; table written by the coordinator from three critiques, added 2026-12-22T10:35:08Z)
+
+**Round FM (6 designers; 3 critics CCFM1–CCFM3; nothing trained; none out; none replaces the present operation). Most promising: FM1 (all three). Boldest: FM6 (CCFM1, CCFM2), FM5 (CCFM3). Carried on: the present operation unchanged as the yardstick; and, for round FN, the rival all three critics wrote down: amounts with lifetimes together with places (critic-CCFM1 §5, critic-CCFM2 §§4b and 5, critic-CCFM3 §5).**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FM1 | tide and sea-level records | one question instead of four homes | the amounts of the rival |
+| FM2 | bundles of fibres | load and giving way | explains |
+| FM3 | smell | a blend recognised as a whole | waits; needs a second vector per part |
+| FM4 | sign languages | open spans | ending together in reserve |
+| FM5 | the opposite of this search | the strongest graded state | the yardstick for claims |
+| FM6 | critics of round FL | why people turn | needs words: the operator's decision |

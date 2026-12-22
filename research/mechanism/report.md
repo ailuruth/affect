@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T10:18:58Z, after round FL; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T10:35:08Z, after round FM; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,9 +11,9 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FL is done: six deepening designs, reviewed by three critics; **none is out.** All three name **FL6** most promising and **FL1** boldest. All three also say that *refining should pause*: the lines have been stable for several rounds, and what is still open are amounts that no design work can settle. **A correction:** the operation did not have about 2,500 learned numbers, as Report 162 said, but **about 8,600.** The part that updates her picture of him had never been counted. It is now replaced by something the operation already has, and the full count is **about 2,560**. Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round FM is done: six designs, four of them from new fields, reviewed by three critics; **none is out, and none replaces the present operation.** Most promising: **FM1** (all three). Boldest: FM6 (CCFM1, CCFM2) and FM5 (CCFM3). *Working separately, all three critics wrote down the same kind of rival:* amounts that fade, together with places that turn, the same for both people. Round FN works it out. Until then the present operation stays unchanged as the yardstick. Needs are still without a design. Nothing was trained and no data was opened.
 
-### The operation the search carries on (after round FL)
+### The present operation (unchanged since round FL)
 
 s = (s₁, …, s₉) says of each of a person's nine parts which of its two places it is in. p̂s is s with part p turned over. ∘ is she, or whoever sits in her seat in a recording; • is the other; r is either of them and r̄ the one opposite.
 
@@ -48,25 +48,60 @@ $$
 
 **Training:** forecast each next look of either person in the recordings, and score it, always with both in view. In every recording one of the two, by lot, sits in her seat. *All* that person's numbers, the resting face included, are what the other recordings of the same session say, and stand still. The other starts from their other days. What a role does to people in general is given to training as known and is no part of the operation. It leans faces, loudness and restlessness; in played scenes each of the 18 ordinary speeds may also stand elsewhere by a learned lean. She lives at the unplayed zero. If a session has no other recording, nobody sits, and that recording teaches faces but not speeds. Nothing else is rewarded.
 
-### The candidates after round FL
+### The rival that round FN works out: amounts and places
+
+*What fades is an amount. What turns is a place. One forecast corrects both.* In its shortest form (CCFM2, version P):
+
+$$
+\textbf{(1)}\quad \Lambda^r[s,\hat p s]=e^{\,\ell_{p s_p}}\sum_{\bar s}c^{\bar r}(\bar s)\;e^{\,L_{p s_p}\cdot\left(g^r\odot\, n_s\odot\,\nu_{\bar s}\odot\,[\,Q^{\top}\xi^{\bar r},\,1\,]\right)}
+$$
+
+$$
+\textbf{(2)}\quad c^r\leftarrow\frac{1}{p^r}\;c^r e^{\Delta t\,\sigma\Lambda^r}\odot D^r(y^r\,|\,y^r_-)^{\,a^r},\qquad z^r\leftarrow\lambda^{\sigma}\odot z^r+S^r\,\nabla_{z^r}\ln p^r
+$$
+
+$$
+\textbf{(3)}\quad s^\circ\sim s^\circ e^{\Delta t\,\sigma\Lambda^\circ},\qquad y^\circ\sim D^\circ_{s^\circ}
+$$
+
+**z** holds a person's *amounts*: some directions of the face, each at several lifetimes λ, from a fraction of a second up to *today* and *this person*; also loudness, restlessness and g. **S** is their spread, *how sure* she is of them. A look shows the sum of all amounts, plus what is held, plus one small move. The rest is as in the present operation.
+
+**Why this is one operation:** the present step z ← z + (1/h)∇ln p is this very line with every lifetime endless (CCFM2 §4b). Nothing is added; a limit is lifted.
+
+| | P (CCFM2) | M (CCFM1) | J (CCFM3) |
+|---|---|---|---|
+| Moods | places | places if silent, either-or or a condition, else amounts | the same |
+| Lifetimes | up to about 10 s, then today, then person | eight, without a gap | nine, without a gap |
+| Parts | nine of two | six of two, and the small move | four of two, one of eight |
+| Doubt about amounts | one for all arrangements | a mean for each arrangement, one spread | a mean and a spread for each place |
+| How he reaches her | as now | his amounts and places; her own amounts open the quiet channels | one ear for places and amounts; he also moves her amounts |
+| Assignments | 6 | 7 | 6 (long line 1) |
+| Learned numbers | about 2,210 | about 2,890 | about 2,720 |
+| Running numbers per person | about 1,000 | about 17,000 | about 185,000 |
+| Main doubt | does a mood still earn a place beside a 10 s lifetime? | do six parts get anything but poses? | does the approximation spoil sudden moments? |
+
+**All three lose** the guarantee that a lasting look is held by a place, and with it ρ\* for faces. **All three gain:** face, day and wandering become one question, and his resting face, its evidence and his file stop being rules of their own.
+
+**In plain words.** A person's face carries many things that simply fade, some in a second and some never: a movement, how they are today, who they are. Besides these a person *is in* a few things that do not fade but end. She keeps one picture of both, and whatever surprises her in a look corrects both.
+
+### The candidates after round FM
 
 | | The idea | What stays |
 |---|---|---|
-| **FL1** what earns a part | looks are paid by the moment, meanings by the turn; more parts in the same table | explains; more parts in reserve |
-| **FL2** who ends a stay | what outlives the scene was not held by it | **taken:** played scenes have a pace of their own, in training only |
-| **FL3** how he reaches her | she hears him from his resting face | **taken,** as repaired by CCFL3 |
-| **FL4** what nine parts can say | a quiet channel is one question | explains; it changes the wording above |
-| **FL5** what is specific to him | who he is and how he is today are two things | **taken,** as the start of each meeting |
-| **FL6** the whole on one page | the forecast already says how he should be corrected | **taken** |
+| **FM1** one question | face, day, mood and wandering differ only in how long they last | **the amounts of the rival** |
+| **FM2** load and giving way | how long something lasts follows from how many carry it | explains |
+| **FM3** a blend as a whole | whole states compete to come next | waits; its hidden law needs a repair (CCFM1) |
+| **FM4** open spans | what closes takes along what opened in it | ending together (72 numbers) in reserve |
+| **FM5** the strongest graded state | no places at all | the yardstick for every claim |
+| **FM6** why people turn | a state is what someone is still with | needs words, which are your decision |
 
-### The main findings of round FL
-- **The largest learned part had never been counted,** and it can go (FL6).
-- **Three good changes failed together** (CCFL3). FL3, FL5 and FL6 as written would have let someone who is faintly sad all evening never reach her. Counting his looks from the face he *came in with* repairs this and costs nothing.
-- **Being stuck also means being less moved** (FL2): if stays are learned twice too long, the same look moves her half as often.
-- **She cannot learn what he means to her by watching herself** (FL5). It would be chance that confirms itself.
-- **Firm moods cost room** (FL4): at least three of the nine parts for one that mends itself.
-- **What a part earns was counted without the cost of its turns** (CCFL2). Quick poses are weaker rivals of moods than we thought, slow ones are not.
-- **Known losses:** a stranger's lasting mood is mostly taken for his face; how easily he is moved is learned over evenings; what is special to a recorded pair is learned as that person's nature.
+### The main findings of round FM
+- **No recording can prove that people are *in* something** (FM5). In recordings the present operation is itself a graded state. That she has places is our choice, and is from now on called one.
+- **The honest reasons for a state of her own:** it turns first and the face follows; and her words and her face can agree about something she has not shown yet. *These speak for a state of her own, not for places in particular* (CCFM3).
+- **Faint moods and faint fading amounts cannot be told apart** by any training on looks, to leading order (FM1).
+- **A place is worth its price only for what is plain,** roughly from 100 units of evidence per stay (CCFM2, rough).
+- **"Graded for him, places for her" is wrong.** Both people need the same form, since either may sit in her seat.
+- **The danger of the rival:** a mood that is only an amount decides nothing (CCFM1). She would have a good portrait of him and little inner life.
 - *She should still not be called honest about someone new.*
 
 ### Open questions for you (one list; recorded, undecided)
@@ -762,15 +797,63 @@ $$
 - **Round FL, beside your switches (context only; nothing new is asked):**
   - **Beside your question on living and herself** (and S6): FL5 puts it more sharply. *Is it enough that he is to her what anyone she took for the same would be, or must what the two have been to each other count for itself?* The present lines can only do the first. All three critics leave this to you.
   - **Beside the final training set:** training now needs to be told which company counts as normal, because the score cannot find it out. The design takes *unplayed conversation* (FL2). It is a default and easy to change.
+- **Round FM, beside your switches (context only; nothing new is asked):**
+  - **Beside K4 and its readings:** FM6 shows that reasons for a change could reach her in two steps. *His voice* (height, loudness, how much of the time he speaks) would cost 40 learned numbers and change no line. *What he says* would cost more, needs a borrowed language model, and on the project's own figures (R² 0.0017) hardly pays. If words count, hers would move her too, and so would Claude's (CCFM3). No design uses his voice or words until you decide.
+  - **Beside how Claude reads her state:** a state of her own that has not shown yet makes a difference only if something besides her face reads it (FM5; all three critics). If Claude is one day given only what she has shown, that part of her does nothing.
 
-### What the next round (FM) does (starts now; 6 designers, 3 critics; widening; design only)
-Every design looks for *another* operation to stand beside this one, not a part to add to it.
-- **FM1:** one question instead of four: how long will what I see last?
-- **FM2:** parts that share a load, and give way together.
-- **FM3:** a state like a smell: a blend recognised as a whole.
-- **FM4:** spans that are open or closed, as in sign languages.
-- **FM5:** the strongest *graded* state, with no parts and no table, as a test of everything claimed here.
-- **FM6:** the reason why people turn.
+### What the next round (FN) does (starts now; 6 designers, 3 critics; deepening the rival; design only)
+- **FN1:** the rival in its shortest honest form.
+- **FN2:** which moods still get a place, and where the lifetimes should end.
+- **FN3:** what one guess over both forgets, and what it learns faster.
+- **FN4:** can an amount decide what a look does?
+- **FN5:** the opponent: amounts only, with one product.
+- **FN6:** loudness, restlessness and how easily someone is moved, as amounts too.
+
+## Report 164: round FM done: three critics, one rival (2026-12-22T10:35:08Z)
+
+**Nothing new for you to decide.** Written by the coordinator from three critiques: CCFM1 (depth and originality), CCFM2 (trainability in principle) and CCFM3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Out:** none. Each design has three equations and six or seven assignments.
+- **Replacing the present operation, wholly or for him only:** all three critics say no.
+- **Something to say about my own words:** I told you that FM5 shows why her *separate parts* matter. It shows why a state *of her own* matters. CCFM3 is right that these are two questions.
+
+| Design | CCFM1 | CCFM2 | CCFM3 |
+|---|---|---|---|
+| FM1 | rival for how someone is | the same; best order of learning in the round | the same; closest to the goal |
+| FM2 | explanation | explanation | the curve only, as one term |
+| FM3 | rival for line (1) if repaired | weaker once repaired | not the better line (1) |
+| FM4 | ending together: reserve | reserve; it would help poses first | reserve |
+| FM5 | its proofs on places are right | right; the yardstick | right; one side claim too strong |
+| FM6 | rival only with words | later; voice first | rival stands and falls with words |
+
+### 2. The rulings
+| Question | CCFM1 | CCFM2 | CCFM3 | Carried on |
+|---|---|---|---|---|
+| Are FM5's proofs about places right? | yes | yes | yes | **adopted:** no claim that places forecast better |
+| Amounts and places: one operation? | yes, if there is one guess | yes | yes | **yes** |
+| The same for both people? | yes | yes | yes | **yes** |
+| Does it replace the present operation now? | no, one round of attack first | not wholly; it should take over a part | no, work it out first | **no; round FN** |
+| FM1's "no gap" as an advantage? | no | no, it has a small gap | no | **no** |
+| Ending together, 72 numbers? | reserve | reserve | reserve | **reserve** |
+| Voice only? | cheap, no answer to the riddle | first, before words | an addition | **your decision** |
+
+**Which form is the starting point?** P. It has the fewest numbers and stands closest to the present lines. M and J ask harder questions, so FN2 to FN4 decide between them piece by piece.
+
+**Two laws of FM3 that it does not list** (CCFM1 and CCFM3, separately): no look can merely stir someone, and no look can make a part livelier both ways. This is why it waits.
+
+**Checked by hand:** the identity that makes the rival one operation (CCFM2 §4b); CCFM1's 0.33 and 17,000 nat; CCFM2's 3 nat for wandering beside a 10 s lifetime. Not rechecked: CCFM2's 100 units, CCFM3's running numbers, and M's claim that all arrangements can share one spread.
+
+**A small slip:** the designers of FL1 and FM1 each made a few wording changes with a one-line shell command, although the round asks for file tools only. Their contents are not affected.
+
+### 3. Rules added for every design from now on
+- **Would FM5 say it as well?** If so, name our reason for the form. (CCFM2)
+- **Is this an argument for a state of her own, or for places?** (CCFM3)
+- **Does it fade or does it turn,** and what would she lose if it were the other? (CCFM1)
+- **Can this form tell deaf from firm?** (FM3)
+
+### 4. Round FN
+A deepening round, starting now, with 6 designers and 3 critics. It deepens the rival and not the present lines. The critics are asked for a plain verdict: *does the rival, in its best form, now replace the present operation?*
 
 ## Report 163: round FL done: the operation counted honestly, and a pause for refining (2026-12-22T10:18:58Z)
 
