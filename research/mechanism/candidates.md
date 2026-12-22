@@ -1676,3 +1676,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | ES4 | ER3 + ER6 | evidence bank; J-tc-a-e | 3 (992, +6 %; 1,225, +20 %) | 0/0 | growth proposition |
 | ES5 | ER4 + ER1 | replay final; J-rp-hq | 3 (461; 777) | 0/0 | need-biased replay refused |
 | ES6 | ER6 | J-tc-a frozen | 3 (1,045, +0.7 %) | 0/0 | ghost law per regime |
+
+## Short-operation round ET (candidates/op-round-ET/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T04:07:49Z)
+
+**Round ET (6 designers incl. code base v10.5 + harness v19; 3 critics CCET1–CCET3; nothing trained; none out). Most promising: ET5 (CCET1, CCET2) or ET2 (CCET3). Boldest: ET4 (all three).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCET1/CCET3) | Notes |
+|---|---|---|---|---|---|
+| ET1 | ES1 | code base v10.5 + harness v19 | 3 per setting (identical) | 1/0 | admits no ET family yet; CCET2: 2 serious code items |
+| ET2 | ES2 | satiable body final, J-allo-a frozen | 3 (547, identical) | 0/0 | revival reach 0.185 |
+| ET3 | ES5 + ES2 | replay's need join on the body's law | 3 (828, +6.6 %) | 0/0 | second lesion booked |
+| ET4 | ES4 + ES6 | J-tc-a-e frozen; H; swap arm | 3 (1,259, +3 %; H 1,020) | 0/0 | anytime-valid arm live |
+| ET5 | ES3 | turn-taking final; J-vp-n | 3 (475, identical; 748) | 0/0 | centred clip at 0 tokens |
+| ET6 | ES6 + EQ2/4/5 | act lines under one contract | 3 (1,045, identical) | 0/0 | fresh-draw arm kept out |
