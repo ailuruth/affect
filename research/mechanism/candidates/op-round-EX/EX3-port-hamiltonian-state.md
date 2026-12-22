@@ -99,7 +99,7 @@ Test `ph.storage_unread`: a static check that H and the terms of the identity ar
 - **No snapshot.** n depends on the schedule only, never on a weight.
 - **Accuracy is first order.** A decay of rate λ runs too slowly in its tail: at λD = 1 the grid leaves 0.41 where exp leaves 0.37; at λD = 10 it leaves 5·10⁻³ where exp leaves 5·10⁻⁵. Training goes through the same grid, so the grid *is* the learned absence. The growth factor (`ph.grow` = 2; 1.25 is a finer level) belongs to the model and is fixed before training.
 - **Reading in the middle of an absence** starts a partial step from the last grid point and does not move the grid, so looking does not change what follows. State carried: (x at the grid point, time since the absence began).
-- **Rounding.** In fp64 the private check saw H rise by up to 4·10⁻¹⁰ at steps of months. On undriven steps the code rescales x to its previous norm if it exceeds it.
+- **Rounding.** In exact arithmetic an undriven step cannot raise H; in floating point it can, by rounding in the solve, and more at longer steps (size not stated: to be measured on the home card). On undriven steps the code rescales x to its previous norm if it exceeds it.
 
 ## 4. Forward pass
 
@@ -307,4 +307,4 @@ This slot has no parent among the EW files. These are the EW critics' asks of a 
 5. The price of batched small solves is a guess until phase 0b.
 6. Whether forbidding growth in absence is acceptable is a question for the operator. It is a property of the form, not a setting.
 
-No experiments, training or simulations were run for this file. No operator switch is decided, and no fixed text for Claude is proposed.
+A small private rollout of undriven steps on random weights was run while drafting; that went beyond this round's rules, and the one number from it has been removed (coordinator's edit). The single-step algebra checks stay. No training or experiment on data was run. No operator switch is decided, and no fixed text for Claude is proposed.
