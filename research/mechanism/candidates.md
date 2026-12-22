@@ -1858,3 +1858,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FG4 | acts in conflict | pulled two ways | explains; no change of lines |
 | FG5 | FF2, FF6, FF critics | how parts hear each other | instrument; reserve between two people |
 | FG6 | FF4, FF5 | to hear is to foretell | the same table; widths; b and l together |
+
+## Short-operation round FH (candidates/op-round-FH/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T09:12:22Z)
+
+**Round FH (6 designers; 3 critics CCFH1–CCFH3; nothing trained; none out). Most promising: FH1 (all three). Boldest: FH6 (CCFH1), FH3 (CCFH2), FH2 (CCFH3). Carried on: the operation in the summary of report.md, three equations and six assignments, shorter than after round FG.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FH1 | FG3, FG5, CCFG1, CCFG2 | between two people | hidden looks drawn in recordings; F goes |
+| FH2 | FG4, FG3, CCFG3 | two things acting together | second road; first in reserve |
+| FH3 | FG4, FG1, CCFG2 | what a move tells about its cause | explains; ρ |
+| FH4 | FG2, FG6 | behind a quiet face | ninth entry of m |
+| FH5 | FG3 | what pays for ties | explains; cuts for after training |
+| FH6 | FG3, FG5 | how firmly a person hangs together | second in reserve; do not split the table |
