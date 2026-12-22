@@ -2053,3 +2053,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FV4 | a footpath across a meadow | use changes, finding out teaches; the path in reserve |
 | FV5 | dormant seeds | a covered share already holds back; sentences only |
 | FV6 | a fire kept by two | a whole operation of 770 numbers; forgets alone, can hold together; one question kept |
+
+## Short-operation round FW (candidates/op-round-FW/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T13:32:07Z)
+
+**Round FW (6 designers; 3 critics CCFW1–CCFW3; nothing trained). Most promising: FW3 (all three). Boldest: FW2 (two), FW6 (one). Carried on: the three equations unchanged; size is kept as the strengths are; the width of measuring is given; *today* and *this person* of a face are heard as one; two lost rules restored; six assignments, about 2,120 to 2,131 learned (Report 174).**
+
+| Id | The question | Notes |
+|---|---|---|
+| FW1 | size, camera or talk | the width given; grain that lasts would spoil g |
+| FW2 | is it one measure | one number per thing and person; first in reserve |
+| FW3 | the first minute | size tied in 𝒢; taken |
+| FW4 | do near states stay near | nearly always; closed |
+| FW5 | what lingers in her | how long, not how strong; words only |
+| FW6 | what a year changes | she knows him and is not changed; two rules restored |
