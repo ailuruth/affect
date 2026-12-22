@@ -2,39 +2,43 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T05:09:46Z, after round EV; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-22T05:33:48Z, after round EW; your 2026-12-21 direction)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
 - **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP and EQ deepened; ER widened; ES and ET deepened; EU widened; EV deepened; next: EW deepens (starts now).
+  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP and EQ deepened; ER widened; ES and ET deepened; EU widened; EV and EW deepened; next: EX widens (starts now).
 
-**Status:** round EV is done: code base v10.7 with harness v21; the three new-field lines deepened (the slow manifold run-ready with a variant that keeps an attractor, the particle state final, the unnamed categories final), each with a body join; the need family and the acts line frozen. Reviewed by three critics. **None is out;** every operation keeps to three equations; one serious objection (CCEV1), with a 0-token repair. Nothing was trained; no data was opened. **The slow manifold's forgetting over an absence is now bounded and proved, and a variant (+10 tokens) keeps what it rested on; the particle state's training objective is now unbiased at any resampling strength; a dying category is now cleared whole, so nothing of it survives into the next.** The body law is still two texts in two files, and v10.7 admits no EV family as filed (28 items for v10.8). The critics' proposed first sets take about 12.9–16.4 days on the home card.
+**Status:** round EW is done: code base v10.8 with harness v22; the slow manifold, the particle state and the unnamed categories finalised, with four new joins or variants; the need family's first-wave table frozen; the acts line hosted. Reviewed by three critics. **None is out;** every setting keeps to three equations and every parent setting keeps its length. Nothing was trained; no data was opened. **The body law is now one text.** Three serious objections remain, each with a 0-token repair: the slow manifold's step is not yet one interface; the acts line's new coverage guard would reject correct code; and one of the code base's own tests would compute, on trained particle checkpoints, something that design says is never computed. **v10.8 can host the first wave once a short list of items is in, but does not yet admit every EW family as filed** (24 items for v10.9). The critics' proposed sets take about 12.9–17.3 days on the home card at κ 1.6.
 
-### The candidates after round EV
+### The candidates after round EW
 
 | | Kind of state | In words | Length |
 |---|---|---|---|
-| **EV1** code base v10.7 + harness v21 | the map family and every hosted family | the need family's module as the body's code of record; three durations; lattice for every state kind; prefixes renumbered; draws keyed by real frame | identical (2,954) |
-| **EV2** slow manifold run-ready (+ J-sm·𝒮) | 32-number slow state; a hard-tanh variant | forgetting over an absence bounded and proved; the variant keeps a convex resting set; absence steps cover the full time | 312 (identical); variant 322; join 612 |
-| **EV3** particle state final | 16 weighted hypotheses | dropped mass carried; collapse bars; bounded noise; what-if routes removed | 495 (identical); OT arm 522; J-ps·sm 543 |
-| **EV4** unnamed categories final (+ J-cat-b) | up to 64 unnamed categories; a clearing mask | no remnant; inherited ones never reborn on; one-frame births; hysteresis | 546 (+58, +12 %); join 704 |
-| **EV5** need family frozen | the body with acts; need-keyed turn-taking read; replay's need join | one module of record; independent reference runner; one sham per setting | identical (541 / 749 / 823) |
-| **EV6** acts line frozen | the acts line of record; contingency with his own-view rate | clause restored; crossings formed nowhere; one maximum delay per family; freeze table | identical (1,020); J-ct-ag·h 725 (+20) |
+| **EW1** code base v10.8 + harness v22 | the map family and every hosted family | the owner's body text governs; named durations; a lint on every call; a per-stream tick plan; tolerances that grow with length | identical (2,954) |
+| **EW2** slow manifold final | 32-number slow state | its step filed as a module; exact absence; written-out backward pass | 312, variant 322, join 612 (identical); new 621 and 630 |
+| **EW3** particle state on that step | 16 weighted hypotheses | the join on the current step; forgetting re-proved; a gradient correction proved unbiased for the likelihood, not its logarithm | 495 and 543 (identical); new arm 500 |
+| **EW4** unnamed categories final | up to 64 unnamed categories | rules ordered in advance; the not-a-number path closed; need steering the read only; categories over the slow state | 546 and 704 (identical); new 793 and 701 |
+| **EW5** need family, first-wave freeze | the body with acts; need-keyed turn-taking read; replay's need join | double-precision reference with derived bounds; an inert-body rule read against noise; eight named sets, none chosen | identical (541 / 749 / 823) |
+| **EW6** acts line hosted | the acts line of record; the contingency line | first effects counted from the events that open them; three registered statistics | identical (1,020; 725) |
 
-### The main findings of round EV
-- **Most promising: EV5 (CCEV2, CCEV3) or EV2 (CCEV1). Boldest: EV3 (CCEV1, CCEV2) or EV4 with its body join (CCEV3).**
-- **Serious (CCEV1), 0 tokens:** the "one body law as one code object" is still two texts: EV1 and EV5 disagree on file layout, on the step's name, on where the reference runner and the normaliser live, and each file's precedence rule makes a different text the winner; EV5 changes the order of one calculation, so its bit-exact claims fail in the last bit; EV2 and EV4 call a retired signature that under one text silently passes wrong durations and under the other raises, and the identity test cannot catch either (the owner's file governs unconditionally; durations keyword-only; a lint on every call site; the original order restored).
-- **Checks that hold (CCEV1):** every count reproduces to the token; EV2's forgetting bound re-derived step by step, and the variant's convex resting set, non-increasing distance and exact projection hold; EV3's carried mass makes the estimate unbiased at any strength (confirmed by exact enumeration); EV4's five propositions, one-frame birth, hysteresis and the comparison with the latent-cause line hold; EV6's restored clause, the new contingency form's centring at every cell and the null prior with its ridge hold. New: a published gradient correction carries over to soft resampling if the whole proposal is stop-gradiented (+2 tokens), unbiased for the likelihood but not for its logarithm.
-- **v10.7 (CCEV2):** admits no EV family as filed; 28 items for v10.8. The body step has three call forms (two joins call signatures that raise); compacting gap rows does not shorten the run's sequential time (about 2,400 steps per chunk; the slow manifold's per-stream plan gives about 1,246); the slow manifold's sub-step count reads a parameter snapshot the code base rejects; the particle state's earlier raising path is fixed and admitted.
-- **Stability (CCEV2):** fixed tolerances over long recurrences would fail correct kernels (double-precision references, tolerances growing with chunk length); the churn fix raises low-mass categories' gradient gain about fivefold (order the two rules in advance) and one log term can return NaN; the coverage guard raises on the sparse synthetic life by design; the replay join's body cannot show it has gone inert through its ladder under Adam.
-- **Principles (CCEV3):** no serious objection. A dying category's clearing is forgetting, not an erasing setting, if the churn rule is pooled across the three `cause_birth` levels. The particle state's input guard still lets another stream's recorded frame in (key it by stream and real frame). One `own.time` stance per stream must apply to both parts of a join. The acts line's `attn.feeds` cell contradicts its own column for the body with acts; its guard registers three statistics while saying two. Table K fills the EV columns.
-- **Joins in three lines:** the slow manifold with the body (612; a variant version about 622); particles moving by the slow manifold's step, once on EV2's step (543); the categories with the body (704) and with a need port on the read (about 785) (CCEV3); categories over the slow state (about 690, estimated) (CCEV1).
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** CCEV2 Q1 base + the need-keyed read 193.77 data-centre GPU-h (12.92 days at κ 1.6), Q2 + the body and its control 208.77 (13.92), Q3 + its acts 213.37 (14.22); CCEV3 base + the body with acts and the need-keyed read with their controls 219.13 (14.61), + the category join 245.23 (16.35); CCEV1 base + body + the slow manifold with its join 243.00 (16.20), base + the need-keyed read + the particle state 234.42 (15.63), base + body + the categories with their join 232.70 (15.51).
+### The main findings of round EW
+- **Most promising: EW5 (CCEW2, CCEW3) or EW2 (CCEW1). Boldest: EW4 with its new joins (CCEW2, CCEW3) or EW3 (CCEW1).**
+- **Serious (CCEW1), 0 tokens: the slow manifold's step.** Four call forms are filed across EW1–EW4, and two planners for one tick plan. They fail loudly, not silently, but the particle and category joins cannot be coded as written (EW2's file governs; one planner; a lint on its calls).
+- **Serious (CCEW1), 0 tokens: the acts line's coverage guard.** It asks for every gate to be open at once, but a change and its timed mark exclude each other; part of its lemma is false when an exact stage follows a waiting one (counterexample through EW6's own function). Repair: two dense lives, one for changes and one for marks, and a weaker statement that suffices. CCEW2 adds that the guard as filed raises an error and keeps only one draw's bound.
+- **Serious (CCEW3), 0 tokens: a test that computes a forbidden quantity.** The code base's mandatory leaf check changes her inputs and reads every state value, also on trained gate checkpoints; on the particle state that is the what-if quantity EW3 says is never computed (untrained instances only).
+- **Close to serious (CCEW3):** the particle state's input guard compares tags only, so a frame of hers edited in place would pass (a content seal and two more controls).
+- **What holds (CCEW1):** every count in the brief reproduces to the token (two of EW4's stop-gradient join figures are not displayed, so not recounted); the propositions checked in EW2–EW5 hold. EW3's absent column must be constant over a gap, not necessarily zero. EW5's claim that the old bar of 0.1 "would never fire" is too strong (a pure walk falls below it about 44 % of the time per parameter).
+- **First passes that would fail as filed (CCEW2), 0 tokens each:** the slow manifold's level-fed setting gives a not-a-number gradient on its first backward pass, and its snapshot is missing at step 0; the particle join's backward pass needs about 13.6 GB unless cut into segments; the categories' churn rule reads a biased median; the body's call does not broadcast on its stated shapes; EW5's inert-body rule cannot fire at its first check, 5 % into training, because it needs a reading only available at 20 %.
+- **Numerics (CCEW2, primary sources read):** Triton's main branch flushes very small numbers to zero inside its maths calls by default; the option must be switched off by name and the emitted code checked. The pinned release was not checked.
+- **Principles (CCEW3):** table K upheld, with honest "not stated" cells and no defaults; the frozen first-wave table chooses nothing; the pooled churn rule, the read-only need port and the single draws in the slow-state join upheld.
+- **Limits of this review:** CCEW1 read four of EW1's harness sections only in part and rules on none of the cells in one of them, and cited from memory; CCEW2 did not read two of the earlier critiques. CCEW3 first read three designs in part and was sent back; its file now rests on a full reading, which is where its serious objection came from.
+- **Picks for the home desktop (proposed, not decided; the final set is yours):** see Report 148, section 4.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -720,14 +724,75 @@ Newest first.
   - **Erasing or overlaying, and `cause_birth`:** in the category state your `cause_birth` row stays native (learned, erase, overlay drawn side by side; none chosen). A new category now holds nothing of a dead or inherited one, at every level. A category that fades away is wiped whole when nearly gone; that is forgetting, not a setting of erasing or overlaying. Everywhere else: erase.
   - **Categories and Claude:** the category state names nothing. No category, slot, body level or probe reaches Claude, and naming by Claude is not opened.
   - **K4, Principle 3, D171 and the final training set** (yours): K4 met at (0.4, 0.2, 0.4); `strong` live, `complete` booked; nothing bounds mirroring. The sets priced here take about 12.9–17.6 home days at κ 1.6; none is chosen. No objective term rewards his expressions; no new fixed text for Claude.
+- **Round EW, beside your switches (context only; nothing asked; mainly CCEW3):**
+  - **`seek.forecast` and L27:** no design computes the "on" level. On the acts line her state holds an estimate of what her act did to him, read only by her forecast of him; that line also starts each life with the population's pattern of "her change, then his", at either setting of the pull. In the particle state, one of the code base's own tests would, as filed, compute how her readings shift after a changed frame of hers; the repair keeps that test to untrained copies, and the input guard still needs a content seal. For her acts, "no act reads it" is checked so far only where events are dense.
+  - **`ache.ages`:** one more place exists where duration could be felt: the new setting in which her body's level feeds the slow state. It can hold how long her level stood away from where it settles without intake, not how long a settled lack lasted. The categories' joins do not hold a lack's duration in the need's read. No level is set.
+  - **`own.time`:** under "only fades" with no floor, the particle state on the slow step keeps every reading of the last moment but forgets which one she favoured; the slow state holds still; the categories only fade under either stance. Under "moves", the slow state's motion is lived up to its horizon, and its main form has a ceiling: after about four days of flow, two pasts differ by at most about 5 % of its range (the hard-tanh variant has no such ceiling).
+  - **The permanence floor and the prior pull:** with the pull off and a floor above zero, states relax toward holding nothing, not toward the population. For the slow state with no floor, pull on and off are the same setting. On the acts line the pull cannot bias the contrast between her real and never-rendered acts, but it can change how fast that contrast fades.
+  - **`mourn.drains`, `drain_scope`, `partner_maps`:** where a state is joint (the slow state, the hypotheses), draining only his part is not possible: what he shaped in her stays. In the categories a his-only drain can reset what each category says follows in him, but the categories he helped shape remain. The act lines keep his rows apart and offer both scopes. None is chosen.
+  - **Erasing or overlaying, and `cause_birth`:** only the categories make this row live, at three levels scored side by side; a category cleared when it fades below its threshold is forgetting at every level.
+  - **The singular evening and the keep criterion:** the new states keep no single moment as an item. One evening can open a category, and that category can also fade; a moment with too little presence opens none, however new it is. No EW design promises that one evening is kept.
+  - **ϑ_N and Principle 6:** ϑ_N has an effect only where her acts are hosted; elsewhere its row is printed and does nothing.
+  - **`omission.stings`:** no level changes. In the new states it cannot be switched apart; it stays separable where his omission is a timed mark (EQ6, the acts line).
+  - **Categories and Claude; K4, Principle 3, D171:** unchanged. Categories stay unnamed and inside the operation.
+  - **The final training set** (yours): EW5's "first wave" is a frozen table of named sets, not a decision. Seamless is people other than her and him, so every act, draw and need in training is a proxy.
 
-### What the next round (EW) does (starts now; 6 designers, 3 critics; deepening)
-- **EW1:** code base v10.8 and harness v22: the body's one text, settled; the 28 items; table K.
-- **EW2:** the slow manifold and its body join, codable on v10.8, with the step module the particle join imports.
-- **EW3:** the particle state on the slow manifold's step, with the provenance key and the gradient-correction arm.
-- **EW4:** the categories and their body join, with the two rules ordered and a stable birth term; categories over the slow state written if three lines.
-- **EW5:** the need family's first-wave freeze: test numerics and one frozen set table.
-- **EW6:** the acts line hosted on v10.8: coverage logic on sparse lives and the remaining labels.
+### What the next round (EX) does (starts now; 6 designers, 3 critics; widening)
+- **EX1:** code base v10.9 and harness v23: CCEW2's 24 items under one rule, that the code base holds no signature an owner also writes.
+- **EX2:** the run-time rules and guards of the acts line, the categories and the need family, closed in one file.
+- **EX3 (new field):** port-Hamiltonian and passive systems: two people as two learned systems exchanging through a port.
+- **EX4 (new field):** reaction networks: unnamed quantities that turn into one another at learned rates.
+- **EX5 (new field):** vector symbolic computing: who did what to whom, bound in one fixed-width state, with roles learned and not named.
+- **EX6 (new field):** dynamic neural fields: a state that is a profile of activity over a learned continuous space.
+
+## Report 148: round EW done: the body's code is one text, none out; three serious objections, each repaired at no length (2026-12-22T05:33:48Z)
+
+**Nothing new is put to you.** Context notes are added beside `seek.forecast` and L27, `ache.ages`, `own.time`, the permanence floor and the prior pull, `mourn.drains` with `drain_scope` and `partner_maps`, erasing or overlaying with `cause_birth`, the singular evening, ϑ_N and Principle 6, `omission.stings`, categories and Claude, K4, Principle 3, D171 and the final training set (see your open list). Written by the coordinator from three critiques: CCEW1 (mathematics), CCEW2 (trainability on the home card) and CCEW3 (goal and principles). Nothing was trained; no data was opened.
+
+### 1. Status
+- **Size:** 6 designers (EW1 code base; EW2–EW4 finalising the three new-field lines; EW5 and EW6 the need family and the acts line), 3 critics each reviewing all six.
+- **Out:** none. Three equations per setting. Every parent setting is identical in length; the only growth is in newly displayed settings: J-sm·𝒮·h 621, J-sm-b 630, the particle state's stop-gradient arm 500, J-cat-b·n 793, J-sm·cat 701.
+- **Serious objections:** two from CCEW1 (the slow manifold's step; the coverage guard), one from CCEW3 (the leaf check on trained particle checkpoints). All repairs cost 0 tokens. CCEW2 labels none serious but lists defects that would stop a first run.
+- **Picks:** most promising EW5 (CCEW2, CCEW3) or EW2 (CCEW1); boldest EW4 (CCEW2, CCEW3) or EW3 (CCEW1).
+
+| Design | Equations | Length | CCEW1 serious | CCEW2 main objections | CCEW3 serious |
+|---|---|---|---|---|---|
+| EW1 v10.8 + harness v22 | 3 per setting | identical | 2 (both shared) | 24 items for v10.9; five of the 28 contradict an owner's text | 1 (shared with EW3) |
+| EW2 slow manifold | 3 | identical; two new | (shared: the step) | not-a-number first gradient in J-sm-b; snapshot missing at step 0 | 0 |
+| EW3 particle state | 3 | identical; new arm | (shared: the step) | calls members EW2 lacks; 13.6 GB unless segmented | 1 (shared with EW1) |
+| EW4 unnamed categories | 3 | identical; two new | (shared: the step) | biased median in the churn rule | 0 |
+| EW5 need family | 3 | identical | 0 | call does not broadcast; ladder rule cannot fire at 5 % | 0 |
+| EW6 acts line | 3 | identical | 1 (shared with EW1) | guard raises an error; keeps one draw's bound | 0 |
+
+### 2. The designs, with the critics' main objections
+**EW1, code base v10.8 and harness v22.** The need family's module governs the body law and v10.8 prints none of it, only eleven requirements tested against it; named durations and a lint over call sites; a per-stream tick plan (about 1,246 sequential steps per chunk against about 2,400, planning arithmetic); double-precision references with tolerances that grow with length; table K; 25 sets, none ranked. Objections: the slow manifold's step has no single interface yet, and the inert-body rule and one tolerance are each written twice (CCEW1); three valid calls would fail the lint, and 24 items remain (CCEW2); the leaf check must run on untrained copies only, and the one-stance test would raise on parts that only fade by construction (CCEW3).
+
+**EW2, the slow manifold final.** The step filed as a module with exact signatures; pull on and off equal in ordinary precision with no floor; the backward pass written out in a fixed order; the body join on named durations; two new settings (the join on the hard-tanh variant, +9; the body's level feeding the population, +18, with a lesion and a sham). Objections: only its share of the step seam (CCEW1); the level-fed setting's first gradient is not a number, through the body's resting value; the snapshot is missing at step 0 (CCEW2); one sentence to add to its `ache.ages` placement: a lack settled at its absent balance writes nothing (CCEW3).
+
+**EW3, the particle state on the slow manifold's step.** The join restated at equal count on the current step; its forgetting bound re-proved; the stop-gradient arm proved unbiased for the likelihood's gradient at every resampling strength and biased for the logarithm's; the input guard keyed by stream, real frame and seat. Objections: it names members EW2's module lacks (CCEW1, CCEW2); the leaf check (serious) and the content seal; the stance should be drawn per life, not per gap; of the "five negative controls" one is positive (CCEW3).
+
+**EW4, the unnamed categories final.** Churn rule first, gradient rule only if it did not fire, each pooled over the three `cause_birth` levels and never reading the loss; the birth term's not-a-number path closed; need steering the read only (793; with nothing lacking it is the body join); categories over the slow state (701; without the slow state it is the main line). Objections: its call to the derangement fails the lint (CCEW1); the median is biased (CCEW2); compared runs must share one rule outcome (CCEW3).
+
+**EW5, the need family's first-wave freeze.** The module of record with the original calculation order; derived backward bounds; proof that flush-to-zero cannot touch the forward pass; one more signed zero closed; an inert-body rule measured against the walk pure noise gives; eight named sets with stages ordered only by dependency. Objections: "would never fire" is too strong about the old bar (CCEW1); its call does not broadcast on its stated shapes, and the new rule cannot fire at its 5 % check, because it needs the 20 % reading too (CCEW2); a label on "first wave" and a per-set block of your rows (CCEW3).
+
+**EW6, the acts line hosted.** Displays byte-identical; first effects counted stage by stage from the events that open them; the coverage price re-computed; exactly three registered statistics with one reader; the inherited "her change, then his" named in the common sentence and L27's. Objections: the coverage guard (serious, CCEW1; error and lost bounds, CCEW2); the code base does not host the path list it needs, and none is filed for the body with acts, so "no act reads it" is certified on event-dense lives only (CCEW3).
+
+### 3. Joins and special cases (each three lines)
+- **Particles moving by the slow manifold's step** (543) and **categories over the slow state** (701): both wait on the step's one interface.
+- **Categories with the body, need steering the read only** (793): with nothing lacking, the body join.
+- **The slow state fed by the body's level** (630), and **the body join on the hard-tanh variant** (621; counted, not booked).
+
+### 4. For the home desktop (proposed, not decided; the final set is yours)
+| Critic | Picks | Data-centre GPU-h | Home days at κ 1.3 / 1.6 / 2.0 |
+|---|---|---|---|
+| CCEW1 | the slow manifold with its body join; the particle state beside the pressure line; the categories with their body join | 244.30; 234.42; 234.00 | 13.23 / 16.29 / 20.36; 12.70 / 15.63 / 19.54; 12.67 / 15.60 / 19.50 |
+| CCEW2 | base + the need-keyed read; + the body and its control; + its acts | 193.77; 208.77; 213.37 | 10.50 / 12.92 / 16.15; 11.31 / 13.92 / 17.40; 11.56 / 14.22 / 17.78 |
+| CCEW3 | base + the body with acts and the need-keyed read, with their controls; + both category joins | 219.13; 259.23 | 11.87 / 14.61 / 18.26; 14.04 / 17.28 / 21.60 |
+
+All prices are planning arithmetic, not measured. Any set holding an act line adds about 3.7 GPU-h for coverage (CCEW1 expects nearer 3.3).
+
+### 5. Round EX
+A widening round. It starts now, before the 01:00 KST quiet window and the 2026-12-23 03:00 KST pace change, so it has 6 designers and 3 critics. Two slots close what EW left open (v10.9; the run-time rules and guards). Four start from fields no round since EA has built on: port-Hamiltonian systems (named by CCEW1 and CCEW3), reaction networks (CCEW2), vector symbolic computing (CCEW3) and dynamic neural fields (CCEW1). The first three have hand-derived forerunners from the stopped search before EA (CR4, DD2, CL1); each designer must say what is different when the operation is short and learned. Recorded for later: tensor networks, score-based models, motor synergies, multiresolution analysis, immunology, music cognition.
 
 ## Report 147: round EV done: the new fields deepened, none out; the body's code is still two texts (2026-12-22T05:09:46Z)
 

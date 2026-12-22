@@ -1715,3 +1715,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EV4 | EU6 | unnamed categories final; J-cat-b | 3 (546, +12 %; 704) | 0/0 | no remnant |
 | EV5 | EU2 | need family frozen | 3 (identical) | 1/0 (shared) | module of record |
 | EV6 | EU3 | acts line frozen; J-ct-ag·h | 3 (1,020; 725) | 0/0 | crossings formed nowhere |
+
+## Short-operation round EW (candidates/op-round-EW/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T05:33:48Z)
+
+**Round EW (6 designers incl. code base v10.8 + harness v22; 3 critics CCEW1–CCEW3; nothing trained; none out). Most promising: EW5 (CCEW2, CCEW3) or EW2 (CCEW1). Boldest: EW4 with its new joins (CCEW2, CCEW3) or EW3 (CCEW1).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCEW1/CCEW3) | Notes |
+|---|---|---|---|---|---|
+| EW1 | EV1 | code base v10.8 + harness v22 | 3 per setting (identical) | 2/1 (all shared) | one body text; 24 items for v10.9 |
+| EW2 | EV2 | slow manifold final; J-sm·𝒮·h; J-sm-b | 3 (312; 322; 612; new 621, 630) | 1 (shared)/0 | step module filed |
+| EW3 | EV3 | particle state; J-ps·sm; stop-gradient arm | 3 (495; 543; new 500) | 1 (shared)/1 (shared) | forgetting re-proved on the current step |
+| EW4 | EV4 | unnamed categories; J-cat-b; J-cat-b·n; J-sm·cat | 3 (546; 704; new 793, 701) | 1 (shared)/0 | rules ordered |
+| EW5 | EV5 | need family first-wave freeze | 3 (identical) | 0/0 | eight named sets, none chosen |
+| EW6 | EV6 | acts line hosted | 3 (1,020; 725) | 1 (shared)/0 | coverage guard to be repaired |
