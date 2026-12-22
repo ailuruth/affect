@@ -1793,3 +1793,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FB4 | FA5, CCFA2 | portrait and condition | free which moments count |
 | FB5 | FA2, FA5 | two people, one law | start from learned influence; mirrored channels |
 | FB6 | FA4, FA5 | memory of what mattered: her own change | ingredient |
+
+## Short-operation round FC (candidates/op-round-FC/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T07:59:39Z)
+
+**Round FC (6 designers; 3 critics CCFC1–CCFC3; nothing trained; none out). Most promising: FC2 (CCFC2, CCFC3) or FC1 (CCFC1). Boldest: FC4 (CCFC2, CCFC3) or FC2 (CCFC1). Joins: FC2's movement (CCFC2, CCFC3) or FB1's (CCFC1), each with FC1's numbers for the pair.**
+
+| Id | Parent | The idea | Notes |
+|---|---|---|---|
+| FC1 | FB1, FB5, FB3 | the join in depth | one check for holding; keep the pair's numbers bounded |
+| FC2 | FB1, CCFB2 | how firmly: a table written by the moment | a guess and strength in one law |
+| FC3 | FB3, FB1 | a course that can be renewed | record as a slower pool; length optional |
+| FC4 | FB4, FB5, FB6 | one law of lasting change | too long for a join; kept as theory |
+| FC5 | FB1, CCFB1 | held by movement | analysis of FB1's form |
+| FC6 | FB5, FB1 | openness: what I hold times what you hold | one term for a join |
