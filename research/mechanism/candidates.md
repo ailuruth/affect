@@ -1871,3 +1871,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FH4 | FG2, FG6 | behind a quiet face | ninth entry of m |
 | FH5 | FG3 | what pays for ties | explains; cuts for after training |
 | FH6 | FG3, FG5 | how firmly a person hangs together | second in reserve; do not split the table |
+
+## Short-operation round FI (candidates/op-round-FI/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T09:28:36Z)
+
+**Round FI (6 designers; 3 critics CCFI1–CCFI3; nothing trained; none out). Most promising: FI6 (all three). Boldest: FI4 (CCFI1), FI1 (CCFI2), FI5 (CCFI3). Carried on: the operation in the summary of report.md, three equations and six assignments (four in recordings), shorter than after round FH.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FI1 | CCFH2, FH4, FG6 | what a place is for | free scatter; usual restlessness; lean kinds, provisional |
+| FI2 | CCFH1, CCFH3, FH1, FH5, FH6 | something happened | second in reserve |
+| FI3 | FH3, FH4, FH6 | people who differ, people who change | pace channel; rules for signs |
+| FI4 | FH4, FG6 | a face not yet known | first in reserve, with FI3's still part and FH6 |
+| FI5 | FH1, FH5 | what hiding is for | short skip; draw goes |
+| FI6 | FG3, FH5, FF3 | the smallest operation | n and ν in place of M |
