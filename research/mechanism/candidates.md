@@ -1767,3 +1767,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | EZ4 | EY3, EY4 | exchange state; neural field | 3 each (457; 394) | PH-u's birth to repair |
 | EZ5 | EY2–EY4, EW5 | three body joins | 3 each (580 / 670 / 741) | one need read; hold test to repair |
 | EZ6 | EY6 | first wave, buildable | 3 per setting (identical) | 29 files to create |
+
+## Short-operation round FA (candidates/op-round-FA/) (widening; design only since the operator decision of 2026-12-22; table written by the coordinator from three critiques, added 2026-12-22T07:25:25Z)
+
+**Round FA (6 designers; 3 critics CCFA1–CCFA3; nothing trained; none out). Most promising: FA5 (CCFA1, CCFA2) or FA2 (CCFA3). Boldest: FA6 (all three). Best join, all three: FA5 with FA2's one-way influence.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FA1 | motor synergies | what is under way, and what will finish it | make waiting exact |
+| FA2 | competing populations | any number of exclusive conditions that may hand over | assumes least about people |
+| FA3 | non-commuting rotations | the order of events kept without fading the past | rests |
+| FA4 | immune memory | growth that slows with recognition | kept as a factor |
+| FA5 | EZ2, EZ3 | reaction network on an energy | holds by strength alone |
+| FA6 | EZ4, EZ5 | a need and what is held shape each other | three hidden rules to remove |

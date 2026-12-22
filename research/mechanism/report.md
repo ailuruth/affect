@@ -2,39 +2,37 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T06:59:13Z, after round EZ; your 2026-12-21 direction)
+## Summary: where the search stands (updated 2026-12-22T07:25:25Z, after round FA; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
 - Rounds CA–DW searched for one general core operation, derived by hand; stopped by your decision of 2026-12-21 and kept as history.
-- **From round EA on:** every design is **short** (at most three equations) and **learned, not derived** (differentiable, parametrised, trained end to end on Seamless Interaction, training data and objective stated), written so it can be implemented directly.
+- **From round EA on:** every design is short (at most three equations) and learned, not derived, trained end to end on real interaction data.
+- **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
-  - EA consolidated; EB deepened; EC widened; ED and EE deepened; EF widened; EG and EH deepened; EI widened; EJ and EK deepened; EL widened; EM and EN deepened; EO widened; EP and EQ deepened; ER widened; ES and ET deepened; EU widened; EV and EW deepened; EX widened; EY and EZ deepened; next: FA widens (starts now).
 
-**Status:** round EZ is done: code base v10.11 with harness v25; the reaction network written out as code, in a joint and a per-person form; the exchange state and the neural field repaired; the body joined to all three through one line; a build map for the first wave. Reviewed by three critics. **None is out.** **All three critics again name the reaction network (EZ2) most promising**, with a sober forecast from CCEZ2: nothing in the objective pushes its rates towards the balance its holding needs, so the likely first result is "one condition", and the version without couplings may tie. **The first wave is close to followable but not ready:** its engine code is not written (a guess of 14,600–17,000 lines), and the listings still hold faults that would stop or skew a run. Nothing was trained; no data was opened; no listing has been executed as a whole. The critics' proposed sets take about 13.0–17.9 days on the home card at κ 1.6.
+**Status:** round FA is done. Four designs came from new fields, two deepened earlier ones. Reviewed by three critics; **none is out.** Two critics name **FA5**, the reaction network rebuilt on an energy, most promising; the third names **FA2**, competing conditions. All three name **FA6**, holding until met, the boldest. **All three critics, asked separately, propose the same join: FA5 with FA2's one-way influence,** so that holding a condition and handing over to the next are two separate learned parts of one operation. Nothing was trained and no data was opened.
 
-### The candidates after round EZ
+### The candidates after round FA
 
-| | Kind of state | In words | Length (with body) |
+| | The idea | What it can do that its rivals cannot | Main weakness |
 |---|---|---|---|
-| **EZ1** code base v10.11 + harness v25 | the map family and every hosted family | births and drains only at a chunk's head; each absence counted once; three more faults repaired | identical (2,954) |
-| **EZ2** reaction network | 8 pools of 5 unnamed quantities | written out as code; holds a condition only while its up and down rates stay near balance | 287, same (580 in EZ5's text) |
-| **EZ3** reaction network, one row per person | 4 pools per person | his part can be drained alone, though what stayed in hers can refill it | 300, +13 (607) |
-| **EZ4** exchange state; neural field | two 16-number seats; four peaks | both repaired; one command to test whether peaks hold | 457 and 394, same |
-| **EZ5** three body joins | the body beside each of the three | one identical line for how a need tilts what is read | 580 / 670 / 741 (−7 / −24 / −10, notation only) |
-| **EZ6** first wave, buildable | none added | 29 files to create, a command and a pass value per step, both run orders | identical |
+| **FA1** what is under way | few learned movement courses, each storing what will finish it | keeps two clocks apart: time alone, and time together | "waiting" is not exact: everything ends within about 41 days |
+| **FA2** competing conditions | unnamed kinds compete for a fixed total | any number of exclusive conditions, or conditions that hand over by themselves | one joint state for both people |
+| **FA3** order of events | each moment turns small arrows; turns do not commute | keeps order through an absence without fading the past | nothing in training asks for order |
+| **FA4** immune memory | recognisers grow less the better they already recognise | keeps a rare event without a separate "keep" decision | keeps what is rare, not what matters |
+| **FA5** reaction network on an energy | content flows towards what the inputs and the state attract | holds a condition over any absence however it is cut, needing strength only | influence is equal both ways; nothing can end by itself |
+| **FA6** holding until met | a need gives the hold its force; what is held gives the need its object | meeting a need releases what was held | what meets a need must resemble it; hard to train |
 
-### The main findings of round EZ
-- **Most promising: EZ2 (all three critics). Boldest: EZ3 (CCEZ2, CCEZ3) or EZ4's neural field (CCEZ1).**
-- **EZ2:** at a moderate coupling, a shared 14 % imbalance between up and down rates removes its ability to hold. Birth now starts a single pool at about 2.25 times below what it needs instead of 23. CCEZ1 finds a wider safe floor (about 0.640 instead of 0.5), which needs a second reader. The listing has five faults that would stop it or skew it, each repaired in a line (CCEZ2).
-- **EZ3:** it inherits EZ2's proof and adds no expressive power. Its rate layout does not match EZ2's kernel, and no error would show (CCEZ2 serious). Its comparison form `pair` should be a required cell (CCEZ1), and may not replace the main form by a loss alone, because the drain row's meaning would change with it (CCEZ3 serious).
-- **EZ4:** the exchange state's optional own source is born leaking so fast that it cannot test its own question (CCEZ1 serious); one norm runs over the whole batch (CCEZ2 serious); the field's stripes are counted as peaks (CCEZ1).
-- **EZ5:** its 580-token text is the one of record for the reaction network with a body (CCEZ1). Its hold test would fail a perfect two-condition switch (CCEZ1 serious). Its control cannot tell a need for presence from a clock (CCEZ3 serious), and the time signal it assumed absent is present (CCEZ2).
-- **EZ1 and EZ6:** EZ6's trainer bypasses the one place where births and drains happen, so they would be dead again (CCEZ2 serious); one list of 27 items for v10.12.
-- **Rules across designs (CCEZ3):** a loss may replace a form only where no row of yours changes meaning.
-- **Picks for the home desktop (proposed, not decided; the final set is yours):** see Report 151, section 4.
+### The main findings of round FA
+- **The join (all three critics).** The mutual part of the state's influence on itself holds a condition; the one-way part lets it give way. Shown by hand by two critics: the energy can rise only by the work of the one-way part. How long a condition then lasts is open.
+- **What these recordings can teach (CCFA2; checked against our notes).** The order of sessions, the order within a session, and dates were not released. So joining recordings teaches only what is the same in both. Order and consequence can be learned within one recording of a few minutes. What days apart do cannot be learned from them at all.
+- **What training would find first (CCFA2):** a portrait of who the two people are, which looks like holding a condition and is not a state of hers. Proposed cure: forecast how both people will be over a later half-minute from her state, with who they are already given, so the state is paid only for what goes beyond that.
+- **Hand-coding found (CCFA3), each with a repair:** fixed time ranges (FA1, FA5), a fixed sign (FA4), tied weights (FA6), exits closed so that training finds the wanted answer (FA5). Its test for every constant, sign and tied weight: *what could no training result ever show, because this forbids it?*
+- **Claims corrected (CCFA1):** FA5 is not attention but a known energy flow with a new step of any length; FA6's "never where" holds only while nobody is there; FA3's resting direction is misstated; FA3 can do more than it claims.
 
 ### Open questions for you (one list; recorded, undecided)
+
 
 
 
@@ -777,15 +775,62 @@ Newest first.
   - **`omission.stings`:** his silence moves these states as learned; it cannot be separated out.
   - **Principle 3 and D171:** in EZ3 the direction of influence between his part and hers is learned from other people; that it runs equally strongly both ways is built in, and is to be labelled.
   - **The final training set and the run order** (yours): both stay empty until you fill them. Four pass checks in EZ6 could have stopped part of a set you chose, or dropped a level of a row; they are to report and wait for you instead.
+- **Round FA, beside your switches (context only; nothing asked):**
+  - **`own.time`:** the Seamless recordings carry no order, no dates and no gap lengths, so nothing trained on them can learn what hours or days apart do to her. What crosses an absence is given by the form of a design and by this row. CCFA3 adds that in FA5 as filed, if her time runs while he is away, a faint leaning at goodbye would grow into a full condition; the next round removes the constant that causes it.
+  - **`mourn.drains`:** FA1, FA3 and FA5 keep a part of the state for each person; FA2 and FA6 hold one joint state, so his part cannot be taken out of them alone.
+  - **`ache.ages`:** in FA6 a lack grows while nobody is there, up to a ceiling. That is a property of the form and no level of this row.
 
-### What round FA does (running; design only since your decision of 2026-12-22)
-**Code has stopped.** Code base v10.11, harness v25 and the build map are frozen as history. Each design is now only the operation in at most three equations, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks. The critics no longer review code.
-- **FA1 (new field):** motor synergies: which few learned movement patterns are under way, and how far along each is.
-- **FA2 (new field):** competing populations: conditions that exclude each other and can give way to one another by themselves.
-- **FA3 (new field):** non-commuting rotations: a bounded state that keeps the order in which things happened.
-- **FA4 (new field):** immune memory: can one rare event be kept without a flag that says "keep"?
-- **FA5:** the reaction network as an idea: how it could learn to hold a condition when nothing now rewards that.
-- **FA6:** the exchange state and the neural field as operations, and what a need adds to a state that holds something.
+### What the next round (FB) does (starts now; 6 designers, 3 critics; deepening; design only)
+- **FB1:** hold and hand over: the join of FA5 and FA2, and what bounds a stay.
+- **FB2:** needs with an object: FA6's loop on FA5's conditions, without its three hidden rules.
+- **FB3:** a condition that lasts until its course has run, with waiting that is exact (from FA1).
+- **FB4:** portrait and condition kept apart: what is always so with him, and what is so today.
+- **FB5:** two people under one law: influence that need not be equal, and reading him through herself.
+- **FB6:** memory of what mattered: kept because it changed what she held, not because it was rare (from FA4).
+
+## Report 152: round FA done: three critics propose the same join; what the recordings can and cannot teach (2026-12-22T07:25:25Z)
+
+**Nothing new is put to you.** Short context notes are added beside `own.time`, `mourn.drains` and `ache.ages`. Written by the coordinator from three critiques: CCFA1 (depth and originality), CCFA2 (trainability in principle) and CCFA3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Your decision of 2026-12-22 arrived during the round.** The code-base designer was stopped and nothing of its work was filed. The other designers were redirected to the operations alone, and a new designer took up immune memory.
+- **Out:** none.
+- **Private scripts.** Before the change, FA1, FA2, FA3, FA5 and FA6 ran small private scripts. One line of FA3's applied its operation twice in a row, against the rule. FA3 and FA6 do not mention theirs in their files. CCFA3 judged from the files that no claim rests on them, except one side remark in FA5 (the 32/49 bound for the older network), which FA5 does not need.
+
+| Design | Equations | Assignments inside them (range over the critics) | CCFA1: is it true? | CCFA2: would training get there? | CCFA3: hand-coded? |
+|---|---|---|---|---|---|
+| FA1 | 3 | 5–7 | absence formula yes; "waits" only nearly | not as written; one speed that can be zero | the 41-day end is a law; repairable |
+| FA2 | 3 | 5 | yes, with conditions; close to a known weighting method | holding yes, if a small floor stays; ending for seconds to a minute | cleanest of the round |
+| FA3 | 3 | 3 | yes for equal later inputs; resting point misstated | present by form, little used | second copy serves one occasion |
+| FA4 | 3 | 8 | yes at high routine | set by what is common, used for what is rare | the sign is a law; free it |
+| FA5 | 3 | 4 | strongest proofs; not attention | most trainable; reward weakens at the threshold | equal influence and the speed floor |
+| FA6 | 3 | 7 | two claims need conditions | starts where both parts must move together | general loop, three hidden rules |
+
+### 2. The join
+In FA5, the state's influence on itself is mutual: if one quantity supports another, it is supported back equally. That is why it can hold, and why nothing ends by itself. FA2 allows influence in one direction. All three critics add that one-way part to FA5's first equation and leave the other two lines alone; CCFA3's version also adds needs from FA6, which makes it long (nine formulas).
+- **With the one-way part at zero,** FA5's proofs stand.
+- **With it small,** conditions should still hold. With it large, one gives way to the next.
+- **Open:** how much one-way influence a condition can bear, how long it then lasts, and what is left of the guarantee over a long absence.
+
+### 3. The objective
+CCFA2's proposal, in one equation:
+
+$$
+\mathcal L=\mathbb E_{(t,h)}\big[-\log p\big(Y_{t,h}\mid \Phi_h(s_t),\ \eta\big)\big]
+$$
+
+s is her state, Φ_h the operation's own step while nothing is seen, Y how both people are over a later half-minute, η who they are, learned from another session. It names no condition, need or ending, and rewards no expression of his. If nothing in the recordings outlasts a few seconds beyond who the people are, the state earns nothing, and that would be the true answer. Its weak point: η exists only for people recorded more than once.
+
+**Two rules for every design from now on:** a hidden stretch of a recording is marked as "there but unseen", never as an absence; and no design may claim that these recordings teach what longer time apart does. CCFA3 adds that the forecast must never train her own acts through his response.
+
+**A disagreement, resolved by the notes:** CCFA3's repair was to forecast across real breaks in true order. The order was not released (research/seamless-interaction.md), so that repair is not available.
+
+### 4. Ideas set aside for now
+- **FA3** rests. CCFA1 finds it more capable than it claims: it can follow some orderings that simpler parallel models provably cannot. Nothing in the data asks for that yet.
+- **FA4** lives on as a factor for how strongly something is written (FB6).
+
+### 5. Round FB
+A deepening round, starting now, before the 01:00 KST quiet window, with 6 designers and 3 critics. The round after it deepens again; the next widening round is FD.
 
 ## Report 151: round EZ done: the reaction network can be typed in, but may learn only one condition; the first wave is close to buildable (2026-12-22T06:59:13Z)
 
