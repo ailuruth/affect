@@ -1949,3 +1949,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FN4 | can an amount decide what a look does | yes; slower opens quicker; the push; its while is struck |
 | FN5 | amounts only | unshown amounts of her own; no silent "both" |
 | FN6 | how strongly, as an amount | four shared strengths |
+
+## Short-operation round FO (candidates/op-round-FO/) (attacking the new operation; design only; table written by the coordinator from three critiques, added 2026-12-22T11:10:26Z)
+
+**Round FO (6 designers; 3 critics CCFO1–CCFO3; nothing trained; none out). The change of operation stands, for him and for her (all three). Most promising: FO6, FO4, FO1 (one each). Boldest: FO5 (two), FO1 (one). Carried on: critic-CCFO1 §5 with widths on two places only (Report 166).**
+
+| Id | The question | Notes |
+|---|---|---|
+| FO1 | is she somebody of her own | line (3): the least motion |
+| FO2 | the first minutes with a stranger | corrects FN3; false sureness about loudness |
+| FO3 | does everything fade | no: three cases; speeds now read strengths only |
+| FO4 | how few places | looseness; places are for what lasts seconds |
+| FO5 | no lasting places | the honest opponent |
+| FO6 | the shortest form | the size; restlessness as a place |
