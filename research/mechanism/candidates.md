@@ -1663,3 +1663,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | ER4 | complementary learning systems | replay-written tagged store | 3 (461, +10–20 %) | 0/0 | Principle 10 |
 | ER5 | EQ1 | code base v10.3 + harness v17 | 3 per setting (identical) | 1/0 | one guard definition |
 | ER6 | EQ4, EQ5, EQ6 | guards closed; J-tc-a | 3 (J-tc-a 1,038) | 0/0 | ghost draw |
+
+## Short-operation round ES (candidates/op-round-ES/) (deepening under the operator decision of 2026-12-21; table written by the coordinator from three critiques, added 2026-12-22T03:36:44Z)
+
+**Round ES (6 designers incl. code base v10.4 + harness v18; 3 critics CCES1–CCES3; nothing trained; none out). Most promising: ES2 (CCES1, CCES3) or ES3 (CCES2). Boldest: ES4 (CCES1, CCES3) or ES5's join (CCES2).**
+
+| Id | Parent or field | State | Equations (length) | Serious (CCES1/CCES3) | Notes |
+|---|---|---|---|---|---|
+| ES1 | ER5 | code base v10.4 + harness v18 | 3 per setting (identical) | 1/0 | admits no ES family yet |
+| ES2 | ER1 | satiable body run-ready, J-allo-a | 3 (547, +4.7 %) | 1/0 | full-step value |
+| ES3 | ER2 | turn-taking projection run-ready | 3 (475, +3 %) | 0/0 | peak-anchored leak rule |
+| ES4 | ER3 + ER6 | evidence bank; J-tc-a-e | 3 (992, +6 %; 1,225, +20 %) | 0/0 | growth proposition |
+| ES5 | ER4 + ER1 | replay final; J-rp-hq | 3 (461; 777) | 0/0 | need-biased replay refused |
+| ES6 | ER6 | J-tc-a frozen | 3 (1,045, +0.7 %) | 0/0 | ghost law per regime |
