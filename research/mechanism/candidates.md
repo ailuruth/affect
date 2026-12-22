@@ -1910,3 +1910,16 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | FK4 | FI6, FJ1, FJ4 | what condition and picture do | explains: the late answer |
 | FK5 | FJ4, FJ5 | what a year leaves in her | explains |
 | FK6 | FI6, CCFJ2, CCFJ3 | the smallest operation, again | taken: nine parts of two, six quiet channels |
+
+## Short-operation round FL (candidates/op-round-FL/) (deepening; design only; table written by the coordinator from three critiques, added 2026-12-22T10:18:58Z)
+
+**Round FL (6 designers; 3 critics CCFL1–CCFL3; nothing trained; none out). Most promising: FL6 (all three). Boldest: FL1 (all three). Carried on: the operation in the summary of report.md, three equations and seven assignments (four in recordings, one only between meetings), 512 shares per person, about 2,560 learned numbers with everything counted (before: about 8,600, not 2,500). All three critics advise a pause in refining.**
+
+| Id | Origin | The idea | Notes |
+|---|---|---|---|
+| FL1 | FK1 §3.5, CCFK2 | what earns a part | explains; more parts in reserve |
+| FL2 | FK2 §3.2, CCFK2 §2.0 | how long she stays, and who ends a stay | taken: leans for played scenes, training only |
+| FL3 | FK4, CCFK3 §4g | how he reaches her | taken: looks counted from the resting face he came in with |
+| FL4 | FK6, CCFK3 §2 | what nine halves can say together | explains |
+| FL5 | FK4, FK5 | what is specific to him | taken: who he is and how he is today |
+| FL6 | all; CCFK1 §6 | the whole on one page | taken: the forecast's slope for ψ; off shows nothing |

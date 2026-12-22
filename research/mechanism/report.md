@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-22T10:01:46Z, after round FK; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-22T10:18:58Z, after round FL; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,9 +11,9 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round FK is done: six deepening designs, reviewed by three critics; **none is out.** Most promising: **FK1** (CCFK1), **FK6** (CCFK2) and **FK2** (CCFK3). Boldest: FK5, FK2 and FK6. All three critics separately take the same three changes, and **the operation is shorter again:** 512 running shares per person in place of 625, and about 2,500 learned numbers in place of 3,300. Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round FL is done: six deepening designs, reviewed by three critics; **none is out.** All three name **FL6** most promising and **FL1** boldest. All three also say that *refining should pause*: the lines have been stable for several rounds, and what is still open are amounts that no design work can settle. **A correction:** the operation did not have about 2,500 learned numbers, as Report 162 said, but **about 8,600.** The part that updates her picture of him had never been counted. It is now replaced by something the operation already has, and the full count is **about 2,560**. Needs are still without a design. Nothing was trained and no data was opened.
 
-### The operation the search carries on (after round FK)
+### The operation the search carries on (after round FL)
 
 s = (s₁, …, s₉) says of each of a person's nine parts which of its two places it is in. p̂s is s with part p turned over. ∘ is she, or whoever sits in her seat in a recording; • is the other; r is either of them and r̄ the one opposite.
 
@@ -22,48 +22,51 @@ $$
 $$
 
 $$
-\textbf{(2)}\quad c^r\leftarrow\mathrm{norm}\Big(c^r e^{\Delta t\,\sigma\Lambda^r}\odot D^r(y^r\,|\,y^r_-)^{\,a^r}\Big),\qquad z^\bullet\leftarrow z^\bullet+a^\bullet\Delta t\,\psi\big(\xi^\bullet,\xi^\circ,c^\bullet,c^\circ\big)
+\textbf{(2)}\quad c^r\leftarrow\frac{1}{p^r}\;c^r e^{\Delta t\,\sigma\Lambda^r}\odot D^r(y^r\,|\,y^r_-)^{\,a^r},\qquad z^\bullet\leftarrow z^\bullet+\frac{1}{h^\bullet}\odot\nabla_{z^\bullet}\ln p^\bullet
 $$
 
 $$
 \textbf{(3)}\quad s^\circ\sim s^\circ e^{\Delta t\,\sigma\Lambda^\circ},\qquad y^\circ\sim D^\circ_{s^\circ}
 $$
 
-**The forecast** of a look, p(y^r | shown before), is the number that *norm* divides by when a = 1.
+**The forecast** of a look, p^r = p(y^r | shown before), is what makes the shares in line (2) sum to one. It is the only thing training scores, and it also says how his numbers move.
 
-Six assignments: Λ, c, its divisor p, z^•, her place, her look. Recordings use the first four. The diagonal of Λ makes each row sum to zero; all entries not named in (1) are zero.
+**Seven assignments:** Λ, c, p, z^• with its evidence h^•, her place, her look, and once between meetings his file. Recordings use the first four. The diagonal of Λ makes each row sum to zero; all entries not named in (1) are zero.
 
 - **c** is one table of doubt per person: how sure she is of each whole arrangement of that person's nine parts (512 shares). **s∘** is where she herself is.
 - **Line (1) in words.** *How readily does this part turn over now?* That depends on five things, multiplied channel by channel: what this turn listens for (**L**), how strongly this person is moved (**g**), what else the person holds (**n_s** = Π_{q≠p} n^q_{s_q}, read at their own places), what the other is taken to hold (**ν_s̄** = Π_q ν^q_{s̄_q}, averaged over the guess, last), and what the other has just shown (**Q⊤ξ**). ℓ is the ordinary speed.
-- **Fourteen channels.** Eight hear only the other's looks. Six hear only the constant 1; one of these has n and ν at one, so g there is the person's *pace*, and the other five carry ties between held places. n and ν lie between 0 and 1, the larger of each two is one: *how much gets through*.
-- **y** is what a person shows in the newest 100 ms, in fixed measured numbers; **y₋** the same person's last look; **ξ** a summary of the last 0.8 s. Where a look of the other is missing, their resting face stands in ξ. Nothing is ever drawn for him.
-- **D** says how someone in arrangement s would look next, and hears looks by the same description. Behind a look stand a centre C_s = b + P(l ⊙ a_s), one **kind of small move** (a blink, a mouth shape) and a **drift**. D describes two looks in a row at a held place, J_s(y₋, y), and divides by the chance of the first, M_s(y₋). The next kind follows the last by a learned table T, but with the fixed chance 1 − ρ\*² it is drawn afresh, with odds that read a_s and the person's usual restlessness. Each direction of the drift keeps at most ρ\*. The scatter is free and has a floor. a_s = Σ_p μ^p_{s_p} ⊙ Π_{q≠p} m^q_{s_q} has eight numbers.
+- **Fourteen channels.** Eight hear only the other's looks. Six hear only the constant 1; one of these has n and ν at one, so g there is the person's *pace*. Each of the other five is **one question about everything held,** and any number of turns may use its answer. n and ν lie between 0 and 1, the larger of each two is one: *how much gets through*.
+- **y** is what a person shows in the newest 100 ms, in fixed measured numbers; **y₋** the same person's last look. **ξ** is a summary of the last 0.8 s, *counted from the resting face with which that person came into the meeting*. Nothing seen is zero. Nothing is ever drawn for him.
+- **D** says how someone in arrangement s would look next, and hears looks by the same description. **What is off shows nothing,** so b is the face at which nothing is held, and *on* is the rarer side. Behind a look stand a centre C_s = b + P(l ⊙ a_s), one **kind of small move** (a blink, a mouth shape) and a **drift**. D describes two looks in a row at a held place, J_s(y₋, y), and divides by the chance of the first, M_s(y₋). The next kind follows the last by a learned table T, but with the fixed chance 1 − ρ\*² it is drawn afresh, with odds that read a_s and the person's usual restlessness. Each direction of the drift keeps at most ρ\*. The scatter is free and has a floor. a_s = Σ_{p on} μ^p ⊙ Π_{q≠p} m^q_{s_q} has eight numbers.
 - **What this D guarantees** (proof in FK1 §3): *while the place stands, nothing about a look, whatever one measures in it, goes together with anything in the last look by more than ρ\*.* After a second a tenth is left. ρ\* = 0.8 is our choice of time, not something learned.
-- **z** holds the numbers of a person with their evidence: **b** the resting face, **l** how loudly the person shows when nothing holds back, how restless they usually are, and **g**. Only the other's are written. His table reads her guess about herself, never her place.
-- **Three marks.** *Heard* (a = 1): the table weighs the look. *Lost while together,* or not measured: a is 0 and the look reaches nobody. *Absent:* the same, what she does is not heard by her table either, and σ, which is 1 while the two are together, is untrained (`own.time`).
+- **z** holds the numbers of a person: **b** the resting face, **l** how loudly the person shows when nothing holds back, how restless they usually are, and **g**. Only the other's move while living, each *towards what would have made his look less surprising*, the less the more evidence **h** it has. h grows by what such a look is expected to tell. b is held in the directions of D's own drift; l and restlessness are logarithms. His table reads her guess about herself, never her place.
+- **Between meetings.** *Who he is* (his file) and *how he is today* are kept apart. Today starts from the file, with evidence of at most 1/a². The file keeps the share P/(P + a²) of what the meeting moved, where P is its own doubt and a² how much one person differs from day to day. What counts as a new meeting is form, like σ.
+- **Three marks.** *Heard* (a = 1): the table weighs the look. *Lost while together,* or not measured: a and ξ are 0, so the look moves nobody and his numbers wait. *Absent:* the same, what she does is not heard by her table either, and σ, which is 1 while the two are together, is untrained (`own.time`).
 - **At birth:** n, ν and m within a few hundredths of one and unequal; L on the constant channels wide and of both signs, on the look channels spread; ℓ spread; g and l at one; each part with a learned starting share, without ties. D learns first, then the parts open.
 
-**In plain words.** A person is nine yes-or-no things, each with its own clock. For each person she keeps one table of doubt over whole arrangements, so she knows how things hang together. What she holds, and whom she takes him to be, decide what his look does to her. She herself is somewhere, her parts respond to where she really is, and she shows from there. *A look that lasts has something behind it.*
+**In plain words.** A person is nine yes-or-no things, each with its own clock. For each person she keeps one table of doubt over whole arrangements. What she holds, and whom she takes him to be, decide what his look does to her. She hears his look from *his own* usual face. When he surprises her, her picture of him moves towards what would have surprised her less. She herself is somewhere, her parts respond to where she really is, and she shows from there.
 
-**Training:** forecast each next look of either person in the recordings, and score it, always with both in view. In every recording one of the two, by lot, sits in her seat. *All* that person's numbers, the resting face included, are what the other recordings of the same session say, and stand still. The other starts from their other days. What a prompt or a role does to people in general is given to training as known and is no part of the operation; it leans the seated person's given numbers. If a session has no other recording, nobody sits, and that recording teaches faces and ψ but not speeds. Nothing else is rewarded.
+**Training:** forecast each next look of either person in the recordings, and score it, always with both in view. In every recording one of the two, by lot, sits in her seat. *All* that person's numbers, the resting face included, are what the other recordings of the same session say, and stand still. The other starts from their other days. What a role does to people in general is given to training as known and is no part of the operation. It leans faces, loudness and restlessness; in played scenes each of the 18 ordinary speeds may also stand elsewhere by a learned lean. She lives at the unplayed zero. If a session has no other recording, nobody sits, and that recording teaches faces but not speeds. Nothing else is rewarded.
 
-### The candidates after round FK
+### The candidates after round FL
 
 | | The idea | What stays |
 |---|---|---|
-| **FK1** what it means to be held | no feature of a look may outlast about a second by itself | **taken:** the new D |
-| **FK2** as she will live | whoever stands for her gets their numbers from the rest of that day | **taken,** in a shorter form |
-| **FK3** who he is | a silent place says "this mood is holding" | first in reserve, with the still part |
-| **FK4** condition and picture | what she holds changes how a belief is used, never the belief | explains; its signs become rules for reading |
-| **FK5** what a year leaves | nothing can last, act and leave her the same | explains |
-| **FK6** the smallest operation | nine parts of two in place of four of five | **taken,** with two more quiet channels |
+| **FL1** what earns a part | looks are paid by the moment, meanings by the turn; more parts in the same table | explains; more parts in reserve |
+| **FL2** who ends a stay | what outlives the scene was not held by it | **taken:** played scenes have a pace of their own, in training only |
+| **FL3** how he reaches her | she hears him from his resting face | **taken,** as repaired by CCFL3 |
+| **FL4** what nine parts can say | a quiet channel is one question | explains; it changes the wording above |
+| **FL5** what is specific to him | who he is and how he is today are two things | **taken,** as the start of each meeting |
+| **FL6** the whole on one page | the forecast already says how he should be corrected | **taken** |
 
-### The main findings of round FK
-- **"Our expressions come from a state" is now one provable sentence** (FK1; all three critics checked the proof).
-- **Training could make her flighty or stuck, and the score would show neither.** *Flighty:* a mood that fills a recording is booked as that person's face (FK2). *Stuck:* a mood that a played role holds is never seen to end (CCFK2).
-- **She can answer late** (FK4): he shows something while she is closed, and she answers once she opens. It waited in her picture of him, for seconds to a minute.
-- **No recording can teach her a mood longer than about a session.** With the repair, a true mood of two hours is learned as roughly 18 to 34 minutes (the three critics count differently), and today as 4 to 15.
-- **His lasting numbers never forget** (FK5): if he changes for good after a year together, half the error is still there a year later. No recording can teach how fast to forget.
+### The main findings of round FL
+- **The largest learned part had never been counted,** and it can go (FL6).
+- **Three good changes failed together** (CCFL3). FL3, FL5 and FL6 as written would have let someone who is faintly sad all evening never reach her. Counting his looks from the face he *came in with* repairs this and costs nothing.
+- **Being stuck also means being less moved** (FL2): if stays are learned twice too long, the same look moves her half as often.
+- **She cannot learn what he means to her by watching herself** (FL5). It would be chance that confirms itself.
+- **Firm moods cost room** (FL4): at least three of the nine parts for one that mends itself.
+- **What a part earns was counted without the cost of its turns** (CCFL2). Quick poses are weaker rivals of moods than we thought, slow ones are not.
+- **Known losses:** a stranger's lasting mood is mostly taken for his face; how easily he is moved is learned over evenings; what is special to a recorded pair is learned as that person's nature.
 - *She should still not be called honest about someone new.*
 
 ### Open questions for you (one list; recorded, undecided)
@@ -756,14 +759,66 @@ Six assignments: Λ, c, its divisor p, z^•, her place, her look. Recordings us
 - **Round FK, beside your switches (context only; nothing new is asked):**
   - **Beside your question on living and herself:** whatever lasts in her *and* has an effect changes how she is moved for as long as it lasts (FK5; all three critics agree). So the standing rule can forbid that living *writes* a new way to be into her. It cannot forbid that she *stays* for long in one she could always be in. And two men whom she takes for the same, with the same looks, move her the same (FK4, FK5): in the present lines a relationship is a better reading of him, not another heart for him.
   - **Beside the final training set, which is yours:** more than half of the recordings with measured faces are *played scenes*, with a given role and at least one professional actor. Moods that a role holds until the scene ends could teach her never to leave one (CCFK2). The design now gives the role to training as known. Whether played scenes belong in the final set stays your decision.
+- **Round FL, beside your switches (context only; nothing new is asked):**
+  - **Beside your question on living and herself** (and S6): FL5 puts it more sharply. *Is it enough that he is to her what anyone she took for the same would be, or must what the two have been to each other count for itself?* The present lines can only do the first. All three critics leave this to you.
+  - **Beside the final training set:** training now needs to be told which company counts as normal, because the score cannot find it out. The design takes *unplayed conversation* (FL2). It is a default and easy to change.
 
-### What the next round (FL) does (starts now; 6 designers, 3 critics; deepening; design only)
-- **FL1:** what earns a part: poses before moods.
-- **FL2:** how long she stays, and who ends a stay.
-- **FL3:** how he reaches her.
-- **FL4:** what nine halves can say together.
-- **FL5:** what is specific to him.
-- **FL6:** the whole on one page.
+### What the next round (FM) does (starts now; 6 designers, 3 critics; widening; design only)
+Every design looks for *another* operation to stand beside this one, not a part to add to it.
+- **FM1:** one question instead of four: how long will what I see last?
+- **FM2:** parts that share a load, and give way together.
+- **FM3:** a state like a smell: a blend recognised as a whole.
+- **FM4:** spans that are open or closed, as in sign languages.
+- **FM5:** the strongest *graded* state, with no parts and no table, as a test of everything claimed here.
+- **FM6:** the reason why people turn.
+
+## Report 163: round FL done: the operation counted honestly, and a pause for refining (2026-12-22T10:18:58Z)
+
+**Nothing new for you to decide.** Written by the coordinator from three critiques: CCFL1 (depth and originality), CCFL2 (trainability in principle) and CCFL3 (consistency and hand-coding).
+
+### 1. How the round went
+- **Out:** none. Every design has three equations and six or seven assignments.
+- **A correction.** Reports up to 162 counted the learned numbers without ψ, the part that updated her picture of him. At FL6's example size it holds about 6,000 numbers. The size is an example, since ψ was never specified. So the honest sentence is: *the operation was never fully counted.*
+
+| Design | CCFL1: is it true? | CCFL2: would training get there? | CCFL3: hand-coded? |
+|---|---|---|---|
+| FL1 | true for one table; "not at all" is too strong | rivals priced too high; the lot is noisiest at birth | a second device; its dice reach her |
+| FL2 | the bracket fails for a part with two kinds of stay | the leans are learnable; v teaches her nothing | the zero is a choice and must be called one |
+| FL3 | answers round FI for people she knows, not for strangers | almost nothing pays for it, so decide it by form | clashes with FL5 and FL6; repaired |
+| FL4 | right; FL1's formula found a second time | a good prediction of the order | explains; corrects our wording |
+| FL5 | right; her own turns can teach her nothing | the two firmnesses are paid early | right, and today's number swallows moods |
+| FL6 | its lost case can be stated exactly: one term | shorter, with two repairs | still learned, not derived |
+
+### 2. The rulings
+| Question | CCFL1 | CCFL2 | CCFL3 | Carried on |
+|---|---|---|---|---|
+| The forecast's slope for ψ? | take | take | take | **take** |
+| Off shows nothing? | take | take, *on* is the rarer side | take | **take, with that convention** |
+| His look from his resting face? | take, today's face | take, today's face | take, the face he came in with | **the face he came in with** (below) |
+| Who he is apart from today? | reserve, due at the second meeting | take | take | **take** (below) |
+| Leans for played scenes? | take | take | take | **take, training only** |
+| ρ\*, how long a look may last unheld? | 0.87 | 0.8 | 0.8 | **0.8, open** (below) |
+| More than nine parts? | reserve | reserve | reserve | **reserve** |
+| Stop refining for now? | yes | yes | yes | **yes** |
+
+**The face he came in with.** CCFL1 saw the same loss as CCFL3 and thought it could not be repaired. CCFL3 found the repair afterwards and separately, so the other two have not judged it. It needs his file, and so FL5's start of a meeting comes in now. The price: on a first evening his resting face still pushes her, and what is a little different today pushes her all day.
+
+**ρ\*.** CCFL1 and CCFL3 show the same thing: directions in which faces wander for a few seconds bid for parts as strongly as moods do. At 0.87 they bid far less. Two critics keep 0.8 because nobody knows how much real faces wander. This is one of the first things to look at once data may be opened.
+
+**Repairs taken into FL6:** evidence grows by what a look is *expected* to tell, since otherwise unusual people are learned more slowly (CCFL1, CCFL2); the resting face is held in the directions in which faces drift as a whole (CCFL2); the evidence stands in the line (CCFL2, CCFL3).
+
+**Reserve now, in order:** who he is, as one half that never moves, with a silent one (FK3); "something happened" (FI2); more parts, with more questions (FL1); how much one look counts (CCFL3 §4c); a second file for "he has changed for good" (FL5); expected things show less (FJ3).
+
+**Checked by hand:** FL2's bracket and its product; FL5's 0.93; FL6's count of ψ (6,154) and its 3.8; CCFL3's 1.1. Not rechecked: the table of wandering (62 to 717 nat, which two critics give alike) and CCFL2's price of a turn.
+
+### 3. Rules added for every design from now on
+- **Do two symbols claim the same thing?** (CCFL3) Three good designs failed together here.
+- **Does it pay for its turns?** (CCFL2)
+- **Which piece of the present operation would become unnecessary?** If none, it is an addition and not a rival. (CCFL1)
+- **Count every learned number,** also those of parts not yet specified.
+
+### 4. Round FM
+A widening round, starting now, with 6 designers and 3 critics. All three critics name one weak place: *is this his face, his day, his mood, or just wandering?* CCFL1 adds that the present form splits this one question into four, so more algebra inside it will not help. All six slots therefore look for a rival. Later rounds deepen the best rivals, and not the present lines, until something can be trained. Kept for later widening: how things wear away in layers, how infections leave people changed, a rhythm of one's own, film cutting, pictures from shadows.
 
 ## Report 162: round FK done: nine simple parts, and training her as she will live (2026-12-22T10:01:46Z)
 
