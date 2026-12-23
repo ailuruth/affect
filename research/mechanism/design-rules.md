@@ -142,3 +142,6 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Does a count fit two readings?** Then say which one is meant. (GE1)
 - **Which looks could hold her exactly here, mixtures included?** (GE2, CCGE1)
 - **In which line does an opening stand, and what else reads it there?** (CCGE1)
+- **Is this silence a finding or the form?** Say which, for every *never* read from a table. (GF2)
+- **"Nobody chose it" needs the old lists of forbidden things, and not only a word search.** (CCGF1)
+- **By which road does something still get through a door that is called shut?** (CCGF1)

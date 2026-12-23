@@ -2159,3 +2159,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|
 | GE1 | rebuild the operation from its text alone | frame right, three details wrong; text corrected |
 | GE2 | one opener that reads her own face | a trace may grow and evenings meet; reserve |
+
+## Short-operation round GF (candidates/op-round-GF/) (the read-back and the empty entries; design only; table written by the coordinator from one critique, added 2026-12-23T05:16:49Z)
+
+**Round GF (2 designers; 1 critic CCGF1; nothing trained). Carried on: no symbol or count changed; ten places of operation.md; about 1,911 learned (Report 183).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GF1 | a mark of what met him shut | eight numbers; reserve, behind the cover |
+| GF2 | which silences nobody chose | all stay; now told in the text |
