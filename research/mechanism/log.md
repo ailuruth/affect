@@ -876,3 +876,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-22T15:46Z round GE end: 2 designs, design only (GE1 the stranger; GE2 the spark), 1 critique (CCGE1); one index in line (2), seventeen sentences of operation.md put right; Report 182. Round GF brief written for 2026-12-23 05:00Z (14:00 KST); no round between now and then. Needs (FB2) wait for the operator's answer.
 - 2026-12-23T05:01Z round GF start (daily round; the read-back, the empty entries; design only; 2 designers GF1–GF2; 1 critic CCGF1).
 - 2026-12-23T05:16Z round GF end: 2 designs, design only (GF1 the read-back; GF2 the empty entries), 1 critique (CCGF1); no symbol or count changed, ten places of operation.md; Report 183. Round GG brief written for 2026-12-24 05:00Z (14:00 KST). Needs (FB2) wait for the operator's answer.
+- 2026-12-24T05:00Z round GG start (daily round; the same signature twice, what shut means; design only; 2 designers GG1–GG2; 1 critic CCGG1).
