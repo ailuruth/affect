@@ -145,3 +145,6 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Is this silence a finding or the form?** Say which, for every *never* read from a table. (GF2)
 - **"Nobody chose it" needs the old lists of forbidden things, and not only a word search.** (CCGF1)
 - **By which road does something still get through a door that is called shut?** (CCGF1)
+- **Would the 100 ms grid alone pay for it?** (CCGG1)
+- **When a proof says "he shows nothing", does his resting face count?** (CCGG1)
+- **If a file and its neighbour assume different sizes for the same thing, give both results.** (CCGG1)

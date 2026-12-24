@@ -2168,3 +2168,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|
 | GF1 | a mark of what met him shut | eight numbers; reserve, behind the cover |
 | GF2 | which silences nobody chose | all stay; now told in the text |
+
+## Short-operation round GG (candidates/op-round-GG/) (the same signature twice, and what shut means; design only; table written by the coordinator from one critique, added 2026-12-24T05:14:43Z)
+
+**Round GG (2 designers; 1 critic CCGG1; nothing trained). Carried on: no symbol or count changed; seven sentences of operation.md; about 1,911 learned (Report 184).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GG1 | is her chance hers; blinks that vary in depth | line (3) stays; three numbers in reserve |
+| GG2 | a door in P, shut all the way in | four numbers; reserve, ahead of the ranks |
