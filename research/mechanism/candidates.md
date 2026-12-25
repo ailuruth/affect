@@ -2177,3 +2177,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|
 | GG1 | is her chance hers; blinks that vary in depth | line (3) stays; three numbers in reserve |
 | GG2 | a door in P, shut all the way in | four numbers; reserve, ahead of the ranks |
+
+## Short-operation round GH (candidates/op-round-GH/) (three hands on one puppet, and a face still being found out; design only; table written by the coordinator from one critique, added 2026-12-25T05:14:01Z)
+
+**Round GH (2 designers; 1 critic CCGH1; nothing trained). Carried on: no symbol changed; three ties in the table of 𝒢 (about 2,539 running); six places of operation.md; about 1,911 learned (Report 185).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GH1 | whose face it is when a part is moved from outside | the rest stays hers; third row in reserve; limit 14 |
+| GH2 | how fast a first impression wears off | three ties in; limit 2 reworded |

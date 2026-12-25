@@ -148,3 +148,6 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Would the 100 ms grid alone pay for it?** (CCGG1)
 - **When a proof says "he shows nothing", does his resting face count?** (CCGG1)
 - **If a file and its neighbour assume different sizes for the same thing, give both results.** (CCGG1)
+- **Does the proof still hold for a man the lines cannot describe?** (CCGH1)
+- **Does the sum have an end, or only the difference?** (CCGH1)
+- **"Not measured" says two things: it is no evidence about her, and nobody saw it. Which one is meant?** (GH1)
