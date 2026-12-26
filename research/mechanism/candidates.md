@@ -2186,3 +2186,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|
 | GH1 | whose face it is when a part is moved from outside | the rest stays hers; third row in reserve; limit 14 |
 | GH2 | how fast a first impression wears off | three ties in; limit 2 reworded |
+
+## Short-operation round GI (candidates/op-round-GI/) (parallax, and the man the lines cannot describe; design only; table written by the coordinator from one critique, added 2026-12-26T05:14:30Z)
+
+**Round GI (2 designers; 1 critic CCGI1; nothing trained). Carried on: no symbol or count changed; five places of operation.md, one of them a corrected mark; about 1,911 learned (Report 186).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GI1 | what she can find out about him, and how fast | nothing hidden by law; mark for a man lost only by the camera; limit 15 |
+| GI2 | where her picture of a real man rests | one place, sometimes beside the truth; limit 2 widened |

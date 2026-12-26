@@ -151,3 +151,6 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Does the proof still hold for a man the lines cannot describe?** (CCGH1)
 - **Does the sum have an end, or only the difference?** (CCGH1)
 - **"Not measured" says two things: it is no evidence about her, and nobody saw it. Which one is meant?** (GH1)
+- **Who does not know it: she, the camera, or he?** (CCGI1)
+- **If the mark is wrong, which of the two mistakes stays?** (CCGI1)
+- **Would he look like another man if she lived by another picture of him?** (GI2)
