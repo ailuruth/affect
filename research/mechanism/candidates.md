@@ -2195,3 +2195,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|
 | GI1 | what she can find out about him, and how fast | nothing hidden by law; mark for a man lost only by the camera; limit 15 |
 | GI2 | where her picture of a real man rests | one place, sometimes beside the truth; limit 2 widened |
+
+## Short-operation round GJ (candidates/op-round-GJ/) (dead reckoning, and who began; design only; table written by the coordinator from one critique, added 2026-12-27T05:15:19Z)
+
+**Round GJ (2 designers; 1 critic CCGJ1; nothing trained). Carried on: no symbol or count changed; two sentences in the limits; about 1,911 learned (Report 187).**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GJ1 | which errors of 𝒢 add up over hundreds of hours | none without end; a clause in limit 2 |
+| GJ2 | what of his habit is her own doing | limit 6 widened; it hardly confirms itself |

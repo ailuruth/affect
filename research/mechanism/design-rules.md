@@ -154,3 +154,6 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Who does not know it: she, the camera, or he?** (CCGI1)
 - **If the mark is wrong, which of the two mistakes stays?** (CCGI1)
 - **Would he look like another man if she lived by another picture of him?** (GI2)
+- **Would her forecast be exact if she already knew him?** (GJ1)
+- **By which road does her picture of him reach how she lives, and is that road open when his face is plain to see?** (GJ2)
+- **Does the sum fit however it is divided?** (CCGJ1)

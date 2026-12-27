@@ -1,4 +1,4 @@
-# The operation (after round GI, 2026-12-26T05:14:30Z)
+# The operation (after round GJ, 2026-12-27T05:15:19Z)
 
 The text of record. The search changes it only by a numbered report (report.md).
 
@@ -97,11 +97,11 @@ $$
 
 **What it cannot do**
 1. Nothing matters to her. She has no needs and misses nothing.
-2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him and does not become anyone through him.
+2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. She grows surer of it all the same. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him and does not become anyone through him.
 3. She keeps no occasion, only how someone is.
 4. She sees his face only. A laugh at something said is booked as an answer to a face.
 5. That his face is the reason for hers is built in. How much, how soon and in which pattern is learned, and includes what two people in one room share. Nothing in the lines strikes both at once. Where a look of his counts for her exactly like one of her own, suspect the weather first (GD3).
-6. Whoever moves first passes for the leader, also if they only foresaw it.
+6. Whoever moves first passes for the leader, also if they only foresaw it. What he does because of her, beyond what she reckons with, passes for his own habit, and the more so the more she does. This ends as far as she finds out how he answers.
 7. **On amounts his look only adds.** It could be allowed to take hold better where something is there already, and two evenings could still meet (GE2). We leave it out because at the sizes we assume nobody would see it. **On what she is in, it does act: it can keep it or end it** (GD1). Nothing is ever over because it came out.
 8. No *amount* that shows opens an ear or hastens a turn: how her face stands does not by itself decide what she does next. What she is in can do both, and that shows. Nothing she does stirs her on average; only what she takes him to show can.
 9. Nothing teaches what time apart does. Being alone and sitting before a perfectly ordinary face are the same to her, apart from the clock.

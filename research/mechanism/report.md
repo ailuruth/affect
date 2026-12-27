@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-26T05:14:30Z, after round GI; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-27T05:15:19Z, after round GJ; your decisions of 2026-12-21 and 2026-12-22)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,13 +11,13 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round GI is done. **No equation, symbol or number changed;** five places in the text did. Nothing about a man who follows the lines stays hidden from her for good, though some things take very long. Her picture of a real man, whom no lines quite describe, usually comes to rest in one place, and that place can be a little beside the truth for good. **A fault was found and half mended:** when only the camera loses him and he still sees her, she used to take his friendliness for his usual face. If it is known that he still sees her, he now counts as not measured. If nobody can tell, the fault stays and is named (limit 15). The critic advises rest: for four rounds no line has changed. **One small round a day at 14:00 KST;** round GJ is next, on 2026-12-27. Needs are still without a design. Nothing was trained and no data was opened.
+**Status:** round GJ is done. **No equation, symbol or number changed;** two sentences were added to the limits. The small errors of our simplification do not add up without end: each number about him comes to rest, sometimes a little beside the truth, and she grows surer of it all the same. What he does because of her, beyond what she reckons with, passes for his own habit until she finds out how he answers. That mistake hardly confirms itself, because his face is plain to see. **For five rounds in a row no line has changed, and every critic has advised rest.** What is left mostly needs a trained table or your answers. **One small round a day at 14:00 KST;** round GK is next, on 2026-12-28. Needs are still without a design. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop.
 
 **What still separates the operation from the Goal:** nothing in her matters to her; nothing that living does to *her* outlasts some minutes; she keeps no occasion; she answers a face only; nobody has said who she is to begin with. Most of this waits for you.
 
-### The operation the search carries on (after round GI; also in operation.md)
+### The operation the search carries on (after round GJ; also in operation.md)
 
 *Two people sit face to face. For each of them the operation keeps a running guess: what they are in the middle of, how their face stands, how easily they are moved just now, and what their habits are. Ten times a second it foretells both faces, and what comes corrects the guess. One of the two is she. Her next look is drawn from the guess about herself.*
 
@@ -114,11 +114,11 @@ $$
 
 **What it cannot do**
 1. Nothing matters to her. She has no needs and misses nothing.
-2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him and does not become anyone through him.
+2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. She grows surer of it all the same. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him and does not become anyone through him.
 3. She keeps no occasion, only how someone is.
 4. She sees his face only. A laugh at something said is booked as an answer to a face.
 5. That his face is the reason for hers is built in. How much, how soon and in which pattern is learned, and includes what two people in one room share. Nothing in the lines strikes both at once. Where a look of his counts for her exactly like one of her own, suspect the weather first (GD3).
-6. Whoever moves first passes for the leader, also if they only foresaw it.
+6. Whoever moves first passes for the leader, also if they only foresaw it. What he does because of her, beyond what she reckons with, passes for his own habit, and the more so the more she does. This ends as far as she finds out how he answers.
 7. **On amounts his look only adds.** It could be allowed to take hold better where something is there already, and two evenings could still meet (GE2). We leave it out because at the sizes we assume nobody would see it. **On what she is in, it does act: it can keep it or end it** (GD1). Nothing is ever over because it came out.
 8. No *amount* that shows opens an ear or hastens a turn: how her face stands does not by itself decide what she does next. What she is in can do both, and that shows. Nothing she does stirs her on average; only what she takes him to show can.
 9. Nothing teaches what time apart does. Being alone and sitting before a perfectly ordinary face are the same to her, apart from the clock.
@@ -159,19 +159,19 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GI
+### The candidates after round GJ
 
 | | The question | How it ended |
 |---|---|---|
-| **GI1, parallax** | which two men are the same man to her for ever? | none, by the law; **a fault in the marks found and half mended** |
-| **GI2, the man the lines cannot describe** | where does her picture of him rest? | mostly in one place, sometimes beside the truth; **limit 2 widened** |
+| **GJ1, dead reckoning** | which errors of our simplification add up? | none without end; some rest beside the truth; **a clause in limit 2** |
+| **GJ2, who began** | what does she take for his habit that is her own doing? | what he answers beyond her reckoning; **limit 6 widened** |
 
-### The main findings of round GI
-- **Her usual face is the one look she can never vary, so how he takes it is what she learns last.** His own movement tells it: his ear shuts, or he arrives (GI1).
-- **What stays in doubt longest matters least to her,** as long as she sees him from his first look at her (GI1, CCGI1).
-- **All that matters about a man outside the law is one curve:** which picture would fit him best if she lived by this one (GI2).
-- **The common fault is a caricature, not a second picture** (GI2).
-- **To read after training, for each ear with c > 0:** two pictures need β < [(1 + c)b − 1/(κa)]/c, where β is how he takes a smile of hers that stays (GI2).
+### The main findings of round GJ
+- **She cannot be misled by more than she throws away** (GJ1). The dividing question for every simplification: *would her forecast be exact if she already knew him?* If yes, she is only late or too sure. If no, she rests beside the truth.
+- **What is plain to see cannot be coloured by what she thinks of him** (GJ2, in CCGJ1's words). That protects her picture of his habits, and not the counting as such.
+- **A sum that always fits hides how it is divided** (CCGJ1, from both files). The number of his beginnings comes out right even when habit, mood and her own share are wrong.
+- **Training itself takes off most of a drift that all people share** (GJ1's *harbour*, CCGJ1).
+- **To read after training:** how far moods change each speed (Q); how far slow amounts lie apart when a thing is on or off; which lifetime carries most of a smile; whether any factor between two people's things exceeds about four.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -923,10 +923,40 @@ $$
   - **May the same look of his find her in two different moods for good?** Today no: under the same looks two evenings always grow alike, so no early accident can decide how she is with him. The price is that she cannot hold her ground in a mood while he goes on as he does (three critics call this a choice about her and not about form). A small spark that flares up *while* he smiles and still fades later would be possible without giving that up.
   - *Beside the second one, a note from round GE:* how much hangs on it depends on how strongly people answer each other. At the sizes we assume, your answer decides only whether a mood of hers holds out some ten seconds longer. It becomes weighty if training finds much stronger answers (GE2, CCGE1).
   - *A second note, from round GI:* with strong answers it can also come about through her picture of him. A man who drops a smile that lasts could be known as *serious, but he likes me* or as *cheerful, but cool to me,* and her usual face beside him would differ for months while his average look is the same (GI2 §3.4). At the sizes we assume this stays a corner case.
+  - *Beside "who is she to begin with", a note from round GJ:* how lively she is also decides, for the first twenty minutes or so and in small ways for good, how ready a man he seems to her (GJ2, CCGJ1).
 
-### What the next round (GJ) does (2026-12-27, 14:00 KST; 2 designers, 1 critic; design only)
-- **GJ1, dead reckoning** (a new field, navigation without a sight of land): which small errors of our simplification add up over hundreds of hours, and which wash out?
-- **GJ2, who began:** what does she take for his habit that is her own doing?
+### What the next round (GK) does (2026-12-28, 14:00 KST; 2 designers, 1 critic; design only)
+- **GK1, the double entry** (a new field, merchants' bookkeeping): which sums always fit, however wrongly they are divided?
+- **GK2, the long doubt:** what does a thing she can never quite make out leave behind?
+
+## Report 187: round GJ done: small errors come to rest, and a sum that fits can be divided wrongly (2026-12-27T05:15:19Z)
+
+**Nothing new for you to decide.** One note was added beside your question about who she is to begin with. Written by the coordinator from one critique (CCGJ1), which read both designs in full.
+
+### 1. The rulings
+| Question | GJ1 / GJ2 | CCGJ1 | Carried on |
+|---|---|---|---|
+| Do errors add up over hundreds of hours? | no; each comes to rest | right | **a clause in limit 2** |
+| Is there one that always leans the same way? | his habit, slightly too low | right, but only its division from his mood | for the report |
+| Is a missing tie to the 70 s face worth 90 numbers? | no | no, until a trained table speaks | no |
+| Does her own doing pass for his habit? | yes, as far as he answers more than she believes | yes, until she finds out how he answers | **limit 6 widened** |
+| Can a wrong habit confirm itself? | no, below a factor of about 6 | below about 4 to 4½ | for the report |
+
+**Corrections**
+- *GJ1:* **"she thinks he starts to talk 97 times where he does so 100 times" is wrong.** She expects the right number. She puts a little too much of it down to his moods and too little to his habit. For a man like those she was trained on, nearly all of this goes into the common speeds.
+- *GJ1:* "60 hours" until the error passes her doubt is some 370 evenings, because every evening opens *today* again. Its scatter of 1.2 is 1.05 to about 2. A plain turn is no landmark for habits.
+- *GJ2:* its example (2 smiles a minute passing for 2.7) holds for the first twenty minutes or so, not for good. Its slope of 0.02 is 0.02 to 0.04.
+- *GJ2:* counting is not safer than averaging as such. If she could never tell what he is in, a wrong habit would confirm itself as readily as a wrong face.
+
+**Redone by me:** 0.16 and 0.41, 0.16 % and 2.7 %, 4,900 and about 60 hours, 370 evenings; the table of 1.13 to 1.58; the bars (5.8 and 4.5); 0.95, 0.77 and 0.50; GI2's 0.32. **Not rechecked:** the proofs of GJ1's ceiling and of its closed form, which the critic redid; the critic's own a⁴(1 − σ)/12 and what the harbour leaves. **One critic only:** nobody has checked these rulings.
+
+### 2. Rules added for every design from now on
+- **Would her forecast be exact if she already knew him?** (GJ1)
+- **By which road does her picture of him reach how she lives, and is that road open when his face is plain to see?** (GJ2)
+- **Does the sum fit however it is divided?** (CCGJ1)
+
+### 3. Round GK
+On 2026-12-28 at 14:00 KST, two designers and one critic. The critic advises rest and names this round as the best one otherwise; it is held because you set the pace.
 
 ## Report 186: round GI done: nothing stays hidden, but a picture can rest beside the truth (2026-12-26T05:14:30Z)
 
