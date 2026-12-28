@@ -884,3 +884,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-26T05:14Z round GI end: 2 designs, design only (GI1 parallax; GI2 the man the lines cannot describe), 1 critique (CCGI1); no symbol or count changed, five places of operation.md, one mark corrected; Report 186. Round GJ brief written for 2026-12-27 05:00Z (14:00 KST). Needs (FB2) wait for the operator's answer.
 - 2026-12-27T05:00Z round GJ start (daily round; dead reckoning, who began; design only; 2 designers GJ1–GJ2; 1 critic CCGJ1).
 - 2026-12-27T05:15Z round GJ end: 2 designs, design only (GJ1 dead reckoning; GJ2 who began), 1 critique (CCGJ1); no symbol or count changed, two sentences in the limits; Report 187. Round GK brief written for 2026-12-28 05:00Z (14:00 KST). Needs (FB2) wait for the operator's answer.
+- 2026-12-28T05:00Z round GK start (daily round; the double entry, the long doubt; design only; 2 designers GK1–GK2; 1 critic CCGK1).
