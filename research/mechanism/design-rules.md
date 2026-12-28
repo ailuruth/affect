@@ -157,3 +157,7 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Would her forecast be exact if she already knew him?** (GJ1)
 - **By which road does her picture of him reach how she lives, and is that road open when his face is plain to see?** (GJ2)
 - **Does the sum fit however it is divided?** (CCGJ1)
+- **Which account does nobody check?** (GK1)
+- **Is the doubt long because little is seen, or because what is seen is entered elsewhere?** (GK2)
+- **Do his turns come at her speed or at his?** (CCGK1)
+- **Did the critic take the same road as the designer?** (CCGK1)

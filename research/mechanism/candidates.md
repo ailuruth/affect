@@ -2204,3 +2204,12 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|
 | GJ1 | which errors of 𝒢 add up over hundreds of hours | none without end; a clause in limit 2 |
 | GJ2 | what of his habit is her own doing | limit 6 widened; it hardly confirms itself |
+
+## Short-operation round GK (candidates/op-round-GK/) (the double entry, and the long doubt; design only; table written by the coordinator from one critique, added 2026-12-28T05:18:07Z)
+
+**Round GK (2 designers; 1 critic CCGK1; nothing trained). Carried on: no symbol or count changed; one sentence in limit 2; about 1,911 learned (Report 188). GJ1's q(Q − q)/9 corrected.**
+
+| Id | The idea | Notes |
+|---|---|---|
+| GK1 | which sums about him always fit | 53, weighted, no others; three wrong divisions move her |
+| GK2 | what a thing she can never make out leaves behind | a trace where looks tell little; two widths open |
