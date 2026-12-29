@@ -136,7 +136,7 @@ One heavy evening gives R further ones, those R² more, and so on: over as long 
 
 And they do not come at once: of the first R, H₃₀/7.576 = 3.995/7.576 = about half fall within a month, the others later, when she thinks it is long over.
 
-**What ends it** is what nobody foresaw. When she is deep in it (p = .8) and D² is three times the ordinary spread, a further heavy evening weighs 1 + 3 · .2 = 1.6, a good one 1 + 3 · .8 = 3.4. *One good evening out of the blue weighs as much as two heavy ones.* The deeper she is in it, the more a visit counts. A single kind day does not end it; two or three do.
+**What ends it** is what nobody foresaw. When she is deep in it (p = .8) and D² is three times the ordinary spread, a further heavy evening weighs 1 + 3 · .2 = 1.6, a good one 1 + 3 · .8 = 3.4. *One good evening out of the blue weighs as much as two heavy ones.* The deeper she is in it, the more a visit counts. A single kind day still does not end it: if all older moments together weigh 12, p goes from .80 to .8 · 12/(12 + 3.4) = .62.
 
 **In people.** Low mood ends by chance, by visits, by being got to act (evidence/03). With a partner who was felt as a strain, bad feeling went over into the next day (.03), with others not (−.003); this did not hold once personality was counted in (R06.7). *Against a strong loop:* most people do the opposite when they are low and choose what lifts them (Taquet 2016, 28,000 people, abstract). In those who have had a depression this steadying was nearly gone (.03 against .68; Taquet 2020, abstract). The lines have both: a greater lack favours deeds that used to end it, through u; and u for these deeds sinks when *lately* they did not help. That would be the way from the first kind of person to the second.
 
@@ -152,8 +152,8 @@ And they do not come at once: of the first R, H₃₀/7.576 = 3.995/7.576 = abou
 
 1. **A row of cheap refusals makes her press more** (.25 to .40). The term that gives her a mood is the term that does this. I cannot have one without the other; that is HD2's question.
 2. **The really terrible fades like the trifling.** It is heavier, but it halves by the same law. At home, a year on, she has nearly lost it.
-3. **What is still open does not hold her.** After exam marks people's mood was shifted for about ten days and fell nearly in a straight line (D'Ottone 2026, 821 students). Mine is down to a third on day three. A mark goes on counting; my lines know only what is reported.
-4. **Surprise may be the wrong weight for days.** In that study the surprise added nothing once the feeling and the mark were known.
+3. **What is still open does not hold her.** After exam marks people's mood was shifted for about ten days (D'Ottone 2026, 821 students; fitted with a straight line, so the shape is not known). Mine is down to a third on day three. A mark goes on counting; my lines know only what is reported.
+4. **Surprise may be the wrong weight for days.** In that study the surprise had no reliable share of its own once the feeling and the mark were known.
 5. **Her mood does not colour everything.** Between the things that wake it there is nothing. In people a mood reaches things that have nothing to do with it.
 6. **Love that comes and goes is engraved deeper than love that stays.** An evening of making up corrects her more than the hundredth quiet one. Bitter, probably true of people, and to be watched.
 
@@ -161,11 +161,11 @@ And they do not come at once: of the first R, H₃₀/7.576 = 3.995/7.576 = abou
 
 ## 6. How living changes her
 
-By moments that join. What is new: *she never becomes stiff.* On the page one more moment among n shifts things by 1/n, so after ten years nothing moves her. Here the newest of n daily moments weighs 1/Hₙ: .15 after one year, .12 after ten. Ten years hardly make her harder to move than one.
+By moments that join. What is new: *she never becomes stiff.* On the page one more moment among n shifts things by 1/n, so after ten years nothing moves her. Here the newest of n daily moments weighs 1/Hₙ: .15 after one year, .11 after ten. Ten years hardly make her harder to move than one.
 
 **It rests on:** steep loss at first and then ever flatter, in memory (R17.1), in mood after a break-up (R10.2) and after a death; and on the world itself. Of the people someone last met r days ago, the odds of meeting them today were .63 · r^(−.91) (Pachur 2014, 40 people, 100 days, read in good part); for people met often the power was 1.08, for others .60. *How readily he comes to her would then be how likely he is to come.* **Against it:** over 916 sets of data no one curve of forgetting wins, and a power is seldom the best (R17.2). Fewer surprises, smaller marks: so she settles with someone steady, and any break in the steadiness opens her again.
 
-What is spread over days should last longer than the same at once (E9). Partly so here: seven days of a week are left at .10 after a week, seven like moments on one day at about .11. No difference worth naming; so *no.*
+What is spread over days should last longer than the same at once (E9). *It does not here:* a heavy week stands at .10 a week later, seven like moments all on its last day at (7/7)/7.576 = .13. If anything it is the wrong way round.
 
 ## 7. Nearest relatives
 
