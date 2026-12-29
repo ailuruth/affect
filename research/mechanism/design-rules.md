@@ -216,3 +216,13 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Does the printed middle lie in the middle of its printed range?** (CCGS3)
 - **An ordinary human already has needs.** What is learned from recordings holds them; add only what differs (CCGS6).
 - **A number from a large study is given with the group it came from** (CCGS5).
+
+**Added after round GT (2026-12-29)**
+- **Not every need fills by a clock.** Take how each runs from inner-life.md, section 3.
+- **Time alone never raises a lack without a ceiling** (CCGT3).
+- **The table of what feeds what is fixed before any sum is made with it** (CCGT4, CCGT6).
+- **The provoking test has a sixth point:** a kind bid is better for her than a hurt (CCGT3; the rule it needs is a choice).
+- **A place without a source stays still** (GT10).
+- **She feels mostly how a lack stands; she acts on where it is heading** (CCGT5).
+- **Seven designers who read the same draft do not confirm it by agreeing** (CCGT6).
+- **Every sum is written out with its formula and each value;** no functions on a calculator (CCGT3).

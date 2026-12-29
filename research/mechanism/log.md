@@ -898,3 +898,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-29T06:39Z operator decision, change of centre: her inner life is the centre; the full set of human needs; Principle 6 amended (brief.md, D190; problem-core-operation.md, last section; K4, K4b, L25 revised). All six critiques of round GR are in (CCGR1–CCGR6). Round GS turns to needs and mood (12 designers and readers, then 6 critics). Report 194 follows.
 - 2026-12-29T06:49Z Report 194: round GR (GR1–GR12, CCGR1–CCGR6); GR1 repaired, half of GR11 and GR12 adopted; summary rewritten for the change of centre. Round GS running; GS11 is in.
 - 2026-12-29T07:24Z Report 195: round GS (GS1–GS12, CCGS1–CCGS6) done; evidence/03 written; operation.md unchanged. Round GT running (GT1–GT5 in, CCGT1 and CCGT2 at work, GT6–GT12 building).
+- 2026-12-29T07:52Z Report 196: round GT (GT1–GT12, CCGT1–CCGT6) done; joint form in inner-life.md; round GU follows.

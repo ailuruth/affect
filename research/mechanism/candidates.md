@@ -2347,3 +2347,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GS10 mood | CCGS6 | law replaced by one joint law | directions had names; days store not supported as a number |
 | GS11 what we already have | CCGS1 | four ideas free again, not eight | four keep other faults |
 | GS12 the first shape | CCGS6 | base for GT6 | two operations; the tilt twice too strong |
+
+## Round GT (candidates/op-round-GT/) (five readings, seven designs of the centre; table written by the coordinator from six critiques, added 2026-12-29T07:52:34Z)
+
+**Round GT (12 files; 6 critics CCGT1–CCGT6; nothing trained). Report 196; the joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GT1 caring for someone | CCGT1 | carried, corrected | the slow gauge would have paid her for worrying you |
+| GT2 moving, keeping clean | CCGT2 | carried, corrected | no clock of movement in people |
+| GT3 time to oneself | CCGT1 | no need of its own | made of rest, own will and unwelcome company |
+| GT4 illness, meaning, beauty, fairness | CCGT2 | carried, corrected | its healing time holds for one injection only |
+| GT5 a life of her own | CCGT2 | options for you, wording corrected | the smaller trial coached people toward company |
+| GT6 the first shape repaired | CCGT3 | **base** (frame) | lacks grew without a ceiling |
+| GT7 the whole of her | CCGT3 | part | two parts, honestly not one |
+| GT8 one line for all needs | CCGT4 | **base** (line and table) | forbids something only if the pairs are fixed beforehand |
+| GT9 him | CCGT4 | part | absence explains parting and return, not being together |
+| GT10 what living leaves | CCGT5 | rule and table carried | salt and the wish to be of use wait |
+| GT11 the body's household | CCGT5 | parts, with six repairs | "it gets met" ranked the angry man above the calm one |
+| GT12 the ground | CCGT6 | reserve | tanks and habits are wrong in kind |

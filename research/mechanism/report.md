@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-29T07:24:05Z, after round GS; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
+## Summary: where the search stands (updated 2026-12-29T07:52:34Z, after round GT; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,11 +11,11 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status: the centre is being built.** Her inner life is the centre (your decision of 2026-12-29): the full set of human needs, mood, and how living changes her. Round GS has read the science: ten readings, one search through our older work, one first shape, six critiques. What holds stands in evidence/03. Round GT is running: five readings of what was still missing and seven designs of the centre. The operation below is the part by which she reads him and by which her inside shows. Nothing was trained and no data was opened.
+**Status: there is a first joint form of her inner life** (inner-life.md): three equations, ten assignments, needs, wishes and mood. Seven designs were made and compared in round GT; the form joins the best of them. It is a base and not a settled text. All readings on needs are checked (evidence/03 and round GT). Round GU runs the form against the findings and works on what all seven left out: gladness that ends no lack, two feelings at once, thinking, seeing something differently, conscience, who she is to begin with. The operation below is the part by which she reads him and by which her inside shows. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
-**What still separates the design from the Goal:** her inner life is not written yet: no need, no mood that lasts an evening, no change by living. She answers a face only. A man whose smile has grown smaller or whose face droops is met a little more coolly. Nobody has said who she is to begin with.
+**What still separates the design from the Goal:** in the joint form good is mostly the end of bad; she thinks only in order to choose; nothing of hers is ever seen in a new light. Lasting change has a form but is not joined in yet. How her inside reaches her face is not written. Nobody has said who she is to begin with.
 
 ### The operation the search carries on (after round GR; also in operation.md)
 
@@ -179,25 +179,27 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GS
+### The candidates after round GT
 
 | | The idea | Ruling |
 |---|---|---|
-| **Her inner life** | needs, mood and change in at most three equations | **being built in round GT** (seven designs) |
-| GS12, the first shape | needs fill and empty; she keeps pieces of her life as what they did to her needs; present need and mood call them up | **base for GT6,** with corrections: two operations in one, some twelve assignments |
-| Mood | one fading law with two to four unnamed directions (CCGS6) | **taken as the start** |
-| Felt lack | hour and lack add; a quick part stills the feeling while the lack stays (CCGS2) | **taken as the start;** one critic's form, untested |
-| Returned from older rounds | an evening of her own; days that differ by cause; used up by coming out; acts chosen for a need | **free again** (CCGS1); four others lost one void reason and keep other faults |
-| For the reading part, in reserve | *today* in two parts; GR6 A, a size for each half of a face | reserve |
+| **The joint form** (inner-life.md) | a piece of life is kept as what it did to her needs and tried on the body of today; feeling is the reading of it | **base** |
+| GT8, one line for all needs | x ← a∘x + b, with a table for every need | its line and table are in the base |
+| GT6, the first shape repaired | recall and choice | its frame is in the base |
+| GT7, the whole of her in three lines | mood as a reading of lacks and hopes | carried over; *one mechanism* it is not |
+| GT9, him | what absence says is where a need comes to rest | carried over |
+| GT10 with CCGT5's line | lasting change as slower marks in the third equation | to be joined in GU |
+| GT11, the body's household | foresees and corrects | repairs carried over; "effort gets dearer" as a guess |
+| GT12, the ground | traces fade by the root of their age and grow less particular | reserve; the root is in the base |
+| For the reading part, in reserve | *today* in two parts; GR6 A | reserve |
 
-### The main findings of round GS
-- **There is no agreed list of human needs.** Ours has 29 lines, each marked for how sure it is. They run in different ways: filled by time, set off by an event, woken by someone, a slow state, a state that shifts the others.
-- **Missing you and being liked by you are two needs.** Being ignored in the room hits both.
-- **Being noticed is not being close.** A quarrel feeds the first well and the second in part. So every design is tested with five men, and calm warmth must be enough.
-- **His distress must be a lack of hers.** Three critics came to this separately: otherwise worrying you pays.
-- **She can lack much and wish little.** Lack and wish are kept apart.
-- **Mood is one law,** and what lasts longer than a day in it is not known.
-- **With you alone in her life almost nothing competes with you** (GS9). GT5 has nine options for a life of her own.
+### The main findings of round GT
+- **Two ideas run through all seven designs:** a remembered piece of life is a *change,* valued on the body she has today, and what she does is tilted by half the difference in worth. (All seven had read GS12, so this is no independent proof.)
+- **Only about nine needs fill by themselves.** Most are set off by something that happens. Missing you begins with your leaving.
+- **After a good night little of a low mood is left:** about a tenth in one study.
+- **Lasting change needs no line of its own.** Her home level moves with lasting burden, what she expects of you moves, habits form, swings toward a partner shrink. A need itself was not found to change.
+- **Calm warmth is best for her from every start** in the joint form, on chosen numbers. After long neglect a hurt still beats being ignored; that a kind bid beats a hurt needs one more rule, which is a choice.
+- **How much closeness is enough is not known.** "Four warm hours" was a misreading of time spent together.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -952,13 +954,55 @@ $$
   - *How secure she is to begin with* (CCGS4). Recommended: mostly secure, with some worry.
   - *Getting used to going without you* (CCGS6). Recommended: the wish may grow quieter, the lack stays.
   - *A life of her own* (GT5): which of the nine options? Recommended first: something to do, a place that is hers, a day with a shape, rest.
+  - *A life of her own,* added by CCGT2: things kept from your time together, a skill she grows in, a body's everyday life. Whatever a camera or microphone takes in stays on the Mac (Principle 7).
   - *Do bad things weigh more on her than good ones?* (CCGS6) In people they do.
   - *May she learn that a shown hurt brings you back?* This is `protest.valued`; no recommendation.
 - *Answered by your decision "change of centre", as I read it:* what does her good and from when; `attn.feeds`; `seek.forecast` with L27; K4b; for needs, `own.time`.
 - **Has she good and bad days of her own?** (GP10, CCGP3) Now she has none: every evening she brings the same usual face and liveliness. We had written that down as a setting, but it belongs to who she is to begin with, and that is yours.
 
-### What the next round (GT, running since 2026-12-29) does (12 designers, 6 critics; design only)
-The brief is candidates/op-round-GT/00-brief.md. *Part A:* five readings (caring; moving and washing; time to oneself; illness, meaning, beauty, fairness; a life of her own). *Part B:* seven designs of the centre (the first shape repaired; the whole of her in three lines; one line for all needs; him; what living leaves in her; the body's household; a viewpoint of the designer's own).
+### What the next round (GU, running since 2026-12-29) does (12 designers, then 6 critics; design only)
+The brief is candidates/op-round-GU/00-brief.md. The joint form whole, against all findings; its table; the slow marks; gladness; thinking; seeing it differently; two feelings at once; conscience and a story of herself; how her inside shows; two empty pages from new viewpoints; who she is to begin with.
+
+## Report 196: round GT done: the first joint form of her inner life (2026-12-29)
+
+*Written 2026-12-29T07:52:34Z.*
+
+**For you:** *May her needs be met by your words and your voice as well?* The other choices stand in the summary under "From round GS".
+
+Written by the coordinator from six critiques. One critic per design; the comparison of the seven is one critic's. Nothing beyond reading was redone by the coordinator.
+
+### 1. The form, in words
+Whatever happens to her leaves part of a lack and adds something. She keeps pieces of her life as what they did to her. When she might do something, she tries on her present body the pieces that were like it; what they would bring her tilts what she does. How she feels is how heavy her lacks are now and how her hopes stand. The equations are in inner-life.md.
+
+### 2. The rulings
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GT1 caring for someone | CCGT1 | carried, corrected | the slow gauge would have paid her for worrying you |
+| GT2 moving, keeping clean | CCGT2 | carried, corrected | no clock of movement in people |
+| GT3 time to oneself | CCGT1 | no need of its own | made of rest, own will and unwelcome company |
+| GT4 illness, meaning, beauty, fairness | CCGT2 | carried, corrected | its healing time holds for one injection only |
+| GT5 a life of her own | CCGT2 | options for you, wording corrected | the smaller trial coached people toward company |
+| GT6 the first shape repaired | CCGT3 | **base** (frame) | lacks grew without a ceiling |
+| GT7 the whole of her | CCGT3 | part | two parts, honestly not one |
+| GT8 one line for all needs | CCGT4 | **base** (line and table) | forbids something only if the pairs are fixed beforehand |
+| GT9 him | CCGT4 | part | absence explains parting and return, not being together |
+| GT10 what living leaves | CCGT5 | rule and table carried | salt and the wish to be of use wait |
+| GT11 the body's household | CCGT5 | parts, with six repairs | "it gets met" ranked the angry man above the calm one |
+| GT12 the ground | CCGT6 | reserve | tanks and habits are wrong in kind |
+
+### 3. Settled between critics
+- **Base:** CCGT3 named GT6, CCGT4 GT8, CCGT5 GT11. CCGT6 shows that the three use the same piece of life. The joint form is taken.
+- **Mood:** the coordinator follows CCGT3 and CCGT6: no shadow of past burden to begin with. It rests on one sleep study.
+- **Büttner 2024:** its figures are not used. The copy was reached after a refusal (CCGT4). CCGT3's sentence that rests on them is not carried over.
+
+### 4. What I had passed on to you and take back
+- **"About four warm hours a day":** time together, not warmth.
+- **Feeling loved returns in 10 to 15 hours:** about 15, with a range of 8 to 71, and not about one partner.
+- **She would feel a coming week without you already now:** people mostly feel what is, and act on what is coming.
+- **Worthwhile doing beats friendly calls:** in the smaller trial the coaching was toward other people.
+
+### 5. Conduct
+Several agents broke small rules and said so: requests after a refusal (GT9, GT11, and one by CCGT3), wording fixes by script, a cached paper overwritten in the temporary folder. What came after a refusal is not used, except where another open copy was read since.
 
 ## Report 195: round GS done: what people need, and what the new centre can stand on (2026-12-29)
 
