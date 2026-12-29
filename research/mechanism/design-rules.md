@@ -206,3 +206,13 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Two rulers are never divided by one another** (CCGR2).
 - **Does the mean over the pieces hide one odd piece?** (CCGR1 on Cheong 2023)
 - **Would it still be true under another name?** (CCGR5)
+
+**Added after round GS (2026-12-29)**
+- A need is told by what meets it, not by whether it comes back. For each need say: what raises it (time without it, what she does, a disturbance, a chance), what in particular meets it, what only quiets it for a while, how it comes back, and what its lack does. A blank is written as a blank and puts nothing out. A mood has nothing in particular that meets it: it fades, or what feeds it ends. Time alone meets no need. Where a state passes with time, say what the time did (rest, healing, the danger being gone). If all you can name is a feeling (anger, boredom, disappointment), it is not the need: write down what is missing. *(CCGS1; it replaces "a mood dies away by itself, a need comes back by itself".)*
+- **Every design runs the five men** (critic-CCGS1.md, section 7; evidence/03, section 1), from little lack and after long neglect, and states the result.
+- **His distress is a lack of hers,** and it ends when he is better, whoever helped (CCGS1, CCGS4, CCGS6).
+- **Being able is met by reaching what she meant,** not by having any effect. **Care meets only a lack that is there** (CCGS5).
+- **What does the line pay her while she only waits?** (CCGS3)
+- **Does the printed middle lie in the middle of its printed range?** (CCGS3)
+- **An ordinary human already has needs.** What is learned from recordings holds them; add only what differs (CCGS6).
+- **A number from a large study is given with the group it came from** (CCGS5).

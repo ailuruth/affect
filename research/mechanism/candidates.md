@@ -2328,3 +2328,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GR10 other than expected | CCGR5 | sentence, term struck | it would come in under a wrong name |
 | GR11 a quiet hour | CCGR2 | **one half adopted,** one half is yours | silent lips stop |
 | GR12 the second candidate | CCGR6 | **adopted,** one repair | the same terms for every form |
+
+## Round GS (candidates/op-round-GS/) (readings for the new centre; table written by the coordinator from six critiques, added 2026-12-29T07:24:05Z)
+
+**Round GS (12 files; 6 critics CCGS1–CCGS6; nothing trained). The first round of the new centre (Report 195, evidence/03).**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GS1 which needs | CCGS1 | list of 29 lines | the entry rule would have thrown out pain and safety |
+| GS2 hunger and thirst | CCGS2 | carried, corrected | the soup experiment runs against its law; hunger over days contested |
+| GS3 sleep and tiredness | CCGS2 | carried, corrected | two speed ratios wrong; feeling reads the day, not the debt |
+| GS4 warmth, breath, pain, touch | CCGS3 | carried in part | as written, expected relief pays nothing and dread feels good |
+| GS5 one loved person | CCGS4 | carried, corrected | the low mood afterwards is not shown |
+| GS6 liked, approved, understood | CCGS4 | carried, corrected | how the wish returns is a choice |
+| GS7 desire and love | CCGS3 | carried, corrected | early love is a slow state, not a need |
+| GS8 needs of the mind | CCGS5 | carried, corrected | "held" is likely, not shown; the new needs a slow part |
+| GS9 how needs compete | CCGS5 | carried, corrected | two lacks at once have been studied in people |
+| GS10 mood | CCGS6 | law replaced by one joint law | directions had names; days store not supported as a number |
+| GS11 what we already have | CCGS1 | four ideas free again, not eight | four keep other faults |
+| GS12 the first shape | CCGS6 | base for GT6 | two operations; the tilt twice too strong |

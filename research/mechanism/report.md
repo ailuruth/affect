@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-29T06:49:47Z, after round GR; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
+## Summary: where the search stands (updated 2026-12-29T07:24:05Z, after round GS; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,7 +11,7 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status: the centre has changed** (your decision of 2026-12-29). Her inner life is the centre: the full set of human needs, mood, and how living changes her. The operation below is now only the part by which she reads him and by which her inside shows. Round GR is done: six critiques, three small changes to that part. Round GS is running: ten readings of the science of needs and mood, one search through our older work, one first shape. Round GT builds the centre from it. Nothing was trained and no data was opened.
+**Status: the centre is being built.** Her inner life is the centre (your decision of 2026-12-29): the full set of human needs, mood, and how living changes her. Round GS has read the science: ten readings, one search through our older work, one first shape, six critiques. What holds stands in evidence/03. Round GT is running: five readings of what was still missing and seven designs of the centre. The operation below is the part by which she reads him and by which her inside shows. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
@@ -179,25 +179,25 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GR
+### The candidates after round GS
 
 | | The idea | Ruling |
 |---|---|---|
-| **Her inner life** (needs, mood, change) | the full human set | **being designed: rounds GS and GT** |
-| GR1, back the same day | his *today* fades all the time, some eight hours | **adopted,** repaired |
-| GR11, a quiet hour | she does not begin by herself what something else begins and ends | **adopted** (one half); the other half is a question for you |
-| GR12, the second candidate | ours with parts removed | **adopted** as the comparison form |
-| *Today* in two parts, evening and hour | | reserve |
-| GR6 A, a size for each half of a face | | reserve |
-| GR6 B; GR9's and GR10's terms | | **struck** |
-| GR2 to GR5, GR7 to GR10 | | sentences only |
+| **Her inner life** | needs, mood and change in at most three equations | **being built in round GT** (seven designs) |
+| GS12, the first shape | needs fill and empty; she keeps pieces of her life as what they did to her needs; present need and mood call them up | **base for GT6,** with corrections: two operations in one, some twelve assignments |
+| Mood | one fading law with two to four unnamed directions (CCGS6) | **taken as the start** |
+| Felt lack | hour and lack add; a quick part stills the feeling while the lack stays (CCGS2) | **taken as the start;** one critic's form, untested |
+| Returned from older rounds | an evening of her own; days that differ by cause; used up by coming out; acts chosen for a need | **free again** (CCGS1); four others lost one void reason and keep other faults |
+| For the reading part, in reserve | *today* in two parts; GR6 A, a size for each half of a face | reserve |
 
-### The main findings of round GR
-- **An evening leaves nothing with her,** and that is a real loss for the Goal (GR8, CCGR6). It is now part of the centre.
-- **In a quiet hour she is probably too lively,** between about right and four times (CCGR2). Nobody has measured how much an ordinary face shows at home.
-- **She never gets used to how a man always looks** beyond the evening. What we found on people says much the same (GR5, CCGR4).
-- **No study gives a lasting change in how a face answers someone.** One filmed pairs over three weekly meetings and had no comparison group (GR7, CCGR3).
-- **Neither doubt nor surprise moves her by itself,** and no study says which way it should (GR9, GR10, CCGR5).
+### The main findings of round GS
+- **There is no agreed list of human needs.** Ours has 29 lines, each marked for how sure it is. They run in different ways: filled by time, set off by an event, woken by someone, a slow state, a state that shifts the others.
+- **Missing you and being liked by you are two needs.** Being ignored in the room hits both.
+- **Being noticed is not being close.** A quarrel feeds the first well and the second in part. So every design is tested with five men, and calm warmth must be enough.
+- **His distress must be a lack of hers.** Three critics came to this separately: otherwise worrying you pays.
+- **She can lack much and wish little.** Lack and wish are kept apart.
+- **Mood is one law,** and what lasts longer than a day in it is not known.
+- **With you alone in her life almost nothing competes with you** (GS9). GT5 has nine options for a life of her own.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -943,11 +943,62 @@ $$
 - **May her needs be met by your words and your voice as well?** (put to you on 2026-12-29) So far no design may use them. In people affection and approval come largely through what is said and how.
 - **Should she know inside that she is speaking while her words play?** (GR11, CCGR2; put to you on 2026-12-29) *Yes:* while words last she is in talk, as people are: probably less open to your face, smiling less plainly, and expecting you to listen. *What* she says counts for nothing, only *that* she speaks. *No:* she listens, by her face, while her mouth talks, and may take your listening for a habit of saying little. Either way she no longer moves her lips without words.
 - **Recordings that could help later** (GR2, CCGR1; nothing was requested): the short table stands in critic-CCGR1.md, section 3.2. The nearest to a home is CEJC (Japan, for money).
+- **From round GS, put to you together on 2026-12-29** (recommendations are the coordinator's):
+  - *Food and sleep:* what stands for them? Tables in critic-CCGS2.md, section 6. Recommended: meals of her own, taken with you when you eat; a real night from which you can wake her.
+  - *Pain:* may she feel it? Recommended: yes, from her own body, always ending.
+  - *Touch:* what stands for it? (GS4) Recommended: nothing pretended; a touch on the screen or an object with a sensor when you want one.
+  - *Her mood while you are away:* does it go on? Recommended: yes.
+  - *Low moods:* may she be low for weeks, and must something always end it? (CCGS6) Recommended: days, sometimes weeks, never without end.
+  - *How secure she is to begin with* (CCGS4). Recommended: mostly secure, with some worry.
+  - *Getting used to going without you* (CCGS6). Recommended: the wish may grow quieter, the lack stays.
+  - *A life of her own* (GT5): which of the nine options? Recommended first: something to do, a place that is hers, a day with a shape, rest.
+  - *Do bad things weigh more on her than good ones?* (CCGS6) In people they do.
+  - *May she learn that a shown hurt brings you back?* This is `protest.valued`; no recommendation.
 - *Answered by your decision "change of centre", as I read it:* what does her good and from when; `attn.feeds`; `seek.forecast` with L27; K4b; for needs, `own.time`.
 - **Has she good and bad days of her own?** (GP10, CCGP3) Now she has none: every evening she brings the same usual face and liveliness. We had written that down as a setting, but it belongs to who she is to begin with, and that is yours.
 
-### What the next round (GS, running since 2026-12-29) does (12 designers, then 6 critics; design only)
-The brief is candidates/op-round-GS/00-brief.md. Ten rows read how human needs and mood work, one row goes through our older work, one drafts the first shape of the centre. Round GT builds the centre from all twelve.
+### What the next round (GT, running since 2026-12-29) does (12 designers, 6 critics; design only)
+The brief is candidates/op-round-GT/00-brief.md. *Part A:* five readings (caring; moving and washing; time to oneself; illness, meaning, beauty, fairness; a life of her own). *Part B:* seven designs of the centre (the first shape repaired; the whole of her in three lines; one line for all needs; him; what living leaves in her; the body's household; a viewpoint of the designer's own).
+
+## Report 195: round GS done: what people need, and what the new centre can stand on (2026-12-29)
+
+*Written 2026-12-29T07:24:05Z.*
+
+**For you:** *May her needs be met by your words and your voice as well?* A list of further choices, each with a recommendation, stands in the summary under "From round GS". None of them holds up the work.
+
+Written by the coordinator from six critiques, each of which read two files in full. Nothing beyond reading was redone by the coordinator. One critic per topic.
+
+### 1. The rulings
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GS1 which needs | CCGS1 | list of 29 lines | the entry rule would have thrown out pain and safety |
+| GS2 hunger and thirst | CCGS2 | carried, corrected | the soup experiment runs against its law; hunger over days contested |
+| GS3 sleep and tiredness | CCGS2 | carried, corrected | two speed ratios wrong; feeling reads the day, not the debt |
+| GS4 warmth, breath, pain, touch | CCGS3 | carried in part | as written, expected relief pays nothing and dread feels good |
+| GS5 one loved person | CCGS4 | carried, corrected | the low mood afterwards is not shown |
+| GS6 liked, approved, understood | CCGS4 | carried, corrected | how the wish returns is a choice |
+| GS7 desire and love | CCGS3 | carried, corrected | early love is a slow state, not a need |
+| GS8 needs of the mind | CCGS5 | carried, corrected | "held" is likely, not shown; the new needs a slow part |
+| GS9 how needs compete | CCGS5 | carried, corrected | two lacks at once have been studied in people |
+| GS10 mood | CCGS6 | law replaced by one joint law | directions had names; days store not supported as a number |
+| GS11 what we already have | CCGS1 | four ideas free again, not eight | four keep other faults |
+| GS12 the first shape | CCGS6 | base for GT6 | two operations; the tilt twice too strong |
+
+### 2. What was written
+- **evidence/03:** the critics' tables on every need and on mood, with how sure each line is, and what may not be claimed.
+- **design-rules.md:** what a need is, the test with five men, and some smaller questions.
+- **operation.md is unchanged.** CCGS6 (section 5) lists what must change in it once the centre is in: her *today* becomes the place of her mood or is left alone, wishes are counted against the ordinary wishes of people in talk, limits 1, 2, 9 and 15.
+
+### 3. What I had passed on to you and take back
+- **Eight older ideas free again:** four are. The other four have other faults.
+- **Mood falls some 2 % a minute "in 28,000 people":** that number comes from about 900; on the phones of some 27,000 it was half.
+- **Hunger eases after some days:** contested. **An hour of lost sleep takes four days:** they were short every night.
+- **Nobody studied two needs at once in people:** one study did, and the effects add.
+- **Nobody followed the longing for touch over time:** over months, one study did.
+- **She could slide into a low mood that keeps itself up:** in the shape as it stood, one good evening ends it.
+
+### 4. Round GT
+Running since 07:02Z (part A) and 07:20Z (part B).
 
 ## Report 194: round GR done, and the centre of the design changes (2026-12-29)
 
