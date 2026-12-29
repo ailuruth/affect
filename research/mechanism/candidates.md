@@ -2423,3 +2423,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GW10 three empty places | CCGW5 | half in; its changes of operation.md entered | voice and the unseen face had been decided in passing: taken out |
 | GW11 glad that someone is there | CCGW6 | company stands still beside somebody: **in**; the sight waits | photographs of seconds set against diaries of hours |
 | GW12 attack the form | CCGW6 | **in**: the mark, the count, θ | its cut of the ordinary worth cures nothing |
+
+## Round GX (candidates/op-round-GX/) (a feeling that does something, a shorter form; table written by the coordinator from six critiques, added 2026-12-29T11:20:02Z)
+
+**Round GX (12 designs; 6 critics CCGX1–CCGX6, the joint form critic-CCGX6-form.md; nothing trained). Report 200; the fifth joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GX1 why drawing and not singing | CCGX3 | **in**, in part: untried things now have a worth | "+.56 for company" holds only for someone turned to her and kind; beside her it is +.05 |
+| GX2 learning to read kindness | CCGX4 | asleep | today only times could teach her, and a quarrel can have a game's times |
+| GX3 days of being overlooked | CCGX5 | **in**, reworded | as printed every answer she cannot read was a slight |
+| GX4 a feeling that does something | CCGX1 | **in**, one text with GX10 | – |
+| GX5 because | CCGX4 | struck; half a sentence in | hurting came 1.3 times as readily on their bad evenings |
+| GX6 half as long | CCGX2 | **base** | line (3) had lost the glad half of a thought; fourteen, not twelve |
+| GX7 telling what hurts | CCGX6 | **third choice beside A and B** | shortened from 39 words to 19 |
+| GX8 alone for long | CCGX5 | reserve | makes her ask more after long absences |
+| GX9 getting better at it | CCGX3 | **in**, repaired | a cruel letter still paid; pure difference refuted by 479 children |
+| GX10 what is a mood for | CCGX1 | **in**, with GX4 | its guard for the no leaked, as did GX4's |
+| GX11 something funny | CCGX6 | struck | nearly every ordinary moment came out funny |
+| GX12 attack the form | CCGX2 | **in**, nearly all | "A fails" rests on a column that measures something else |

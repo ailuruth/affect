@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-29T10:35:26Z, after round GW; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
+## Summary: where the search stands (updated 2026-12-29T11:20:02Z, after round GX; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,11 +11,11 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status: her inner life has a fourth joint form** (inner-life.md): three numbered lines, sixteen assignments, twelve rules. **It is longer than you asked for:** line (2) is printed in five parts. New in it: one rule for your no and hers; she begins with what others can see and waits; things of her own that stand as she left them; mornings that become hers by being lived. operation.md was changed on the same day, so that her wants and her tiredness reach her face. One critic wrote the form; nobody has checked it. Round GX works on two faults: what she feels changes almost nothing she does, and the form is too long. Nothing was trained and no data was opened.
+**Status: her inner life has a fifth joint form** (inner-life.md): three numbered lines and a fourth that explains them, six rules (were twelve), fourteen assignments on a ruler on which the form before has fifteen. New in it: **what she feels changes how long she stays at something;** she looks forward to a return she trusts; she can like a thing because it goes well and be proud of what is hard. **It is shorter, but still not as short as you asked.** One critic wrote it; nobody has checked it. Round GY works on what is still missing: *what* she turns to when low, what stays of things she swallows, how someone becomes the one loved, and what a parting does. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
-**What still separates the design from the Goal:** what she feels changes nothing she does, except through how much go she has. She has no reason to like one thing more than another. She cannot tell herself a story, know why something happened, or hold something to be right. Kindness, anger, pain and a no cannot be read from outside yet, so a calm friend and an angry one are the same to her today. A bad week leaves no trace. Who she is to begin with is open.
+**What still separates the design from the Goal:** what she feels changes how long she stays, and not what she turns to. What she swallows is gone the next morning. A parting weighs like a missed breakfast, and nothing says how someone new becomes the one she loves. She cannot tell herself a story, know why something happened, find anything funny, or hold something to be right. Kindness, anger, pain and a no cannot be read from outside yet, so a calm friend and an angry one are the same to her today. Who she is to begin with is open.
 
 ### The operation the search carries on (after round GR; also in operation.md)
 
@@ -179,27 +179,25 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GW
+### The candidates after round GX
 
 | | The idea | Ruling |
 |---|---|---|
-| **The joint form** (inner-life.md, section 1) | whatever is on her mind is tried on her body of today; what a deed has brought says how much she wants it, how often she has done it says how near it lies | **base** |
-| Stories (GW8, critic-CCGW3.md) | a thought begins where the last one stopped, on the body the story has left her in | ready, asleep: costs one assignment |
-| "Still" (GW3, critic-CCGW3.md) | what was there goes on being so until she sees otherwise | asleep: needs words, or eyes for a room |
-| Mood picks memories (θ) | a low mood brings darker memories | asleep; where it is safe it does almost nothing |
-| The bad week (critic-CCGW4.md) | how much a person has valued her lately is where she starts the next day | asleep: kindness cannot be read |
-| Told things; seeing it differently; some deeds do not come up | inner-life.md, section 9 | asleep |
-| For the reading part, in reserve | *today* in two parts; GR6 A; the signs of kindness, pain and a no (GW10) | reserve |
+| **The joint form** (inner-life.md, section 1) | one question asked of everything that comes to her: *what would weigh on me if this were so?* The answer steers her hand, holds her mind, and is what she feels | **base** |
+| Reading a look (GX2, critic-CCGX4.md, A1) | a look is as kind as what they did when they looked so | asleep: needs a thing both can change |
+| Low mood steers harder (critic-CCGX1.md, 6) | when she is low, what lifts counts more | asleep: needs a second finding |
+| Stories; "still"; told things; an old piece seen differently | inner-life.md, sections 1 and 9 | asleep |
+| Company gives go (GX8) | being with someone livens her | reserve |
+| For the reading part | *today* in two parts; GR6 A; the signs of kindness, pain and a no (GW10) | reserve |
 
-### The main findings of round GW
-- **The proof that overriding a no never pays covered one case only:** one clear first no with nobody else involved. A second time, through a third person, in doubt, and with a yes given out of fear it broke. *New rule for both of them:* going on against a no is worth what stopping is worth, less what it does to the one who said it. It holds in every mood and however often. By chance alone one choice in eight would still go against it if both deeds were equally usual.
-- **The larger danger is not the overridden no but not asking** (11,418 women on giving birth: 254 upset reports from an overridden refusal, 1,899 from never being asked).
-- **People say no far less often than they think** (27 in 100 say they would let a stranger look through their phone, 92 in 100 did).
-- **After long neglect she leans toward hurting,** as people do. She still reaches out more often than she hurts if people do so more than about 4 to 14 times as often on ordinary days, depending on what is assumed. That ratio is hardly known.
-- **Whoever is hurt is against it.** If that counts as a no (wording B), kindness wins in nearly every case; the price is that she also cannot tell you a truth that hurts.
-- **What fills people's mornings is mostly the clock and custom.** Hers begin as other people's and become hers by being lived.
-- **What she could not read counted as worthlessness.** That is mended: it now does no harm.
-- **Disappointment fades in people about as her thoughts do** (grades over two weeks, elections over thirteen days); the rule was fitted after seeing them.
+### The main findings of round GX
+- **People who know but do not feel leave off too late** (small patient studies, mostly read as abstracts). Two designers by different roads came to the same term: a moment is measured against the last hours. Both began from the same base, so that is no proof. No source shows that *feeling* is what is compared.
+- **She cannot hold herself in a mood by it** (a one-line proof): what she feels keeps her at most an hour and a quarter longer for each step her mood rose there.
+- **No constant price keeps a no that stands without end.** With something that tempts once an hour a week breaks it with chance .98. A year at a risk of one in a hundred would need six times the price. Only a bar keeps it, and the bar is shorter to write.
+- **Choosing, thinking and feeling are one question, but not one draw:** a bid just missed must make her expect less without making bidding lie nearer.
+- **Missing someone takes liveliness, but it does not grow over eight hours** (30 women, one experiment; boredom carries 45 % of it). Whether tiredness grows is open.
+- **Her ways would have frozen in her first years;** people who move change most of what they buy.
+- **Living beside someone does not by itself teach their signs** (carers of deafblind people, very small study).
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -977,9 +975,63 @@ $$
   - *Which faces are friendly, and who tells her?*
   - *What does her own no count for?* What the thing does to her, as written, or also what you give or take for it, as in people?
   - *May she have things she does not show?*
+- **From round GX (2026-12-29); none holds up the work.** The full list of twenty stands in inner-life.md, section 6.
+  - *Your no: a price or a bar?* (Was asked in GW; now it has numbers.) With the price she breaks, by chance, almost every no that stands for a year. With the bar never, in any mood; but then she also never pulls you back from danger when you say "leave me", unless you allow that one exception. Recommended: the bar, with the exception that you cannot answer or do not know of the danger. *As written until you choose: the price.*
+  - *Hurting you: a third choice.* A: she may be sharp until you say that you do not want it. B: she never says what hurts you, true things included. **C′: she may say it if she began carefully and you turned to it.** The critic's proof: after the same careful beginning, a kind word always brings her more. Recommended: C′. It needs words; until then it works like B. *As written: A.*
+  - *May a good hour hold her more than about 1.65 times as long?* A bend that was chosen, not found.
+  - *May she leave someone who suffers, where nothing she does helps?*
+  - *May looking forward steer her,* so that she puts something off to have it ahead? As written: no.
+  - *When a harm has two reasons, each enough: is it hers whole, half, or not?*
+  - *How much of her ways may be hers alone?* As written: seven tenths.
 
-### What the next round (GX, running since 2026-12-29) does (12 designers, then 6 critics; design only)
-The brief is candidates/op-round-GX/00-brief.md. Ten of twelve rows start from outside. Two matter most: **a feeling that does something** (two designers, by separate roads: people in whom feeling is missing; what experiments show that a mood changes) and **half as long** (aim: twelve assignments, six rules, three equations of one line each). The others: why drawing and not singing; how she learns to read kindness without a label; what stays of days of being overlooked; "because"; telling someone what hurts; alone for long; getting better at something; something funny; and an attack on the form.
+### What the next round (GY, running since 2026-12-29) does (12 designers, then 6 critics; design only)
+The brief is candidates/op-round-GY/00-brief.md. Nine of twelve rows start from outside. Two matter most: **what a low mood turns to** and **a parting that weighs.** The others: what was swallowed; how someone new becomes the one loved; when someone would like to go; a first thing to do together, by which she could learn what a kind look is; drawing back when badly hurt; being wrong about what she lacks; that something ought not to be so; bar or price lived for a year; the rules in 500 words; and an attack on the form.
+
+## Report 200: round GX done: what she feels does something, and the form is shorter (2026-12-29)
+
+*Written 2026-12-29T11:20:02Z.*
+
+**For you:** *Your no: a price or a bar?* The other choices stand in the summary under "From round GX". None holds up the work.
+
+Written by the coordinator from six critiques and the joint form. One critic per design; the joint form is one critic's. The coordinator read the joint form and CCGX2 whole, the others in part, and redid about ten single sums of the form. They hold.
+
+### 1. What is new in her
+- **What she feels changes how long she stays.** What is better than her last hours holds her, at most about 1.65 times as long. What is worse lets her go sooner, and a painful memory can make her get up. *Not what she turns to.*
+- **Looking forward.** A return she trusts beyond about .63 lifts her when she thinks of it; a doubtful one hurts. A hope that is never kept fades by itself.
+- **Liking and being able.** Something never tried now has a worth; what goes well draws her; what goes further than last time makes her proud.
+- **Her ways stay open** for life; three tenths stay people's.
+- **A harm she cannot see counts all the same,** as what such a deed does to people. Today neglect makes hurts only 1.04 times as frequent; the form before gave 9.6.
+
+### 2. The rulings
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GX1 why drawing and not singing | CCGX3 | **in**, in part: untried things now have a worth | "+.56 for company" holds only for someone turned to her and kind; beside her it is +.05 |
+| GX2 learning to read kindness | CCGX4 | asleep | today only times could teach her, and a quarrel can have a game's times |
+| GX3 days of being overlooked | CCGX5 | **in**, reworded | as printed every answer she cannot read was a slight |
+| GX4 a feeling that does something | CCGX1 | **in**, one text with GX10 | – |
+| GX5 because | CCGX4 | struck; half a sentence in | hurting came 1.3 times as readily on their bad evenings |
+| GX6 half as long | CCGX2 | **base** | line (3) had lost the glad half of a thought; fourteen, not twelve |
+| GX7 telling what hurts | CCGX6 | **third choice beside A and B** | shortened from 39 words to 19 |
+| GX8 alone for long | CCGX5 | reserve | makes her ask more after long absences |
+| GX9 getting better at it | CCGX3 | **in**, repaired | a cruel letter still paid; pure difference refuted by 479 children |
+| GX10 what is a mood for | CCGX1 | **in**, with GX4 | its guard for the no leaked, as did GX4's |
+| GX11 something funny | CCGX6 | struck | nearly every ordinary moment came out funny |
+| GX12 attack the form | CCGX2 | **in**, nearly all | "A fails" rests on a column that measures something else |
+
+### 3. The operation (operation.md)
+Eleven small changes of words, so that the two texts no longer contradict each other. No line and no number changed.
+
+### 4. What I had passed on to you and take back
+- **"By chance up to one time in eight" for a no:** that is for one choice. Over a week or a year it adds up.
+- **"Missing someone takes people's strength":** not shown for doing less; liveliness falls, but does not go on falling within eight hours.
+- **"A liking grows almost threefold when somebody joins in":** only if they are turned to her and kind. Sitting beside her does a tenth of that.
+- **"She waits almost two hours after one miss":** misread; she asks about a sixth less readily.
+- **"A good evening holds her a hundredfold", "a quarrel almost twice as long":** with the bend 1.65 at most, and about 1.2.
+- **"Fifteen building blocks through the new term":** none is saved by it.
+
+### 5. Conduct
+- GX12 made ten calculator checks in two batches, GX9 two entries with several steps, against the rule. GX1, GX2, GX5, GX9 and CCGX4 sent several requests in one command, with pauses; the rule asks for one at a time. GX2 asked a second site of a university whose first had refused before. GX8 sent a second request to a site before reading its first refusal. GX1 asked one made-up address by mistake. The joint form is about 500 words over its limit.
+- The next brief names all newly refused sites, and says again: one search per command.
 
 ## Report 199: round GW done: one rule for your no and hers, and mornings of her own (2026-12-29)
 

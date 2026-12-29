@@ -258,3 +258,14 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Whatever would decide an operator's question in passing is taken out** (voice, unseen face, wording A or B).
 - **Sixteen assignments are the ceiling; every new rule replaces an old one** (coordinator, from the operator's "at most three equations").
 - **Ask of every part: take it out, what does she do differently?** If nothing, it offends Principle 5.
+
+**Added after round GX (2026-12-29)**
+- **Two assignments counts are compared only on the same ruler;** say which (CCGX2).
+- **A chance per choice is always also said for an evening, a week and a year** (GX12, CCGX2).
+- **Two repairs that are each right can undo each other:** whoever joins them redoes the sum the first repair was made for (CCGX6: share and loss).
+- **Agreement between two designers who start from the same base is no proof** (coordinator).
+- **What eases a harm on somebody's bad day makes hurting them cheap on that day** (CCGX4).
+- **A term that says how long never says where to;** say of each part which of the two it does (GX4).
+- **What she cannot read may not harm her, and may not hide her own harm either** (GX2, CCGX4).
+- **Price or bar, A, B or C′ are the operator's.** Every part must work under each (coordinator).
+- **Fourteen assignments on the ruler of inner-life.md, section 1, is the ceiling.**
