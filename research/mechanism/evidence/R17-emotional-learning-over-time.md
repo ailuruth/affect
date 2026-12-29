@@ -193,3 +193,6 @@ Corrected after check-K1 on 2026-12-29 (see check-K1.md for what was checked and
 - Kerkhof, Vansteenwegen, Baeyens & Hermans (2011), doi 10.1027/1618-3169/a000063: a learned preference was not fully removed by leaving the cue alone, but was by pairing it with the opposite, still so after 7 days. Read: abstract only.
 - Crawford & Marsh (2023), PMC10638185 (no doi given by the checker): people expect bad feelings to fade more over the long run, which "then and now" ratings may partly echo. Read: abstract and introduction.
 - Trial NCT06564532 (finished 2025; no authors or doi given by the checker): a larger follow-up of the partner-pairing study in R17.12, 144 enrolled, no results posted. Read: registry page.
+
+---
+*Corrected by the critics of round GM, 2026-12-29:* R17.7, the row for 31 days and more in Cepeda 2006, is one comparison with 43 people (GM8, CCGM3).

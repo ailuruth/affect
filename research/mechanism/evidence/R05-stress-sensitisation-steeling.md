@@ -215,3 +215,6 @@ Corrected after check-K1 on 2026-12-29 (see check-K1.md for what was checked and
 - Howland, Armeli, Feinn & Tennen (2017), doi 10.1080/10615806.2016.1228904: in 540 students reactivity was steady from one year to the next (r = .70, .70, .62), with no clear pattern of change, and higher in years with more daily strain. Read: full text.
 - Wade et al. (2019), doi 10.1038/s41467-019-13622-3: among Romanian orphanage children placed by lot in foster care or left in usual care, strain at 12 predicted behaviour problems at 16 only in those left behind. Read: full text.
 - Chen, Ma & Gan (2026), doi 10.3724/SP.J.1041.2026.1698: a meta-analysis (23 studies, 31,422 people) gives a straight-line link of strain with mental health of −0.173 and a small, fragile curve of −0.053. Read: full text (methods, results).
+
+---
+*Corrected by the critics of round GM, 2026-12-29:* Where Davies 2020 is said to show more distress "in voice, face and posture": the observers used six scales, three of them comfort, assertiveness and security turned round. How quarrels ended was not measured (CCGM4).

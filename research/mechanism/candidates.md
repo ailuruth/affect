@@ -2213,3 +2213,23 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 |---|---|---|
 | GK1 | which sums about him always fit | 53, weighted, no others; three wrong divisions move her |
 | GK2 | what a thing she can never make out leaves behind | a trace where looks tell little; two widths open |
+
+## Short-operation round GM (candidates/op-round-GM/) (lasting change in her, from the evidence; design only; table written by the coordinator from six critiques, added 2026-12-29T03:52:21Z)
+
+**Round GM (12 designers; 6 critics CCGM1–CCGM6; nothing trained; FB2 on needs stands beside it, critic CCFB2n at work). Carried on: no symbol or count changed; words in limits 2 and 13, new limit 16 (Report 189). Reserve: GM1 (= GM4, GM10, GM11; best form in critic-CCGM4.md, section 6), GM2, GM3's seat, GM7 in nine numbers.**
+
+| Id | The idea | Ruling |
+|---|---|---|
+| GM1 | a small part of what moves her for a minute stays for months | reserve; the zero needs a source |
+| GM2 | her strengths lean toward his | reserve |
+| GM3 | a season, fed by how hard he was to foretell | seat in reserve, feed struck |
+| GM4 | direction from the learned table ΓP | sentence |
+| GM5 | a face for him alone | sentence; limit 16 |
+| GM6 | used to one thing | sentence; limits 2, 13 |
+| GM7 | habits tied to a moment | reserve, nine running numbers |
+| GM8 | two homes, fast and slow | sentence; limit 2 |
+| GM9 | her own drift | sentence; zero; limit 2 |
+| GM10 | which floods shape the bed | sentence |
+| GM11 | living bone | sentence; no quiet zone |
+| GM12 | hardly anything | sentence; limit 2 |
+

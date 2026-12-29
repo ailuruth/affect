@@ -220,3 +220,6 @@ Corrected after check-K12 on 2026-12-29 (see check-K12.md for what was checked a
 - Susman, Chen, Keltner & Harvey (2026), doi 10.1038/s41598-026-63457-4: in 497 US adults a brief daily self-compassionate touch became more automatic, from 5.6 to 17.9 at three months and 18.1 at six with habit-building help. Read: full text (results).
 - Allcott & Rogers (2014), doi 10.1257/aer.104.10.3003: early effects of home energy reports fade fast, but after two years of reports they fade only "10–20 percent per year". Read: abstract only.
 - Ferguson et al. (2025), doi 10.1093/geronb/gbaf095: in 318 people over 70, with three diary bursts in three years, the reaction to stressors did not change while average negative feeling rose. Read: abstract only.
+
+---
+*Corrected by the critics of round GM, 2026-12-29:* R16.9: the two figures of Acland and Levy are averages over eight weeks before and nineteen weeks after the break. A lifetime of about 40 days, about 180, or no loss all fit (GM7, CCGM5, CCGM6).

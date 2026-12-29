@@ -131,3 +131,6 @@ Checker K6, 2026-12-29. "Opened" means opened by me by my own route, unless "rea
 - Supplements, including the figure that shows which way the left amygdala moved in R04.9.
 - Whether more than five studies report the change of the amygdala between sessions. Reliability papers often report it in passing; a proper count could settle R04.8.
 - Corrections or retractions: OpenAlex marks none of the main papers I looked up as retracted; Crossref listed no correction for Fraley 2011, Fraley 2021, Girme 2018, Ferrari 2020 or Chow 2022. The others were not looked up.
+
+---
+*Corrected by the critics of round GM, 2026-12-29:* "In a straight line" for the typed chats of Reis 2011 does not hold: the trend is significant, the shape is open (GM5, CCGM5).

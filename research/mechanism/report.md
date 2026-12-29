@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-28T05:18:07Z, after round GK; your decisions of 2026-12-21 and 2026-12-22)
+## Summary: where the search stands (updated 2026-12-29T03:52:21Z, after round GM; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,13 +11,13 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** until 2026-12-23 03:00 KST, up to 6 designers and 3 critics per round, back to back, none between 01:00 and 09:00 KST; then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status (2026-12-29T02:46:15Z):** the operator has answered the question that every critic pointed to. **Living with him may change her, and the change may last,** provided each way in which she changes rests on published psychology. Round GL is dropped. First comes a wide reading of the literature (research/mechanism/evidence/), then design rounds back to back until the reset on 2026-12-30 at 03:00 KST, and after it one round a day at 14:00 KST. The operation itself stands as after round GK: no equation, symbol or number has changed yet. **Needs may be part of her** (your decision of the same day): the needs design FB2 is being written again on the operation as it stands, and the rounds after GM take needs up, each on published psychology. Nothing was trained and no data was opened.
+**Status:** round GM is done, the first in which living with him may change her. Twelve designs, each on published studies; six critics opened the sources again. **No line, symbol or number changed. Three designs wait in reserve, one of them in a form on which four designers met.** Words were added to limits 2 and 13, and limit 16 is new. The evidence file is corrected in six rows. **Needs may be part of her** (your decision of 2026-12-29): the needs design FB2 is written and with its critic, and the next round (GN) takes needs up. Rounds run back to back until 2026-12-30 at 03:00 KST, then one a day at 14:00 KST with 2 designers and 1 critic. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop.
 
-**What still separates the operation from the Goal:** nothing in her matters to her; nothing that living does to *her* outlasts some minutes; she keeps no occasion; she answers a face only; nobody has said who she is to begin with. Most of this waits for you.
+**What still separates the operation from the Goal:** nothing in her matters to her (a design is with its critic); nothing that living does to *her* outlasts some minutes (three designs wait for a better zero, or for trained tables); she keeps no occasion; she answers a face only; nobody has said who she is to begin with.
 
-### The operation the search carries on (after round GK; also in operation.md)
+### The operation the search carries on (after round GM; also in operation.md)
 
 *Two people sit face to face. For each of them the operation keeps a running guess: what they are in the middle of, how their face stands, how easily they are moved just now, and what their habits are. Ten times a second it foretells both faces, and what comes corrects the guess. One of the two is she. Her next look is drawn from the guess about herself.*
 
@@ -114,7 +114,7 @@ $$
 
 **What it cannot do**
 1. Nothing matters to her. She has no needs and misses nothing.
-2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. She grows surer of it all the same. On average he then looks and acts nearly as she expects, so no average can warn her. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him and does not become anyone through him.
+2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. She grows surer of it all the same. On average he then looks and acts nearly as she expects, so no average can warn her. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him. What he shows on many evenings settles in her picture of him more firmly than the same shown in one: on one evening she cannot tell how he is from how he is today. She gets used to a look that stays: to that look, in him alone, down to a floor that is learned and that depends on how much his face moves. With someone new this lasts to the next meeting; with someone she knows well it begins anew each time. But she does not become anyone through him. *People seem to, a little: in one small study, adults who had lived together were more alike than chance in how often they showed feeling.* Nothing in her drifts by itself either. People do drift; that she does not is our choice and no finding.
 3. She keeps no occasion, only how someone is.
 4. She sees his face only. A laugh at something said is booked as an answer to a face.
 5. That his face is the reason for hers is built in. How much, how soon and in which pattern is learned, and includes what two people in one room share. Nothing in the lines strikes both at once. Where a look of his counts for her exactly like one of her own, suspect the weather first (GD3).
@@ -125,9 +125,10 @@ $$
 10. How far what he is in lets a look of hers act on his face just now, she guesses from his looks. **That a smile of hers met him shut changes nothing in what she does next.** That it stirs him all the same is built in (P). Whether he missed it or let it pass, two faces alone hardly tell. What he takes it to mean, she has no idea.
 11. Training pays for talk and blinking first and for openness last, if at all. A good score alone proves nothing. The tables must be read.
 12. His small moves do not move her. A blink of his cannot call one of hers.
-13. Of her guess about him only the picture moves her, not how sure it was or how wrong it proved. A rare smile, once she is sure of it, counts like a common one. Doubt between two things moves her like a mixture of both. Doubt about how his face stands does nothing.
+13. Of her guess about him only the picture moves her, not how sure it was or how wrong it proved. A rare smile, once she is sure of it, counts like a common one. People smile less at an exact repetition; whether someone's laugh wears off on those who live with them, no study we found has measured. Doubt between two things moves her like a mixture of both. Doubt about how his face stands does nothing.
 14. He sees a part of her face that is moved from outside; his ears in these lines do not. What he answers to it, she puts down to him. He can seem friendlier, livelier or readier than he is, and this does not wear off while it goes on happening.
 15. If he goes on seeing her while she takes it that he does not, part of what he shows because of her passes for his usual face, sometimes nearly all of it, and more time does not mend that.
+16. His plain face draws nothing from her, however long he has made her smile. In people a faint trace was found twice, minutes later. Whether it was an answer that came back or a smile they expected, nobody knows.
 
 **How it differs.** Attention can go back over every look and make the same forecast, but keeps no state that goes on by itself. A gated state-space model can represent all of this, but does not keep apart what someone is in, how sure she is of it and what it does to her. A memory network keeps events, and this keeps none. *As a kind* it is a known one: a switching filter for two coupled people, simplified after each step. Living by its own forecast is the use we make of it.
 
@@ -159,21 +160,25 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GK
+### The candidates after round GM
 
-| | The question | How it ended |
+| | The idea | Ruling |
 |---|---|---|
-| **GK1, the double entry** | which sums always fit, however wrongly they are divided? | one for each of the 53 numbers that stand still in him, and no others about him; **a sentence in limit 2** |
-| **GK2, the long doubt** | what does a thing she can never make out leave behind? | a trace, where looks tell little; the case of two widths stays open |
+| **GM1, the slow strength** | what moves her for a minute leaves a little of the same for months, toward everyone | **reserve;** GM4, GM10 and GM11 come to the same line. Best form in critic-CCGM4.md, section 6 |
+| **GM2, toward his level** | her readiness leans a little toward his | **reserve;** its one study counted how *often* people showed something |
+| **GM3, a season** | weeks in which he reaches her further, and weeks in which less far | the seat **in reserve,** the feed ("he was hard to foretell") struck |
+| **GM7, what begins by itself** | habits tied to a moment | **reserve,** shortened from 51 running numbers to 9 |
+| GM4 what kind of moment; GM10 the river's bed; GM11 living bone | | sentences only; the line is GM1's |
+| GM5 his alone; GM6 used to one thing; GM8 fast and slow; GM9 her own drift; GM12 hardly anything | | sentences only; limits 2, 13 and 16 |
 
-### The main findings of round GK
-- **Her books balance because she stops changing her mind, not because she is right** (GK1). The sum that fits is the one she weighs, not the one an onlooker would count.
-- **Three wrong divisions can last and move her** (GK1, CCGK1): his usual face against what he shows because of her; his size against the grain of the picture or his restlessness; one passing amount against another, when his answer to her fades sooner or later than people's do.
-- **News about a faint, hidden thing is split** (GK2): a part tells her of the thing, the rest goes into his slow face and keeps the doubt open. Two widths *and* a long doubt need a thing that turns only once in some minutes.
-- **Corrected from round GJ:** the error in his habit is at most about Q²/75, not Q²/36, and it changes direction when he begins the thing often within one mood. "60 hours" and "370 evenings" are withdrawn.
-- **She cannot be misled by more than she throws away** (GJ1). This stands.
-- **What is plain to see cannot be coloured by what she thinks of him** (GJ2, CCGJ1). This stands.
-- **To read after training:** how far moods change each speed (Q); how far slow amounts lie apart when a thing is on or off, and how high it still shows through another; which lifetime carries most of a smile; whether any factor between two people's things exceeds about four; for each ear, its weight for passing looks divided by his size, less its weight for his usual face.
+### The main findings of round GM
+- **Four designers came to one line** from the same evidence. That is one voice and not four.
+- **The zero was wrong** (CCGM1). "More or less than usual" was measured from recordings of people asked to talk. A quiet evening at home would count as "less than usual" with every man. A reader (R31) now looks for how people at home really spend their time together.
+- **What the one study of faces counted** (Anderson 2003, all six critics): how *often* something showed. In the lines this is nearest to how readily she begins things. No design moved that.
+- **Being hard to foretell is not a burden** (CCGM3). It grows with talk, a lively face and a bad lamp, and a man who has shut himself off would count as light.
+- **A wrong picture of him would be written into her** by every design that reads him, and she could not notice (CCGM2, CCGM4).
+- **The size cannot be told from the studies** (CCGM4). See the open questions.
+- **Before any slow line goes in:** its zero must have a source, and the trained table (which look opens which ear) must be read against the evidence.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -905,10 +910,55 @@ $$
   - *Beside the second one, a note from round GE:* how much hangs on it depends on how strongly people answer each other. At the sizes we assume, your answer decides only whether a mood of hers holds out some ten seconds longer. It becomes weighty if training finds much stronger answers (GE2, CCGE1).
   - *A second note, from round GI:* with strong answers it can also come about through her picture of him. A man who drops a smile that lasts could be known as *serious, but he likes me* or as *cheerful, but cool to me,* and her usual face beside him would differ for months while his average look is the same (GI2 §3.4). At the sizes we assume this stays a corner case.
   - *Beside "who is she to begin with", a note from round GJ:* how lively she is also decides, for the first twenty minutes or so and in small ways for good, how ready a man he seems to her (GJ2, CCGJ1).
+- **From round GM, beside `own.time` (CCGM4, GM11):** *does time pass for her while he is away?* The size of a lasting change hangs on it. If it passes, the hours without him count as ordinary ones and pull her back, and an hour an evening leaves a few hundredths of the spread between people or less. If it stands still, only hours together count, and the change can come to about a quarter of that spread. No study we found counted hours, so the evidence cannot say. Until you decide, every design shows both.
+- **From the needs design FB2 (its critic is still at work):** *does an unfriendly answer also meet her need?* The design lets any answer count. Principle 6 names friendly signals.
 
-### What happens next
-1. **The reading:** many readers in parallel, each with one field, then checkers who open the cited papers again.
-2. **Design rounds** that build lasting change in her into the operation from that evidence: up to 12 designers and 6 critics each.
+### What the next round (GN) does (from 2026-12-29; 12 designers, 6 critics; design only)
+- **Lasting change, repaired:** ordinary or enough (GN1); how readily she begins (GN2); habits in nine numbers (GN3).
+- **New fields:** hearing and noise (GN4); training load (GN5); getting used to heat and thin air (GN6); two standard weights (GN7).
+- **Needs:** to be answered (GN8); company (GN9); having had enough (GN10); that what she does makes a difference (GN11); the new and the safe (GN12). These start when the readings on needs are in.
+
+## Report 189: round GM done: how living with him might change her, and why no line goes in yet (2026-12-29T03:52:21Z)
+
+**One thing to decide, whenever you like:** does time pass for her while you are away (`own.time`)? See the open questions in the summary. Nothing waits for it.
+
+Written by the coordinator from six critiques, each of which read two designs in full and opened their sources again.
+
+### 1. The rulings
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GM1 the slow strength | CCGM1 | reserve | its zero is recorded talk; an ordinary man would leave her 0.05 to 0.26 SD "less than usual" (example values) |
+| GM12 hardly anything | CCGM1 | sentence | moves the size of her face; the study counted how often |
+| GM2 toward his level | CCGM2 | reserve | the same study; the size assumed that she yields; a mistake about him goes into her by up to about twice the share |
+| GM9 her own drift | CCGM2 | sentence | zero is right, as a choice and not as a finding |
+| GM3 a season | CCGM3 | seat reserved, feed struck | "hard to foretell" is no published load |
+| GM8 fast and slow | CCGM3 | sentence | the lines already do it for what she learns of him |
+| GM4 what kind of moment | CCGM4 | sentence | GM1's line; its seat would erase who she is to begin with |
+| GM11 living bone | CCGM4 | sentence | GM1's line; its size mixed two spreads |
+| GM5 his alone | CCGM5 | sentence | half a minute of smiles left the trace, the design's law would need hours |
+| GM7 what begins by itself | CCGM5 | reserve, 9 numbers | nobody has seen it for a face; its times are open by a factor of several |
+| GM6 used to one thing | CCGM6 | sentence | already in the lines, in her picture of him |
+| GM10 the river's bed | CCGM6 | sentence | GM1's line, less directly |
+
+### 2. Corrections to the evidence
+- **E3:** the main study did not measure whether quarrels were *unresolved*. I had passed that on to you as a finding. What is found is that frequent, hostile quarrels go with being easier to upset by them.
+- **E7:** "half of a habit is left after four weeks" does not follow from the trial. Anything from about 40 days to no loss at all fits.
+- **E5:** "in a straight line" falls, and the chats were typed.
+- **E1:** how often, not how large. One of its figures contradicts the paper's own regression.
+- **E2 and E9:** smaller and less certain than written.
+
+**Redone by me:** the two lifetimes for the gym (42 and 182 days); the bound tanh(¼ ln F) for a habit he answers; the 40 seconds that Pawling's study implies; the slope 0.016 that a stretched mood scale gives; the offset q·x − (1 − q)·M. All hold. **Not rechecked by me:** everything else in the six critiques, among it GM7's proof that two habits cannot confirm each other, and the readings of papers. **One critic per design.**
+
+### 3. Rules added for every design from now on
+- **From where is "usual" counted: from talk, from life at home, or from her own past?** (CCGM1)
+- **Put the experiment itself through the law. Does the law give the finding in the experiment's own time?** (CCGM5)
+- **Did the study count how often, how large or how long?** (all six)
+- **Is this size within one person or between people?** (CCGM4)
+- **An analogy may say where a published quantity sits in her. It may not supply the finding.** (CCGM3)
+- **Does a mistake about him become part of her?** (CCGM2)
+
+### 4. Round GN
+Twelve designers and six critics; the brief is candidates/op-round-GN/00-brief.md. Seven rows on lasting change, four of them from new fields, and five on needs.
 
 ## Report 188: round GK done: balanced books prove little, and a correction to round GJ (2026-12-28T05:18:07Z)
 

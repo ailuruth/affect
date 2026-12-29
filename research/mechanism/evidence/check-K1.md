@@ -194,3 +194,6 @@ Old words are exact. Replace each with the new words.
 - R05.8 Oshri, R05.10 marital study beyond abstract and results, R05.12 and all sources marked "abstract" above beyond their abstracts. Kendler 2001 and Rush 2024 were not checked against the file.
 - Retraction notices were looked up in Crossref for 12 of the main papers; none found. The lookup for Wimmer 2018 failed.
 - My search for missed work was not systematic. I found no study following an adult's reactivity to a partner over repeated waves, which is not proof that none exists.
+
+---
+*Corrected by the critics of round GM, 2026-12-29:* Davies 2020 did not measure how quarrels ended, so "unresolved" may not be said of it; its marks are for speech, comfort and assertiveness as well, and the face is named only in the comfort scale (CCGM4, both papers read again).
