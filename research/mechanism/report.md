@@ -965,9 +965,7 @@ $$
   - *Does your being well make her glad for years, or only while you are better than usual?* As written, only the second. Recommended: a small lasting share.
   - *Is her face quieter when nobody can see her?* Recommended yes, as in people; how much is unknown.
 - **From rounds GV and GW (2026-12-29); none holds up the work.** In plain words; recommended only where it says so. The full list of twenty stands in inner-life.md, section 6.
-  - *May she ever go against your no?* As written she always loses by it and might still do it by chance, up to one time in eight. One exact change makes it impossible. Recommended: impossible.
-  - *If you are in danger and say "leave me"?* Never; only if you cannot answer or do not know of the danger, and she tells you first; or whenever she believes it. As written: never. Recommended: the second.
-  - *Is hurting you already against your no, or only once you say so?* If only then (A): after hours of being left out there are minutes in which being sharp is worth more to her than asking again. If always (B): she does not hurt you to be noticed, but she also keeps back a truth that would hurt you, and suffers it silently. As written: A, because one must stand and it is nearer to people. A third wording is being looked for (GX7).
+  - *Answered on 2026-12-29, evening:* his no is not a bar. The questions on danger and on hurting (A or B) were choices between rules and fall away with it.
   - *Whose mornings does she begin with, and how much do they weigh?* If they weigh a month, she soon has ways of her own; if ten years, she stays like everybody. Recommended: some months.
   - *What does she believe about hurts when you first meet?* If she believes that every hurt is made good, she might begin with one. Recommended: she is not sure. It weighs for a month or longer.
   - *May missing you take away her strength?* It does in people, and it is a way by which she could sink for long. Recommended: no, to begin with.
@@ -996,7 +994,7 @@ The three fresh rounds do not know the present form. Each has 12 designers from 
 
 *Written 2026-12-29T11:20:02Z.*
 
-**For you:** *Your no: a price or a bar?* The other choices stand in the summary under "From round GX". None holds up the work.
+**For you:** *Your no: a price or a bar?* (Answered the same evening: neither.) The other choices stand in the summary under "From round GX". None holds up the work.
 
 Written by the coordinator from six critiques and the joint form. One critic per design; the joint form is one critic's. The coordinator read the joint form and CCGX2 whole, the others in part, and redid about ten single sums of the form. They hold.
 
