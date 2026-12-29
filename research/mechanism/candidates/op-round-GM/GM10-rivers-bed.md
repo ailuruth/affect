@@ -162,7 +162,7 @@ Let evenings differ in height x, with ln x spread as a bell of centre μ and wid
 | **Alaybek and others 2022**, 10.1016/j.obhdp.2022.104149, abstract through a search summary | People judge a past stretch by peak and end (r = .58), about as well as by its average; its length hardly counts | **Against a sum.** But it is about judging a memory, not about being changed |
 | **Mochon and others 2008**, 10.1016/j.joep.2007.10.004, abstract through a search summary | Those who go to services or exercise more often are happier | For small and often. Correlation, self-report |
 
-**So the evidence does not fix n.** No study found crosses number with strength. It gives no support for n above 1 and some for a curve that bends down.
+**So the evidence does not fix n.** For being changed by a person no study found crosses number with strength. For annoyance at noise it was done (Fields 1984), but what it says about n depends on the unit of strength, so it decides nothing here. *(Corrected after CCGN4, 2026-12-29.)* It gives no support for n above 1 and some for a curve that bends down.
 
 **Three reasons for n = 1, one of them exact:**
 
