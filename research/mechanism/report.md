@@ -2,6 +2,8 @@
 
 Newest first.
 
+**Stopped by the operator (Pro plan), 2026-12-30 KST. Nothing runs.** Rounds HC to HF are done but not yet reported here; where it stands is at the top of log.md. "What runs now" below is out of date.
+
 ## Summary: where the search stands (updated 2026-12-29T12:08:09Z, after rounds GY, GZ, HA and HB; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**

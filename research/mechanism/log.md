@@ -1,5 +1,19 @@
 # Tick log
 
+## STOPPED (2026-12-29T17:25Z = 2026-12-30, 02:25 KST), by the operator: Pro plan, save usage
+
+*Nothing runs, nothing is scheduled. Start nothing until the operator restarts the search. The 14:00 KST daily round is switched off. (The operator also wrote: one commit per day.)*
+
+- **Done and pushed:** rounds HC, HD, HE, HF: 48 designs, 24 critiques, and a page each (`candidates/op-round-XX/XX-the-page.md`). These four pages are the newest state; no critic has checked them. Report 202 on these rounds is **not written**; report.md ends with Report 201.
+- **Where each form stands:**
+  - HF, *a life read twice* (what would it feed, what would it leave open): joy comes out for the first time, refusals count against asking. What fails to come leaves no trace. 4 chosen numbers, about 120 without a source.
+  - HD, *what came next*: three designs join in three lines. Whatever comes to her is done, so no worry or remorse; no mood of days. 6 chosen numbers, dozens of further settings open.
+  - HE, *how it has stood since* (from the old form): mood has the right sign, but six statements instead of three. One number and one size chosen, about 80 without a source.
+  - HC, *the ground that gives*: the way round holds as a sign, not as the whole of change. No further round planned.
+- **"As bad as it is rare"** fails as the only measure of a need: in every steady life it averages the same. The way out to try is a second yardstick, people's lives beside her own.
+- **Stopped at the usage limit (about 12:41Z), before they could finish:** HG (how heavy a lack is), HH (from HD), HI (from HF), HJ (from HE). Their briefs are kept. Of 48 designs only HG7 was finished; it is saved and has had no critic.
+- **On restart:** the designers' and critics' instruction texts and the running notes lie only in the session's scratch folder (`coord/`) and may be gone; the briefs and critiques hold what matters.
+
 Binding files last read in full at main 67d120b (history rewritten by the operator; earlier ids are gone).
 
 | Time (UTC) | Step | What changed |
