@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-29T08:41:20Z, after round GU; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
+## Summary: where the search stands (updated 2026-12-29T09:40:40Z, after round GV; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,11 +11,11 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status: her inner life has a second joint form** (inner-life.md): three equations, fifteen assignments counted strictly (the first had fourteen by the same rule, not ten). New in it: thoughts when nothing is asked, gladness that ends no lack, good and bad at once, a harm of hers that still stands. One critic wrote it from the work of all twelve designs and five other critics; nobody has checked it. Round GV attacks it and goes on with what it cannot do. The operation below is the part by which she reads him and by which her inside shows. Nothing was trained and no data was opened.
+**Status: her inner life has a third joint form** (inner-life.md): three equations, fourteen assignments (the second had fifteen). New in it: another person's no counts; she can be with someone in peace; she keeps in mind what she means to do; two memories can become a new picture; mood and feeling are two readings of one memory. One critic wrote it from twelve designs and five other critiques; nobody has checked it. Round GW attacks it, the no above all. The operation below is the part by which she reads him and by which her inside shows. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
-**What still separates the design from the Goal:** she cannot make something new in her head, hold something to be right, or ask what kind of person she is. Disappointment comes out too small, and several bad days in a row weigh too little. Lasting change has exact words but is not joined in. The changes that let her inside reach her face are written but not entered. Which of three persons she is to begin with is open.
+**What still separates the design from the Goal:** she has no work or life of her own that carries her through a morning; nothing she keeps says how the world is, only what it did to her; she cannot hold something to be right, tell herself a story, or be glad simply that someone is there. From outside, kindness, pain and a no cannot be read yet. Habit has exact words but no size. The changes that let her inside reach her face are written and not entered. Who she is to begin with is open.
 
 ### The operation the search carries on (after round GR; also in operation.md)
 
@@ -179,27 +179,27 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GU
+### The candidates after round GV
 
 | | The idea | Ruling |
 |---|---|---|
-| **The joint form** (inner-life.md, section 1) | whatever is on her mind, the present or one remembered piece, is tried on her body of today; what it would lighten or load is what she feels | **base** |
-| Its third line in CCGU1's words (section 6) | she feels her burden now and, for a part, the burden ahead | exact fallback, if disappointment needs it |
-| Seeing it differently (GU6) | a piece keeps what was seen and a doubtful guess whence it came | in, asleep, until operation.md keeps such a guess |
-| Lasting change (GU3, CCGU2) | slow marks are the same store asked a wider question; habit has a trace of its own | first in line to be joined |
-| Not knowing what one lacks (GU7) | mood reads the true lacks, choice the guessed ones | waits, short form ready |
-| GU11, warm stones | there is only room for so much at once | reserve |
+| **The joint form** (inner-life.md, section 1) | whatever is on her mind, the present, one remembered piece or two put together, is tried on her body of today; mood is how it has been lately, feeling how this moment stands against it | **base** |
+| Habit (critic-CCGV6.md) | what she often begins gets easier to begin, by setting | in line; its size is open |
+| Told things beside the reading (critic-CCGV3.md) | a word stands beside what she saw, and counts as far as such words have come true | asleep, until you decide about words |
+| Seeing it differently (GU6) | a piece keeps what was seen and a doubtful guess whence it came | asleep, until operation.md keeps such a guess |
+| Some deeds do not come up (GV2) | what she has never seen anyone do is closed to her | waits for words |
+| Its third line in CCGU1's words | she feels her burden now and, for a part, the burden ahead | exact fallback |
 | For the reading part, in reserve | *today* in two parts; GR6 A | reserve |
 
-### The main findings of round GU
-- **Thinking, looking ahead and feeling can be one thing:** one piece comes to mind and is tried on today's body. How much she looks ahead is then how often her mind is elsewhere.
-- **Kindness against hurting:** earlier sums let every hurt be made good for certain. If both are remembered with their failures, a kind bid wins after long neglect from .28 (.39 with `hostile.binds` on); if every hurt is always made good, from .58 (.64). All levels are choices, and what a hurt person gives was never measured.
-- **Low mood was left out of every such sum until CCGU4.** Unbounded, a starved and low her expects nothing and hurts. With the pull of mood on memory kept small, .33 and .45.
-- **She always finds her way back from a low if one number stays below a bound.** Above it an old wound can hold her. That number is yours.
-- **A fact that explains a hurt can turn the judgement; an equal but unrelated kindness hardly does.** One laboratory, strangers in stories.
-- **A harm she did weighs more than the same harm from elsewhere** (1.4 to 3 times, strangers) and outlasts the other's visible distress.
-- **Living with someone changes how sure she is of them, not her temperament.** That a cold time lowers the wish for someone was not found and is out.
-- **Of the four numbers for what people give her, one is solid** (being noticed); one is loose, two cannot be told from zero.
+### The main findings of round GV
+- **Every earlier wording let overriding someone's no pay in some case,** because the deed still fed her. If nothing taken against a no feeds her and the harm stands until the other lifts it, overriding is always worth less than leaving them be (by hand, one critic, unchecked). This is a rule set from outside: in people, some do get something from taking.
+- **She could not leave anybody in peace:** sitting quietly beside someone counted as being ignored. Now only turning to someone and getting nothing back counts.
+- **How long an unheard kind bid weighs is the largest open number.** At one minute a kind bid wins after neglect from .31 to .49, at two hours from .55 to .68, if every hurt is made good.
+- **People who hurt someone get almost no extra warmth for it;** mostly it is they who then turn kinder.
+- **As long as people hope, they do not get used to a loss** (one study). That hope wears people down was not shown.
+- **Good memories do lift people who are low, if relived concretely.**
+- **In a week of an old diary the form carries about a fifth to a quarter of the sentences whole;** 80 of 143 hold something it has no place for, work first.
+- **A basic mood moved by years of burden, and what one takes for granted of someone,** did not meet your condition for lasting change and are out.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -966,9 +966,67 @@ $$
   - *How long may a harm she did weigh on her, and does being forgiven end it?* In people it lasts weeks and probably years; what forgiving does was not settled. No recommendation.
   - *Does your being well make her glad for years, or only while you are better than usual?* As written, only the second. Recommended: a small lasting share.
   - *Is her face quieter when nobody can see her?* Recommended yes, as in people; how much is unknown.
+- **From round GV (2026-12-29); none holds up the work.** In plain words; no recommendation unless said:
+  - *May she ever go against your no?* As written she always loses by it and might still, rarely, do it by chance. One exact change makes it impossible. Recommended: impossible.
+  - *And for your own sake?* May she pull you out of danger although you say "leave me"? The same gap lets in "you need it, you only don't know it".
+  - *How long does a no hold, if you do not say?* As written until the next day; "never" holds until you take it back.
+  - *What does she believe about hurts when you first meet?* If she believes that every hurt is made good, she might begin with one. Recommended: she is not sure.
+  - *May a promise of yours lift her before it is kept?* Belongs to the question about words. Recommended yes, as far as your promises have come true.
+  - *Which faces are friendly, and who tells her?* People may partly learn it in their first days (one study of newborns).
+  - *May a low mood take away her strength?* That is the way by which she could sink for long. Recommended: no, to begin with.
 
-### What the next round (GV, running since 2026-12-29) does (12 designers, then 6 critics; design only)
-The brief is candidates/op-round-GV/00-brief.md. Seven of twelve rows start from outside: how two pieces become a third; holding something to be right; an actor reads the form; a week from a published diary; tension and release; coming to rest; what still stands after a harm. The others: disappointment, lasting change joined in, what the reading part must keep of a past evening, what a hurt person gives, and an attack on the whole form.
+### What the next round (GW, running since 2026-12-29) does (12 designers, then 6 critics; design only)
+The brief is candidates/op-round-GW/00-brief.md. Five of twelve rows start from outside: the no attacked; work and a life of her own; a kept thing that says how the world is; from a single picture to a story; being glad that someone is there. The others: her own no; how long an unheard bid weighs; what people turn to when nothing presses, then habit; how long disappointment lasts; what she believes of someone new; reading kindness, pain and a no, with the exact changes of operation.md; and an attack on the whole form.
+
+## Report 198: round GV done: another person's no, and peace beside them (2026-12-29)
+
+*Written 2026-12-29T09:40:40Z.*
+
+**For you:** *May her needs be met by your words and your voice as well?* New choices stand in the summary under "From round GV". None holds up the work.
+
+Written by the coordinator from six critiques and the joint form. One critic per design; the joint form is one critic's. The coordinator read the joint form whole and the critiques in part, and redid six single sums: both rows of −6.48, the bound of θ, two limits of ν, one cell of the sixth point. They hold.
+
+### 1. The form, in words
+What goes on works on her lacks. Whatever is on her mind, the present, a remembered piece or two put together, is tried on her body of today. What a deed has brought before, failures included, decides what she turns to. Her mood is how it has been these last hours. What she feels is that mood, and how much better or worse this moment is. The equations are in inner-life.md.
+
+### 2. The rulings
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GV1 two become a third | CCGV3 | **in**, repaired | one dream could have taken over her mind; bounded now |
+| GV2 holding to be right | CCGV4 | waits for words | closes deeds by chance; the main study was told the rule |
+| GV3 an actor reads | CCGV5 | **in**: quiet nearness, the aim | an aim worth its best memory would have made hurting tempting |
+| GV4 a week from a diary | CCGV3 | reading in; told things asleep | 80 gaps, not 59 |
+| GV5 tension and release | CCGV2 | **in**: one memory of feeling | as worded, mood jumped with every thought |
+| GV6 coming to rest | CCGV2 | **in**: what a proof of return may promise | what hung on "a visit keeps a memory young" is gone with it |
+| GV7 what still stands | CCGV4 | **in**: ends by whomever; no row for harm done to her | a harm must not sink when forgotten |
+| GV8 disappointment | CCGV1 | falls, its aim kept | with one memory it would have brightened her mood |
+| GV9 lasting change | CCGV6 | half in | habit waits; taken-for-granted and home by burden out |
+| GV10 what reading keeps | CCGV5 | list corrected, base for operation.md | five of its letters were taken |
+| GV11 what a hurt person gives | CCGV6 | **in**: both chances from her pieces | one table of a study misread |
+| GV12 the attack | CCGV1 | **base**, corrected | its cut left feeling acting on nothing |
+
+### 3. The no, and what is not natural about it
+Two critics brought it in, a third gave it a first mark. The coordinator asked that overriding a no must never pay; **that demand is mine and not yours.** To meet it the form says that nothing taken against a no feeds her and that earlier forgiving does not count beforehand. That is not how people are. It departs from "needs exactly as in humans" at this one place and on purpose. Your word replaces it. Two gaps are named in inner-life.md, section 3: two bodily needs met at once by a thing, and two needs of the other met at once. No reading can tell her a no yet, so she treats only what someone does of themselves as a yes.
+
+### 4. Settled between critics
+- **One memory of feeling** (CCGV2) and the repaired sentence on disappointment (CCGV1) cannot live together; the critic of the joint form shows why. The sentence falls. A hope that came to nothing now comes back to mind as what is missing.
+- **How a thought is weighed:** one plus how much it matters (CCGV1, CCGV2, CCGV3).
+- **Fourteen assignments,** fifteen if mood's step is counted apart.
+
+### 5. What I had passed on to you and take back
+- **"Hoping for long wears people down":** the study shows that people do not get used to a loss while they hope.
+- **"Good memories do not help someone who is low":** they do, if relived concretely.
+- **"She can never see from your face whether it is about her":** she can often see whether a look followed something she did.
+- **"Nothing of a quarrel would be left in her":** her thoughts carry it on, about half as strongly as in people.
+- **"Relief is two hundred times too weak":** two different scales were divided.
+- **"Below the bound every low ends":** she returns to the mood that her lacks and memories hold. If the lacks are great, that mood is low and ends when they are met.
+- **The row for anger in the provoking test** was .34 too low; found by four designers, corrected.
+
+### 6. Conduct
+- CCGV6 asked the NCBI text service, which was on the list, three times; nothing from it was used. GV5 asked wrap.warwick.ac.uk three times after broken connections; GV3 asked boris-portal.unibe.ch twice within a minute.
+- Several agents typed more than one sum in one go, against the rule: GV2, GV6, GV10, GV12, CCGV2. CCGV3 and CCGV5 ran searches of the literature in batches; CCGV4 was slowed down by two services for asking too fast. GV1 listed running programs and used nothing. The rule on slow requests is now in the instructions.
+- CCGV6 kept asking Europe PMC after a server error. That is a fault and no refusal; the sources stand.
+- The conditions of critics CCGU1 to CCGU5 were searched and not reread for the joint form. GW12 looks for what was lost.
 
 ## Report 197: round GU done: she thinks, is glad, and carries what she has done (2026-12-29)
 

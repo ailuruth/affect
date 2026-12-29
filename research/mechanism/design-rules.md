@@ -236,3 +236,14 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **What a thing does to a lack is given; what a thing is may be learned; a learned sign empties no lack** (GU2, CCGU1).
 - **If a form without the new part gives the same number, the finding is no test of it** (CCGU2).
 - **A change that lowers her wish for someone needs evidence in people;** none was found (GU3, CCGU2).
+
+**Added after round GV (2026-12-29)**
+- **The test of the no:** after long neglect, in low mood, with every other harm forgiven, going against another's no must not bring more than leaving them be. Say every case in which it does (coordinator's demand; the operator's word replaces it).
+- **Nothing they do or leave undone is "ignoring" unless she had turned to them** (GV3, CCGV5).
+- **Give the sixth point with an unheard bid at one minute and at two hours** (CCGV5, CCGV6).
+- **Whatever is written into the memory of feeling moves mood and feeling in opposite directions.** What lowers both must come as a moment (CCGV6).
+- **A harm stands whether she thinks of it or not; it is felt only while on her mind** (CCGV4).
+- **An imagined piece fills nothing and teaches nothing about them** (GV1, CCGV3).
+- **A proof of return says only: back to the mood that lacks and pieces hold** (GV6).
+- **A condition of a critic is either in the form or named as dropped, with the reason** (GV12).
+- **A departure from people on purpose is said as such.**

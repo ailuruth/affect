@@ -2385,3 +2385,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GU10 she lives from remembering | CCGU6 | "now as one of the pieces" in | its .33 is not the rule of the study it rests on |
 | GU11 warm stones | CCGU6 | reserve | no source for memories that cool, one against |
 | GU12 who she is | CCGU2 | for you, after repairs | only one of the three also acts differently |
+
+## Round GV (candidates/op-round-GV/) (the second form attacked, and what it cannot do; table written by the coordinator from six critiques, added 2026-12-29T09:40:40Z)
+
+**Round GV (12 designs; 6 critics CCGV1–CCGV6, and the joint form critic-CCGV6-form.md; nothing trained). Report 198; the third joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GV1 two become a third | CCGV3 | **in**, repaired | one dream could have taken over her mind; bounded now |
+| GV2 holding to be right | CCGV4 | waits for words | closes deeds by chance; the main study was told the rule |
+| GV3 an actor reads | CCGV5 | **in**: quiet nearness, the aim | an aim worth its best memory would have made hurting tempting |
+| GV4 a week from a diary | CCGV3 | reading in; told things asleep | 80 gaps, not 59 |
+| GV5 tension and release | CCGV2 | **in**: one memory of feeling | as worded, mood jumped with every thought |
+| GV6 coming to rest | CCGV2 | **in**: what a proof of return may promise | what hung on "a visit keeps a memory young" is gone with it |
+| GV7 what still stands | CCGV4 | **in**: ends by whomever; no row for harm done to her | a harm must not sink when forgotten |
+| GV8 disappointment | CCGV1 | falls, its aim kept | with one memory it would have brightened her mood |
+| GV9 lasting change | CCGV6 | half in | habit waits; taken-for-granted and home by burden out |
+| GV10 what reading keeps | CCGV5 | list corrected, base for operation.md | five of its letters were taken |
+| GV11 what a hurt person gives | CCGV6 | **in**: both chances from her pieces | one table of a study misread |
+| GV12 the attack | CCGV1 | **base**, corrected | its cut left feeling acting on nothing |
