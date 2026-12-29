@@ -2,15 +2,17 @@
 
 Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are verbatim. Sizes marked "(my sum)" are computed by me from the paper's own numbers. Felt safety and the novelty questionnaires are also treated in R27 (R27.8, R27.9); hours without company are in R11. I add to those files and do not repeat them.
 
+*Corrected 2026-12-29 after check-K18.md.*
+
 ## 1. In short
 
 - **No single need, but several different things.** They differ in what starts them and in what ends them.
-- **Boredom comes nearest to hunger in form.** Sameness raises it within a session, almost any change is sought, even a painful one (R29.2 to R29.4). In animals months of sameness raise interest in everything (R29.5). But in people it did **not** build up over seven weeks of lockdown (R29.6). It follows the present situation; it is not shown to be a tank that empties.
-- **Curiosity is the cleanest case of "sated".** Tell people the answer and wanting to know drops to near zero (R29.8). But it starts from a particular open question, not from having gone without.
-- **Novelty as a basic need is undecided.** Days with new places are slightly better days, but good days are followed by *more* new places, not by less wish for them (R29.10, R29.11).
+- **Boredom comes nearest to hunger in form.** Sameness raises it within a session, other things are sought, even a mildly painful one when nothing better is on offer (R29.2 to R29.4); with a better option most people do not turn to the nasty one. In animals months of sameness raise interest in everything (R29.5). But in people it did **not** build up over about five weeks of lockdown in France (R29.6), and fell in Germany. In school lessons it rose slightly over a semester. It follows the present situation; it is not shown to be a tank that empties.
+- **Curiosity is the cleanest case of "sated".** Tell people that the answer they gave was right and wanting to know is near zero (R29.8). But a satisfying answer raises the wish for more of the same kind (Abir 2026). But it starts from a particular open question, not from having gone without.
+- **Novelty as a basic need is undecided.** Days with new places are slightly better days, and good days are followed by more new places; whether many new places lower the wish for more was not tested (R29.10, R29.11).
 - **Play rebounds after lack in young rats**, in a curve that rises over hours to days and levels off (R29.13). For people I found one experiment with schoolchildren (R29.15) and nothing on adults.
 - **Safety works on the side of lack:** its absence hurts, its presence is little noticed. No study found follows it as a filling and emptying state (R29.16). A close person who encourages goes with bolder exploring (R29.17).
-- **Certainty:** good for "sameness makes people seek change" and "an answer ends curiosity". Weak or absent for every time course longer than a day, in people.
+- **Certainty:** good for "sameness makes people seek change"; good but nearly true by definition for "an answer known to be right ends curiosity about that question". Weak or absent for every time course longer than a day, in people.
 
 ## 2. Findings
 
@@ -33,14 +35,14 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Strength:** the preference for doing is replicated across countries. The shock result as a flight from one's own thoughts is **contested**; it reads at least as well as curiosity.
 - **Shows:** minutes without anything to do are less liked. **Does not show:** a need that people suffer from, or any course beyond 15 minutes.
 
-### R29.3 Sameness, not low mood, makes people seek any change, even an unpleasant one
+### R29.3 Sameness, not low mood, makes people seek change, even an unpleasant one when nothing better is on offer
 
 - **Sources:** (a) Nederkoorn, Vancleef, Wilkenhöner, Claes, Havermans (2016), Self-inflicted pain out of boredom, *Psychiatry Research*, doi 10.1016/j.psychres.2016.01.063. FULL TEXT (accepted version). (b) Yusoufzai and others (2022), n = 146, doi 10.1007/s11031-022-09970-1, and (2024), n = 129, doi 10.1007/s11031-023-10053-y, *Motivation and Emotion*. ABSTRACT ONLY, both. (c) Bench, Lench (2019), Boredom as a seeking state, *Emotion*, doi 10.1037/emo0000433. ABSTRACT ONLY.
 - **Who, design:** (a) 69 students, one hour with the same 83-second film clip repeated, or a sad film, or a neutral one, with a shock button.
 - **Numbers:** effect of condition on shocks within the hour "F(2, 63) = 13.78, p < 0.001, η2partial = 0.304" (3.3). Boredom beat both sad and neutral; sad did not differ from neutral, though it felt equally bad. In the first 15 minutes only people with a history of self-harm reacted.
 - **With a pleasant way out as well** (b, 2024): bored people still chose unpleasant sounds more often than neutral or angry people did.
 - **Bored by something pleasant, people chose something worse; bored by something unpleasant, something better** (c, study 3).
-- **Strength:** replicated; the three shock and sound experiments come from overlapping authors, (c) from others; nearly all students.
+- **Strength:** replicated within one laboratory's line of work; (c) and Pfattheicher and others (2021) are independent, but used other tasks. Pfattheicher found the effect mostly gone in most people when a better option was at hand. Nearly all of (a) and (b) are students.
 - **Shows:** a cause; the thing sought is *difference*, not pleasure. **Does not show:** daily life, where other changes are at hand ("generalization to real life should only be made with care", a, Discussion).
 
 ### R29.4 Boredom rises within one session of repetition, and choices steer away from sameness
@@ -61,14 +63,14 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Strength:** single small study. Bare cages differ in more than sameness.
 - **Shows:** in an animal, a long lack goes with a *wider* and stronger pull, towards unpleasant things too. **Does not show:** people, feeling, or how fast interest falls after enrichment.
 
-### R29.6 In people, boredom did not pile up over seven weeks of lockdown
+### R29.6 In people, boredom did not pile up over about five weeks of lockdown
 
 - **Source:** Droit-Volet, Martinelli and others (2021). The persistence of slowed time experience during the COVID-19 pandemic: two longitudinal studies in France. *Frontiers in Psychology* 12, 721716. doi 10.3389/fpsyg.2021.721716 (PMC8442913).
 - **Opened:** FULL TEXT (both studies, results).
 - **Who, design:** 1,330 French adults first asked in spring 2020; 186 to 495 of them at each weekly follow-up; about 400 again a year later. A second sample (about 630) three times over a year.
 - **Numbers:** within the lockdown "their level of boredom always remained low (E = −0.0013 ... p = 0.93)" a week. After a year 2.80 to 3.07 of 7, d = 0.12. In the second sample no change in a year.
 - **Strength:** single, large, heavy drop-out. No measure of boredom from before the lockdown.
-- **Shows:** no build-up over weeks when days are plain but people can still find things to do. **Does not show:** real monotony. (R11.9 has the polar crews.)
+- **Shows:** no build-up over weeks when days are plain but people can still find things to do. The authors themselves stress that boredom persisted, and tie it to low mood. **Does not show:** real monotony. (R11.9 has the polar crews.)
 
 ### R29.7 Quick substitutes can make boredom worse
 
@@ -81,9 +83,9 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 
 - **Sources:** (a) Metcalfe, Vuorre, Towner, Eich (2023), Curiosity: the effects of feedback and confidence on the desire to know, *J. Exp. Psychology: General* 152, 464, doi 10.1037/xge0001284. FULL TEXT (experiments 1 and 2, general argument). (b) Kang and others (2009), The wick in the candle of learning, *Psychological Science* 20, 963, doi 10.1111/j.1467-9280.2009.02402.x. FULL TEXT (results).
 - **Who, design:** (a) experiment 2, 80 students, quiz questions; half the time they were told at once whether they were right. (b) 19, 16 and a further group of students.
-- **Numbers:** after a right answer the estimated curiosity was 52.98 when not told and 8.97 when told: "Once they were told that they were correct, however, curiosity fell to close to zero" (a, experiment 2). Told they were *wrong* although sure, people became more curious. (b) Curiosity was "an inverted-U-shaped function of P, reaching its maximum when P was around .50", P being how sure one is of one's guess (Results).
+- **Numbers:** among questions people had already answered rightly, estimated curiosity was 52.98 where they were not told so and 8.97 where they were (different questions, each rated once): "Once they were told that they were correct, however, curiosity fell to close to zero" (a, experiment 2). Told they were *wrong* although sure, people became more curious. (b) Curiosity was "an inverted-U-shaped function of P, reaching its maximum when P was around .50", P being how sure one is of one's guess (Results).
 - **Strength:** several experiments point the same way; the half-known peak rests here on small samples.
-- **Shows:** within a person, question by question, the pull goes when the gap closes, in seconds; it also goes for lack of any inkling. **Does not show:** that days without anything to be curious about raise it, or that one answer lowers curiosity about the *next* question.
+- **Shows:** within a person, the pull is near zero for questions whose answer is known to be right; how fast it goes was not measured; it also goes for lack of any inkling. **Does not show:** that days without anything to be curious about raise it, or that one answer lowers curiosity about the *next* question.
 - **Unanswered curiosity may fade by itself.** Dan and others (2025), *Cognition*, doi 10.1016/j.cognition.2025.106107, separate a quick "urge" from a steadier "interest". SEEN ONLY IN A SEARCH SUMMARY of the abstract; not usable without opening it.
 
 ### R29.9 Curiosity moves people to pay and to take risks, as hunger does
@@ -102,14 +104,14 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Who, design:** 122 adults of 18 to 31 in New York and Miami, phone location for 3 to 4 months, mood every other day.
 - **Numbers:** number of new places and good feeling that day "B = 1.60, t(3473) = 4.676, p < .001", roughly r = .08 (my sum). The day before still counted (B = 0.73, p = .034). A good day was followed by more new places (B = 0.003, p = .0005). No link between roaming and *bad* feeling (p = .509) (Results).
 - **Strength:** single study, links only; nobody changed novelty on purpose here.
-- **Shows:** a small link within persons that reaches the next day. **Does not show:** hunger. If novelty were sated, more today should mean less sought tomorrow; here the two feed each other, "upward spirals". And its lack did not show up as bad feeling.
+- **Shows:** a small link within persons that reaches the next day. **Does not show:** hunger. If novelty were sated, more today should mean less sought tomorrow; the paper does not report that test. Good mood and new places feed each other, "upward spirals". And its lack did not show up as bad feeling.
 
 ### R29.11 Novelty as a basic need: an open question among its own supporters
 
 - **Source:** González-Cutre and others (2020). Testing the need for novelty as a candidate need in basic psychological needs theory. *Motivation and Emotion* 44, 295. doi 10.1007/s11031-019-09812-7.
 - **Opened:** FULL TEXT (both studies, table 3, discussion). Also in R27.8.
 - **Who, design:** 303 and 598 Spanish adults, questionnaires on one occasion.
-- **Numbers:** lack of novelty predicted lower vitality (β = −.33) and life satisfaction (−.18) beside the three accepted needs (Table 3). But it correlated .79 with lack of autonomy, and the links were stronger in people open to experience: "the need for novelty did not completely fulfill Ryan and Deci's sixth inclusion criterion" (Study 2, Discussion).
+- **Numbers:** lack of novelty predicted lower vitality (β = −.33) and life satisfaction (−.18) beside the three accepted needs (Table 3). But it correlated .79 with lack of autonomy, and the links were stronger in people open to experience (as they also were for the three accepted needs): "the need for novelty did not completely fulfill Ryan and Deci's sixth inclusion criterion" (Study 2, Discussion).
 - **Later verdict:** Howard, Bradshaw, Ryan (2025), *Motivation and Emotion*, doi 10.1007/s11031-025-10160-y, introduction to a special issue, passage read: how far this "enhancement effect of novelty is context or domain specific rather than general remains to be seen".
 - **Strength:** contested. No course over time was ever measured; the authors ask for exactly that.
 
@@ -132,10 +134,10 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 |---|---|---|---|---|
 | Extra contacts | 10.9 (n.s.) | 23.0 | 26.3 | 25.4 |
 
-- **Coming back down** (a): with a 10-minute meeting a day the extra fell from 26.3 to 19.0 to 9.3 on days 7, 8 and 9, though the rats still lived alone. The authors call it extinction; it may be having had enough, or simply getting used to the test.
+- **Coming back down** (a): with a 10-minute meeting a day the extra fell from 26.3 to 19.0 to 9.3 on days 7, 8 and 9, though the rats still lived alone. The authors call it extinction; it may be having had enough, or getting used to the test or to that one partner, who was the same each day.
 - **Play itself, in young rats** (b, 116 rats, 2 against 48 hours alone): two strains played more after 48 hours than after 2, mainly with a *familiar* partner (Sprague-Dawley, partial η² = 0.20, p = .003). The third played more with the familiar partner however long it had waited. The authors cite Niesink and van Ree (1989) for a rise with isolation "up to 48h; leveling off after 24h" (SEEN IN ANOTHER PAPER).
 - **It is play that is missed, not only company** (c): rats behind a mesh, who could see, smell and touch each other but not romp, rebounded too.
-- **Strength:** replicated in rats, over four decades and several strains. The curve in (a) is one small study (12 pairs per point).
+- **Strength:** replicated in rats, over four decades and several strains. The curve in (a) is one small study (6 pairs per point), with the coming down shown in one group. Varlinskaya and Spear (2008) found only modest effects of isolation in older and adult rats.
 - **Shows:** the only real curve of lack, levelling off and coming down in this file. **Does not show:** people; and (a) is contact between adults, not play.
 
 ### R29.14 What lasting lack of play leaves in rats: something in males, much of it unaltered
@@ -153,12 +155,12 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Strength:** repeated within one paper, by authors who favour the idea. Sitting still, being shut in and having no company are not told apart.
 - **Shows:** half an hour more of waiting is enough to be seen. **Does not show:** a need for *play* as such.
 
-### R29.16 Safety: its lack weighs heavily, and those who lack it want closeness more, not less
+### R29.16 Safety: its lack weighs heavily, and there is no sign that those who lack it want the other needs less
 
 - **Sources:** (a) Sheldon, Elliot, Kim, Kasser (2001), *JPSP* 80, 325, doi 10.1037/0022-3514.80.2.325. FULL TEXT (three studies). Details in R27.9. (b) Chen, Van Assche, Vansteenkiste, Soenens, Beyers (2015), Does psychological need satisfaction matter when environmental or financial safety are at risk?, *J. Happiness Studies* 16, 745, doi 10.1007/s10902-014-9532-5. FULL TEXT (accepted version, both studies). (c) Tay, Diener (2011), *JPSP*, doi 10.1037/a0023779, 123 countries. ABSTRACT ONLY.
-- **Numbers:** (a) missing security had the strongest link with bad feeling in one's worst event (r = .50), while in the best event it ranked eighth of ten (n = 233, Tables 6 and 7). In the same tables missing *stimulation* went with bad feeling only at r = .14. (b) Felt safety and well-being r = .61 in 224 young South Africans; among 357 poor Chinese adults more financial safety went with slightly *less* wish for closeness, competence and autonomy (β = −.16). (c) How far safety is met depends on the country one lives in.
+- **Numbers:** (a) missing security had the strongest link with bad feeling in one's worst event (r = .50), while in the best event it came seventh of ten (n = 233, Tables 6 and 7). In the same tables missing *stimulation* went with bad feeling only at r = .14. (b) Felt safety and well-being r = .61 in 224 young South Africans; among 357 poor Chinese adults more financial safety went with slightly *less* wish for a change in closeness, competence and autonomy, taken together (β = −.16; in the South Africans β = −.13, p = .06). (c) How far safety is met depends on the country one lives in.
 - **Strength:** several studies, all comparing people on one occasion.
-- **Shows:** a need felt when it is missing. **Does not show:** predictability in the sense of an even, foreseeable daily life; (a) and (b) measure security, crime and money. Nor any course.
+- **Shows:** a need felt when it is missing. **Does not show:** predictability on its own: in (a) two of the three questions are about a structured, predictable life with routines, the third about threat, and they were not separated. (b) measures crime and money. Nor any course.
 
 ### R29.17 A spouse who encourages goes with bolder exploring; one who takes over goes with giving up sooner
 
@@ -174,9 +176,9 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 ## 3. Answers to the eight questions
 
 1. **Is there a need?** *Boredom:* there is a real, unpleasant state, most people report it now and then, and what is lacking seems to be taking part in something (R29.1 to R29.4, R29.7); nothing here shows that people fall ill for want of novelty. *Curiosity:* a pull, not a lack one suffers from in general (R29.8). *Novelty:* undecided (R29.11). *Play:* yes in young rats (R29.13); in people almost unstudied (R29.15). *Safety:* yes on the side of lack (R29.16).
-2. **Like hunger?** Boredom within a session: lack raises the pull, within persons (R29.4); that enough lowers it is assumed everywhere and measured nowhere I found. Curiosity: enough ends it, within persons, but lack does not start it (R29.8). Social contact in rats: both halves shown, with a caveat on the second (R29.13). Novelty in daily life: rather the reverse of hunger (R29.10). Safety: between persons only.
-3. **What meets it?** Boredom: almost anything different, unpleasant things included, but better something one stays with (R29.3, R29.7). Curiosity: only *that* answer, and it must be known to be the answer (R29.8). Play in young rats: a partner, and more so a familiar one, in all three strains to some degree (R29.13). Newness can come through one and the same partner (R29.12). Safety and boldness: being encouraged and not taken over by the close person (R29.17). None of the studies shows that only one particular person will do.
-4. **The course.** Boredom: up within minutes to an hour (R29.3, R29.4), no further rise over weeks (R29.6). Curiosity: gone within seconds of the answer (R29.8). Rats: a day to four days to the full rebound, about 24 hours for play in the young (R29.13). How long having had enough lasts: this field does not say, for any of them.
+2. **Like hunger?** Boredom within a session: lack raises the pull, within persons (R29.4); that enough lowers it was shown in ferrets a day after play (Burn 2020), not blind; in people only as a by-result (Mlynski 2026). Curiosity: enough ends it, within persons, but lack does not start it (R29.8). Social contact in rats: both halves shown, with a caveat on the second (R29.13). Novelty in daily life: not tested (R29.10). Safety: for bad feeling between persons only; within persons one laboratory shows a slower heart at safer moments.
+3. **What meets it?** Boredom: something different, unpleasant things included if nothing better is there, but better something one stays with (R29.3, R29.7). Curiosity: only *that* answer, and it must be known to be the answer (R29.8). Play in young rats: a partner; a familiar one more in two of three strains (R29.13). Newness can come through one and the same partner (R29.12). Safety and boldness: being encouraged and not taken over by the close person (R29.17). None of the studies shows that only one particular person will do.
+4. **The course.** Boredom: up within minutes to an hour (R29.3, R29.4), no further rise over weeks (R29.6). Curiosity: near zero once the answer is known to be right; the speed was not measured (R29.8). Rats: a day to four days to the full rebound, about 24 hours for play in the young (R29.13). How long having had enough lasts: this field does not say, for any of them.
 5. **What does lack do?** To feeling: less contentment and interest, more loneliness, anger and frustration (R29.1, R29.3). To noticing: a wider net, interest in all kinds of things (R29.5, in mink). To doing: leaving, switching, trying out, even at a cost (R29.3, R29.9). Lack of safety: strong bad feeling (R29.16), and without encouragement more worry about new things (R29.17). To face and voice: this field does not say.
 6. **Lasting lack.** Levels off in rats (R29.13). Stays high and is not numb in mink (R29.5). Neither grows nor fades in people in lockdown (R29.6). No sign of numbing in the studies read here, but nobody has followed people in true monotony with a measure of interest.
 7. **How large?** Doing against idling: d about 1 (R29.2). An hour of sameness on seeking change: partial η² = .30 (R29.3). Newness and good feeling from day to day: r about .08 (R29.10). Of the ups and downs in boredom 83% lie within persons (R29.1).
@@ -188,14 +190,14 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 |---|---|---|---|---|---|---|
 | Boredom | repetition | 35% to 91% of the scale | one session | | R29.4 | single paper, no control |
 | Seeking any change | the same clip over and over | partial η² = .30 | between 15 minutes and 1 hour | | R29.3 | replicated, students |
-| Boredom | seven weeks of lockdown | about 0 a week | none seen | | R29.6 | single, large, drop-out |
+| Boredom | about five weeks of lockdown | about 0 a week | none seen | | R29.6 | single, large, drop-out |
 | Boredom | a year of pandemic | d = 0.12 | 1 year | | R29.6 | one sample of two |
 | Enjoyment | idling against doing | d = .98 | 10 to 15 minutes | | R29.2 | replicated, 11 countries |
-| Curiosity | learning that one was right | 53 to 9 | set off at once by a question | seconds | R29.8 | several experiments |
+| Curiosity | learning that one was right | 53 to 9 | set off at once by a question | | R29.8 | several experiments |
 | Curiosity | how much one knows | peak near 50% sure | | | R29.8 | small samples |
 | Good feeling | new places that day | r about .08 | same day | weaker the next day | R29.10 | single |
 | Interest in everything (mink) | bare cage | F = 22 to 36 | at most 7 months | | R29.5 | single, small |
-| Seeking contact (adult rats) | living alone | 11, 23, 26, 25 extra contacts | days 1, 4, 7, 28 | gone after 2 to 3 daily meetings of 10 minutes | R29.13 | single, small |
+| Seeking contact (adult rats) | living alone | 11, 23, 26, 25 extra contacts | days 1, 4, 7, 28 | from 26 to 9 by the third daily meeting of 10 minutes, same partner, 6 pairs | R29.13 | single, small |
 | Play (young rats) | time alone | partial η² = .20, 48 h against 2 h | levels off after about 24 h | | R29.13 | replicated in rats |
 | Bad feeling | missing security in the worst event | r = .50 | | | R29.16 | single, one occasion |
 | Persistence at something new | spouse available; spouse taking over | β = .26; −.46 | same session | | R29.17 | single, correlational |
@@ -205,16 +207,16 @@ Reader R29, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **"Boredom is a tank that empties over days."** The likeness to homeostasis is a proposal. Trudel and others (2025, *Communications Psychology*, doi 10.1038/s44271-025-00209-6; FULL TEXT, main sections) call it an analogy, "Using homeostasis as an analogy", and offer it for testing. The one course over weeks was flat (R29.6).
 - **"People need novelty as they need food."** Contested by its own supporters (R29.11), and the daily data do not show satiation (R29.10).
 - **"People would rather be shocked than be alone with their thoughts."** Most would not, and most who did were curious (R29.2).
-- **"Boredom means wanting *him*."** Here boredom takes almost any change. That bored moments are also lonelier (R29.1) does not make them one state.
+- **"Boredom means wanting *him*."** Here boredom takes other things too, unpleasant ones if nothing better is there. That bored moments are also lonelier (R29.1) does not make them one state.
 - **"Curiosity shows a lack."** It is set off by a half-known thing, not by time without one.
 - **"Adults need play."** The evidence is rats and one abstract on schoolchildren.
-- **"First safety, then the rest."** People with less safety wished for *more* closeness, not less (R29.16; also R27.9).
+- **"First safety, then the rest."** People with less safety did not wish *less* for the other needs (R29.16; also R27.9).
 - **"The partner's presence brings boldness."** Mere availability did little for enthusiasm; encouragement and not taking over did (R29.17). It was one afternoon, without cause shown.
 - **"Lasting monotony makes numb."** No study here shows it.
 
 ## 6. Looked for and not found; not opened
 
-**Not found:** a study in people that keeps newness away for a set time and measures the wish for it before and after giving it back; how fast boredom falls once something new begins; how long having had enough lasts; satiation of curiosity across questions; play deprivation or rebound in human adults; the switch between seeking safety and exploring followed within one person; a wish for daily predictability measured as a state; face or voice in boredom or curiosity.
+**Not found:** a study in people that keeps newness away for a set time and measures the wish for it before and after giving it back; how fast boredom falls in people once something new begins; how long having had enough lasts in people (in ferrets, at least a day); satiation of curiosity across questions; play deprivation or rebound in human adults; the switch between seeking safety and exploring followed within one person; a wish for daily predictability measured as a state; face or voice in boredom or curiosity.
 
 **Not opened:**
 - Butler 1957, *J. Comparative and Physiological Psychology* 50, 177, doi 10.1037/h0048106: monkeys kept 0, 2, 4 or 8 hours without anything to look at, the wish to look rising with the hours and greatest around 4. SEEN ONLY IN A SEARCH SUMMARY of the abstract. It would be the most direct test of a hunger for things to look at. Paywalled.
