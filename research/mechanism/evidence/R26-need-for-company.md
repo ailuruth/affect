@@ -2,12 +2,14 @@
 
 Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I computed from the paper's own numbers. Loneliness and long isolation are in R11 (with check-K3); being rejected or shut out is not covered here. Results from R11 are pointed at, not repeated.
 
+*Corrected 2026-12-29 after check-K16.md.*
+
 ## 1. In short
 
 - **A need?** Probably yes. In mice it behaves as one, with its own brain cells (R26.1). In people the case for a universal need rests on breadth, not on strict tests; its own authors called the evidence for "filling up" not strong (R26.2).
-- **Like hunger?** Only in part, and people and mice differ. Shut away for 8 hours, women wanted company more each hour, at roughly half the strength of hunger or less (R26.3). In ordinary life the hours just spent alone did **not** raise the wish, and contact did not lower it: with pleasant, self-chosen company people wanted *less* to be alone (R26.4, R26.5). Only when looking back over a whole day does it look like hunger: a day with less contact than usual ends with "I would have liked more" (R26.6).
+- **Like hunger?** Only in part, and people and mice differ. Shut away for 8 hours, women wanted company more each hour, at roughly half the strength of hunger or less (R26.3). In ordinary life having had little contact in the last one to three hours did **not** raise the wish of people who were alone, and people in pleasant, self-chosen company wanted *less* to be alone the more contact they had had (R26.4, R26.5; largely the same 300 people). How long they had been alone was not itself tested. Only when looking back over a whole day does it look like hunger: a day with less contact than usual ends with "I would have liked more" (R26.6).
 - **What meets it?** Pleasant and self-chosen contact, more than amount. Many people can meet it partly; a partner is not fully replaced by friends.
-- **Course.** Builds over hours. In mice about 5 days fill it and one hour empties it. No such measurement of the emptying exists in people.
+- **Course.** Builds over hours. In one study of female mice about 5 days filled it and one hour emptied it (six animals for each figure); elsewhere, adult mice isolated for a week or for six weeks showed no rise. No such measurement of the emptying exists in people.
 - **What lack does.** Lonelier, more tired, less satisfied; the momentary mood cost of being alone and wanting company is close to zero (R26.7). Unwanted company costs more.
 - **Certainty.** Moderate for single hours and days in adults, all by self-report. Almost none for weeks in one person.
 
@@ -17,10 +19,10 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 
 - **Source:** Liu, Rahman, Johnson and others (2025). A hypothalamic circuit underlying the dynamic control of social homeostasis. *Nature*. doi 10.1038/s41586-025-08617-8 (PMC12018270).
 - **Opened:** FULL TEXT (introduction, first results, touch experiments, discussion).
-- **Who, design:** adult female mice of six strains, housed alone for 1 hour to 5 days, then put back with a sibling; groups of about 4 to 13 per test.
+- **Who, design:** adult female mice of six strains, housed alone for 1 hour to 10 days, then put back with a sibling; groups of about 4 to 13 per test (6 for the ceiling, 6 for the one hour).
 - **Numbers and quotes:** "No further increase in social rebound was observed past day 5 ... indicating limits in accumulation of social need" (Results, first section). "rebound behaviour declined over time during reunion, indicating a gradual satiation of social need ... with 1 h of reunion satiating the need accumulated by 5 days of isolation" (same). Rebound already grew over 1 to 12 hours alone.
 - One group of cells is active in isolation and drives seeking; another is active at reunion and quiets it. Hearing and smelling siblings through a perforated wall for 3 days did not help: these cues "are not sufficient to fulfil social need". Touch was needed. Strains differed widely, from weak to strong rebound.
-- **Strength:** single large study with many experiments; rebound after isolation was found before in rats and mice (reviewed in Matthews and Tye 2019, doi 10.1111/nyas.14016, PMC7593988, full text opened in part).
+- **Strength:** single large study with many experiments; contested for adults: no rise in adult C57 mice after one week (Chang 2025, males) or six weeks (Rivera-Irizarry 2020, both sexes), tested with an unfamiliar partner. Rebound after isolation was found before in rats and mice (reviewed in Matthews and Tye 2019, doi 10.1111/nyas.14016, PMC7593988, full text opened in part).
 - **Shows:** a cause, in animals: lack raises seeking, contact lowers it, with a ceiling. **Does not show:** anything about people, males, or a bond with one particular partner; that touch is what people need.
 
 ### R26.2 The classic paper on the need to belong rates its own evidence for satiation and substitution as not strong
@@ -34,12 +36,12 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 - **Strength:** broad review, old, largely correlational. The direct tests of satiation that I found are R26.3 to R26.7, and they are mixed.
 - **Shows:** why the idea is taken seriously. **Does not show:** that the need fills and empties, nor over what time.
 
-### R26.3 Shut away for eight hours, women wanted company more with every hour, much less steeply than they wanted food when fasting; in ordinary life the reverse
+### R26.3 Shut away for eight hours, women wanted company steadily more, much less steeply than they wanted food when fasting; in ordinary life the reverse
 
 - **Source:** Stijovic, Forbes, Tomova and others (2023). Homeostatic regulation of energetic arousal during acute social isolation. *Psychological Science*. doi 10.1177/09567976231156413 (PMC13029414).
 - **Opened:** FULL TEXT (methods, results, discussion). R11 used the main result; the hourly figures are new here.
-- **Laboratory:** 30 women, 18 to 33, not lonely, each on three days: alone, fasting, ordinary. Scales 0 to 100.
-- **Numbers:** desire for contact 14.19 points higher on the isolation day (p < .001). During isolation it rose 3.73 points an hour ("β = 3.73, SE = 0.52"), loneliness 2.96. On the ordinary day desire rose too, 1.45 an hour. Desire for food while fasting rose 9.78 an hour. Over eight hours that is about 30 points for company, of which about 18 above the ordinary day, against 78 for food (my sum). The authors: food effects "were, however, almost 2 times higher".
+- **Laboratory:** 30 women, 18 to 33, not lonely, each on three days: alone, fasting, comparison. On all three they sat alone in a laboratory room; on the fasting and comparison days they had four half-hour calls with friends or family. Asked every second hour. Not preregistered. Scales 0 to 100.
+- **Numbers:** desire for contact 14.19 points higher on the isolation day (p < .001). During isolation it rose 3.73 points an hour ("β = 3.73, SE = 0.52"), loneliness 2.96. On the comparison day desire rose too, 1.45 an hour, in spite of the four calls. Desire for food while fasting rose 9.78 an hour. Over eight hours that is about 30 points for company, of which about 18 above the ordinary day, against 78 for food (my sum). The authors: food effects "were, however, almost 2 times higher".
 - Energy fell and tiredness rose about as much as when fasting. Stress and anxiety did not change.
 - **Field:** 87 adults in lockdown. On days without interaction they were lonelier (3.64) but "participants desired less social contact, β = −3.22 ... p = .031". The fall was clear only in the *more* sociable (−6.52 against −0.18).
 - **Strength:** the rise under enforced isolation is mixed across samples: up here and in Tomova 2020 (R11.1), not in 40 adolescents over 3 to 4 hours (R11.2). The fall in the field is a single preregistered study, against its own hypothesis.
@@ -51,8 +53,8 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 - **Opened:** FULL TEXT (hypotheses, methods, results and tables of both studies, discussion).
 - **Who, design:** 307 adults aged 18 to 80, ten questions a day for two days plus sensing of conversation by phone. Preregistered to find the hunger pattern.
 - **Numbers:** when **alone**, "the desire to interact was not significantly associated with the amount of prior contact" (p. 348); −0.01 [−0.13, 0.11] on a 7-point scale, and the same over about 160 minutes. What did raise it: contact being *possible* (0.17 [0.07, 0.27]).
-- When **in company**, more contact beforehand went with a *weaker* wish to be alone (−0.22 [−0.29, −0.16], Table 2; about 0.16 of a person's own ordinary swing, my sum). That held only for contact that was at least partly self-chosen or was pleasant. After much contact that was unpleasant or came from others, the wish to be alone was stronger (p. 349, Figure 4).
-- **Strength:** large, preregistered, both main hypotheses contradicted. The field study in R26.3 points the same way; R26.5 does too but is not independent.
+- When **in company**, more contact beforehand went with a *weaker* wish to be alone (−0.22 [−0.29, −0.16], Table 2; about 0.16 of a person's own ordinary swing, my sum). That held only for contact that was at least partly self-chosen or was pleasant. After much contact that was unpleasant or came from others, the wish to be alone was stronger than after much pleasant or self-chosen contact; no significant rise with amount is reported (p. 348, Figure 4). This difference was not robust when the two days were analysed separately (p. 349). How pleasant the present meeting was counted more than the amount of contact (−0.51 [−0.57, −0.44]).
+- **Strength:** large. Preregistered, but the registered predictor, time spent alone or together, could not be modelled and was replaced by the share of recent time in contact, which includes the meeting still going on. Neither main hypothesis was supported. The field study in R26.3 points the same way; R26.5 does too but is not independent.
 - **Shows:** within persons, over 1 to 3 hours, good company sustains the taste for company. **Does not show:** cause; what a long lack would do. Ordinary gaps are short, so nobody was starved.
 
 ### R26.5 Hour by hour, people wanted more contact than usual when they had more of it; the wish then came true more often
@@ -63,7 +65,7 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 - **Quote:** "people desired more social contact than usual when they engaged in more in-person contact, and higher social desire predicted more future social contact"; but "at a daily timescale, social desire did not predict future contact" (abstract).
 - **The wish does steer behaviour within a day, in independent samples.** Hall (2016; online), The regulation of social interaction in everyday life, *Journal of Social and Personal Relationships*, doi 10.1177/0265407516654580, accepted manuscript opened in FULL TEXT: 116 people, 5 days, 5 prompts a day, 2,110 usable steps of about 142 minutes. One point more wish to be alone lowered the odds of being in contact next time to .90 (.85 to .96; Table 1). Yesterday's wish had no effect.
 - **Hall is a replication of O'Connor and Rosenblood (1996),** *Journal of Personality and Social Psychology*, doi 10.1037/0022-3514.70.3.513 (not opened; seen in Hall), who proposed a personal set point ("sociostat"). What replicated: wishes predict what follows. What did not: "results did not support the original study's claim regarding social satiation" (Hall, abstract; interaction −.054, SE .072).
-- **Strength:** "the wish steers the next hours" is replicated. "The wish works like a set point that switches off when satisfied" failed its one replication.
+- **Strength:** "the wish steers the next hours" is replicated. "The wish works like a set point that switches off when satisfied" was not found in its one replication, which its author calls not strict; a 2026 preprint with a laboratory task does find a personal set point (Rhoads and others, abstract only).
 - **Shows:** wanting company is a real, short-lived push. **Does not show:** the emptying half of hunger. The abstract does not say how "desire" was measured during contact. In Wrzus 2025 people alone were asked about company and people in company about being alone, so wishes in the two states are not strictly the same question.
 
 ### R26.6 Looked at by whole days, the hunger pattern appears: less contact than usual, more wish for it that evening
@@ -71,16 +73,16 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 - **Source:** Wrzus and others (2025), Study 2 (as above). 385 adults, about 300 in the models, 14 evenings.
 - **Numbers:** more contact than usual went with less wish for more: −0.27 [−0.35, −0.20] per ordinary daily swing (Table 4), about 0.2 of a person's own swing in that wish (my sum). It was stronger in people with a strong affiliation motive and absent in those below about average, and stronger when the contact was pleasant.
 - More contact did not in general raise the wish for solitude (0.02 [−0.04, 0.08]); unpleasant contact did.
-- The day after a day with much contact held **more** contact, not less: "people tended to maintain the amount of contact they had" (p. 353). No catching up after a lean day.
+- By self-report the day after a day with much contact held **more** contact, not less: "people tended to maintain the amount of contact they had" (p. 353). By phone sensing there was no link either way (−0.001, Table 3). No catching up after a lean day.
 - **Related, on behaviour:** Luo, Pauly, Röcke, Hülür (2022), *British Journal of Psychology*, doi 10.1111/bjop.12586 (PMC9804578), FULL TEXT (results, discussion): 118 Swiss people over 65, 21 days, 11,172 interactions. After an hour more alone than usual, the next interaction was 0.6 minutes longer (standardised 0.08); after an hour more of company, the next time alone was 16.8 minutes longer (0.05). In the expected direction and tiny.
 - **Strength:** single large study for the evening wish; Luo supports the direction for behaviour. Reissmann and others (2021), below in R26.8, found continuity instead.
 - **Shows:** at the scale of a day, having had enough lowers the wish. **Does not show:** a growing pull from day to day: no study here tested whether two lean days weigh more than one. The question ("would you have liked more time with others today?") invites a comparison, which may help produce the result.
 
 ### R26.7 Being alone while wanting company hardly touches the mood of the moment; being in company while wanting to be alone does
 
-- **Source A:** de Vries, Bartels (2025). Social mismatch and affective wellbeing. *Journal of Happiness Studies*. doi 10.1007/s10902-025-00965-6 (PMC12549768). **Opened:** FULL TEXT (methods, results, discussion). 1,086 Dutch adults, 7 days, 8 prompts a day, preregistered.
+- **Source A:** de Vries, Bartels (2025). Social mismatch and affective wellbeing. *Journal of Happiness Studies*. doi 10.1007/s10902-025-00965-6 (PMC12549768). **Opened:** FULL TEXT (methods, results, discussion). 1,086 Dutch adults, 7 days, 8 prompts a day. Preregistered, but the separate models for lack and surfeit were exploratory.
 - **Numbers:** wanting company while alone: bad feeling β = .03, good feeling β = .00. Wanting to be alone while in company: β = .26 and −.29 (Table 3). Two hours later the lack had left nothing measurable (.02 and .01, intervals include zero). Being alone at all, wanted or not, went with somewhat less good feeling (d = 0.44) and more bad feeling (d = 0.21).
-- **Source B:** Krämer and others (2024), *Emotion*, doi 10.1037/emo0001309, ABSTRACT ONLY, 306 adults, 2 days: "Social deprivation, however, was unrelated to affect"; "a higher desire for social contact was related to increased affective well-being".
+- **Source B:** Krämer and others (2024), *Emotion*, doi 10.1037/emo0001309, ABSTRACT ONLY, 306 adults, 2 days, the same people as in R26.4: "Social deprivation, however, was unrelated to affect"; "a higher desire for social contact was related to increased affective well-being".
 - The wish carries over only weakly: from one prompt to the next, two hours later, .22 (A, Table 3). Lack was reported *more strongly* than surfeit (mean 3.67 against 2.65 of 10), yet cost less. About half of the variation in it lies between people (ICC .50).
 - **Strength:** replicated in two samples. Correlational.
 - **Shows:** wanting company is, on ordinary days, closer to a mild liking or a good mood than to a pang. **Does not show:** this for enforced or long lack, nor for missing one particular person: neither study asked *who* was wanted.
@@ -132,7 +134,7 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 ## 3. Answers to the eight questions
 
 1. **Is there a need?** In mice, yes (R26.1). In people it is likely: enforced lack hurts within hours (R26.3), and lasting loneliness is costly (R11). That it is universal is a reasoned claim, not a tested one (R26.2). Strength differs much between people (R26.4, R26.7).
-2. **Like hunger?** Rising with enforced lack: shown within persons for up to ten hours in adults, mixed overall (R26.3, R11.1, R11.2). In free life over hours: no, rather the reverse (R26.4, R26.5). Over a day: yes, modestly (R26.6). Falling *because* it was met: shown in mice only (R26.1); the one replication in people failed (R26.5).
+2. **Like hunger?** Rising with enforced lack: shown within persons for up to ten hours in adults, mixed overall (R26.3, R11.1, R11.2). In free life over hours: no, rather the reverse (R26.4, R26.5). Over a day: yes, modestly (R26.6). Falling *because* it was met: shown in mice only (R26.1), and not in all; not found in people (R26.5; Sheldon and Gunz 2009, abstract: felt lack raised the wish, having plenty did not lower it).
 3. **What meets it?** Pleasant, self-chosen contact (R26.4, R26.9). Face to face somewhat better than digital, in one of two samples. Strangers can help (R26.10); a partner is not replaced by friends. Being merely present is not enough when lonely (R26.8). No study here asked whether contact must be *noticed* as such; the nearest is that chosen and unchosen contact differ.
 4. **The course.** Build-up: hours, close to a straight line for eight hours (R26.3). Meeting it: about one hour in mice (R26.1), unmeasured in people. Holding: within the day; yesterday hardly counts (R26.5, R26.6). Weeks: this field does not say.
 5. **What does lack do?** More loneliness and tiredness, less satisfaction (R26.3, R26.11); hardly any immediate change of mood (R26.7). It raises seeking for the next hours (R26.5) and lengthens the next meeting by a trace (R26.6). On face, voice and memory this field is silent.
@@ -144,10 +146,10 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 
 | What changes | By what | Size | Time to build up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
-| Wish for company, up | enforced isolation, women | 3.7 of 100 points an hour (1.5 on an ordinary day) | over 8 hours, near a straight line | not reported | R26.3 | one laboratory study; adults up in two samples, adolescents not |
+| Wish for company, up | enforced isolation, women | 3.7 of 100 points an hour (1.5 on an ordinary day) | over 8 hours, near a straight line | not reported | R26.3 | one laboratory study; adults up in two samples after 8 and 10 hours, adolescents not after 3 to 4 hours |
 | Wish for food, for comparison | fasting | 9.8 of 100 an hour | 8 hours | | R26.3 | same study |
 | Wish for company | day without contact, free life | −3.2 of 100 (less, not more) | same day | | R26.3 | single |
-| Wish for company | less contact in the last 80 to 160 minutes | none (−0.01 of 7) | | | R26.4 | large, preregistered |
+| Wish for company, when alone | less contact in the last 80 to 160 minutes | none (−0.01 [−0.13, 0.11] of 7) | | | R26.4 | one large sample; one smaller study points the other way (Strauss 2023) |
 | Wish to be alone, down | more pleasant or chosen contact before | −0.22 of 7 per own swing | 80 to 160 minutes | | R26.4 | large, preregistered |
 | Wish for more contact, up | less contact than usual that day | 0.27 of 7 per own swing | one day | gone or unmeasured next day | R26.6 | single large |
 | Being in contact next | wish to be alone, one point | odds × .90 | | effect present at about 2.4 hours, not overnight | R26.5 | replicated |
@@ -173,5 +175,5 @@ Reader R26, 2026-12-29. Quotes are verbatim. "(my sum)" marks a figure I compute
 - **Not found:** any study in people of how fast the wish falls after reunion; any study following the wish itself over weeks of lack; a test of whether contact must be noticed to count; any measure of face or voice; a cross-cultural test of filling and emptying.
 - **Not opened, refused:** Krämer 2026 (preprint server and university archive). Ren 2022, Sun 2020 and Danvers 2023 have copies on the same preprint server, which refuses access. **Only the abstract sought or available:** Diamond 2008, Stroebe 1996, Krämer 2024, Luo and others on frequency 2022, Hall 2026. O'Connor and Rosenblood 1996 was seen only in Hall's replication.
 - **Seen only in news reports, so not used above:** a 2026 trial from the University of British Columbia (Li, Folk, Singh, Ungar, Dunn; reported as in the *Journal of Experimental Social Psychology*), about 300 first-term students, two weeks. Texting daily with an unknown fellow student was reported to lower loneliness; chatting with a supportive chatbot did no more than a diary. Someone should open it if substitutes matter.
-- Neubauer, Voss, Ditzen (2018), doi 10.1016/j.jrp.2018.10.001, seen in a search summary and in Wrzus 2025 only: unmet need for relatedness did **not** predict the next day's motivation to relate. If confirmed, one more result against a simple hunger. The free copy could not be fetched.
+- Neubauer, Voss, Ditzen (2018), doi 10.1016/j.jrp.2018.10.001, seen in a search summary and in Wrzus 2025 only: opened by checker K16 in full: 58 people, 5 days. Unmet relatedness did not raise the wish within the day; the wish was higher on the same day (b = .23) and *lower* the next day (b = −.18, p = .008). One more result against a simple hunger.
 - Neither Hofmann's studies of everyday desires nor the studies of film characters, pets or memories as substitutes were read in full.
