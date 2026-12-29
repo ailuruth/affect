@@ -2,12 +2,14 @@
 
 Reader R28, 2026-12-29. "Opened" means what each finding says. Quotes are verbatim. Sizes marked "(my sum)" are my own arithmetic from the paper's numbers. Loneliness and isolation are in R11 and check-K3 and are not repeated here.
 
+*Corrected 2026-12-29 after check-K15.md.*
+
 ## 1. In short
 
-- **People do reach "enough" of company, and staying past it feels bad.** Being with others while wanting to be alone goes with less good and more bad feeling, within the same person (R28.1).
-- **Filling and emptying is seen over a day, not over an hour.** On days with more company than usual, people want less more of it that evening (R28.2). From hour to hour it runs the other way: while pleasant company lasts, people want it to go on (R28.3).
+- **People do reach "enough" of company, and staying past it feels bad.** Being with others while wanting to be alone goes with less good and more bad feeling at that moment, within the same person; found in two independent studies. Low mood comes before the wish; the bad feeling is gone two hours later (R28.1).
+- **Filling and emptying is seen over a day, not over an hour.** Looking back in the evening on a day with more company than usual, people less often say they would have liked more (R28.2). Within hours, pleasant company makes people want to be alone *less* while it lasts; an hour or two alone does not raise the wish for company (R28.3).
 - **Less wish for company is not the same as wish for solitude.** Time together lowered the first. It did not by itself raise the second; that rose when the company had been unpleasant (R28.2).
-- **Lively company tires people two to three hours later**, though it feels good at the time. Shown twice, small samples of students, one laboratory (R28.4).
+- **Lively company tires people two to three hours later**, though it feels good at the time. Shown in two small student samples from one laboratory and, for people nearby, in a third study by another group. Productive work tires in the same way (R28.4).
 - **Nothing found shows a debt of solitude that builds up over days.** Each day largely starts afresh (R28.5).
 - **Between partners, "too close" is rare (about 3 to 7 in 100), and passes faster than "not close enough"**. The faster passing was found twice, by one group (R28.8).
 - **More company stops adding, but on average does not turn harmful** (R28.7).
@@ -25,46 +27,46 @@ Reader R28, 2026-12-29. "Opened" means what each finding says. Quotes are verbat
 - **Who and how:** 306 adults aged 18 to 80, up to 20 short questionnaires over two days, about 80 minutes apart. Pre-registered. "Oversatiation" meant two or more questionnaires in a row in company, with a wish to be alone of 5 or more out of 7.
 - **Numbers:** good feeling "γ̂10 = −0.30, 95% CI [−0.47, −0.13], p < .001" and bad feeling "γ̂10 = 0.42, 95% CI [0.25, 0.60], p < .001" (Confirmatory Results). On 7-point scales, that is about 0.26 and 0.40 of the overall spread (my sum, SDs 1.14 and 1.06 in table S1). The opposite state, alone and wanting company: good feeling 0.10, p = .365; bad feeling −0.08, p = .396. Extraversion, neuroticism and affiliation motive did not change the effect.
 - About two thirds of the variation in the wish to be alone lies within one person, not between people (between-person share .32, table S1).
-- **Strength: single study**, robust to most ways of defining the state (82% of the analyses tried). Two weak points: only 58 such stretches in 47 people. And only 36 stretches of lack in 32 people, so the null for lack is weak evidence.
-- **Shows:** wanting to be alone while in company goes with a worse mood, at the same moment. **Does not show:** that too much company caused it. A bad mood, or bad company, may cause the wish to be alone. The effects moved towards zero when all contacts were counted whatever their pleasantness, and when only stretches of three or more questionnaires counted. All company, not a partner.
+- **Strength: replicated** by de Vries and Bartels (2025), doi 10.1007/s10902-025-00965-6, 1,086 adults, 7 days: bad feeling β = .26, good feeling −.29 at the same moment, nothing worse two hours later. Krämer's own result is robust to most ways of defining the state (82% of the analyses tried). Two weak points: only 58 such stretches in 47 people. And only 36 stretches of lack in 32 people, so the null for lack is weak evidence.
+- **Shows:** wanting to be alone while in company goes with a worse mood, at the same moment. **Does not show:** that too much company caused it. A bad mood, or bad company, may cause the wish to be alone. The figures above count all contacts, whatever their pleasantness; they were larger when pleasant contacts were left out, and moved towards zero when only stretches of three or more questionnaires counted. Longer company as such did not lower mood. All company, not a partner.
 
-### R28.2 On days with more company than usual, people want less further company that evening; they do not automatically want more solitude
+### R28.2 On days with more company than usual, people say in the evening that they would have liked more company less; they do not automatically say they would have liked more solitude
 
 - **Source:** Wrzus, Roos, Krämer, Schoedel, Back, Richter (2025). Affiliation motive and social interactions in people's daily life. *Journal of Personality and Social Psychology*. doi 10.1037/pspp0000555.
 - **Opened:** FULL TEXT (a copy at the University of Münster): results of both studies, tables 2 and 4, discussion.
 - **Who and how:** Study 2: 293 adults, 14 evenings, 3,388 observations. Each person compared with their own average.
 - **Numbers (table 4, 7-point scales, per one of the person's own SDs of contact):** wish for more contact −0.27 [−0.35, −0.20]; wish for more solitude 0.02 [−0.04, 0.08]. The first is about 0.2 of the ordinary day-to-day swing in that wish (my sum, 1.30 in table 1).
 - Quality decided the rest: people "reported a stronger desire for more solitude the more unpleasant the contacts were" (Study 2 results). Pleasant company quieted the wish for more company more strongly (interaction −0.08). It mattered more for people with a strong affiliation motive (−0.13).
-- Next-day contact did not fall after a full day. It rose (b = 1.46): people keep to their habits.
+- Next-day contact did not fall after a full day. It rose (b = 1.46): people keep to their habits. Exception, exploratory: on weekdays, pleasant contact was followed by less contact the next day, more so after a full day, "suggesting satiation effects".
 - **Confirmed on the same data** by Krämer, Schaefer, Roos, Richter, Wrzus (2026), *JPSP*, doi 10.1037/pspp0000592, FULL TEXT of preprint: contact and wish for more on the same day, partial r = −.14; nothing carried over to the next day's wish.
 - **Strength: single sample, analysed twice.**
 - **Shows:** something like satiety, within persons, at the scale of a day, better met by pleasant company. **Does not show:** the order in time. The evening question asked whether one *would have liked* more time with others that day, so it is partly a judgement on the day, not hunger felt now.
 
-### R28.3 From hour to hour the wish for company goes with having it, not with lacking it
+### R28.3 Within hours, pleasant company lowers the wish to be alone; time alone does not raise the wish for company
 
 - **Sources:** A. Krämer and others (2026), as above, Study 1: 303 adults, 2 days, about every 80 minutes. FULL TEXT. B. Hall (2017), The regulation of social interaction in everyday life, *Journal of Social and Personal Relationships*, doi 10.1177/0265407516654580. FULL TEXT of accepted manuscript: 116 people, 5 days, 2,747 reports; a replication of O'Connor and Rosenblood (1996). C. Zygar, Hagemeyer, Pusch, Schönbrodt (2018), motivational dynamics in couples, FULL TEXT as Paper 1 of the first author's Munich thesis (doi 10.5282/edoc.26579): 68 couples, 14 days, 5 times a day.
-- **Numbers:** A. "people desired more social contact than usual when they engaged in more in-person contact" (abstract), partial r = .32. Wish now predicted contact at the next report, r = .20. Contact did not predict a later fall in the wish. The wish also went with feeling lively and good (.15), not with feeling low.
+- **Numbers:** A. "people desired more social contact than usual when they engaged in more in-person contact" (abstract), partial r = .32. This scale joins two different questions, one asked in company and one asked alone, so part of the link may come from the change of question. Kept apart (Wrzus 2025, Study 1, same people): when alone, earlier company made no difference (−0.01); when in company, more of it went with less wish to be alone (−0.22), if it was pleasant or self-chosen. Wish now predicted contact at the next report, r = .20. Contact did not predict a later fall in the wish. The wish also went with feeling lively and good (.15), not with feeling low.
   B. Wanting to be alone made later contact less likely: odds ratio .90 [.85, .96] per point. The satiety test failed: "results did not support the original study's claim regarding social satiation" (abstract). Yesterday's wish did not predict today's contact.
   C. Wanting closeness predicted closeness-seeking within hours (0.073, p < .001). Afterwards the wish for closeness was *higher*, b = 0.18, p < .001. The authors suspect the closeness "was likely not sufficient to satisfy the previously reported motivation" (Discussion).
-- **Strength: the forward step (wish leads to behaviour within hours) is replicated. The satiety step failed its one direct replication (B)**, and A and C, which could have shown it, did not.
+- **Strength: the forward step (wish leads to behaviour within hours) is replicated. The original satiety claim failed its one replication (B)**, but that test asked whether unwanted company pushes people out more strongly, not whether company lowers the wish. A and C, which looked at the wish itself, found no fall within hours.
 - **Shows:** in the short run a good time feeds itself. **Does not show:** that satiety does not exist. The steps may be too short, and in C behaviour and wish were asked in the same questionnaire.
 
 ### R28.4 Sociable behaviour goes with less tiredness at the time and more tiredness two to three hours later
 
 - **Sources:** A. Leikas and Ilmarinen (2017; online 2016). Happy now, tired later? *Journal of Personality* 85, 603-615. doi 10.1111/jopy.12264. FULL TEXT of accepted manuscript. 48 students, 12 days, five reports a day. B. Leikas (2020). Sociable behavior is related to later fatigue. *Heliyon* 6, e04033. FULL TEXT. 74 students, 4 days, 1,046 reports; a replication planned for this one effect.
 - **Numbers:** A. later tiredness 0.08 (SE .03, p < .001) per point of sociable behaviour (both on 7-point scales). B. 0.19 [.10, .26] per point (both on 5-point scales), roughly a fifth of the ordinary within-person swing for each point (my sum). It survived checks for time of day, earlier tiredness and work. For comparison, tiredness rose by 0.4 points from morning to 8 pm.
-- "No evidence for individual differences in this lagged relation was found" (B, Discussion). Introverts and extraverts alike. Later mood and stress were unchanged: people were tired, not sad.
+- "No evidence for individual differences in this lagged relation was found" (B, Discussion), but B says neither study had the power to test this. Later mood and stress were unchanged: people were tired, not sad.
 - What tires: A, the number of people met ("mediated"); B, not the meeting as such (.05, p = .211) but the sociable behaviour (.13, p = .001). The two disagree on this.
 - **Beside it:** an experiment, Jacques-Hamilton, Sun and Smillie (2019), doi 10.1037/xge0000516, ABSTRACT ONLY. 147 people were asked at random to act outgoing, or not, for a week. On average they felt better. The more introverted "experienced increased NA and tiredness". So on individual differences the evidence is **contested**.
-- **Strength: replicated once by the same first author; students, mostly women.**
-- **Shows:** a delayed cost that is felt as tiredness. **Does not show:** how long it lasts beyond three hours, that rest alone cures it, or that one familiar partner tires like a group does.
+- **Strength: replicated once by the same first author (students, mostly women), and in kind by another group** (Willinger and Stieger 2025, doi 10.1016/j.isci.2025.112726; 80 people, people nearby, peak about 3 hours). Productive behaviour was followed by tiredness too (.12 in A), so it is not particular to company.
+- **Shows:** a delayed cost that is felt as tiredness. In A nothing was left two reports, about six hours, later (.02, p = .64). **Does not show:** that rest alone cures it, or that one familiar partner tires like a group does.
 
 ### R28.5 A longer stretch of company is followed by a slightly longer stretch alone, and the other way round
 
 - **Source:** Luo, Pauly, Röcke, Hülür (2022). Alternating time spent on social interactions and solitude. *British Journal of Psychology* 113, 987-1008. doi 10.1111/bjop.12586.
 - **Opened:** FULL TEXT: methods, results, table 1, discussion.
 - **Who and how:** 118 people aged 65 to 94, 21 days, 11,172 logged interactions; each person against their own average.
-- **Numbers:** "a social interaction episode lasted 0.65 hr" and a stretch alone 5.03 hours, on average. One hour more company than usual was followed by 16.8 minutes more alone; one hour more alone by 0.6 minutes more company. Standardised .05 and .08 (table 1).
+- **Numbers:** "a social interaction episode lasted 0.65 hr" and a stretch without conversation 5.03 hours, on average (medians 10 minutes and 1.7 hours). One hour more company than usual was followed by 16.8 minutes more alone; one hour more alone by 0.6 minutes more company. Standardised .05 and .08 (table 1).
 - Hall (R28.3 B) found no link between being in company at one moment and the next, and no carry-over between days. Wrzus (R28.2) and Krämer (2026) found no rebound the next day either.
 - **Strength: single study; very small effects.** Satiety was inferred, not asked.
 - **Shows:** a weak alternation in behaviour. **Does not show:** a need. Appointments, meals and sleep also make company and solitude alternate.
@@ -96,7 +98,7 @@ Reader R28, 2026-12-29. "Opened" means what each finding says. Quotes are verbat
 - Days of feeling too close went with worse exchanges (C, sensitivity analysis). In D the gap between wished and felt closeness counted beside closeness itself.
 - **Too close and desire:** Muise and Goss (2023), a review, doi 10.1177/09637214231211542, ABSTRACT ONLY: the idea that too much closeness stifles desire comes mostly "from clinical observations"; closeness goes with more desire, perhaps most when each also remains distinct.
 - **Strength: the difference in speed is replicated, by one group. The hours or days it takes were not in the abstracts, so I give none.**
-- **Shows:** with one particular partner there are two sides, unequal: the lack is common, slow and needs the other; the excess is rare, quick and can be settled alone. **Does not show:** what people do when it is too close.
+- **Shows:** with one particular partner there are two sides, unequal: the lack is common, slow and needs the other; the excess is rare, quicker to pass and depends less on the other. **Does not show:** what people do when it is too close.
 
 ### R28.9 Conversations rarely stop when people have had enough, and people hide it; but the pleasure does not fade as fast as they expect
 
@@ -131,7 +133,7 @@ Reader R28, 2026-12-29. "Opened" means what each finding says. Quotes are verbat
 ## 3. Answers to the eight questions
 
 1. **Is there a need?** For *less* company: there is a state of having had enough, unpleasant if one cannot leave it (R28.1), and a felt lack of time alone (R28.6). Whether solitude is a need of its own, or only the resting place of the need for company plus the need for rest, is not decided. Nobody showed harm from its lack over time. Universal? Samples are German, Swiss, Finnish, British, North American. This field does not say.
-2. **Like hunger?** Half. Within a day, yes: more company, less wish for more (R28.2). Within an hour, no: company and wish for it rise together (R28.3). From day to day, no carry-over was found. "Lack raises the pull" is weak here, also in check-K3 on R11.
+2. **Like hunger?** Half. Within a day, yes: more company, less wish for more (R28.2). Within hours, no: good company makes people want to stay, and time alone does not raise the wish (R28.3). From day to day, almost no carry-over was found. "Lack raises the pull" is weak here, also in check-K3 on R11.
 3. **What meets it?** Company: pleasant company quiets the wish more than unpleasant (R28.2). For solitude: time alone, most kindly when chosen (R28.6). With a partner, "not close enough" needs the partner, "too close" much less (R28.8). Thinking of someone helps a little after a fresh hurt; food does not reliably (R28.10). Whether it must be noticed as such: not tested.
 4. **The course.** Satiety appears within a day (R28.2). Tiredness comes two to three hours after (R28.4). Fifteen minutes alone calm (R28.6). A fresh hurt from being shut out mends greatly in minutes by itself (R28.10). How long satiety holds: apparently not to the next day, but this was seen only as absent links.
 5. **What does it do?** Past enough: less good, more bad feeling (R28.1), wish to leave, enjoyment down, usually hidden (R28.9). Too little solitude: anger in one paper (R28.6). Attention, memory, face and voice: this field does not say.
@@ -143,12 +145,12 @@ Reader R28, 2026-12-29. "Opened" means what each finding says. Quotes are verbat
 
 | What changes | By what | Size | Time to build up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
-| Good feeling, bad feeling | in company, wanting to be alone | −0.30, +0.42 on 7 points | two reports, from about 80 minutes | | R28.1 | single, same moment |
+| Good feeling, bad feeling | in company, wanting to be alone | −0.30, +0.42 on 7 points | two reports, from about 80 minutes | no trace in mood two hours later | R28.1 | replicated, same moment |
 | Wish for more company | more company than one's own usual day | −0.27 on 7 points per own SD | within the day | no trace next day | R28.2 | single sample |
 | Wish for more solitude | same | 0.02 (none); up if company was unpleasant | within the day | no trace next day | R28.2 | single sample |
-| Wish for company | being in company now | partial r = +.32 | same hour | | R28.3 | single, other data agree |
+| Wish to be alone, while in company | more company in the last 80 minutes, if pleasant | −0.22 on 7 points per own SD | within hours | | R28.3 | single sample |
 | Being in company later | wish to be alone now, per point of 7 | odds × 0.90 | about 2 to 2.5 hours | gone by next day | R28.3 | replicated |
-| Tiredness | sociable behaviour, per point | +0.08 of 7; +0.19 of 5 | 2 to 3 hours | | R28.4 | replicated, one author |
+| Tiredness | sociable behaviour, per point | +0.08 of 7; +0.19 of 5 | 2 to 3 hours | no trace after about six hours | R28.4 | replicated, one author |
 | Next stretch alone | company one hour longer than usual | +17 minutes | at once | | R28.5 | single, small, older adults |
 | Lively feelings, good and bad | sitting alone | η²p .04 to .06 (against company) | 15 minutes | | R28.6 | repeated in one paper |
 | Happiness of the day | hours of company | flat after about 7 | one day | | R28.7 | shape replicated, hours single |
@@ -161,7 +163,7 @@ Reader R28, 2026-12-29. "Opened" means what each finding says. Quotes are verbat
 - **That satiety of company equals a wish to be alone, or dislike of him.** The measures come apart (R28.2).
 - **That solitude is an established need with its own hunger.** It is a felt wish, tied to the day, mood and bad company. A growing pull was not shown.
 - **That being tired after company means company was bad.** Mood did not fall (R28.4).
-- **That introverts tire faster.** Two diary studies say no, one experiment says yes.
+- **That introverts tire faster.** Two diary studies found no difference but were too small to test it; one experiment says yes.
 - **Any filling speed for one familiar partner.** The day studies count all people; the couple studies show order (slower, faster), and I could not see the figures.
 - **That thinking of him, a memory or a treat feeds the need.** At best a small first aid.
 - **That satiety for songs and snacks carries over to people.** The one test with talk went the other way.
