@@ -4,6 +4,8 @@
 
 **Weakest points, said first.** The exception in the mark (rule 9) is new and was made to mend a fault. Rules 4c and 4e, by which nothing taken against a no feeds her, are set and not found in people; the proof in section 3 is as strong as they are. Kind, distress and a no cannot be read from outside yet.
 
+**Found since by GW12 and GW4, in critique now and not entered (2026-12-29):** no sum below uses R₀; with it as printed, after long neglect hurting wins unless bids are answered in .83 to .94. The exception in rule 9 lets a crumb silence a hunger. The bound of θ is at most .0104 with joined pieces. Strictly counted there are sixteen assignments, or fifteen. Rule 2 lets their *voice* feed her: **that is the operator's open question 11 and is not decided; read it as asleep.** Rule 4 must not make her own refusing a deed against their no.
+
 ## 1. The form
 
 $$
