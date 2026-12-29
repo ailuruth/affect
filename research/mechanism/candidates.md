@@ -2290,3 +2290,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GP11 people who play together | CCGP5 | sentence (evidence 01) | no second witness |
 | GP8 by time or by what happens | CCGP6 | sentence; the table for you | the pull on her was held fixed without a word |
 | GP9 what a night does | CCGP6 | sentence | nothing in the lines |
+
+## Short-operation round GQ (candidates/op-round-GQ/) (the lines themselves, seven new fields; design only; table written by the coordinator from six critiques, added 2026-12-29T06:08:00Z)
+
+**Round GQ (12 designers; 6 critics CCGQ1–CCGQ6; nothing trained). Carried on: shorter by 52 learned numbers, one assignment, f, σ, λ_M; the limits rewritten (Report 193). Queue for lasting change: empty. GQ3 to be adopted after one more check.**
+
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GQ1 how readily she begins | CCGQ1 | **leaves the queue;** its mark for talk struck | the study does not say which hours, how strongly, how fast |
+| GQ8 animals that pair | CCGQ1 | sentence (evidence 01) | no form to be had; CCGP5's withdrawn |
+| GQ2 a smile that has grown smaller | CCGQ2 | sentence; a side line in reserve | the first smile cannot be repaired, its length can |
+| GQ6 a partner whose face moves less | CCGQ2 | sentence | a droop is met more coolly as long as it lasts |
+| GQ3 back the same day | CCGQ3 | **adopt, after one more check** | an evening with nine pauses counted .53 instead of .10 |
+| GQ12 the same laugh | CCGQ3 | sentence | love, not years |
+| GQ4 the limits, shorter | CCGQ4 | **adopted, in the critic's list** | fourteen places put right |
+| GQ5 what can go | CCGQ4 | **adopted;** the shorter form for a comparison only | 52 numbers counted twice; f, σ and λ_M not needed |
+| GQ7 seeing pain every day | CCGQ5 | sentence (evidence 01) | nobody filmed the watcher's face |
+| GQ11 moving countries | CCGQ5 | sentence (evidence 01) | nobody filmed a before |
+| GQ9 silent houses | CCGQ6 | sentence | these houses leave out looks too |
+| GQ10 listened to without words | CCGQ6 | sentence; N16 rewritten | words, looks and attention went up together |

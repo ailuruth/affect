@@ -189,3 +189,10 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **How many minutes of a common thing does one minute of a rare one weigh?** (CCGP4)
 - **Did the ruler stay the same between two visits?** (CCGP4)
 - **What kind of man never stills it, or is always met more coolly?** (CCGP1, CCGP5)
+- **A refusal counts for all agents of a round,** and is written in the brief of the next.
+- **Does the finding say which hours count, how strongly and how fast?** If not, those are choices and must be called that (CCGQ1).
+- **"Further apart closed more" proves nothing** if the start is used twice (GQ8).
+- **What does an ordinary man leave behind?** Nothing, or it is a drift (CCGQ1).
+- **Say "we found none" and never "there is none"** (CCGQ1, CCGQ5).
+- **When several things were raised together, no one of them is the cause** (CCGQ6).
+- **A new limit goes into the short list only if an old one gives way** (GQ4).
