@@ -40,3 +40,4 @@ The papers named in the rows are starting points from memory and may be wrong. E
 | R28 | Having had enough: time alone, rest, tiredness of company, substitutes |
 | R29 | Novelty, boredom, curiosity, play, safety |
 | R30 | What an unmet need does to perceiving, remembering, the face and what one does |
+| R31 | What is ordinary at home: how much people talk, face each other and show (asked by critic CCGM1) |
