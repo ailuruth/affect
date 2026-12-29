@@ -30,3 +30,13 @@ The papers named in the rows are starting points from memory and may be wrong. E
 | R22 | Set point and adaptation: does feeling return to where it was? |
 | R23 | Formal, quantitative models of lasting change |
 | R24 | The sceptic: how little people change, and how such findings mislead |
+
+## Second reading: needs (added 2026-12-29 after the operator's decision that needs may be part of her)
+
+| Reader | Field |
+|---|---|
+| R26 | The need for company: does it fill and empty like hunger? |
+| R27 | Which psychological needs are supported at all, and how a need is told from a wish |
+| R28 | Having had enough: time alone, rest, tiredness of company, substitutes |
+| R29 | Novelty, boredom, curiosity, play, safety |
+| R30 | What an unmet need does to perceiving, remembering, the face and what one does |

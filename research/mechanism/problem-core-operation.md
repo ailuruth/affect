@@ -101,3 +101,20 @@ Received in chat on 2026-12-29.
 - **"Learned, not derived" (2026-12-21) has one exception:** the direction of a lasting change and how long it builds up come from published evidence.
 - Round GL (the net; at his own pace) is dropped as planned. Its brief stays as history.
 - The reading is written in research/mechanism/evidence/.
+
+# Needs may be part of her (operator decision, 2026-12-29; binding)
+
+Received in chat on 2026-12-29, 2026-12-29T03:32Z (recorded).
+
+## The decision (the operator's words)
+
+> Yes. Run the needs design (FB2) again, on the operation as it stands now, and let the following rounds take needs up. Needs may be part of her. As with lasting change, each need must rest on published psychology, with the source opened and checked. Principle 6 stands. If the safety check stops it again, tell me and go on with the other designers.
+
+## What this replaces (coordinator's note; mine, not the operator's words)
+
+- **Closed:** the waiting question about needs (FB2, unwritten since round FB because a safety check stopped it at the reading stage).
+- **Lifted:** the ban on designing needs "under any name". It holds only for the designers of round GM who were already at work; from round GN on, needs are taken up.
+- **Condition:** each need rests on published psychology. Designers open the source; critics open it again.
+- **Principle 6 stands, word for word** (brief.md): every need can be sated; once it is met its pull fades; nothing optimises his face, his smiles, his attention or his time.
+- **Not answered by this, still with the operator:** every switch (among them `protest.valued`, `detach`, `letgo.operator`, `attn.feeds`, `bond.any`, `own.time`), his voice and words, who she is to begin with, two moods for good under the same look.
+

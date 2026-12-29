@@ -24,3 +24,8 @@
 - **Beside "May living with him change how she herself is moved?":** all three critics again call this worth more than any round. New beside it: her passing moods do not hold themselves up. If anything of him is to stay in *her* for longer, nothing we have will bring that about by accident (GA4, three critics).
 - **Beside "May living with him change how she herself is moved?":** if she also kept single moments of her *own*, they would by their nature not make her into someone else. They would bring to light what she already is: *he writes the chapters and chance writes the text* (GB1). That holds only if the whole doubt is reckoned with; a short version would make use alone into habit (CCGB3). An accompanist who comes in earlier with a singer they have known for years touches the same question (GB3).
 - **Beside "May living with him change how she herself is moved?":** a character that grows by use could, in the simplest form, only ever open and never close again (GC4). Such a change would need a loss of its own beside the gain.
+
+## Needs (closed 2026-12-29)
+
+- **May she have needs (FB2)?** Answered by the operator on 2026-12-29: yes, each on published psychology, with Principle 6 unchanged (problem-core-operation.md, last section).
+- **Beside needs (FB2, not written, waiting for you):** the reaction network showed that in our design nothing in her is ever *over because it came out*. Something that fills, presses to come out and is then sated is half of a need (three critics, each alone). So no round takes it up before your answer about needs.
