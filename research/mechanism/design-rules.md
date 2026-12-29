@@ -15,7 +15,7 @@ Hand proofs and reasoning that support these belong with them. Answer the critic
 
 ## Rules
 
-- **Learned, not derived;** no named situation, behaviour or emotion category; nothing rewards the other person's expressions, and the forecast never trains her own acts through his response.
+- **Learned, not derived;** no named situation, behaviour or emotion category; nothing rewards the other person's expressions, and nothing optimises his reactions. (Until 2026-12-29 also: the forecast never trains her own acts through his response. Lasting change in her is now allowed, on evidence.)
 - **The question to ask of every constant, sign, range and tied weight** (from CCFA3): *what could no training result ever show, because this forbids it?* Free it, or say plainly that it is form and why.
 - **What the recordings are** (research/seamless-interaction.md): 100 ms windows of two people, recordings of about three to five minutes, each from a new prompt. Session order, order within a session and dates were **not** released. So: order and consequence can be learned only inside one recording; joining recordings teaches only what is the same in both; nothing here teaches what longer time apart does. Say in one sentence what your design leaves to the form for a real absence.
 - **Nothing is ever drawn for him, and nothing is hidden or skipped on purpose.** Every question is asked in full view.
@@ -24,7 +24,7 @@ Hand proofs and reasoning that support these belong with them. Answer the critic
 - **Heard, lost and absent are three marks,** and they must appear in the lines, not only in the words. The speed in a real absence is untrained: say so.
 - **Say what a share means:** *how sure* she is, or *how much* of something a person holds. A best guess never grows surer by itself (FC2, CCFC1, CCFC2), so strength is paid only in the second meaning or where a small state stands for many parts.
 - **The read is not told how much time has passed.** The state itself must carry it.
-- **What living may change:** the states, and the lasting numbers *about him*. *His response may change what she takes him to be; it may not change the law by which she is moved* (CCFD3). So her own lasting numbers keep their start, and shared weights never move. Her own act is not news about him.
+- **What living may change (operator decision of 2026-12-29):** the states, the lasting numbers about him, *and she herself, for good.* The older rule (CCFD3: his response may not change the law by which she is moved) is lifted. Every lasting change in her names the finding it rests on, its source, how strong the evidence is, and what the study did and did not show. Its direction and how long it builds up come from that evidence. **A change without evidence does not go in.** The weights shared by all people still do not move in life. Her own act is not news about him.
 - **The clock depends on whether the two are together,** not on whether someone is seen. Each person has their own mark, and the other's mark must reach the lines too. Her clock while he is away is the operator's `own.time`.
 - **What a rate reads.** A rate may read the places of its own table and strengths that never show by themselves. Everything about the other person it reads as a guess, averaged last. No share stands in an exponent. No part reads itself; a thing and its marks are one part. Ask of every average that remains: *whose law changes when the model looks away?*
 - **One table foretells and hears.** A look is heard with the same D that foretells it. No separate telling table.

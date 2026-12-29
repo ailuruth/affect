@@ -65,3 +65,39 @@ Received in chat on 2026-12-22. It corrects how the search read point 5 ("Implem
 - The critic angle "implementability on the home card". The second critic now judges trainability in principle.
 - Code base v10.11, harness v25 (EZ1) and the build map (EZ6) are frozen as history, with their open faults unrepaired. CCEZ2's 27-row list for v10.12 is not worked on.
 - Still in force: at most three equations; learned, not derived; no named situation or behaviour; no simulations; every objection with a repair; the operator's switches never decided; the pace.
+
+# Living with him may change her, on evidence (operator decision, 2026-12-29; binding)
+
+Received in chat on 2026-12-29.
+
+## The decision (the operator's words)
+
+> Operator decision, 2026-12-29.
+>
+> 1. The open question "May living with him change how she herself is moved?" is answered: YES. Living with him may change her, and the change may last. The standing rule that forbade it is lifted. Record this as a decision and close the question.
+>
+> 2. Condition: every way in which she changes must have a scientific basis in psychology.
+>    - Base it on published research about how people are lastingly changed by experience and by close relationships. Find and open the actual papers; do not cite from memory.
+>    - For each lasting change in a design, state the finding it rests on, the source, how strong the evidence is (meta-analysis, replicated, single study, contested), and what the study did and did not show.
+>    - The two things the recordings cannot teach (whether being moved often makes her easier to move or steadier, and over how long the change builds up) are taken from this evidence, not chosen by a designer.
+>    - A change with no evidence behind it does not go in. Critics open the cited sources and check that they say what the design claims.
+>
+> 3. Order: first a wide reading of the literature with many readers in parallel, written up with sources. Then design rounds that build lasting change in her into the operation from that evidence.
+>
+> 4. Pace: use as much of the remaining weekly budget as possible before the reset on Wednesday 2026-12-30 03:00 KST (95% is left).
+>    - Start now; do not wait for 14:00, and drop round GL as planned.
+>    - Up to 12 designers and 6 critics per round, rounds back to back, with no pause at night.
+>    - If you hit a usage limit, write down where you stopped and resume as soon as it lifts.
+>    - After the reset, return to one round a day at 14:00 KST with 2 designers and 1 critic.
+>
+> All other decisions stand: design only, no code, no simulations, at most three equations, no named situations or behaviours in the mechanism.
+
+## What this replaces (coordinator's note; mine, not the operator's words)
+
+- **Closed:** the recorded question "May living with him change how she herself is moved?" (open since round FD).
+- **Lifted:** "his response may change what she takes him to be; it may not change the law by which she is moved" (CCFD3), and with it "her own lasting numbers keep their start".
+- **Not touched, as I read it:** Principle 6 of brief.md (nothing optimises his face, his smiles or his attention as an objective). A lasting change is something that happens to her, not something she earns by his reactions.
+- **Still with the operator:** needs (FB2), his voice and words, who she is to begin with, two moods for good under the same look, and every switch.
+- **"Learned, not derived" (2026-12-21) has one exception:** the direction of a lasting change and how long it builds up come from published evidence.
+- Round GL (the net; at his own pace) is dropped as planned. Its brief stays as history.
+- The reading is written in research/mechanism/evidence/.

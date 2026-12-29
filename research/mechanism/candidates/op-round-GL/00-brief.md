@@ -1,3 +1,5 @@
+**Dropped before it began, by the operator decision of 2026-12-29. Kept as history.**
+
 # Short-operation round GL (fixed 2026-12-28T05:18:07Z for 2026-12-29, 14:00 KST; the net, and at his own pace; 2 designers, 1 critic; design only)
 
 Under the operator decisions of 2026-12-21 and 2026-12-22 (problem-core-operation.md, last two sections). No code of any kind.
