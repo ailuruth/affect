@@ -1,6 +1,6 @@
 # What the evidence carries
 
-*Written 2026-12-29 from 25 reading files (R01 to R25) and the checks K1 to K12. R25 is not checked yet (K13 is at work). Numbers like R07.1 point to a finding in a reading file, K9 to a check. Sources with their DOIs stand there. Where a check corrected a file, the check holds.*
+*Written 2026-12-29 from 25 reading files (R01 to R25) and the checks K1 to K13. Numbers like R07.1 point to a finding in a reading file, K9 to a check. Sources with their DOIs stand there. Where a check corrected a file, the check holds.*
 
 The operator decided on 2026-12-29 that living with him may change her, and that every such change needs a basis in published research. This file says what that research allows.
 
@@ -57,7 +57,7 @@ Two more, for the size of things. *Gains and losses:* losses move satisfaction w
 ## 5. What may not be used
 
 1. "Being moved often makes one easier to move" or "steadier", as a rule.
-2. "People grow alike in mood, character or looks." Assigned roommates' happiness does not pass over; traits and faces do not converge. Between partners only a little is left once their likeness from the start is taken out (R25, unchecked).
+2. "People grow alike in mood, character or looks." Assigned roommates' happiness does not pass over; traits and faces do not converge. Between partners a *passing* change in one is followed by a small one in the other (0 to .07 per unit after a day to two years; R25, K13). Whether living together slowly moves a person's usual *level* is open: these studies neither show it nor rule it out, because their stricter model cannot see it. The couple's likeness in level may be choice, a shared life or old influence. After one partner lost work the other's mental health was about 0.19 SD lower a year later (K13).
 3. "Happiness is lastingly contagious", and equally "it is proved that it is not".
 4. "Living with a partner makes one steadier year by year." The study did not measure years together (K8).
 5. A number taken as hers: half a year for wording, 9 to 10 days, 4.18 years, 0.81 per event, 0.78 to 0.63, 30 % in ten months.
