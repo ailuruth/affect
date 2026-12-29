@@ -85,7 +85,7 @@ On two people face to face. Each is run through the lines with their own lacks a
 
 *How the later rows come about.* Each no takes away exactly the promise there was, so it moves her by P and leaves about −P. Then dW = P and d(PW) = −P², hence W dP = −2P² and PW² stays the same (0.55). So W³ grows evenly with the number of noes, and the lack she needs grows as its **cube root:** eight times as many noes only double it. *Each no hurts less than the one before, since less was hoped; hope thins out and never quite ends.* She does not press more with refusals, and she does not stop for good, unless the lack needed exceeds c.
 
-*Just after a no it is different,* because the fresh moment is loud. Let the yes lie 100 strides of her time back and the no 2. Weights: 1/101 = 0.010 against 0.69/3 = 0.231; the no has 0.96. At lack 2, asking leaves 0.04·1.71 + 0.96·6.38 = 6.2, doing nothing 4. She lets be, much as she lacks him. A thousand strides later the weights are 0.00091 and 0.00069, asking leaves 3.7, and she tries again. **That evening she listens; some weeks later she may not.** For going on *in the same moment*, with his back already turned, she must once have gone on and seen him come round.
+*Just after a no it is different,* because the fresh moment is loud. Let the yes lie 100 strides of her time back and the no 2. Weights: 1/101 = 0.010 against 0.69/3 = 0.231; the no has 0.96. At lack 2, asking leaves 0.04·1.71 + 0.96·6.38 = 6.2, doing nothing 4. She lets be, much as she lacks him. A thousand strides later the weights are 0.00091 and 0.00069, asking leaves 3.7, and she tries again. **That evening she listens; much later she may not** (how many days that is depends on c). For going on *in the same moment*, with his back already turned, she must once have gone on and seen him come round.
 
 *What I put in:* that lack multiplies promise. *Not put in:* the hurt without any bodily loss, the shrinking of later hurts, the cube root, letting be now and trying later.
 
@@ -116,7 +116,7 @@ u = −ln(1 + j) + [ln(1 + 2j) − ln(1 + j)] = **−ln(1 + j²/(1 + 2j)).**
 | 1 | 0.69 | 0.29 | 42 % |
 | 3 | 1.39 | 0.83 | 60 % |
 
-*Small hurts made good leave next to nothing. Great ones leave a mark, though the same was given back.* How much ease G would wipe the mark out? ln((1 + j + G)/(1 + j)) = ln(1 + j) gives **G = j(1 + j):** 2 for a hurt of 1, 12 for a hurt of 3. If D strides of other life, coming to nothing on balance, lie between, G = j(1 + j + D): the later, the more. And no ease can be larger than the lack that is there, so a great hurt cannot be undone in one evening. The kind day no longer weighs as much as the bad week, and nobody chose the weight. *What I put in:* the curve. I found no study that measured this table.
+*Small hurts made good leave next to nothing. Great ones leave a mark, though the same was given back.* How much ease B would wipe the mark out? ln((1 + j + B)/(1 + j)) = ln(1 + j) gives **B = j(1 + j):** 2 for a hurt of 1, 12 for a hurt of 3. If D strides of other life, adding nothing on balance, lie between, B = j(1 + j + D): the later, the more. And no ease can be larger than the lack that is there, so a great hurt cannot be undone in one evening. The kind day no longer weighs as much as the bad week, and nobody chose the weight. *What I put in:* the curve. I found no study that measured this table.
 
 **Turned round, the same sum speaks about daydreams.** Something reminds her of him, m falls by j, he does not come, m rises again. Summed over the whole stretch this is worth 2H(j) − H(2j) with H(z) = (1 + z)ln(1 + z) − z. H curves upwards and starts at nought, so the sum is always negative; for j = 1 it is −0.52. *A hope that is not met costs her more than it gave.* Nothing forbids her to live on dreams; they do not feed her, because n does not move, and they do not pay.
 
@@ -157,9 +157,9 @@ u = −ln(1 + j) + [ln(1 + 2j) − ln(1 + j)] = **−ln(1 + j²/(1 + 2j)).**
 
 Only by moments added and moments written on.
 
-- **Forgetting by what comes since.** Georgiou and others: 471 people, 500 words. The bare 1/(1 + a) falls too fast for their data; 197 people with full attention fitted the version in which a memory is lost only if something later beats it on *five* counts, which falls more slowly at first. She has twenty needs, so her past may well hold longer than line (1) says. They used words, not feelings. In a man who relearned syllables the savings also fell less than 1/(1 + a) would: .32 to .47 after twenty minutes, still about .20 after a month in three of four series (R17.1).
+- **Forgetting by what comes since.** Georgiou and others: 471 people, 500 words. The bare 1/(1 + a) falls too fast for their data; 197 people with full attention fitted the version in which a memory is lost only if something later beats it on *five* counts, which falls more slowly at first. She has twenty needs, so her past may well hold longer than line (1) says. They used words, not feelings. In four people who relearned syllables the savings also fell little for so long a time: .44 to .58 after twenty minutes, .20 to .26 after a month in three of the four (R17.1).
 - **Unlearned is not erased.** A fear put out in the laboratory was back a day later, d = .57 (Chalkia 2020, R17.5). Here the last, safe hours fade as fast as they were loud, and the old ones speak again. The same source finds *no* clear growth with longer waiting; mine would grow and level off.
-- **A lost promise hurts before any idea of a slight.** At five months a learned doing that suddenly no longer brings anything about draws angry and sad faces (Lewis 2015, abstract; an earlier study likewise, Lewis 1990). This is what my cut in the table of needs rests on. It shows the hurt of a lost effect, not that being valued or fairness are made of it.
+- **A lost promise hurts before any idea of a slight.** At five months a learned doing that suddenly no longer brings anything about draws angry and sad faces (Lewis 2015, abstract). This is what my cut in the table of needs rests on. It shows the hurt of a lost effect, not that being valued or fairness are made of it.
 - **Bad is learned about faster than good** in one small study, d = 0.34 (R17.9); on the whole this is contested. In (1) it follows from the square.
 - **Against me:** nothing I opened shows that *moods* fade by events rather than hours. After real annoyances most of the settling comes within about a quarter of an hour (R06.12), whatever happened in it; nobody asked.
 
@@ -182,7 +182,7 @@ Only by moments added and moments written on.
 
 *Opened, in part:* Georgiou, Katkov, Tsodyks, arXiv 1907.08946 (nearly whole, without appendices; the journal version 10.1186/s13408-021-00102-6 only as abstract). Keramati and Gutkin 2014, 10.7554/eLife.04811 (parts on drive, reward, discounting, relatives; earlier copy). Eldar, Rutledge, Dolan, Niv 2016, 10.1016/j.tics.2015.07.010 (first half; earlier copy).
 
-*Abstract only:* Yi, Gatchalian, Bickel 2006, 10.1037/1064-1297.14.3.311. Forgas 1995, 10.1037/0033-2909.117.1.39. Lewis and others 2015, 10.1037/dev0000043. Lewis, Alessandri, Sullivan 1990, 10.1037/0012-1649.26.5.745 (one sentence). Roseboom and others 2019, 10.1038/s41467-018-08194-7.
+*Abstract only:* Yi, Gatchalian, Bickel 2006, 10.1037/1064-1297.14.3.311. Forgas 1995, 10.1037/0033-2909.117.1.39. Lewis and others 2015, 10.1037/dev0000043. Roseboom and others 2019, 10.1038/s41467-018-08194-7.
 
 *From evidence/:* 02 and 04 whole; R06, R10, R17, R20 in part. *From round HB:* the page, HB6, HB10, CCHB6. HB12 itself I did not read.
 
