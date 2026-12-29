@@ -202,3 +202,7 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **A need is given as it runs in people:** what raises it, how it builds, what meets it, how it is sated, how it comes back, what its lack does, what it does to other needs. A blank is written as a blank.
 - **Not settled is said as not settled,** and the choice made in its place is called a choice.
 - *Older rules that rest on the old Principle 6* ("nothing sought", "the pull is exactly gone", "she does not press him") no longer hold.
+- **A change with someone over time counts only beside the same people with somebody new** (CCGR3).
+- **Two rulers are never divided by one another** (CCGR2).
+- **Does the mean over the pieces hide one odd piece?** (CCGR1 on Cheong 2023)
+- **Would it still be true under another name?** (CCGR5)

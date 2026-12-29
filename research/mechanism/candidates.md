@@ -2309,3 +2309,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GQ11 moving countries | CCGQ5 | sentence (evidence 01) | nobody filmed a before |
 | GQ9 silent houses | CCGQ6 | sentence | these houses leave out looks too |
 | GQ10 listened to without words | CCGQ6 | sentence; N16 rewritten | words, looks and attention went up together |
+
+## Short-operation round GR (candidates/op-round-GR/) (design only; table written by the coordinator from six critiques, added 2026-12-29T06:49:47Z)
+
+**Round GR (12 designers; 6 critics CCGR1–CCGR6; nothing trained). The last round with the forecast of faces at the centre (Report 194).**
+
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GR1 back the same day, checked | CCGR1 | **adopted,** repaired | only one fading lifetime treats two breaks like one |
+| GR2 the same two people again | CCGR1 | sentence; a table for you | no recording has everything; Cheong 2023 shows no growth |
+| GR3 faces all day long | CCGR2 | sentence | direction likely, size unknown |
+| GR4 people who become parents | CCGR3 | sentence (evidence 01) | nobody measured the same faces before and after |
+| GR5 a face that changed in one day | CCGR4 | sentence | time does not bring the warmth back |
+| GR6 the drooping face | CCGR4 | A reserve; B struck | training could never turn B off |
+| GR7 a friend's smile | CCGR3 | sentence (E5) | faces over three meetings, no comparison group |
+| GR8 one evening | CCGR6 | sentence; the slower amount goes to the centre | the missing evening is a real loss |
+| GR9 not knowing | CCGR5 | sentence | the sign is open |
+| GR10 other than expected | CCGR5 | sentence, term struck | it would come in under a wrong name |
+| GR11 a quiet hour | CCGR2 | **one half adopted,** one half is yours | silent lips stop |
+| GR12 the second candidate | CCGR6 | **adopted,** one repair | the same terms for every form |

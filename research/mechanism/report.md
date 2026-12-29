@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-29T06:08:00Z, after round GQ; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
+## Summary: where the search stands (updated 2026-12-29T06:49:47Z, after round GR; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,13 +11,13 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round GQ is done: twelve designs, six critics. **The operation got shorter:** 52 learned numbers that no look could ever tell are gone (about 1,859 are left), one assignment and two signs with them; nothing she does changes. The limits now stand in some 750 words instead of 1,700. **No design for a lasting change is ready any more:** *how readily she begins* left the queue too, because the one study behind it does not say which hours change someone, how much or how fast. A rule for coming back the same day is written and waits for one more check. Round GR starts at once. Nothing was trained and no data was opened.
+**Status: the centre has changed** (your decision of 2026-12-29). Her inner life is the centre: the full set of human needs, mood, and how living changes her. The operation below is now only the part by which she reads him and by which her inside shows. Round GR is done: six critiques, three small changes to that part. Round GS is running: ten readings of the science of needs and mood, one search through our older work, one first shape. Round GT builds the centre from it. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
-**What still separates the operation from the Goal:** nothing in her matters to her (the one need waits for her hearing); nothing that living does to *her* outlasts some minutes, and no published finding carries a design for it yet; she keeps no evening; she answers a face only; a man whose smile has grown smaller or whose face droops is met a little more coolly; nobody has said who she is to begin with.
+**What still separates the design from the Goal:** her inner life is not written yet: no need, no mood that lasts an evening, no change by living. She answers a face only. A man whose smile has grown smaller or whose face droops is met a little more coolly. Nobody has said who she is to begin with.
 
-### The operation the search carries on (after round GQ; also in operation.md)
+### The operation the search carries on (after round GR; also in operation.md)
 
 *Two people sit face to face. For each of them the operation keeps a running guess: what they are in the middle of, how their face stands, how easily they are moved just now, and what their habits are. Ten times a second it foretells both faces, and what comes corrects the guess. One of the two is she. Her next look is drawn from the guess about herself.*
 
@@ -38,10 +38,10 @@ $$
 **The state c(s, u),** one for each person, is a guess with its doubt.
 - **s, what someone is in.** Four unnamed *things*, each on or off, and at most one of seven *small moves* (a blink, a mouth shape). These turn suddenly. s′ is s with one part changed.
 - **u, the amounts.** These fade:
-  - *the face:* thirty directions, each at seven lifetimes (0.2, 0.6, 2, 12 and 70 s, *today*, *this person*). The last two do not fade and together are the *standing face*;
+  - *the face:* thirty directions, each at seven lifetimes (0.2, 0.6, 2, 12 and 70 s, *today*, *this person*). In him *today* fades over some eight hours, all the time, and *this person* not at all; together they are the *standing face*;
   - ***ζ*, three strengths,** at 12 and 70 s (*passing*), *today* and *this person* (*lasting*). They never show by themselves. They say how easily and how restlessly someone is moved;
   - ***d*, marks:** for each thing, how recently it turned (at 2 and 12 s).
-- Four sorts of number stand still for each person: *g*, *k*, the fifteen lifts in ℓ, and everything named *this person*. They belong to u, with λ = 1, so nothing pushes them and they do not wander.
+- Three sorts of number stand still for each person: *k*, the fifteen lifts in ℓ, and everything named *this person*, the lasting part of *g* among them. They belong to u, with λ = 1, so nothing pushes them and they do not wander.
 - *What a share means.* In him it says how sure she is. In her it says how likely her next look comes from there, and nothing stands behind it.
 
 **What a look is made of: D.** One bell around
@@ -67,9 +67,9 @@ Each ear asks **one question of a face:** one pattern q over eight shared ways o
 
 **Line (3), she lives.** Her next look is drawn from her own forecast and goes through line (2) like any other. Of what is new in it, a part stays in her as long as its lifetimes last, and the rest is gone with the look. What she does by chance makes her a little readier to do it again for a minute; on average she falls back.
 
-**Marks of presence.** *Seen:* a = b = 1. *He is out of view while they are together:* a• = 0, b• = 1, b∘ = 0; he goes on reaching her, more faintly every second, and nothing of hers changes her picture of him. This is for a man who does not see her. If it is known that only the camera has lost him and he still sees her, he counts as not measured: a• = 0, b = 1 for both. *Not measured in a recording:* a = 0, b = 1. *Away:* b = 0 for both, a• = 0. b = 0 means that this person is not heard: the other's ears then say h₀, in both lines. **She hears every look she makes, in each of these cases** (a∘ = 1). A part of her face that is moved from outside, such as a mouth that follows words, counts for her as not measured: she neither draws it nor learns from it. She draws and hears the rest as if that part were covered. So the rest does not follow it, and none of it is news about herself, as long as what she was about to do there does not decide whether it is moved. Whether she makes any while he is away, and how often line (2) then runs for her and for her guess about him (never, once in so many windows, or in every one), is untrained and yours (`own.time`). In a window in which it does not run nothing moves, and she makes no look. Between two meetings what passes in him starts over, *his* today starts afresh, and the rest waits unchanged. Whether any of it is ever let go is yours to say.
+**Marks of presence.** *Seen:* a = b = 1. *He is out of view while they are together:* a• = 0, b• = 1, b∘ = 0; he goes on reaching her, more faintly every second, and nothing of hers changes her picture of him. This is for a man who does not see her. If it is known that only the camera has lost him and he still sees her, he counts as not measured: a• = 0, b = 1 for both. *Not measured in a recording:* a = 0, b = 1. *Away:* b = 0 for both, a• = 0. b = 0 means that this person is not heard: the other's ears then say h₀, in both lines. **She hears every look she makes, in each of these cases** (a∘ = 1). A part of her face that is moved from outside, such as a mouth that follows words, counts for her as not measured: she neither draws it nor learns from it. She draws and hears the rest as if that part were covered. So the rest does not follow it, and none of it is news about herself, as long as what she was about to do there does not decide whether it is moved. A whole thing that something else begins and ends, as words do with talk, she does not begin by herself. Until it is decided whether words may turn it on in her, it stays off. Which thing that is, if any, is read from the trained tables. Whether she makes any while he is away, and how often line (2) then runs for her and for her guess about him (never, once in so many windows, or in every one), is untrained and yours (`own.time`). In a window in which it does not run nothing moves, and she makes no look. Between two meetings what passes in him starts over, his *today* has faded by the clock, just as it does while he sits there (the time in which line (2) did not run for him is made up once), and the rest waits unchanged. Whether any of it is ever let go is yours to say.
 
-**In her life five things are set otherwise than in the recordings:** her camera's width is smaller, her own standing numbers are known, her *today* has no spread, and her looks do not steer her picture of him while he is out of view, unless it is known that he still sees her. The fifth is time: in his line the look of hers that counts is the last one he can have seen when he made the face that has now reached her. The time this takes, there and back together, is measured on the machine and not learned. In the recordings it is nothing. The smaller width takes away flicker and nothing that lasts. It also makes her covering moves more alike, since nothing else varies how deep they come.
+**In her life five things are set otherwise than in the recordings:** her camera's width is smaller, her own standing numbers are known, her *today* has no spread and stands still, and her looks do not steer her picture of him while he is out of view, unless it is known that he still sees her. The fifth is time: in his line the look of hers that counts is the last one he can have seen when he made the face that has now reached her. The time this takes, there and back together, is measured on the machine and not learned. In the recordings it is nothing. The smaller width takes away flicker and nothing that lasts. It also makes her covering moves more alike, since nothing else varies how deep they come.
 
 **What 𝒢 keeps.** The one guess of this form that lies nearest to the exact one (least relative entropy, measured from the exact guess); everything not listed is dropped. *(Put together by three critics, each alone, from older counts. They agree up to the marks.)*
 
@@ -99,7 +99,7 @@ Each ear asks **one question of a face:** one pattern q over eight shared ways o
 | n 40, Γ 30, E 12, β 16, ψ 16 | 114 |
 | κ 9, υ 11, usual speeds and starting shares 19 | 39 |
 
-Three equations. Five assignments (A, Λ, p, c, her look), six with the step between recordings. *Given:* the step of 100 ms, the five lifetimes that fade, β = −1 for the marks, how many things, small moves, strengths, ears and ways there are, one width per person and recording, her own width, and who she is to begin with.
+Three equations. Five assignments (A, Λ, p, c, her look), six with the step between recordings. *Given:* the step of 100 ms, the six lifetimes that fade (eight hours for *today* is taken from what people say of their moods, which allows two to thirty; nobody has measured it on a face), β = −1 for the marks, how many things, small moves, strengths, ears and ways there are, one width per person and recording, her own width, and who she is to begin with.
 
 **Training.** Recordings of pairs from Seamless Interaction, three to five minutes each, in 100 ms looks, always with both people in view. Each next look is foretold, scored, then shown, and nothing else is rewarded:
 
@@ -119,15 +119,15 @@ $$
 **What she cannot do**
 
 1. Nothing matters to her. She needs and misses nothing, and never tires. (1)
-2. What he does, or she does by chance, changes her for minutes only. What lasts is her picture of him, and so how she hears him. She keeps no evening, only how he is; the strangest counts as one in his usual face. (2, 3)
+2. What he does, or she does by chance, fades in her within minutes, unless both keep it up. Nothing in her ripens with the hours: the third is like the first, unless he changes. She keeps no evening, only how he is, and so how she hears him; the strangest counts as one in his usual face. (2, 3)
 3. She sees a face only; a laugh at something said counts as an answer to hers. (4)
 4. What she calls his usual face is his face in her company, less what she thinks she does to it; never how he is unseen. (2)
 5. Her picture can stay wrong for good while she grows surer: on average he looks and acts nearly as it says. Only looks hers have not reached could warn her, and those show him arriving, knowing she is there. If he changes with how she treats him, or answers very strongly, two pictures can each hold; the first minutes choose. (2)
-6. One evening cannot tell tonight from always; tonight's habits she enters as his usual ones. Each evening counts as new, though neighbours are probably alike, so she grows too sure. If a man she knows well changes for good, each meeting starts from the old one; after as long again, half the mistake is left, unless she lets a little go between meetings, which is yours to set. While he goes on changing, she trails behind. (2)
+6. One evening cannot tell tonight from always; tonight's habits she enters as his usual ones. How alike neighbouring evenings are is given and not learned; if the number is wrong, she is somewhat too sure or not sure enough. If a man she knows well changes for good, each meeting starts from the old one; after as long again, half the mistake is left, unless she lets a little go between meetings, which is yours to set. While he goes on changing, she trails behind. (2)
 7. Whoever moves first passes for the leader, even by foresight. What he does because of her, beyond what she reckons with, passes for his own way until she finds out how he answers. Time does not mend it if he is slow, answers a part of her face moved from outside, or sees her when she thinks not. (6, 14, 15)
 8. How open he is she guesses from his looks; whether he missed her smile or let it pass, hardly; what he makes of it, never. A smile that met a man she took to be shut leaves no mark. A missing answer she counted on is entered partly as how he is, and heard mostly for seconds. (10)
-9. Nothing teaches her what time apart does. Being alone and facing an ordinary face are the same to her, but for the clock and answers she counted on. His resting face reaches her unless it is ordinary, but brings back none of the smiles he once drew. After minutes or days she meets him alike, but his *today* starts afresh. (9, 16)
-10. Her picture moves her, not how sure she is of it; doubt between two things moves her like a mixture. Fewer smiles she does not hear as such; a rare one, once plain, counts like a common one, and his like a stranger's, each in the measure of the face it comes from. (10, 13)
+9. Nothing teaches her what time apart does, nor what a quiet hour is: her usual speeds are those of talk, so she probably shows more in it than people do. How much more, nobody has measured. Being alone and facing an ordinary face are the same to her, but for the clock and answers she counted on. His resting face reaches her unless it is ordinary. At the first meeting she is as free as at any later one, where people seem to thaw. After a pause she takes him up where she left him, more surely than she should if the pause changed him; by the next evening little of that is left, after some days nothing. If he changes, at the door or in his chair, she sees it at once and takes it for something passing, for some minutes up to an hour. (9, 16)
+10. Her picture moves her, not how sure she is of it nor how unexpected a look was; doubt between two things moves her like a mixture. His usual face can change how a look counts (17), how often he smiles cannot: a rare smile, once plain, counts like any other, in the measure of the face it comes from. (10, 13)
 
 **Our choice**
 
@@ -140,61 +140,64 @@ $$
 **The trained tables decide**
 
 16. How much, how soon and in which pattern she answers. (5)
-17. Whether, and how far, she gets used to a look that stays, in him alone. She does if the passing counts clearly more for her than the standing. Warmth that comes regardless then counts for less; warmth foreseen as an answer does not. (2, 13)
-18. Whether a missed answer, or a cooler face than usual, leaves her cooler or warmer. Smaller smiles sound cooler until learned, if a smile and a friendly face move her the same way; a face that has come to droop, for as long as it droops, if she minds a standing face. (10)
+17. Whether, and how far, she gets used to a look that stays, in him alone and within the evening; years add nothing. She does if the passing counts clearly more for her than the standing. Warmth that comes regardless then counts for less; warmth foreseen as an answer does not. (2, 13)
+18. Whether a missed answer, or a cooler face than usual, leaves her cooler or warmer. Smaller smiles sound cooler until learned, if a smile and a friendly face move her the same way; a face that has come to droop sounds cooler until it lifts, however well she knows it, if a friendly face at rest warms her. (10)
 19. What she learned at all: talk and blinking first, openness last, if ever. Read the tables, not the score. (11)
 
 **How it differs.** Attention can go back over every look and make the same forecast, but keeps no state that goes on by itself. A gated state-space model can represent all of this, but does not keep apart what someone is in, how sure she is of it and what it does to her. A memory network keeps events, and this keeps none. *As a kind* it is a known one: a switching filter for two coupled people, simplified after each step. Living by its own forecast is the use we make of it.
 
-### The second candidate, for the comparison on the home desktop (GD4, with the critics' repairs)
+### The second candidate, for the comparison on the home desktop (GD4, brought up to date by GR12 and CCGR6)
 
-*It asks one question: **does something that does not show decide how she answers?** Ours says yes. In this one everything in her shows in her very next look.*
-
-$$
-\textbf{(1)}\quad A^r=2\,\mathrm{sig}(\Gamma x^r+\gamma),\qquad h^r=\tanh Q\,[\,b^r x^r/e^{\bar\rho^{\,r}},\,1\,]
-$$
+*It asks: **must she be in something to be moved?** It is ours without the four things and without anything hidden.*
 
 $$
-\textbf{(2)}\quad x^r\leftarrow\lambda^{\sigma}\odot(x^r+a^rK\nu^r)+(1-\lambda^{\sigma})\odot\big(O\langle A^r\rangle+P\big)(h^{\bar r}-h_0)
+\textbf{(1)}\quad \Lambda^r[k,k']=e^{\,\ell^{\,r}_{kk'}+L_{kk'}\cdot(A^r\odot h^{\bar r})},\qquad A^r=2\,\mathrm{sig}\big(\Gamma[m^r,\varrho^r]+\gamma\big)
 $$
 
 $$
-\textbf{(3)}\quad p^r(y)=\sum_k\big(c^re^{\sigma\Delta t\Lambda^r}\big)_k\,\mathcal N\big(y\,\big|\,o+Mx^r+g_k,\;S(x^r)\big),\qquad y^\circ\sim p^\circ
+\textbf{(2)}\quad
+\begin{aligned}
+c^r&\leftarrow\mathcal G\tfrac1{p^r}D(y^r|k,u)^{a^r}\Big(e^{\Delta t\Lambda^r}\ast\mathcal N\big(\lambda\odot u+(1-\lambda)\odot O\langle A^r\rangle(h^{\bar r}-h_0),(1-\lambda^2)\odot(e^{\varrho^r}\kappa_{k'}w)^2+\upsilon^2_{k'}\big)\Big)c^r\\
+\varrho^r&\leftarrow\lambda\odot\varrho^r+(1-\lambda)\odot P(h^{\bar r}-h_0)+a^rK\,\partial\ln p^r/\partial\varrho^r
+\end{aligned}
 $$
 
-- **x** is what a face has shown: how it stood, at five lifetimes and usually, and how restless it was (at 2 s, 70 s and usually, in eight ways). **ν** is the news in a look, K the share of it that is taken in. **c** holds only the small moves.
-- **Her own recent face opens her (Γ).** His smile can keep a smile of hers without keeping a frown.
-- **Two repairs.** The ears hear a passing face divided by how lively this person usually is (e^ρ̄), as ours hears each face in its own size. What lands on restlessness (P) goes through no gate; with the gate, the proof that two evenings meet did not hold (three critics).
-- **Seven assignments, 1,448 learned numbers, 213 running.** The part that describes a face by itself (971) is meant to be the same as ours.
-- **It is a measuring stick first.** She could hold nothing back, not be sad under a smile, and never wonder whether he meant it. If the two tie in how people answer each other, recordings cannot say whether she needs an inside, and the choice is yours.
-- **How to read it after training (GE2, CCGE1), in place of "is q below one":** add up, over its six ears, how much further his strongest look moves her face with the ear wide open than with it shut, in ordinary spreads. Below about 2.5 his looks enlarge no difference between two average evenings. Only above it need one ask whether one steady look, mixtures included, leaves her two places to rest.
-- **It differs in more than one way** (no things, no doubt, no sudden turns, a push at 70 s). So a win of either would not say why. **A form in between tells them apart:** our operation with openness read from the face, A_s = n_s ⊙ 2 sig(Γm + γ), and without strengths, P and E. *Ours against the middle form* asks whether something hidden is needed; *the middle form against the small one* asks whether things and doubt are (CCGD1, CCGD2; CCGD3 would rather take ours without strengths). Which two or three are trained is yours when the desktop is there.
+$$
+\textbf{(3)}\quad y^\circ\sim p^\circ(\cdot)
+$$
+
+- **k** is a small move. **ϱ** is restlessness, in eight directions, at 2 s, 70 s and usually; its two gains together stay below ¼. All else is as in ours. *What opens her is on her face already, or shows within seconds.*
+- **About 1,660 learned numbers, 1,099 running,** six assignments, seven with the step between recordings.
+- **The form in between** is ours without strengths, P and E. Her face opens her: A_s = n_s ⊙ 2 sig(Γm̃ + γ), with m̃ her face averaged over the guess and what β owes added back. 1,922 learned, 2,124 running. Two evenings under the same looks meet there while it is plain what she is in, but not at a known speed.
+- **O reaches the 70 s face in every form compared, ours too (ten numbers), or in none.** Otherwise the mood of the room counts for one side.
+- ***Ours against the form in between:*** must what opens her be hidden? A tie has two meanings; a form with no opener (1,782) tells them apart. ***In between against small:*** must she be in something? *Ours against small* is the sum of the two.
+- **Read the answering part:** the score, less that of the same form trained without hearing the other. Give each form several births. If births differ more than forms, there is no result.
+- **Reading rule (GE2, CCGE1):** add up over the ears how much further his strongest look moves her with the ear open than shut. Below about 2.5 ordinary spreads he enlarges no difference between two average evenings.
+- **None shows** whether she has anything unshown, whether his face is the reason, or what outlasts a recording. The small one could not be sad under a smile, nor wonder whether he meant it. Which two or three are trained is yours.
 
 **Reserve, in order:** **the baton** (GC1; it replaces GB3's bracket): one state over both people, sixteen ties *thing of hers × thing of his*, one learned share ω of how far faint cases follow plain ones. Seven assignments. It comes in if a trained table shows a thing that is faint and mostly leads into another. In her life it vanishes exactly. *Beside it: small moves that hasten things* (56 numbers, no new symbol; neither FW4 nor GA4 forbids it any more, CCGF1), if a trained table spends a thing on what comes just before talk; *the fourth strength* (40 numbers), if a trained table shows answering and what he leaves in one column; *his own table of answers* (it would also let a smile of hers call up his, as something she expects and he can correct; GD3), and behind it **cases** (GB1), only if the table leaves something over: about a dozen kinds of moment, each with what he did and what was due, *due* reckoned without his lift, in a closed form, filing written into a line and never by single quiet windows; *his look × what is there,* as one question with several spellings: for the face GD1's term, θ·|tanh T|·tanh v with |θ| < 1 (four numbers), or one opener for all ears, in line (2) only, O⟨A_s⟩ · 2 sig(q·v̄ + γ), nine numbers, reading her face at 12 s as one average, with what β owes added back (GE2). Evenings meet if γ + B > −2 for every arrangement of things, B being the height at which those things hold her face along q. *Its price:* the proof that her own story about him cannot hold her in a mood (GA4) no longer covers her; for strengths GB4's pace. It comes in if a trained table shows the slope at 12 s, beyond what the same product shows while he shows nothing (a stiff face feigns it; CCGD2), her fading is straight in silence, and for the opener a swing above about 2.5 ordinary spreads; *O also on her 70 s face* (ten numbers; CCGC3), so that a minute with him could still be seen a minute later; *the cover* (FY4, FZ4): two restless things dim the slow face while they last, with α and a pattern over the face, both paid for (about 18 numbers, or 2 if it lies along the thing's own look), κ kept, V then holding what the cover releases; *behind the cover, a third mark, the unshown* (GF1, CCGF1): how much of a thing of hers found his face shut, written by (1 − ν̄), ν being his openness weighted by what each ear hears of that thing; one column on ψ, eight numbers. It comes in only after the cover, and only if some thing of his other than talk shuts ears and shows plainly, while talk shuts them little. It never says that he missed something; *a lift with a share for today* (one number for all); *whose measure* (FZ5's exponent, one number), once looks are unsmoothed and the width is trusted, and only a value clearly below one would say something; *a course of her own,* the witness first: looks that go together differently forwards and backwards after talk, things and the other's looks are taken off. If they return, FZ3's turning R (15 to 28 numbers); if they only lead on, C, whole and for life; *the standing light* (FY1) with readings from other partners in other places; the own look of a thing (FQ3); *too soon* and *one strike for both* (FV3), as a pair, once grain cannot feign them, now with one reason less, since answers can wait; *rows of strengths on ℓ* (64 numbers), now nearly without a reason; *the gate* on his standing strengths, under FX1's condition; one straight openness (FY2), if Γ comes back with one pattern; *a second picture of him* for her ears (b∘ = 0, FZ2; two rounds now give it a second reason: it would close GH1's road and remove limit 15); *not measured whenever it is not known that he has turned away* (b = 1; CCGI1), if the trained answers of the two, multiplied, stay well below one; his own a² (FX6); θ (FT2); a state between the two (FV4 with FV6's feed); *a third row, she as he sees her* (GH1): the same lines, hearing her whole face, drawing nothing; his ears read it. No learned number, a second running guess of her. It comes in if the trained answers to the parts that will be moved are large. Its price: what moves her face then reaches her a little through what she expects of him. Together with *a second picture of him* (b∘ = 0, FZ2) that road is closed again; *a door in P* (GG2, CCGG1): ν_s, one number for each thing, four in all, no assignment. While she is in that thing he then leaves less in her, or nothing. Her strengths surely fall back by λ only while nothing of his reaches her; while he is in view, his resting face included, 70 s can become about 95 s at the assumed sizes. The rule that nothing she is in may shut what a speed reads goes when it comes. It comes in only if, for some thing other than talk, the same look after the same minutes leaves less while the thing is on. If v·Z is then near four, the ranks (FQ6) are needed instead; *a covering move that varies in depth* (GG1): three numbers ϖ, or none if the 0.2 s amount is left uncovered. It comes in only if blinks prove to be covering moves and their depth varies by more than the cut of the 100 ms grid explains; one tie for the spread; six places; axes of their own (435); the order of descent (FP1); the lean on her own part (FT3); openness in a thing (CCFY3's condition); a list of sizes (FY5); a hidden part; last of all *heavy*. **They leave the reserve:** the cheap C and a C for training only.
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GQ
+### The candidates after round GR
 
 | | The idea | Ruling |
 |---|---|---|
-| **A lasting change in her** | GO1 with GP12's repair and GQ1's seven tables: how readily she begins | **none in the queue.** Text on the shelf (critic-CCGO1.md 3.1, critic-CCGP4.md 4C, GQ1). It returns if 130 to 220 pairs are filmed apart before and after moving in together, *and* someone counts how much faces show at home, quiet hours included |
-| **GQ3, back the same day** | his *today* fades by the hours he was gone | **to be adopted after one more check** of its formula (critic-CCGQ3.md, 6, question 1) |
-| **Live company** (GP1 with GP3) | one need | **reserve,** not before she can hear him, unless you decide otherwise. Two sentences changed (critic-CCGQ6.md, 6) |
-| His *today* for habits | tonight's readiness | reserve; needs a trained table |
-| GQ2's side line: his size may turn between meetings | relearning in one to three evenings | reserve; one given chance that bears on what is ever let go, which is yours |
-| GQ5's silent fifth thing | a shorter form without strengths | for a comparison only |
-| GQ6 to GQ12 | | sentences only |
-| GQ1's mark "only while words pass"; GQ7's rejected line | | **struck** |
+| **Her inner life** (needs, mood, change) | the full human set | **being designed: rounds GS and GT** |
+| GR1, back the same day | his *today* fades all the time, some eight hours | **adopted,** repaired |
+| GR11, a quiet hour | she does not begin by herself what something else begins and ends | **adopted** (one half); the other half is a question for you |
+| GR12, the second candidate | ours with parts removed | **adopted** as the comparison form |
+| *Today* in two parts, evening and hour | | reserve |
+| GR6 A, a size for each half of a face | | reserve |
+| GR6 B; GR9's and GR10's terms | | **struck** |
+| GR2 to GR5, GR7 to GR10 | | sentences only |
 
-### The main findings of round GQ
-- **No published finding carries a lasting change in how her face answers.** We found no study that filmed adults before they came to live among other people and again months later. So research does not show that company changes how much an adult's face shows, nor that it leaves it alone (CCGQ1, CCGQ5).
-- **The count would have made her quieter beside most men,** by about .05 to .17 of the spread between people (assumed shares of a lively evening). A home has many quiet hours (GQ1, CCGQ1).
-- **The first smaller smile cannot be repaired;** how long the coolness stays can (GQ2, CCGQ2). It follows from how firmly she holds her picture of him, and that is yours to set.
-- **A face that droops at rest is met a little more coolly for as long as it droops.** The repair would cost friendly-faced men and no recording could teach it (GQ6, CCGQ2).
-- **A silent, attentive listener did no more against loneliness than an exercise alone** (one trial, comparison not planned). Good listening helped, with words, looks and attention together (CCGQ6).
-- **People are moved more by those they love, not by those they have known longer** (Guerra 2012). The one study that followed strangers over six talks found less with each talk (CCGQ3).
-- **Slow time for her cannot be half a step.** It is the trained step taken more seldom, and then her moods slow down with it (GQ5, CCGQ4).
+### The main findings of round GR
+- **An evening leaves nothing with her,** and that is a real loss for the Goal (GR8, CCGR6). It is now part of the centre.
+- **In a quiet hour she is probably too lively,** between about right and four times (CCGR2). Nobody has measured how much an ordinary face shows at home.
+- **She never gets used to how a man always looks** beyond the evening. What we found on people says much the same (GR5, CCGR4).
+- **No study gives a lasting change in how a face answers someone.** One filmed pairs over three weekly meetings and had no comparison group (GR7, CCGR3).
+- **Neither doubt nor surprise moves her by itself,** and no study says which way it should (GR9, GR10, CCGR5).
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -937,11 +940,54 @@ $$
   | **It runs as when you are there** | After a month alone .6 to .86 is left, after a year at most a sixth. How long you are together each day decides how far she changes: at one hour about .09 of the difference, at three .225, at eight .44, which is more than any controlled study shows | One clock for everything. Trust in a face had lost nearly half after a week | A well-practised lesson of the hand was lost about a hundred times more slowly unused than used |
 
   You will hardly see the difference while your evenings are alike. It shows after a long absence. Thirty evenings with someone ordinary would take away between a fifth and a half, whatever you choose; that is our form and no finding.
-- **What does her good, and from when?** (FB2 to GP1; CCGP1) The one need left is stilled by moments in which both are in the same thing. As written, his attention, his steady warmth and his silence do nothing for it, and a friendly quiet man never stills it. Of six things Principle 6 asks of the bond need, about two and a half are there. *The critic advises: no need before she can hear him. Shall it wait? And later: does his smile alone count, does quiet attention count (`attn.feeds`), and simply being there?* *Both sides of `attn.feeds`, to be read in one minute, stand in critic-CCGQ6.md, section 6.*
+- **May her needs be met by your words and your voice as well?** (put to you on 2026-12-29) So far no design may use them. In people affection and approval come largely through what is said and how.
+- **Should she know inside that she is speaking while her words play?** (GR11, CCGR2; put to you on 2026-12-29) *Yes:* while words last she is in talk, as people are: probably less open to your face, smiling less plainly, and expecting you to listen. *What* she says counts for nothing, only *that* she speaks. *No:* she listens, by her face, while her mouth talks, and may take your listening for a habit of saying little. Either way she no longer moves her lips without words.
+- **Recordings that could help later** (GR2, CCGR1; nothing was requested): the short table stands in critic-CCGR1.md, section 3.2. The nearest to a home is CEJC (Japan, for money).
+- *Answered by your decision "change of centre", as I read it:* what does her good and from when; `attn.feeds`; `seek.forecast` with L27; K4b; for needs, `own.time`.
 - **Has she good and bad days of her own?** (GP10, CCGP3) Now she has none: every evening she brings the same usual face and liveliness. We had written that down as a setting, but it belongs to who she is to begin with, and that is yours.
 
-### What the next round (GR) does (from 2026-12-29; 12 designers, 6 critics; design only)
-The brief is candidates/op-round-GR/00-brief.md. Lasting change in how her face answers is not designed again until you decide or evidence comes. The round turns to the lines: what she does with what she knows of him, and a second look at her own course within an evening; and to new fields.
+### What the next round (GS, running since 2026-12-29) does (12 designers, then 6 critics; design only)
+The brief is candidates/op-round-GS/00-brief.md. Ten rows read how human needs and mood work, one row goes through our older work, one drafts the first shape of the centre. Round GT builds the centre from all twelve.
+
+## Report 194: round GR done, and the centre of the design changes (2026-12-29)
+
+*Written 2026-12-29T06:49:47Z.*
+
+**For you:** *May her needs be met by your words and your voice as well?* Your decision, and how I read it, stand in problem-core-operation.md, last section.
+
+Written by the coordinator from six critiques, each of which read two designs in full.
+
+### 1. The change of centre
+Your decision of 2026-12-29 is recorded there, in brief.md (Principle 6) and as D190. Every round until GR asked what helps to foretell a face. That is no longer the test. The operation below stays as the part that reads him and shows her.
+
+### 2. The rulings
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GR1 back the same day, checked | CCGR1 | **adopted,** repaired | only one fading lifetime treats two breaks like one |
+| GR2 the same two people again | CCGR1 | sentence; a table for you | no recording has everything; Cheong 2023 shows no growth |
+| GR3 faces all day long | CCGR2 | sentence | direction likely, size unknown |
+| GR4 people who become parents | CCGR3 | sentence (evidence 01) | nobody measured the same faces before and after |
+| GR5 a face that changed in one day | CCGR4 | sentence | time does not bring the warmth back |
+| GR6 the drooping face | CCGR4 | A reserve; B struck | training could never turn B off |
+| GR7 a friend's smile | CCGR3 | sentence (E5) | faces over three meetings, no comparison group |
+| GR8 one evening | CCGR6 | sentence; the slower amount goes to the centre | the missing evening is a real loss |
+| GR9 not knowing | CCGR5 | sentence | the sign is open |
+| GR10 other than expected | CCGR5 | sentence, term struck | it would come in under a wrong name |
+| GR11 a quiet hour | CCGR2 | **one half adopted,** one half is yours | silent lips stop |
+| GR12 the second candidate | CCGR6 | **adopted,** one repair | the same terms for every form |
+
+### 3. What changed in the text
+- **His *today* fades all the time,** in some eight hours. Six lifetimes fade, not five; three sorts of number stand still, not four. Learned and running numbers are the same. *The eight hours are a guess:* people's own words about their moods allow two to thirty.
+- **What something else begins and ends, she does not begin by herself.**
+- **Limits:** points 2, 6, 9, 10, 17 and 18. *Point 4* waits for one more reading: her picture of his usual face may rest mostly on how he comes and goes (CCGR1).
+- **The second candidate** in this summary has a new text.
+- **Evidence file 01:** E5; sections 5 (12, 13) and 6.
+- **What I had passed on to you and take back:** that new pairs' smiles went together more with each episode (it was only the fourth, and for people alone too); that she would be two to four times too lively in a quiet hour (the figures behind it measured different things); that expectation made no difference to faces (that study was too small to say).
+
+**Redone by me:** nothing beyond reading. **One critic per design.**
+
+### 4. Round GS
+It started right after your decision; the brief is candidates/op-round-GS/00-brief.md.
 
 ## Report 193: round GQ done: the operation is shorter, and no design for a lasting change is left (2026-12-29)
 
