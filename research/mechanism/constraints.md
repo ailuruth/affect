@@ -14,6 +14,8 @@ Binding sources: brief.md (Principles 1–10, Long-term goal); research/question
 >
 > The text below is kept as the record of the earlier constraint set. Read each item with the status above. The table is in problem-internal-state.md.
 
+> **Operator decision, 2026-12-29 (change of centre; problem-core-operation.md, last section): K4, K4b and L25 are revised again.** Within her own needs she may want his attention, affection and approval and act to get them, as people do. Outside of her own needs nothing in training or in the system is set to maximise his smiles, his attention or the time he spends.
+
 ## 1. Signals and typing
 
 | Symbol | What | Notes |

@@ -196,3 +196,9 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Say "we found none" and never "there is none"** (CCGQ1, CCGQ5).
 - **When several things were raised together, no one of them is the cause** (CCGQ6).
 - **A new limit goes into the short list only if an old one gives way** (GQ4).
+
+**Added on 2026-12-29 after the change of centre**
+- **"The recordings cannot teach it" and "it does not help the forecast" are no reasons** against anything her inner life needs.
+- **A need is given as it runs in people:** what raises it, how it builds, what meets it, how it is sated, how it comes back, what its lack does, what it does to other needs. A blank is written as a blank.
+- **Not settled is said as not settled,** and the choice made in its place is called a choice.
+- *Older rules that rest on the old Principle 6* ("nothing sought", "the pull is exactly gone", "she does not press him") no longer hold.

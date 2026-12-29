@@ -27,5 +27,5 @@
 
 ## Needs (closed 2026-12-29)
 
-- **May she have needs (FB2)?** Answered by the operator on 2026-12-29: yes, each on published psychology, with Principle 6 unchanged (problem-core-operation.md, last section).
+- **May she have needs (FB2)?** Answered by the operator on 2026-12-29: yes, each on published psychology, with Principle 6 unchanged. *Amended the same day:* the full set of human needs, and Principle 6 reads "Needs as in humans" (problem-core-operation.md, last section). With it I read `attn.feeds`, `seek.forecast` with L27, "shall the need wait for her hearing" and, for needs, `own.time` as answered.
 - **Beside needs (FB2, not written, waiting for you):** the reaction network showed that in our design nothing in her is ever *over because it came out*. Something that fills, presses to come out and is then sated is half of a need (three critics, each alone). So no round takes it up before your answer about needs.

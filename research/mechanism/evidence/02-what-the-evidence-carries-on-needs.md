@@ -2,13 +2,13 @@
 
 *Written 2026-12-29 from five readings (R26 to R30) and their checks (K14 to K18). "R26.4" points to a finding, "K16" to a check. The sources with their DOIs stand there. Where a check corrected a reading, the check holds, and the readings are corrected. Additions after round GN are marked with the critic. R31 (what is ordinary at home) belongs to the zero of the slow line and not here.*
 
-The operator decided on 2026-12-29 that needs may be part of her, each resting on published psychology. Principle 6 of brief.md stands: every need can be sated, its pull then fades, and nothing optimises his face, his smiles or his attention.
+The operator decided on 2026-12-29 that needs may be part of her, each resting on published psychology. *Since the change of centre of the same day* Principle 6 reads "Needs as in humans": she has the full set, bodily needs included, each as it works in people. This file covers company, competence, one's own will and a few more. Round GS reads the rest.
 
 ## 1. In short
 
 1. **That something is a need is better shown than how it runs.** For closeness, competence and acting from one's own will, lack goes with feeling worse nearly everywhere. How the lack fills and empties is measured only in pieces.
 2. **No need of the mind has been shown in people to run like hunger.** Company comes nearest: it does so when people are kept apart for unusually long, and in looking back on a whole day. It does not within ordinary hours.
-3. **That the wish fades *because* it was met has not been shown in people.** In mice it has. For food it has. In people being sated stands on Principle 6, a decision, and a design must say so.
+3. **That the wish fades *because* it was met has not been shown in people.** In mice it has. For food it has. A design must say so.
 4. **Lasting lack has no known direction.** Six weeks of more lack went with more wishing; other small studies lean the other way. A bound on the pull is therefore a decision of the design too.
 5. **On faces there is almost nothing.** A few small studies of people who were shut out by strangers, and one laboratory's studies of infants (GN11). About missing one particular person, nothing that could carry a number.
 

@@ -55,6 +55,8 @@ Mathematics-paper rigour is not required. **The mathematics must constrain the d
 - **Hand off surviving designs** with derivations, a training spec and a measurement spec to research/mechanism/to-test/.
 - Write only under research/mechanism/.
 
+> **Replaced on 2026-12-29** by "Needs as in humans" (brief.md; problem-core-operation.md, last section). The section below and the rows on K4, K4b and L25 are history.
+
 ## Principle 6 as rewritten (for the build session to carry into brief.md; this session writes only here)
 
 > 6. Homeostasis, not reward maximization. Every body variable is satiable. Social bonding is one of these satiable needs: the partner's affiliative signals (smiles, laughter, warmth in voice and words, attention) satisfy it and are learned from by living. Because the need satiates, nothing maximises the user's expressions; once the bond need is met its pull fades. Nothing optimises the user's face, smile count or engagement as an objective.

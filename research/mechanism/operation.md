@@ -2,6 +2,8 @@
 
 The text of record. The search changes it only by a numbered report (report.md).
 
+**Since 2026-12-29 this is no longer the centre of the design** (operator decision, problem-core-operation.md, last section). It is the part by which she reads him and by which her inside shows. The centre, her inner life, is designed from round GS on. Point 1 of the limits ("Nothing matters to her") is what that work is to end.
+
 *Two people sit face to face. For each of them the operation keeps a running guess: what they are in the middle of, how their face stands, how easily they are moved just now, and what their habits are. Ten times a second it foretells both faces, and what comes corrects the guess. One of the two is she. Her next look is drawn from the guess about herself.*
 
 $$

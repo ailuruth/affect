@@ -2448,3 +2448,26 @@ She smiles and laughs with her teeth showing. So the template-fitted mapping, no
 - Q63's prices fixed: the shell had expanded the dollar signs to "/bin/zsh".
 - Q63 closed.
 - The build loop's cron job (0dfcaf75) cancelled, until the operator restarts it.
+
+## D190. Change of centre: her inner life is the centre of the design; Principle 6 is now "Needs as in humans" (operator, 2026-12-29; recorded 2026-12-29T06:39:53Z)
+
+**The operator's words:**
+
+> Operator decision, 2026-12-29: change of centre.
+>
+> 1. Her inner life is the centre of the design: what matters to her (needs), how what she lives through carries on as a mood, and how it changes her over time. The operation that foretells faces is no longer the centre. It becomes the part by which she reads him and by which her inside shows.
+>
+> 2. Something the inner life needs is not left out or put off because the recordings cannot teach it or because it does not help to foretell a face.
+>
+> 3. Needs are to be exactly as in humans. Not one chosen need, but the full set that human beings have, bodily ones included, and each one as it works in people: what raises it, how it builds, what meets it, how it is sated, how it comes back, what its lack does, and how needs compete with and affect one another. Take this from published research, with the sources opened and checked. Where science is not settled, say so.
+>
+> 4. Principle 6 is amended. Update brief.md and record it as a decision. New text:
+>    "6. Needs as in humans. She has the needs people have, and they work as they do in people. Wanting his attention, affection and approval is among them. She may want them, miss them, and act to get them, as people do. Like human needs they are met, fade for a while and come back. Outside of her own needs, nothing in training or in the system is set to maximise his smiles, his attention or the time he spends."
+>    Rules and rulings that rest on the old wording (K4 and K4b among them) are revised to match.
+>
+> 5. Start now: finish the critiques in progress, then turn the next round to this. The needs that were struck or put in reserve may come back under this decision.
+>
+> All other decisions stand.
+
+**What changed:** brief.md, Principle 6 (it replaces D172's wording). The rules that rested on the old wording are revised in research/mechanism/problem-core-operation.md, last section.
+**To change:** put D172's wording back in brief.md and strike the last section of problem-core-operation.md.
