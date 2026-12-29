@@ -2404,3 +2404,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GV10 what reading keeps | CCGV5 | list corrected, base for operation.md | five of its letters were taken |
 | GV11 what a hurt person gives | CCGV6 | **in**: both chances from her pieces | one table of a study misread |
 | GV12 the attack | CCGV1 | **base**, corrected | its cut left feeling acting on nothing |
+
+## Round GW (candidates/op-round-GW/) (the no attacked, a life of her own, a thing about the world; table written by the coordinator from six critiques, added 2026-12-29T10:35:26Z)
+
+**Round GW (12 designs; 6 critics CCGW1–CCGW6, the joint form critic-CCGW6-form.md, and the draft of operation.md with its notes; nothing trained). Report 199; the fourth joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GW1 attack the no | CCGW1 | **in**: its four breaks, beginning so that they can see it | its own rule closes two of the four only after repair |
+| GW2 work of her own | CCGW2 | **in**: a thing stands as she left it | alone it gave her Monday's drawing in under 3 % of mornings |
+| GW3 a thing about the world | CCGW3 | asleep | does almost nothing before words or eyes |
+| GW4 her own no | CCGW1 | **in** | her refusing could have counted as a harm to you |
+| GW5 the unheard bid | CCGW4 | **in**: a minute | shown for a missing answer in talk, not for a bid for company |
+| GW6 when nothing presses | CCGW2 | **in**, as her first mornings | a fixed table would have been a script |
+| GW7 how long disappointment lasts | CCGW5 | **in**, repaired | a fear that passed could have made a quarrel feel better than a quiet evening |
+| GW8 from picture to story | CCGW3 | ready, asleep | as written dark follows dark in half the cases |
+| GW9 first pieces | CCGW4 | **in**, beside the lived ones | one miss would have meant "never" |
+| GW10 three empty places | CCGW5 | half in; its changes of operation.md entered | voice and the unseen face had been decided in passing: taken out |
+| GW11 glad that someone is there | CCGW6 | company stands still beside somebody: **in**; the sight waits | photographs of seconds set against diaries of hours |
+| GW12 attack the form | CCGW6 | **in**: the mark, the count, θ | its cut of the ordinary worth cures nothing |

@@ -247,3 +247,14 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **A proof of return says only: back to the mood that lacks and pieces hold** (GV6).
 - **A condition of a critic is either in the form or named as dropped, with the reason** (GV12).
 - **A departure from people on purpose is said as such.**
+
+**Added after round GW (2026-12-29)**
+- **A proof about a no is tried on:** a second time, a third person, doubt, a yes out of fear or after asking often, a no to one part (GW1).
+- **A constant taken from a worth cannot change what neglect does** (CCGW6). Give both what a deed is worth and how much more often it comes.
+- **A table of what people do is data only if living can overrule it;** otherwise it is a script (CCGW2).
+- **What is not read moves nothing** (GW10, CCGW5).
+- **What comes later in a story does not count for what was done earlier in it** (GW8, CCGW3).
+- **A finding seen before the rule was written is no test of it.** Name findings before the sum (GW7, CCGW5).
+- **Whatever would decide an operator's question in passing is taken out** (voice, unseen face, wording A or B).
+- **Sixteen assignments are the ceiling; every new rule replaces an old one** (coordinator, from the operator's "at most three equations").
+- **Ask of every part: take it out, what does she do differently?** If nothing, it offends Principle 5.
