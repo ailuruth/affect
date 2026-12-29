@@ -190,7 +190,7 @@ Close to moving masses in network theory and to dense associative memory, both n
 
 ## Not checked
 
-All sums are mine, by hand, checked by nobody. The sweep of b (about a year) is a first-order estimate; I did not work out where a finite ground ends up. Not opened: Salvatore 2011, Maestripieri 2005, Bloch 2014, Schechtman 2010, Chalkia 2020, Keim, Mei; the readings R07, R17, R25 only as the authors quote them. The 0.24 and 0.23 of the examples hold for the places named and no others.
+All sums are mine, by hand, checked by nobody. The sweep of b (about a year) is a first-order estimate; I did not work out where a finite ground ends up. Not opened: Salvatore 2011, Maestripieri 2005, Bloch 2014, Schechtman 2010, Chalkia 2020, Keim, Mei; the readings R07, R17, R25 only as the authors quote them. The 0.38, 0.05, 0.06 and 0.23 of the hand and voice examples hold for the places named and no others.
 
 **Opened:** Lauga and Bartolo, arXiv 0805.0493 (whole, the designer's copy); Lucibello and Mézard, arXiv 2304.14964, and Raileanu, arXiv 1802.09640 (parts, the designers' copies); Ha 2013, 10.1371/journal.pone.0061871 (part). **Abstract only:** 10.1037/0022-3514.59.5.994; 10.1073/pnas.1514539112; 10.1037/bne0000186; 10.1177/1948550614564223. **Sites that refused:** none. Used: journals.plos.org and the program services of Europe PMC and OpenAlex.
 
