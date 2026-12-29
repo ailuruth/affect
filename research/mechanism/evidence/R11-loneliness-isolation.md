@@ -2,12 +2,14 @@
 
 Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are verbatim. Sizes marked "(my sum)" are computed by me from the paper's own table.
 
+Corrected after check-K3 on 2026-12-29 (see check-K3.md for what was checked and what was not).
+
 ## 1. In short
 
-- **Lack of company does something quickly.** After 3 to 10 hours alone, people feel lonelier and lower, want company more, and learn threat (and perhaps reward) more readily. Three small samples (R11.1 to R11.3, and the Vienna study in question 8).
+- **Lack of company does something quickly.** After 3 to 10 hours alone, people feel lonelier, mostly feel lower, and learn threat (and perhaps reward) more readily. Wanting company more was seen in two adult samples, not in adolescents, and the reverse was seen in daily life. Three small samples (R11.1 to R11.3, and the Vienna study in question 8).
 - **Feeling lonely for a long time goes with the opposite: less is stirred by strangers' friendliness.** Less spontaneous smiling back (35 students), no lift in mood after a pleasant talk (82 adults). These are comparisons between people. The smile finding was not confirmed in a larger study, and the matching brain finding failed to replicate (R11.4 to R11.7).
 - **Nobody has watched one person pass from the first state to the second.** The turn from "hungrier" to "flatter" is a theory. This field gives no number for when it would happen.
-- **Months in a closed, isolated crew lower positive feeling** by nearly one ordinary person-to-person SD; most of the fall comes in the first two or three months. But that is confinement, cold, dark and monotony together, not lack of company alone (R11.9, R11.10).
+- **Months in a closed, isolated crew lower 'positive adaptation'** (positive feeling plus drive and pride) by nearly one ordinary person-to-person SD, faster at first in the raw means, a straight line in the authors' words. In the other study positive feeling dipped and came back. But that is confinement, cold, dark and monotony together, not lack of company alone (R11.9, R11.10).
 - **Towards slights and threat, loneliness goes with being moved more, not less** (R11.3, R11.8).
 - **How lonely a person is, is about as stable as a personality trait**, moves a little with events, and can be lowered; the gain still holds 1 to 6 months later (R11.12 to R11.14). Whether the face or the mood then responds differently has not been tested.
 - **"Easier to move or steadier through being moved often?" This field does not say.** It studies absence, not repeated exposure.
@@ -30,7 +32,7 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Source:** Tomova, Towner, Thomas, Zhang, Palminteri, Blakemore (2025). Acute isolation is associated with increased reward seeking and reward learning in human adolescents. *Communications Psychology*. doi 10.1038/s44271-025-00306-6 (PMC12413320).
 - **Opened:** full text (results, discussion, limits).
 - **Who, design:** 40 adolescents, 16 to 19, three sessions: baseline, alone, alone with a phone. Pre-registered.
-- **Numbers:** loneliness d = 1.04 alone, d = 0.63 with a phone; positive mood down, d = 0.74 in both (Table 1). Learning from positive outcomes was probably higher, but the intervals include zero ("90% probability for a higher learning rate from social feedback", interval −0.07 to 0.26). Learning from negative social feedback rose too.
+- **Numbers:** loneliness d = 1.04 alone, d = 0.63 with a phone; positive mood down, d = 0.74 in both; wish for company unchanged, d = 0.13 (p = 0.353) (Table 1). Learning from positive outcomes was probably higher, but the intervals include zero ("90% probability for a higher learning rate from social feedback", interval −0.07 to 0.26). Learning from negative social feedback rose too.
 - **Strength:** single study, modest evidence. The baseline always came first, so order is not excluded.
 - **Shows:** after some hours alone, both good and bad social outcomes count for more. **Does not show:** adults, lasting change, facial reactions.
 
@@ -41,7 +43,7 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Numbers:** arousal ratings, session by cue F(2,877) = 8.63, p < 0.001; unpleasantness F(2,813) = 12.68, p < 0.001. Ratings of the threat cue stayed raised after extinction following total isolation. Skin response: weaker and only partial.
 - A second study points the same way for standing loneliness: Hornstein, Lazar, Eisenberger (2024), *PLoS ONE*, doi 10.1371/journal.pone.0303895, n = 782, read in the abstract only: "reduced extinction of evaluative fear associations occurred in high (vs. low) lonely individuals", with no difference for pleasant associations.
 - **Strength:** single experiment plus one correlational study.
-- **Shows:** without company, bad associations are held more firmly. **Does not show:** that this lasts past the day.
+- **Shows:** after hours in a room alone, with *or without* a phone to chat on, bad associations are learned more strongly. Being able to chat did not prevent it. **Does not show:** that this lasts past the day.
 
 ### R11.4 Lonely students did not spontaneously smile back at smiles, though they could when asked
 
@@ -77,7 +79,7 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Numbers:** positive affect, time by group F(1,77) = 6.43, p = 0.013, partial η² = 0.08. The low-lonely rose by d = 0.45; the high-lonely did not (t(38) = 1.42). Skin and heart responses did not differ. The lonely kept more distance, before and after.
 - **Against a general blunting, in the same people:** Lieberz and others (2022), *Journal of Neuroscience*, doi 10.1523/jneurosci.2029-21.2022, ABSTRACT ONLY: "striatal responses to positive social feedback in both groups" were comparable, and loneliness "is not associated with withdrawal from social interactions".
 - **Strength:** single study, medium-small effect, extreme groups (which enlarge the effect).
-- **Shows:** with long-standing loneliness, a stranger's friendliness moves the felt mood less; the body still responds. **Does not show:** cause, facial expression, or familiar people.
+- **Shows:** with long-standing loneliness, a stranger's friendliness moves the felt mood less; skin and heart still respond, though oxytocin rises less (d = −0.47, p = 0.045). **Does not show:** cause, facial expression, or familiar people.
 
 ### R11.8 In daily life the lonely are moved more by who is there: worse alone, and helped more by someone close
 
@@ -86,13 +88,13 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Strength:** A is replicated inside one paper; B a single large daily study. Both correlational.
 - **Shows:** sensitivity is not simply lower; it is steeper, up with a close person and down with rejection. **Does not show:** anything observed on the face (self-report only) or a change over months. In A the lonely start from more loneliness and so have more room to improve.
 
-### R11.9 Nine months in Antarctica lower positive feeling by nearly one SD, mostly early
+### R11.9 Nine months in Antarctica lower 'positive adaptation', a scale broader than positive feeling, by nearly one SD; positive feeling itself dipped and came back
 
 - **Source A:** Alfano, Bower, Connaboy, Agha, Baker, Smith, So, Simpson (2021). Mental health, physical symptoms and biomarkers of stress during prolonged exposure to Antarctica's extreme environment. *Acta Astronautica* 181, 405. doi 10.1016/j.actaastro.2021.01.051. **Opened:** full text of the accepted manuscript in the University of East Anglia repository (abstract, methods, results, discussion, Tables 3 and 4). 110 staff (88 coastal, 22 South Pole).
 - **Numbers:** positive adaptation fell, F(1,96) = 24.48, partial η² = .20. Monthly means of the full sample (Table 3): 79.1, 73.0, 69.3, 67.4, 65.8, 63.9, 64.2 and 63.3 at the end of study. That is 0.94 of the starting SD of 16.7, with about 60% of the fall in the first two months and nearly all by month five (my sum). **The later months rest on far fewer people** (30 at month six), so the shape is only a hint. No recovery before going home: "positive adaptation scores did not evidence a 'bounce back' effect" (p. 17). Savouring good moments also declined, late in the stay (partial η² = .12). Poor self-control rose (partial η² = .14).
 - **Source B, another course:** Sandal, van de Vijver, Smith (2018). Psychological hibernation in Antarctica. *Frontiers in Psychology*. doi 10.3389/fpsyg.2018.02235 (PMC6256132). **Opened:** full text. 27 people, about 10 months. Positive affect dipped at midwinter and **came back while they were still isolated** (quadratic effect 0.43, linear 0.02; Table 1); negative affect did not change. The authors suggest people "became more indifferent or emotionally flat during the winter months": an interpretation, not a measurement.
 - **Source C:** Cantisani and others (2026), *PNAS*, doi 10.1073/pnas.2533420123. **Opened:** full text (results, limits). 12 people at Concordia station, months 1, 3, 6 and 9: loneliness **rose** although they lived closely together, F(3,24) = 3.41, p = 0.03, n = 9.
-- **Strength:** the drop in positive feeling is seen in two studies; its shape is contested (steady fall against dip and return).
+- **Strength:** two studies with different measures; no agreement on a lasting fall in positive feeling. The fall was smaller at the more isolated station.
 - **Shows:** a change of mood over weeks to months. **Does not show:** that lack of company is the cause (dark, cold, altitude, monotony, workload, the same few faces); reactivity; the face. No control group.
 
 ### R11.10 Over 520 days of confinement six men rated unpleasant pictures as less unpleasant; arousal did not change
@@ -111,7 +113,7 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Against it for standing loneliness:** Lodder and others (2016), *British Journal of Psychology*, doi 10.1111/bjop.12131, ABSTRACT ONLY, 170 and 130 students: "loneliness was unrelated to emotion recognition on all emotion recognition tasks", though the lonely looked more at their partner's face.
 - **Shows:** a small shift towards sad in reading faces, along with low mood. **Does not show:** being moved. The paper does not report whom the students were confined with, so it need not be lack of all company.
 
-### R11.12 How lonely a person is, is as stable as a personality trait; it does not drift with age
+### R11.12 How lonely a person is, is as stable as a personality trait; whether it drifts with age is contested
 
 - **Source:** Mund, Freuding, Möbius, Horn, Neyer (2020). The stability and change of loneliness across the life span. *Personality and Social Psychology Review*. doi 10.1177/1088868319850738 (PMC6943963). **Opened:** full text (abstract, results, Tables 4 and 6, discussion).
 - **Numbers:** 75 longitudinal studies, N = 83,679. Rank order over one year about .63 at 17 to 25 and .80 at 40 to 60; over five years .44 and .67 (Table 4, adjusted; the 25 to 40 band rests on two studies and is not usable). "the rank order of loneliness is as stable as the rank order of personality traits" (abstract). Mean level near zero change.
@@ -125,7 +127,7 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Source B:** Schellenberg, Bleidorn, Haehner (2026). *Journal of Personality*. doi 10.1111/jopy.70084. ABSTRACT ONLY. Three panels, N = 63,502: being lonelier than usual was followed four years later by slightly lower emotional stability (β = −0.02) and extraversion (β = −0.03). Real but tiny, and it ran the other way as well.
 - **Source C, after a shared isolation:** Batur and others (2026), *European Journal of Ageing*, doi 10.1007/s10433-025-00901-w (PMC13062031), opened in full text (results). 15,497 Europeans over 65. Loneliness was still raised in 2022, mainly in women (predicted 33% to 41%); after controls the rise was no longer significant for men. The rise during the pandemic was small overall: SMD = 0.27 (0.14 to 0.40), meta-analysis of longitudinal studies, Ernst and others (2022), *American Psychologist*, doi 10.1037/amp0001005 (PMC9768682), full text opened (results).
 - **Strength:** A single strong study; B aggregated panels; C one panel and one meta-analysis.
-- **Shows:** bad turns leave more behind than good ones. **Does not show:** reactivity; whether an average of zero for moving in hides individuals who gain.
+- **Shows:** losing a partner leaves more behind than moving in together. It is not a rule of bad against good: the transition to parenthood also brought "immediate and long-lasting increases". **Does not show:** reactivity; whether an average of zero for moving in hides individuals who gain.
 
 ### R11.14 Loneliness can be lowered, by about 0.2 to 0.5 SD, and the gain holds for months
 
@@ -143,9 +145,9 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 
 ## 3. Answers to the eight questions
 
-1. **What changes lastingly, in which direction?** Felt loneliness itself, which is trait-like and rises for long after losing a partner (R11.12, R11.13). Over months of confinement, positive feeling falls (R11.9). For **how one is moved**, the direction depends on what moves: friendliness of strangers perhaps less (R11.7; R11.4 contested by R11.5), closeness more (R11.8 A), rejection and threat more (R11.3, R11.8 B). No study shows lack of company **causing** a lasting change of reactivity to faces.
-2. **Easier or steadier through being moved often?** This field does not say. What it offers on the absence side: a short lack makes people keener, with no sign of dulling in 3 to 10 hours (R11.1, R11.2). Long loneliness goes with a flatter response to strangers, uncertainly. Whether they are two ends of one course is unknown.
-3. **How long, what shape, does it level off?** Felt loneliness and craving: within 3 to 10 hours. Positive feeling in Antarctica: weeks to months, fastest at first, flat by about month five (R11.9 A), or a dip and return (B). For smiling back: no time course exists.
+1. **What changes lastingly, in which direction?** Felt loneliness itself, which is trait-like and rises for long after losing a partner (R11.12, R11.13). Over months of confinement, 'positive adaptation' falls, while positive feeling itself dipped and came back (R11.9). For **how one is moved**, the direction depends on what moves: friendliness of strangers perhaps less (R11.7; R11.4 contested by R11.5), closeness more (R11.8 A), rejection and threat more (R11.3, R11.8 B). No study shows lack of company **causing** a lasting change of reactivity to faces.
+2. **Easier or steadier through being moved often?** This field does not say. What it offers on the absence side: after a short lack two adult samples wanted company more and an adolescent one did not, with no sign of dulling in 3 to 10 hours (R11.1, R11.2). Long loneliness goes with a flatter response to strangers, uncertainly. Whether they are two ends of one course is unknown.
+3. **How long, what shape, does it level off?** Felt loneliness and craving: within 3 to 10 hours. In Antarctica: 'positive adaptation' falls over weeks to months, faster at first in the raw means, a straight line in the authors' words (R11.9 A); positive feeling itself dips and returns (B). For smiling back: no time course exists.
 4. **Does it last or fade?** For hours alone, none of the papers reports how people were afterwards (the Vienna laboratory study mentions measures on the next day but the article gives no result). Trained reductions in loneliness hold 1 to 6 months (R11.14). Loneliness after the pandemic remained in part two years on (R11.13 C). For reactivity to faces: not studied.
 5. **One person or everyone?** The clearest split is close against not close: the lonely gain extra from intimate company only (R11.8 A), and the flatter lift was with a stranger (R11.7). Brain data on close others point the same way (Inagaki, R11.6, abstract only). No study here asks about one particular housemate.
 6. **How large?** Hours alone: loneliness d about 0.6 to 1.0, positive mood about 0.7, for that day. Nine Antarctic months: about 0.9 SD. Lockdown: 0.27 SD in loneliness. Effects of loneliness on later traits: 0.02 to 0.03 per four years. Links with facial mimicry: 0.15 or none. Momentary loneliness varies more from moment to moment (70%) than between persons (30%).
@@ -158,9 +160,9 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 |---|---|---|---|---|---|---|
 | Felt loneliness, up | alone for some hours | d = 0.6 to 1.0 | 3 to 10 hours | | R11.1, R11.2 | replicated (small samples) |
 | Positive mood, down | alone or without live company for some hours | d = 0.74 | 3 to 4 hours | | R11.2 | mixed (lower happiness in R11.1; no drop in mood in Stijovic's laboratory study) |
-| Wish for company, up | alone for some hours | t(39) = 5.00 | 8 to 10 hours | | R11.1, Stijovic | replicated in the laboratory, reversed in the field |
+| Wish for company, up | alone for some hours | t(39) = 5.00 in adults; d = 0.13, not significant, in adolescents | 8 to 10 hours | | R11.1, R11.2, Stijovic | mixed: up in two adult samples, unchanged in one adolescent sample, down in the field |
 | Threat learning, up | alone for some hours | | up to 4 hours | | R11.3 | single study |
-| Positive feeling, down | wintering in an isolated crew | about 0.9 SD | about 60% in 2 months, flat by month 5 (falling numbers of people) | not before leaving in one study; returned in months 5 to 9 in the other | R11.9 | two studies, course contested, cause mixed |
+| Positive adaptation (broader than positive feeling), down | wintering in an isolated crew | about 0.9 SD | about 60% in 2 months, flat by month 5 (falling numbers of people) | not before leaving in one study; returned in months 5 to 9 in the other | R11.9 | two studies, course contested, cause mixed |
 | Mood lift from a stranger's friendliness, less | long-standing loneliness | partial η² = 0.08 (d = 0.45 against no significant rise) | | | R11.7 | single study, correlation |
 | Spontaneous smiling back, less | long-standing loneliness | no size available, or none | | | R11.4, R11.5 | contested |
 | Relief from close company, more | long-standing loneliness | −.11 added to −.32 (scale 1 to 7) | | | R11.8 | three samples, correlation, adolescents |
@@ -173,7 +175,7 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **That being alone for days or weeks blunts smiling back.** No study tested it. R11.4 compares lonely and other students once.
 - **That there is a known turning point from craving to flatness.** It is a theory with evidence at both ends, from different people, and none in between.
 - **That loneliness dulls people altogether.** They respond more to rejection and to close company.
-- **That company undoes it.** More contact alone did little in the trials (R11.14), and moving in together did not change average loneliness (R11.13).
+- **That company undoes it.** More contact alone did little in two older trials, though the 2026 meta-analysis gives social network programmes small to moderate effects (R11.14), and moving in together did not change average loneliness (R11.13).
 - **That the Antarctic curve is a curve of missing company.** Too much else changes there, and the later points have few people.
 - **That solitude is loneliness.** One can live with someone and be lonely. An absent partner for an evening is not the experiment of R11.1, where people had no phone, no messages and no fiction.
 - **That physiological measures show one thing.** A review of eleven studies on acute stress found loneliness linked both to exaggerated and to blunted responses (Brown, Gallagher, Creaven 2018, *Psychophysiology*, doi 10.1111/psyp.13031, abstract only).
@@ -194,3 +196,8 @@ Reader R11, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 
 **Not opened, access refused:** full text of Arnold and Winkielman; the published paper of D'Agostino and others (its dissertation was opened instead); Schellenberg and others.
 **Not opened, only the abstract sought or available:** Inagaki; Buecker; Lasgaard; Lodder; Lieberz 2022; Hornstein. Work on animals reared in isolation and on children in institutions was left out as belonging to other rows.
+
+## Added by the checker
+
+- Graham and others (2024), doi 10.1177/09567976241242037: over nine studies and 128,118 people loneliness falls until about 50, then rises, though not in every study. Read: full text.
+- Krämer and others (2026), doi 10.1037/pspp0000592: in two samples (303 and 377 people), hour by hour, people desired more social contact than usual when they had more in-person contact. Read: abstract only.

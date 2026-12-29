@@ -2,15 +2,17 @@
 
 Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition, change of accent over the lifespan, language style matching in couples.
 
+Corrected after check-K5 on 2026-12-29 (see check-K5.md for what was checked and what was not).
+
 ## 1. In short
 
 1. An adult's way of speaking can change for good through company. The usual result over months is little or no change, and a minority changes clearly (14.1, 14.2, 14.5).
 2. Shifts from day to day are almost universal. They add up to a steady drift in less than half of cases (14.1). "He moves her every day" does not imply "she drifts".
 3. What makes drift likely looks like closeness, not hours together: one couple in a house of twelve (14.1), roommates (14.2), Canadians with a New York partner (14.4). Each study is small, and one earlier sample found no partner effect.
-4. Times: words in new couples level off over roughly half a year (14.3); vowels after a move shift by a small amount in a year (14.5); one much studied adult changed over about 15 to 40 years (14.7).
-5. After the exposure ends the shift fades only partly: about a third gone after ten months (14.6). In two famous speakers the old accent came back late in life, in one by about half (14.7).
+4. Times: words in new couples approach a fitted ceiling with half the remaining distance gone every 4 to 6 months, so 90 % takes 14 to 19 months, longer than the first year the study covers (14.3); vowels after a move shift by a small amount in a year (14.5); one much studied adult changed over about 15 to 40 years (14.7).
+5. After the exposure ends the shift fades only partly: about a third gone after ten months, with limits of roughly 10 to 50 % (14.6). In two famous speakers the old accent came back late in life, in one by about half (14.7).
 6. Sizes are small beside ordinary daily variation: about a quarter of one day-to-day standard deviation in couples' texts (14.3).
-7. **"Easier to move or steadier?" is not measured directly.** What there is leans to steadier: fast early change, then levelling (14.3, 14.7, 14.8). Nothing here shows that converging makes a person converge more readily later.
+7. **"Easier to move or steadier?" is not measured directly.** Fast early change and then levelling (14.3, 14.7) fits "steadier" but equally fits "the target was reached"; in 14.8 receptivity first rises and then falls. The field leaves the question open. Nothing here shows that converging makes a person converge more readily later.
 8. How sure: that adults can change, quite sure. That company causes it, moderately. The time constants rest on single studies.
 
 ## 2. Findings
@@ -26,7 +28,7 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 - "we found strikingly little evidence for overall convergence among housemates" (7.3.2).
 - The exception was Luke and Rebecca, who fell in love in the house. Their speech became "markedly more similar over time—especially during their period of most intense interaction, after their relationship qualitatively shifts (Days 37-51)" (6.2).
 - The authors' reading: "accent change over three months may require social motivation, rather than just frequent interactions" (7.3.2).
-- People differ in how changeable they are across all variables: mean rank correlation 0.265, p = 2.8 x 10^-4 (6.3). Rebecca was the most changeable of the twelve; she, more than Luke, did the moving.
+- People differ somewhat in how changeable they are across variables ("a weak tendency"): mean rank correlation 0.265, p = 2.8 x 10^-4 (6.3). Rebecca was the most changeable of the twelve; she, more than Luke, did the moving.
 
 **Strength: single study**, careful, the densest time series in the field. The couple is one hand-picked pair judged by eye from plots.
 
@@ -103,14 +105,14 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 **Source B.** German, Carlson & Pierrehumbert 2013, Reassignment of consonant allophones in rapid dialect acquisition, *Journal of Phonetics* (accepted manuscript, www.phon.ox.ac.uk/jpierrehumbert/publications/German_etal_2013.pdf). **Opened:** FULL TEXT, results.
 **Source C.** Tobin, Nam & Fowler 2017, Phonetic drift in Spanish-English bilinguals, *Journal of Phonetics*, DOI 10.1016/j.wocn.2017.05.006 (PMC6657701). **Opened:** full text page read through a page-reading tool, first two thirds.
 
-**Who and how.** A: 42 English speakers living in France for about 6 months; 27 recorded again about 10 months after returning. B: Americans (24, inferred from the reported tests) imitating a Glaswegian in one session, tested one week later. C: 10 Spanish speakers in Connecticut before and after 2 to 4 weeks in a Spanish-speaking country.
+**Who and how.** A: 42 English speakers living in France for about 6 months; 27 recorded again about 10 months after returning. B: 25 Americans imitating a Glaswegian in one session, tested one week later. C: 10 Spanish speakers in Connecticut before and after 2 to 4 weeks in a Spanish-speaking country.
 
 **Numbers.**
 - A: vowel height in their *own* language moved by 0.10 (normalised units, SE 0.01) while abroad and came back by 0.03 (SE 0.01, p < .05); "L1 was not entirely reset to its value at the baseline": 0.07 remained (p < .001). *My arithmetic:* about 30% lost, 70% kept, after 10 months. Those who drifted most abroad were those who learned most French (rho = 0.66).
 - B: "the learning that took place persisted over a period of one week with a slight, but significant decline".
 - C: after 2 to 4 weeks the voice onset time of English stops shifted (estimate -5.5, t = -4.4); Spanish did not. Two of ten showed no drift at all, one shifted up to 15 ms.
 
-**Strength: single studies.** A has no control group. A's drift went in step with the learners' French and *not* toward the native French values, so it is change by experience rather than growing alike.
+**Strength: single studies.** A has no control group. In a second study (check-K5, section 3) native vowels drifted back within four months; the abstract does not say whether fully. A's drift went in step with the learners' French and *not* toward the native French values, so it is change by experience rather than growing alike.
 
 **Shows:** partial fading over months with a remainder. **Does not show:** that the remainder is permanent; anything about a person one has lost. These are languages, not partners.
 
@@ -123,8 +125,8 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 
 **Numbers.**
 - A: Queen Elizabeth II, nine broadcasts 1952 to 1988: "a fairly dramatic change from the 1950's to the late 1960's/early 1970's with very little change thereafter to the mid-late 1980's" (p. 74), in the direction of the community but not reaching it.
-- B: the same speaker, 35 broadcasts to 2017, three vowels. The change peaked around 1990 and then went back: "the size of the reversion (beyond the age of 60 years) was around half the actual change" (pp. 127-128). The vowels stayed more modern than in the 1950s.
-- C: Cooke emigrated at 28 or 29. His BATH vowel was British at 25, American at 42 to 61, British again from 72, although he still lived in America.
+- B: the same speaker, 35 broadcasts to 2017, three vowels. The change peaked around 1990 and then went back: "the size of the reversion (beyond the age of 60 years) was around half the actual change, at least in high-frequency words" (pp. 127-128). The vowels stayed more modern than in the 1950s.
+- C: Cooke emigrated at 28 or 29. His BATH vowel was British at 25, American at 42 to 61, British again from 72, although he still lived in America; the later chapter places the turn between 1975 and 1977, with in-between vowels during those two years.
 - D: 32 Montreal speakers, 11 years apart: "relative stability of most individuals (72%)"; the rest moved with the community.
 
 **Strength:** A to C are **single persons** with rich data; public speech, where deliberate style cannot be excluded. That most adults stay stable over years is reported from several panels (D, and the review of studies in B). In a third single speaker (Michaëlle Jean; Riverin-Coutlée & Harrington, DOI 10.4324/9781003357438-9, opened, discussion read) changes also reversed when her work changed.
@@ -141,7 +143,7 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 
 **Strength: single study**, large, two communities, purely observational. The "third" is measured against a lifespan known only afterwards, so it cannot be used as a clock.
 
-**Shows:** receptivity rises first, then falls, with no sign of ever greater openness. **Does not show:** a cause; voice; closeness to one person; feeling.
+**Shows:** receptivity rises first, then falls, so more openness early and less later, the fall ending in departure from the site. **Does not show:** a cause; voice; closeness to one person; feeling.
 
 ### 14.9 An Antarctic winter: first traces of a common accent
 
@@ -161,9 +163,9 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 
 **What they report.**
 - Large corpus of telephone calls, each speaker with several partners: "We only find evidence for individual differences by interlocutor, not by speaker". Some people draw convergence out of others.
-- Spontaneous imitation is not a general trait: how much a person imitates one class of sounds does not predict another class.
+- Spontaneous imitation is not a general trait: how much a person imitates one class of sounds does not predict another class, though it is consistent within a class and weakly related between tasks.
 - The usual way of measuring convergence can produce apparent convergence from extreme starting points, "of particular concern in studies that look for individual differences".
-- A meta-analysis of 33 experiments on convergence during or just after exposure reportedly puts listeners' detection near 0.55, where 0.50 is chance. I could not check this number at the source.
+- A meta-analysis of 33 experiments on convergence during or just after exposure reportedly puts listeners' detection near 0.55, where 0.50 is chance. The abstract gives 0.55 with limits 0.53 to 0.57; 68 experiments were found and 33 pooled (seen by K5 in a search summary of the abstract).
 
 **Strength: contested.** 14.1 finds more and less changeable people. But 14.1 measured variability over days, not convergence toward somebody, so both can be true.
 
@@ -182,7 +184,7 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 ## 3. Answers to the eight questions
 
 1. **What changes, in which direction?** The ordinary setting of a well-practised expressive act (vowels, timing, choice of small words) moves part of the way toward the company kept (14.5, 14.7). Diverging also happens (14.2, 14.5). Most adults, over most variables, stay as they were (14.1, 14.7 D).
-2. **Easier to move or steadier?** Not measured directly. Curves that level off (14.3, 14.7) and falling receptivity (14.8) fit "steadier". Levelling can also mean that the target was reached, so it does not prove a loss of openness. No finding supports "easier".
+2. **Easier to move or steadier?** Not measured directly. Curves that level off (14.3, 14.7) and the later fall in receptivity (14.8) fit "steadier"; the early rise in receptivity (14.8, up to a third of the stay) fits "easier". Levelling can also mean that the target was reached, so it does not prove a loss of openness. No finding tests either.
 3. **How long, what shape?** Within a session, at once (14.6 B, 14.10). Per day, up and down. Lasting drift is detectable in some people at 2 weeks to 3 months (14.1), more widespread at 1 to 2 years (14.5), and can go on for decades (14.7). Where the shape was fitted it is fast first and then level, with a time constant of 6 to 8 months (14.3).
 4. **Does it last?** Partly. A week after one session most is left; ten months after half a year abroad about 70% was left (14.6). Old forms can return decades later (14.7). After a companion has gone: nobody has measured it.
 5. **Only toward that person?** 14.1 recorded people alone, and 14.4 to 14.7 recorded them with interviewers or an audience, so the change is carried to others. 14.3 concerns the pair only.
@@ -195,7 +197,7 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 | What changes | By what | Size | Time to build up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
 | Baseline pronunciation, day to day | company, unknown causes | present in 96% of cases | within a day | within days | 14.1 | single |
-| Baseline pronunciation, steady drift | intense shared life | in 43% of cases, small | weeks to 3 months | | 14.1 | single |
+| Baseline pronunciation, steady drift | intense shared life | detectable in 43% of cases | weeks to 3 months | | 14.1 | single |
 | Similarity between two people falling in love | the relationship | | clear in about 2 weeks (days 37 to 51) | | 14.1 | one pair |
 | Similarity of wording in a new couple | the relationship | 0.25 to 0.55 day-to-day SD after "becoming a couple" | time constant 6 to 8 months, most of the rise before the official start | | 14.3 | single |
 | Vowels after moving | new community | distance down 11% | 1 year | | 14.5 | direction replicated |
@@ -222,3 +224,9 @@ Reader R14, 2026-12-29. Field: phonetic convergence, second-dialect acquisition,
 **Not opened in full.** Pardo et al. 2012, Evans & Iverson 2007 and Sankoff & Blondeau 2007 (paywall or access check). Siegel's book and Nycz's 2015 review on second dialects. Sancier & Fowler 1997, one bilingual moving between Brazil and the USA; Tobin et al. (14.6 C) report its drift as about 5 ms. The 2026 meta-analysis (14.10). Ireland & Pennebaker 2010 (abstract only: matching in letters and poems "reflected fluctuations in the relationships of 3 couples").
 
 **Not pursued.** Harrington's 2006 paper on one more vowel of the Queen was fetched; only its abstract was read. Its message (a small change over 50 years) is contained in 14.7 B.
+
+## Added by the checker
+
+- Kovács & Kleinbaum (2020), doi 10.1177/0956797619894557: students who became friends grew slightly more alike in written style (0.11 SD), and among 159,651 online reviewers friends in one year were more alike the next. Read: full text (results of both studies).
+- Kartushina & Martin (2019), doi 10.1016/j.wocn.2019.100920: four months after a stay abroad, bilingual adolescents' native vowels had drifted back towards native norms and the gains in the new language had faded. Read: abstract only.
+- Chang (2019), doi 10.1016/j.wocn.2019.03.001: newcomers to Korea still showed altered English production a year later, months after their last Korean class. Read: abstract only.

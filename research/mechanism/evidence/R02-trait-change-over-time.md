@@ -4,13 +4,15 @@ Reader R02. Field: personality change in general, over time and by intervention,
 
 "d" and "SD" below mean standard deviations of the ordinary differences between people, unless a line says otherwise. "My arithmetic" marks a number I worked out from a paper's own table. Page numbers are those of the manuscript I opened, which is often the accepted manuscript or preprint, not the printed page.
 
+Corrected after check-K10 on 2026-12-29 (see check-K10.md for what was checked and what was not).
+
 ## 1. In short
 
 1. **What changes.** Emotional traits move, both by slow drift and when pushed. Emotional stability moves most, extraversion less and later. *Fairly sure for self-reports; not sure for what others see.*
 2. **Easier to move or steadier?** This field does not test being moved often by another person. The pushes studied here aim at steadiness, so they cannot answer it.
-3. **How long.** When a person works at it, about 0.2 to 0.5 SD in 6 to 12 weeks, about half of it within 2 to 5 weeks. *Direction and order of time: fairly sure. Shape: contested* (levelling off at 4 to 10 weeks in some studies, an even rise through 8 to 11 weeks in others).
-4. **What is left.** Little or nothing is lost over the next 2 to 12 months. *Fairly sure as an observation.* But the one controlled one-year follow-up found the control group had changed as much, so the lasting part cannot safely be credited to the push.
-5. **Unpushed, it is slow.** Average drift is around 0.04 SD over about four years. Single life events move traits by about 0.06 SD.
+3. **How long.** When a person works at it, about 0.2 to 0.5 SD in 6 to 12 weeks, before against after; beyond an active control about 0.25 SD in the one good trial. Half of it comes anywhere from week 2 to week 5 of a 6 to 10 week programme, so an early rush is not shown. *Direction and order of time: fairly sure. Shape: contested* (levelling off at 4 to 10 weeks in some studies, an even rise through 8 to 11 weeks in others).
+4. **What is left.** Little or nothing is lost over the next 2 to 12 months. *Fairly sure as an observation.* But in the one controlled one-year follow-up the advantage over the control group went from 0.23 SD at the end to 0.18 at two months and 0.07 (not significant) at one year, because the control group went on changing. The lasting part cannot safely be credited to the push.
+5. **Unpushed, it is slow.** Average drift over all traits and ages is around 0.04 SD in about four years; for emotional stability it is about 0.08 (arithmetic from the same paper). Single life events move traits by about 0.06 SD.
 6. **The largest gap.** No study here uses another person's daily expressions as the push, and none measures a face.
 
 ## 2. Findings
@@ -34,7 +36,7 @@ Reader R02. Field: personality change in general, over time and by intervention,
 - Merely wishing to change goes with about 0.14 over three to four months, beside about 0.04 expected anyway. This is from Hudson et al. 2020, 12 studies, N = 2,238, https://doi.org/10.1177/1948550619878423, seen in this paper; I read only its abstract directly.
 - In a 15-week study, only challenges people actually completed went with change, not those they merely accepted (Hudson et al. 2019, https://doi.org/10.1037/pspp0000221; ABSTRACT ONLY).
 - **Strength: meta-analysis, but small.** The lower bound almost touches zero. In one early sample a programme with vague instructions had no effect or a backward one.
-- Shows: a small push effect in healthy adults that does not fade over the follow-ups available.
+- Shows: a small before-to-after change in healthy adults that does not fade over the follow-ups available. No control group's change was taken off.
 - Does not show: the best length or dose. The authors say these still have to be determined.
 
 **R02.3. Three months of a coaching app moved the chosen trait by about half a standard deviation by self-report; people close to them saw it only in part.**
@@ -55,11 +57,11 @@ Reader R02. Field: personality change in general, over time and by intervention,
 - **Strength: single study, weak follow-up** (nine in ten lost, those who stayed were less neurotic to begin with).
 - Shows: no sign of springing back within a year. Does not show: that the programme is why.
 
-**R02.5. A six-week trial with an active control lowered neuroticism by 0.2 to 0.4 SD; it held two months later; peers saw nothing.**
+**R02.5. In a six-week trial neuroticism fell by about 0.25 SD more than in an active control group on questionnaires, by no more on a reaction-time measure; it held two months later; peers saw nothing.**
 - Source: Wright, Haehner, Andrae, Lubczyk, Hopwood & Bleidorn (2026). Effects of a theory-based smartphone intervention to decrease neuroticism in the general public. *Psychological Science*. https://doi.org/10.1177/09567976261476962
 - Opened how: FULL TEXT of the preprint (version 1, PsyArXiv m8a5r); I did not compare it with the printed version.
 - Who and design: 426 adults (84% women, mean age 26) who wanted to be less neurotic; preregistered; the control group got a minimal treatment, so everyone believed they were in a programme.
-- Numbers (Table 3, p. 15): start to end −0.27 on the usual questionnaire, −0.38 on a forced-choice one, −0.18 on a reaction-time measure. Waiting beforehand −0.06; control −0.06. At two months −0.32, −0.43, −0.14. Peers −0.05 to −0.07, not significant.
+- Numbers (Table 3, p. 15): start to end −0.27 on the usual questionnaire, −0.38 on a forced-choice one, −0.18 on a reaction-time measure. These averages include the control group. Advantage over control: −0.24 [−0.41, −0.08], −0.25 [−0.47, −0.03], and 0.07 [−0.20, 0.33] on the reaction-time measure. Waiting beforehand −0.06; control −0.06, −0.14 and −0.19 on the three measures. The fuller the programme, the larger the fall (habit −0.17, state −0.30, both −0.43). At two months −0.32, −0.43, −0.14. Peers −0.05 to −0.07, not significant.
 - Two kinds of practice behaved differently. Practice in handling the feeling of the moment worked at once and slipped back most. Practice in building habits worked less at once and went on growing after the end (pp. 18, 21–22).
 - **Strength: single study, the best controlled one here.**
 - Shows: six weeks can do something beyond expectation, in how people see themselves. Does not show: a change others could notice.
@@ -74,9 +76,9 @@ Reader R02. Field: personality change in general, over time and by intervention,
 
 ### The shape of the course
 
-**R02.7. Measured every few hours, daily and weekly, about half the fall came by weeks 2 to 5.**
+**R02.7. Measured every few hours, daily and weekly, half the fall came by week 2 (weekly reports) or only by weeks 4 to 5 of six (daily and momentary reports).**
 - Source: Wright, Haehner, Hopwood & Bleidorn (2025). Intervention-induced neuroticism change across multiple timescales. PsyArXiv jxg3n. https://doi.org/10.31234/osf.io/jxg3n_v3
-- Opened how: FULL TEXT of the preprint (abstract, results, start of discussion). Same trial as R02.5, N = 444, eight weeks of repeated reports.
+- Opened how: FULL TEXT of the manuscript accepted by *American Psychologist* (https://doi.org/10.1037/amp0001722; abstract, results, start of discussion). Same trial as R02.5, N = 444, eight weeks of repeated reports.
 - Numbers: "50% of total weekly declines occurred by Intervention-Week 2, whereas 50% of total momentary and daily declines occurred by Intervention-Weeks 4 and 5" (p. 17). The weekly measure "plateaued by Intervention-Week 5" (p. 15); the momentary and daily ones fell fairly steadily. Net fall: momentary −0.41, daily −0.33, weekly −0.22. The programme pulled ahead of the control from week 2 (weekly) or week 4 (daily, momentary).
 - How people were in the moment went on to shape how they were over days and weeks more than the reverse (for example .37 from moment to day, .12 from day to moment).
 - Supporting: Stieger, Allemand, Roberts & Davis (2022), 79 patients treated for substance use, 15 reports over 28 weeks: change "happened rapidly with the majority occurring during the first four weeks" and was kept six months after treatment. https://doi.org/10.1111/jopy.12672 (ABSTRACT ONLY).
@@ -90,7 +92,7 @@ Reader R02. Field: personality change in general, over time and by intervention,
   - (c) Allan, Leeson, De Fruyt & Martin (2018). Application of a 10 week coaching program designed to facilitate volitional personality change. *International Journal of Evidence Based Coaching and Mentoring* 16(1), 80–94. https://doi.org/10.24384/000470. FULL TEXT (method, results, part of discussion). 54 adults, one meeting a week; these domain results are within person, not against a control.
 - Numbers:
   - (a) "For Emotional Stability and Extraversion, we found no significant quadratic slope" (results), that is, a straight line. Weekly emotional stability went from 2.89 to 3.39 on a five-point scale (Table 6), about 0.7 of the first week's SD (my arithmetic; only those still answering). In the emotional stability group 3.5% went the other way, in the extraversion group 10.7%.
-  - (b) Emotional stability rose 0.321 scale points in the first four weeks and 0.319 in the next four. Extraversion rose 0.161, then 0.072.
+  - (b) Emotional stability rose 0.321 scale points in the first four weeks and 0.319 in the next four. Extraversion rose 0.161, then 0.072. Emotional stability was trained only in the first four weeks and extraversion only in the last four, so each rose about as much, or more, in the half in which it was not trained.
   - (c) Neuroticism score 88.1 (SD 29.5) at start, 79.7 at week 5, 71.0 at week 10, 71.1 at week 22 (p. 87): about 0.58 SD, half of it by week 5, nothing lost twelve weeks later (my arithmetic). Extraversion 110.5 (SD 23.5), 112.5 (not significant), 116.5, 116.1: about 0.25 SD, mostly in the second half.
 - After the end in (b): emotional stability stayed level for 12 months. Extraversion showed "a small decrease (b = −0.010, 95% CI [−0.017, −0.003])" per month, so about half the gain over a year (my arithmetic). 98 people answered at 12 months.
 - **Strength: three studies agree on an even rise, all uncontrolled in these analyses.** Together with R02.7 the shape is **contested**.
@@ -104,12 +106,12 @@ Reader R02. Field: personality change in general, over time and by intervention,
 
 ### Doubts about the push
 
-**R02.10. In three preregistered studies the people who received nothing changed just as much.**
+**R02.10. In a preregistered trial the people who received nothing changed about as much, and a follow-up study traced part of that to how the study was advertised.**
 - Source: Krämer, Hopwood, Miller & Bleidorn (2025). What explains personality change intervention effects? *Journal of Personality and Social Psychology*. https://doi.org/10.1037/pspp0000565
 - Opened how: FULL TEXT, accepted manuscript (abstract, results of all three studies, discussion).
 - Who and design: N = 2,094, three months with a six-month follow-up, light online programmes.
 - Numbers: "control group participants changed similarly, with no significant differences in change compared to participants who received the interventions" (abstract). In Study 3 change appeared when the study was presented as a change programme and not when it was presented neutrally.
-- **Strength: preregistered null, three studies, one team.** The programmes were light and Study 2 may have been too small to see a difference. R02.5 did beat an active control at six weeks, so the two results are in tension.
+- **Strength: one preregistered null comparison (Study 2: 674 against 175 people), one team;** Study 1 had no control group and Study 3 no programme. The programmes were light and Study 2 may have been too small to see a difference. R02.5 did beat an active control at six weeks, so the two results are in tension.
 - Shows: part of what R02.1 to R02.8 report may be expecting to change, having signed up at a low point, or answering as one thinks one should. This is the main reason not to read the sizes above as clean effects of the push.
 
 **R02.11. Early movement may be mood; the lasting part comes later.**
@@ -121,7 +123,7 @@ Reader R02. Field: personality change in general, over time and by intervention,
   - (a) Over eight weeks on placebo, depression improved by 1.2 SD but "they reported little change on neuroticism (−0.18 SD, p=.08) or extraversion (0.08 SD, p=.50)" (abstract). Cognitive therapy moved neuroticism by −0.54 and paroxetine by −0.80 (Table 2). Therapy's edge over placebo on neuroticism was gone once depression was accounted for (p = .14).
   - (b) "early state changes in neuroticism give way to later trait-level changes" (p. 19): the fall in the first seven weeks was explained by symptoms, the fall over twelve was not.
   - (c) Therapy aimed at neuroticism beat symptom therapy (d = −0.32) and waiting (d = −0.43); symptom therapy did not beat waiting (d = −0.10, not significant). The gap was widest in the last four sessions.
-- **Strength: (a) and (c) single randomised trials, (b) single and tiny.** (c) is contested by a published comment (PMC10666260), which I did not open.
+- **Strength: (a) and (c) single randomised trials, (b) single and tiny.** (c) was not repeated in a larger trial (Osma 2022, N = 488, d = 0.09, n.s.); the two together give −0.14 [−0.30, 0.01] (Lorenzo-Luaces 2023, https://doi.org/10.3389/fpsyt.2023.1280905).
 - Shows: feeling much better for eight weeks can leave the trait where it was. Does not show: the same in healthy people.
 
 ### Not pushed on purpose
@@ -183,7 +185,7 @@ Reader R02. Field: personality change in general, over time and by intervention,
 
 **7. Are good and bad alike?** Not settled. Almost all pushes studied are towards the good. For unpushed swings, falls lasted better than rises, in extraversion and also in neuroticism (R02.13). No study here pushes people towards being worse.
 
-**8. What does it depend on?** On doing, not wishing (R02.2). On engagement: people who did more of the tasks, enjoyed them, were committed and believed change possible moved more (Olaru et al. 2025, R02.3; correlational). On expecting to change (R02.10). On how far states departed from the usual level: weekly states r = .58 with self-reported trait change, .21 with observers' (Olaru, p. 34). Age made no difference to pushed change in R02.8 (b). Spacing, predictability and dose: the field does not say (R02.2).
+**8. What does it depend on?** On doing, not wishing (R02.2). On engagement: people who did more of the tasks, enjoyed them, were committed and believed change possible moved more (Olaru et al. 2025, R02.3; correlational). On expecting to change (R02.10). On how far states departed from the usual level: weekly states r = .58 with self-reported trait change, .21 with observers' (Olaru, p. 34). Age made no difference to pushed change in R02.8 (b). Dose: a fuller programme gave a larger fall at six weeks (R02.5), but no difference was left at one year (R02.6). Spacing and predictability: the field does not say.
 
 ## 4. Times and sizes that could be used
 
@@ -191,7 +193,7 @@ Reader R02. Field: personality change in general, over time and by intervention,
 |---|---|---|---|---|---|---|
 | Emotional stability (self-report) | Therapy, mostly patients | 0.57 SD | about 24 weeks on average; most early, level after 8–10 weeks | little or no return | R02.1 | meta-analysis; course and size seen in other papers |
 | Any chosen trait (self-report) | Programmes, healthy adults | 0.22 SD | about 10 weeks | none seen at follow-up | R02.2 | meta-analysis, small |
-| Emotional stability | Phone programme, active control | 0.18–0.38 SD | 6 weeks; half by week 2–5 | none by 2 months | R02.5, R02.7 | single study |
+| Emotional stability | Phone programme, beyond an active control | about 0.25 SD (questionnaires); 0 (reaction time) | 6 weeks | advantage 0.23 at the end, 0.18 at 2 months, 0.07 (n.s.) at 12 months | R02.5–R02.7 | single study |
 | Emotional stability | The same, at one year | 0.48 SD (control 0.41) | | none by 12 months | R02.6 | single, unreviewed; no difference from control |
 | Emotional stability | Weekly coaching | about 0.58 SD | 10 weeks; half by week 5 | none by 12 weeks after | R02.8 c | single, small, no control |
 | Extraversion | Weekly coaching | about 0.25 SD | 10 weeks, mostly weeks 5–10 | none by 12 weeks after | R02.8 c | single, small, no control |
@@ -200,7 +202,7 @@ Reader R02. Field: personality change in general, over time and by intervention,
 | One week's deviation | Whatever happened that week | carry-over .25 | | mostly gone after one week | R02.9 | single study |
 | Any trait | A major life event | about 0.06 SD | within the first 2 years | mostly gone after 2 years | R02.14 | replicated |
 | Any trait | A large unexplained yearly change | 0.08–0.30 remains | | two thirds or more of large jumps gone within the study | R02.13 | single large study |
-| All traits, average | Time alone | 0.04 SD | about 4 years | | R02.12 | meta-analysis |
+| All traits, average | Time alone | 0.04 SD (emotional stability about 0.08) | about 4 years | | R02.12 | meta-analysis |
 
 ## 5. What must not be concluded
 
@@ -228,3 +230,8 @@ Reader R02. Field: personality change in general, over time and by intervention,
 - Damian et al. 2019, fifty years from age 16 (https://doi.org/10.1037/pspp0000210): manuscript opened only in part, so not used as a finding.
 - Almenräder et al. 2024, a meta-analysis of neuroticism in mindfulness programmes (45 studies, https://doi.org/10.1177/08902070241289160): abstract only. It gives no size for the change.
 - Weiss et al. 2024, psilocybin or escitalopram for depression (https://doi.org/10.1017/S0033291723001514): opened, but mainly the abstract read. Neuroticism was still about 0.5 lower at six months with either drug. Left out because it concerns drugs and patients.
+
+## Added by the checker
+
+- Olaru (2025; no doi given in the checker's list): states and traits moved together equally in the waiting group (β = .56) and during the programme (r = .58). Read: one of the papers the reader already had (the checker cites manuscript p. 27; extent not stated).
+- Osma (2022; no doi given in the checker's list): a larger trial (N = 488) did not repeat the effect of R02.11 (c) (d = 0.09, not significant). Read: not opened, seen only through the comment by Lorenzo-Luaces 2023.

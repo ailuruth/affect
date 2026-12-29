@@ -2,13 +2,15 @@
 
 Read 2026-12-29. Field: the shown side of emotion (smiling, laughing, how large and how ready the face is), and how it changes through housemates and partners, culture, family, suppression and age. "My reckoning" marks numbers or objections that are the reader's own and not in the paper.
 
+Corrected after check-K11 on 2026-12-29 (see check-K11.md for what was checked and what was not).
+
 ## 1. In short
 
 - **Does an adult's smiling and laughing change lastingly through whom they live with? Probably somewhat, but the direct evidence is one small study.** Dormitory roommates paired by the university had similar facial expression after 7 months, even when watching films in separate rooms (r = .43 overall, .28 for smiles and laughter; 35 pairs). It was measured once, with no "before" (R12.1).
-- **Against it stands strong evidence that the amount of expression belongs to the person.** Over 4 to 12 months expressivity correlates .36 to .58 with itself. A stranger partner's general pull explains about 1% of facial expressivity and 4% of laughter (R12.3, R12.4).
+- **Against it stands strong evidence that the amount of expression belongs to the person.** Over 4 to 12 months expressivity correlates .36 to .58 with itself; mimicry of happy faces .51 over two years and spouses' humour about .5 over four (check-K11). A stranger partner's general pull explains about 1% of facial expressivity and 4% of laughter (R12.3, R12.4).
 - **Laughter has a large part that belongs to the pair or the occasion** (39%, mixed with measurement error). With one partner one laughs more than with another, without having changed (R12.4).
-- **Known speeds:** habitual hiding of feeling rose by about a quarter of a standard deviation within about two months of a change of surroundings (self-report, R12.6). Coded humour with the spouse rose by about a quarter of a standard deviation over 13 years (R12.5).
-- **Easier or steadier? Neither is shown for expression.** The nearest study finds people *less* moved by the same partner over six weekly talks, in felt emotion only (R12.7).
+- **Known speeds:** habitual hiding of feeling rose by about a quarter of a standard deviation within about two months of a change of surroundings (self-report, R12.6). Coded humour with the spouse was about a quarter of a standard deviation higher after 13 years, all of it gained after the middle visit (R12.5).
+- **Easier or steadier? Neither is shown for expression.** The nearest study finds that talks with the same partner shifted people's own feelings *less* over six weeks, in felt emotion only; fading novelty explains it as well as steadiness (R12.7).
 - **Whether anything stays when the person is gone was not measured in any study opened here.**
 
 ## 2. Findings
@@ -17,7 +19,7 @@ Read 2026-12-29. Field: the shown side of emotion (smiling, laughing, how large 
 **Source:** Anderson, C., Keltner, D., & John, O. P. (2003). Emotional convergence between people over time. *Journal of Personality and Social Psychology, 84*(5), 1054-1068. doi:10.1037/0022-3514.84.5.1054
 **Opened:** FULL TEXT (introduction, methods and results of all three studies, first half of the general discussion).
 **Who and how:** Study 3 is the only one of the three that measured the face. 35 same-sex pairs of student roommates who had not known each other before the academic year, tested once, 7 months in, in separate rooms, with a sad and a comic film. A coder who did not know who lived with whom rated how often each showed positive expression (Duchenne smiles and laughter) and negative expression.
-**Numbers:** roommates' similarity in expression: total r = .43, positive r = .28, negative r = .27. Randomly re-paired participants: -.15, .02, -.07 (Table 6, p. 1064). The difference for positive expression was only a trend (p < .10). "These findings suggest that emotional convergence occurs in the expressive realm as well" (p. 1064). Personality traits did not become similar.
+**Numbers:** roommates' similarity in expression: total r = .43, positive r = .28, negative r = .27. Randomly re-paired participants: -.15, .02, -.07 (Table 6, p. 1064). The difference for positive expression was only a trend (p < .10). With 35 pairs the interval around .28 runs from about -.06 to .56; .28 and .27 pass p < .05 only one-sided (checker's reckoning). "These findings suggest that emotional convergence occurs in the expressive realm as well" (p. 1064). Personality traits did not become similar.
 **Strength:** single study, small, for expression. No direct replication for facial expression was found, and no published failure either.
 **Critique (my reckoning unless stated):**
 - No first measurement, so "became similar" is inferred from random assignment and from Study 2, not observed.
@@ -57,13 +59,13 @@ Read 2026-12-29. Field: the shown side of emotion (smiling, laughing, how large 
 **Shows:** two different things to keep apart: a person's own level, and what a particular pairing brings out.
 **Does not show:** stability over months (despite the title, there was one set of conversations); anything about close others. The authors say the 39% cannot be separated from measurement error.
 
-### R12.5 In long marriages, coded humour and enthusiasm with the spouse rise slowly over 13 years; wives' affection falls
+### R12.5 In long marriages, coded humour and enthusiasm with the spouse are somewhat higher after 13 years; wives' affection is lower
 **Source:** Verstaen, A., Haase, C. M., Lwi, S. J., & Levenson, R. W. (2020). Age-related changes in emotional behavior: evidence from a 13-year longitudinal study of long-term married couples. *Emotion, 20*(2), 149-163. doi:10.1037/emo0000551
 **Opened:** FULL TEXT (methods, results, tables 1 and 4, limitations).
 **Who and how:** 87 couples, 40-50 or 60-70 years old at the start and married at least 15 or 35 years; a 15-minute talk about a disagreement at three visits, coded by observers.
-**Numbers:** husbands' humour .037 (SD .041) to .048 (SD .051), t = 2.41; wives' .037 (.039) to .048 (.050), t = 2.03 (Table 4). About 0.27 of the first standard deviation in 13 years, or 0.02 a year (my reckoning). Wives' affection fell, .026 to .014 (t = -2.60). Negative behaviour fell more clearly than positive rose (Table 1). "Findings generalized across middle-aged and older cohorts and levels of marital satisfaction" (abstract).
+**Numbers:** husbands' humour .037 (SD .041) to .048 (SD .051), t = 2.41; wives' .037 (.039) to .048 (.050), t = 2.03 (Table 4). About 0.27 of the first standard deviation from first to last visit (my reckoning). At the middle visit humour was slightly lower than at the first (.034 and .033), so the whole rise falls in the last five to six years and a yearly rate would mislead. The coding team changed between the first and second visit (R21.1). Enthusiasm rose more clearly: husbands .000 to .006 (t = 4.98), wives .001 to .008 (t = 4.81). Wives' affection fell, .026 to .014 (t = -2.60). Negative behaviour fell more clearly than positive rose (Table 1). "Findings generalized across middle-aged and older cohorts and levels of marital satisfaction" (abstract).
 **Strength:** single study, but the best long observation of behaviour found here. Only couples present at all three visits; the authors say results held in the full 156.
-**Shows:** shown emotion between adults who live together is not fixed after 40, and moves slowly, towards less negative and somewhat more playful.
+**Shows:** shown emotion between adults who live together is not fixed after 40, and moves towards less negative and somewhat more playful. The codes rest on words, voice and face together, not on counted smiles or laughs.
 **Does not show:** that the *partner* causes it. The authors read it as ageing. For most measures the couples did not differ detectably in their rate of change, though they warn that the sample was small for that. Behaviour towards others was not measured. In the same project at the first visit, middle-aged couples laughed *more* than older ones (Whalen 2010, doctoral dissertation, https://escholarship.org/content/qt4dv197h9/qt4dv197h9.pdf, abstract and results read), so comparing age groups and following people give opposite pictures.
 
 ### R12.6 Habitual hiding of feeling can shift within about two months when the surroundings change
@@ -83,7 +85,7 @@ Read 2026-12-29. Field: the shown side of emotion (smiling, laughing, how large 
 **Who and how:** 59 pairs of students, strangers, randomly matched; one 10-minute video conversation a week for six weeks; feelings marked before and after each.
 **Numbers:** "Participants were less emotionally swayed by the conversations at the end of the study than they were at the beginning" (movement b = -2.295 per session, p = .021); feelings after the talk became less alike (b = 4.189, p = .006). Closeness rose meanwhile. People who generally felt closer were moved *more* (b = 0.292, p = .002).
 **Strength:** single study. The third measure, convergence, was not significant once session number was added.
-**Shows:** a fall in momentary contagion during the first weeks of an acquaintance, for this pair.
+**Shows:** each talk shifted a person's own feelings less as the weeks went on. The score is the distance between feeling before and after, in any direction, and on average it was a lift; so the talks may simply have cheered them less (check-K2).
 **Does not show:** the face (the authors name nonverbal measures as future work); living together; a lasting or general change. Sixty minutes in all. The feelings themselves also became a little less positive over the sessions, so waning novelty is a possible cause.
 
 ### R12.8 Immigrants' emotional patterns come to fit the new country, over years and through friendships
@@ -144,7 +146,7 @@ Read 2026-12-29. Field: the shown side of emotion (smiling, laughing, how large 
 
 1. **What changes, in which direction?** How much a person shows may come to resemble a housemate's (R12.1), with the less powerful of the two moving more in *felt* emotion (R12.2). The direction is *towards the other*, not simply up or down: a more expressive companion would mean up, a flatter one down. Hiding of feeling rises among strangers (R12.6). In long marriages playful behaviour rises a little and negative behaviour falls (R12.5).
 2. **Easier or steadier?** This field does not say for expression. The one study that followed the same pairs found less movement in felt emotion over six weekly meetings, while people who generally felt closer were moved more (R12.7). The two facts are different: one is change over time, the other a difference between people.
-3. **How long?** Likeness in expression was present at 7 months; its beginning is unknown (R12.1). Felt likeness: absent at 2 weeks, present at 9 months (R12.2). Suppression: up to about two months (R12.6). Ageing of marital behaviour: over a decade (R12.5). Immigration: years to a lifetime (R12.8). No study opened here has enough time points to give the shape of the course or where it levels off.
+3. **How long?** Likeness in expression was present at 7 months; its beginning is unknown (R12.1). Felt likeness: absent at 2 weeks, present at 9 months (R12.2). Suppression: up to about two months (R12.6). Ageing of marital behaviour: over a decade (R12.5). Immigration: years to a lifetime (R12.8). No study opened here has enough time points to give the shape of the course or where it levels off. Newlyweds filmed four times in 27 months were flat or fell very slightly (R21.3).
 4. **Does it last when the person is gone?** Not measured. R12.1 shows only that likeness holds when the other is in another room for the length of a few films.
 5. **Only toward that person?** Films seen alone suggest it is not tied to the other's presence (R12.1). Laughter has a large part belonging to the pairing (R12.4). Nobody tested the changed person with a third party.
 6. **How large?** Small to moderate. About 0.25 SD for the measured shifts (R12.5, R12.6). Likeness of .28 for smiles and laughter means: if one roommate stands 1 SD above average, the other is expected about 0.3 SD above (my reckoning, taking the point estimate as true). Against this, people differ widely (R12.3).
@@ -159,7 +161,7 @@ Read 2026-12-29. Field: the shown side of emotion (smiling, laughing, how large 
 | Likeness in overall expression | same | r = .43 | same | | R12.1 | same |
 | Likeness in felt emotion | roommate; dating partner | r .02 to .55; .30 to .56 | within 9 months; within 6 months | | R12.2 | two small samples; contested |
 | Habitual hiding of feeling (rise) | moving among strangers | about 0.25 SD | at most about 2 months | | R12.6 | single study, self-report |
-| Humour shown to the spouse (rise) | years, ageing | about 0.27 SD | 13 years | | R12.5 | single long study |
+| Humour shown to the spouse (rise) | years, ageing | about 0.27 SD | 13 years, but nothing by the middle visit | | R12.5 | single long study |
 | Being moved by the same person's talk (fall, felt) | six weekly 10-minute talks | b = -2.3 per talk on the study's own scale | 6 weeks | | R12.7 | single study |
 | Fit of felt emotion with the surroundings | majority friends | beta .06 to .12 a year later | 1 year | | R12.8 | large, adolescents |
 | *Stability to set against change:* facial expressivity | | r = .36 to .58 | 4 to 12 months | | R12.3 | replicated in kind |
@@ -179,6 +181,18 @@ Read 2026-12-29. Field: the shown side of emotion (smiling, laughing, how large 
 ## 6. Looked for and not found; not opened
 
 **Looked for, not found:** any study that filmed adults' smiling or laughing before and after they began living with someone; any follow-up of expression after a move, a break-up or a death; any replication of R12.1 for the face; growth in an adult's expressivity caused by a more expressive partner; a longitudinal study of immigrants' or exchange students' smiling; an adult panel that followed habitual suppression over many years (the often repeated decline with age is cited to John & Gross 2004, SEEN IN R12.6 only; Eldesouky & English 2018, ABSTRACT ONLY, doi:10.1037/pag0000251, found *more* suppression in older adults); a training that raised adults' smiling with a follow-up of months.
-**Abstract only, could bear on this:** Gottman & Levenson (1999), four-year stability of affect in marital talks, doi:10.1111/j.1545-5300.1999.00159.x; Gonzaga, Campos & Bradbury (2007), one year of newlywed emotion similarity, doi:10.1037/0022-3514.93.1.34; facial expression becoming more positive from session to session in 58 depressed patients in psychotherapy (Fisher et al. 2023), doi:10.1177/21677026231195793.
+**Abstract only, could bear on this:** Gonzaga, Campos & Bradbury (2007), one year of newlywed emotion similarity, doi:10.1037/0022-3514.93.1.34; facial expression becoming more positive from session to session in 58 depressed patients in psychotherapy (Fisher et al. 2023), doi:10.1177/21677026231195793.
 **Could not be opened in full:** Halberstadt & Eaton (2002), Velotti et al. (2016), Dufner et al. (2018), Kendler et al. (2008), the published version of R12.7.
 **Read only as a review:** Kim & Mesquita (2025), Emotional acculturation, *Current Directions in Psychological Science*, doi:10.1177/09637214251349821 (longitudinal passages).
+
+## Added by the checker
+
+- Hess, Arslan, Mauersberger, Blaison, Dufner, Denissen & Ziegler (2017), doi 10.1111/psyp.12676: people's pattern of muscle response to happy faces correlated .51 with itself after at least 24 months (38 people), less for sad, angry and disgusted faces, and the paper does not say whether the average response rose or fell. Read: full text.
+- Mauersberger, Ziegler & Hess (2026), preprint, doi 10.2139/ssrn.6999921: in 179 students in new groups over six weekly meetings, smiles early on went with being taken into the group, and the abstract does not say whether smiling itself rose or fell. Read: abstract only.
+- Machluf-Ruttner, Sofer, Sbarra, Shahar & Bar-Kalifa (2026), doi 10.1080/10503307.2026.2774087: in 50 distressed couples in therapy, smiling in step went with a better relationship at the time but did not predict later quality. Read: abstract only.
+- Girard, Cohn and others (2014), PMC4217695 (no doi given by the checker): in 19 patients who recovered from depression the smile muscle was active 19.1% of the time when severely depressed and 39.2% when well (hand coding; by software 22.3 and 31.2%, not significant). Read: full text (results).
+- Schulman & Bickmore (2012), ICMI '12 (no doi given by the checker): with one counsellor and six clients, time with the mouth in any non-neutral shape fell over up to six weekly talks, except in the last, while the bond grew. Read: full text.
+- Tafforin & Tamponnet (2025), doi 10.24018/ejsocial.2025.5.1.584: smiling at shared meals fell over 180 days in a shut-in crew of four, with no trend in two other crews. Read: full text.
+- Supolkina and others (2021), doi 10.3389/fphys.2021.751170: joy in the video messages of six shut-in people over four months showed no common direction (correlation with day from −.18 to .55). Read: results.
+- Williamson (2021; no doi given in the checker's list; see R21.3): in 431 newlywed couples filmed four times in 27 months, warmth, humour and laughter in one score stayed flat in most and fell slightly in those who began highest. Read: full text.
+- Gottman & Levenson (1999; no doi given in the checker's list; see R21.6): in 42 couples four years apart, humour correlated .52 (husbands) and .49 (wives) with itself and affection about −.10; average change is not reported. Read: full text.

@@ -3,32 +3,34 @@
 Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, demand and withdrawal, and regulating each other's feelings, followed over months and years in the same couples.
 "My calculation" marks a number I worked out from the paper's own figures; the authors did not report it.
 
+Corrected after check-K9 on 2026-12-29 (see check-K9.md for what was checked and what was not).
+
 ## 1. In short
 
 1. **What changes.** In observed talk between partners, average change is slow and mostly small, and studies disagree on its direction. Three samples show hostile behaviour falling or level; one shows it rising (R21.1, 3, 4, 5).
-2. In marriages of 15 years and more, less hostility, a little more humour and validation, and more steering away from the sore topic (R21.1, 2). That is a change of kind as well as of amount.
+2. In marriages of 15 years and more, less negative behaviour (tension most of all), a little more humour and validation, and more steering away from the sore topic (R21.1, 2). That is a change of kind as well as of amount.
 3. **Easier to move or steadier?** On average, neither. The size of a day's reaction to the partner showed no trend over 4 years, and did not differ overall between new and long couples (R21.8, 9).
 4. It moves with conditions: more reactive while under outside stress, in strained relationships, and in men who argue often; less reactive in people with many shared good moments (R21.8, 10, 11).
 5. **How long.** Mean change: years (about 0.05 SD a year in the clearest study). Faster things exist: a lower level at a second quarrel one month later, growing alike within about 6 to 18 months (R21.12, 13).
-6. **After it stops.** Nearly silent. In men at risk of violence, hostility kept its rank order with the same partner and largely lost it with a new one (R21.7). That suggests much of it belongs to the pair.
+6. **After it stops.** Nearly silent. In men at risk of violence, aggression kept its rank order better with the same partner than with a new one, yet still held in part over 11 years and several partners (R21.7). It belongs partly to the pair, partly to the person.
 7. **How sure.** Moderately sure that average change is slow. Unsure of direction. Almost everything is correlational, about quarrels, and confounded with age.
 
 ## 2. Findings
 
-### R21.1 In long marriages, hostile behaviour fell and warm behaviour rose slightly over 13 years
+### R21.1 In long marriages, negative behaviour of all kinds, fear and tension most of all, fell and warm behaviour rose slightly over 13 years
 - **Source:** Verstaen, Haase, Lwi, Levenson 2020, "Age-related changes in emotional behavior: Evidence from a 13-year longitudinal study of long-term married couples", Emotion 20, 149-163, 10.1037/emo0000551 (PMC6541548).
 - **Opened:** FULL TEXT (method, results, tables, limitations).
 - **Who and how:** 87 couples present at all three waves (of 156), aged 40-50 or 60-70 at the start, married at least 15 or 35 years. One 15-minute conflict talk per wave, coded second by second from face, voice and words.
 - **Numbers** (Tables 3 and 4, share of time, waves 1, 2, 3):
   - Negative: husbands .346 (SD .245), .275, .180; wives .370 (.245), .268, .234.
   - Positive: husbands .110 (.098), .117, .139; wives .104 (.078), .111, .129.
-  - In wave-1 SDs, negative about -0.68 and -0.56, positive about +0.3 for both (my calculation).
+  - In wave-1 SDs, negative about -0.68 and -0.56, positive about +0.3 for both (my calculation). Within one coding team (waves 2 to 3) negative fell only 0.41 and 0.15 SD. Fear and tension make up 45% and 51% of the fall; anger, belligerence and contempt together 25% and 30%.
   - Humour .037 to .048 in both. Wives' affection *fell*, .026 to .014. Wives' domineering rose, .024 to .047. Sadness did not change.
   - The slopes hardly varied between couples. They did not differ by age group or by satisfaction.
 - **Strength:** single study, and the best of its kind. Three weaknesses:
   - The coding team changed: "In Wave 1, coding was done by coders trained in Dr. John Gottman's laboratory. In Waves 2 and 3" by Levenson's. Part of the first drop may be the coders. Negative behaviour still fell between waves 2 and 3, within one team.
   - "age and duration of marriage were confounded" (limitations).
-  - Only surviving couples are counted.
+  - The main analysis counts only couples present throughout; rerun with all 156 couples, results were comparable (footnote 7).
 - **Shows:** shown behaviour toward the lasting partner shifts slowly, and not every warm or hostile sign moves the same way.
 - **Does not show:** that living together caused it (ageing would look the same); anything toward other people; anything about laughter outside quarrels.
 
@@ -37,7 +39,7 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 - **Opened:** FULL TEXT (method, results, discussion).
 - **Who and how:** 127 couples of the same study, same three waves. Here the tapes of all waves were coded in random order, which removes the coder problem of R21.1.
 - **Numbers** (growth models, Table 3):
-  - Avoidance rose .26 points per wave (9-point scale; husbands .29, wives .30), starting from 2.01. About 0.7 SD of the differences between couples over the two intervals (my calculation, from an intercept variance of .50).
+  - Avoidance rose .26 points per wave (9-point scale; husbands .29, wives .30), starting from 2.01. About 0.35 to 0.4 of the ordinary raw spread (SD 1.5 and 1.3) over the two intervals; 0.7 only against the model's error-free spread.
   - Older wives .61 per wave; middle-aged wives .08, not significant.
   - Blame, pressure and passive withdrawal: no significant change.
   - Husbands' and wives' avoidance went together: r = .67 raw, .82 in the model.
@@ -92,10 +94,10 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 - **Who and how:** 42 of 79 couples came back after four years. Tapes of both times "were mixed together for this coding", and observers did not know which was which.
 - **Numbers** (table, correlation over four years, husband / wife): total emotion .36 / .55; warm .46 / .76; hostile .35 / .60; humour .52 / .49; signals of listening .47 / .60; anger .21 / -.02; affection -.10 / -.09; sadness -.05 / -.05.
 - **Strength:** single small study; more than half the couples cannot be counted. Broadly in line with the carry-over in R21.3.
-- **Shows:** total warmth, total hostility and humour are fairly lasting; single brief emotions in one talk are not.
+- **Shows:** total warmth, total negativity and humour are fairly lasting, and so are some single signs: contempt (.76 / .46), husbands' belligerence (.64) and tension (.54), wives' defensiveness (.53) and whining (.50). Anger, affection, interest and sadness are not.
 - **Does not show:** average change (not reported), or whether the stability sits in the person or the pair.
 
-### R21.7 Person or pair? Men's aggression was stable with the same partner and mostly not with a new one
+### R21.7 Person or pair? Men's aggression was more stable with the same partner than with a new one, yet still held in part
 - **Source:** Shortt, Capaldi, Kim, Kerr, Owen, Feingold 2012, "Stability of Intimate Partner Violence by Men across 12 Years in Young Adulthood: Effects of Relationship Transitions", Prevention Science 13, 10.1007/s11121-011-0202-0 (PMC3134584).
 - **Opened:** FULL TEXT (method, results, Table 5, discussion).
 - **Who and how:** 184 men from at-risk neighbourhoods, six waves, ages about 21 to 32. Scores combined self-report, partner report and observed discussions.
@@ -105,7 +107,7 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
   - The man's change went along with the new partner's own level.
   - "higher stability in IPV was found for men who stayed with the same partners" (discussion).
 - **Strength:** single study, small groups with new partners (39 to 52 per step). **Contested:** Robins, Caspi, Moffitt 2002, J Personality 70, 925-964, 10.1111/1467-6494.05028 (ABSTRACT ONLY) found self-reported quality, conflict and abuse had "significant levels of rank-order stability, even across different relationship partners" from age 21 to 26. Johnson and Neyer 2019, 10.1037/fam0000523 (ABSTRACT ONLY, 554 people, two successive partnerships) found no average change in frequency of conflict or intimate exchange from the first partnership to the settled second one; things worsened before the breakup and improved at the start of the new one.
-- **Shows:** a good part of how someone acts toward a partner is held by the pair. Some of it travels with the person.
+- Also: over all partners, men's psychological aggression at about 21 went with that at about 32 (r = .36, Table 3), and only 10% had one partner throughout. The partner is one of the three reporters, so a new partner lowers the correlation by itself. **Shows:** part of how someone acts toward a partner is held by the pair and part travels with the person.
 - **Does not show:** the same for smiling, humour or being moved. No one randomly changes partners.
 
 ### R21.8 Day-to-day reactivity to the partner showed no trend over four years; it rose and fell with outside stress
@@ -115,7 +117,7 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 - **Numbers:**
   - Husbands .24, .20, .22; wives .21, .16, .23 (Table 6).
   - "Intimates' reactivity to daily relationship experiences was stronger when they were experiencing greater than normal stress" (abstract). Effect sizes r about .30 (husbands) and .22 (wives).
-  - It goes back down as stress goes down.
+  - At visits with less stress than usual it was lower than usual. Visits were two years apart, so no speed is shown. The size is small: one SD more stressful events goes with about 7% more reactivity (my calculation).
 - **Strength:** the stress link appears within persons here and between persons in Study 1 (146 couples). The flat course is my reading of the table, not a claim the authors test.
 - **Shows:** an average that does not drift, and a state that comes and goes with load.
 - **Does not show:** shown emotion. This is judged satisfaction, not faces.
@@ -147,8 +149,8 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
   - Neff, Broady 2011, "Stress resilience in early marriage: Can practice make perfect?", J Pers Soc Psychol 101, 1050-1067, 10.1037/a0023809. 61 and 50 couples.
 - **Numbers:** none extracted. Walsh: people with more shared good moments on average lost less satisfaction on bad days, but "emotional capital on a given day was not associated with reactivity to relationship threats on the following day". Neff and Broady: spouses with good observed skills *and* moderate early stress later let stress spill over less than equally skilled spouses who had had little stress.
 - **Strength:** the first is described by its authors as a conceptual replication; the second has two samples. Both correlational.
-- **Shows:** steadiness goes with a long-run average of good exchange, not with yesterday, and with load that could be mastered.
-- **Does not show:** that good moments cause it. The failed next-day test speaks against a quick effect.
+- **Shows:** steadiness goes with a long-run average of good exchange, and with load that could be mastered.
+- **Does not show:** that good moments cause it. The next-day test failed here, but an earlier study (Feeney and Lemay 2012) is reported to have found it, so a quick effect is contested.
 
 ### R21.12 A second, similar quarrel a month later came with a lower bodily level, not with a proven smaller reaction
 - **Source:** Madison, Shrout, Wilson, Renna, Peng, Andridge, Jaremka, Fagundes, Belury, Malarkey, Kiecolt-Glaser 2025, "'I'm Ready This Time': Investigating physiological and emotional habituation to repetitive social stress", Annals of Behavioral Medicine 59, 10.1093/abm/kaaf009 (PMC11878534).
@@ -161,11 +163,11 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 
 ### R21.13 Two people who live together may grow alike within about a year; the change is uneven and not found everywhere
 - **Sources:**
-  - Anderson, Keltner, John 2003, "Emotional convergence between people over time", J Pers Soc Psychol 84, 1054-1068, 10.1037/0022-3514.84.5.1054. ABSTRACT ONLY; details SEEN IN ANOTHER PAPER (Erb and others, a review of roommate studies; Butler 2015).
+  - Anderson, Keltner, John 2003, "Emotional convergence between people over time", J Pers Soc Psychol 84, 1054-1068, 10.1037/0022-3514.84.5.1054. ABSTRACT ONLY here; read in full by R07, see R07.1 to R07.3.
   - Laws, Sayer, Pietromonaco, Powers 2015, "Longitudinal changes in spouses' HPA responses", Health Psychology 34, 10.1037/hea0000235 (PMC4615311). FULL TEXT (method, results, tables).
   - Tea-makorn, Kosinski 2020, "Spouses' faces are similar but do not become more similar with time", Scientific Reports, 10.1038/s41598-020-73971-8 (PMC7550338). FULL TEXT.
 - **Who and numbers:**
-  - Anderson: dating partners and 37 same-sex roommate pairs, two weeks against nine months (roommates) or half a year apart. Emotional responses became more alike, also when apart; the partner with less power changed more.
+  - Anderson: dating partners and 37 same-sex roommate pairs, 25 of them retested, two weeks against nine months (roommates) or half a year apart. Emotional responses became more alike, also when apart (this from a third group seen only once); the partner with less power changed more.
   - Laws: 183 newlywed couples, two conflict talks 15 to 18 months apart. Spouses' cortisol slopes grew more alike (change in gap -.046, p = .003; -.062, p = .002). Their levels did not on average (p = .251). Couples varied widely and some grew apart.
   - Tea-makorn: 517 couples, photographs up to 2 years after the wedding and 20 to 69 years later. "Spouses' faces did not become more similar with time."
 - **Strength:** Anderson has three samples in one paper, and I found no independent replication and no failed one. Laws is a single study. For faces at rest, contested: the newer, larger study contradicts the 1987 claim it set out to test.
@@ -179,7 +181,7 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 - **Numbers** (before, after, two years later):
   - Negativity: husbands 3.25 (SD 1.45), 2.54, 2.03; wives 3.79 (1.69), 3.12, 2.44. About -0.8 SD in all (my calculation).
   - Warmth: husbands 1.91, 2.18, 1.79; wives 1.85, 2.02, 1.61.
-  - Withdrawal also fell. The authors suggest partners are "becoming generally less emotionally reactive".
+  - Warmth ended slightly below where it began (0.12 and 0.24 SD). The two therapies, given by lot, differed after they ended. Withdrawal also fell. The authors suggest partners are "becoming generally less emotionally reactive".
 - **Strength:** single trial, no untreated group. Time, selection of very distressed couples and settling back to normal could each explain it.
 - **Shows:** in this field's one case of an influence that ended, less hostility lasted and extra warmth did not.
 - **Does not show:** that therapy caused the later part.
@@ -197,23 +199,23 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 1. **What changes, which way?** Toward a lasting partner, the mix of behaviour shifts: more leaving of the topic (R21.2), somewhat more humour and validation (R21.1). Hostility falls in long marriages and content newlyweds, stays level in low-income newlyweds, and rises in one Swiss sample (R21.1, 3, 4, 5). Overt warmth is flat or falls early. No single direction holds in every sample.
 2. **Easier or steadier?** Neither by default (R21.8, 9). Easier to move goes with current outside stress strained relationships and, in husbands, frequent quarrels (R21.8, 10). Steadier goes with a long-run store of good moments and with mastered, moderate load (R21.11). A repeat lowers the bodily *level*, not provably the *reaction* (R21.12). All of this is correlational.
 3. **How long?** Mean change is a matter of years, roughly even across the waves measured (R21.1, 2). Growing alike shows within about 6 to 18 months (R21.13), and in Laws the effect of living together was "most pronounced in the early years of cohabitation", with shrinking steps. No study measures often enough to give a curve over weeks.
-4. **Does it last?** This field hardly says. After therapy, less hostility was still there two years later and extra warmth was not (R21.14). Stress-driven reactivity goes back when stress does (R21.8). I found no study of what remains after the partner is gone.
-5. **That person or everyone?** Mostly the pair for aggression (R21.7), partly the person for self-reported quality and conflict (R21.7, contested). Anderson reports roommates also responding alike when apart (R21.13). Nobody compared a person's smiling, humour or reactivity toward the partner and toward others over years.
-6. **How large?** About 0.6 to 0.7 SD over 13 years for hostility and 0.3 SD for warmth (R21.1), against stable differences between people that carry over at about .35 to .76 across four years (R21.6). Over 2.5 years, near zero (R21.3). A comparison with one person's day-to-day spread is not available.
-7. **Good and bad alike?** No. In long marriages hostility moved about twice as far as warmth (R21.1). After therapy, only the hostile side held (R21.14). A calmer second quarrel also cost some warm feeling (R21.12).
-8. **What does it depend on?** Present load, how often quarrels come, whether load can be mastered, the long-run average of good moments rather than the last day (R21.8, 10, 11), relative power (R21.13), and whether the relationship is going well (R21.4). Spacing, predictability and choice: this field does not say.
+4. **Does it last?** This field hardly says. After therapy, less hostility was still there two years later and extra warmth was not (R21.14). At visits with less stress than usual, reactivity was lower than usual; no speed is shown (R21.8). I found no study of what remains after the partner is gone.
+5. **That person or everyone?** Pair and person both for aggression (R21.7), partly the person for self-reported quality and conflict (R21.7, contested). Anderson reports roommates also responding alike when apart (R21.13). Nobody compared a person's smiling, humour or reactivity toward the partner and toward others over years.
+6. **How large?** About 0.6 to 0.7 SD over 13 years for all negative behaviour, less if the change of coders is set aside, and 0.3 SD for warmth (R21.1), against stable differences between people that carry over at about .35 to .76 across four years (R21.6). Over 2.5 years, near zero (R21.3). A comparison with one person's day-to-day spread is not available.
+7. **Good and bad alike?** No. In long marriages negative behaviour moved about twice as far as warmth, but for wives not within one coding team (R21.1). After therapy, only the hostile side held (R21.14). A calmer second quarrel also cost some warm feeling (R21.12).
+8. **What does it depend on?** Present load, how often quarrels come, whether load can be mastered, the long-run average of good moments (a quick effect of the last day is contested) (R21.8, 10, 11), relative power (R21.13), and whether the relationship is going well (R21.4). Spacing, predictability and choice: this field does not say.
 
 ## 4. Times and sizes that could be used
 
 | What changes | By what | Size | Time to build up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
-| Hostile behaviour toward partner, down | long marriage or age | 0.56 to 0.68 SD (my calculation) | 13 years, about 0.05 SD a year | | R21.1 | single, coder change; contradicted by R21.5 |
+| All negative behaviour toward partner, down | long marriage or age | 0.56 to 0.68 SD; only 0.15 (wives) and 0.41 (husbands) within one coding team, over 6 years | 13 years, about 0.05 SD a year | | R21.1 | single, coder change; contradicted by R21.5 |
 | Warm behaviour, up | long marriage or age | about 0.3 SD (my calculation) | 13 years | | R21.1 | single; contradicted by R21.5 |
-| Avoiding the sore topic, up | long marriage or age | about 0.7 SD (my calculation) | about 12 to 13 years | | R21.2 | single, blind coding |
+| Avoiding the sore topic, up | long marriage or age | 0.35 to 0.4 SD of the raw spread (my calculation) | about 12 to 13 years | | R21.2 | single, blind coding |
 | Any observed behaviour, newlyweds | living together | near zero | over 2.5 years | | R21.3 | single, large |
 | Hostile behaviour, down in content couples | first 5 years, part with training | about 0.7 SD (rough, my calculation) | 5 years | | R21.4 | single |
 | Reactivity to daily partner events | years together | no trend seen | over 4 years | | R21.8 | single, felt only |
-| Reactivity to daily partner events, up | outside stress above own normal | r about .22 to .30 | present with the stress | falls as stress falls | R21.8 | two samples, correlational |
+| Reactivity to daily partner events, up | outside stress above own normal | about 7% per SD of stress; r .22 to .30 | present with the stress | | R21.8 | two samples, correlational |
 | Upset per quarrel, higher | more frequent quarrels (husbands only); strained relationship (both sexes) | .045 per unit, t = 5.2 (frequency) | | | R21.10 | two studies, correlational |
 | Bodily level in a quarrel, lower | one similar quarrel before | 2 to 3 mmHg, 1.5 beats | 1 occasion, 1 month apart | | R21.12 | single, secondary analysis |
 | Likeness of emotional response, up | living together or dating | | 6 to 9 months | | R21.13 | one paper, three samples, abstract only |
@@ -226,7 +228,7 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 - **"Being moved often makes one steadier."** Less hostility on film is not less sensitivity. Where reactivity itself was measured it stayed flat (R21.8), and frequent quarrels went with *more* upset (R21.10).
 - **"More avoidance means less feeling."** It is a change in what is done, not a measured change in what is felt.
 - **"A year is enough for a clear change in her average expressiveness."** Over 2.5 years in 431 couples there was almost none (R21.3).
-- **"What she becomes with him she becomes with everyone."** The best direct test points to the pair (R21.7), but it covers only aggression in at-risk men.
+- **"What she becomes with him she becomes with everyone."** The best direct test points partly to the pair, partly to the person (R21.7), but it covers only aggression in at-risk men.
 - **"Spouses' faces grow alike."** The larger recent test found no such thing (R21.13).
 - **"Laughter grows with years."** Never measured directly. Humour rose by about one hundredth of talking time over 13 years, and only in quarrels (R21.1).
 - **Reading filmed quarrels as daily life.** Nearly all numbers come from 8 to 20 minutes of asked-for conflict in a lab.
@@ -238,3 +240,10 @@ Reader R21, 2026-12-29. Field: laughter, humour, warm and hostile behaviour, dem
 - **Years together and linked bodies:** Timmons, Margolin, Saxbe 2015 (PMC4593729, searched, not read through) mentions no link between duration and strength of linkage. Thorson and West 2018, 10.1016/j.biopsycho.2018.08.004, is ABSTRACT ONLY and about strangers over 30 minutes. Butler 2011 is a framework without data on years.
 - **Closed, abstract only:** Anderson 2003, Robins 2002, Johnson and Neyer 2019, Walsh 2017, Neff and Broady 2011, Rohr 2022. Also Huston and others 2001 (10.1037/0022-3514.80.2.237): over the first two years, fading affection rather than rising hostility marked couples who later divorced. Also Selcuk and others 2024 (10.1037/pspp0000509): reacting to the partner's stress helped new couples and made no difference in established ones; this concerns the benefit of reacting, not its strength.
 - **Not looked at:** same-sex couples, cultures outside the United States, Switzerland and Germany, and the first weeks of living together. No study here covers a pair from its first day.
+
+## Added by the checker
+
+- Feeney & Lemay (2012), doi 10.1177/0146167212442971: people with much "emotional capital" were less reactive to threats to the relationship; Walsh and Neff 2020 report from it that spouses reacted less to a transgression the day after more shared good moments. Read: abstract only.
+- Walsh & Neff (2020), doi 10.1177/0265407519875225: in newlyweds more shared good moments on average went with weaker reactions to the partner's bad behaviour (standardised about −.25, p = .003). Read: authors' manuscript, results.
+- Timmons Fritz & Smith Slep (2009), doi 10.1080/15374410902851671: in 664 pupils dating aggression was moderately stable over time and partners, more so with the same partner. Read: abstract only.
+- A study of 172 newlywed couples (authors, year and doi not given by the checker): positivity decreased and negativity increased across two time points. Read: not opened, seen only in the introduction of Williamson (R21.3).

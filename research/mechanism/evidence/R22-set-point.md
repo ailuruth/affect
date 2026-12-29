@@ -2,6 +2,8 @@
 
 Read 2026-12-29. Nearly everything here is people's own report of how they feel or how satisfied they are, asked once a year. Almost nothing here measured a face, a laugh or a reaction. Two kinds of measure must be kept apart: **judged** well-being ("how satisfied are you with your life?") and **felt** well-being (how often happy, sad, anxious, angry; positive and negative affect).
 
+Corrected after check-K2 on 2026-12-29 (see check-K2.md for what was checked and what was not).
+
 ## 1. In short
 
 1. After most single events people move back toward where they were. The return is fast at first and slower later; it takes months to about five years.
@@ -36,7 +38,7 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
   - Disability (a): −0.70 SD at onset, −0.36 SD in the long run after age trends.
   - Widowhood: long-run loss mostly explained by ageing in (a) and (b); 0.20 SD left in (c).
   - **Feeling (b):** positive affect was slightly *lower* in the long run after marriage, "0.06 points or 0.08 standard deviations" below the comparison group; no marriage-specific change in negative affect. Largest changes in affect "often did not occur in the year of the event".
-- **Strength:** replicated across three countries for marriage and life satisfaction; single study for affect. Conflicts with R22.3, where marriage effects are said to vanish, because that work used no comparison group.
+- **Strength:** found in three countries by the same team and method for marriage and life satisfaction; single study for affect. Conflicts with R22.3, where marriage effects are said to vanish, because that work used no comparison group.
 - **Shows:** a steady good circumstance can keep a level from sinking without raising it. **Does not show:** cause (who marries is not random), or that feeling gains anything.
 
 ### R22.3 In German and Australian panels most effects are gone within one to five years; unemployment is the main exception, and good events barely touch feeling.
@@ -60,7 +62,7 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 - **Opened:** FULL TEXT, all sections.
 - **Who:** 989 bereaved partners and 276 bereaved parents, yearly reports, five years before to five years after.
 - **Numbers** (Table 1; signs from the text): first year: happiness −1.02 SD, sadness +1.27, satisfaction −0.54, anxiety +0.18, anger no significant change. After the first year the step is about half (happiness −0.53, sadness +0.64), with recovery of about 0.14 to 0.16 SD a year on top. Bereaved partners "had reached similar well-being levels 5 years after their loss compared with 5 years before".
-- **Strength:** single study, large, not preregistered, single items, no comparison group; dropouts may hide the worst cases. The return itself agrees with R22.1 to R22.3.
+- **Strength:** single study, large, not preregistered, single items, no comparison group; dropouts may hide the worst cases. The return agrees with R22.1 to R22.3, the size does not: the meta-analysis finds feeling hit by only about 0.12 SD at once, the Australian panel 0.24 SD in negative affect.
 - **Shows:** different feelings move by very different amounts. **Does not show:** that reactivity changed; that each person recovers.
 
 ### R22.6 The resting level is a "soft" one: it drifts over years in a good part of people.
@@ -76,8 +78,8 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 - **Opened:** (a) FULL TEXT, model and results table only; (b) FULL TEXT, results and discussion; (c) FULL TEXT, results and discussion; (d) ABSTRACT ONLY.
 - **Numbers:**
   - (a) Four national panels (9,109 to 26,153 people), life satisfaction: never-moving 26 to 38%, slowly drifting 24 to 36%, momentary plus error 37 to 39%.
-  - (b) **Felt affect** rebuilt from a single day, up to three times in two years: 46% of positive and 34% of negative affect was constant. Positive affect correlated .47 over one year and .45 over two.
-  - (c) Reports earlier work with the drifting part carrying over "closer to .88" from year to year. That means a half-life of about five and a half years (my arithmetic); in to-be-divorced couples it was only .59 to .76.
+  - (b) **Felt affect** rebuilt from a single day, up to three times in two years: 46% of positive and 34% of negative affect was constant. Positive affect correlated .47 over one year and .45 over two. Only life satisfaction was less stable over two years than over one, so no slow drift was seen in felt affect. Of global ratings of negative affect, 67% was constant.
+  - (c) Reports earlier work with the drifting part carrying over "closer to .88" from year to year. That means a half-life of about 5.4 years (my arithmetic); in to-be-divorced couples it was only .59 to .76.
   - (d) "changing factors" make up 42–56% of the reliable variance in satisfaction, self-esteem and affect, against 17% in personality.
 - **Strength:** replicated (a), with a meta-analysis in the same direction (d).
 - **Shows:** at population level, a slow part with a life of years exists beside a fixed part. **Does not show:** that a given experience feeds the slow part. The half-life belongs to differences between people in satisfaction, not to a mood or a reaction.
@@ -93,7 +95,7 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 - **Source:** Lindqvist, Östling & Cesarini 2020, "Long-run effects of lottery wealth on psychological well-being", Rev. Econ. Studies 87, 2703–2726.
 - **Opened:** FULL TEXT, introduction, main results, persistence, conclusion.
 - **Who:** 3,362 Swedish lottery players; prize size random within groups; preregistered.
-- **Numbers** per $100,000: life satisfaction 0.037 SD (p = .009), happiness 0.016 (p = .26), mental health 0.013 (p = .42). "The absence of fade-out suggests that there is little adaptation."
+- **Numbers** per $100,000: life satisfaction 0.037 SD (p = .009; p = .026 after adjustment), happiness 0.016 (p = .26), mental health 0.013 (p = .42). "The absence of fade-out suggests that there is little adaptation." The authors warn that the year of winning was not random, so this part is weaker than the main effect.
 - **Strength:** single study, but the strongest causal design in this file. No one was surveyed in the first five years, so an early peak could have been missed.
 - **Shows:** adaptation is not inevitable when the good circumstance continues. **Does not show:** anything about company.
 
@@ -136,9 +138,9 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 ### R22.15 Opponent process: the repeated feeling weakens and its after-swing grows. The good evidence is in animals; in people it is mixed.
 - **Source:** Solomon 1980, "The opponent-process theory of acquired motivation", American Psychologist 35, 691–712 (after Solomon & Corbit 1974, doi 10.1037/h0036128, not opened).
 - **Opened:** FULL TEXT, about half.
-- **What it rests on:** ducklings given twelve 30-second meetings with a moving mother object. Distress at each parting grew with 1-minute gaps, less with 2, and not at all with 5. After days apart the distress was gone but came back faster ("a savings effect"). The human cases (parachutists, sauna) are descriptions before and after many exposures, not controlled tests. Solomon himself says whether the law applies to all these cases "will have to be empirically verified".
+- **What it rests on:** ducklings given twelve 30-second meetings with a moving mother object. Distress at each parting grew with 1-minute gaps, less with 2, and not at all with 5. With a stronger, honking object it grew quickly even at gaps longer than 5 minutes. After days apart the distress was gone but came back faster ("a savings effect"). The human cases (parachutists, sauna) are descriptions before and after many exposures, not controlled tests. Solomon himself says whether the law applies to all these cases "will have to be empirically verified".
 - **Human tests:** Ranieri & Zeiss 1984, induced low mood, doi 10.1037/0022-3514.47.6.1413, ABSTRACT ONLY: "not totally consistent" with the theory, which "may not be applicable to induced depressed mood". Craig & Siegel 1979, doi 10.3758/BF03329492: said by a library record to support a pleasant rebound after unpleasantness; the paper would not open.
-- **Strength:** contested for human emotion. **Shows (animals):** that spacing decides whether anything builds up. **Does not show:** that people come to suffer more at each parting from a pleasant companion.
+- **Strength:** contested for human emotion. **Shows (animals):** that spacing and the strength of each meeting together decide whether anything builds up. **Does not show:** that people come to suffer more at each parting from a pleasant companion.
 
 ### R22.16 Repeated giving keeps its glow longer than repeated getting.
 - **Source:** O'Brien & Kassirer 2019, Psychol. Science, doi 10.1177/0956797618814145. **ABSTRACT ONLY.** Two preregistered experiments, N = 615.
@@ -154,7 +156,7 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 5. **Only toward that person?** Life satisfaction and mood are general; liking and partner love are about the one person. No study here compared the two directly.
 6. **How large?** Partnership 0.24 to 0.5 SD of life satisfaction; lasting gain in feeling near zero; bereavement 1.0 to 1.3 SD of feeling in the first year. For scale: on a 0–10 scale people differ from each other with an SD of 1.06 to 1.78, and one person varies from year to year with an SD of 1.02 to 1.28 (R22.2, R22.6). So the lasting partnership effect is well inside one person's ordinary variation between years.
 7. **Good and bad alike?** Bad events hit feeling harder than good ones (R22.3, R22.5). The *speed* of return did not differ systematically in the meta-analysis (R22.1). In the 17-year study, three times as many baselines fell as rose (R22.6).
-8. **What does it depend on?** Whether the circumstance goes on (R22.2, R22.9); variety and appreciation, by correlation only (R22.10); giving against getting (R22.16); spacing, in ducklings (R22.15); hours apart, for partner love (R22.13); anticipation (R22.3, R22.4). Chosen against unchosen: the meta-analysis found weaker first reactions to events people start themselves and no difference in speed, on too few events to conclude (R22.1).
+8. **What does it depend on?** Whether the circumstance goes on (R22.2, R22.9); variety and appreciation, by correlation only (R22.10); giving against getting (R22.16); spacing and strength together, in ducklings (R22.15); hours apart, for partner love (R22.13); anticipation (R22.3, R22.4). Chosen against unchosen: the meta-analysis found weaker first reactions to events people start themselves and no difference in speed, on too few events to conclude (R22.1).
 
 ## 4. Times and sizes that could be used
 
@@ -163,13 +165,13 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 | What changes | By what | Size | Time to build up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
 | Judged level | marriage, against own past | +0.26 SD | begins 1 to 3 years before | about 1 year; logarithmic | .1, .3 | meta-analysis |
-| Judged level | marriage, against staying single | +0.24 to 0.30 SD | | did not fade within the panels | .2 | replicated, 3 countries |
+| Judged level | marriage, against staying single | +0.24 to 0.30 SD | | partly: in seven panels +0.25 one year after, +0.18 beyond two years (Haehner et al.) | .2 | found in 3 countries by the same team and method |
 | Positive affect | marriage, against staying single | −0.08 SD | slow | | .2 | single study |
 | Judged level | finding a partner and moving in | +0.48 SD at peak | 1 to 2 years | about two thirds left after 2 years | .4 | single study |
-| Felt happiness, sadness | partner's death | −1.0, +1.3 SD | within the first year | step about half after year 1; back by 5 years | .5 | single large study |
+| Felt happiness, sadness | partner's death | −1.0, +1.3 SD | within the first year | step about half after year 1; back by 5 years | .5 | single large study; size contradicted by R22.1 |
 | Judged level | lasting disability | −0.70, then −0.36 SD | | remains | .2 | replicated (a second study seen as abstract) |
-| Level (between persons) | unspecified influences | 24 to 36% of variance | years | about 0.88 kept per year; half-life about 5.5 years | .7 | replicated share; carry-over seen second-hand |
-| Fixed part of the level | | 26 to 38% (judged); 34 to 46% (felt, 2 years) | | none | .7 | replicated; single for felt |
+| Level (between persons) | unspecified influences | 24 to 36% of variance | years | about 0.88 kept per year; half-life about 5.4 years | .7 | replicated share; carry-over seen second-hand |
+| Fixed part of the level | | 26 to 38% (judged); 34 to 46% (felt, one day rebuilt), 45 to 67% (felt, global rating), 2 years | | none | .7 | replicated; single for felt |
 | Positive feeling about one good change | time | d = −.37 | | over about 6 weeks | .10 | single study |
 | Enjoyment of talk, new partner | more talk | +0.04 per session of 7-point scale | about half an hour | no fading seen | .11 | replicated in one paper |
 | Liking, comfort with one person | 1 to 8 chats | comfort 3.09 to 3.77 of 5 | 2 to 8 talks on different days | | .12 | contested |
@@ -180,9 +182,9 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 - **Not:** "people always return to their set point." Findings .2, .6 and .9 speak against it.
 - **Not:** "living with someone kind raises her resting mood for good." The lasting gain is in satisfaction with life; in feeling it is about zero or slightly negative.
 - **Not:** a resting *face* or a *reactivity* that shifts. A change in a yearly satisfaction score says nothing about how strongly someone reacts or how large a smile is.
-- **Not:** the half-life of five and a half years as the fading time of an experience. It describes differences between people in one kind of answer.
+- **Not:** the half-life of about 5.4 years as the fading time of an experience. It describes differences between people in one kind of answer.
 - **Not:** "his company must wear off." That is shown for unchanging sources (a bought item, a past piece of luck). For live talk the short-term evidence points the other way; the fall over years has other possible causes.
-- **Not:** an after-swing that grows with every parting. In people this is not established, and in ducklings five minutes between meetings prevented it.
+- **Not:** an after-swing that grows with every parting. In people this is not established; in ducklings five minutes between meetings prevented it for a weak stimulus but not for a strong one.
 - **Not:** variety or appreciation as proven causes. One correlational study with students.
 - Averages hide people who move the other way (Lucas et al. 2003, ABSTRACT ONLY, doi 10.1037/0022-3514.84.3.527: those who reacted strongly at first "were still far from baseline years later").
 
@@ -195,3 +197,8 @@ Read 2026-12-29. Nearly everything here is people's own report of how they feel 
 **Not opened at all:** Frijda 1988, "The laws of emotion" (the abstract, seen only in a search extract, says he *proposes* a law of habituation and one of hedonic asymmetry; these are proposals, so nothing here rests on them); Solomon & Corbit 1974; Sandvik, Diener & Larsen 1985, a human test of opponent processes, said in a search extract from Wilson & Gilbert 2008 to have found the theory less successful for complex psychological events (unverified); Craig & Siegel 1979; Krämer et al. 2023 on several events modelled together (abstract: new partner, cohabitation and marriage each positive for satisfaction).
 
 **Corrections to the starting list:** the Anusic, Yap & Lucas paper of 2014 is the Swiss one, and it has an Australian twin that measured affect. The "set-point change" of Headey is best opened in the PNAS paper of 2010.
+
+## Added by the checker
+
+- Haehner, Krämer, Wright & Bleidorn (online 2025), doi 10.1177/08902070251356148: in seven panels (196,256 people) life satisfaction was still higher more than two years after a new relationship (+0.12 SD) and after marriage (+0.18), while emotional stability did not change significantly after a new relationship, moving into marriage or having a child. Read: full text (results and discussion).
+- Stavrova & Chopik (online 2023), doi 10.1177/19485506231207673: in 21,894 German and Dutch couples the happier partner's well-being declined most, while the other's did not change or increased slightly. Read: abstract only.

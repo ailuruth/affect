@@ -4,13 +4,15 @@ Reader R01, 2026-12-29. Field: does being with a partner change emotional traits
 
 "SD" means the ordinary spread between people. "d" and "b_std" are differences counted in SD. Unless said otherwise every result is a self-report questionnaire filled in once a year or less often, by adults in Germany, the Netherlands, Australia, the UK or the US.
 
+Corrected after check-K8 on 2026-12-29 (see check-K8.md for what was checked and what was not).
+
 ## 1. In short
 
 - **The average change is small.** In the largest analysis (196,256 people, seven panels) love and work events move a trait by about 0.05 to 0.10 SD, mostly for a while only (R01.1).
 - **Calmer after a first partnership?** The classic studies say neuroticism falls and extraversion rises (R01.3). With matched controls this held in one age window only, and not in the authors' own stricter check (R01.4). Large panels find no average change in emotional stability after a new relationship (R01.1, R01.5). Treat as **contested**.
-- **Self-esteem is the best supported gain:** about 0.3 SD within a year, 0.16 to 0.24 SD two or three years later, only if the relationship lasts; near zero if it is short (R01.2).
+- **Self-esteem is the best supported gain:** about 0.3 SD at the first yearly wave, 0.07 to 0.11 at the second (not significant), 0.16 to 0.24 at the third, only if the relationship lasts; near zero if it is short (R01.2).
 - **After a break-up:** a dip of 0.10 to 0.33 SD that is gone at the next yearly assessment (R01.2). Traits mostly do not move (R01.3, R01.5, R01.6).
-- **Easier to move or steadier?** Not tested directly. The indirect evidence points weakly to **steadier**: people with more years of living with a partner return faster to their own level, in two panels (R01.7). That is a comparison between people, not proof of change.
+- **Easier to move or steadier?** Not tested directly. The indirect evidence points weakly to **steadier**: people who had a partner at home in more of the survey years return faster to their own level, in two panels, age not held constant (R01.7). That is a comparison between people, not proof of change.
 - **How long:** visible within a year; largest within about two years. No study here measured often enough to draw the curve in weeks.
 - **Selection is at least as strong as influence:** who she is decides more about the relationship than the reverse (R01.2, R01.5).
 
@@ -41,7 +43,8 @@ Reader R01, 2026-12-29. Field: does being with a partner change emotional traits
 | Began any relationship, against single | 0.11* | -0.02 | 0.01 |
 | Began one that lasted at least to T3 | 0.31* | 0.11 (p = .06) | 0.16* |
 | Began one that lasted to T4 | 0.26* | 0.07 | 0.24* |
-| Began one that ended before T3 | -0.03 | -0.16 (p = .06) | not given in the text |
+| Began one that ended before T3 | -0.03 | -0.16 (p = .06) | -0.03 |
+| Lasting against short, matched | 0.30* | 0.27* | 0.28* |
 | Broke up, against stayed together | -0.10* | 0.04 | -0.02 |
 | Broke up after a year or more together and stayed single | -0.33* | -0.09 | -0.12 |
 
@@ -102,7 +105,7 @@ Four sources, all FULL TEXT in the parts named.
 **Strength:** replicated in its main line (short-lived; no lasting change in emotional traits); the sex difference comes from the same country and is less certain. Divorce is an exception in one of the studies.
 **Does not show:** the time course within the first year, because everyone is asked once a year or less often.
 
-### R01.7 People with more years of living with a partner return faster to their own level
+### R01.7 People who had a partner in the home in more of the survey years return faster to their own level
 **Source:** Tang Y, Brickau D, Orth U, Luhmann M (2026). Reciprocal effects between loneliness and self-esteem across time. *JPSP*, advance online. doi:10.1037/pspp0000628. (Author's manuscript, uorth.wordpress.com.)
 **Opened:** FULL TEXT (results, discussion).
 **Who and how:** Dutch panel, 19,841 people, up to 17 years; German panel, 16,006 people, up to 14 years. Continuous-time models that separate a person's stable level from departures from it.
@@ -112,7 +115,7 @@ Four sources, all FULL TEXT in the parts named.
 - Being lonelier than usual was followed by lower self-esteem: β = -.16 at one year and -.17 at two years (Dutch), -.17 and -.15 (German). Departures of self-esteem from its own level shrink to .38 (Dutch) or .16 (German) after one year.
 
 **Strength:** the same sign in two large panels; one paper, and the moderator was not its main question.
-**Shows:** a steadier emotional life goes with having lived with a partner. **Does not show:** that living together *made* them steadier. Years together were averaged per person and compared **between** people, so steadier people may simply stay partnered. "Return" here runs over months and years, not over minutes.
+**Shows:** a steadier emotional life goes with having lived with a partner. **Does not show:** that living together *made* them steadier. A yes or no answer was averaged over each person's survey years and compared **between** people; it is not a length of time together. Age was not controlled. Steadier or older people may simply stay partnered. "Return" here runs over months and years, not over minutes.
 
 ### R01.8 The earlier meta-analysis: small effects, and neither love nor neuroticism stands out
 **Source:** Bühler JL, Orth U, Bleidorn W, Weber E, Kretzschmar A, Scheling L, Hopwood CJ (2024). Life events and personality change: A systematic review and meta-analysis. *European Journal of Personality* 38(3), 544-568. doi:10.1177/08902070231190219.
@@ -124,7 +127,7 @@ Four sources, all FULL TEXT in the parts named.
 **Source:** Lavner JA, Weiss B, Miller JD, Karney BR (2018). Personality change among newlyweds. *Developmental Psychology* 54(6), 1172-1185. doi:10.1037/dev0000491 (PMC5962362).
 **Opened:** FULL TEXT.
 **Who and how:** 169 US couples; three assessments, first within 6 months of the wedding, then 6 and 12 months later.
-**Numbers:** (Table 1) agreeableness fell in both (effect size r = .22 men, .35 women); extraversion fell in men (r = .20), not clearly in women (.13); neuroticism fell in women (-0.60 points per wave, r = .19), not in men. The fall was confined to women who had **not** lived with the man before: "slope = -1.28, t(166) = 4.24, p < .001"; those who had already lived with him started lower and stayed level. Two waves of -1.28 against a starting SD of about 6.4 is some 0.4 SD in a year (my arithmetic). How long the couple had known each other made no difference.
+**Numbers:** (Table 1) agreeableness fell in both (effect size r = .22 men, .35 women); extraversion fell in men (r = .20), not clearly in women (.13); neuroticism fell in women (-0.60 points per wave, r = .19), not in men. The fall was confined to women who had **not** lived with the man before: "slope = -1.28, t(166) = 4.24, p < .001"; those who had already lived with him started lower and stayed level. Two waves of -1.28 against a starting SD of 7.40 is 0.35 SD in a year (my arithmetic). The authors' abstract says the changes did not differ by cohabitation before marriage; this is one exception among many tests, and these women began higher. How long the couple had known each other made no difference.
 **Strength:** single study, no unmarried comparison group: "it is not possible to conclude that these changes are specific to the transition into marriage".
 **Shows:** the only hint in this field that *living together* is when calming happens, that it can be seen within a year, and that it may level off afterwards. The levelling-off is an inference from two groups of women, in one of many side analyses. **Does not show:** cause.
 
@@ -132,7 +135,7 @@ Four sources, all FULL TEXT in the parts named.
 **Source:** Mueller S, Wagner J, Hülür G, Hoppmann CA, Ram N, Gerstorf D (2021). Moody and thin-skinned? The interplay of neuroticism and momentary affect in older romantic couples. *British Journal of Psychology*. doi:10.1111/bjop.12452.
 **Opened:** ABSTRACT ONLY.
 **Who and how:** 82 older couples (67 to 93 years), mood six times a day for a week, neuroticism at the start and 18 months later.
-**Finding:** neuroticism fell in "participants who showed a higher degree of coupling with partner positive affect and also had a partner with higher overall positive affect". It "increased in individuals whose partner had lower overall positive affect". "Similar effects were not observed for negative affect." People high in neuroticism were moved *more* by the partner's good mood.
+**Finding:** neuroticism fell in "participants who showed a higher degree of coupling with partner positive affect and also had a partner with higher overall positive affect". It "increased in individuals whose partner had lower overall positive affect". "Similar effects were not observed for negative affect." People high in neuroticism were moved *more* by the partner's good mood. The outcome was 'differential (rank-order) changes', that is, change relative to the other participants.
 **Strength:** single small study, old couples together for a long time, no replication found.
 **Shows:** the closest thing in this field to the engine's question: being moved by a *cheerful* partner went with becoming steadier. **Does not show:** cause; shown emotion (mood was self-reported); young or new couples. The sizes are not in the abstract.
 
@@ -170,10 +173,10 @@ Four sources, all FULL TEXT in the parts named.
 | Self-esteem, down | an unhappy marriage nearing its end | | years before divorce | no climb back seen | R01.6 | single study, no controls |
 | Neuroticism, down | first partnership | 0 to 0.33 SD | within 2 to 4 years | not reversed by separation, weakly tested | R01.3, R01.4 | contested |
 | Neuroticism | any new relationship, moving in | about 0 | | | R01.1, R01.5 | pooled panels |
-| Neuroticism, down | first living together (women) | about 0.4 SD (my arithmetic) | 12 months | | R01.9 | single, side analysis |
+| Neuroticism, down | first living together (women) | 0.35 SD (my arithmetic) | 12 months | | R01.9 | single, side analysis |
 | Emotional stability, down | separation, men | 0.14 SD | first year | about 1 year | R01.6 | single study |
 | Depressed mood, up | break-up, men | about 0.14 SD | at once | 1 year | R01.6 | single study |
-| Speed of return to own level, faster | more years living with a partner | loneliness -0.13 / -0.48, self-esteem -0.12 / -0.08 on the return rate, per SD | years | | R01.7 | two panels, between people |
+| Speed of return to own level, faster | partner at home in more of the survey years (yes or no, averaged) | loneliness -0.13 / -0.48, self-esteem -0.12 / -0.08 on the return rate, per SD | cannot be read from this | | R01.7 | two panels, between people |
 | Self-esteem | better relationships of any kind | β = .09 | peak about 3 months | largely gone after 1 year | R01.12 | meta-analysis, contested; near zero for partners |
 
 ## 5. What must not be concluded
@@ -198,4 +201,10 @@ Four sources, all FULL TEXT in the parts named.
 - Krämer et al. 2026 (doi:10.1037/pspp0000595): 17,390 never-partnered young people; the first relationship went with more life satisfaction and less loneliness in the short and long term, not with less depression.
 - Dugan et al. 2026 (preprint, doi:10.31234/osf.io/9wxnu_v2): 4,904 adults, monthly for two years; 25 events together explain 1 to 2% of trait change.
 
-**Looked for and not found:** any study of partnership and *measured* emotional reactivity (face, body, moment to moment) before and after; any curve of trait change in weeks; any dose measure (how often one is moved); any test of what remains of a trait gain after a long relationship ends; any relationship study with random assignment.
+**Looked for and not found:** any study that measured facial reactivity before and after a partnership began. Nearby work is in other files: dating couples' felt responses to staged events, six months apart (R07.1), and daily reactivity ten years on (R09.1); any curve of trait change in weeks; any dose measure (how often one is moved); any test of what remains of a trait gain after a long relationship ends; any relationship study with random assignment.
+
+## Added by the checker
+
+- Lenhausen, van Scheppingen, Bleidorn (2021), doi 10.1177/0890207020969011: in 255 Dutch couples emotional stability did not move on average over 1.5 years, but people differed reliably in how they changed, and own and partner's reports of that change agreed (r = .51, bounds .16 to .87). Read: full text (methods, results, discussion).
+- Wieczorek, Utesch, Grund, Wagner (2023), doi 10.1177/08902070231215375: among 408 Germans aged 14 to 22, those with a partner had the same average mood but somewhat more ups and downs, mainly in good mood, on evidence the authors call "only weak". Read: full text (results, discussion).
+- Grob and others (2025), doi 10.21203/rs.3.rs-6303113/v1: a study protocol on personality change around the beginning and end of relationships; no results found. Read: title and record only.

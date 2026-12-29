@@ -6,12 +6,14 @@ Marks: **FULL** = full text opened (parts read are named). **ABS** = abstract on
 
 Three words used throughout. *Reactivity*: how much worse a person feels on a day (or at a moment) with a stressor than without. *Variability*: how widely their feelings swing. *Inertia*: how much a feeling carries over to the next measurement. Unless said otherwise, all are **felt and self-reported**. None is a response to another person's face.
 
+Corrected after check-K3 on 2026-12-29 (see check-K3.md for what was checked and what was not).
+
 ## 1. In short
 
 - **Is how easily someone is moved a stable number? Only partly.** Year to year it holds fairly well in students (r = .62 to .70); over ten years weakly (r = .37). It is less stable than a person's average mood.
 - **How much does it move within one person? A lot.** In two samples, more than half of its variance lay between one person's own measurement periods, not between people (R06.2).
 - **What moves it? Best shown: how burdened the person's life is at present.** Reactivity is higher in periods heavier than that person's own normal, and lower in lighter ones. This includes reactivity to one's own spouse (R06.3, R06.4). Correlational.
-- **Easier or steadier with repetition? This field does not show that being moved often, by itself, does either.** Three looks at mere frequency found nothing, though none was a direct test (R06.5).
+- **Easier or steadier with repetition? This field does not show that being moved often, by itself, does either.** Two looks at mere frequency found nothing, though neither was a direct test (R06.5). People with a history of abuse or lasting strain are often, not always, more reactive.
 - **Average drift over 10 to 20 years is small, and its direction is contested** (R06.6).
 - **How long?** Bad days add up over about a week. Shifts with burden were seen at half-yearly and yearly measurements. Two small trials lowered reactivity after 12 weeks and at 12 months. No study gives the shape of the course.
 - **Does it last after the person is gone?** This field does not say.
@@ -45,13 +47,13 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
 - **Shows.** One person's reactivity can differ between two periods as much as two people differ from each other.
 - **Does not show.** That these are lasting changes. Going up and down is the simplest reading.
 
-### R06.3 People are easier to move in periods when life is heavier than their own normal; people whose life is always heavy are not
+### R06.3 People are easier to move in periods when life is heavier than their own normal; whether people whose life is always heavy are easier to move is contested
 
 - **Sources.** Sliwinski et al. 2009, old-age sample; Howland et al. 2017. **FULL**, as above.
 - **Numbers.**
   - Sliwinski: reactivity rose in half-years when the person felt more overwhelmed over the past month than usual for them (interaction .02, p < .01). Between people there was no such link (p = .80): "individuals with persistently high levels of global perceived stress did not display persistently higher levels of reactivity".
-  - Howland: reactivity was stronger in the years when a student's own mean daily stress, or own neuroticism, was above their usual. Changes in social support and in the number of life events did not predict it. The authors call it "a conceptual replication" of Sliwinski in another age group.
-- **Strength: replicated (old age, students; compare R06.4 for couples).** All correlational. "Feeling overwhelmed" and "reacting strongly" are both self-reports and may share a cause.
+  - Howland: reactivity was stronger in the years when a student's own mean daily stress, or own neuroticism, was above their usual. Changes in social support and in the number of life events did not predict it. But students with more negative life events over all four years were more reactive (p = .002), which Sliwinski did not see for lasting stress. The authors call it "a conceptual replication" of Sliwinski in another age group.
+- **Strength: the within-person part is replicated (old age, students; compare R06.4 for couples). The between-person part is contested: no link in Sliwinski; a link in Howland (life events), Neff Study 1 (wives) and Blaxton (overall stress).** All correlational. "Feeling overwhelmed" and "reacting strongly" are both self-reports and may share a cause.
 - **Shows.** How easily one is moved goes along with how burdened life feels at present. These two studies fitted one straight line through heavier and lighter periods, so a fall in lighter times is implied by the model rather than tested by itself; R06.4 describes it directly for couples.
 - **Does not show.** A permanent mark. The authors of the 2009 paper write: "If sensitization did occur, it would have to reflect the effects of current rather than cumulative exposure to stress." They offer passing loss and gain of resources as the other explanation.
 
@@ -59,7 +61,7 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
 
 - **Source.** Neff & Karney 2009, *Stress and reactivity to daily relationship experiences: how stress hinders adaptive processes in marriage*, Journal of Personality and Social Psychology, doi 10.1037/a0015663. **FULL** (Study 2: method, results, discussion; Study 1 from the abstract only).
 - **Who.** Study 2: 82 newlywed couples, 7-day diaries at three times over four years. 49 couples gave the last diary.
-- **Numbers.** "Intimates' reactivity to daily relationship experiences was stronger when they were experiencing greater than normal stress" (Abstract). Study 2, within person: husbands r = .30 (p = .007), wives r = .22 (p = .05). When stress was below normal, "they tended to be less reactive to these daily experiences". Self-esteem and attachment style did not change this link.
+- **Numbers.** "Intimates' reactivity to daily relationship experiences was stronger when they were experiencing greater than normal stress" (Abstract). Study 1, between people: spouses under more stress were more reactive (wives significant, husbands marginal). Study 2, within person: husbands r = .30 (p = .007), wives r = .22 (p = .05). When stress was below normal, "they tended to be less reactive to these daily experiences". Self-esteem and attachment style did not change this link.
 - **Strength: single paper with two studies; fits R06.3.** The wives' effect is at the edge of significance.
 - **Shows.** Reactivity toward one particular partner goes up and down with burden that comes from **outside** the couple. The size is small to medium.
 - **Does not show.** That living together itself raised or lowered it. The outcome is daily satisfaction, not emotion shown or felt at a moment. No cause shown.
@@ -69,8 +71,8 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
 - **Sources and numbers.**
   - Schilling & Diehl 2014, *Reactivity to stressor pile-up in adulthood*, Psychology and Aging, doi 10.1037/a0035500. **FULL** (method, results). 289 adults, 30 days. Stressors of the last six days raised today's bad feeling, but did not make today's stressor hit harder: the effects "were additive rather than multiplicative" (Abstract). The pile-up alone explained 10.5% of one person's day-to-day variance in bad feeling; today's stressor 20.4%. Positive feeling was not affected.
   - Sliwinski et al. 2009: no growth in reactivity across assessment days. "reactivity was not increasing merely as a function of the number of assessments" (Results).
-  - Wrzus et al. 2021: change in how *often* hassles came did not go with change in neuroticism; change in how *strongly* people reacted did (T2 to T3: b = 1.06, 95% interval .10 to 2.03; T1 to T2: .96, interval including zero).
-- **Strength: three null results, none a direct test.** No study here set the frequency by design. Absence of proof over days and years, not proof of absence.
+  - Beside the point, since it concerns neuroticism and not reactivity: Wrzus et al. 2021: change in how *often* hassles came did not go with change in neuroticism; change in how *strongly* people reacted did (T2 to T3: b = 1.06, 95% interval .10 to 2.03; T1 to T2: .96, interval including zero).
+- **Strength: two null results on reactivity, neither a direct test.** No study here set the frequency by design. Absence of proof over days and years, not proof of absence.
 - **Shows.** A run of bad days lifts the level for about a week. It does not, in these data, change the gain.
 - **Does not show.** Anything about repeated *pleasant* or *partner-given* moments. The six days are the window that fitted best among 2 to 10, not a measured fading time.
 
@@ -84,7 +86,7 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
   - Slightly down: Blaxton, Bergeman & Wang 2020, *Daily stress reactivity across the life span*, Journals of Gerontology B, doi 10.1093/geronb/gby046. **FULL** (method, results, discussion). 966 adults, 56-day bursts over ten years. Stronger link in people under high overall stress.
   - No mean change: Howland et al. 2017 (four years) and Wrzus et al. 2021 (six years; d about 0 and .07), though individuals differed in Howland.
 - **Strength: contested.** Four of these papers use the same national study. Counting any stressor against none, instead of its severity, does not explain the clash: the 2019 paper counted it that way and still found a rise. Its authors name a retest effect as possible. A preprint that ran 18 models on one data set reports that conclusions about reactivity and later health differed with some of these modelling choices (Neschen et al. 2026, doi 10.31234/osf.io/hxfs4_v1, **ABS**).
-- **Shows.** With years, young adults probably become harder to upset; later life is flat or uncertain. Individuals differ in direction.
+- **Shows.** With years, young adults probably become harder to upset; later life is flat in the national study and rising in other samples of older people. Individuals differ in direction.
 - **Does not show.** That experience did it. Ageing, changed lives and repeated asking are all possible.
 
 ### R06.7 A partner felt as understanding goes with slightly smaller reactions; the link is weak and not shown to be causal
@@ -97,10 +99,10 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
 - **Shows.** At most a small link between how the partner is felt to be and how strongly *outside* stressors hit.
 - **Does not show.** A **change** in reactivity: it was measured once. People who react less may also see their partner more kindly.
 
-### R06.8 Reactivity can be lowered within months by a deliberate change of circumstances or training; for work changes, only in that domain
+### R06.8 Reactivity can be lowered within months by a deliberate change of circumstances or training; for work changes, not for every kind of stressor
 
 - **Sources and numbers.**
-  - Leger, Lee, Chandler & Almeida 2022, *Effects of a workplace intervention on daily stressor reactivity*, Journal of Occupational Health Psychology, doi 10.1037/ocp0000297. **FULL** (method, results, discussion). 102 employed parents, randomised by work group; more supervisor support and control over hours. After 12 months, bad-feeling reactivity to **work** stressors fell more than in controls: −.09 (95% interval −.16 to −.01), beside an average effect of .15. No significant change for stressors outside work (−.03) or with other people (−.02), nor in positive feeling.
+  - Leger, Lee, Chandler & Almeida 2022, *Effects of a workplace intervention on daily stressor reactivity*, Journal of Occupational Health Psychology, doi 10.1037/ocp0000297. **FULL** (method, results, discussion). 102 employed parents, randomised by work group; more supervisor support and control over hours. After 12 months, bad-feeling reactivity to **work** stressors fell more than in controls: −.09 (95% interval −.16 to −.01), beside an average effect of .15. No significant change for stressors outside work (−.03) or with other people (−.02), nor in positive feeling. Reactions to stressors that did not involve people, at work or at home, fell too (−.08, p = .02).
   - McIntyre, Mogle, Scodes et al. 2019, *Anger-reduction treatment reduces negative affect reactivity to daily stressors*, Journal of Consulting and Clinical Psychology, doi 10.1037/ccp0000359. **FULL** (method, results, discussion). 158 chronically angry adults, 12 weekly sessions or waiting list, one day of prompts before and after. Reactivity fell by 1.60 points more than on the waiting list (p = .03); bad feeling during stressors was "28.42% lower" (Results).
 - **Strength: two small trials, each fragile.** Leger ran 12 models without correction. McIntyre lost 60% of the treated group. The authors re-ran the data as if some of the missing had not improved at all; the median p was then .12.
 - **Shows.** The only near-causal evidence here that reactivity can move within 12 weeks to 12 months. Direction: down, when load is eased or handling is learned.
@@ -123,7 +125,7 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
   - Against: Shryock, Condon & Weston 2025, *The stability of intraindividual means and standard deviations of affect*, Personality Science, doi 10.1177/27000710251318301. **ABS**. Averages are stable traits, swings "may not" be.
   - Same ordering, close relative of R06.9: Long, Reitz & Beck 2026 preprint, doi 10.31234/osf.io/5mxyh_v1. **ABS**. 472 people in three data sets: "moderate stability" over one year of both the usual level and the speed of return.
 - **Strength: replicated that averages are steadier than swings; contested whether swings are a trait at all.**
-- **Shows.** Width of swings responds to circumstances within months.
+- **Shows.** Width of swings differs between circumstances within months. Part of this may be the level: swings in bad feeling correlate about .7 to .8 with its mean (Lee), and the mean fell too (Mader, d = .26).
 - **Does not show.** Lasting change from a relationship. Lockdown compared one before and one after, with no control group.
 
 ### R06.11 How long feelings linger is a state as much as a trait
@@ -131,7 +133,7 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
 - **Sources and numbers.**
   - Kuppens, Allen & Sheeber 2010, *Emotional inertia and psychological maladjustment*, Psychological Science, doi 10.1177/0956797610372634. **FULL** (both studies). Study 2 is the one study here of **shown** emotion: 141 adolescents (72 depressed) coded every 5 seconds in 9-minute talks with parents. Happy, angry and low behaviour lingered more in the depressed, mainly in conflict and reminiscing, not in the pleasant task.
   - Koval & Kuppens 2012, *Changing emotion dynamics*, Emotion, doi 10.1037/a0024756. **ABS**. 71 people; announcing a social stress lowered inertia, most in the more depressed.
-  - Schneider, Junghaenel, Hernandez & Stone 2026, *Emotional inertia is state-dependent*, Emotion, doi 10.1037/emo0001749. **FULL** (parts: introduction, main results). 485 adults, 25 days, positive feeling. The average person shows "high persistence during peaks, rapid recovery from troughs" (Abstract). People high in neuroticism showed the reverse.
+  - Schneider, Junghaenel, Hernandez & Stone 2026, *Emotional inertia is state-dependent*, Emotion, doi 10.1037/emo0001749. **FULL** (parts: introduction, main results). 485 adults, 25 days, positive feeling. The average person shows "high persistence during peaks, rapid recovery from troughs" (Abstract). The step is one day and the average effect is small. The pattern was about even at +1 SD of neuroticism and reversed only at +2 SD.
   - She 2026 preprint, doi 10.31234/hw9pv. **ABS**. Which of two people had more inertia flipped between halves of the same record in 43.8% to 49.1% of comparisons. The preprint adds that short records can produce many such flips even when people are truly stable.
 - **Strength: state-dependence is seen in three designs; each is a single study.** The preprint is not peer reviewed.
 - **Shows.** Lingering depends on situation and on where one stands at the moment.
@@ -140,17 +142,17 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
 ### R06.12 The size of the first reaction and the recovery from it are different things; most of the settling comes early
 
 - **Source.** Kaurin, Vize & Wright 2026, *The resolution of affective reactivity to stressful events*, Emotion, doi 10.1037/emo0001598. **FULL** (introduction, main results, discussion).
-- **Who and numbers.** 248 adults, about 1,440 real stressors, prompts every 15 minutes for an hour. "an initial rapid recovery followed by a plateau", with the break at 15 minutes (Abstract). Neuroticism went with a larger first reaction (β = .35) and not with the course afterwards.
+- **Who and numbers.** 248 adults, about 1,440 real stressors, prompts every 15 minutes for an hour. "an initial rapid recovery followed by a plateau", with the break at 15 minutes (Abstract). For bad feeling, neuroticism went with a larger first reaction (β = .35) and not with the course afterwards. For good feeling it also dampened the first stretch (β = −.29, p = .004).
 - **Strength: single study**, recent, not replicated that I found. The first quarter hour itself was not sampled.
 - **Shows.** For real-life stressors, much settles in about 15 minutes. A person can be easily moved without being slow to return.
 - **Does not show.** Return after another person's expression, which may take seconds. No change over time.
 
-### R06.13 A history of one kind of hurt goes with stronger reactions to that kind only
+### R06.13 In one study, a history of one kind of hurt went with stronger reactions to that kind only; the authors say many other studies find it across kinds
 
 - **Source.** Dyar 2024, *The cumulative effects of stigma-related stress*, Social Science & Medicine, doi 10.1016/j.socscimed.2024.116604. **FULL** (method, results, discussion).
 - **Who and numbers.** 429 sexual-minority women and gender-diverse people, 30 days. Those with more past stigma reacted more strongly, and into the next morning, to new stigma. In general stressors: "Chronic stigma exposure did not amplify reactivity to daily general stressors" (Discussion). Nobody's effect was detectable after 24 hours.
 - **Strength: single study, between people.** Past exposure was recalled. People who react strongly may also remember or notice more.
-- **Shows.** If past experience sensitises, it may do so for the like of what was experienced, not for everything.
+- **Shows.** Sensitising *can* stay with the like of what was experienced. Whether it usually does is contested.
 - **Does not show.** Change within a person, or that the same holds for pleasant things.
 
 ### R06.14 One facial reaction, frowning at unpleasant pictures, is very stable over four weeks
@@ -167,11 +169,11 @@ Three words used throughout. *Reactivity*: how much worse a person feels on a da
 
 **2. Easier or steadier?** Neither from repetition alone (R06.5). *Easier*: while life is heavier than one's own normal (R06.3, R06.4), and perhaps for the same kind of past hurt (R06.13). *Steadier*: when load is eased or handling is learned (R06.8), and on average from young adulthood to midlife (R06.6).
 
-**3. How long, what shape, does it level off?** Bad days add up over about six days (R06.5). Burden and reactivity move together from one half-year or year to the next, but nobody measured how fast (R06.3). Trials show a difference by 12 weeks and by 12 months, with no points between (R06.8). The age-related fall levels off around the mid-fifties (R06.6). The shape over weeks and months is unknown.
+**3. How long, what shape, does it level off?** Bad days add up over about six days (R06.5). Burden and reactivity move together from one half-year or year to the next, but nobody measured how fast (R06.3). Trials show a difference by 12 weeks and by 12 months, with no points between (R06.8). The age-related fall levels off around the mid-fifties in the national study; reactivity is rising in other samples of older people (R06.6). The shape over weeks and months is unknown.
 
 **4. Does it last, how fast does it fade?** The field does not say for a relationship that ends. Reactivity linked to burden is lower in a person's lighter periods, which speaks for coming back rather than for a mark (R06.3, R06.4). No trial followed people afterwards.
 
-**5. Toward that person or everyone?** Hardly studied. Changes looked bound to their domain: work stressors but not others (R06.8), stigma but not general stress (R06.13). Against that, burden from *outside* a marriage did raise reactivity *inside* it (R06.4). So a state seems to spread, and a learned change may not. That contrast is my reading, not a tested result.
+**5. Toward that person or everyone?** Hardly studied. Changes did not reach every kind of stressor: work stressors and stressors that did not involve people, at work or at home, but not others (R06.8), stigma but not general stress (R06.13). Against that, burden from *outside* a marriage did raise reactivity *inside* it (R06.4). Other work finds lasting strain at home, or abuse in childhood, going with stronger reactions in other areas. So whether a lasting change spreads is contested.
 
 **6. How large?** Differences between one person's periods are about as large as differences between people (R06.2). Mean drift per decade is about one sixth of the between-person spread (R06.6). Burden and partner reactivity: r about .2 to .3 (R06.4). Felt understanding: r about .11 (R06.7). For mood itself, end-of-day reports put 43% to 55% of the variance in bad feeling between people and the rest within one person's days (Scott et al. 2020, *A coordinated analysis of variance in affect in daily life*, Assessment, doi 10.1177/1073191118799460, **FULL**, results).
 
@@ -222,3 +224,12 @@ Stability, for judging how trait-like each property is: usual mood .64 to .70 ov
 - Charles, Piazza, Mogle, Sliwinski & Almeida 2013, *The wear and tear of daily stressors on mental health*, Psychological Science, doi 10.1177/0956797612462222: abstract and introduction read. Reactivity predicted distress ten years later in 711 people. It shows what reactivity leads to, not whether reactivity changes, so it is not a finding here.
 - Schricker et al. 2023 (remitted depression, 54 patients, 4.4 years, doi 10.1016/j.brat.2023.104383), Reitsema et al. 2022 (children and adolescents, meta-analysis, doi 10.1037/emo0000970) and Myroniuk et al. 2025 (childhood abuse, doi 10.1017/s0954579423001530): abstract only, not used as findings.
 - A published comment by Lapate and Heller disputing Dejonckheere et al. was seen only in a search result.
+
+## Added by the checker
+
+- Potter and others (2025), doi 10.1037/emo0001512: in 1,994 US adults more hardship in childhood, above all abuse, went with more negative and/or less positive affect on days with a negative event and on days with a positive one. Read: abstract only.
+- Weltz and others (2016), doi 10.1016/j.chiabu.2016.08.005: in 1,634 students emotional abuse went with stronger daily reactions (anxiety only), neglect with weaker ones. Read: abstract only.
+- Baker and others (2020), doi 10.1037/cou0000359: in 253 students maltreatment brought more stressors, but mostly not stronger reactions. Read: abstract only.
+- Serido and others (2004), doi 10.1177/002214650404500102: in 1,031 adults lasting strain at home changed the link between daily hassles and distress "both within and across domains". Read: abstract only.
+- Zainal and others (2024), doi 10.1016/j.jad.2024.04.068: remembered childhood abuse predicted stronger daily reactions years later. Read: abstract only.
+- Bai and others (2020), doi 10.1007/s12671-020-01358-x: in 52 first-year students, brooding and interfering thoughts tied to family stress rose over about six weeks without training and stayed level with it. Read: full text.

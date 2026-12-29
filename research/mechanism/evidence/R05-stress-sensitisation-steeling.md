@@ -4,19 +4,21 @@ Reader R05, 2026-12-29. What repeated strain does to how strongly a person is mo
 
 Marks used: **FULL** = full text opened (the parts read are named). **ABS** = abstract only. **VIA** = seen described in another paper. "My arithmetic" = a number I worked out from a table; the authors do not state it.
 
+Corrected after check-K1 on 2026-12-29 (see check-K1.md for what was checked and what was not).
+
 ## 1. In short
 
-- **What changes.** Repeated strain does shift how strongly later strain moves a person. In ordinary adults the shift is small and slow: years in every human study that followed daily life.
+- **What changes.** Repeated strain does shift how strongly later strain moves a person. In the general adult population the shift is small and slow. Around age 80 one study saw the response nearly triple in two years. In families, a year of more quarrelling between parents went with stronger reactions in the children.
 - **Easier or steadier?** Both are found, and the field has not settled it. Studies of adolescents, midlife adults and the general population mostly show *easier to move, or a lasting extra burden*. Older adults followed for 13 years show *less added effect of each further event*, though their usual low mood rose. "Some strain steels, much strain sensitises" is **contested**: one large correlational study for it, several later tests against it.
 - **Does the amount decide it?** Partly, for harm: sensitisation is clearest after heavy, early or illness-producing strain. The *kind* of strain decides at least as much. Steadying is shown causally only for brief, spaced, ended strain with recovery (young animals), and for training people take on purpose.
 - **The scale decides the word.** The same data can read "19% less sensitive per episode" and "more sensitive" depending on whether one counts in ratios or in added amount (R05.3).
-- **How long?** Within a day and a week, strain adds up and fades. Lasting change is measured over 1 to 18 years. Nothing here gives a course over weeks or months of living with one person.
+- **How long?** Within a day and a week, strain adds up and fades. Lasting change is measured over 1 to 18 years. Nothing here gives a course over weeks or months of living with a partner. For children living with quarrelling parents, reactions rose over one year (Davies et al. 2020) and rose and fell with the quarrelling over three (Goeke-Morey et al. 2013). See check-K1, Missed.
 - **Does it stay?** Animal steeling was still seen about 2 to 3 years after 10 weekly hours. Lasting difficulties moved human neuroticism for over a decade; single events did not.
-- **Almost all of this is negative feeling reported by the person.** Nothing here measured faces, laughter or being moved by another's expression.
+- **Almost all of this is negative feeling reported by the person.** One missed study measured shown negative emotion in voice, face and posture (Davies et al. 2020, check-K1). Nothing here measured laughter or being moved by another's joy.
 
 ## 2. Findings
 
-### R05.1 Strain on a day moves people; over 10 to 18 years the size of that response drifts only a little, and its direction depends on who is asked and how strain is counted
+### R05.1 Strain on a day moves people; over 10 to 18 years the size of that response drifts only a little in the general sample (much faster around age 80), and its direction depends on who is asked and how strain is counted
 
 - **Sources.**
   (a) Rush, Charles, Willroth, Cerino, Piazza & Almeida 2025, *Changes in daily stress reactivity and changes in physical health across 18 years of adulthood*, Annals of Behavioral Medicine, doi 10.1093/abm/kaae086. **FULL** (introduction, model, results, Table 2, discussion).
@@ -26,8 +28,8 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
   - (a) Negative feeling was 0.147 higher on a day with a stressor. It fell slightly: "the average person decreased in stress reactivity by 0.02 units per decade" (Results). Table 2: change −0.020, 95% interval −0.034 to −0.008. The introduction reports that younger adults fell most, middle-aged were stable and older slightly rose. My arithmetic: 0.02 is about 14% of the response per decade, about 0.17 of the spread between people.
   - (b) The opposite sign. National sample: day slope 0.14, rising by 0.04 over 10 years. The very old: 0.13, rising by 0.06 with each half-year burst (Tables 2 and 4).
   - (b) Stability: "The 10-year stability coefficient for reactivity was .37" (Results); .62 for people in their thirties. In the very old, 27% of the variance in reactivity lay between people and 73% between one person's own bursts. Reactivity rose in the half-years when that person felt life was overwhelming.
-- **Strength: contested in direction, consistent in smallness.** Papers (a) and (b) share a data source and disagree. (a) compares any-stressor days with none; (b) uses rated severity. The authors of (b) name the same difference when explaining a conflict with a third study.
-- **Shows.** How strongly one is moved is partly a trait and partly a state of the present season. Average drift is slow.
+- **Strength: contested in direction; small per decade in the national sample, not small in the very old.** There 0.13 rising by 0.06 each half-year is about 0.37 after two years (arithmetic). Rush et al. also cite three other studies in older adults that found increases. Papers (a) and (b) share a data source and disagree. (a) compares any-stressor days with none; (b) uses rated severity. The authors of (b) name the same difference when explaining a conflict with a third study.
+- **Shows.** How strongly one is moved is partly a trait and partly a state of the present season. Average drift is slow in the general adult sample and faster around age 80.
 - **Does not show.** That strain caused the drift. The authors of (b) argue against it: "the present results are not entirely consistent with a stress sensitization account", and people with more strain overall did not become more reactive. "If sensitization did occur, it would have to reflect the effects of current rather than cumulative exposure to stress." Felt, not shown, emotion. Not about a partner.
 
 ### R05.2 In older adults followed for 13 years, each earlier bad event made the next ones add less, while the person's usual low mood rose
@@ -35,7 +37,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 - **Source.** Kok, Twisk, Blom, Beekman & Huisman 2021, *Steeling or Sensitizing?*, Journals of Gerontology B, doi 10.1093/geronb/gbab114. **FULL** (abstract, method, results, tables 1 to 4, part of the discussion).
 - **Who.** 2,069 Dutch adults aged 55 to 84 at the start, six waves, 1992 to 2005. The model separates change within a person from differences between people.
 - **Numbers** (Table 3, in standard deviations of log depressive symptoms):
-  - Three or more recent events raised symptoms by 0.64 within a person. Each earlier event reduced that by 0.06 (interval −0.09 to −0.02).
+  - Three or more recent events raised symptoms by 0.64 within a person. Each earlier event reduced that by 0.06 (interval −0.09 to −0.02) within a person. In the ordinary model, which mixes within and between, the reduction was not significant: −0.02 (−0.05 to 0.01), p = .17. Earlier events only add up as years pass, so ageing and accumulation are partly mixed.
   - Each accumulated event also raised the standing level by 0.12.
   - *Between* people the sign flips: +0.14 for three or more recent events (0.04 to 0.23).
   - "an increase in the total accumulated number of events was associated with weaker effects of additional proximate events" (Results).
@@ -74,12 +76,12 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 
 - **Source.** Morris, Ciesla & Garber 2010, Journal of Abnormal Psychology, doi 10.1037/a0019036. **FULL** (abstract, results, part of the discussion).
 - **Who.** 240 adolescents, most with a mother who had had a mood disorder, up to about 6 years, weekly symptom ratings from interviews.
-- **Numbers.** Pull of a major stressor on symptoms two weeks later: 0.05 with no earlier episode, 0.27 with one, 0.49 with two or more. Minor stressors: 0.02, 0.09, 0.16 (Results). Strain still predicted symptoms up to about 25 weeks later, most strongly at two.
+- **Numbers.** Pull of a major stressor on symptoms two weeks later: 0.05 with no earlier episode, 0.27 with one, 0.49 with two or more. These are read off one straight-line term, so the equal steps are assumed, not observed. Minor stressors: 0.02, 0.09, 0.16 (Results). Strain still predicted symptoms up to about 25 weeks later, most strongly at two.
 - **Strength: single study**; same direction as most earlier studies it tabulates, two exceptions named. Weiss et al. 2015 (bipolar II, n = 102, doi 10.1037/abn0000014, **FULL** opened, abstract and discussion read) found only partial support: "the number of past episodes did not moderate" the link from events to new episodes.
 - **Shows.** A within-person rise in response, after illness, for small strain too.
 - **Does not show.** Sensitising by strain without illness. At-risk teenagers only; few had more than two episodes.
 
-### R05.6 Heavy childhood adversity goes with stronger reactions to adult strain, and the step is at three or more kinds
+### R05.6 Heavy childhood adversity goes with stronger reactions to adult strain, and for depression the step is at three or more kinds
 
 - **Source.** McLaughlin, Conron, Koenen & Gilman 2010, Psychological Medicine, doi 10.1017/S0033291709992121. **FULL** (results, part of the discussion).
 - **Who.** 34,653 US adults; childhood recalled in adulthood; events in the past year.
@@ -87,7 +89,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 - **Strength: replicated in kind** (the authors cite three earlier studies). **Contested in shape:** two earlier studies found the difference at *low* current strain, this one at *high*. Recall may be coloured by present mood (my caution).
 - **Related, about after-effects.** Breslau, Peterson & Schultz 2008, doi 10.1001/archpsyc.65.4.431, **ABS**, 990 young adults over 10 years: earlier trauma raised the risk of post-traumatic stress only in those who had developed it the first time (odds ratio 3.01); earlier trauma alone did not. The authors suggest prior susceptibility, not change.
 - **Shows.** Lasting vulnerability across decades goes with heavy, early strain.
-- **Does not show.** Cause; adult-onset change; that one or two adversities do anything reliable.
+- **Does not show.** Cause; adult-onset change; that one or two adversities matter for depression. They did for PTSD in men (12.5 against 4.3%) and for anxiety in women (6.5 against 3.3%) and in men (4.3 against 1.3%).
 
 ### R05.7 "Some adversity is better than none": one strong correlational study, and the claim everyone cites
 
@@ -95,7 +97,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 - **Who.** 2,398 US adults, 2001 to 2004; lifetime events counted once by recall; distress, impairment, life satisfaction and trauma symptoms measured up to three later times.
 - **Numbers.**
   - Distress falls with adversity at zero (slope −0.227) and rises with it at the high end (+0.451), Table 2. People with 2 to 4 lifetime events tended to do best; the average person had 7.7.
-  - Response to events of the last 6 months (Table 4, distress): 0.268 for people with no history, 0.120 at high history, lowest in between. So even those with much adversity were on this measure moved *less* than those with none.
+  - Response to events of the last 6 months (Table 4, distress): 0.268 for people with no history, 0.120 at high history, lowest in between. The figure is lower at high adversity than at none, but the paper does not test that difference: the interval for 0.268 is 0.107 to 0.428. For post-traumatic symptoms the two are about equal (0.111 and 0.120).
 - **Strength: contested.** Points of care: only 194 people had no adversity, and they were already lower in emotional stability than the 2-to-4 group; with untransformed distress the slope at zero was not significant (p = .16); "our data are correlational and therefore cannot establish causality".
 - **Support, small.** Seery et al. 2013 (doi 10.1177/0956797612469210, **ABS**): U-shapes for pain and for the body's response to a test. Dooley et al. 2017 (doi 10.1002/smi.2739, **ABS**, 122 cancer survivors): U for intrusive thoughts and positive feeling, but a straight rise for negative feeling. Edge et al. 2009 (doi 10.1002/da.20592, **ABS**, 97 women): U for implicit anxiety, straight rise for the anxiety they reported.
 - **Mixed.** McLoughlin et al. 2022 (doi 10.1123/jsep.2022-0196, **FULL**, most of the results read, n = 86) reports "moderate" as best, but the fitted curves are cubic and run in opposite directions for sport and non-sport stressors. I would not build on it.
@@ -155,7 +157,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 
 ### R05.13 Chosen, guided practice steadies people moderately
 
-- **Sources.** (a) Saunders, Driskell, Johnston & Salas 1996, meta-analysis of stress inoculation training, J. Occupational Health Psychology, doi 10.1037/1076-8998.1.2.170. **ABS**: 37 studies, 1,837 people; lower anxiety, better performance under stress. (b) Joyce et al. 2018, meta-analysis of resilience training, BMJ Open, doi 10.1136/bmjopen-2017-017858. **FULL** (abstract, results in part): 11 randomised trials, "0.44 (95% CI 0.23 to 0.64)", moderate disagreement between trials (I² 48%); mostly waiting-list controls; five trials followed people for 6 months.
+- **Sources.** (a) Saunders, Driskell, Johnston & Salas 1996, meta-analysis of stress inoculation training, J. Occupational Health Psychology, doi 10.1037/1076-8998.1.2.170. **ABS**: 37 studies, 1,837 people; lower anxiety, better performance under stress. (b) Joyce et al. 2018, meta-analysis of resilience training, BMJ Open, doi 10.1136/bmjopen-2017-017858. **FULL** (abstract, results in part): 11 randomised trials, "0.44 (95% CI 0.23 to 0.64)", moderate disagreement between trials (I² 48%); mostly waiting-list controls; five trials followed people for 6 months: mindfulness training 0.58 (0.27 to 0.89, three trials), cognitive training 0.76 (−0.04 to 1.55, two trials that disagree strongly).
 - **Strength: meta-analysis**, with weak controls and, in (b), self-rated resilience as the outcome.
 - **Shows.** Skills taught on purpose help. **Does not show** that strain itself steels, nor that life with someone works like training. Smith et al. (R05.8a) stress the difference: in real life the person "neither chooses the challenges and exposures nor knows of their occurrence ahead of time".
 
@@ -166,9 +168,9 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 3. **How long to build, what shape?** Felt settling to a repeated test: partly there at the second meeting, more at the third, months apart (R05.10). Animals: ten weekly hours, or eleven quarter-hours in three weeks (R05.9). Neuroticism and daily reactivity: years (R05.1, .12). Levelling off: saturation in children (R05.8a); a plateau after about nine depressive episodes (R05.4). **No study here traces the course over weeks or months in ordinary adults.**
 4. **Does it last?** Short pile-up fades within hours to about a week (R05.11). Felt settling was still present a year on, though refreshed by the tests themselves (R05.10). Animal steadying about 2 to 3 years (R05.9). Neuroticism shift over a decade (R05.12). Whether human reactivity returns when the strain or the person is gone: this field does not say.
 5. **Toward that person only?** This field hardly says. It treats strain as general, and most outcomes are general distress. Animal steadying carried over to new situations (R05.9). The marital quarrels (R05.10b) were tested only with that spouse.
-6. **How large?** Small. Drift about 0.17 SD of the difference between people per decade (R05.1, my arithmetic). One person's reactivity varies more from one season to another (73%, very old adults) than people differ from each other (27%). Neuroticism β 0.13 to 0.18 (R05.12). Training 0.44 SD (R05.13). Large effects appear only after illness (R05.5).
+6. **How large?** Small per decade in the national sample, not small in the very old. Drift about 0.17 SD of the difference between people per decade (R05.1, my arithmetic). One person's reactivity varies more from one season to another (73%, very old adults) than people differ from each other (27%). Neuroticism β 0.13 to 0.18 (R05.12). Training 0.44 SD (R05.13). Large effects appear only after illness (R05.5).
 7. **Good and bad alike?** Barely studied here. Improved life quality lowered neuroticism about 0.7 times as much as difficulties raised it (R05.12). Daily positive feeling was not touched by piled-up strain (R05.11a). Nothing here on whether repeated joy makes joy easier or harder.
-8. **What does it depend on?** Severity and number (threshold around three childhood adversities, R05.6). Duration: lasting difficulties count, single events do not (R05.12). Whether the person broke down the first time (R05.6, Breslau). Unpredictability only ever harmed (R05.8, Oshri, abstract). Spacing with recovery, and choice, go with steadying (R05.9, .13), but no human study here varied spacing directly. Starting temperament: genetic risk can look like prior sensitising (Kendler et al. 2001, doi 10.1176/appi.ajp.158.4.582, ABS).
+8. **What does it depend on?** Severity and number (for depression, a threshold around three childhood adversities; for PTSD and anxiety already at one or two, R05.6). Duration: lasting difficulties count, single events do not (R05.12). Whether the person broke down the first time (R05.6, Breslau). Unpredictability only ever harmed (R05.8, Oshri, abstract). Spacing with recovery, and choice, go with steadying (R05.9, .13), but no human study here varied spacing directly. Starting temperament: genetic risk can look like prior sensitising (Kendler et al. 2001, doi 10.1176/appi.ajp.158.4.582, ABS).
 
 ## 4. Times and sizes that could be used
 
@@ -195,12 +197,21 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 - **That kindling describes daily feeling.** It concerns episodes of illness, and part of it is a statistical trick of mixing different people (R05.4).
 - **That a smaller reaction means a sturdier person.** It may be a ceiling, or a worse resting level (R05.2). Rush et al. 2024 (doi 10.1037/emo0001333, FULL opened, results read; 2,022 adults, cross-sectional) even found that people with *very low* daily reactivity fared worse than those with moderate reactivity.
 - **That monkeys and mice tell us the pace for an adult.** They show that cause is possible.
-- **That any of this holds for faces, laughter, joy, or being moved by one particular person.** No study here measured that. Strain is not the same as being moved.
+- **That any of this holds for faces, laughter, joy, or being moved by one particular person.** For shown distress at family quarrels there is evidence (check-K1, Missed); for laughter, joy or a partner there is none. Strain is not the same as being moved.
 - **That a time constant over weeks or months exists in this literature.** It does not. Picking one and citing this field would be false.
 
 ## 6. Looked for and not found; not opened
 
-- **Not found:** a meta-analysis of steeling; a meta-analysis of stress sensitisation after 2008; a pre-registered replication of Seery et al. 2010; any study that varied spacing or amount of social strain by lot in human adults and followed reactivity for months; any study of shown emotion; any study separating "toward that person" from "toward everyone"; any study of whether reactivity returns after a straining partner is gone.
+- **Found by the checker:** a 2026 meta-analysis of the steeling curve (Chen, Ma & Gan): straight-line link −0.173, curve −0.053, about wellbeing and not about reactivity. **Not found:** a meta-analysis of stress sensitisation after 2008; a pre-registered replication of Seery et al. 2010; any study that varied spacing or amount of social strain by lot in human adults and followed reactivity for months; any study of shown emotion in adults or with a partner; any study separating "toward that person" from "toward everyone"; any study of whether reactivity returns after a straining partner is gone.
 - **Named in my row and only seen as abstracts:** Monroe & Harkness 2005; Stroud et al. 2008 (so no pooled effect size is given); Dienstbier 1989 (doi 10.1037/0033-295X.96.1.84; a theory paper holding that *intermittent* strain gives a calm baseline with a strong, quick response). Dienstbier's free copy sat behind an automatic block that I did not get round. Parker et al. 2004 and 2006 also as abstracts.
 - **Hammen's own studies** were not opened; they are seen only through McLaughlin et al. (R05.6).
 - **Opened and left out as too weak or beside the point:** Klopack et al. 2022 (doi 10.1002/smi.3087): people who recovered from a spell of money strain suffered less from later events, but the recovery groups were 73 and 23 people and the outcomes physical. Crane et al. 2026 (doi 10.1002/smi.70229): the text opened is a plan with no results yet. Ringwald et al. 2025 (doi 10.1017/S0033291725000686), 7,308 World Trade Center responders over up to 20 years: heavier exposure went with stronger later reactivity, but weakly (R = 0.10). Calentino et al. 2026 (doi 10.1037/abn0001151, abstract): 135 girls; events predicted a first depression only in those whose later course was brief, which supports "different kinds of people" over "change" (R05.4).
+
+## Added by the checker
+
+- Davies, Parry, Bascoe, Cicchetti & Cummings (2020), doi 10.1037/dev0001037: in 258 teenagers more quarrelling between parents predicted a rise in shown reactivity a year later (β = .35), flattening at high exposure. Read: full text.
+- Goeke-Morey, Papp & Cummings (2013), doi 10.1017/s0954579412000995: when a child's exposure to quarrelling rose, so did self-reported negative feeling while watching a film of their own parents disagreeing (0.32, p = .036), but not films of actors (0.27, p = .16). Read: full text.
+- Davies, Thompson, Hentges, Parry & Sturge-Apple (2022), doi 10.1111/cdev.13720: in 243 preschoolers the curve bent the other way, conflict predicting reactivity more strongly as exposure increased. Read: abstract only.
+- Howland, Armeli, Feinn & Tennen (2017), doi 10.1080/10615806.2016.1228904: in 540 students reactivity was steady from one year to the next (r = .70, .70, .62), with no clear pattern of change, and higher in years with more daily strain. Read: full text.
+- Wade et al. (2019), doi 10.1038/s41467-019-13622-3: among Romanian orphanage children placed by lot in foster care or left in usual care, strain at 12 predicted behaviour problems at 16 only in those left behind. Read: full text.
+- Chen, Ma & Gan (2026), doi 10.3724/SP.J.1041.2026.1698: a meta-analysis (23 studies, 31,422 people) gives a straight-line link of strain with mental health of −0.173 and a small, fragile curve of −0.053. Read: full text (methods, results).

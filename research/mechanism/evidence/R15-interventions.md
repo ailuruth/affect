@@ -2,14 +2,16 @@
 
 Field: trials in which adults were assigned, mostly at random, to weeks or months of warm, positive, mindful or emotion-regulating practice, and were then tested for how they feel and how strongly they react. Read on 2026-12-29.
 
+Corrected after check-K7 on 2026-12-29 (see check-K7.md for what was checked and what was not).
+
 ## 1. In short
 
 1. With random assignment, weeks of warm practice raise ordinary daily positive feeling a little (about 0.2 to 0.4 SD) against people who do nothing. Against people who do something else of equal effort, the pooled advantage is not shown (R15.1, R15.10).
 2. "Easier to move or steadier?" has no single answer here. **What is practised decides the direction, not how often one is moved.** Practising to share others' pain made people easier to distress after a short course (R15.6). Practising warmth, or a calm view, made reactions to unpleasant things smaller (R15.5, R15.7, R15.9).
 3. The good side does not simply grow blunt. The lift from a warm practice was as large after months as at the start (R15.4). Two trials found people *more* open to pleasant things (R15.8); one brain study found the opposite (R15.7b).
 4. In daily life, as against the laboratory, changed reactivity is small (d about 0.16) or absent (R15.5b, R15.9).
-5. Time: first visible rise about week 3; about 0.2 SD after 9 weeks; in the body's stress hormones 3 to 6 months, then no further gain (R15.2, R15.3, R15.11).
-6. Afterwards: gains were not seen to vanish at 15 months or 6 years, but both studies lost half their people or more, and neither measured reactivity (R15.12). No randomised follow-up of *reactivity* beyond one month was found.
+5. Time: first visible rise about week 3 (completers of one trial); about 0.2 SD after 9 weeks; in the body's stress hormones 3 to 6 months, then no further gain (R15.2, R15.3, R15.11).
+6. Afterwards: lower distress is well shown 1 to 6 months after mindfulness courses against no course (SMD −0.32), not against active controls (Galante 2023, see check-K7); in two single trials gains were not seen to vanish at 15 months or 6 years, but both studies lost half their people or more, and neither measured reactivity (R15.12). No randomised follow-up of *reactivity* beyond one month was found.
 7. Confidence: fair that effects are small; fair on weeks to months; low on lasting change in reactivity.
 
 ## 2. Findings
@@ -29,20 +31,20 @@ Numbers:
 **Shows:** taking up a warm practice causes slightly more reported good feeling than taking up nothing.
 **Does not show:** that warmth rather than expectation, attention or any new good habit is the cause; anything about reactivity, shown expression or a partner. All self-report. The active-control pool mixes single sessions with courses.
 
-### R15.2 The rise starts about the third week, and an hour of practice went with more good feeling late than early
+### R15.2 Among those who finished, the rise starts about the third week, and an hour of practice went with more good feeling late than early
 
 Source: Fredrickson, Cohn, Coffey, Pek, Finkel (2008). Open hearts build lives. *J. Personality and Social Psychology* 95, 1045-1062. doi 10.1037/a0013262. FULL TEXT (methods, emotion results, Table 3, discussion). 202 employees randomised to six weekly one-hour classes or waiting; 139 analysed; nine weeks of daily reports.
 
 Numbers:
 - Practice was about 80 minutes a week, against 12 to 13 at baseline.
-- Condition by week: b = 0.041, SE 0.011, p = .0004. Over eight weeks that is about 0.33 scale points, beside a spread between people of about 0.58 (square root of the reported intercept variance 0.34; my arithmetic).
+- Condition by week: b = 0.041, SE 0.011, p = .0004. Over eight weeks that is about 0.33 scale points, beside a spread between people of about 0.58 (square root of the reported intercept variance 0.34; my arithmetic). This holds for the 139 completers only: with everyone randomised it was not significant (p = .17), nor with all who had a minimum dose (p = .11).
 - "positive emotions did not significantly increase until Week 3" (Discussion). "These shifts in positive emotions took time to appear and were not large in magnitude" (Discussion).
 - Among meditators an hour went with +0.06 in week 2 and +0.17 in week 7: "the dose-response relationship [...] tripled over the course of the study" (Results).
 - The link between hours practised and good feeling was stronger during company than alone (interaction b = 0.014, p = .036).
 - Negative emotions: no change (b = -0.011, p = .28). Compassion toward others: no change (p = .21).
 - After the classes ended, "time spent meditating and positive emotions decreased in tandem" (Limitations).
 
-**Strength:** single trial for the course and the tripling; the rise itself is replicated (R15.1, R15.3).
+**Strength:** single trial for the course and the tripling; the rise itself is found again in the pooled trials against waiting (R15.1) but not, in this trial, when all randomised people are counted.
 **Critique (mine, from Table 3):** the tripling is not randomised: people chose their hours. In the model with both groups, the *baseline* week, before any training, already showed 0.167 per hour (p = .05), as large as week 7 (0.144). Growing sensitivity is therefore possible, not shown. 31% of those randomised were left out of the analysis.
 **Does not show:** reactivity to a given event; anything beyond week 9.
 
@@ -79,7 +81,7 @@ Numbers:
 Numbers:
 - Ratings of negative against neutral pictures were less negative after warmth training than after no training, b = -55.13, p = .02; the size was "medium at T0 to T1 and T2 to T3, but negligible at T1 to T2" (Results).
 - Part of this was the *untrained* becoming more sensitive: "negative ratings increased for the retest control participants [...] but not in the cohort who trained Affect only" (Discussion).
-- After nine months the trained rated negative pictures less negative (p = .01) *and* positive pictures more positive (p < .0001). The untrained went the other way on positive pictures (p = .03) (Results).
+- After nine months the trained rated negative pictures less negative (p = .01) *and* positive pictures more positive (p < .0001). The untrained went the other way on positive pictures (p = .03) (Results). Module by module, the gain for pleasant pictures appeared only after perspective training (p = .03), which also raised nervousness at unpleasant ones (p = .009).
 
 **Critique:** the title says "but not" the other trainings, yet warmth did not differ significantly from attention training (p = .29) or perspective training (p = .18) in these ratings. What is shown is trained against untrained.
 
@@ -133,7 +135,7 @@ Numbers: good feeling fell less on stressful days than in controls (d = 0.16). M
 
 ### R15.10 Against active controls, mindfulness courses show no general advantage; one careful trial found nothing at all
 
-- Hoge, Acabchuk, Kimmel, and others (print 2022). Emotion-related constructs engaged by mindfulness-based interventions: a systematic review and meta-analysis. *Mindfulness*. doi 10.1007/s12671-020-01561-w, PMC8210838. FULL TEXT (abstract, results, discussion). 72 studies, N = 7,378. "MBIs led to significant improvement in emotion-related processing overall, compared to inactive controls (d=0.58; k= 36), but not compared to active controls (d=0.05; k=20)" (Results). Too few data on emotion regulation or mood states to pool.
+- Hoge, Acabchuk, Kimmel, and others (print 2022). Emotion-related constructs engaged by mindfulness-based interventions: a systematic review and meta-analysis. *Mindfulness*. doi 10.1007/s12671-020-01561-w, PMC8210838. FULL TEXT (abstract, results, discussion). 72 studies, N = 7,378. "MBIs led to significant improvement in emotion-related processing overall, compared to inactive controls (d=0.58; k= 36), but not compared to active controls (d=0.05; k=20)" (Results). Mood, against inactive controls only: d = 0.28 [0.15, 0.41], 11 studies (results table). Too few data on emotion regulation, or on mood against active controls.
 - Kaplan, Mehl, Pace, and others (2022). Implications of a "null" randomized controlled trial. *Mindfulness*. doi 10.1007/s12671-022-01861-3. FULL TEXT (abstract, methods, results; Arizona repository). 204 healthy adults, eight weeks of mindfulness, of compassion, or a health discussion group. Everyday sounds were recorded and coded by others. No effect on experience, on the bodily stress response, or on observed affection, gratitude or conversation: "essentially null" (Abstract).
 - Raugh, Berglund, Strauss (2025). *Affective Science*. doi 10.1007/s42761-024-00281-x. FULL TEXT opened, ABSTRACT read closely. 110 studies: *using* a mindful stance while being provoked lowers the reaction, g = .28 [.18, .38], .15 to .30 after corrections for bias. This is a momentary strategy, not a lasting change.
 
@@ -236,3 +238,8 @@ Looked for and not found:
 - A replication of R15.6.
 
 Not opened, or only in part: Heathers 2015 and Nickerson 2018 (no free copy); Kok and Singer in *JAMA Psychiatry*, Roberts 2017, White 2019, Matthaeus in *Frontiers in Endocrinology* (abstract only); Klimecki and others 2013, *Cerebral Cortex* (server refused); supplements of all papers. O'Malley 2024 and Weng 2013 were fetched but not used. Goldin 2014 (therapy for social anxiety) was read in abstract: more brain response to praise as well as to criticism against waiting, consistent with neither simple blunting nor simple sensitising.
+
+## Added by the checker
+
+- Galante and others (2023), doi 10.1038/s44220-023-00081-5: in 2,371 people from 13 randomised trials, distress was still lower 1 to 6 months after mindfulness courses than in passive controls (−0.32), but not lower than in active controls. Read: full text.
+- Haehner, Wright, Bleidorn (2024), doi 10.1038/s44271-024-00167-5: people who want to change a trait and are coached change by d = 0.22, and 0.37 at follow-up (4 studies), for neuroticism alone 0.33, not significant; it is treated in R02. Read: full text.

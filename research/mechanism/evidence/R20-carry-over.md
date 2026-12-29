@@ -2,11 +2,13 @@
 
 Reader R20, 2026-12-29. "Opened" means what was really read, not what was cited by others.
 
+Corrected after check-K8 on 2026-12-29 (see check-K8.md for what was checked and what was not).
+
 ## 1. In short
 
 - **No study was found that divides a lasting *change* into "for the partner only", "for people like the partner" and "for everyone".** What exists divides *differences between people at one time*. Those shares must not be read as shares of change.
-- **How strongly the face moves is mostly the person's own.** In 1,315 adults meeting strangers, the person explained 58% (amount of movement) and 32% (variety), the partner under 1% (R20.1). In families the share special to one pair is largest between spouses (R20.2).
-- **Change in one bond and change in the general style go together** (R20.4). One 30-year study suggests a rule: the *early level* of a bond spreads to all bonds, later *growth* in a bond stays mostly with that bond (R20.5). Single study, small effects.
+- **How often and how variedly the face moves is mostly the person's own; how large the movements are was not measured.** In 1,315 adults meeting strangers, the person explained 58% (amount of movement) and 32% (variety), the partner under 1% (R20.1). In families the share special to one pair is largest between spouses (R20.2).
+- **Change in one bond and change in the general style go together** (R20.4). In one 30-year study the *early level* of the bond with the mother went with all later bonds, and later *growth* in it mostly with that bond alone; growth in the bond with the father and in friendships did reach other bonds (R20.5). Single study, small effects.
 - **Learning about one person spills to people who look or seem like them**, falling off with likeness; for bad experience the spread is wider (R20.7, R20.8). The spread is well shown over minutes to 2 or 3 weeks, not months.
 - **The self-image changes within weeks** of falling in love, and partly comes back within months of a breakup (R20.10, R20.11). Self-report only.
 - **Easier to move or steadier?** This field does not say.
@@ -14,14 +16,14 @@ Reader R20, 2026-12-29. "Opened" means what was really read, not what was cited 
 
 ## 2. Findings
 
-### R20.1 How much and how variedly an adult's face moves is mostly the same with every new partner
+### R20.1 How often and how variedly an adult's face moves is mostly the same with every new partner
 
 - **Source:** Kavanagh, Whitehouse, Waller (2024). Being facially expressive is socially advantageous. *Scientific Reports*. https://doi.org/10.1038/s41598-024-62902-6
 - **Opened:** FULL TEXT (Study 2 methods, results, Table 4; discussion in part).
 - **Who, design:** 1,315 US adults, 2,756 video recordings from unscripted video calls with strangers; automatic face coding of the first five minutes. 640 people had several partners; 115 had calls at least 4 months apart.
 - **Numbers:** one call against the mean of the person's other calls: "facial expressivity score 1; r = 0.74, p < 0.001, facial expressivity score 2; r = 0.59" (Study 2 results). Over 4 months or more: r = 0.55 and 0.36. Table 4: participant 57.83% and 31.83% of variance; partner 0.77% and 0.37%.
 - **Strength:** single large study. Agrees with families (R20.2); young children look different (R20.3). No replication of the 4-month figure found.
-- **Shows:** the size and variety of expression belong largely to the person and travel to new partners.
+- **Shows:** the frequency, duration and variety of facial movement belong largely to the person and travel to new partners. **Not measured:** the size of movements, their onset, their fading.
 - **Does not show:** what happens with someone one lives with (all partners were strangers); change; what caused the differences. The remaining 41% and 68% mix the particular conversation with measurement error. The drop from 0.74 to 0.55 may be real change or noise.
 
 ### R20.2 In observed families, warmth is about half "the person", a quarter "the family", little "whom they face"; between spouses the pair counts most
@@ -55,13 +57,13 @@ Reader R20, 2026-12-29. "Opened" means what was really read, not what was cited 
 - **Strength:** the link is replicated; its direction is weakly shown. Self-report throughout.
 - **Shows:** what happens with one person is not sealed off from the general style, nor identical with it. **Does not show:** that the partner causes the general change; any change in the face.
 
-### R20.5 Over 30 years: the early level of a bond spreads widely, its later growth stays mostly with that bond
+### R20.5 Over 30 years: the early level of the bond with the mother spreads widely, its later growth stays mostly with her
 
 - **Source:** Dugan, Kunkel, Fraley, Simpson, McCormick, Bleil, Booth-LaForce, Roisman (2025). A prospective longitudinal study of the associations between childhood and adolescent interpersonal experiences and adult attachment orientations. *JPSP*. https://doi.org/10.1037/pspi0000502
 - **Opened:** FULL TEXT (abstract, discussion, limitations, parts of the results).
 - **Who, design:** 705 people, infancy to about age 30; repeated reports and observation of bonds with parents, friends and partners; adult attachment in general and to each person.
 - **Numbers:** early mother-child quality: "median R2 = 3% for attachment anxiety and avoidance across relationship domains". Friendship level and growth: 2% and 9% of general anxiety and avoidance; 4% and 10 to 11% toward friends and partners.
-- **Pattern:** early mother-child quality "contributes diffusely to the ways people approach all of their close relationships". Growth in mother-child closeness and maternal hostility "only demonstrated significant associations with adults' mother-specific attachment orientations". On matching kinds of bond (friend to friend, partner to partner): "we did not find much evidence for domain congruency". Exception: growth in *friendships* did reach the general style.
+- **Pattern:** early mother-child quality "contributes diffusely to the ways people approach all of their close relationships". Growth in mother-child closeness and maternal hostility "only demonstrated significant associations with adults' mother-specific attachment orientations". On matching kinds of bond (friend to friend, partner to partner): "we did not find much evidence for domain congruency, and it was mostly limited to the romantic domain". Exceptions to the growth rule: growth in *friendships*, in ease with peers and in closeness with the *father* reached the general style.
 - **Strength:** single study, strong design, small effects, many tests.
 - **Shows:** the best available hint of when carry-over is general and when bound. **Does not show:** cause (one child per family, so genes are not separated); bonds begun in adulthood.
 
@@ -140,11 +142,11 @@ Reader R20, 2026-12-29. "Opened" means what was really read, not what was cited 
 1. **What changes?** Self-image (wider when falling in love, slightly nearer the ideal with an affirming partner, less clear after a breakup: 10, 11), security toward the partner and, less, in general (4, 6), and the first response to people like the partner (7, 8). For expression only the parting at one time is known, not its change (1 to 3).
 2. **Easier or steadier?** This field does not say. No study here measured reactivity before and after living with someone.
 3. **How long to build?** Similar faces: a handful of meetings (8). Self-image: within 10 weeks (10). Affirmation: small shifts over two weeks to six months (11). Security: a small shift over two years (6). No levelling-off curve for building up was found.
-4. **Does it last?** Loss of self eases over some months, fast then slower (11). The bond to a former partner halves in about four years (11). A family climate shows faintly after about 20 years (6), without proof of cause. Transference is shown for 2 to 3 weeks (7).
-5. **Only that person, or everyone?** All three. (i) *Bound*: large part between spouses (2), later growth of a bond (5). (ii) *Similar people*: falls off with likeness (7, 8). (iii) *General*: correlated with the specific but smaller; reported for anxiety, not for avoidance, in one cross-sectional study (4). **The shares of a lasting change are unknown.**
-6. **How large?** Small where change over time is measured: β .11 to .21 (6, 11); R² 2 to 11% over 30 years (5). Learned liking of a face is large (d 0.7 to 0.9) but short-tested (8). Against this, the person explains 32 to 58% of adult facial expressivity with strangers (1).
+4. **Does it last?** Loss of self eases over some months, fast then slower (11). The bond to a former partner is about half gone after some four years for the average person, and for some never goes (11). A family climate shows faintly after about 20 years (6), without proof of cause. Transference is shown for 2 to 3 weeks (7).
+5. **Only that person, or everyone?** All three. (i) *Bound*: large part between spouses (2), later growth of the bond with the mother (5). (ii) *Similar people*: falls off with likeness (7, 8). (iii) *General*: correlated with the specific but smaller; reported for anxiety, not for avoidance, in one cross-sectional study (4). **The shares of a lasting change are unknown.**
+6. **How large?** Small where change over time is measured: β .11 to .21 (6, 11); R² mostly 2 to 11% over 30 years, up to 30% for security with the mother from her warmth or hostility in adolescence (5). Learned liking of a face is large (d 0.7 to 0.9) but short-tested (8). Against this, the person explains 32 to 58% of adult facial expressivity with strangers (1).
 7. **Good and bad alike?** Bad spreads to less similar faces in one paper with two experiments (8), not visibly in another (8). In love and affirmation only gains were studied here.
-8. **What does it depend on?** Likeness of the new person (7, 8); early level against later growth (5); perhaps whether one takes the behaviour as one's own (9). Spacing, frequency and predictability: this field does not say.
+8. **What does it depend on?** Likeness of the new person (7, 8); early level against later growth, for the mother only (5); perhaps whether one takes the behaviour as one's own (9). Spacing, frequency and predictability: this field does not say.
 
 ## 4. Times and sizes that could be used
 
@@ -182,3 +184,8 @@ Reader R20, 2026-12-29. "Opened" means what was really read, not what was cited 
 **Not opened in full:** Andersen & Chen 2002 (abstract only); Drigotas et al. 1999; Aron et al. 1995; Dugan et al. 2022; Fraley, Gillath & Deboeck 2021 (*JPSP*, https://doi.org/10.1037/pspi0000326, abstract only: over 4,000 people; half of life events brought an immediate change in attachment, a quarter an enduring one, most people went back); Salazar Kämpf et al. 2018; Kenny et al. 2001; Rasbash et al. 2011; Eichelsheim et al. 2009; Kraus & Chen 2010; Verosky & Todorov 2010; Johnson & Neyer 2019 (*J Family Psychology*, https://doi.org/10.1037/fam0000523, abstract only: 554 people across two partnerships; 5 of 7 relationship measures ended where they had been, after worsening before the end and improving with the new partner); Robins, Caspi & Moffitt 2002 (abstract only: relationship quality and conflict keep their rank "even across different relationship partners"). The *Collabra* paper and several university copies refused access.
 
 **A note on two searches:** the coordinator's row named a "self-expansion meta-analysis" and "replications" of transference. The first could not be found; the second exist and are mixed (R20.7).
+
+## Added by the checker
+
+- Lenhausen, van Scheppingen, Bleidorn (2021), doi 10.1177/0890207020969011: in 255 Dutch couples emotional stability did not move on average over 1.5 years, but people differed reliably in how they changed, and own and partner's reports of that change agreed (r = .51, bounds .16 to .87). Read: full text (methods, results, discussion).
+- Kavanagh and others (2026), doi 10.1016/j.isci.2026.115972: this sequel to R20.1 (1,039 people in five data sets) cites the stability of expressivity from the 2024 paper and gives no new figure over months or with close partners. Read: full text, in part.

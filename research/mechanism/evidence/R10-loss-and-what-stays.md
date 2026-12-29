@@ -2,13 +2,15 @@
 
 Reader R10, 2026-12-29. "Felt" means a questionnaire or diary; "shown" means the face or behaviour was measured. Almost everything here is felt. SD = standard deviation. Where I did arithmetic on a paper's numbers I say "my arithmetic".
 
+Corrected after check-K11 on 2026-12-29 (see check-K11.md for what was checked and what was not).
+
 ## 1. In short
 
 - **What changes.** When a close relationship ends, felt mood and life satisfaction fall: by about a quarter SD after a break-up, by about a third to over one SD after the death of a spouse. Feelings also swing more from day to day for some weeks. (Fairly sure for the mood; one small study each for the swings.)
-- **How it fades.** Fast at first, then ever more slowly. After a break-up anger is flat within about two weeks, sadness within about four, daily swings are normal again after about six; mood after a spouse's death takes two to three years. The bond to that one person fades on a scale of years, but the often quoted "4.18 years" is a very loose number (R10.1).
+- **How it fades.** Fast at first, then ever more slowly. After a break-up anger stops falling after about two weeks but is still far above that of intact couples at about five to six (d = 1.27); sadness is flat within about four weeks and by then no longer clearly higher; daily swings are normal again after about six; mood after a spouse's death takes two to three years. The bond to that one person fades on a scale of years, but the often quoted "4.18 years" is a very loose number (R10.1).
 - **What stays.** On average little stays in general mood; whether life satisfaction stays a little lower is contested (0 to 0.2 SD against comparable people). What does stay is mostly about that person: they are thought of and talked of for decades.
 - **Broad traits** move by about 0.06 to 0.10 SD, mostly for a while only.
-- **Shown emotion.** One study filmed faces four times in nine weeks: felt distress nearly halved, and the average expressions did not visibly move (R10.4). Nobody has measured whether a person smiles or laughs differently, for good, after a relationship.
+- **Shown emotion.** One study filmed faces four times in nine weeks: felt distress nearly halved, and the average negative expressions did not visibly move; joy was too rare to judge (R10.4). Nobody has measured whether a person smiles or laughs differently, for good, after a relationship.
 - **Easier to move or steadier?** This field cannot say. It has no study of how strongly someone responds to another's face before and after living with a person. Two studies of *repeated* endings point in opposite directions (R10.12).
 
 ## 2. Findings
@@ -30,19 +32,19 @@ Reader R10, 2026-12-29. "Felt" means a questionnaire or diary; "shown" means the
 - **Opened.** FULL TEXT (method, results, discussion).
 - **Who.** 58 students, recruited while still together, beeped daily for 28 days, starting **on average 11 days after the break-up** (so day 1 below is about day 11); 31 people in intact couples for comparison (from the degrees of freedom).
 - **Numbers** (Table 1, percent of the scale, day 1 / 7 / 14 / 21 / 28): love 57 / 52 / 49 / 49 / 45; sadness 46 / 37 / 32 / 32 / 31; anger 35 / 28 / 24 / 25 / 26. SDs on day 1 are 15 to 16, so in 28 days love fell about 0.75, sadness about 0.9 and anger about 0.6 SD (my arithmetic).
-- **Shape.** Love: a straight, slow line. Sadness: steep, then flat. Anger: "all change in Anger takes place in the first 5 days of the study" (p. 223). Contact with the former partner went with more love and sadness on that day; the abstract says it "slowed the decline for love and sadness".
+- **Shape.** Love: a straight, slow line. Sadness: steep, then flat. Anger: "all change in Anger takes place in the first 5 days of the study" (p. 223). It had not gone: in the last week anger was still d = 1.27 above intact couples and love d = 1.93 below them; sadness was no longer reliably different (d = .32). Contact with the former partner went with more love and sadness on that day; the abstract says it "slowed the decline for love and sadness".
 - **Strength: single small study**, same data reused in Sbarra 2006. Direction agrees with R10.4 and R10.5.
 - **Shows** different speeds for different feelings. **Does not show** the first ten days, nor cause for contact (those who miss more may call more), nor shown emotion.
 
 ### R10.3 After a break-up people are more restless in feeling, and this is gone about six weeks after it.
 
 - **Source.** Sbarra & Emery 2005, as above (FULL TEXT). Beside it: Bisconti TL, Bergeman CS, Boker SM (2004). Emotional well-being in recently bereaved widows: a dynamical systems approach. *Journals of Gerontology B* 59, P158-P167. https://doi.org/10.1093/geronb/59.4.p158 (ABSTRACT ONLY).
-- **Numbers.** Greater day-to-day variability than people in intact couples: love "d = .86", sadness "d = .59", anger d = .80. By the end "no significant group differences were found": love d = -.21, sadness .01, anger .04 (results). The authors put this at "roughly 40 days after a breakup" (discussion).
+- **Numbers.** Greater day-to-day variability than people in intact couples over the whole 28 days: love "d = .86", sadness "d = .59", anger d = .80. In the first week alone: .63, .60, .55. By the end "no significant group differences were found": love d = -.21, sadness .01, anger .04 (results). The authors put this at "roughly 40 days after a breakup" (discussion).
 - **Widows.** 19 widows, daily for 3 months: a swinging that is damped fits the days, "linear oscillator model (R2=.77), in addition to an overall positive trend". The abstract calls the damping a hypothesis; I could not check its rate.
 - **Strength: two small studies, two kinds of loss, same direction.** The variability score includes the general downward trend, which may inflate the early figures.
 - **Shows** that a loss makes felt emotion more restless *for a time*. **Does not show** that the person responds more strongly to other people's expressions, nor any lasting restlessness. The dating group was measured apart, not before and after.
 
-### R10.4 On the face, average expressions while talking about the break-up did not visibly change over nine weeks although felt distress dropped by almost half.
+### R10.4 On the face, average negative expressions while talking about the break-up did not visibly change over nine weeks although felt distress dropped by almost half.
 
 - **Source.** Heshmati S, Sbarra DA, Mason AE (2017). The contemptuous separation: facial expressions of emotion and breakups in young adulthood. *Personal Relationships*. https://doi.org/10.1111/pere.12192 (PMC5730062).
 - **Opened.** FULL TEXT (method, results, tables, limits).
@@ -50,15 +52,15 @@ Reader R10, 2026-12-29. "Felt" means a questionnaire or diary; "shown" means the
 - **Numbers** (Table 1, visits 1 to 4): joy .02 / .02 / .01 / .02; sadness .22 / .20 / .20 / .22; anger .05 / .05 / .06 / .05; contempt .10 / .11 / .10 / .11; disgust .12 / .16 / .15 / .14. Distress fell from "35.89 (SD = 16.45) at the first assessment to 21.34" at the last.
 - **Also.** The same person's face at visits 1 and 4 agreed moderately for some expressions (disgust .64, sadness .52), hardly for joy (.06).
 - **Strength: single study, a side result.** The authors tested whether faces go with distress, not whether the mean face changed; the means are simply printed. The same set of questions each time, automatic reading, heavy drop-out, no measure from before the break-up and no comparison group.
-- **Shows** that felt recovery can go on with no visible change in average expression in one repeated setting. **Does not show** that expressions never change after a loss.
+- **Shows** that felt recovery can go on with no visible change in average sadness, anger, contempt or disgust on the face in one repeated setting. Joy was almost absent throughout (.02, SD .02 to .03), so nothing follows about smiling. **Does not show** that expressions never change after a loss.
 
-### R10.5 Felt mood after the death of a spouse: down by about a third of an SD, most of the way back in one to two years. A minority, or a majority by another method, does not fully return.
+### R10.5 Felt mood after the death of a spouse: down by about a third of an SD, most of the way back in one to two years. Those who do not fully return are a minority for life satisfaction (34%) but a majority for positive affect (74%).
 
 - **Source.** Infurna FJ, Luthar SS (2017). The multidimensional nature of resilience to spousal loss. *Journal of Personality and Social Psychology*. https://doi.org/10.1037/pspp0000095 (PMC5226923).
 - **Opened.** FULL TEXT (method, results, tables 1 to 9, discussion).
 - **Who.** 421 bereaved Australians, yearly, from 5 years before to 5 years after.
 - **Numbers** (Table 1; raw means, not quite the same people each year). Positive affect, 5 years before 4.05 (SD 1.01); year of loss **3.69**; then **3.87, 4.00, 4.02, 4.02, 4.04**. Negative affect 2.20 (SD 0.84); **2.50**; then **2.30, 2.31, 2.21, 2.27, 2.23**. Life satisfaction 8.31 (SD 1.58); **7.60**; then **7.67, 7.92, 7.97, 8.10, 8.12**. So the dips are about 0.36, 0.36 and 0.45 SD, and after five years about 0.01, 0.04 and 0.12 SD remain (my arithmetic). Mood had already begun to sink a year or two before the death.
-- **Groups.** 66% held steady in life satisfaction, only 26% in positive and 19% in negative affect. Of the 74% who dropped in positive affect: "bounced back, but did not return back to previous levels" (positive affect results; down 0.62, up 0.40 points).
+- **Groups.** The authors call 66% resilient in life satisfaction, though that group too fell by 0.42 points up to the loss and took about four years to return; 26% were stable in positive and 19% in negative affect. Of the 74% who dropped in positive affect: "bounced back, but did not return back to previous levels" (positive affect results; down 0.62, up 0.40 points).
 - **Strength: large longitudinal study; group shares contested by design** (next finding). The means are plain data, but there is no comparison group, so age is mixed in.
 - **Shows** that affect recovers in years, faster than life satisfaction. **Does not show** shown emotion or how easily people are moved.
 
@@ -159,18 +161,18 @@ Reader R10, 2026-12-29. "Felt" means a questionnaire or diary; "shown" means the
 3. **How long to build up?** This field measures fading, not building. The one hint is that a dip can begin one to four years before the ending itself (R10.5, R10.7).
 4. **Does it last when the person is gone?** General mood: back to nearly the old level in about two to three years after a death, weeks to months after a break-up, always fast at first and slower later. Bond to that person: years (R10.1). Thoughts of them: decades, ever rarer (R10.11). Life satisfaction: disputed (R10.7).
 5. **That person or everyone?** The longest-lasting traces are tied to that person (R10.1, R10.11). What touches everything (mood, restlessness, self-esteem, traits) mostly returns. This contrast is my reading across studies; no study set the two side by side.
-6. **How large?** Break-up about 0.24 SD; mood after a spouse's death about 0.36 SD; life satisfaction in that year 0.45 to 1.3 SD; traits about 0.06. Day-to-day variability early on 0.6 to 0.9 SD above that of intact couples.
-7. **Good and bad alike?** Hardly tested here. The meta-analysis found no general rule that bad events fade more slowly than good ones, on few kinds of events (R10.7). After a break-up anger went first, love last (R10.2).
+6. **How large?** Break-up about 0.24 SD; mood after a spouse's death about 0.36 SD; life satisfaction in that year 0.45 to 1.3 SD; traits about 0.06. Day-to-day variability 0.6 to 0.9 SD above that of intact couples over the first month of the diary, about 0.6 in its first week.
+7. **Good and bad alike?** Hardly tested here. The meta-analysis found no general rule that bad events fade more slowly than good ones, on few kinds of events (R10.7). After a break-up anger stopped falling first, though it stayed high; love fell longest (R10.2).
 8. **What does it depend on?** Anxious or avoidant attachment (R10.1), having lived together and planned a future (R10.14), possibly contact (R10.2 against R10.14). Length of the relationship did not matter where tested (R10.14). Spaced against massed, or predictable against not: this field does not say.
 
 ## 4. Times and sizes that could be used
 
 | What changes | By what | Size | Build-up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
-| Anger felt | break-up | -0.6 SD in the fall | | flat after day 5 of the diary, about day 16 after the break-up | R10.2 | single, small |
+| Anger felt | break-up | -0.6 SD in the fall | | flat after day 5 of the diary, about day 16 after the break-up, but still d = 1.27 above intact couples in the last week | R10.2 | single, small |
 | Sadness felt | break-up | -0.9 SD in the fall | | most by day 14 of the diary, about day 25 | R10.2 | single, small |
 | Love felt for the other | break-up | -0.75 SD in 28 days | | straight line, not finished at the end, about day 39 | R10.2 | single, small |
-| Day-to-day swings of feeling | break-up | d 0.59 to 0.86 | at once | no longer seen about 40 days after the break-up | R10.3 | two small studies |
+| Day-to-day swings of feeling | break-up | d 0.59 to 0.86 over 28 days | at once | no longer seen about 40 days after the break-up | R10.3 | two small studies |
 | Bond to that person | parting | from 1.97 to 1.07 on a 0-4 scale | | half-way "about 4 years"; interval runs from about 1.6 years to never | R10.1 | single, across people |
 | Thinking of that person | death of spouse | every 1 to 2 weeks after 20 years | | decades | R10.11 | single, national |
 | Positive affect felt | death of spouse | -0.36 SD | starts 1 to 2 years before | half back after 1 year, nearly all after 2 to 3 | R10.5 | large panel |
@@ -181,7 +183,7 @@ Reader R10, 2026-12-29. "Felt" means a questionnaire or diary; "shown" means the
 | Clear sense of self | break-up | about 0.9 SD regained | | 6 to 8 weeks, seen from month 4 on | R10.13 | single, small |
 | Broad traits | loss events | 0.06 to 0.10 SD | | mostly within 2 years | R10.8 | seven panels |
 | Two people changing alike | divorce | .64 to .20 | | within the 4 years after | R10.9 | single |
-| Average expressions when speaking of it | break-up | no visible change | | over 9 weeks | R10.4 | single, side result |
+| Average expressions when speaking of it | break-up | no visible change in negative expressions; joy too rare to judge | | over 9 weeks | R10.4 | single, side result |
 
 ## 5. What must not be concluded
 
@@ -202,3 +204,7 @@ Reader R10, 2026-12-29. "Felt" means a questionnaire or diary; "shown" means the
 - **Bühler et al. 2023**, the meta-analysis on life events and traits (https://doi.org/10.1177/08902070231190219), not opened. Haehner et al. report from it that divorce rests on only three samples (962 people), with conscientiousness d = 0.10. That fails to match their own result, where conscientiousness *fell* before divorce.
 - **Corrections to the starting list:** Mancini, Bonanno & Clark 2011 finds a flat course most common, and its shares were not reproduced (R10.6). In Larson & Sbarra 2015 the benefit was in the sense of self only; no other direct effect was found.
 - **Notes on reading:** PDF text drops minus signs in R10.2, R10.8 and R10.14; directions were taken from the prose.
+
+## Added by the checker
+
+- The checker names no missed study for this file in particular; its list of adults filmed or measured repeatedly is given in R12 and in check-K11.md, section 3.

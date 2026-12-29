@@ -4,6 +4,8 @@ Reader R04, 2026-12-29. What happens to a response when the same thing moves a p
 
 Marks used: **FULL** = full text opened (the parts read are named). **ABS** = abstract only. **VIA** = seen described in another paper. "My arithmetic" = a number worked out here, not stated by the authors.
 
+Corrected after check-K6 on 2026-12-29 (see check-K6.md for what was checked and what was not).
+
 ## 1. In short
 
 - **What changes.** The response to *one particular, unchanging thing* shrinks with repetition. A new thing of the same kind brings the full response back. This is the best supported statement in the field (R04.1 to R04.3).
@@ -11,7 +13,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 - **When it grows instead.** At the start of a series, before it falls; after something painful or threatening; and when repetitions are few, spaced or make the thing stand out (R04.5 to R04.7). These growths are measured in minutes; only one five-day study shows a lasting one.
 - **Strong against weak.** Weak things are given up quickly and completely; strong ones slowly and in part. After 160 showings, strong pictures still moved viewers more than neutral ones.
 - **How long to build.** Most of the fall comes in the first few to twenty repetitions of a session, then it flattens. Over days, there is some further loss, mostly from the first to the second session.
-- **Does it last?** One day: yes. Two weeks: yes for being distracted by a flash. Three weeks for the brain's alarm response to emotional faces: no detectable reduction. Beyond that there is almost nothing.
+- **Does it last?** One day: yes. Two weeks: yes for being distracted by a flash. Weeks to three months for the brain's alarm response to emotional faces: contested, no reduction in three small studies, a reduction in one after 90 days and a weak one in a fifth. Beyond that there is almost nothing.
 - **How sure.** The fall within a session: very sure. The one-day carry-over: fairly sure, from small samples. Weeks: thin and mixed. Months of living with one person: **not studied in this field.**
 
 ## 2. Findings
@@ -38,7 +40,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 - **Who.** 68 male students: 45 saw an accident scene, 23 a dull scene of the same film; 20 showings per session, three sessions 1 to 4 days apart. The whole film, with two other accidents, followed each time.
 - **Numbers.**
   - Skin response followed "a typical, negatively accelerated curve" (Results): effect of repetition F(4, 248) = 28.00, of session F(2, 124) = 4.00.
-  - Felt distress fell across sessions, F(2, 130) = 36.03, with more fall "on the first two sessions than on the last".
+  - Felt distress fell across sessions, F(2, 130) = 36.03; the fall *within* a session was larger "on the first two sessions than on the last". In the whole film, bodily responses "generally showed a rise during the second session" before falling on the third.
   - In the end the accident moved the skin about as little as the dull scene: .013 against .010.
   - Other accidents in the same film: "no generalization to the first or third accidents" in skin response, and "no significant group differences" in felt distress (Results). A small carry-over appeared in heart rate only.
 - **Strength: single study**, but both main points (between-day fall, no spread) are repeated by R04.3.
@@ -56,6 +58,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
   - After 160 showings emotional pictures still drew more than neutral ones, partial eta squared .557.
   - New pictures of the same kinds: "recovered completely", no different from the first new pictures of day 1.
   - Pleasant and unpleasant pictures behaved alike; the most arousing pleasant ones fell furthest.
+  - A second measure in the same people, the drop of alpha waves to emotional pictures, did not wear down at all across the 160 showings.
 - **Strength: replicated within a session**; the one-day retention is a **single study** (the authors repeat it in a doctoral thesis, Mastria 2014, overlapping work). The review by Ferrari, Codispoti & Bradley 2017 (*Repetition and ERPs during emotional scene processing*, International Journal of Psychophysiology, doi 10.1016/j.ijpsycho.2016.07.496; **FULL**, first two sections) reports the same persistence after 60 and 90 repetitions.
 - **Shows.** Levelling off, one-day retention, narrowness, and a core that stays. Both days ran in the same room; the authors say this may have helped.
 - **Does not show.** Felt or shown emotion. Retention beyond a day.
@@ -96,11 +99,11 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
   - (a) Meta-analysis, "268 curve estimates drawn from 81 articles": "a positive slope and negative quadratic effect consistent with an inverted-U shaped curve". It held for visual, not for auditory, things.
   - (b) About 100 people per condition; characters, invented words, abstract art. Felt emotional intensity rose with 0, 3, 9 showings: 3.08, 3.64, 3.86 on a 9-point scale. My arithmetic: 0.78 points, about a third of the spread between ratings (standard deviation about 2.3). What mattered was being shown *more than the others*: in Experiment 4 "absolute exposure had no significant effect".
   - (c) Four experiments with neutral faces, 92 to 96 people in each of the first three, up to 7 showings: "substantial evidence (BF01 > 16.41) against a main effect of repetition on liking ratings in each experiment".
-- **Strength: meta-analysis** for the curve on liking; **contested for faces**; (b) several experiments, one team.
+- **Strength: meta-analysis** for the curve on liking; **contested for faces** (no effect in Chow 2022; more attractive with exposure in Peskin & Newell 2004 and Han et al. 2020, abstracts only); (b) several experiments, one team.
 - **Shows.** Few exposures and many exposures can do opposite things. Repetition raises feeling toward what was *neutral*, whereas R04.2 and R04.3 lower it toward what was already strong.
 - **Does not show.** Durability: ratings come minutes later in (b) and 5 to 10 minutes later in (c). Real people who respond. How many exposures mark the peak was not visible in what could be opened.
 
-### R04.8 The amygdala's response to emotional faces falls within minutes, but after two to eight weeks it is back
+### R04.8 The amygdala's response to emotional faces falls within minutes; whether something of this remains weeks later is contested
 
 - **Sources.** (a) Plichta et al. 2014, *Amygdala habituation: a reliable fMRI phenotype*, NeuroImage 103, 383-390, doi 10.1016/j.neuroimage.2014.09.059. **FULL** (method, results). (b) Spohrs et al. 2018, *Repeated fMRI in measuring the activation of the amygdala without habituation...*, PLoS ONE, doi 10.1371/journal.pone.0198244. **FULL**. (c) Johnstone et al. 2005, *Stability of amygdala BOLD response to fearful faces over multiple scan sessions*, NeuroImage 25, 1112-1123, doi 10.1016/j.neuroimage.2004.12.016. **FULL** (results, discussion). (d) Labek & Viviani 2025, NeuroReport, doi 10.1097/wnr.0000000000002130. **FULL** (results).
 - **Numbers.**
@@ -108,15 +111,16 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
   - Between sessions: (b) 31 people, the same task after 18 to 24 days, amygdala change left t = -0.88, right t = -0.82, "not significant". Face-recognition and frontal areas *were* lower after three weeks.
   - (c) 15 people at 0, 2 and 8 weeks: the picture for fearful faces "is highly similar across all three scan sessions". *Neutral* faces were lower at 2 weeks and back at 8.
   - (a) 14.6 days on average between scans; the group's mean response was the same in both, and the fall within the session happened again. How fast it fell was a modest personal trait (right side ICC .53, against .16 or less for the mean response).
-- **Strength: replicated** (within-session fall in many samples; absence of a lasting change in three small ones). Small samples can miss a small lasting change; (b) says it "must be much smaller than in the within-session setting".
-- **Shows.** For another's *emotional* face, a dose of some minutes does not leave a lasting dullness in this region after weeks.
+  - **Against:** Sauder et al. 2013, *Test-retest reliability of amygdala response to emotional faces*, Psychophysiology, doi 10.1111/psyp.12129 (full text): 27 people, fearful, angry and happy faces, about 90 days apart: "amygdala activation was greater at the first compared to second testing session overall, F(1,26) = 7.62, p < .05"; the face-reading area was lower too, F(1,26) = 13.00. The authors warn that choosing the region from the first session may produce part of this. Lipp et al. 2014, NeuroImage, doi 10.1016/j.neuroimage.2013.10.015 (full text): 15 people, 23 days on average, the right amygdala lower to fully fearful faces, p = .01, but only p = .07 after correction for breathing and pulse, and no other amygdala test was significant. In (c) there was no fall within a session to recover from.
+- **Strength: replicated** for the fall within a session; **contested** for what is left after weeks (no change in three small samples, a decrease in one other and a weak one in a fifth). Small samples can miss a small lasting change; (b) says it "must be much smaller than in the within-session setting".
+- **Shows.** For another's *emotional* face, a dose of some minutes leaves at most a small lowering in this region after weeks; the studies disagree on whether it leaves any.
 - **Does not show.** The effect of daily doses for months. The faces were strangers' photographs. Not feeling, not expression.
 
 ### R04.9 Fear faces once a month for a year: face-reading areas slowly answered less
 
 - **Source.** Flournoy et al. 2024, *A precision neuroscience approach to estimating reliability of neural responses during emotion processing*, NeuroImage, doi 10.1016/j.neuroimage.2023.120503 (PMC10872443). **FULL** (method, results on time, discussion).
 - **Who.** 30 girls aged 15 to 17, up to ten monthly scans, 292 in all; four and a half minutes of faces each time.
-- **Numbers.** "Linear decreases in neural response" from month to month, for fearful compared with neutral faces, in face-reading and frontal areas; "There were no regions where linear increases in activation over time occurred." The amygdala is not named among the areas that fell. "Virtually none of the variation in BOLD signal over time reflected stable between-individual differences"; much of it was one person's own months differing.
+- **Numbers.** "Linear decreases in neural response" from month to month, for fearful compared with neutral faces, in face-reading and frontal areas; "There were no regions where linear increases in activation over time occurred." The amygdala is not in that list, but a separate analysis found that the "Left amygdala was credibly associated with the linear effect of time (Fig. S6)"; the direction is given only in a supplement not opened. "Virtually none of the variation in BOLD signal over time reflected stable between-individual differences"; much of it was one person's own months differing.
 - **Strength: single study**; time was not the main question; adolescence and season are mixed in with repetition, and there was no group without the monthly exposure.
 - **Shows.** The longest course found here: a slow, one-way fall, with no sign of sensitisation. **Does not show.** Cause, a floor, or any change in feeling.
 
@@ -151,14 +155,14 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 
 - **Source.** Maier et al. 2022, *Mental but no bio-physiological long-term habituation to repeated social stress*, Frontiers in Psychiatry, doi 10.3389/fpsyt.2022.1011181. **FULL** (abstract, method, results).
 - **Who.** 91 soldiers did the same public speaking and arithmetic test three times: at the start, some weeks after a mission (or the same time without one; the paper says 6 to 8 in one place and 4 to 6 in another), and after a year.
-- **Numbers.** Anxiety after the task fell, F(2, 174) = 10.11, partial eta squared .104; seeing it as a threat fell, partial eta squared .12. Cortisol did not: F = 0.03, p = .93.
+- **Numbers.** Anxiety after the task fell, F(2, 174) = 10.11, partial eta squared .104; seeing it as a threat fell, partial eta squared .12. Cortisol did not: F = 0.03, p = .93. Anxiety *before* the task did not change either, F(2, 180) = 1.75, p = .18.
 - **Strength: single study**; 234 began, 91 finished all three; no group with only one test at a year.
 - **Shows.** Three widely spaced occasions left felt change after a year. **Does not show.** What very frequent contact does; ordinary ageing and self-selection are not ruled out.
 
 ### R04.14 The enjoyment of steady gentle touch fades within the hour on average, but not in most individuals
 
 - **Sources.** (a) Bendas, Ree, Pabel, Sailer & Croy 2021, *Dynamics of affective habituation to touch differ on the group and individual level*, Neuroscience 464, 44-52, doi 10.1016/j.neuroscience.2020.12.024. **ABS.** (b) Triscoli, Ackerley & Sailer 2014, *Touch satiety*, PLoS ONE, doi 10.1371/journal.pone.0113425. **FULL** (abstract, method, part of results).
-- **Numbers.** (a) 48 people, repeated "after a couple of days": the fall in pleasantness was "replicated and stable across sessions" for the group, yet "less than half of the participants showed a significant reduction"; some rose. A person's own pattern changed between sessions. (b) About 50 minutes of brush strokes: liking and wanting fell.
+- **Numbers.** (a) 48 people, repeated "after a couple of days": the fall in pleasantness was "replicated and stable across sessions" for the group, yet "less than half of the participants showed a significant reduction"; some rose. A person's own pattern was "variable across sessions but stable above the chance level". (b) About 50 minutes of brush strokes: liking and wanting fell.
 - **Strength: replicated** for the average.
 - **Shows.** Good things wear off too, within one sitting. That the same fall occurred again days later suggests, without proving it, that it had recovered in between. **Does not show.** Touch by someone who matters: this was a brush.
 
@@ -174,10 +178,10 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 1. **What changes, and which way?** The response to a particular repeated thing falls (R04.1 to R04.4, R04.6). Its first part, being stirred and attentive, falls most; the direction of the pull hardly changes (R04.4). Whether living with someone does this was not studied in anything opened.
 2. **Easier or steadier?** Steadier toward the same unchanging, harmless thing. Easier for minutes: at the beginning of a series, after pain or threat (R04.5), and toward neutral things made prominent by a few exposures (R04.7). In general, toward new things: neither (R04.2, R04.3). The only signs of a general steadying are correlations (R04.15).
 3. **How long, what shape?** Within a session: steep, then flat, a floor above zero for strong things (R04.1 to R04.3). Between sessions: the first gap matters most, later ones add less (R04.2, R04.6). Over a year of monthly doses: a slow straight decline in some brain areas (R04.9). A course over months of daily contact is not known.
-4. **Does it last?** One to two days: yes (R04.3, R04.10). Two weeks: yes for distraction (R04.12). Three to eight weeks: no for the amygdala and emotional faces (R04.8), and none for the pull of good and bad after four (R04.4). A year: felt anxiety lower, cortisol not (R04.13). Being again in the usual setting without the thing brings the response back sooner (R04.12). The review also lists quicker re-habituation as something that stays (R04.1, point 3).
+4. **Does it last?** One to two days: yes (R04.3, R04.10). Two weeks: yes for distraction (R04.12). Two weeks to three months: contested for the amygdala and emotional faces (R04.8), and none for the pull of good and bad after four (R04.4). A year: felt anxiety lower, cortisol not (R04.13). Being again in the usual setting without the thing brings the response back sooner (R04.12). The review also lists quicker re-habituation as something that stays (R04.1, point 3).
 5. **That person or everyone?** Narrow, down to the exact picture or scene (R04.2, R04.3, R04.10). By analogy it would be toward the *particular expression*, not even the whole person; no study opened tests that analogy. Sensitisation is broader by its nature (R04.5).
 6. **How large?** Within a session moderate to large (0.5 to 0.9, R04.8). Between sessions no clean standard sizes are given; variance shares are about .29 for the brain wave after a day (R04.3) and .10 to .12 for felt anxiety over a year (R04.13). Differences between people in *speed* of habituation are hardly stable (R04.2 companion, R04.14; moderate in R04.8a).
-7. **Good and bad alike?** Largely yes for pictures (R04.3) and for the presence of a fall (R04.14). Growth through pain or threat is known only on the bad side (R04.5). No growth by strong *pleasant* repetition was found.
+7. **Good and bad alike?** Both fall. For the brain wave they fall alike (R04.3); for *felt* strength the good falls faster than the bad (Yartsev, John & Ayduk 2026, two experiments, 104 and 211 people, 10 showings, p = .03 and .047), and clearly so only in anxious people. Growth through pain or threat is known only on the bad side (R04.5). No growth by strong *pleasant* repetition was found.
 8. **What it depends on.** *Strength:* weak fades fast, strong slowly or not at all. *Spacing:* close packing gives a deeper fall that recovers sooner (R04.1); spaced repeats of a picture even *raised* the brain wave within a session, "compared to either novel scenes or massed repetitions" (R04.3 review). *Variety:* a new example restores the response. *Number:* few raise liking, many lower it (R04.7). *Rest and sleep* fix it (R04.10). *What one does with it* (R04.11). *Choice* was not studied here.
 
 ## 4. Times and sizes that could be used
@@ -190,7 +194,7 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 | Startle blink size: down | daily sessions | | over 4 sessions to 5 days | not known | R04.6 | replicated |
 | Startle quickness: up | daily sessions | | after day 3 | not known | R04.6 | single, abstract |
 | General readiness after pain or threat: up | a few shocks | larger than the effect of unpleasant pictures | minutes | not known | R04.5 | replicated in principle; abstracts |
-| Amygdala to emotional faces: down | one session | 0.52 to 0.94 | minutes | recovered at 2 to 8 weeks; when exactly not known | R04.8 | replicated |
+| Amygdala to emotional faces: down | one session | 0.52 to 0.94 | minutes | contested: no change at 2 to 8 weeks in three small studies, lower at 13 weeks in one, weakly at 3 weeks in another | R04.8 | replicated within a session; contested after weeks |
 | Liking of neutral things: up, then down | repeated showing | | inverted U; peak not seen | not known | R04.7 | meta-analysis; contested for faces |
 | Felt intensity of neutral things: up | 9 showings against none | about 0.3 SD (my arithmetic) | minutes | not known | R04.7 | several experiments, one team |
 | Frown to repeated unpleasant pictures: down | second session after a nap | | 2.5 hours | not known | R04.10 | single |
@@ -221,3 +225,12 @@ Marks used: **FULL** = full text opened (the parts read are named). **ABS** = ab
 **Not opened (no free copy).** Thompson & Spencer 1966 (its nine points are quoted in R04.1); Groves & Thompson 1970; Bradley 1993, Ornitz 1989, Maschke 2000, Greenwald 1998, Rhudy 2010, Montoya 2017, Bendas 2021 (abstracts read); Bornstein 1989; Breiter 1996 and Wright 2001 on the amygdala; Galak & Redden 2018 on the decline of enjoyment (download refused); Hess et al. 2017 on the reliability of facial muscle recordings (repository blocked; its abstract reports good stability of facial response *patterns* over 15 and 24 months and low retest reliability of simple difference scores).
 
 **Counted.** 23 sources opened in full text, with the parts read named above; 7 more in abstract carry a finding.
+
+## Added by the checker
+
+- Yartsev, John & Ayduk (2026), doi 10.1177/01461672251348486: with the same pictures shown 10 times, good feeling wore off slightly faster than bad (p = .03 and .047 in two studies), and only in people high in anxiety. Read: full text (results of both studies).
+- Madison et al. (2025), doi 10.1093/abm/kaaf009: when 84 married people discussed a sore topic again a month later, heart and blood pressure reacted less, but positive affect was lower. Read: abstract only.
+- Denny et al. (2018), doi 10.1176/appi.ajp.2018.17030367: with the same pictures about 3 days apart, the brain response did not change in healthy people but rose in patients with borderline personality disorder (a trend for negative pictures). Read: full text (results).
+- Bondy et al. (2018), doi 10.1111/psyp.12977: in 28 healthy young women the brain wave of R04.3 was unchanged when pictures seen twice were shown again a month later. Read: full text (results).
+- Reis et al. (2011), doi 10.1037/a0022885: among strangers assigned at random to 1, 2, 4, 6 or 8 online chats, liking rose in a straight line with the number of chats. Read: full text (authors' manuscript).
+- Zebrowitz, White & Wieneke (2008), doi 10.1521/soco.2008.26.3.259: seeing some faces raised liking for other faces of the same group. Read: abstract only.

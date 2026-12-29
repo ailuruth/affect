@@ -4,10 +4,12 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 
 **Read this first.** Almost everything below was measured by questionnaire: what people say about how safe they feel with someone. Nobody measured faces, laughter, or how strongly a person is moved by another's expression. The field can say how the *sense of safety with him* changes. It cannot say directly how her face or her reactivity changes.
 
+Corrected after check-K6 on 2026-12-29 (see check-K6.md for what was checked and what was not).
+
 ## 1. In short
 
 1. Attachment does change in adults, but around a level that largely stays. Most single events push it for a while and it drifts back. About a quarter of the events studied left something on average, and what they left was small (R03.1, R03.2).
-2. **Easier or steadier? Steadier, for anxiety about one's partner.** The swings, also those after a fight, are larger in new relationships and smaller in long ones. For avoidance no such calming was found (R03.3). Being shaken again and again is a different matter and seems to do harm (R03.4).
+2. **Easier or steadier? Steadier, for anxiety about one's partner.** The swings, also those after a fight, are larger in new relationships and smaller in long ones. For avoidance no such calming was found (R03.3). Being shaken again and again is a different matter: it goes with falling satisfaction in secure people (R03.4; cause not shown).
 3. **How long?** Passing swings fade within days to weeks (R03.1). The calming runs over the first few years and then flattens (R03.3). Partner effects are measured a year later, sizes 0.1 to 0.16 (R03.6).
 4. **Does a good partner make a person secure?** Contested. Several longitudinal studies say yes, a little; the largest study of couples found almost nothing (R03.6).
 5. **This partner or everyone?** Both. Change toward a partner goes with change in general, strongly for anxiety, moderately for avoidance, and only weakly with change toward other particular people (R03.5).
@@ -32,7 +34,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 - **Source:** Fraley, Gillath & Deboeck (2021), Do life events lead to enduring changes in adult attachment styles?, *J. Pers. Soc. Psychol.* 120, 1567-1606, [10.1037/pspi0000326](https://doi.org/10.1037/pspi0000326).
 - **Opened:** ABSTRACT ONLY. Sizes come from a public summary ([simplypsychology.org](https://www.simplypsychology.org/life-events-attachment-style.html)), marked (s); a checker with journal access should confirm them.
 - **Who:** over 4,000 adults, asked about monthly for 6 to 40 months (mean 23), before and after 25 kinds of event that happened by themselves.
-- **Numbers:** "the average person changed in enduring ways in response to a quarter of the events we studied" (abstract). Immediate shifts averaged about 0.05 SD for avoidance and 0.13 SD for anxiety; lasting shifts under 0.10 SD (s). A new relationship lowered insecurity at once but not lastingly; a conflict with the partner raised it at once *and* lastingly (s). Even where the average person returned, some people moved for good, in both directions. How good or bad the person found the event was related to how far they moved (abstract).
+- **Numbers:** "the average person changed in enduring ways in response to a quarter of the events we studied" (abstract). Immediate shifts averaged about 0.05 SD for avoidance and 0.13 SD for anxiety; lasting shifts under 0.10 SD (s). A new relationship lowered insecurity at once but not lastingly; a conflict with the partner raised it at once *and* lastingly (s). Good events did not simply help: Gibson & Chopik (2026, discussion, full text), who describe the study event by event, report that "some ostensibly positive relationship events (e.g., getting engaged, having a partner do something nice) are associated with longer-term increases in attachment anxiety", that marriage was followed by more avoidance and break-ups by less. A possible reason they pass on: such acts may answer a relationship that is going badly. Even where the average person returned, some people moved for good, in both directions. How good or bad the person found the event was related to how far they moved (abstract).
 - **Strength:** single study, but large and the best design in the field. A 2026 paper by others sums it up as few events with "only temporary and relatively small effects" (Gibson & Chopik 2026, *PLoS ONE*, [10.1371/journal.pone.0340082](https://doi.org/10.1371/journal.pone.0340082), full text, introduction).
 - **Does not show:** cause in the strict sense. The sample was mostly white women. People became less anxious during the study anyway, events or not, perhaps from taking part (s).
 
@@ -46,7 +48,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 - **Strength:** two samples from one research group, same direction. No independent replication found.
 - **Does not show:** that being moved often is what calms. Relationships that shake people more may simply end sooner, leaving the calm ones. It is about swings in feeling safe, not about swings in emotion or face.
 
-### R03.4 Being swung back and forth harms those who were secure
+### R03.4 Being swung back and forth goes with falling satisfaction in those who were secure
 
 - **Source:** Girme, Agnew, VanderDrift, Harvey, Rholes & Simpson (2018), The ebbs and flows of attachment, *J. Pers. Soc. Psychol.* 114, 397-421, [10.1037/pspi0000115](https://doi.org/10.1037/pspi0000115).
 - **Opened:** FULL TEXT (methods and results of Study 2, results opening and tables of Study 3).
@@ -70,7 +72,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 | toward the mother | .232 | .166 |
 | toward the father | .278 | .139 |
 
-  Short swings go together more weakly (partner with general: .322 and .209). My arithmetic from the unstandardised tables: a point of change in partner anxiety goes with about 0.6 of a point in general and about 0.2 toward a parent or friend; for avoidance about 0.4 and 0.1 to 0.2.
+  General change went with change toward mother, father and best friend as well (.42 to .47 for anxiety, .41 to .46 for avoidance, Table 6), so for avoidance the partner is no more tied to it than the others. Short swings go together more weakly (partner with general: .322 and .209). My arithmetic from the unstandardised tables: a point of change in partner anxiety goes with about 0.6 of a point in general and about 0.2 toward a parent or friend; for avoidance about 0.4 and 0.1 to 0.2.
 - **Strength:** single study, large, pre-registered in its main tests. A small earlier study (Pierce & Lydon 2001, two waves, SEEN IN this paper) reported change running from particular relationships up to the general level.
 - **Does not show:** direction. "the present study cannot support causal conclusions" (discussion). A bad year, stress, or a habit of answering would also move all scales together.
 - **Against easy spreading:** as relationships went on, avoidance toward the partner fell while avoidance toward the best friend *rose*, and toward parents did not change (Umemura et al. 2018, N = 870, three waves, [10.1080/14616734.2017.1383488](https://doi.org/10.1080/14616734.2017.1383488), ABSTRACT ONLY).
@@ -88,7 +90,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 - That study also found no moving together of the two partners, while an earlier one with 172 couples over a year did (Hudson et al. 2014, [10.1177/0146167214528989](https://doi.org/10.1177/0146167214528989), ABSTRACT ONLY).
 
 - **Strength: contested.** The studies differ in a way that may matter. Park compared a person's better years with that person's own worse years; Traut asked whether people who *start* with a better partner change more. So a *change* in how one is treated may count more than a constantly good level. That is my reading, not a tested result.
-- **Partner or everyone:** in a one-time study of 472 people, seeing the partner as responsive went with lower partner-specific anxiety (-.38) and avoidance (-.32), and with lower general anxiety (-.21), but not general avoidance (-.04, p = .70). Rice, Kumashiro & Arriaga (2020), *IJERPH*, [10.3390/ijerph17197178](https://doi.org/10.3390/ijerph17197178), FULL TEXT (results, Table 2, discussion). The links were stronger in insecure people. No time order.
+- **Partner or everyone:** in a one-time study of 472 people, seeing the partner as responsive went with lower partner-specific anxiety (-.38) and avoidance (-.32), and with lower general anxiety (-.21), but not general avoidance (-.04, p = .70). These are unstandardised coefficients; in standard units about -.32, -.33 and -.13 (checker's arithmetic). Rice, Kumashiro & Arriaga (2020), *IJERPH*, [10.3390/ijerph17197178](https://doi.org/10.3390/ijerph17197178), FULL TEXT (results, Table 2, discussion). The links were stronger in insecure people. No time order.
 - **Theory is not evidence:** the well-known model of security enhancement (Arriaga et al. 2018, [10.1177/1088868317705257](https://doi.org/10.1177/1088868317705257), full text, searched in parts) proposes that change with one partner is gradual and may spread to others. It says itself that existing research "has not yet identified the causal conditions that produce lasting security".
 
 ### R03.7 Finding a partner lowers anxiety; losing one raises it
@@ -96,7 +98,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 - **Source:** Traut, Gander, Weidmann, Chopik & Grob (2026), Of break-ups and new beginnings, *J. Pers. Soc. Psychol.*, [10.1037/pspp0000622](https://doi.org/10.1037/pspp0000622). ABSTRACT ONLY.
 - **Who:** 1,717 adults aged 18 to 40, seven waves in 2.5 years, before and after.
 - **Numbers:** "Anxiety decreased after partnering and increased after separation"; avoidance fell *before* partnering, and after a separation fell briefly and then rose gradually. The authors call it "rapid adaptation to new social roles". No sizes in the abstract.
-- **Tension:** R03.2 found no lasting gain from a new relationship. In a 30-month panel (N = 3,542) consistently single and consistently partnered people "decreased mostly in parallel" in insecurity (Krämer et al. 2026, preprint, [10.31234/osf.io/7rbkg](https://doi.org/10.31234/osf.io/7rbkg_v1), ABSTRACT ONLY). A steady fall in insecurity therefore must not be credited to living with someone.
+- **Tension:** R03.2 found no lasting gain from a new relationship. In a 30-month panel (N = 3,542) consistently single and consistently partnered people "decreased mostly in parallel" in insecurity, while people who moved in and out of relationships "became more secure over time" (Krämer et al. 2026, preprint, [10.31234/osf.io/7rbkg](https://doi.org/10.31234/osf.io/7rbkg_v1), ABSTRACT ONLY). A steady fall in insecurity therefore must not be credited to living with someone.
 - **Strength:** single recent study for the before-and-after course; agrees in part with R03.2.
 
 ### R03.8 After a break-up the tie to that person fades over years
@@ -116,7 +118,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 - **Taking away counts more than adding.** Conroy & Fraley (2026), *J. Pers. Soc. Psychol.*, [10.1037/pspp0000590](https://doi.org/10.1037/pspp0000590), ABSTRACT ONLY. Adding the partner's photo to the phone's lock screen did nothing (N = 306); removing it from people who had one lowered security over time (N = 249).
 - **Strength:** immediate effects of reminders have a meta-analysis (120 studies, d = .51; signs of publication bias "mixed"; Gillath et al. 2022, [10.1177/10888683211054592](https://doi.org/10.1177/10888683211054592), ABSTRACT ONLY). *Lasting* effects have only small studies.
 
-### R03.10 Months of therapy shift attachment by about a quarter of an SD, and it holds for a year
+### R03.10 One of two therapies shifted attachment by about a quarter of an SD in months, and it held for a year
 
 - **Source:** Strauß et al. (2018), *PLoS ONE*, [10.1371/journal.pone.0192802](https://doi.org/10.1371/journal.pone.0192802). FULL TEXT (abstract, methods in part, results, discussion).
 - **Who:** 495 patients with social anxiety, random assignment to cognitive-behavioural therapy, psychodynamic therapy or waiting.
@@ -145,7 +147,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 4. **Does it last?** The gain from therapy held for a year (R03.10). After a break-up anxiety rises (R03.7) and the tie to that person fades slowly, on average to nothing (R03.8). Whether general security gained with one partner survives losing them was not found measured in anything opened.
 5. **That person or everyone?** Mostly that person and "people in general", little toward other particular people; anxiety spreads more than avoidance (R03.5, R03.6).
 6. **How large?** Lasting shifts from one event: under 0.1 SD. A partner's better year: about 0.13 to 0.16 in standard units. Therapy: 0.2 to 0.3 SD. A person's own swings over a year are about half as large as the differences between people (R03.4).
-7. **Good and bad alike?** Probably not. In the largest study starting a relationship helped briefly while conflict hurt lastingly (R03.2, sizes second-hand). Removing a reminder hurt while adding one did nothing (R03.9). Two hints, not a law.
+7. **Good and bad alike?** Not clearly. In the largest study starting a relationship helped briefly while conflict hurt lastingly, and some good events, such as the partner doing something nice, were followed by more anxiety in the longer run (R03.2, all second-hand). Removing a reminder hurt while adding one did nothing (R03.9). Two hints, not a law.
 8. **What does it depend on?** On how the person takes the event: perceived loss tracked insecurity from day to day better than the event itself (Davila & Sargent 2003, 8-week diary, [10.1177/0146167203256374](https://doi.org/10.1177/0146167203256374), ABSTRACT ONLY; also R03.2). R03.7 found only "limited" effects of such perceptions. On where the person starts: insecure people show stronger links with the partner's behaviour (R03.6, R03.9). On how new the relationship is (R03.3). Spaced against massed, and chosen against unchosen: this field does not say.
 
 ## 4. Times and sizes that could be used
@@ -153,7 +155,7 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 | What changes | By what | Size | Time to build up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
 | Momentary insecurity with the partner | everyday events | own swing (SD) on a 7-point scale, anxiety: .71 in Study 2, .48 in couples having a child | days | half gone in about 1 day (daily data) or 1 week (weekly data), own arithmetic | R03.1, R03.4 | anchor replicated; speed uncertain |
-| Size of those swings (anxiety) | years with the same partner | not available | steep over the first few years, then flat | | R03.3 | one group; abstract and summary |
+| Size of those swings (anxiety) | years with the same partner | not available | steep over the first few years, then flat (words of a public summary; no figure seen) | | R03.3 | one group; abstract and summary |
 | Size of those swings (avoidance) | years with the same partner | no change found | | | R03.3 | same |
 | General attachment | one life event | under 0.10 SD lasting; 0.05 to 0.13 at once | at once | most of it within the study (months to 2 years) | R03.2 | single, large; sizes second-hand |
 | Anxiety about the partner | a year of feeling more appreciated than usual | -.13 to -.16 standardised | seen after 1 year | | R03.6 | contested |
@@ -182,3 +184,8 @@ Reader R03, 2026-12-29. "Attachment" here means two self-reported scales. **Anxi
 - **Abstract only, full text closed or blocked:** Fraley et al. 2021 and Dugan et al. 2024 (the two that matter most, with R03.2 and R03.3 resting on them); Traut et al. 2025 and 2026; Krämer et al. 2026 (preprint server refused this machine); Rholes et al. 2021; Hudson & Fraley 2018; Conroy & Fraley 2026; Gillath et al. 2022; Chopik et al. 2019; Hudson et al. 2014; Umemura et al. 2018; Stern et al. 2018; Wiebe et al. 2017; Oehler & Psouni 2019; Davila & Sargent 2003; Roisman et al. 2002.
 - **Not opened at all, so not used:** Fraley 2002 (the original meta-analysis; the author's copy is password-protected); Davila, Karney & Bradbury 1999 on early marriage (no abstract reachable); Pierce & Lydon 2001 (seen only in Dugan 2022); Carnelley & Rowe 2007; Pinquart et al. 2013.
 - "Partner buffering" (calming an insecure partner in the moment) belongs to R09 and was not followed here. Loss by death belongs to R10.
+
+## Added by the checker
+
+- Bailes et al. (2026), doi 10.1080/14616734.2026.2637554: in 259 first-time mothers both attachment scales were "relatively stable" from pregnancy to two years, and more social support went with a steeper fall in avoidance. Read: abstract only.
+- Dugan et al. (2024), doi 10.1111/jopy.12837: in the same panel, personality shifted after repeated small events such as "one's partner doing something special" (direction and size are not in the abstract). Read: abstract only.

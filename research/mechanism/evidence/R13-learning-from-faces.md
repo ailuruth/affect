@@ -2,6 +2,8 @@
 
 Reader R13, 2026-12-29. How each source was opened is stated under every finding. "Mimicry" here means small muscle responses (EMG) to another's expression; "automatic imitation" means being faster to do the movement one sees.
 
+Corrected after check-K4 on 2026-12-29 (see check-K4.md for what was checked and what was not).
+
 ## 1. In short
 
 - **What changes.** Repeated pairing can change how one's own movement answers another's movement. This has been shown for hands and fingers, and in one study for speech movements of the mouth. I found no adult study that trained the answer to a smile or a frown and tested it later.
@@ -67,7 +69,7 @@ Reader R13, 2026-12-29. How each source was opened is stated under every finding
 | Sims 2012 | 32 | faces paired with winning or losing money | more to rewarded faces; d = 0.51 as quoted by Forbes and others |
 | Korb 2019 | 39 | 30 occasions per face, 27 of them consistent | more to "win" than "lose" faces: F(1,38) = 7.8, p = .008, partial eta squared 0.17 |
 | Forbes 2021 | 48 | 30 occasions per face | no effect of winning or losing (p = .416). Slightly more to faces tied to one's own money than to another's (d = 0.31, uncorrected) |
-| Trilla 2020 | 60 men | at least 30 choices per pair of faces | **more** to the *low*-reward faces: t = 2.54, p = .03 |
+| Trilla 2020 | 60 men, half on oxytocin, half on placebo (no drug effect) | at least 30 choices per pair of faces; one face won in 60%, one in 30% of trials, none lost | **more** to the *low*-reward faces: t = 2.54, p = .03 |
 
   In all three opened studies the liking of the faces did move as expected. Forbes: "The reward value of the face did not modulate facial mimicry responses" (conclusion). Trilla: "low reward happy faces elicited stronger mimicry than higher reward happy faces" (Results).
 - **Strength: contested.** Two for, one null in a larger sample with nearly the same method, one reversed. Korb and colleagues also read their own result differently: not reward adding, but dislike holding the smile back. Learned value was tied to money, not to being smiled at.
@@ -80,7 +82,7 @@ Reader R13, 2026-12-29. How each source was opened is stated under every finding
 - **Opened:** full page read through a page-reading tool; the numbers below were extracted by that tool and need checking against the page. Abstract read directly.
 - **Who, how.** 30 women (26 used). Baseline, a 64-trial bargaining game with fair and unfair partners, then the same faces again.
 - **Numbers.** During the game, smiles after unfair offers were not mirrored (d = 1.87). Afterwards the smile difference was gone (F = 0.62, p = .54), while anger was mirrored more for unfair partners (d = 0.26) and less for fair ones (d = 0.36).
-- **Strength:** single small study, women only.
+- **Strength:** weak. Single small study, women only. The tests carry 15 and 30 degrees of freedom, which do not fit 26 women; they fit the 16 time slices of the analysis. The p values and d may not generalise over people.
 - **Shows:** how the other has just behaved matters at once; within minutes the effect on smiles had passed and a smaller one on anger was left.
 - **Does not show:** any delay longer than the session.
 
@@ -99,7 +101,7 @@ Reader R13, 2026-12-29. How each source was opened is stated under every finding
 - **Source.** Baeyens, Crombez, Van den Bergh, Eelen (1988). Once in contact always in contact: evaluative conditioning is resistant to extinction. *Adv Behav Res Ther* 10, 179-199. Critique: Field, Tree, Davey, Evaluative conditioning using disgust facial expressions as unconditioned stimuli (University of Sussex report CSRP 481), which describes Field and Davey (1997), *Learning & Motivation*.
 - **Opened:** Baeyens FULL TEXT (method, results, follow-up). The Sussex report: the relevant pages only. Field and Davey (1997) itself: seen in that report.
 - **Who, how.** 32 people; neutral photographs of faces, each shown 10 times just before a liked, disliked or neutral face; then 5 or 10 showings alone; 31 people rated again after two months.
-- **Numbers.** On a 200-point scale the gap between faces paired with liked and with disliked faces was 30.5 points after learning, 29.1 after the showings alone, and 28.9 two months later (p < .01). About 8 points of gap were already there before learning (my subtraction from Table 1: 4.06 against -4.38). "the mere passage of time has no influence on the acquired affective-evaluative value of a stimulus" (follow-up discussion).
+- **Numbers.** On a 200-point scale the gap between faces paired with liked and with disliked faces was 30.5 points after learning, 29.1 after the showings alone, and 28.9 two months later (p < .01). About 8 points of gap were already there before learning (my subtraction from Table 1: 4.06 against -4.38), so the learned part is about 22 points. "the mere passage of time has no influence on the acquired affective-evaluative value of a stimulus" (follow-up discussion).
 - **Strength: contested.** The faces were partly chosen by each person's own ratings and matched by the experimenter's impression. The Sussex report says of Field and Davey (1997) that they found "apparent EC effects even in control conditions where the CS had never been explicitly paired with the UCS". See also R13.9 on delay.
 - **Shows, at most:** a rated liking can last two months without any further contact.
 - **Does not show:** a change in expression, mirroring or feeling when the face moves.
@@ -117,7 +119,7 @@ Reader R13, 2026-12-29. How each source was opened is stated under every finding
 - **Source.** Strachan, Guttesen, Smith, Gaskell, Tipper, Cairney (2020). Investigating the formation and consolidation of incidentally learned trust. *J Exp Psychol LMC*. doi 10.1037/xlm0000752. Earlier: Strachan, Tipper (2017), *QJEP*, doi 10.1080/17470218.2016.1220609 (ABSTRACT ONLY).
 - **Opened:** 2020 paper FULL TEXT (method, results of Experiment 1, both discussions).
 - **Who, how.** 46 adults; each face always looked toward the coming object or always away from it, 14 occasions per face in one sitting; rated again after 90 minutes and one week.
-- **Numbers.** Gap in trust change: d = 0.67 at once, d = 0.57 after 90 minutes, d = 0.57 after a week. In raw points the week value was lower (interval 15 to 39 at first, 7 to 24 at a week; validity by session p = .001). "these trust representations did decay over time, there was still evidence of significant trust learning" (Results). Sleep made no difference. The authors note a more robust memory for the deceiving faces.
+- **Numbers.** Gap in trust change: d = 0.67 at once, d = 0.57 after 90 minutes, d = 0.57 after a week. In raw points (middle of the intervals) the gap was about 27 at first, 21 after 90 minutes, 15 after a week: some 57% was left (validity by session p = .001). The authors say one 'cannot draw conclusions from this decay' yet. "these trust representations did decay over time, there was still evidence of significant trust learning" (Results). Sleep made no difference. The authors note a more robust memory for the deceiving faces.
 - **Strength:** the learning is replicated by the same group of researchers; the one-week test is a single study.
 - **Shows:** learning bound to each face, without people being able to recall what the face did.
 - **Does not show:** any change in the observer's own expression.
@@ -177,7 +179,7 @@ Reader R13, 2026-12-29. How each source was opened is stated under every finding
 | Carry-over to another setting | testing elsewhere | fall of 14 ms at home, 5 ms (n.s.) elsewhere | 864 pairings, two days | still there at 24 h | R13.3 | single, very small |
 | Mirroring a smile by the face's learned value | money won or lost with the face | d about 0.5, or zero, or reversed | about 30 occasions per face | not tested | R13.5 | contested |
 | Trace of a smile to the neutral face | a face that always smiled | partial eta squared 0.18 | 8 occasions | seen after minutes; later unknown | R13.7 a | single, small |
-| Trust in a face | how it always behaves | d 0.67 at once, 0.57 at a week | 14 occasions, one sitting | shrinks within a week, not gone | R13.10 | single for the week |
+| Trust in a face | how it always behaves | d 0.67 at once, 0.57 at a week | 14 occasions, one sitting | in points, about 57% left at a week | R13.10 | single for the week |
 | Liking of a face or thing | pairing with liked or disliked | d 0.52; g 0.21 as intervention | 10 pairings (R13.8) | smaller after delay; 2 months in one study | R13.8, R13.9 | meta-analysis for size; contested for lasting |
 | Point where a face reads as angry | that person's usual range | odds ratio 2.3 and 0.54 (three people) | 72 showings per face | not tested | R13.12 | replicated within one paper |
 | Infant mirroring of faces | two weeks of mirror play | none | more than two weeks, if at all | | R13.13 a | single, preregistered, low mirroring overall |
@@ -200,7 +202,7 @@ Reader R13, 2026-12-29. How each source was opened is stated under every finding
 - Any test of retrained imitation after a week or more.
 - Mirroring in the same pair followed over weeks or months.
 - Mirroring learned with one person and tested with another.
-- Repeatability of facial mimicry in one person across days, which would be needed to judge any change.
+- Repeatability of facial mimicry in one person across days. Over 24 months it exists: Hess et al. 2017 (see check-K4).
 
 **Not opened, or in abstract only**
 - Englis, Vaughan, Lanzetta (1982). Conditioning of counter-empathetic emotional responses. *J Exp Soc Psychol*, doi 10.1016/0022-1031(82)90060-9. No abstract and no free copy. By its title it is the closest old study to the central question (learning to answer another's expression with the opposite one). **Someone with library access should read it.**
@@ -210,3 +212,9 @@ Reader R13, 2026-12-29. How each source was opened is stated under every finding
 - Brackbill (1958), extinction of the infant smile by reinforcement schedule: no abstract, not used. It belongs with R19.
 - Rohr, Salazar Kämpf, Kunzmann (2022), 37 younger and 41 older couples: abstract only; younger couples mirrored each other more. One conversation, so it says nothing about change.
 - Social fear conditioning in people was searched only by title; the lasting of learned fear belongs to R17.
+
+## Added by the checker
+
+- Hess, Arslan, Mauersberger and others (2017), doi 10.1111/psyp.12676: patterns of facial muscle response to others' faces showed "good temporal stability over 24 months", while single difference scores had low retest reliability. Read: abstract only by K4; in full by K11: 38 people, at least 24 months, happy faces .51, sad .46, angry .35, disgusted .17; whether the average response rose or fell is not reported.
+- Lanzetta and Englis (1989), J Pers Soc Psychol 56, 543-554 (no doi given by the checker): observers expecting to compete grimaced at smiles and smiled at grimaces, and those expecting to cooperate matched. Read: original not opened, described in Levenson 1996.
+- Englis (1982; no doi given by the checker): a review (Blairy, Herrera, Hess 1999) cites it as evidence of "counter-mimicry", which says nothing on size or duration. Read: not opened.

@@ -4,13 +4,15 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 
 **Opened how** is stated for every finding. "FULL TEXT" names the parts read; 18 papers were opened in full text, 21 only as abstracts. An abstract carries less weight.
 
+Corrected after check-K7 on 2026-12-29 (see check-K7.md for what was checked and what was not).
+
 ## 1. In short
 
-1. **Something is left, but not much of it can be tied to a partner.** After selection, genes and error are taken out, the nameable effects are small: about 0.05 to 0.10 SD on traits after a life event, 0.17 SD on life satisfaction, and about 0.05 point per point from a randomly assigned roommate over seven months.
-2. **Most of it fades.** Effects on traits are mostly gone more than two years after an event. In identical twins a large effect of being bullied on anxiety halves by two years and is not detectable at five.
+1. **Something is left, but not much of it can be tied to a partner.** After selection, genes and error are taken out, the nameable effects are small: where a life event has a reliable effect at all, about 0.05 to 0.10 SD on traits and 0.17 SD on life satisfaction (averages over the significant effects, 19% of those tested). From an assigned roommate over seven months nothing survives correction for several tests (anxiety 0.05 point per point, corrected p = .15).
+2. **Most of it fades.** Effects on traits are mostly gone more than two years after an event. Life satisfaction is an exception: +0.12 SD after love gains is still there after more than two years. In identical twins a large effect of being bullied on anxiety halves by two years and is not detectable at five.
 3. **Yet people really are shaped lastingly.** Identical twins drift apart in lasting anxiety and depression from childhood to late adulthood. This is slow (decades) and levels off, and the study cannot say which experiences do it.
-4. **Living together moves two people in parallel, mainly while it lasts.** Spouses' yearly changes in life satisfaction correlate about .64; after divorce about .20 or none.
-5. **Partners do not grow alike** in personality or in face, in the best studies. They were alike at the start.
+4. **Living together moves two people in parallel, mainly while it lasts.** What is newly added each year to the slow part of spouses' life satisfaction (a part holding 30 to 40% of the variance) correlates about .64; after divorce about .20, low but by the authors' test not zero.
+5. **Partners do not grow alike** in personality traits or in face, in the best studies. In emotional response one small set of studies says they do (R24.8, Anderson). They were alike at the start.
 6. **Easier to move or steadier?** This field has no controlled study that answers it. It warns that most measures of "how easily moved" are too noisy to prove a lasting change in either direction.
 7. **How sure:** fairly sure of small, mostly fading average effects on questionnaire traits. Unsure for shown emotion: almost nothing here measured faces over time with a proper control.
 
@@ -24,14 +26,14 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 - Who: eight samples of identical twins, 12,148 people, mean ages 10.6 to 66.8, most measured three times or more. Observational, longitudinal.
 - Numbers: a purely genetic set point fitted badly ("Our data fit this model quite poorly, RMSEA = .22"). Growth with a plateau fitted best (RMSEA = .035). "The asymptote was estimated as equal to 69.4 years, but this estimate was imprecise (95% confidence interval = [60.1, 89.6])" (Results).
 - **Strength:** one large pooled analysis of eight samples; in line with R24.2.
-- **Shows:** lasting felt mood is not fixed by genes; experience accumulates in a stable part, over decades, along a rising and flattening curve. The authors also write: "many environmental stressors produce only short-term effects on mood" (closing paragraph).
+- **Shows:** lasting felt mood is not fixed by genes; experience accumulates in a stable part, over decades, along a rising and flattening curve (the plateau age lies beyond the oldest sample, mean age 66.8, so it is extrapolated). The authors also write: "many environmental stressors produce only short-term effects on mood" (closing paragraph).
 - **Does not show:** which experiences did it. "Environment" here is everything that makes twins differ, including chance in development. "Our results provide no insight into the mechanisms." Nothing about a partner, about shown emotion or about reactivity. Self-report of symptoms only.
 
 **R24.2 Somewhat more than half of the stability of adult personality is genetic; the rest is environmental and grows slowly.**
 - Source: Briley and Tucker-Drob (2014). Genetic and environmental continuity in personality development: a meta-analysis. *Psychological Bulletin*. 10.1037/a0037091 (PMC4152379).
 - Opened: FULL TEXT (Results, Discussion, tables).
 - Who: 24 longitudinal twin and sibling studies, 21,057 sibling pairs, infancy to old age.
-- Numbers: "roughly half of the variance in personality on average can be attributed to genes (48%) and half to the environment (52%)". Predicted retest correlation at age 30: .64. Genetic stability at 30: .94. Environmental stability at 30: .50 raw, .69 once error is removed. Contribution to retest stability: genes about .38, reached by age 8; environment .17 at age 15, .25 at 30, .31 past 60 (Results; Tables 4 and 5).
+- Numbers: "roughly half of the variance in personality on average can be attributed to genes (48%) and half to the environment (52%)". Corrected for measurement error the environment's share averages 31%. Predicted retest correlation at age 30: .64. Genetic stability at 30: .94. Environmental stability at 30: .50 raw, .69 once error is removed. Contribution to retest stability: genes about .38, reached by age 8; environment .17 at age 15, .25 at 30, .31 past 60 (Results; Tables 4 and 5).
 - **Strength:** meta-analysis.
 - **Shows:** a real, slowly stabilising environmental part. It is not just error.
 - **Does not show:** that a relationship is its source. The authors recall that Turkheimer and Waldron (2000) "found that less than 5% of the variance attributed to the nonshared environment could be accounted for by measurable aspects of the environment". (I read only the abstract of that review; it agrees: measured variables "do not account for a substantial portion".) So a large "environment" share must never be quoted as "the partner does it".
@@ -40,7 +42,7 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 - Source: Riese, Snieder, Jeronimus, Korhonen, Rose, Kaprio, Ormel (2014). Timing of stressful life events affects stability and change of neuroticism. *European Journal of Personality*, 28. 10.1002/per.1929.
 - Opened: ABSTRACT ONLY (OpenAlex record).
 - Who: Finnish Twin Cohort, n = 21,085, neuroticism in 1975 and 1981, tests within twin pairs.
-- Numbers: "Recent SLEs (.09 < βs < .15) had more impact than distant SLEs (.03 < βs < .11; ps < .01)." Six-year stability r = .58.
+- Numbers: "Recent SLEs (.09 < βs < .15) had more impact than distant SLEs (.03 < βs < .11; ps < .01)." Six-year stability r = .58. The abstract also gives βs > .55 for exposure to events, so the units are unclear; do not read these as SD.
 - **Strength:** single very large twin study. It fits Kandler and others (2012, *Behavior Genetics*, 10.1007/s10519-011-9491-0, 338 twin pairs, ABSTRACT ONLY), who found links "primarily directional from personality to life events, and basically genetically mediated", plus "some small and basically environmentally mediated effects of life events on personality traits".
 - **Shows:** a small effect that is not genetic. The authors read it as "dynamic fluctuations around a person's set point of neuroticism".
 - **Does not show:** good experiences, partners, or shown emotion. Events were recalled at the second wave, so a gloomy mood may have coloured the recall.
@@ -55,7 +57,7 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 - How much was confounding: for the total score at five years the plain correlation was 0.178, within identical twins 0.055 (not significant). About two thirds went away.
 - **Strength:** single study, large, strong design.
 - **Shows:** the clearest fade curve in my field, for a harmful, unchosen experience.
-- **Does not show:** adults, partners, kindness or shown emotion. The two-year and five-year figures start from different ages (14 and 11), so they are not one curve.
+- **Does not show:** adults, partners, kindness or shown emotion. The two-year and five-year figures start from different ages (14 and 11), so they are not one curve. When the bullying ended is not known, so this is not fading after it stopped. Parent-rated anxiety did not fall by two years (0.052, then 0.079).
 
 **R24.5 Marriage and parenthood: identical twins who differ in them do not differ in personality change.**
 - Source: Matteson (2016). *The Search is On for Missing Heritability ... of Personality*. Doctoral thesis, University of Minnesota. hdl.handle.net/11299/178941.
@@ -68,7 +70,7 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 
 ### B. What is left when people do not choose each other
 
-**R24.6 With roommates assigned by the housing office, happiness does not spread and anxiety barely does.**
+**R24.6 With roommates assigned by the housing office, no spread of happiness is seen, and that of anxiety does not survive correction for several tests.**
 - Source: Eisenberg, Golberstein, Whitlock, Downs (2013). Social contagion of mental health: evidence from college roommates. *Health Economics*. 10.1002/hec.2873 (PMC4381550).
 - Opened: FULL TEXT (Methods, Results, Tables II to IV, Discussion).
 - Who: 1,641 first-year students at two universities, about seven months in a shared room; own mood at the end predicted from the roommate's mood before they met.
@@ -76,13 +78,13 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 - Closeness did not help: "contagion effects do not appear to vary by closeness of friendships or time spent together". Alike roommates were more likely to become close, which is the selection that fools other studies.
 - **Strength:** single natural experiment, precise, 33% of those eligible analysed, little sign of biased loss.
 - **Shows:** living beside someone for months, unchosen, does not pull average mood towards theirs by any large amount.
-- **Does not show:** romantic partners ("Contagion may be quite different across other social ties, particularly more intimate relationships such as spouses"). It says nothing on momentary contagion, on how a person reacts, or on the effect of how the roommate *treats* one. The authors estimate that the effect of the roommate's actual mood during the year could be about double.
+- **Does not show:** romantic partners ("Contagion may be quite different across other social ties, particularly more intimate relationships such as spouses"). It says nothing on momentary contagion, on how a person reacts, or on the effect of how the roommate *treats* one. The authors estimate that the effect of the roommate's actual mood during the year could be about double. The happiness scale had a ceiling (49% at the top score at the start).
 
 **R24.7 Ordinary methods find that acne, headaches and height are "contagious" among friends.**
 - Source: Cohen-Cole and Fletcher (2008). Detecting implausible social network effects in acne, height, and headaches. *BMJ*. 10.1136/bmj.a2533 (PMC2600605).
 - Opened: FULL TEXT (Abstract, Introduction, start of Methods).
 - Who: 4,300 to 5,400 US adolescents with a named friend.
-- Numbers: "an individual's height increased by 20% of his or her friend's height (0.18, 0.15 to 0.26)". After adjusting for shared surroundings, "the results become uniformly smaller and insignificant".
+- Numbers: only height is clear; for acne (1.62, 0.91 to 2.89) and headaches (1.47, 0.93 to 2.33) the intervals include no effect. "An individual's height increased by 20% of his or her friend's height (0.18, 0.15 to 0.26)". After adjusting for shared surroundings, "the results become uniformly smaller and insignificant".
 - **Strength:** single demonstration. R24.6 confirms the point: 0.25 for happiness in the Framingham network data, at most 0.04 under assignment.
 - **Shows:** similarity between friends or partners, even followed over time, is not proof of influence.
 - **Does not show:** that emotional contagion does not exist in the moment.
@@ -94,11 +96,11 @@ Field: twin and co-twin studies, random assignment, selection against influence 
  (b) Rammstedt, Spinath, Richter, Schupp (2013). Personality changes in couples. SOEPpapers 585. FULL TEXT (Abstract, Results, Table 2, Discussion). 4,610 stable couples, 2005 and 2009.
  (c) van Scheppingen, Olaru, Leopold (2025). Personality trait similarity in recently cohabiting couples. *JPSP*. 10.1037/pspp0000527. ABSTRACT ONLY. 1,180 couples from moving in up to 16 years on.
 - Numbers: (a) spouses correlate .22 on negative emotionality, .04 on stress reaction, .09 on communal positive emotionality; removing years married changes nothing (Table 1). (b) Mean likeness in stable couples .21 in 2005 and .21 in 2009. In couples who separated it fell from .18 to .03. (c) "personality similarity in cohabiting couples is fully driven by choosing a similar partner".
-- **Strength:** replicated, including one study that starts at moving in.
+- **Strength:** replicated, including one study that starts 0 to 4 years after moving in (growing alike before that would be missed).
 - **Two lessons:** Rammstedt's team had earlier seen likeness rise with years married across couples; following the same couples removed it. So the rise probably came from who stays together, or from generation, not from growing alike. Second, likeness falls after parting.
-- **Exception to note:** aggression showed slight convergence in Humbad and others (b = −.09), which the authors want replicated.
+- **Exceptions to note:** in Humbad and others longer-married couples differed slightly less in aggression (r = −.07; b = −.09), stress reaction (r = −.08) and social closeness (r = −.07); only aggression held in the regression, and the authors want it replicated.
 - **Does not show:** that a partner changes nothing. Two people can both change without growing alike. Questionnaire traits, not emotional behaviour.
-- **A finding that disagrees:** Anderson, Keltner, John (2003, *JPSP*, 10.1037/0022-3514.84.5.1054, ABSTRACT ONLY) found dating partners and roommates "became more similar in their emotional responses over the course of a year", with the less powerful partner changing more. This is the nearest study to our question, because it measured *emotional response* and not traits. I found no direct replication. One should lean on it only as a single, unreplicated study (see R07 for detail).
+- **A finding that disagrees:** Anderson, Keltner, John (2003, *JPSP*, 10.1037/0022-3514.84.5.1054, FULL TEXT by checker K7) found dating partners and roommates "became more similar in their emotional responses over the course of a year", with the less powerful partner changing more. Full text (checker K7): 38 dating couples, likeness in total felt emotion .30 to .56 in six months; 25 roommate pairs, not alike at two weeks, .55 at nine months; roommates paired by the university, after seven months and in separate rooms, .29 in felt and .43 in shown emotion against −.18 and −.15 in random pairs. Personality did not converge. This is the nearest study to our question, because it measured *emotional response* and not traits. I found no direct replication. One should lean on it only as a single, unreplicated study (see R07 for detail).
 
 **R24.9 Couples' faces do not grow alike.**
 - Source: Tea-makorn and Kosinski (2020). Spouses' faces are similar but do not become more similar with time. *Scientific Reports*. 10.1038/s41598-020-73971-8 (PMC7550338).
@@ -133,11 +135,11 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 
 ### D. Life events, with the largest samples
 
-**R24.12 Life events shift traits by 0.05 to 0.10 SD, and mostly for under about two years.**
+**R24.12 Where life events shift traits reliably, it is by 0.05 to 0.10 SD and mostly for under about two years; gains in life satisfaction last longer.**
 - Source: Haehner, Krämer, Wright, Bleidorn (2025, printed 2026). Life events and personality trait change: a coordinated data analysis. *European Journal of Personality*, 40(2), 391 to 412. 10.1177/08902070251356148.
 - Opened: FULL TEXT (Abstract, Methods, Results, Discussion).
 - Who: seven national panels, 196,256 people, each compared with themselves over time.
-- Numbers: "event-related changes in the Big Five personality traits were small (bstd = 0.06, R2 = 0.04%)"; life satisfaction 0.17, R2 = 0.15% (Discussion). A new relationship: no reliable change in emotional stability; self-esteem +0.06 to 0.07; life satisfaction +0.12 beyond two years. Marriage: life satisfaction +0.25 after one year; extraversion −0.03; openness −0.06 to −0.09. Separation: life satisfaction −0.31 after one year, −0.21 after two.
+- Numbers: "event-related changes in the Big Five personality traits were small (bstd = 0.06, R2 = 0.04%)"; life satisfaction 0.17, R2 = 0.15% (Discussion). These are averages "of significant effects" (p. 404); only 19% of the effects were significant. A new relationship: no reliable change in emotional stability; self-esteem +0.06 to 0.07; life satisfaction +0.12 beyond two years. Marriage: life satisfaction +0.25 after one year and still +0.18 after more than two; extraversion −0.03; openness −0.06 to −0.09. Separation: life satisfaction −0.31 after one year, −0.21 after two. Death of the partner: −0.50 and −0.30. All love gains: +0.17, +0.14, and +0.12 beyond two years; all love losses: −0.29, −0.18, then nothing significant.
 - Lasting? Changes "were mostly only temporary, with only few events predicting trait changes more than 2 years after a life event occurred".
 - **How shaky the field is:** predictions taken from the earlier meta-analysis (Bühler and others 2023, 44 studies, 121,187 people, abstract seen in search results only) "did not match our result pattern very well".
 - **Strength:** the strongest single source here; pre-planned, seven panels.
@@ -159,7 +161,7 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 - Source: Shrout and others (2018). Initial elevation bias in subjective reports. *PNAS*. 10.1073/pnas.1712277115 (PMC5776801).
 - Opened: FULL TEXT (Abstract, Studies 1 to 3).
 - Who: four field experiments (n = 870, 246, 870, 141) with random starting dates.
-- Numbers: median drop 0.54 SD for negative inner states and symptoms, 0.07 for positive states, in the first study's daily reports (Study 1).
+- Numbers: median drop 0.54 SD for negative inner states and symptoms, 0.07 for positive states, in the first study's daily reports (Study 1). Medians over all outcomes were 0.26, 0.34 and 0.16 SD in Studies 1 to 3.
 - **Strength:** contested. A larger set of online experiments (Anvari and others 2022, N = 5,285, ABSTRACT ONLY) found it again. Seven momentary diary studies did not: "Overall, evidence for substantial IEB across studies was weak" (Cerino and others 2022, 10.1037/pas0001108, ABSTRACT ONLY).
 - **Shows:** a fall in self-reported bad feeling without a comparison group, of up to about half an SD, is no evidence of steadying. The same goes for regression to the mean: people chosen when low rise anyway (Barnett and others 2005, 10.1093/ije/dyh299, ABSTRACT ONLY).
 
@@ -168,7 +170,7 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 - Numbers: (a) for facial mimicry, single-muscle difference scores: "test-retest reliabilities were low". For patterns (cheek up with brow down) "good temporal stability over 24 months (Study 1) and 15 months (Study 2)". (b) 90 experiments, N = 1,008: "average ICC of .397 (95% CI = [.330–.460])". (c) Extra bad mood on stressful days, ten years apart: "The 10-year stability coefficient for reactivity was .37 (p < .01)"; .62 for people in their 30s, .18 in their 70s.
 - **Strength:** (b) meta-analysis; (a) and (c) each two studies in one paper.
 - **Shows:** a correlation of .37 over ten years mixes real change with noise, so it is not proof of change. It also means part of being "easily moved" is a lasting trait. In (c) average reactivity *rose* over the years and was higher in months of high stress.
-- **Does not show:** what caused the rise. No partner in it. The stable *pattern* in faces argues against assuming that a person's facial style drifts easily.
+- **Does not show:** what caused the rise. No partner in it. In (c) the authors argue against sensitising: the rise did not speed up with age. The stable *pattern* in faces is no proof of a stable facial style: the authors say method factors biased the measure and were themselves stable, and patterns for negative faces were unsatisfactory.
 
 ### F. Popular claims that failed or shrank
 
@@ -197,12 +199,12 @@ Field: twin and co-twin studies, random assignment, selection against influence 
 ## 3. Answers to the eight questions
 
 1. **What changes lastingly?** Lasting levels of anxiety and depression drift with experience over decades (R24.1). Traits as a whole have a slowly hardening environmental part (R24.2). Nobody has tied much of this to a named cause. Single events: small rises in neuroticism after bad ones (R24.3), 0.05 to 0.10 SD elsewhere (R24.12). Growing *like* the partner: no (R24.8, R24.9).
-2. **Easier to move, or steadier?** This field cannot say. The nearest facts: day-to-day reactivity to stress rose on average over ten years and was higher in stressful months (R24.15c), which leans to "easier", for *bad* events, with no control for cause. Apparent steadying can be an artefact of repeated reporting (R24.14). For being moved often by *good* expressions there is nothing here.
+2. **Easier to move, or steadier?** This field cannot say. The nearest facts: day-to-day reactivity to stress rose on average over ten years and was higher in stressful months (R24.15c), but its authors argue against sensitising by repeated stress, so it does not lean either way. Apparent steadying can be an artefact of repeated reporting (R24.14). For being moved often by *good* expressions there is nothing here.
 3. **How long to build, what shape?** Slow part: decades, rising and flattening (R24.1). Event effects: largest within the first one to two years, some already visible a year or two *before* the event (R24.12). Seven months beside an assigned roommate: next to nothing (R24.6).
 4. **Does it last?** Mostly it fades: halved by two years and gone by five in twins for anxiety (R24.4); mostly gone after two years for traits (R24.12); recent events outweigh distant ones, though distant ones still count (R24.3). A small rest stays in some outcomes (R24.4) and on some reports (Jeronimus and others in R24.3). After divorce, shared movement nearly ends (R24.10).
 5. **Only toward that person?** Not studied here. The measures are general traits and moods, so they would miss a change shown only toward one person. This is a real gap and cuts both ways.
-6. **How large?** Traits 0.06 SD; life satisfaction 0.17 SD on average, up to about 0.3 around separation (R24.12). Assigned roommate: 0.05 per unit at most reliable (R24.6). A strong childhood harm: 0.27 to 0.38 at once, about 0.03 after five years on the same outcomes (R24.4).
-7. **Good and bad alike?** Unclear. In twins mainly bad events were studied. One large study without twins found good events left the longer mark on neuroticism, though weak (Jeronimus, in R24.3). Around love events the largest shifts in life satisfaction are +0.25 (marriage) and −0.31 (separation), so similar in size (R24.12). Under random assignment anxiety may spread a little, happiness not (R24.6). In Norwegian youths good events had next to no link with wellbeing (R24.13, Skaug).
+6. **How large?** Traits 0.06 SD; life satisfaction 0.17 SD on average, 0.3 around separation, 0.5 after the partner's death (R24.12). Assigned roommate: 0.05 per unit, which does not survive correction for several tests (R24.6). A strong childhood harm: 0.27 to 0.38 at once, about 0.03 after five years on the same outcomes (R24.4).
+7. **Good and bad alike?** Unclear. In twins mainly bad events were studied. One large study without twins found good events left the longer mark on neuroticism, though weak (Jeronimus, in R24.3). Around love events losses weigh more at first (pooled −0.29 against +0.17 after one year; partner's death −0.50), but only the gains are still significant beyond two years (+0.12) (R24.12). Under random assignment no spread of happiness is seen, and that of anxiety does not survive correction for several tests (R24.6). In Norwegian youths good events had next to no link with wellbeing (R24.13, Skaug).
 8. **What does it depend on?** Recency (R24.3, R24.4) and still living in the situation (R24.10). Length and commitment did *not* predict stronger emotional ties (R24.11), nor closeness stronger contagion (R24.6). How often, how predictable, spaced or massed: this field does not say.
 
 ## 4. Times and sizes that could be used
@@ -211,8 +213,8 @@ Upper limits and fade rates are what this file is best for.
 
 | What changes | By what | Size | Time to build | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
-| Traits (Big Five) | a life event | 0.05 to 0.10 SD | within 1 to 2 years | mostly gone after more than 2 years | R24.12 | seven panels, 196,256 people |
-| Life satisfaction | marriage; separation | +0.25; −0.31 SD at 1 year | within 1 year, partly before | partly back by 2 years (separation −0.21) | R24.12 | same |
+| Traits (Big Five) | a life event | 0.05 to 0.10 SD where significant; most effects are not | within 1 to 2 years | mostly gone after more than 2 years | R24.12 | seven panels, 196,256 people |
+| Life satisfaction | marriage; separation | +0.25; −0.31 SD at 1 year | within 1 year, partly before | separation −0.21 at 2 years; marriage +0.18 beyond 2 years | R24.12 | same |
 | Life satisfaction | new relationship | +0.12 SD | more than 2 years |  | R24.12 | same |
 | Neuroticism | bad events, twins | β .09 to .15 recent; .03 to .11 distant | months | falls with time, not to zero | R24.3 | single large twin study, abstract |
 | Anxiety (children) | being bullied, identical twins | β 0.27 at once | within a year | 0.12 at 2 years; about 0.03 and not significant at 5 | R24.4 | single strong study |
@@ -228,14 +230,14 @@ Upper limits and fade rates are what this file is best for.
 
 **Claims designers should NOT use:**
 1. "Couples grow alike, in character or in the face." Contradicted (R24.8, R24.9). In particular the 1987 story of shared smile lines rests on 12 couples.
-2. "Happiness is contagious among friends and neighbours, lastingly." The network figures come from methods that also make height contagious (R24.7); assignment gives nil (R24.6).
+2. "Happiness is contagious among friends and neighbours, lastingly." The network figures come from methods that also make height contagious (R24.7); between assigned roommates no large effect is found (R24.6); couples were not tested.
 3. "The longer or closer they are, the more tightly their emotions are tied." Not found (R24.11).
 4. "A new love makes a person more emotionally stable." Not in seven panels (R24.12). R01 may report smaller studies that say so; weigh them against this.
 5. "Half of personality is environment, so half is open to him." The environment share is unnamed, slow and includes chance (R24.2).
 6. "Smiling more makes one lastingly happier," and anything built on the pen in the mouth (R24.16).
-7. "A store of emotional energy or willpower that runs down" (R24.17).
+7. "A store of willpower that runs down" (R24.17). A store of *emotional energy* was not tested there: no support, no refutation.
 8. "She feels less than in week one, so she has become steadier" without a comparison (R24.14).
-9. "Partner X at time 1 predicts Y at time 2, so X changed her" (R24.13).
+9. "Partner X at time 1 predicts Y at time 2, so X changed her" (R24.13). Not enough alone.
 
 **But the sceptic must not overreach either:**
 - "People do not change" is false (R24.1, R24.2, R24.10).
@@ -246,7 +248,7 @@ Upper limits and fade rates are what this file is best for.
 
 **A test that every other reader's finding can be put to:** Was there a comparison group or random assignment? Were selection and earlier level ruled out? Did it last beyond the end of the experience, beyond six months, beyond two years? Was the measure reliable enough? Did someone else find it again?
 
-**What survives, in one sentence:** small average changes that follow how life currently is, that fade over roughly one to five years once it stops, on top of a much slower, unexplained drift that stays.
+**What survives, in one sentence:** small average changes that follow how life currently is, that in traits are mostly smaller again two to five years after the event (life satisfaction after love gains keeps part), on top of a much slower, unexplained drift that stays.
 
 ## 6. Looked for and not found; not opened
 
@@ -255,3 +257,8 @@ Upper limits and fade rates are what this file is best for.
 - **Seen in another paper or a search result only:** Schimmack and Lucas 2010 (in Wortman and Lucas); Bühler and others 2023 (in Haehner and others); Zajonc and others 1987 (in Tea-makorn and Kosinski); the Framingham happiness and depression studies (in Eisenberg and others).
 - **Lord's paradox** was seen only in an abstract (Wright 2020, 10.1111/bjep.12300) and **response shift** not at all, beyond first-answer bias (R24.14). No finding rests on either.
 - **Also opened, little used:** Pennington and others 2025 (10.3758/s13428-025-02606-5, FULL TEXT, Table 3): over 2 to 3 weeks, felt arousal to emotional pictures retested at .67 to .77, a reaction-time imitation task at .09 to .29.
+
+## Added by the checker
+
+- Shan and Zölitz (working paper 2022, IZA 15257; no doi given by the checker): in randomly assigned study groups peers moved students slightly in competitiveness, conscientiousness and openness (0.06 to 0.08 SD), and not in neuroticism, extraversion or agreeableness. Read: the working paper (extent not stated).
+- Gonzaga, Carter, Buckwalter (2010), doi 10.1111/j.1475-6811.2010.01309.x: couples measured before they met and twice after marrying were alike from the start and did not grow alike on average. Read: abstract only.

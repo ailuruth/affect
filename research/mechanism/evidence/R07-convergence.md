@@ -6,10 +6,12 @@ Two people can end up alike for four different reasons. **Choice**: they were al
 
 Marks: **FULL** = full text opened (parts read are named). **ABS** = abstract only. **VIA** = seen in another paper. "My arithmetic" = worked out here, not stated by the authors. *r* = how closely two people's scores go together (0 not at all, 1 perfectly). SD = the ordinary spread between people.
 
+Corrected after check-K9 on 2026-12-29 (see check-K9.md for what was checked and what was not).
+
 ## 1. In short
 
 1. **What changes.** At most, how two people *respond to the same event* grows somewhat alike in the first months. Average happiness, personality and faces mostly do not. Evidence for the response part: three small studies by one team, no direct replication found. **Contested.**
-2. **Easier to move or steadier?** This field hardly says. One study over six weekly talks: people were moved *less* by the same partner at the end than at the start (about 0.4 SD). Single study, no control partner. Growing alike is neither: it is a move *toward the other's level*, up or down.
+2. **Easier to move or steadier?** This field hardly says. One study over six weekly talks: each talk with the same partner shifted people's feelings *less* at the end than at the start (0.34 to 0.45 SD). Single study, no control partner; it may only be a smaller lift in mood. Growing alike is neither: it is a move *toward the other's level*, up or down.
 3. **How long?** Where an effect was found it was there after 3 to 6 months, and did not grow between month 3 and month 6 or 7. Nobody measured month by month.
 4. **Does it last?** Unknown. One study found it with the two in different rooms, on films. No study tested housemates after they had parted. In divorcing couples the shared movement of life satisfaction fell from about .64 to .20.
 5. **Who moves toward whom?** The one with less say or standing. Two small studies.
@@ -20,7 +22,7 @@ Marks: **FULL** = full text opened (parts read are named). **ABS** = abstract on
 
 **Source.** Anderson, C., Keltner, D., & John, O. P. (2003). Emotional convergence between people over time. *Journal of Personality and Social Psychology*, 84(5), 1054–1068. doi 10.1037/0022-3514.84.5.1054. **FULL** (all three studies and discussion).
 
-**Who, how long.** Study 1: 60 dating couples, about 20 years old, together 22 months on average; 38 still together were retested after 6 months. Study 2: same-sex college roommates, 25 pairs seen at both 2 weeks and 9 months. Each session, both people went through the same emotional tasks *together* and rated what they felt.
+**Who, how long.** Study 1: 60 dating couples, about 20 years old, together 22 months on average; 38 still together were retested after 6 months. Study 2: same-sex college roommates, 25 of 37 pairs seen at both 2 weeks and 9 months. Each session, both people went through emotional tasks *together* and rated privately what they felt; the couples took turns talking about their own day, a success and a worry. "All emotion" is the average of positive and negative feeling, that is, how much was felt overall.
 
 **Numbers** (similarity *r*, first → second session; Tables 1 and 4).
 
@@ -29,9 +31,9 @@ Marks: **FULL** = full text opened (parts read are named). **ABS** = abstract on
 | dating couples, 6 months | .30 → .56 | .32 → .51 | .43 → .61 |
 | roommates, 2 weeks → 9 months | .02 → .55 | .19 → .47 | .05 → .38 |
 
-The couples' average gap on the 0–8 scale shrank from 0.78 (SD .55) to 0.63 (SD .51) in 6 months (footnote 2). My arithmetic: 0.15 points, about a quarter of the spread in gaps, about 0.025 points a month if it ran evenly. Personality did not grow alike in either study.
+The couples' average gap on the 0–8 scale went from 0.78 (SD .55) to 0.63 (SD .51) in 6 months (footnote 2). The paper calls this significant, but its own F(1, 38) = 2.65 gives p = .11, so it must not be used as a size or a rate. Personality did not grow alike in either study.
 
-**Strength: single paper, small samples, contested.** The tests are one-sided. Recomputed from the reported z values: with an ordinary two-sided test only the "all emotion" increase is clear (p = .002 couples, .004 roommates). The positive and negative parts taken alone are not (p from .05 to .12). R07.4 is a larger study with the opposite result for married couples. No direct replication found.
+**Strength: single paper, small samples, contested.** The tests are one-sided. Recomputed from the reported z values: with an ordinary two-sided test only the "all emotion" increase is clear (p = .002 couples, .004 roommates). The positive and negative parts taken alone are not (p from .05 to .12). R07.4, a larger study of married couples with a different measure of likeness, found no growth. No direct replication found.
 
 **Shows:** felt responses to a shared event came closer over months in young adults, in a chosen and in a mostly unchosen relationship.
 **Does not show:** what the partner caused (the authors on shared circumstances: "Although the current research cannot rule out this possibility", p. 1066); anything about shown emotion; anything with the other absent, since they sat together.
@@ -53,7 +55,7 @@ The couples' average gap on the 0–8 scale shrank from 0.78 (SD .55) to 0.63 (S
 
 Quotes: "roommates had internalized a similar style of emotionally responding to events" and "some of their emotional similarity is due to internalized factors and some to external factors (such as contagion or empathy)" (p. 1064). Felt likeness was lower than in Study 2, where pairs sat together (.55, .47, .38).
 
-**Strength: single study, weak.** One session only, so growth was not watched; it is inferred from the random pairing, which rules out choice but not shared circumstances. With 35 pairs, each *r* taken alone sits near the edge (my one-sided p: .005 to .06). The random pairs came out below zero, which should be about zero and makes the gap look larger.
+**Strength: single study, weak.** One session only, so growth was not watched; it is inferred from the random pairing, which rules out choice but not shared circumstances. With 35 pairs, each *r* taken alone sits near the edge (my one-sided p: .005 to .06). The random pairs came out below zero, which should be about zero and makes the gap look larger. They were also drawn from both sexes, while real roommates were of one sex. The gap for positive expression is only a trend (p < .10). The face score is how often expression was shown (1 to 7).
 
 **Shows:** after 7 months, a likeness in felt *and shown* response with the other out of sight, to things that were not the other person. It is the only such test found.
 **Does not show:** likeness measured at the start; that it survives moving out; that it holds with other company; whether the faces became larger or smaller.
@@ -66,7 +68,7 @@ Quotes: "roommates had internalized a similar style of emotionally responding to
 
 **Support from elsewhere.** Delvaux, E., Meeussen, L., & Mesquita, B. (2015). Emotions are not always contagious. *Cognition and Emotion*, 30(1), 101–116. doi 10.1080/02699931.2015.1018143. **ABS.** In 68 and 27 task groups, group pride spread between members, and members adjusted more to those they saw as more influential. Pride in oneself did not spread.
 
-**Strength: two small studies in one paper, plus indirect support.** The power questionnaire was weak (reliability .56). Among roommates the pattern did not hold for positive emotion.
+**Strength: two small studies in one paper, plus indirect support.** The power questionnaire was weak (reliability .56). Among roommates the pattern did not hold for positive emotion; among couples the difference was not significant for negative emotion.
 **Does not show:** that the stronger one never moves; that power causes it.
 
 ### R07.4 Newlyweds did not grow alike in emotion
@@ -77,7 +79,7 @@ Quotes: "roommates had internalized a similar style of emotionally responding to
 
 **Numbers.** Emotion likeness .59 → .58, t(150) = 1.03, not significant. Personality .42 → .44, d = .38, which the authors call "quite small". "On average, couples converged in self-reported personality but not emotional experience" (p. 42). Couples picked at random reached .55 to .56 on the same emotion measure, so most of the .59 is simply that people feel alike in such talks. Couples who did come closer were more satisfied (β = .29), but the reverse direction fitted as well.
 
-**Strength: single study, four times the size of R07.1, null on the main point.** The authors suggest the 2003 effect may belong to the early part of a relationship. That is a guess, not tested. This paper is often cited as showing emotional convergence. For the average couple it shows the opposite.
+**Strength: single study, four times the size of R07.1, null on the main point, but not the same measure: here likeness is the match of two people's patterns over 160 ratings, which even strangers share at .55. It is not a replication of R07.1.** The authors suggest the 2003 effect may belong to the early part of a relationship. That is a guess, not tested. This paper is often cited as showing emotional convergence. For the average couple it shows the opposite.
 
 ### R07.5 Housemates placed together at random: dwelling on low mood passes over, a little
 
@@ -96,7 +98,7 @@ Quotes: "roommates had internalized a similar style of emotionally responding to
 
 **Who.** 1,641 students at two universities with an assigned roommate. First measured *before* arrival, again 7 to 8 months later.
 
-**Numbers** (Table 2; effect of the roommate's earlier level, in SD per SD). Happiness −.020 (SE .028). General distress .049 (.030). Depression .012 (.031). Anxiety .053 (.027, p = .05). "The null results for depression and happiness are precise zeros in the sense that the 95 percent confidence intervals include only small effects (upper bounds of 0.07 and 0.04)" (manuscript p. 15). Allowing for the number of tests, "we would not be able to reject the null hypothesis of no contagion" (p. 22). Closeness and time spent together made no difference.
+**Numbers** (Table 2; effect of the roommate's earlier level, in points per point on the same scale). Happiness −.020 (SE .028). General distress .049 (.030). Depression .012 (.031). Anxiety .053 (.027, p = .05). "The null results for depression and happiness are precise zeros in the sense that the 95 percent confidence intervals include only small effects (upper bounds of 0.07 and 0.04)" (manuscript p. 15). Allowing for the number of tests, "we would not be able to reject the null hypothesis of no contagion" (p. 22). Closeness and time spent together made no difference overall. Taken by gender, depression passed between men (.088, p = .03) and not between women (−.059); the authors call subgroup results exploratory.
 
 **Strength: single study, the strongest design and size in this field.** Its answer for average mood is: next to nothing.
 **Does not show:** anything about response to an event. It measured how people had been feeling lately. So it does not directly contradict R07.1, but it caps how far shared life moves the average level.
@@ -155,10 +157,10 @@ Quotes: "roommates had internalized a similar style of emotionally responding to
 
 **Who.** 59 pairs of students, strangers, 83% women; one 10-minute video talk a week for six weeks.
 
-**Numbers.** How far a talk moved a person's feeling, in any direction: 60.7 at the first meeting, then 53.2, 49.2, 51.5, 50.7, 46.1 (b = −2.3 a session, p = .021; spread about 33, so about 0.4 SD in all, my arithmetic). Closeness rose from 34 to 55 of 100. After the talks the two were further apart in feeling at the end than at the start (38 → 53, p = .006). "Participants were less emotionally swayed by the conversations at the end of the study than they were at the beginning" (preprint p. 17). *Between* pairs the reverse held: closer pairs moved each other more (b = .29 to .32).
+**Numbers.** How far a talk moved a person's feeling, in any direction: 60.7 at the first meeting, then 53.2, 49.2, 51.5, 50.7, 46.1 (b = −2.3 a session, p = .021; spread about 33, so 0.45 SD from first to last talk, 0.34 SD by the fitted slope, my arithmetic). Closeness rose from 34 to 55 of 100. After the talks the two were further apart in feeling at the end than at the start (38 → 53, p = .006). "Participants were less emotionally swayed by the conversations at the end of the study than they were at the beginning" (preprint p. 17). *Between* pairs the reverse held: closer pairs moved each other more (b = .29 to .32).
 
 **Strength: single study.** Fading novelty or tamer topics could do it. Nobody met a new partner afterwards, so whether they were steadier in general is unknown.
-**Shows:** the one direct look at whether being moved by the same person repeatedly changes how much one is moved. Direction: steadier, most of it by the third meeting.
+**Shows:** the one direct look at whether repeated talks with the same person change how far each talk shifts one's feeling. Direction: less, most of it by the third meeting. The shift was on average a lift in mood, and the shrinking lift is as large as the whole effect, so "the talks cheered them less" fits as well as "they became steadier".
 
 ### R07.13 Living or being together longer does not tie couples' feelings more tightly
 
@@ -189,11 +191,11 @@ Students' brain responses to film clips were recorded about 3 days after arrival
 ## 3. Answers to the eight questions
 
 1. **What changes, and in which direction?** Possibly the felt and shown response to a shared event (R07.1, R07.2) and a habit of dwelling on low mood (R07.5). The direction is *toward the other*, so it can be up or down. Average happiness: no (R07.6). Emotional traits: no (R07.9). Faces: no (R07.10).
-2. **Easier to move, or steadier?** One study: steadier toward that person over six meetings (R07.12). Against it, closer pairs move each other more than less close ones do. Those two can both be true: one compares pairs, the other follows a pair over time. Coupling does not tighten with years (R07.13). Nothing found says that living together makes a person easier to move in general.
+2. **Easier to move, or steadier?** One study: each talk with the same person shifted feelings less over six meetings, which may only be a smaller lift in mood (R07.12). Against it, closer pairs move each other more than less close ones do. Those two can both be true: one compares pairs, the other follows a pair over time. Coupling does not tighten with years (R07.13). Nothing found says that living together makes a person easier to move in general.
 3. **How long to build up?** Seen by 3 months (R07.5) or by the end of the first autumn (R07.7), no larger at 6 to 7 months. Couples together for years show little (R07.4, R07.8). This fits "early, then level", but no study measured the curve.
 4. **Does it last?** This field does not say for responses. Films in separate rooms (R07.2) show it does not need the other's presence *that hour*. Divorce data (R07.14) suggest most likeness goes and a little stays.
 5. **Only toward that person?** In R07.2 the films had nothing to do with the roommate, so the likeness was not only toward each other. In R07.12 only the one partner was tested. No study tried new company.
-6. **How large?** Small. Roommate effects run from 0 to .17 SD per SD of difference between the two (R07.5, R07.6), up to .25 in close pairs, same time only (R07.7). One's own earlier level counts for .4 to .5. The gap between partners shrank by about a quarter of its spread in 6 months (R07.1).
+6. **How large?** Small. Roommate effects run from 0 to .17 per unit of difference between the two (R07.5; R07.6 in points per point on the same scale), up to .25 in close pairs, same time only (R07.7). One's own earlier level counts for .4 to .5.
 7. **Good and bad alike?** For responses, about alike (R07.1, R07.2). For lasting mood, happiness did not pass over and anxiety barely did (R07.6). Badly matched couples may come closer in stress (R07.11).
 8. **What does it depend on?** Having less power (R07.3). Closeness: yes in R07.7 and between pairs in R07.12, no in R07.6. Being new to each other: suggested, not tested. Being chosen is not needed, since assigned roommates show it. How often, how strong, how predictable, how spaced: this field does not say.
 
@@ -201,7 +203,7 @@ Students' brain responses to film clips were recorded about 3 days after arrival
 
 | What changes | By what | Size | Time to build up | Time to fade | Finding | Strength |
 |---|---|---|---|---|---|---|
-| Gap between partners in felt response to an event | dating, both present | 0.78 → 0.63 on 0–8 (about a quarter SD of gaps) | seen at 6 months | | R07.1 | single, small, contested by R07.4 |
+| Gap between partners in felt response to an event | dating, both present | 0.78 → 0.63 on 0–8, not reliable (p = .11) | seen at 6 months | | R07.1 | single, small, contested by R07.4 |
 | Likeness in felt response, together | sharing a room | r .02 → .55 | seen at 9 months | | R07.1 | single, small |
 | Likeness in felt response, apart | sharing a room | r .29 against −.18 at random | seen at 7 months | | R07.2 | single, one session |
 | Likeness in shown response, apart | sharing a room | r .43 against −.15 at random | seen at 7 months | | R07.2 | single, one session |
@@ -212,7 +214,7 @@ Students' brain responses to film clips were recorded about 3 days after arrival
 | Average anxiety | roommate's anxiety | .05 | 7 to 8 months | | R07.6 | borderline |
 | Depressive symptoms, close pairs | roommate's, same time | .25 then .22 | by the end of autumn, no growth to spring | | R07.7 | cause unclear |
 | Fall of cortisol after a quarrel, gap | early marriage | about 18% smaller | 15 to 18 months | | R07.11 | single |
-| How far one is moved by one person | six short weekly talks | about 0.4 SD *less* | mostly by the third meeting | | R07.12 | single |
+| How far one is moved by one person | six short weekly talks | 0.34 to 0.45 SD *less*, possibly only less lift | mostly by the third meeting | | R07.12 | single |
 | Moving in step in life satisfaction | end of the marriage | .64 → .20 | | within 1 to 4 years | R07.14 | single |
 
 ## 5. What must not be concluded
@@ -236,3 +238,7 @@ Students' brain responses to film clips were recorded about 3 days after arrival
 **Opened, adds little.** Sjaarda and Kutalik 2023 (doi 10.1038/s41562-022-01500-w), about 50,000 British couples, mostly bodily and health traits: "we could not find strong evidence for couple convergence over time". Wünsche, Weidmann and Grob 2020 (doi 10.1037/pspi0000228): in German couples, a partner's better year goes with a slightly better next year of one's own (0.04 per point).
 
 **Not opened at all.** Studies of perceived convergence during the COVID period (doi 10.1177/02654075231215270).
+
+## Added by the checker
+
+- Jasini and others (2024), doi 10.1177/19485506231190699: in over 3,000 minority pupils, having majority friends predicted a closer match to the majority's pattern of feelings a year later (β = .12 and .09 with friends named by both); R12 has it. Read: the checker's own copy (extent not stated).
