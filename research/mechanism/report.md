@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-29T11:20:02Z, after round GX; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
+## Summary: where the search stands (updated 2026-12-29T12:08:09Z, after rounds GY, GZ, HA and HB; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,11 +11,11 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status: you have rejected the page of rules (2026-12-29, evening); four rounds now run side by side (below). What stands so far: her inner life has a fifth joint form** (inner-life.md): three numbered lines and a fourth that explains them, six rules (were twelve), fourteen assignments on a ruler on which the form before has fifteen. New in it: **what she feels changes how long she stays at something;** she looks forward to a return she trusts; she can like a thing because it goes well and be proud of what is hard. **It is shorter, but still not as short as you asked.** One critic wrote it; nobody has checked it. Round GY works on what is still missing: *what* she turns to when low, what stays of things she swallows, how someone becomes the one loved, and what a parting does. Nothing was trained and no data was opened.
+**Status: the page of rules is gone.** After your criticism of 2026-12-29 four rounds ran side by side (48 designs, 24 critiques). Out of them came **four short forms of her inner life, each at most three equations, with no rule in words and no situation named** (Report 201; the pages lie in candidates/op-round-GY, -GZ, -HA and -HB). They are not joined, and each is carried on by a round of its own (HC, HD, HE, HF). The old joint form with its rules (inner-life.md) is history. **What is not solved:** the chosen numbers have moved out of the lines into the table of the needs, where 50 to 120 sizes and speeds have no source. No critic has seen the four pages. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
-**What still separates the design from the Goal:** what she feels changes how long she stays, and not what she turns to. What she swallows is gone the next morning. A parting weighs like a missed breakfast, and nothing says how someone new becomes the one she loves. She cannot tell herself a story, know why something happened, find anything funny, or hold something to be right. Kindness, anger, pain and a no cannot be read from outside yet, so a calm friend and an angry one are the same to her today. Who she is to begin with is open.
+**What still separates the design from the Goal:** in none of the four forms does she find anything funny, feel sorry for a harm, worry, or think of something that nothing around her recalls. One person is not yet irreplaceable to her. Kindness, anger, pain and a no cannot be read from outside yet, so a calm friend and an angry one are the same to her today. Who she is to begin with is open.
 
 ### The operation the search carries on (after round GR; also in operation.md)
 
@@ -179,25 +179,22 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GX
+### The candidates after rounds GY, GZ, HA and HB
 
-| | The idea | Ruling |
-|---|---|---|
-| **The joint form** (inner-life.md, section 1) | one question asked of everything that comes to her: *what would weigh on me if this were so?* The answer steers her hand, holds her mind, and is what she feels | **base** |
-| Reading a look (GX2, critic-CCGX4.md, A1) | a look is as kind as what they did when they looked so | asleep: needs a thing both can change |
-| Low mood steers harder (critic-CCGX1.md, 6) | when she is low, what lifts counts more | asleep: needs a second finding |
-| Stories; "still"; told things; an old piece seen differently | inner-life.md, sections 1 and 9 | asleep |
-| Company gives go (GX8) | being with someone livens her | reserve |
-| For the reading part | *today* in two parts; GR6 A; the signs of kindness, pain and a no (GW10) | reserve |
+| | The thought | Its greatest weakness | Carried on in |
+|---|---|---|---|
+| **GY** the old form, bared | a moment keeps what has become of her since; that is what she feels, expects and is in the mood of | a hundred good evenings, all alike, weigh as much as one | HE |
+| **GZ** the ground that gives | what lifts her out of ease bends the ground under her | going back the same way leaves nothing; needs a real round | HC |
+| **HA** the others within | someone lives on in her as what came next | no mood that lasts, nobody is dear | HD |
+| **HB** wants that live | the difference between her life read with and without her needs | no line can tell a slight or a loss; about 120 blanks | HF |
 
-### The main findings of round GX
-- **People who know but do not feel leave off too late** (small patient studies, mostly read as abstracts). Two designers by different roads came to the same term: a moment is measured against the last hours. Both began from the same base, so that is no proof. No source shows that *feeling* is what is compared.
-- **She cannot hold herself in a mood by it** (a one-line proof): what she feels keeps her at most an hour and a quarter longer for each step her mood rose there.
-- **No constant price keeps a no that stands without end.** With something that tempts once an hour a week breaks it with chance .98. A year at a risk of one in a hundred would need six times the price. Only a bar keeps it, and the bar is shorter to write.
-- **Choosing, thinking and feeling are one question, but not one draw:** a bid just missed must make her expect less without making bidding lie nearer.
-- **Missing someone takes liveliness, but it does not grow over eight hours** (30 women, one experiment; boredom carries 45 % of it). Whether tiredness grows is open.
-- **Her ways would have frozen in her first years;** people who move change most of what they buy.
-- **Living beside someone does not by itself teach their signs** (carers of deafblind people, very small study).
+The former joint form (inner-life.md) is no longer a candidate; what it knew about people stays in the evidence files.
+
+### The main findings of rounds GY, GZ, HA and HB
+- **Why rules had crept in:** a moment did not keep what it had done to her, so somebody had to say it for every situation.
+- **Six faults that most designs share** (Report 201, section 4); foremost: a memory that counts how often and not how it went makes a refusal strengthen asking.
+- **A chosen number does not vanish by being moved into the needs.** Everybody now has to count the blanks as well.
+- **Wanting is the difference between two readings of one life.** Two designers with different fields came to it by themselves; for small gains it is the same as a covariance another one found.
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -981,14 +978,109 @@ $$
   - *When a harm has two reasons, each enough: is it hers whole, half, or not?*
   - *How much of her ways may be hers alone?* As written: seven tenths.
 
-### What runs now: four rounds side by side (since 2026-12-29, evening; design only)
-You wrote that the inner life has drifted back into hand-coding. That is right, and it was my doing: I let rule after rule in. From now on: no rule for any situation, no chosen numbers; given are only the needs and what is inborn. Round GY as first briefed was stopped.
-- **GY** takes the present form and works its rules away.
-- **GZ, "the ground that gives":** she is one living net; what she lives through wears its way into it.
-- **HA, "the others within":** whoever she lives with goes on living in her and answers there; feeling is how it stands among them.
-- **HB, "wants that live":** the needs are light and water; what grows on them are her wants, which sprout, compete and starve.
+### What runs now: four follow-up rounds (since 2026-12-29, 21:00 KST; design only)
+Each takes one of the four pages further, with 12 designers and 6 critics. The thought must stay; the lines may be rewritten thoroughly.
+- **HC, "the way round"** (from GZ): does she ever really go round, and what would change her if she does not?
+- **HD, "what came next"** (from HA): what lasts for days, how someone becomes dear, what brooding leaves.
+- **HE, "what has become of me since"** (from GY): what a moment should weigh, so that ten refusals teach and ten faithful years are not forgotten.
+- **HF, "a life read twice"** (from HB): how something comes to mean a slight or a loss, and where joy is if wanting is a difference.
 
-The three fresh rounds do not know the present form. Each has 12 designers from fields of their own and 6 critics, who hold every design against a list of life's situations that no designer is shown.
+In every round one designer works only on the numbers without a source, one on how it is learned, and one starts again from nothing.
+
+## Report 201: four rounds side by side: her inner life without a page of rules (2026-12-29)
+
+*Written 2026-12-29T12:08:09Z.*
+
+**For you:** nothing to decide. *Your criticism was right, and more so than I had thought:* the old form had about 104 rule clauses by the critic's count (64 by the designer's), at least 17 named situations and 38 open or hidden numbers.
+
+Written by the coordinator from 24 critiques and four summary pages. One critic per design. No critic has seen the pages themselves. The coordinator read the four pages whole and the critiques in part, and redid two calculations (the refusals on the pages of GY and HB) and one step of algebra (that small rounds leave only the cube of their size, round GZ). They hold. *All shares and percentages below come from made-up examples. They show which way something goes, not how large it is.*
+
+### 1. What is left without rules
+Four short forms, each at most three equations, no rule in words, no situation named. They are not joined; each is carried on by a round of its own.
+
+| Round | The thought | Page |
+|---|---|---|
+| **GY** the old form, bared | A moment keeps what has become of her since. If things look lighter than just before, that is a good feeling; where she knows nothing she expects what has lately become of her, and that is her mood | op-round-GY/GY-the-page.md |
+| **GZ** the ground that gives | What lifts her out of ease bends the ground under her, and coming down bends it back. What stays is what was different on the way back | op-round-GZ/GZ-the-page.md |
+| **HA** the others within | Someone lives on in her as what came next. A lived moment is called up whole, with her deed and the answer in it, and what is really there corrects it | op-round-HA/HA-the-page.md |
+| **HB** wants that live | Her life is read twice, once as somebody with her needs and once as somebody without them; the difference is what she wants. It is measured not in minutes but in how much it moved her | op-round-HB/HB-the-page.md |
+
+**Why the old form needed rules** (CCGY6): a moment did not keep what it had done to her. So somebody had to say it for every situation.
+
+### 2. What came out by itself, somewhere
+- *A no.* She sometimes does not listen. It hangs on what she lacks, on what came of it with this person and on habit. On the page of GY ten refusals lower her pressing (.67 to .39); on the page of HA nine cheap ones in a row still raise it (.25 to .53), and nine costly ones lower it (.85 to .16); on the page of HB asking is worth less than nothing after 4 noes when she lacks little, and after about 18 when she lacks twice as much.
+- Disappointment when somebody does not come; an old evening that returns whole; missing someone; being wrong about what she lacks; a kind day after a bad week; growing used to someone; a stranger who becomes familiar.
+- *Sulking and hurting can pay for her* in nearly all designs, once they have worked. That is as in people and is reported, not struck out. What should speak against it is that another's pain reaches her, and in most lines a need that is quiet has no say.
+
+### 3. What does not come out anywhere yet
+Anything funny. Being sorry for a harm. What she kept to herself (half, in HB7). One person who is irreplaceable. A thought that nothing here recalls. Worry.
+
+### 4. Six faults most designs share
+1. A memory that counts how often and not how it went: refusals make her press more (GY3, GY5, GY8, GY11, HA1, HB6).
+2. A row for every split second: length outweighs weight (HB4, HB8, HB12).
+3. A teacher without a sign: harm and pressing are engraved like kindness (GZ4, GZ5, GZ10).
+4. The imagined counts as lived (HA3, HA4, HA12, HB1).
+5. Late effects are missed.
+6. *The chosen numbers have moved, not gone.* The lines hold one to four; the table of needs under them has fifty to a hundred and twenty sizes and speeds without a source. In one example (GY6) only about .14 of a spread of .49 came from what she had lived.
+
+These six stand in the briefs of the next rounds.
+
+### 5. The rulings
+| Designs | Critic | Ruling |
+|---|---|---|
+| GY1 the no | CCGY1 | **core**, repaired |
+| GY2 a harm of hers | CCGY1 | thought: one memory asked for both chairs; remorse does not come out |
+| GY3 what lies ahead; GY4 what a look feeds | CCGY2 | thoughts: a stretch tried on today's body; a learned look lends and does not feed |
+| GY5 what she begins with | CCGY3 | thought: blank rows, renaming in training |
+| GY6 the numbers | CCGY3 | **core for choosing and staying**; left out of the page |
+| GY7 the table | CCGY4 | thought; the needs table stays necessary |
+| GY8 one line | CCGY4 | **core on condition**; left out of the page, "the greatest loss" |
+| GY9 mood and home | CCGY5 | thought: mood without a store of its own |
+| GY10 the bare lines | CCGY5 | **core**, repaired; trunk of the page |
+| GY11 the training; GY12 everything hand-made | CCGY6 | thought: needs switched on in training; the count kept, the lines struck |
+| GZ1 river beds; GZ2 paths | CCGZ1 | thoughts; GZ2's first line and its marking stand in Piray and Daw 2021 |
+| GZ3 practised hands; GZ4 that it mattered | CCGZ2 | thoughts: what was always the same must hold; the used-up mark |
+| GZ5 the night; GZ6 bone and muscle | CCGZ3 | thoughts: the night as the same lines with nothing answering; only what is dragged against its pull changes |
+| GZ7 embryos | CCGZ4 | struck as a core: loss heals in weeks |
+| GZ8 language | CCGZ4 | thought: one ground read forwards and backwards |
+| GZ9 materials; GZ10 the newborn | CCGZ5 | thoughts; GZ10's line 3 struck, its table was wrong (84 %, not 18 %) |
+| GZ11 the moment itself | CCGZ6 | thought: a wish is the ground leading against a world that holds |
+| GZ12 the shortest | CCGZ6 | **core**, two repairs; trunk of the page |
+| HA1 figures; HA2 invisible friends | CCHA1 | thoughts: every moment has an owner; a newcomer takes an old seat |
+| HA3 the dead who stay | CCHA2 | **core** if line 2 is rewritten; in the page |
+| HA4 talk inward | CCHA2 | thought: two seats with unequal votes |
+| HA5 actors | CCHA3 | thought: perceiving him and acting against him claim one body |
+| HA6 couples | CCHA3 | **core**, repaired; left out of the page (a fourth line) |
+| HA7 still face; HA8 two bodies | CCHA4 | thoughts: life read with and without needs; someone within as a body |
+| HA9 playing against oneself | CCHA5 | thought: one stock for all chairs |
+| HA10 different with each | CCHA5 | **core** if repaired; left out of the page |
+| HA11 her body as one of them | CCHA6 | thought: what had no outside does not count as lived |
+| HA12 the shortest | CCHA6 | **core**; frame of the page |
+| HB1 what they live on; HB2 a wood | CCHB1 | thoughts: wanting as a covariance; upkeep undivided, food divided |
+| HB3 guests | CCHB2 | thoughts: the lack kept in the moment; weight by how much moved |
+| HB4 without a boss | CCHB2 | **core**, two repairs |
+| HB5 cravings | CCHB3 | thought: rooted in what fell quiet on average |
+| HB6 a hobby | CCHB3 | **core**, one repair |
+| HB7 many voices; HB8 tunes | CCHB4 | thoughts: what was not done stays with its moment; liking becomes longing |
+| HB9 gardeners | CCHB5 | thoughts: only an awake want can die |
+| HB10 two wants, one person | CCHB5 | **core**, three repairs |
+| HB11 shared wants | CCHB6 | thought: bare ground, watershed |
+| HB12 the shortest | CCHB6 | **core** on condition |
+
+**The page of HB** joins HB4, HB6 and HB10. HB12 is left out: it pays whatever was awake and not what she did. About 120 blanks, and no line can tell that something was a slight, a hindrance or a loss.
+
+### 6. What I had passed on to you and take back
+- *"His no would be ignored in 7 to 56 of 100 cases, mostly by their shared past"* (GY6): the sums are right, but only about .14 of the .49 comes from what was lived.
+- *"She goes on after a no in 29 to 84 %"* (GY3): in the same design ten more cold refusals raise it.
+- *"The thought of him comforts, the thought of bread does not"* (HA11): that follows from how the outside of company was defined, not from the lines.
+- *"Eight friendly evenings make her less pushy"* (GZ10's table): more pushy, by its own lines.
+- *"Mood for free, fitting a diary study"* (GY9): the thought stays; the number fits other studies only in part.
+- *"He draws her more, the more they have had together"* (GZ12, 4c): he draws weakly when there and about six times as strongly when away.
+
+### 7. Conduct
+- Trimming, counting or reading by small scripts, against the rule: GZ7, HB8, CCHA4, CCHA6, CCGY6, CCGY3, CCGZ2 (reading). All said so themselves; no result was worked out by a program. The new briefs loosen the word limit, so that nobody has a reason to trim.
+- Several requests or several sums in one command: GZ3, HB8, GY4, GY9, HB6. CCGZ2 ran one read-only git status.
+- Newly refused sites: learnmem.cshlp.org, www.apidologie.org, revistas.unam.mx, digitalcommons.colum.edu, tara.tcd.ie, repository.wellesley.edu, digitalcommons.unomaha.edu.
 
 ## Report 200: round GX done: what she feels does something, and the form is shorter (2026-12-29)
 

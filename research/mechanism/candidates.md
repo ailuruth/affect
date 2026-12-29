@@ -2442,3 +2442,48 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GX10 what is a mood for | CCGX1 | **in**, with GX4 | its guard for the no leaked, as did GX4's |
 | GX11 something funny | CCGX6 | struck | nearly every ordinary moment came out funny |
 | GX12 attack the form | CCGX2 | **in**, nearly all | "A fails" rests on a column that measures something else |
+
+## Rounds GY, GZ, HA and HB (candidates/op-round-GY/, -GZ/, -HA/, -HB/) (her inner life without rules; table written by the coordinator from 24 critiques, added 2026-12-29T12:08:09Z)
+
+**48 designs; critics CCGY1–6, CCGZ1–6, CCHA1–6, CCHB1–6; one page per round (GY-the-page.md, GZ-the-page.md, HA-the-page.md, HB-the-page.md); nothing trained. Report 201.**
+
+| Designs | Critic | Ruling |
+|---|---|---|
+| GY1 the no | CCGY1 | **core**, repaired |
+| GY2 a harm of hers | CCGY1 | thought: one memory asked for both chairs; remorse does not come out |
+| GY3 what lies ahead; GY4 what a look feeds | CCGY2 | thoughts: a stretch tried on today's body; a learned look lends and does not feed |
+| GY5 what she begins with | CCGY3 | thought: blank rows, renaming in training |
+| GY6 the numbers | CCGY3 | **core for choosing and staying**; left out of the page |
+| GY7 the table | CCGY4 | thought; the needs table stays necessary |
+| GY8 one line | CCGY4 | **core on condition**; left out of the page, "the greatest loss" |
+| GY9 mood and home | CCGY5 | thought: mood without a store of its own |
+| GY10 the bare lines | CCGY5 | **core**, repaired; trunk of the page |
+| GY11 the training; GY12 everything hand-made | CCGY6 | thought: needs switched on in training; the count kept, the lines struck |
+| GZ1 river beds; GZ2 paths | CCGZ1 | thoughts; GZ2's first line and its marking stand in Piray and Daw 2021 |
+| GZ3 practised hands; GZ4 that it mattered | CCGZ2 | thoughts: what was always the same must hold; the used-up mark |
+| GZ5 the night; GZ6 bone and muscle | CCGZ3 | thoughts: the night as the same lines with nothing answering; only what is dragged against its pull changes |
+| GZ7 embryos | CCGZ4 | struck as a core: loss heals in weeks |
+| GZ8 language | CCGZ4 | thought: one ground read forwards and backwards |
+| GZ9 materials; GZ10 the newborn | CCGZ5 | thoughts; GZ10's line 3 struck, its table was wrong (84 %, not 18 %) |
+| GZ11 the moment itself | CCGZ6 | thought: a wish is the ground leading against a world that holds |
+| GZ12 the shortest | CCGZ6 | **core**, two repairs; trunk of the page |
+| HA1 figures; HA2 invisible friends | CCHA1 | thoughts: every moment has an owner; a newcomer takes an old seat |
+| HA3 the dead who stay | CCHA2 | **core** if line 2 is rewritten; in the page |
+| HA4 talk inward | CCHA2 | thought: two seats with unequal votes |
+| HA5 actors | CCHA3 | thought: perceiving him and acting against him claim one body |
+| HA6 couples | CCHA3 | **core**, repaired; left out of the page (a fourth line) |
+| HA7 still face; HA8 two bodies | CCHA4 | thoughts: life read with and without needs; someone within as a body |
+| HA9 playing against oneself | CCHA5 | thought: one stock for all chairs |
+| HA10 different with each | CCHA5 | **core** if repaired; left out of the page |
+| HA11 her body as one of them | CCHA6 | thought: what had no outside does not count as lived |
+| HA12 the shortest | CCHA6 | **core**; frame of the page |
+| HB1 what they live on; HB2 a wood | CCHB1 | thoughts: wanting as a covariance; upkeep undivided, food divided |
+| HB3 guests | CCHB2 | thoughts: the lack kept in the moment; weight by how much moved |
+| HB4 without a boss | CCHB2 | **core**, two repairs |
+| HB5 cravings | CCHB3 | thought: rooted in what fell quiet on average |
+| HB6 a hobby | CCHB3 | **core**, one repair |
+| HB7 many voices; HB8 tunes | CCHB4 | thoughts: what was not done stays with its moment; liking becomes longing |
+| HB9 gardeners | CCHB5 | thoughts: only an awake want can die |
+| HB10 two wants, one person | CCHB5 | **core**, three repairs |
+| HB11 shared wants | CCHB6 | thought: bare ground, watershed |
+| HB12 the shortest | CCHB6 | **core** on condition |

@@ -269,3 +269,16 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **What she cannot read may not harm her, and may not hide her own harm either** (GX2, CCGX4).
 - **Price or bar, A, B or C′ are the operator's.** Every part must work under each (coordinator).
 - **Fourteen assignments on the ruler of inner-life.md, section 1, is the ceiling.**
+
+**New regime since 2026-12-29, evening (operator).** What stands above about counting assignments, price or bar, and choices A, B and C′ is history.
+- **No rule in words, no named situation, no chosen number.** Three equations and a table of signs. Given are only the needs as published and what is there at first touch.
+- **Every number says where it comes from:** trained, lived or inborn. Blanks are counted too, those in the table of the needs included; an operation hidden in a letter counts.
+- **His no is not a bar.** That she sometimes does not listen is reported, not scored; the same holds for sulking or hurting that pays once it has worked.
+
+**Six faults to be met or named (rounds GY to HB, 2026-12-29)**
+- **Doing alone must not strengthen:** put ten refusals in a row through the lines (GY3, GY5, GY8, GY11, HA1, HB6).
+- **Duration is not weight:** one row per split second lets dull hours drown what mattered (HB4, HB8, HB12).
+- **A teacher needs a sign,** or harm is engraved like kindness (GZ4, GZ5, GZ10).
+- **The imagined must not count as lived** (HA3, HA4, HA12, HB1).
+- **Late effects must reach the deed.**
+- **Say how much of a difference is lived** and how much hangs on a size nobody has (GY6: .14 of .49).
