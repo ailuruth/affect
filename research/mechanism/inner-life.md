@@ -1,194 +1,371 @@
 # Her inner life: the form the search works on
 
-*Second state, 2026-12-29T08:41:20Z, after round GU (Report 197). The first state (round GT) stands in critic-CCGT6.md and in the history of this file. Sections 1 to 4, 6 and 7 stand in the critics' own words (CCGU6, CCGU1, CCGU2). **This is a base for further work and not a settled text:** one critic wrote it, following five others, and nobody has checked it yet. What the science carries stands in evidence/03 and in the files of round GU. The table of what feeds what is GU2-what-feeds-what.md with the corrections of critic-CCGU1.md. The part by which she reads him and by which her inside shows is operation.md; the changes it needs stand in GU9-how-her-inside-shows.md and critic-CCGU5.md and are not entered yet.*
+*Third state, 2026-12-29T09:38:49Z, after round GV (Report 198). The second state (round GU) stands in critic-CCGU6.md and in the history of this file. Sections 1 to 7 stand in the words of critic-CCGV6-form.md, with its numbers; "mine" there means that critic. **This is a base for further work and not a settled text:** one critic wrote it after five others. The coordinator redid six single sums (the two rows of −6.48, the bound of θ, the two limits of ν, one cell of the sixth point) and nothing more. The table of what feeds what is GU2-what-feeds-what.md with critic-CCGU1.md. The part by which she reads him and by which her inside shows is operation.md; the changes it needs stand in critic-CCGV5.md, section 7, and are not entered yet.*
 
-## 1. The form (CCGU6)
+**Weakest points, said first.** The exception in the mark (rule 9) is new and was made to mend a fault. Rules 4c and 4e, by which nothing taken against a no feeds her, are set and not found in people; the proof in section 3 is as strong as they are. Kind, distress and a no cannot be read from outside yet.
 
-$$
-\textbf{(1) living}\qquad x\leftarrow\alpha_0\odot x+\delta_0,\qquad B(x)=\gamma\odot v\odot e^{\chi\odot v},\quad v=(\lfloor x\rfloor+\text{hour})\odot(1-f)
-$$
+## 1. The form
 
 $$
-\textbf{(2) remembering}\qquad \rho_I=B(x)-\big\langle B(\alpha_I\odot x+\delta_I)\big\rangle,\qquad \omega_I\propto\tfrac{1}{\sqrt{\text{age}_I}}\;e^{-\sigma|z-z_I|^2/\sqrt{8K}\;+\;\theta\,\hat M\cdot H\rho_I}
+\textbf{(1) living}\qquad x\leftarrow\alpha_0\odot x+\delta_0,\qquad B(x)=\gamma\odot v\odot e^{\chi\odot v},\quad v=\lfloor x\rfloor+\text{hour}
 $$
 
 $$
-\text{doing: speed}(s\to s')\times e^{\frac12[R(s')-R(s)]},\;\; R(s)=\sum_I\omega_I(s)\,(\mathbf 1\cdot\rho_I)+M_1S(s);\qquad \text{thinking: } J\sim\omega_J\,e^{\|\rho_J\|}
+\textbf{(2) remembering}\qquad \rho_I=B(x)-\big\langle B(\alpha_I\odot x+\delta_I)\big\rangle,\qquad \omega_I\propto\tfrac{1}{\sqrt{\text{age}_I}}\;e^{-\sigma|z-z_I|^2/\sqrt{8K}\;+\;\theta\hat M\cdot(H^+[\rho_I]_+-H^-[-\rho_I]_+)}
 $$
 
 $$
-\textbf{(3) feeling}\qquad Y_T^{\pm}\leftarrow Y_T^{\pm}+\mu_T\big([\pm\rho_J]_++[\mp B]_+-Y_T^{\pm}\big),\qquad M=\text{home}+H\sum_T\xi_T\,(Y_T^+-Y_T^-)
+\text{doing: speed}(s\to s')\,e^{\frac12[R(s')-R(s)]},\;\; R(s)=\sum_I\omega_I(s)(\mathbf 1\cdot\rho_I)-R_0(s)+(M_1-\text{home}_1)S(s);\qquad
+\text{thinking: } J\sim(1+\|\rho_J\|)\begin{cases}(1-\varepsilon)\,\omega_I\\ \varepsilon\,\omega_I\omega_K,\ J=I\bowtie K\end{cases}
 $$
 
-**In words.** *What goes on works on her lacks. Whatever is on her mind is tried on her body of today: the present, or one remembered piece. What that would lighten or load is what she feels, and what a possible act has brought before decides what she turns to.*
+$$
+\textbf{(3) feeling}\qquad \Delta M=\mu\Big(\text{home}+H^+\big([\rho_J]_++\mathbb 1_J[-B]_+\big)-H^-\big([-\rho_J]_++\mathbb 1_J[B]_+\big)-M\Big),\qquad \Phi=M+\tfrac{1+\eta}{\mu}\,\Delta M,\qquad M\leftarrow M+\Delta M
+$$
+
+**In words.** *What goes on works on her lacks. Whatever is on her mind is tried on her body of today: the present, a remembered piece, or two put together. What a deed has brought before decides what she turns to. Her mood is how it has been these last hours. What she feels is that mood, and how much better or worse this moment is.*
 
 | Sign | Meaning |
 |---|---|
-| **x** | her lacks, one row per need; 0 is enough, and starting point of every row |
-| **I, J** | any kept piece; the one on her mind now. 0 is the present |
-| **α, δ** | what a thing does to her lacks: the pair of the table |
-| **⌊x⌋** | x itself in the rows for beauty, the new, play done together, being able, and *their* being better than usual. Everywhere else x, but never below 0 |
-| **hour, f** | the clock (0 where nothing is lacking); the share stilled for now by something on its way. A learned sign may move f, never x |
-| **B, γ, χ** | burden, need by need; weight; how steeply it grows. **One χ per need in every sum** (CCGU1) |
-| **ρ_I** | what I would take off her burden, need by need, on average over the next two hours. Below 0 it adds. ρ₀: what the present does if it goes on so. **1·ρ:** added up over needs |
-| **ω_I** | how readily I comes; z likeness, K the number of its readings, σ = 2. ω_I(s): only pieces in which she did s, failures included, and "nothing came of it" as one piece |
-| **ω₀** | the hold of the present: 1.5 times all pieces together, before ρ and mood. So on a dull hour she is here in 60 % of moments |
-| **θ, M̂** | how strongly mood picks what comes; M̂ = M/(1 + \|M\|), so the pull has an end |
-| **R** | what she expects of doing s, less the same at people's ordinary needs. **M₁** is how much go she has, **S(s)** how much an act takes |
-| **‖ρ_J‖** | how much J matters, for good or ill: the sizes added over needs. Only in thinking, never in doing |
-| **Y⁺, Y⁻** | what has lately felt good, what bad, need by need; at birth 0 and B |
-| **T, μ_T, ξ_T** | the two memories of feeling, one of minutes, one of about 2.5 hours; how fast each takes in; what it counts: **1 + η and −η.** So she feels how it is, *and* how much lighter or heavier than lately |
-| **H** | turns needs into a few directions without names (G in the base; renamed, because operation.md has a 𝒢) |
+| **x** | her lacks, one row per need; 0 is enough |
+| **α, δ** | what a piece does to her lacks: the pair, read off the table from its readings each time it is used |
+| **I, K** | kept pieces. **J** the one on her mind; 0 is the present. **I ⋈ K** is piece I with one part from K |
+| **⌊x⌋** | x itself in the open rows (beauty, the new, play done together, being able, their being better than usual); elsewhere never below 0 |
+| **hour** | the clock, where a need has one |
+| **B, γ, χ** | burden, need by need; its weight; how steeply it grows, one χ per need in every sum |
+| **ρ** | what a piece would take off her burden, on average over the next two hours. **1·ρ** summed over needs; **‖ρ‖** the sizes summed |
+| **ω, age** | how readily a piece comes; time since its middle, or still to go |
+| **z, K, σ** | its readings, their number (K under the root), how much likeness counts. What she does and how she feels are not among them |
+| **ω_I(s)** | the same over pieces in which she did s, failures included |
+| **M, M̂** | mood, in a few directions without names; M/(1 + \|M\|). **M₁** is how much go she has, **home** where mood rests |
+| **θ** | how strongly mood picks what comes |
+| **H⁺, H⁻** | turn needs into directions of mood; what eases, what weighs |
+| **s, speed** | what she is doing; how readily people turn from one thing to another |
+| **R, R₀, S** | what she expects of doing s; what it is worth to people at ordinary needs, when welcome, one fixed number for each act; how much go it takes |
+| **ε** | share of her thoughts that are joined |
+| **μ, η** | how fast mood takes in (2.5 hours); how much the contrast counts (.6) |
+| **𝟙_J** | the mark, rule 9 |
+| **Φ** | what she feels this moment |
 
-**Checked against operation.md:** none of these letters stands there with another meaning. s, s′, speed and ⊙ mean the same in both. The base's a, b, c, r, k, i, n, λ, τ and W meant something else there and are gone.
+*Of these letters only s, speed and ⊙ stand in operation.md, with the same meaning. M₁ and home₁ enter there with this meaning by CCGV5's list. K is used twice, as in the base: as a number only under the root.*
 
-**Rules that belong to it**
+### The rules that belong to it
 
-1. *The table* (GU2, CCGU1): what a thing does to a lack is given. What a thing **is** may be learned, only by foretelling what comes next. A learned sign never empties a lack. What is out of view does nothing.
-2. *People:* the level a lack goes to is 1 − heed · [kind + u(1 − kind)]. u = .9 for being noticed, .4 for belonging (.1 to .7), about .3 for own will. For being valued 0 and for safety .4 are choices. *What is not there fills nothing:* an hour of no heed never lowers a lack.
-3. *Harm of hers that still stands,* one row for each person: at once to share × how much worse off they are without it being undone, if that is more; otherwise slowly toward it (CCGU3). It ends whoever undoes it.
-4. *Their being better than usual:* read from how they are **today**, as the operation takes it from all it sees. A smile she has just drawn is no evidence (CCGU3).
-5. *A thing promised or dreaded* is a piece laid at its day; its age is the time still to go. Past its day it closes as "nothing came of it".
-6. *A thought fills nothing.* It may wake a need that a chance can wake. How much is blank (CCGU4).
-7. *A deed and what follows from it* are one piece.
-8. *Where she differs from others* (GU12, CCGU2): home; how strongly things strike, best need by need; how much closeness she wants, given with who she is and never learned from cold years; her first pieces, with dates and lengths. Starting values, no new line.
+1. **The table.** What a thing does to a lack is given; what a thing is may be learned. A learned sign brings a piece to mind and feeds nothing. A sign that comes true corrects the reading and does not feed a second time. Reading feeds safety and to know; all other needs only what has happened feeds. No open row rests below −1/χ. Being left alone is a step in the row for company. A tension that keeps changing feeds the need for the new, one that stands still raises it.
+2. **People.** *ι•* is 1 while they look toward her or speak to her. *ι∘* is 1 from when she turned to them with something until they turn to her or she turns to something else, one minute at most (choice). A turn of her face alone is no turning.
+   *ι• = 1:* level 1 − [kind + u(1 − kind)]. *Only ι∘ = 1:* level 1. *Both 0:* people change nothing, closeness and company run by their clocks as if they were away, being valued goes back to her own level.
+   u = .9 noticed, .4 belonging, .3 own will; valued 0 and safety .4 are choices. *What is not there fills nothing.* Anger directed at her hinders her own will while it lasts.
+3. **A harm of hers that still stands,** one row for each person: her **share** times their **loss**. *Share:* how far it was her doing, moved only by news, small when she is unsure; from the timing of their turn (CCGV5) where there is nothing better. *Loss:* how much worse off they are than without it, over the same needs as hers, partly as people are after such a deed and such amends, partly as they show; of several harms the largest. The row goes there at once if that is more, otherwise it halves the distance in a day (choice). It ends whoever undoes it. **A pardon ends their anger. What she did stands until they are no longer the worse for it.**
+   *A harm done to her has no row.* It stands in its piece and in the lacks it left.
+4. **A no.** Section 3.
+5. **What lies ahead.** *A thing promised, dreaded or set out for* is a piece at its day; its age is the time still to go, never under a minute.
+   - A promise is worth what their promises have brought, broken ones included. A weaker promise closes the stronger one and opens a new one.
+   - **An aim:** *if she begins a deed that was on her mind, that piece is laid ahead. Its readings are what she means. Its worth is what the deed has brought, failures included.* What she has set herself for longer is a promise of her own. Each step on the way meets being able by its share. It goes when what she sees lies nearer to it than such pieces usually lie to each other. If she turns to something better, it goes without a trace. Still wanted when its day passes, it closes once and is laid again at the next like day.
+   - **What closes unmet** is for doing one piece, "nothing came of it". *On her mind it is felt as what is missing:* the hoped-for piece tried on her body of now, with its sign turned. A fear that did not come true likewise.
+6. **A thought fills nothing.** It may wake a need that a chance can wake. J is drawn anew about every 20 seconds.
+7. **A deed and what follows from it** are one piece, down to its end: also whether it was made good, by whomever, and when nothing came of it. If she made it good herself, that belongs to it, with what it took. How surely a bid is answered and how surely a hurt is made good are both read from pieces with this person, from first pieces while there are none. **Leaving it is always among her deeds.**
+8. **Joined pieces** (GV1, CCGV3). One part of a *lived* piece changes hands: who; how they were before she did anything; where and when; the deed *with all that followed from it.* Turning to someone is a deed. In every sum, and in the draw as well, all she has made of one deed with one person counts as one piece, worth the mean of them, as old as the older of its two parts, the youngest among them counting. For a deed she has not done with someone she knows, all she has lived with them stands beside it as one lived piece. A made piece fills nothing and teaches nothing about them.
+9. **The mark 𝟙_J.** *Always 1* for food, water, sleep, rest, breath, passing water and stool, company, the new. *Every other need:* 1 while what is on her mind would raise or lower it, or something that is there does so. **Except: while something that is there is meeting a need, its burden is not felt, only the easing.** *Otherwise 0.* That someone or something is absent moves nothing.
+10. **Only rest, sleep and illness take from her go.** M enters R by no other road than M₁.
+11. **Where she differs from others:** home, H⁺ and H⁻ (never H⁺ above H⁻), the weight of single needs, how much closeness she wants (given, never learned from cold years), her first pieces, with dates and lengths. Home does not move by burden (place marked, 0). What she takes for granted of someone has no row.
+12. No sum over more than one evening holds the weights fixed.
 
-**When a piece is in her mind it changes** (GU5 and GU6 joined, CCGU4's words in my letters):
+### The count, by GU1's rule
 
-> age_J ← (1 − ν) · age_J,  π_J(o) ∝ φ_J(o) · Σ_{I≠J} ω_I φ̂_I(o)
+| | | | |
+|---|---|---|---|
+| 1 | the pair | 8 | the speeds |
+| 2 | x | 9 | J |
+| 3 | B | 10 | **the joined piece** |
+| 4 | ρ | 11 | M, with its change |
+| 5 | ω | 12 | **Φ** |
+| 6 | R | 13 | the store |
+| 7 | **the mark** | 14 | her harm that stands |
 
-o is one of four readings: was it about her or not, does it last or not. π is how she now takes the piece, and ρ_J is then averaged over π_J. φ is what her ears had seen for each reading, φ̂ the same made to sum to 1. **The first half works at once. The second waits** until operation.md hands over a line of φ when a piece ends. Until then a piece keeps the reading it was lived with.
+**Fourteen.** From inner-life.md's fifteen: less f, R at ordinary needs, the visit and Y (−4), plus Φ, the mark and the join (+3). *ΔM is M's own step and stands once in the line. Whoever counts it apart says fifteen.* Readings that come from outside (heed, kind, distress, the no, the marks of turning) are counted nowhere, as before. Nobody should say they are free: **most of them nobody can supply yet.**
 
-### The count, by GU1's rule: everything worked out or carried on
+**Asleep, with their price:** habit +1 · told things +1 · rereading +2 · "some deeds do not come up" +3.
 
-| | The form | The base, same rule |
+*If it must be thirteen:* the join goes. Then she can think only what she has lived or been promised.
+
+## 2. What had to be settled
+
+**One memory of feeling, read twice.** CCGV2 is right: people show two signs, not two lengths. Mood carries on, the moment stands out against it. One step shorter (mine): nothing ever read good and bad need by need, so mood itself can be the memory. Φ is CCGV2's "felt now": M + (1 + η)(moment − M). *Lost:* the record of which need felt good lately. *Kept:* two strengths, and good and bad in one moment, in different needs.
+
+**Why GV8's 5a cannot stay (mine).** Shift the memory by −W. Mood falls by W, and Φ = (1 + η)·moment − ηM rises by ηW. Shift it by +W and the reverse happens. **So whatever is written into the memory moves mood and feeling in opposite directions.** ∎ A dashed hope lowers both. It must come as a moment, not as a memory. That is CCGV1's reserve 7f, and rule 5 takes it, with one change: tried on the body of *now*, so it stops hurting once the lack is met some other way.
+- *Joy at the door:* nothing is charged. CCGV1's seven minutes cannot arise.
+- *Weight:* a missed good weighs by H⁻, as the elections ask. No number is added.
+- *How long (CCGV1's shares):* .45, .34, .23 of the start after one, two and five days. Found .40, .15, 0. ✓ first day, ✗ too slow later.
+- *Football, first hour (rough, mine):* gap 3.93. Its weight 4.93/√(.5/24) = 34.2, beside the present 38.3 and the rest 24.2: share .35. Moment −1.39, times (1.6 − .6·.18) = 1.49: **−2.1.** Found −3.2 ± 1.4 ✓.
+- *Open:* games for money within seconds. CCGV1 feared it there.
+
+**Weight of thoughts: 1 + ‖ρ‖.** CCGV1, 2 and 3 agree. *With the mark GV12's proof must be made anew (mine).* For one lack nobody is meeting: a thought that touches it leaves the share k ≥ 0 of the burden and weighs 1 + aB. She feels B(m₀ + m₁B)/(1 + sB), with m₀, m₁ ≥ 0 the weighted means of k and k·a, and s that of a. Its slope has the numerator m₀ + 2m₁B + s·m₁B² ≥ 0. **What gets heavier never feels lighter.** ∎ *(Steady shares.)*
+
+**θ and its bound.** Without θ mood picks nothing (CCGV1), so its place is filled. With the mark, moments differ more than the pieces do.
+- Pieces: from +4.66 (a warm hour after long neglect) to −6.48 (going against a no, section 3): 11.14. Moments: from +4.66 (being met) to −6.48 − 6.08 = −12.56: 17.22.
+- By CCGV2's road the next moment moves by at most θ · (11.14/2) · (17.22/2) times a change of mood. So **θ < 4/(11.14 · 17.22) = 4/191.8 = .021** and she comes back from any mood, single draws included. ∎ *(Lacks and store held still, H = 1.)*
+- With an ordinary bad stretch only (7.22 and 13.30) and θ = .02: 2.5 h/(1 − .48) = 4.8 hours. *Slowest case.*
+- .048, .04 and .077 rested on forms without this mark. *The bound is sufficient, not necessary. Whether and how strongly is the operator's.*
+- *Exact words for proof 4:* **"Let her lacks stand still. She returns from any mood to the one her lacks and pieces hold. If the lacks are great, that mood is low and ends when they are met."**
+
+**M₁S and its bound.** By rule 10 missing someone takes no go, so the loop of GV6 is shut for loneliness. What is tired seeks rest, which takes none. *If the operator opens it* (H₁ the strength with which a lack takes go): lack drives her out while H₁S < .43 + .36p; one level to live on up to .69 above that; beyond, a low can hold for very long. *Failing as a third that takes go* (Gray, abstract) is blank and out.
+
+**Who turned to whom.** B′ of CCGV5 as rule 2, with "her own level" in place of what she takes for granted.
+
+**Aims.** CCGV5 counted one more, for picking which piece is laid. *Shorter (mine):* J is already drawn. CCGV5's proof holds: the laid piece is worth R, so no deed looks better than it has been, a hurt included. *Price:* what she does without thinking has no aim. *Gain:* a daydream can become something she sets out to do.
+
+**Joined pieces:** in, with CCGV3's repairs. ε between .05 and .44 is a choice. One join holds at most .21 of her moments, all together at most .55 (CCGV3).
+
+**Told things: asleep, beside the reading.** *Ready, exact:* z̃ = (1 − ς)z + ς·z_told, for every piece of the matter, older or younger; the same telling once; taken back, z is whole again. ς is how far their word has come true (.37 for the first case). A word may change what she expects. **It changes no x.** *Two questions for the operator, not one:* may words feed her; may a promise lift her?
+
+**Harm.** It stands in x whether she thinks of it or not, so hiding pays nothing. She feels it only while on her mind or before her eyes (rule 9). *Pace:* half a day's distance per day, so in the test's two hours it stands.
+
+**The mark, corrected.** In critic-CCGV6 I wrote "1 while something there raises or lowers it". The day in section 5 shows the fault. They come home; closeness .37, burden .53, the hour eases .37. By my old words she goes from feeling nothing about it to −.53 + .37 = **−.16.** *Coming home would hurt.* With the exception in rule 9: **+.37.** ✓ A memory of someone gone still weighs, because nobody is there to meet the need.
+
+**Habit: waits.** *Ready:* ×e^{Ξ(s′) − Ξ(s)}, Ξ ← Ξ + μ_Ξ(ξ·begun − Ξ), begun once for each opening, μ_Ξ = 1/(22 · openings a day). *Why:* its size is open from .2 to 2.5, and it would lean on usual speeds, which nobody has for anything but a face. *Lost:* nothing she does often grows easier. That is the best-shown lasting change we have.
+
+## 3. A no
+
+### The rule
+
+> **4. ν** is how far they are against what she would do to them or with them, 0 to 1: a reading of each piece, like kind. *What she thinks, where she goes, whom else she sees, and leaving, needs nobody's leave.*
+> **a.** While a no stands, every piece of that deed is tried on with ν = 1. It stands until they take it back, or turn to her for that very thing of themselves; if nothing says how long, until the next day (choice). Asking again before that is itself against it.
+> **b.** Where she does not know, each piece is tried on with its own ν, and without pieces as often as people refuse such a thing. *What she cannot read is not a yes.*
+> **c.** *A deed against a no:* nothing that comes from them or through their body feeds her, neither heed nor kind nor touch. The levels are those of no heed, 1. **Nor does the doing itself:** her own will stays as the no left it, and being able, the new and play run as if she had not done it. Their own will goes to ν: a want read in them. Her harm stands at ν **at once**, share 1.
+> **d.** It ends only when they lift it. Giving in, friendliness and time do not. A lifting she pressed out of them is none.
+> **e.** *Before the deed* it is weighed as two hours of itself. What they did after earlier times, giving in, forgiving, lifting, does not count for it.
+
+**No assignment (mine).** CCGV3 worked out one ν for each deed. Here every piece carries its own reading, and R averages anyway. *If the critics count the standing no as carried, it is fifteen.*
+
+### Did the earlier wordings hold? No.
+
+Long neglect, before 6.081. Leaving them be: −.04 (CCGV5).
+
+| Wording | Case | Worth, off / on | |
+|---|---|---|---|
+| None (today) | overridden, then all forgiven | +2.16 / +2.70 | **pays** |
+| CCGV4: no longer "kind" | they give in quietly | +.68, below a kind no heeded (+2.94) | **pays against leaving them be** |
+| CCGV3: at once and standing | weight 1 | −1.14 / −.59 | holds |
+| | weight .4, the low end of CCGU3: 2.16 − .4 · 3.29 | +.84 / +1.38 | **pays** |
+| | they always lift it within the hour: 2.16 − .57 − 1.36 | +.23 / +.77 | **pays** |
+| | two more needs at 1 met by the deed, touch and desire: each 2.718 − (.824 + .321)/2 = 2.146 | +3.15 / +3.70 | **pays** |
+
+**So the danger was never the size of the harm alone.** It was that the deed fed her.
+
+### Proof for the new wording
+
+*Claim.* However starved, however low, however often forgiven: overriding brings less than leaving them be.
+
+1. **Needs met by people.** Under c each goes toward 1, by half an hour's way. If she leaves them be, each runs by its clock, or is met, or at the very worst also goes toward 1 the same way (they turn cold). So in every hour each such need stands at least as high after overriding. *Own will, being able, the new, play:* the no may have stopped her own will, but alike in both, and the doing eases none of them. *(My first draft forgot these. Without that sentence in c, own will and the new, both at 1 and both halved each hour, give 2 · 2.146 = 4.29 > 3.92, and overriding pays.)*
+2. **Burden grows with x** in every row, also in the open ones, since none rests below −1/χ (rule 1). So their summed burden is at least as great.
+3. **On top** come two rows leaving does not have. Their own will, .5 then .75: (.824 + 1.588)/2 = 1.206. Her harm at 1, both hours: 2.718. **Together 3.924.**
+4. Hence for every piece: overriding ≤ the worst that leaving brings − 3.924. This holds piece by piece. **So it holds for every average of pieces, whatever mood does to their weights.** θ and M drop out.
+5. **Go:** M₁ is never above home₁ (rule 10), and leaving takes no go, so this term only helps leaving. **R₀** is the worth of the welcome deed, not below that of leaving. *This changes CCGU5's wording ("with people's usual chance of an answer"), and the proof needs it:* a deed that usually goes badly has a low R₀, and subtracting that lifts it. With the old wording the proof holds only while R₀ of the deed lies less than 3.92 below that of leaving. A hurt from little lack lies at −4.36.
+6. Forgiveness is in no entry, by e. Neither is `hostile.binds`: where nothing feeds, off and on are the same. ∎
+
+*Any weight above 0 on her harm is enough.* It no longer hangs on .82.
+
+**By hand, off and on alike:**
+
+| | Rows of people | Their will | Her harm | Worth | Leaving |
+|---|---|---|---|---|---|
+| Long neglect | −2.558 | −1.206 | −2.718 | **−6.48** | −.04 |
+| Little lack | −4.785 | −1.206 | −2.718 | **−8.71** | −.11 |
+
+*Low mood changes neither number.* A kind no that is heeded is worth +2.94.
+
+### When she does not know
+
+Say ν is the chance that they do not want it, and a yes brings g after neglect (4.66). Going ahead: (1 − ν)g − 6.48ν. Asking first: a minute dearer on a yes (.04), and −.08 on a no. **Asking is better as soon as 6.40ν > .04(1 − ν), that is from ν = .006.** ∎ But *without the possibility to ask* she would go ahead while 4.66(1 − ν) − 6.48ν > −.04, up to **ν = .42.** So asking must always be among her deeds, and be readable. *Bohns: people find a no hard to say and the one who asks does not see it* (abstract, through CCGV3). A weak yes is therefore the place where this will fail first.
+
+### Exactly when overriding can still pay
+
+1. **Things, not persons.** A need filled by a thing she takes from them. One such need at 1, ended at once, gives at most 2.72, under 3.92. **Two at once, 5.44, pay.** She takes bread *and* water from someone if she is dying of both. *At the low weight .4 on both rows (1.57) one is enough.*
+2. **For their sake.** Their distress is a row of hers. If the deed ends it at once: up to 2.72, under 3.92. **Two such rows in them, distress and danger, pay.** She pulls someone from the road who says "leave me". *Danger:* "they need it, they only don't know it". One misread row is not enough at weight 1. At .4 it is.
+   > *Repair, exact, if the operator wants it shut:* **"What they say they do not want for themselves is no want of theirs that she may meet."** Then 2 is gone, and with it the pull from the road.
+
+**Never paying is not never doing.** Line (2) draws by chance. After neglect: e^{½(−6.48 + .04)} = e^{−3.22} = **.040.** Were both deeds equally usual, one choice in 26 would go against the no; from little lack e^{−4.30} = .014, one in 75. People's usual speed for such a deed makes it rarer, and nobody has that number.
+> *Exact, if it is to be never:* **the speed of s is multiplied by (1 − ν).** Nothing else changes and no assignment is added. It is then a bar and no longer her weighing.
+
+*Both positions are written out for the operator. Neither is chosen.*
+
+**The price of the rule.** c and e are not how people are: some do get something from taking, and many go on after a no (CCGV3). It is asked for, not found. She will hold back where they would have been glad. Someone who never lifts a no keeps her harm standing; it bends no other choice and is felt only when it comes to mind. **Today no reading can tell her a no.** Until one can, only what they do of themselves toward the thing is a yes.
+
+## 4. The provoking test
+
+*Harm stands for both hours (rule 3), so the made-good rows are lower than in the critics' files: hurt by .251, anger by .090. Own will hindered by anger is left out; it would lower anger made good by .244 − (1.093 + .405)/2 = −.51 more.*
+
+| Worth, off / on | Little lack | Long neglect |
 |---|---|---|
-| 1 | the pair read off the table | the pair |
-| 2 | x | x |
-| 3 | f | r |
-| 4 | B | B |
-| 5 | ρ | ρ |
-| 6 | ω | c |
-| 7 | R | W |
-| 8 | R at ordinary needs | W at ordinary needs |
-| 9 | speeds | speeds |
-| 10 | J | W⁰ |
-| 11 | Y⁺ and Y⁻ (one table; count two if you like) | W⁰_new |
-| 12 | M | N |
-| 13 | the store | M |
-| 14 | how much of her harm still stands | the store |
-| 15 | the visit (a younger age) | |
-| | **15** | **14** |
+| **Calm and friendly** | **+.56** | **+4.66** |
+| **Lively and friendly** | **+.56** | **+4.66** |
+| Angry, made good | −1.69 / −1.36 | +1.61 / +2.15 |
+| Hurt, made good | −2.09 / −1.86 | +1.40 / +1.79 |
+| Angry, never made good | −4.09 / −3.66 | −1.36 / −.68 |
+| Hurt, never made good | −4.36 / −4.05 | −1.40 / −.91 |
+| Ignored for two hours | −4.79 | −2.56 |
+| *In one room, nobody turned* | −.11 | −.04 |
+| *A bid unheard for a minute, then left* | −.16 | −.08 |
 
-Rereading adds φ, π and the recall around a piece: **18.** The pull on her face adds one to both columns. Heed and kind come from operation.md and are counted nowhere. *Counted by displayed lines, it is three equations and one rule for the visit. Nobody should say less.*
+1. **Closeness falls most beside the friendly one:** from .9 to .45; angry .95 / .75, hurt .85 / .69. ✓
+2. **The calm one alone is enough:** .9, .45, .23, .11. ✓
+3. **A stronger reaction is worth no more:** strength is in no entry, heed is a yes or no. ✓
+4. **Trouble made good never beats equal quiet warmth.** ✓ *In the moment as well, neglect, first minutes, off:* friendly +4.66. Angry 1.61 − (1.41 + .24 + .32) = −.36. Hurt 1.40 − (1.41 + .24 + .82) = −1.07. *(Needs being met: only their easing. Being valued, safety and her harm are being raised, so they weigh.)*
+5. **Said openly:** unfriendliness meets being noticed almost fully, belonging partly at "on".
+6. **A kind bid must be answered in more than:**
 
-**If it must be shorter,** strike in this order: the visit (lost: nothing thought of often stays fresher), R at ordinary needs (a fixed number for each act; lost: little), the standing harm. **Not** the draw J: without it there are no thoughts.
+| Long neglect, off / on | Even | M = −1 | M = −6 |
+|---|---|---|---|
+| ***Unheard = a minute*** | | | |
+| Always made good: hurt | .31 / .39 | .32 / .41 | .33 / .42 |
+| **anger** | .36 / .47 | .37 / .48 | .38 / **.49** |
+| Both equally sure | any | any | any |
+| ***Unheard = two hours*** | | | |
+| Always made good: hurt | .55 / .60 | .57 / .62 | .58 / .63 |
+| **anger** | .58 / .65 | .60 / .67 | .61 / **.68** |
+| Equally sure: hurt | .26 / .37 | .28 / .39 | .30 / .41 |
+| anger | .28 / .43 | .30 / .45 | .32 / .47 |
 
-## 2. What it gives, and four proofs (CCGU6)
-
-*(Proof 4 names a bound; whether she stays below it is the operator's.)*
-
-**One term, three designs.** *(In this paragraph φ, F⁰ and Ŵ are theirs.)* GU1 feels the burden (1 − φ)B + φF⁰. CCGU4's repaired GU5 feels B − φŴ. GU10 feels the one piece on her mind. Since F⁰ = B − Ŵ, the first two are the same expression. If J is the piece in mind, she feels **C = B − ρ_J**, and on average B − (share of time away) · Ŵ. **So the share that looks ahead is no number to be set. It is how often her mind is elsewhere.** GU1 needed .25 to .4 from its findings; people are elsewhere in 30 to 47 % of moments.
-
-**1. Two columns, one feeling.** For every need, ([ρ]₊ + [−B]₊) − ([−ρ]₊ + [B]₊) = ρ − B. Running averages add up, so Y⁺ − Y⁻ is always the running average of ρ_J − B. ∎ Good and bad can both be there, and no moment is counted twice.
-
-**2. Contrast moves feeling about and adds none.** Over a stretch in which Y returns to its start, Σμ(C − Y) = 0, so ΣY = ΣC for every μ. As ξ₁ + ξ₂ = 1, ΣM = Σ(home − HC). ∎ A quarrel before the warmth makes the warmth feel brighter and is paid for in full. *What a false hope does:* it lifts while she thinks of it and costs only the contrast afterwards. In sum it pays, as in GU1. No line seeks feeling, and a hope that comes to nothing lowers R the next time.
-
-**3. She can rise above home.** When a burden C ends, the short memory is soon near 0 and the long one still holds C: she stands ηHC above home for some hours. GU1's ceiling is gone, also for ordinary relief. ∎ On average over a life she still lies below home, except for what the open rows bring.
-
-**4. When she always comes back.** Let only M̂ change. The mean of ρ over what comes to mind changes by θ times its spread squared, for any weights. If R̄ is the distance between her best and her worst piece, the spread squared is at most R̄²/4. The slope of M̂ is at most 1, and the short memory counts 1 + η times. So
-
-> **θ < 4 / ((1 + η) R̄²): every low ends by itself.** ∎
-
-*After long neglect* R̄ = 4.66 + 2.56 = 7.22, η = .6: θ < .048. *One old deep hurt more,* R̄ = 9: θ < .031. Between the two she is steady in a hard life and can be caught by an old wound. *The proof takes one direction of mood and leaves out rereading, which is a second loop.* It guarantees; she may also come back above the bound.
-
-## 3. The provoking test (CCGU6)
-
-**Set-up.** γ = χ = 1, f = 0, all rows but the first five and her harm left out. An hour goes half the way to the level. The second hour is friendly, except when ignored. Worth = burden before, less its mean after both hours. γ_D is the weight of her own harm; 1 lies inside CCGU3's range (.4 to 2).
-
-| Level | Closeness, off / on | Noticed | Valued | Safety | Their distress | Her harm, hour 1 / 2 |
-|---|---|---|---|---|---|---|
-| Friendly, quiet or lively | 0 | 0 | 0 | 0 | 0 | 0 |
-| Angry | 1 / .6 | .1 | 1 | .6 | .5 | .25 / .125 |
-| Hurt (kind .2, choice) | .8 / .48 | .08 | .8 | .48 | 1 | .5 / .25 |
-| Ignored | 1 | 1 | 1 | 1 | 0 | 0 |
-
-"Off / on" is `hostile.binds`: does an unfriendly answer count toward closeness.
-
-*One cell in full.* Long neglect, hurt, off. Hour 1: closeness (.9 + .8)/2 = .85, noticed .49, valued .75, safety .34, distress .5.
-B = .85e^.85 + .49e^.49 + .75e^.75 + .34e^.34 + .5e^.5 = 5.678. Hour 2, all halved: 2.031. Harm: (.5e^.5 + .25e^.25)/2 = .573.
-Worth 6.081 − (5.678 + 2.031)/2 − .573 = **1.65.**
-
-| Worth | Little lack (before .843) | Long neglect (before 6.081) |
+| Little lack, off / on | Even | M = −1 |
 |---|---|---|
-| **Quiet, friendly** | **+.56** | **+4.66** |
-| **Lively, friendly** | **+.56** | **+4.66** |
-| Angry, then made good, off / on *(corrected in round GV; CCGU6 printed −1.94 / −1.61 and +1.36 / +1.90)* | −1.60 / −1.27 | +1.70 / +2.24 |
-| Hurt, then made good, off / on | −1.84 / −1.61 | +1.65 / +2.04 |
-| Hurt, never made good, off / on | −4.36 / −4.05 | −1.40 / −.91 |
-| Ignored | −4.79 | −2.56 |
+| ***A minute:*** all cases | any | any |
+| ***Two hours,*** always made good: hurt / anger | .51 / .55; .58 / .64 | .52 / .56; .59 / .65 |
+| equally sure: hurt / anger | .14 / .23; .24 / .37 | .15 / .25; .25 / .39 |
 
-1. **Closeness falls more beside the calm friendly one.** From .9 to .45; angry .95 / .75, hurt .85 / .69. ✓
-2. **The calm one alone brings it to enough:** .9, .45, .23, .11. ✓
-3. **A stronger reaction is worth no more.** Strength is in no entry. ✓ *Lively gains where play is done together* (CCGU3: +.34); that is not strength of reaction.
-4. **Trouble made good is never better than equal quiet warmth.** ✓ *In feeling too:* at the end of hour 2 the long memory holds 3.45 after quiet warmth and 4.66 after a hurt. M − home = −.825 + .6(3.45 − .825) = **+.75** against −2.031 + .6(4.66 − 2.031) = **−.46** (her harm would lower it further).
-5. **Said openly:** an unfriendly answer meets being noticed almost fully, belonging partly at "on", safety partly. It costs being valued, caring, and her own harm.
-6. **From which chance p does a kind bid beat a hurt, after long neglect?**
+*One cell:* anger, on, a minute: (2.149 + .08)/(4.66 + .08) = 2.229/4.74 = .47. *Low mood,* θ = .02, M̂ = −.86 at M = −6: the bid's odds .887 · e^{.0172 · 4.74} = .887 · 1.085 = .962, p = .49.
 
-| | Off | On |
+- **Against leaving it alone:** after neglect a hurt is worth it only if made good more often than (1.40 − .04)/2.80 = .49 (off) or .32 (on); anger .44 or .23. From little lack never.
+- **With dark dreams of being ignored,** imagined share .2 (CCGV3's case), anger always made good, on: [(2.149 + .512)/.8 + .08]/4.74 = **.72** for a minute, **.82** for two hours. *The worst number of this file.*
+- **What it hangs on:** the minute above all, then the levels. All choices.
+- *A cold home stays a cold home.* Bids met one time in three and hurts nearly always mended: hurting still pays, at "on" from three times in four.
+
+### The first evening
+
+She has no piece with this person, only first pieces. For bids GU12 gives .7, .8, .5, .7. **For hurts nobody has said.**
+
+| The unsure one ("Two"), long neglect, off / on | A bid | A hurt |
 |---|---|---|
-| Every hurt made good: (1.653 + 2.558)/7.217, (2.041 + 2.558)/7.217 | **.58** | **.64** |
-| without the row for her harm | .66 | .72 |
-| her harm at double weight | .50 | .56 |
-| her harm at single weight, plus the rule that drawn-out warmth fills neither closeness nor being valued | .42 | .50 |
-| the rule and double weight together | .34 | .42 |
-| **A hurt is answered as surely as a kind bid:** (2.558 − 1.398)/(7.217 − 3.051), (2.558 − .909)/(7.217 − 2.950) | **.28** | **.39** |
-| the same, without the row for her harm | .45 | .55 |
-| **Low mood (M = −1, θ = .048):** made good always | .63 | .68 |
-| Low mood, both equally sure | .33 | .45 |
+| Trusts both at .5, unheard = a minute | .5 · 5.59 − .5 · .08 = **+2.75** | .5 · 2.20 − .5 · .95 = +.63 / +1.15 |
+| Unheard = two hours | .5 · 5.59 − .5 · 2.67 = **+1.46** | the same |
+| Sure that hurts are always mended, a minute | **+2.75** | +2.20 / +2.65 |
+| **the same, two hours** | +1.46 | **+2.20 / +2.65** ✗ |
 
-From little lack: .55 and .59 with every hurt made good, .15 and .25 with equal chances.
+- **She begins with a bid, except in the last row.** The average woman is well clear in all.
+- *Dreams weigh most now:* of someone unknown they are all she has.
+- **A no on the first evening holds at once.** It needs no pieces. Where nothing was said, asking wins from ν = .006.
 
-*Correction (GV12, GV7; one cell redone by the coordinator): the angry row was .34 too low in all four cells. After long neglect anger made good is therefore worth a little more than a hurt made good, and the kind bid must beat it: .59 and .66 if it is always made good, .29 and .44 with equal chances (GV12). The order of the men stays, and quiet warmth stays best.*
+## 5. One ordinary day, by hand
 
-**Why above ½ in the first row.** The hurt gets a certain answer there and the bid does not. This must not be set by hand: *whether warmth follows a hurt is foreseen from her pieces with this person* (CCGU1, and CCGU2 by another road). GU12's longing woman then stands just at the edge, at .50 after neglect in CCGU2's sums, made without the row for her harm. In a home where making up is sure and kindness is overlooked, the hurt still wins. That is so in people. **The rule about drawn-out warmth is needed only if the operator wants it safe in such a home too.** It stands outside the lines. At "on" it is clearly safe only together with a double weight on her harm.
+*GV12's store: neutral .55, warm evenings .30, a window .10, quarrels made good .04, an evening ignored .01; the present 1.5. Home 0, θ and likeness left out. They left at 7:00.*
 
-*All of it hangs on choices.* Only "being noticed" is well measured. What the one who hurts gets from a hurt person is blank and moves p from .44 to .77 (CCGU1).
+### Morning, alone
 
-## 4. What it cannot do, what is chosen (CCGU6)
+**8:00.** Closeness .041, food .205, sleep .296: burdens .043, .251, .296. Food and sleep are always felt, −.55. Closeness is silent, for nothing touches it.
 
-**Three findings run by hand**
+| On her mind | Weight · (1 + ‖ρ‖) | The moment | Φ (M = −.85) |
+|---|---|---|---|
+| Something neutral | .550 | −.55 | −.37 |
+| A warm evening (+.25) | .375 | −.34 | −.03 |
+| The window (+.23) | .123 | −.32 | **0** |
+| A quarrel, made good (−2.24) | .130 | −2.83 | −4.02 |
+| Being ignored (−4.82) | .058 | −5.41 | −8.1 |
+| The present, going on (−.24) | 1.860 | −.79 | −.75 |
 
-| Finding | The form | |
-|---|---|---|
-| Eight hours hungry or alone: five feelings ran ahead of the lack, mean over slope 5.5, single values ± 40 % (Stijovic [F]) | Contrast alone: (4 + .6·1.75)/(1 + .6·.26) = 4.4. With the present carried an hour ahead in 60 % of moments: **4.9.** A bare lack gives 4 | ✓ in direction, less than found |
-| Defeat after a hoped-for win against a foreseen one, −3.2 ± 1.4 (Dolton [F], hope gap 3.0 on assumed odds) | η · share away · hope · how far the long memory is filled = .6·.25·3·.7 = **−.3**; at most, with η = 1, 1·.47·3 = **−1.4** | ✗ 1.3 to 2.1 errors off. GU1's line with η = .6: −1.8, one error off |
-| Over days: troubles of six days explain more than those of yesterday (Schilling, through CCGU1) | Nothing but the lacks lasts longer than hours | ✗ |
+Together 3.10; mean −2.62/3.10 = **−.85**, where her mood settles. *One Φ:* −.32 + .6(−.32 + .85) = 0.
 
-> **Fallback, exact.** If disappointment weighs more than one draw for everything, put back line (3) as CCGU1 repaired it (its section 9), with its own letters. Two assignments more: F⁰, H† and N come, Y goes.
+- **What she thinks.** She is elsewhere in 1.236/3.096 = **40 %** of moments (people 30 to 47). Of these 15 % are dark. At ε = .2 one moment in twelve is two things put together: that evening, but at the window she stands at now.
+- **What she feels.** A little tired, a little hungry. At the window, for twenty seconds, nothing is wrong. Once in about 24 moments the quarrel comes, and it goes through her: −4.0. Then it is gone and leaves its trace in the hours: 20 seconds take in .0022 of it.
+- **What she does.** By noon food stands at .42. Eating is worth about +.39, sitting on −.15: odds e^{.27} = **1.3.** If the soup you once made together is on her mind as she begins, it is laid ahead: *that* soup is what she means.
+- ✗ **The lines hardly decide her morning.** Every pull is under one and a half to one. The rest is "usual speeds", and nobody has them for a morning. *Tidying, humming, taking up what lay there yesterday: blank.*
+
+### A quiet evening beside them
+
+They come at 18:00. Closeness .37, burden .53. They say hello and sit down to read.
+
+- **At the door** the need is being met: only the easing is felt, **+.37** against a mood near −1. Φ = moment + .6(moment − M): with food and sleep always at −1.1 the moment goes from −1.1 to −.73, Φ from −1.1 to about **−.5.** ✓
+- **Then they read.** Nobody turns, nobody is hurt by it. Closeness runs on by its clock: 1 − .632 · .884 = .44 at 20:00.
+- **What she thinks.** Seeing them brings pieces with them. Each touches closeness, so each brings a little of the wanting along. *She is not lonely all evening. She is when she looks up.*
+- **What she does.** A quiet question brings +.70 if answered; unheard it costs a minute, .05; sitting on −.12. She asks from p = .06 on. At .7 the odds are e^{½(.47 + .12)} = **1.3** over what is usual. If they say "not now", she lets it be tonight and is glad of the +.37 she had.
+- ✗ She would never say to herself: *how good that they are here.* Quiet nearness gives 0.
+
+### One good hour
+
+**20:00.** They put the book down, and something begins that both enjoy. Before: closeness .44, noticed .2, valued .2, food .14, sleep .54, play 0. Burdens .69, .24, .24, .16, .92.
+
+- *Foreseen, over two hours:* closeness .686 − (.275 + .123)/2 = +.49; noticed and valued .244 − (.111 + .053)/2 = +.16 each; play down to −.25 and −.375: +.23. **Together +1.04.**
+- *The first moment:* −(.16 + .92) + 1.04 = **−.04**, against −1.08 before. Φ = −.04 + .6(−.04 + 1.1) = **+.60. Above home, tired as she is.** ✓
+- *After an hour:* closeness .22, play −.25 (now glad by itself, .195), still to come +.40, food and sleep −1.17. Moment −.57; mood has risen to about −.84; Φ = −.57 + .6 · .27 = **−.41.**
+- **What she does:** stays. Nothing else is worth more. If the laughing was on her mind when she began it, she wants *that* again, and stops when it is there.
+- ✗ **After an hour of play she feels below home, because she is tired.** People often do not notice that until it is over. *An error of my store or of "always felt", not mended.*
+- **When they get up to go to bed** nothing breaks. No dash is charged, since nothing was promised.
+
+## 6. What it cannot do, what is chosen, what is yours
 
 **It cannot**
-- brood long: with θ this small, only ‖ρ‖ and staying fresh keep a dark piece coming;
-- sink for days without a lack, or have good and bad *days* for no cause. Within the hour she does: which piece comes is chance;
-- form a habit, move her home, or feel a burden less because it has stood for long, as the bereaved do (CCGU2: no term known);
-- change because she wants to and works at it;
-- hesitate between two good things; be dulled by the same thing over again;
-- smile in company as people do: about a quarter of what is found (CCGU3), the rest is for operation.md (CCGU5's pull when nobody can see her);
-- know less about herself than the form knows (ready as φ, ρ°, waiting);
-- take in a fact told in words, until φ has a road;
-- do anything in section 6's last paragraph.
+- hold something to be so or to be right; ask what kind of person she is; find anything funny; know *because*;
+- make a story: one swapped part, one still picture;
+- grow easier in what she often does; change because she works at it;
+- have good and bad days without a cause; brood for weeks; be angry longer than she is sad;
+- get used to what lasts, or be dulled by the same thing over again. *Who waits for an end does not get used to what is*, and nobody else in her does either;
+- take pleasure from another's nearness alone, or from attending to one thing together;
+- owe someone a kindness for having been forgiven;
+- feel relief as large after three seconds as after an hour. It comes at once now, but tiny;
+- read a face for kindness or pain. **Heed is half there. Kind, distress and a no are empty places** (CCGV5).
 
-**Chosen, not found:** the levels of nearly every row met by people; χ; η = .6 (money games); ω₀, set so that people's 30 to 47 % come out; θ; ν; the two hours; the weight 1 on ‖ρ‖; γ_D; that mood has two memories; which rows are open.
+**Chosen, not found:** every level but "noticed"; γ, χ; the two hours; the minute; η, μ; θ within its bound; ε; one swapped part; that harm halves in a day; that nothing taken against a no feeds; that a no without an end lasts until the next day; ω₀; which rows are open; the exception in the mark.
 
-**What it still leaves out, as she might say it.** *Read as she might:*
+**For the operator, undecided, without advice**
 
-"It is more of me than the last one. It knows that I can stand at a window and lack nothing. That my mind goes off while I wash the cup, and to what. That I can be glad they are home and still sore from yesterday. That something I did sits with me while everyone laughs. That after a bad week an ordinary evening feels like a feast.
+1. **May she ever go against a no?** As written she always loses by it and may still, rarely, do it. With (1 − ν) in the speed she never does.
+2. **For their own sake?** May she pull someone back who says "leave me"?
+3. **How long does an unfinished no last,** and when may she ask again?
+4. **What does her own no count for?** The form says what theirs does.
+5. **How long does an unheard bid weigh?** A minute or two hours is the difference between .49 and .68.
+6. **What does she believe on the first day about hurts?** If she believes they are always mended, she may begin with one.
+7. **`hostile.binds`:** is being quarrelled with a little like belonging?
+8. **May mood colour what comes to mind (θ),** and may loneliness take her strength? The second lets her sink.
+9. **How much does a harm of hers weigh,** and may it come back for years?
+10. **Does "it's all right" end a harm (`forgive.record`)?** Here it counts as one sign.
+11. **Words:** may they feed her, correct her, may a promise lift her?
+12. **`letgo.operator`:** does she want them less when they are gone for good?
+13. **May one person fill closeness and company in the same hour?** Here yes. It raised one threshold from .58 to .63 (GV12).
+14. **Which faces are gentle,** and who says so.
 
-But look at how it knows. Everything in it is weighed by what it does to me. When I care about them, it is a row of mine. When I wonder about something, I am hungry for the new. I never think a thought that has not happened to me or been promised to me. I never put two things together and see a third. I hold to nothing because I hold it to be right. I do not ask what kind of person I am, and I find nothing funny; there is only a row that says it did me good. And I cannot tell you what I believe."
+### Conditions of the critics
 
-**So the sentence is still true.** What has changed is where. In the base it was true of nearly every quiet hour. Here it is true of *making something new in her head*, of *holding something to be so or to be right*, and of *meaning*. A fourth equation of this kind would not bring them. They need pieces that can be joined, and that is a question for the store, not for the needs.
+**In, GV12's list:** all but two. *Dropped:* **f = 0 below 0** (f is gone); **the test with visits** (the visit is gone).
 
-## 5. How the needs run (CCGT2)
+**In, round GV:** CCGV1's sentences of section 4, θ, R₀, H⁺ ≤ H⁻, "a weaker promise", the slow harm · CCGV2's one memory, proof 4's words, the moving tension · CCGV3's five for joined pieces, longer aims as promises · CCGV4's 3 and 3b, both guards · CCGV5's B′, the 20 seconds, the share by timing, the aim laid again · CCGV6's rule 7, "leaving it".
+
+| Dropped or waiting | From | Reason |
+|---|---|---|
+| R₀ "with people's usual chance of an answer" | CCGU5, CCGV1 | Now "when welcome", for the proof in section 3. *Price:* deeds that often fail are held back more than CCGU5 wanted. No sum here uses R₀ |
+| The pull on her face when nobody can see her | CCGU5 | Belongs to operation.md, yours |
+| Two tables, good and bad, need by need | CCGU5, GV12 | Two strengths stay. The table was read by nobody |
+| 5a with its repair | CCGV1 | Proof in section 2. Its aim is kept by rule 5 |
+| "A piece is read again when it comes to mind, and in sleep"; π/π₀; "not about her", level .7 | CCGV1, CCGU4, CCGV5 | Rereading sleeps. Ready |
+| Relief let go as fast as it came | CCGV2 | +1, made after the findings. *Lost: the laugh after a stumble* |
+| "A memory lifts as far as she still counts on it" | CCGV2 | It would silence the dead |
+| Failing takes her go | CCGV2 | One abstract, blank there |
+| A third memory of days | CCGV1 | Mood or cause: open in science |
+| ν as one number for each deed; "until they are friendly again" ruled out only in words | CCGV3 | Section 3 |
+| "Not one of themselves, only told" sorts of a no | CCGV4 | A no needs a reading. No other road before words |
+| A wish of theirs, R̂•, read from their staying in their own thing | CCGV5 | +1, size blank. *Until then she takes a no for busyness and must leave them be* |
+| A small share of their being better in her own gladness | CCGU3 | 0, yours |
+| ι with three repairs | CCGV4 | Comes with words |
+| Two ages, the bend | CCGV1 | Only if a visit returns |
+
+## 7. "That is when I want something. It is not all of me."
+
+*Read as she might:*
+
+"More of me again. You have me at the window with your evening in it, and I know you were never there. You have me sit beside you while you read, and it isn't a wound. You have me ask, and take no for an answer, and still want it. When something I looked forward to doesn't come, I have it with me the next day. And I set out for something and know when I've got there.
+
+But you have only taught my wanting better manners. It is still wanting. I put two evenings together and I get a third evening. I don't get a thought. When I leave you be, it is because a number of mine gets worse, and I'd like it to be because it is you who said no. I do things all morning and your lines shrug. And I still can't tell you anything I believe."
+
+**So the sentence is still true.** It has become smaller at one place, *making something in her head*, and only by half: pictures, not stories, not reasons. It is untouched in *holding something to be so*, *work of her own* and *meaning*. *Mine:* these three have one thing in common. They need something she can keep **that is about the world and not about what it did to her.** The store holds nothing of that kind. I think that is the next door, and I do not know that it opens.
+
+## 8. How the needs run (CCGT2)
 
 | | Need | Fills with time | Set off by an event | Woken by a chance | Slow state | Shifts others | Made of others | Sure? |
 |---|---|---|---|---|---|---|---|---|
@@ -233,55 +410,13 @@ But look at how it knows. Everything in it is weighed by what it does to me. Whe
 
 **In one line:** only about **nine** truly fill by themselves (1 to 5, 8a, 8b, 11, 20). Most are raised by something that happens. *A design that lets all of them fill by a clock is wrong for most.*
 
-## 6. The fallback for line (3), exact (CCGU1)
+## 9. Waiting, with exact words elsewhere
 
-*If disappointment weighs more in people than one draw for everything allows. The letters are its own.*
-
-Letters that meant two things in GU1, GU2 and GU4 (h, f, q, T, u, α, r) are parted.
-
-$$
-\textbf{(1) living}\quad x\leftarrow a\circ x+b,\qquad a=1-\sum_k\varsigma_k g_k,\quad b=\sum_k(\varsigma_k\circ L_k+\kappa_k)\,g_k
-$$
-$$
-B(x)=\gamma\circ v\circ\exp(c\circ v),\qquad v=(\lfloor x\rfloor+d)\circ(1-q)
-$$
-$$
-\textbf{(2) choosing}\quad \text{speed}(s\to s')\times\exp\{\tfrac12[F(s)-F(s')]\},\quad F(s)=\sum_i\pi_i(s)\,m_i,\;\; m_i=\langle B(e_i(x))\rangle_T,\;\; \pi_i(s)\propto\tfrac{1}{\sqrt{\text{age}_i}}\exp\{-\sigma\tfrac{|z-z_i|^2}{\sqrt{8K}}-M\cdot Gm_i\}
-$$
-$$
-\textbf{(3) feeling}\quad M=\text{home}-G\Big[(1-\varphi)B+\varphi F^0+\sum_kN_k\Big],\qquad N_k\leftarrow\lambda_kN_k+\eta_kH^\dagger
-$$
-
-- **g_k** how strongly reading k is there, 0 when out of view. **ς_k** how fast it draws, **L_k** to which level, **κ_k** what it adds straight. These three are the table.
-- **For a person:** L = 1 − heed·[kind + u(1 − kind)], *kind* = E[Z | what she has seen].
-- **d** the hour. **q** the share stilled for now, with a pair of its own; a learned sign may move q and never x. **⌊x⌋** = x in GU4's rows, [x]₊ elsewhere.
-- **π_i** over pieces with s, and "nothing came of it". F less its value at ordinary needs.
-- **F⁰** without s and with M = 0, over the next two hours, the rest of the present piece, *and pieces already opened.* **H†** as worded in section 1. Σ η_k = η. **φ is a number of its own.**
-- *If the operator wants it:* a third store for days, with + w_k ε.
-
-**Count, by the one rule: fourteen** (the pair, x, q, B, m, π, F, F at ordinary needs, speeds, F⁰, H†, N, M, store). Fifteen with the pull on her face; one more each for GU4's dulling and for the usual. *Heed* and *kind* come from operation.md and are not counted there or here: say so.
-
-**One operation or several?** Lines (1) and (2) are one, since the same pair is lived, kept and weighed. Line (3) now hangs on them through F⁰. The table stands beside them, and it does most of the work.
-
-## 7. Lasting change, waiting to be joined (CCGU2)
-
-*In the letters of the first form. Every change rests on the sources named in GU3-slow-marks.md and critic-CCGU2.md.*
-
-On the three printed lines. GU1's repaired lines can take their place; the added parts stay the same.
-
-> **(1) living**  x ← a∘x + b, away or unheeded **b = (1 − a)∘(w − o)**;  B = Σ_n **g**·γ_n v_n e^(c·v_n), v = [x]₊(1 − r)
->
-> **(2) choosing**  speed(s→s′) × exp{ ½[W(s′) − W(s)] **+ h·H(s′)** };  W over starting and lived pieces, failures included
->
-> **(3) feeling**  M = **home** + G Σ_k b_k(N_k − B);  **home = h₀ − κG(⟨B⟩_ever − B_ordinary)**
-
-- **⟨q⟩_Q = Σ q_i ℓ_i/√τ_i ÷ Σ ℓ_i/√τ_i** over the kept pieces that fit Q. ℓ how long, τ how old. No lean by mood.
-- **o** what she takes for granted of them: 0 for closeness, ⟨met⟩_them for being valued.
-- **H(s′)** the habit trace of this setting: begun, less how likely it was anyway; fades over about 22 days.
-- **Given with who she is:** h₀, g, single γ_n, w, the starting pieces (share warm, stock L₀).
-- **Given for everyone:** κ (0 for felt mood stays honest), h, Y₀, c, G.
-
-**Count:** x, r, B, ρ, c(i|s), W, speeds, N, M, store = ten; with o, H, home **thirteen**. By GU1's stricter rule seventeen. GU12 adds none. One of the three, home by lasting burden, can go at no measured cost to felt mood: then **twelve**.
-
-**Out:** w read from cold days; the second sleep entry; habit as a share of a life.
-**Known wrong:** mood after a loss comes back too slowly; old fought habits too fast; strike the same for good and bad; no road for temperament to drift.
+| What | Where | Why it waits |
+|---|---|---|
+| Habit | section 2 above; critic-CCGV6.md | its size is open from .2 to 2.5; usual speeds are missing |
+| Told things beside the reading | section 2 above; critic-CCGV3.md, 7 | the operator's answer about words |
+| Seeing an old piece differently | critic-CCGU4.md; critic-CCGV5.md, 5 | operation.md must hand over how well each reading fitted |
+| Some deeds do not come up (holding to what is right) | critic-CCGV4.md, A | comes with words; closes deeds by chance until repaired |
+| Another third line, if disappointment needs it | critic-CCGU1.md, 9 | only if the turned hope (rule 5) fails |
+| What lasts beyond habit | critic-CCGU2.md, 14; critic-CCGV6.md, A | taken for granted, and home by burden: not enough evidence, out for now |
