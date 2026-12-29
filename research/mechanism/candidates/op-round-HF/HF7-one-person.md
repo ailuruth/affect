@@ -111,7 +111,7 @@ v·o + p(aδ − o) − aδp² = 0.
 
 *Sixty to forty becomes seventy to thirty, or more.* That there is usually one main person and beside them a few others follows without anyone having said "one". And: **the better she can tell people apart, the more exclusively she loves.** This can be tested, and it surprised me. *Put in:* that feeding needs the address and writes it. Two hands on one lever always reinforce each other somewhat; how much, the line says.
 
-A test I found speaks neither for nor against. In a day nursery, infants with one caregiver protested more in a one-minute separation than infants with five (0.46 against 0.08 on average, my sum from Table II), but this was not secured (p = .19, 26 children, all with mothers at home; Martin 1975).
+A test I found speaks neither for nor against. In a day nursery, infants with one caregiver protested more, over three minutes with a one-minute separation in the middle, than infants with five (0.46 against 0.08 times on average, my sum from Table II), but this was not secured (p = .19, 26 children, all with mothers at home; Martin 1975).
 
 ### C. The one who frightens and comforts
 
@@ -121,7 +121,7 @@ Two people are with her equally often. One is even-tempered. The other frightens
 
 ### And the loss, which was my row's question
 
-The one person is gone; a new one, just as present, comes evening after evening. The new one's relief V grows, the old one's W stays. With r = V/W, the new one closes o + (1 − o)·r/(1 + r) = (o + r)/(1 + r) of the lack each evening. So the old address has fallen to half after
+The one person is gone; a new one, just as present, comes evening after evening, each time to a full lack c, and stays long enough. The new one's relief V grows, the old one's W stays. With r = V/W, the new one closes o + (1 − o)·r/(1 + r) = (o + r)/(1 + r) of the lack each evening. So the old address has fallen to half after
 
 (W/c) · ∫₀¹ (1 + r)/(o + r) dr = **(W/c) · [ 1 + (1 − o) · ln(1 + 1/o) ]**
 

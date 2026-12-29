@@ -1009,7 +1009,7 @@ Four short forms, each at most three equations, no rule in words, no situation n
 
 **Corrections, 2026-12-29T12:22Z** (found by the follow-up rounds):
 - *The mood of GY has the wrong sign.* As written it averages how much she has changed and not how she has stood. After a bad week ends her mood turns light, after a good one heavy. Two designers found it (HE8, HE12) and a critic confirmed it (CCHE4). The refusals on that page stand.
-- *The shares on the page of HA are per draw, not per no.* Drawn ten times during one no, .25 becomes .94 (HD5; redone by the coordinator). They show which way something goes and not how often she would pass over a no.
+- *How the shares on the page of HA are to be read* (amended 12:23Z). HD5 showed that .25 becomes .94 if she draws ten times during one no. CCHD3: the sum is right, but it counts lived evenings as rows and moments as draws. If every moment leaves its own row, as the page says, .25 holds for an evening, however finely time is cut. What does hang on the length of a step is how often she flickers between deeds, how long a mood lasts and how long someone stays within her.
 
 ### 2. What came out by itself, somewhere
 - *A no.* She sometimes does not listen. It hangs on what she lacks, on what came of it with this person and on habit. On the page of GY ten refusals lower her pressing (.67 to .39); on the page of HA nine cheap ones in a row still raise it (.25 to .53), and nine costly ones lower it (.85 to .16); on the page of HB asking is worth less than nothing after 4 noes when she lacks little, and after about 18 when she lacks twice as much.

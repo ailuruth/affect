@@ -123,13 +123,13 @@ Three, honest, one thought. The newborn check is right. I redid (a), (b) and (c)
 | **Cheap** (worth 0), HD2 | .20 | .30 | .36 | .40 | .44 | **.49** | .56 |
 | Cheap, page (votes) | .20 | .27 | .33 | .38 | .47 | .60 | 1 |
 | **Costly** (−1.5), never pressed before | .20 | .21 | | | | **.215** | .22 |
-| **Costly**, after the file's 20 and 20 | .475 | .464 | | | | **.40** | .22 |
+| **Costly**, after the file's 20 and 20 | .475 | .464 | | | | **.40** | .25 |
 
 *(Ten cheap: −3.219/12 = −.268, e to it .765, against .8. Ten costly from nothing: −18.219/12 = −1.518, .219 against .8. Ten costly after 20: −25.469/32 = −.796 against −.376. The ends hold if she never lets be; where she lets be too and nothing comes of either, the cheap case ends at .50, not .56.)*
 
 **Capped, not cured.** The author says as much for the cheap case, but three things are missing there. *(i)* In the first three cheap refusals she presses **more** than on the page. *(ii)* Someone who never pressed goes on slightly **more** after ten *stinging* refusals than before. The file reports .215 as where she "stays", but she began at .20. *(iii)* The bar a failure must pass is ln s, and it lies lower the rarer a deed is: −1.6 at one in five, −3.0 at one in twenty, −4.6 at one in a hundred. **What people hardly ever do because it hurts someone is just what takes the most hurt to unlearn.** A first cruel silence that ends mildly raises itself from .05 to .19, and one that ends badly to .10. Trace C calls this the ice breaking. It breaks for cruelty too. That it can happen is as in people; that rarity favours it is not.
 
-*Repair:* the trouble is that ln s, a guess, sits in the average with the weight of ten rows and gives way at the first felt row. No rule is needed, only what is already said: strangers' silence about a deed is itself a sign of a poor result, and she cannot know whom it would hurt. *What would help is that the other's pain is felt when it happens.* That lies with the need to care, not with this line.
+*Repair:* ln s, a guess, sits in the average with only as many rows as strangers did the deed: one row for the rarest. So one felt result of her own counts for half. A guess about a rare deed rests on all who did *not* do it as well, and could carry the weight of the whole place (ten or twenty rows). Then the first mild ending moves her little. This adds no number, but it also slows her learning of harmless new things. *Beyond that, only the other's pain, felt when it happens, speaks against cruelty.* That lies with the need to care, not with this line.
 
 **Steps ten times shorter.** The averages stand, since every count grows tenfold and is divided out: .49, .215 and .40 stay, provided v carries the end back. *Here HD2 is truly better than the page and HD1.* But the share is per draw. If she stands in the same place through ten draws, "goes on at least once" is 1 − .8¹⁰ = **.89** where it was .20. Whether a drawn deed carries itself on hangs on the distance, and the file does not say.
 
