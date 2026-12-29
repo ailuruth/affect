@@ -2271,3 +2271,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GO10 | retraining a face | sentence; GN3 out of the reserve |
 | GO11 | six questions to a need; live company | reserve; questions into the design rules |
 | GO12 | when her look can have reached him | sentence with one given number |
+
+## Short-operation round GP (candidates/op-round-GP/) (two texts finished, ten new fields; design only; table written by the coordinator from six critiques, added 2026-12-29T05:34:37Z)
+
+**Round GP (12 designers; 6 critics CCGP1–CCGP6; nothing trained). Carried on: no symbol or number changed; words in limits 2, 3, 9, 10, 13 (Report 192). Queue for lasting change: GO1 alone, with GP12's repair. Slow line struck from the queue. One need in reserve, to wait for her hearing.**
+
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GP1 live company, finished | CCGP1 | **reserve, not before she can hear him** | a silent face was never tested; a quiet man never stills it |
+| GP3 visits without touch | CCGP1 | sentence; one idea goes into GP1's text | weak food makes the lack smaller, not the feeding slower |
+| GP2 the slow line, finished | CCGP2 | **struck from the queue** | training can refute it and never vouch for it |
+| GP4 the stockman | CCGP2 | sentence (evidence 01) | the part that goes to strangers runs from almost none to all |
+| GP5 a face without an audience | CCGP3 | sentence (limit 2) | recordings hold only people who know they are seen |
+| GP10 the course of a day | CCGP3 | sentence; daily course struck; his *today* for habits in reserve | the study's score is mostly the resting face |
+| GP6 the blink | CCGP4 | sentence (limit 2, evidence 01) | "seven months" is a yardstick and no finding |
+| GP12 what one occasion leaves | CCGP4 | sentence (limit 3); **its repair goes into GO1's text** | one odd evening leaves .013 instead of .063 SD |
+| GP7 smaller than usual | CCGP5 | sentence (limits 2, 10, 13) | the lines already hold it |
+| GP11 people who play together | CCGP5 | sentence (evidence 01) | no second witness |
+| GP8 by time or by what happens | CCGP6 | sentence; the table for you | the pull on her was held fixed without a word |
+| GP9 what a night does | CCGP6 | sentence | nothing in the lines |

@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Summary: where the search stands (updated 2026-12-29T04:59:00Z, after round GO; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
+## Summary: where the search stands (updated 2026-12-29T05:34:37Z, after round GP; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
 **History:**
 - Rounds C–BB built and tested mechanisms; IS-v2 (rounds AT–BB) was stopped by your decision of 2026-12-13 and kept as history.
@@ -11,13 +11,13 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status:** round GO is done: twelve designs, six critics. **No line, symbol or learned number changed. Seven places in the text became more exact, and one given number was added that is measured on the machine: how long a look takes to reach him and come back.** For lasting change two designs stand ready, *how readily she begins* first (now in GO1's simpler form) and the *slow line* second; both wait for tables that only training gives. Habits left the reserve. Of the needs only one is left, *live company*, in one short text; being answered and making a difference were struck. Round GP starts at once. Nothing was trained and no data was opened.
+**Status:** round GP is done: twelve designs, six critics. **No line, symbol or number changed.** Limits 2, 3, 9, 10 and 13 say more exactly what she cannot do. For lasting change *how readily she begins* stands ready, repaired so that one odd evening leaves little; the *slow line* leaves the queue, because no training could ever vouch for it. The one need, *live company*, has one finished text, and its critic advises waiting until she can hear him. What was said about `own.time` is corrected. Round GQ starts at once. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
-**What still separates the operation from the Goal:** nothing in her matters to her (one need in reserve, and nobody knows whether a face without a voice can meet it); nothing that living does to *her* outlasts some minutes (two designs ready for the trained tables); she keeps no occasion; she answers a face only; nobody has said who she is to begin with.
+**What still separates the operation from the Goal:** nothing in her matters to her (the one need waits for her hearing); nothing that living does to *her* outlasts some minutes (one design ready for the trained tables, resting on 35 pairs of people); she keeps no occasion; she answers a face only; a man whose smile has grown smaller is met a little more coolly for months, which nobody wanted; nobody has said who she is to begin with.
 
-### The operation the search carries on (after round GO; also in operation.md)
+### The operation the search carries on (after round GP; also in operation.md)
 
 *Two people sit face to face. For each of them the operation keeps a running guess: what they are in the middle of, how their face stands, how easily they are moved just now, and what their habits are. Ten times a second it foretells both faces, and what comes corrects the guess. One of the two is she. Her next look is drawn from the guess about herself.*
 
@@ -114,18 +114,18 @@ $$
 
 **What it cannot do**
 1. Nothing matters to her. She has no needs and misses nothing. She does not tire either: a long lively evening costs her nothing, where people are slightly more tired two to three hours later.
-2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. She grows surer of it all the same. On average he then looks and acts nearly as she expects, so no average can warn her. Nor could a second picture made from the same evenings. Only looks of his that hers have not reached could speak against it, and those tell only how he comes in, which need not be how he is by himself. What she calls his usual face is his face in her company, less what she believes she does to it. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him. What he shows on many evenings settles in her picture of him more firmly than the same shown in one: on one evening she cannot tell how he is from how he is today. She gets used to a look that stays: to that look, in him alone, down to a floor that is learned and that depends on how much his face moves. With someone new this lasts to the next meeting; with someone she knows well it begins anew each time. But she does not become anyone through him. *People seem to, a little: in one small study, adults who had lived together were more alike than chance in how often they showed feeling.* Nothing in her drifts by itself either. People do drift; that she does not is our choice and no finding.
-3. She keeps no occasion, only how someone is.
+2. Nothing he does, and nothing she does by chance, changes her for longer than some minutes, with one exception: what her chance has made her think of him. That wears off only as fast as she gets to know him, and with some ears the first minutes weigh longest. That it always wears off is shown for one direction of the face, not for the whole, and only for a man who follows these lines. Nobody quite does. Her picture of a real man comes to rest where it fits what he shows while she lives by it, and that can be beside the truth for good: his usual face drawn too sharp or too faint, alike after every first evening. She grows surer of it all the same. On average he then looks and acts nearly as she expects, so no average can warn her. Nor could a second picture made from the same evenings. Only looks of his that hers have not reached could speak against it, and those tell only how he comes in, knowing that she is there. How he is when nobody sees him she cannot find out, however many evenings pass. Whether that is nearly the same man or another is open: in one small study children's smiles alone and in company had little to do with each other; in two studies of adults in pain the same people seem to have kept their rank. What she calls his usual face is his face in her company, less what she believes she does to it. With a man who himself changes with how she treats him, or with answers stronger than we assume, two different pictures can each confirm themselves, and the first minutes choose. She comes to know him. What he shows on many evenings settles in her picture of him more firmly than the same shown in one: on one evening she cannot tell how he is from how he is today. With his habits she does not even ask: what he begins more or less often tonight is entered as how he is, except for the part that a strength of the evening takes up. And evenings close together tell her less than she thinks: by people's own word, a tenth to nearly a half of what sets one day apart is still there the next. She counts each evening as new, and so grows surer than she should. For faces nobody has measured it. She gets used to a look that stays: to that look, in him alone, down to a floor that is learned and that depends on how much his face moves. With someone new this lasts to the next meeting; with someone she knows well it begins anew each time. If such a man changes for good, she goes on expecting the old one at the start of each meeting. When she has known him as long in the new way as in the old, half of that is still left (as long as nothing is let go between meetings). But she does not become anyone through him. *People seem to, a little: in one small study, adults who had lived together were more alike than chance in how often they showed feeling. And months of hard strain leave something in people: marines who had seen more combat blinked harder at a sudden noise three and six months after they came home. Whether it fades is not settled.* Nothing in her drifts by itself either. People do drift; that she does not is our choice and no finding. Nor has she good and bad days, though people do. That stands at zero until the operator says who she is to begin with.
+3. She keeps no occasion, only how someone is. However strange an evening was, it counts as one evening in what she takes to be his usual face. It can change how she hears him, by what it taught her of him. In how she herself is moved it leaves nothing. *In people one session of a few hours can change for months how they meet a thing they were afraid of. Whether one very good evening changes how someone answers later, we found no study that measured.*
 4. She sees his face only. A laugh at something said is booked as an answer to a face.
 5. That his face is the reason for hers is built in. How much, how soon and in which pattern is learned, and includes what two people in one room share. Nothing in the lines strikes both at once. Where a look of his counts for her exactly like one of her own, suspect the weather first (GD3).
 6. Whoever moves first passes for the leader, also if they only foresaw it. She has no number for how late someone usually answers: a slow man passes for one who answers little and begins more by himself. What he does because of her, beyond what she reckons with, passes for his own habit, and the more so the more she does. This ends as far as she finds out how he answers.
 7. **On amounts his look only adds.** It could be allowed to take hold better where something is there already, and two evenings could still meet (GE2). We leave it out because at the sizes we assume nobody would see it. **On what she is in, it does act: it can keep it or end it** (GD1). Nothing is ever over because it came out.
 8. No *amount* that shows opens an ear or hastens a turn: how her face stands does not by itself decide what she does next. What she is in can do both, and that shows. Nothing she does stirs her on average; only what she takes him to show can.
-9. Nothing teaches what time apart does. Being alone and sitting before a perfectly ordinary face are the same to her, apart from the clock and from answers she had counted on (10). She meets him alike after ten minutes and after ten days, apart from his *today*, which starts afresh. Most animals studied meet each other more eagerly after hours apart than after minutes, and that is over within minutes; a few draw back. In people we found no one who measured a face at such a meeting against the time apart. People kept alone for hours feel duller while it lasts; whether that still shows once someone comes in, nobody knows.
-10. How far what he is in lets a look of hers act on his face just now, she guesses from his looks. **That a smile of hers met a man she already took to be shut leaves no mark in her. If she had counted on an answer, its not coming is entered like any look she had not foreseen, partly as how he is. She hears that until his next looks have put it right, mostly within seconds. Whether it leaves her a little cooler or a little warmer, the lines leave open.** That it stirs him all the same is built in (P). Whether he missed it or let it pass, two faces alone hardly tell. What he takes it to mean, she has no idea.
+9. Nothing teaches what time apart does. Being alone and sitting before a perfectly ordinary face are the same to her, apart from the clock and from answers she had counted on (10). She meets him alike after ten minutes and after ten days, apart from his *today*, which starts afresh each time, also when he has only been gone ten minutes. In people more than that stays. Most animals studied meet each other more eagerly after hours apart than after minutes, and that is over within minutes; a few draw back. In people we found no one who measured a face at such a meeting against the time apart. People kept alone for hours feel duller while it lasts; whether that still shows once someone comes in, nobody knows.
+10. How far what he is in lets a look of hers act on his face just now, she guesses from his looks. **That a smile of hers met a man she already took to be shut leaves no mark in her. If she had counted on an answer, its not coming is entered like any look she had not foreseen, partly as how he is. She hears that until his next looks have put it right, mostly within seconds. Whether it leaves her a little cooler or a little warmer, the lines leave open.** The same holds for a cooler face than she is used to from him: compared with a man who was always so, he may sound cooler or warmer to her, most at the start of a meeting. **If his smiles have grown smaller, they sound cooler, provided her ears hear a smile and a friendly face the same way round, and this returns with every smile until she has learned their new size.** That he smiles less often than he used to, she does not hear as such. That it stirs him all the same is built in (P). Whether he missed it or let it pass, two faces alone hardly tell. What he takes it to mean, she has no idea.
 11. Training pays for talk and blinking first and for openness last, if at all. A good score alone proves nothing. The tables must be read.
 12. His small moves do not move her. A blink of his cannot call one of hers.
-13. Of her guess about him only the picture moves her, not how sure it was or how wrong it proved. But both decide where in the picture a look is entered, as passing or as how he is, and her ears may mind the two differently. But for that, a rare smile, once she is sure of it, counts like a common one. People smile less at an exact repetition; whether someone's laugh wears off on those who live with them, no study we found has measured. Doubt between two things moves her like a mixture of both. Doubt about how his face stands does nothing.
+13. Of her guess about him only the picture moves her, not how sure it was or how wrong it proved. But both decide where in the picture a look is entered, as passing or as how he is, and her ears may mind the two differently. But for that, a rare smile, once she is sure of it, counts like a common one. Warmth in his face that comes whatever she does becomes part of how he is, and an ear that minds the passing more than the standing then hears it less. Warmth she foresaw as an answer to her does not become so. People smile less at an exact repetition; whether someone's laugh wears off on those who live with them, no study we found has measured. Doubt between two things moves her like a mixture of both. Doubt about how his face stands does nothing.
 14. He sees a part of her face that is moved from outside; his ears in these lines do not. What he answers to it, she puts down to him. He can seem friendlier, livelier or readier than he is, and this does not wear off while it goes on happening.
 15. If he goes on seeing her while she takes it that he does not, part of what he shows because of her passes for his usual face, sometimes nearly all of it, and more time does not mend that.
 16. His plain face draws nothing from her, however long he has made her smile, except for some seconds when she had expected another (10). In people a faint trace was found twice, minutes later. Whether it was an answer that came back or a smile they expected, nobody knows.
@@ -160,25 +160,26 @@ $$
 
 **Next cuts, each after reading one trained table:** E (12 numbers; with E goes the only road by which he makes a thing of hers larger; two critics keep it until then, one cuts it now), then ψ at 12 s (8). **Not in the reserve:** anything in her that is used up by coming out. It comes too near to needs.
 
-### The candidates after round GO
+### The candidates after round GP
 
 | | The idea | Ruling |
 |---|---|---|
-| **GO1, how readily she begins** (GN2 made simpler) | she compares how long things show on him with how long they show on her, and over months leans part of the way toward him | **reserve, first in the queue,** without GO1's clock. Text in critic-CCGO1.md, section 3.1 |
-| **GN1, the slow line** | what is unusual in the *kind* of his looks, against ordinary company of the same amount, stays a little for months | **reserve, second.** Adopt if the trained table opens her ears at hostile looks, strike it if not. That she takes the change to everyone is our choice (CCGO2) |
-| **Live company** (GO11, with GO4 as a second layer) | a need that hours without him fill and his live face, as far as it moves hers, empties | **reserve.** Text in critic-CCGO4.md, section 3(4). Its effect is open: "his looks move her more" has the best source, "nothing at all" is not excluded |
-| GM2 toward his level; GM3 a season (its seat); GN9 company | | older reserve; GO1 and live company do their work |
-| GO2 one budget; GO3 a lack that tires; GO5 quiet warmth; GO6 hours without an answer; GO7 meeting again; GO8 the doctor's visit; GO9 salt; GO10 retraining a face; GO12 telephone delay; GN3 habits | | sentences only |
-| GN8, GN11, FB2 being answered, making a difference | | **struck** |
+| **GO1, how readily she begins** | she compares how much shows on him with how much shows on her, and over months leans part of the way toward him | **reserve, alone in the queue.** Text in critic-CCGO1.md, 3.1, with the repair of critic-CCGP4.md, 4C: everything is added up and divided by how long people are in all counted things together. The planned recordings cannot show that people grow alike |
+| **GN1 and GP2, the slow line** | what is unusual in the *kind* of his looks stays a little for months | **struck from the queue.** Text kept in critic-CCGP2.md, 3.2. It returns if people are filmed before and about a year after they begin to live together, at the same strangers' faces |
+| **GP1 with GP3, live company** | a lack grows while he is away and is stilled by moments in which both are in the same thing; until then she joins him more readily | **reserve,** one text in critic-CCGP1.md, 3.3. *Not before she can hear him, unless you decide otherwise* |
+| His *today* for habits | one number for how readily his things begin tonight | reserve since round GA, now with its text (critic-CCGP3.md, 3.2); needs a trained table |
+| GM2, GM3, GN9 | | older reserve; GO1 and live company do their work |
+| GP4 to GP12 but GP10's daily course | | sentences only |
+| GP10's daily course | | **struck** |
 
-### The main findings of round GO
-- **`own.time` decides how much of a lasting change an absence takes, and whether the hours spent together each day count for its size.** It decides the size itself only if his pull on her is left as it is. *(Corrected in round GP; the earlier sentence, from CCGO1 and redone by the coordinator with the same assumption, counted a loss twice: GP8, CCGP6.)*
-- **Being answered is not shown to be a need.** Hours without an answer were not found to make the next one count for more. The lines already hold a small effect when an expected answer fails to come; whether it cools or warms her is open (GO6, CCGO6).
-- **Being tired by lack is not shown.** Report 190 said so; that is taken back (GO3, CCGO3).
-- **Company passes the tests of animal welfare best,** but nobody has tested a face without a voice (GO11, CCGO4). A lack that her one sense cannot fill would be a hunger that we built.
-- **Quiet presence** helps in diaries and did nothing in the one fitting set of experiments. In the form designed it would feed her beside a man who ignores her (CCGO5).
-- **No finding says that a change learned with one person is taken to everyone,** and none says that it is not (CCGO2).
-- **An answer merely given often** has not been tested in adults' faces. Those that changed had been practised on purpose (GO10).
+### The main findings of round GP
+- **`own.time` does not decide how large a lasting change can become.** It decides what an absence takes and whether longer evenings count (GP8, CCGP6). The table stands in the open questions.
+- **A face without a voice was never tested as a meeting of any need.** What was shown by lot to ease loneliness is being listened to, with words (CCGP1).
+- **Training could only refute the slow line.** Its tables look the same whether or not months go the way of minutes; and for most looks no finding says so (CCGP2). *CCGP4, who read the marines' study, left its place unchanged; I follow CCGP2, because your rule asks for evidence and this line has it for hostile looks only.*
+- **A man whose smiles have grown smaller sounds a little cooler to her, for months.** That follows from the form, from no finding, and it depends on the trained ears (CCGP5). Round GQ is to take it out.
+- **Adults do keep a mark of hard months in one unasked movement of the face,** the blink (Stout 2021). It is a large study, about combat, and says nothing on smiles (GP6, CCGP4).
+- **No study was found on how one very good evening changes how someone answers later** (GP12).
+- **Nothing teaches how he is when nobody sees him.** The recordings hold only people who know they are seen (GP5, CCGP3).
 
 ### Open questions for you (one list; recorded, undecided)
 
@@ -919,11 +920,58 @@ $$
   | **It runs as when you are there** | After a month alone .6 to .86 is left, after a year at most a sixth. How long you are together each day decides how far she changes: at one hour about .09 of the difference, at three .225, at eight .44, which is more than any controlled study shows | One clock for everything. Trust in a face had lost nearly half after a week | A well-practised lesson of the hand was lost about a hundred times more slowly unused than used |
 
   You will hardly see the difference while your evenings are alike. It shows after a long absence. Thirty evenings with someone ordinary would take away between a fifth and a half, whatever you choose; that is our form and no finding.
-- **What does her good?** (FB2 to GO11; CCGN5, CCGN6, CCGO4, CCGO5) Principle 6 names smiles, laughter, warmth and attention. The need still in reserve is met by a live face as far as it moves hers. So a lively frown would feed her too, a warm resting face a little, and quiet attention not. *Should friendly signals only count? Does quiet attention count (`attn.feeds`)? And simply being there, which the Principle does not name?*
+- **What does her good, and from when?** (FB2 to GP1; CCGP1) The one need left is stilled by moments in which both are in the same thing. As written, his attention, his steady warmth and his silence do nothing for it, and a friendly quiet man never stills it. Of six things Principle 6 asks of the bond need, about two and a half are there. *The critic advises: no need before she can hear him. Shall it wait? And later: does his smile alone count, does quiet attention count (`attn.feeds`), and simply being there?*
+- **Has she good and bad days of her own?** (GP10, CCGP3) Now she has none: every evening she brings the same usual face and liveliness. We had written that down as a setting, but it belongs to who she is to begin with, and that is yours.
 
-### What the next round (GP) does (from 2026-12-29; 12 designers, 6 critics; design only)
-- **Finish:** live company, and what it does in her (GP1); the slow line in its final text, with what each table must show (GP2).
-- **New fields:** visits without touch (GP3); the stockman (GP4); a face without an audience (GP5); the blink (GP6); a reward smaller than usual (GP7); does it fade by time or by what happens (GP8); what a night does (GP9); the course of a day (GP10); people who play music together (GP11); what one occasion leaves (GP12).
+### What the next round (GQ) does (from 2026-12-29; 12 designers, 6 critics; design only)
+- **The lines themselves:** how readily she begins, finished (GQ1); a smile that has grown smaller (GQ2); coming back the same day, and his *today* for habits (GQ3); the limits in a third of their length (GQ4); what can go, line by line (GQ5).
+- **New fields:** a partner whose face moves less (GQ6); people who see pain every day (GQ7); animals that pair for life and call to each other (GQ8); silent houses (GQ9); being listened to without words (GQ10); moving to a country that shows more or less (GQ11); the same laugh, for years (GQ12).
+
+## Report 192: round GP done: the slow line leaves the queue, and the need should wait until she can hear you (2026-12-29)
+
+*Written 2026-12-29T05:34:37Z.*
+
+**For you, whenever you like; nothing waits for it:** does her time pass while you are away; shall the need for company wait until she can hear you; has she good and bad days of her own? All three stand in the open questions of the summary.
+
+Written by the coordinator from six critiques, each of which read two designs in full and opened their sources again.
+
+### 1. The rulings
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GP1 live company, finished | CCGP1 | **reserve, not before she can hear him** | a silent face was never tested; a quiet man never stills it |
+| GP3 visits without touch | CCGP1 | sentence; one idea goes into GP1's text | weak food makes the lack smaller, not the feeding slower |
+| GP2 the slow line, finished | CCGP2 | **struck from the queue** | training can refute it and never vouch for it |
+| GP4 the stockman | CCGP2 | sentence (evidence 01) | the part that goes to strangers runs from almost none to all |
+| GP5 a face without an audience | CCGP3 | sentence (limit 2) | recordings hold only people who know they are seen |
+| GP10 the course of a day | CCGP3 | sentence; daily course struck; his *today* for habits in reserve | the study's score is mostly the resting face |
+| GP6 the blink | CCGP4 | sentence (limit 2, evidence 01) | "seven months" is a yardstick and no finding |
+| GP12 what one occasion leaves | CCGP4 | sentence (limit 3); **its repair goes into GO1's text** | one odd evening leaves .013 instead of .063 SD |
+| GP7 smaller than usual | CCGP5 | sentence (limits 2, 10, 13) | the lines already hold it |
+| GP11 people who play together | CCGP5 | sentence (evidence 01) | no second witness |
+| GP8 by time or by what happens | CCGP6 | sentence; the table for you | the pull on her was held fixed without a word |
+| GP9 what a night does | CCGP6 | sentence | nothing in the lines |
+
+**What GP12's repair costs GO1:** a man who laughs twice as often, and is ordinary otherwise, then moves her by .02 instead of .18 SD. The count follows the commonest of the counted things. Which that is, only training will tell. If one thing holds more than half, the text must say so.
+
+### 2. What changed in the text
+- **Limits 2, 3, 9, 10 and 13,** in the critics' words. Limit 2 has grown too long to be read in one go; round GQ shortens it.
+- **Evidence.** File 01: E1, E3 and E9 amended, E11 new, sections 1 and 6. File 02: N16 to N19 new.
+- **What I had passed on to you and take back:** that `own.time` sets how large a change can become (I had redone the sum with the same mistake in it); that she would know hardly more about him alone than about a stranger (that rested on 20 children).
+
+**Redone by me:** nothing beyond reading; the sums are the critics'. **One critic per design.** Two critics disagreed on the slow line, and that ruling is mine.
+
+**How papers were got.** Several sites refused and were left. CCGP4 had seen GP6's values before reading the same figure.
+
+### 3. Rules added for every design from now on
+- **Can training ever vouch for this, or only refute it?** (CCGP2)
+- **When two numbers are read from the same study, was the third held fixed?** (CCGP6)
+- **What does the strongest single evening leave?** (GP12)
+- **How many minutes of a common thing does one minute of a rare one weigh?** (CCGP4)
+- **Did the ruler stay the same between two visits?** (CCGP4)
+- **What kind of man never stills it, or is always met more coolly?** (CCGP1, CCGP5)
+
+### 4. Round GQ
+Twelve designers and six critics; the brief is candidates/op-round-GQ/00-brief.md.
 
 ## Report 191: round GO done: one need is left, and your question about her time weighs more than I said (2026-12-29)
 
