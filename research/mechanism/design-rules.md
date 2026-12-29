@@ -176,3 +176,10 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Is the amount a share of time or a strength?** (CCGN1)
 - **Was the lifetime taken from a stop, or from a rise?** (GN5, CCGN3)
 - **What does lack do, and who says so?** (CCGN5, CCGN6)
+- **Six questions to anything called a need** (GO11): does it rebound; is it *this* that rises; where does the rise stop; does having it lower it, and does the substitute; what is paid for it; is it wanted out of sight? *A seventh* (CCGO4): was the sense she has, seeing alone, ever offered in the test?
+- **Is something different in her while the need is unmet, even when nothing is there to answer?** (CCGO3)
+- **What were people told that the film was?** (CCGO2)
+- **Were the people chosen to be extreme?** (CCGO2)
+- **Is the ceiling an average or a limit?** (CCGO2)
+- **Is the thing tested the thing lived with?** (GO9, CCGO2)
+- **In which clock is a time told: together, waking, or by the calendar?** (CCGO1)

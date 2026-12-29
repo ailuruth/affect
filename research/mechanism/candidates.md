@@ -2252,3 +2252,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GN11 | that what she does makes a difference | meter in reserve; effect struck |
 | GN12 | the new becoming known | line struck; two sentences |
 | FB2 | to be answered (round GM) | reserve, in GN11's text |
+
+## Short-operation round GO (candidates/op-round-GO/) (finishing, needs to the letter, new fields; design only; table written by the coordinator from six critiques, added 2026-12-29T04:59:00Z)
+
+**Round GO (12 designers; 6 critics CCGO1–CCGO6; nothing trained). Carried on: no symbol or learned number changed; one given number (the machine's delay) and words in limits 2, 6, 9, 10, 13, 16 (Report 191). Queue for lasting change: GO1 without its clock, then GN1's slow line. One need in reserve: live company. Struck: GN8, GN11, FB2. GN3 to sentence.**
+
+| Id | The idea | Ruling |
+|---|---|---|
+| GO1 | time shown on him against time shown on her | reserve, first, without the clock |
+| GO2 | one mark of four numbers, one bound | sentence; not in place of GN1 and GN2 |
+| GO3 | lack slows her, his moving face livens her | sentence |
+| GO4 | his looks gain worth as signs of what meets her need | reserve, second layer of live company |
+| GO5 | his being there feeds the need | sentence; ρ struck |
+| GO6 | hours without an answer | sentence; limits 10, 13, 16 |
+| GO7 | a burst at meeting again | sentence; limit 9 |
+| GO8 | the visit misleads, whoever visits | sentence; limit 2; GN7's v struck |
+| GO9 | salt: how a liked level moves | sentence; evidence 01, section 3 |
+| GO10 | retraining a face | sentence; GN3 out of the reserve |
+| GO11 | six questions to a need; live company | reserve; questions into the design rules |
+| GO12 | when her look can have reached him | sentence with one given number |
