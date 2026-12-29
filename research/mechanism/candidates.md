@@ -2233,3 +2233,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GM11 | living bone | sentence; no quiet zone |
 | GM12 | hardly anything | sentence; limit 2 |
 
+## Short-operation round GN (candidates/op-round-GN/) (lasting change repaired, new fields, first needs; design only; table written by the coordinator from six critiques, added 2026-12-29T04:28:55Z)
+
+**Round GN (12 designers; 6 critics CCGN1–CCGN6; nothing trained). Carried on: no symbol or count changed; one sentence each in limits 1 and 2 (Report 190). Queue for lasting change: GN2, then GN1's slow line. Needs in reserve: GN11's meter (with FB2, GN8), GN9.**
+
+| Id | The idea | Ruling |
+|---|---|---|
+| GN1 | ordinary company of the same amount as the zero | reserve, second |
+| GN2 | one number for how readily she begins, fed by two counts | reserve, first |
+| GN3 | habits in four numbers, his plain face as the zero | reserve; replaces GM7 |
+| GN4 | hearing and noise | sentence; corrections to files |
+| GN5 | room for the day | sentence; clause struck |
+| GN6 | the share by which her zero moves | sentence |
+| GN7 | his face before hers has reached him | sentence; limit 2 |
+| GN8 | an answer lands harder in lack | sentence; ω struck |
+| GN9 | company | reserve |
+| GN10 | tiredness after lively company | sentence; limit 1 |
+| GN11 | that what she does makes a difference | meter in reserve; effect struck |
+| GN12 | the new becoming known | line struck; two sentences |
+| FB2 | to be answered (round GM) | reserve, in GN11's text |
