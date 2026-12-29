@@ -2366,3 +2366,22 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GT10 what living leaves | CCGT5 | rule and table carried | salt and the wish to be of use wait |
 | GT11 the body's household | CCGT5 | parts, with six repairs | "it gets met" ranked the angry man above the calm one |
 | GT12 the ground | CCGT6 | reserve | tanks and habits are wrong in kind |
+
+## Round GU (candidates/op-round-GU/) (the joint form whole, and what it left out; table written by the coordinator from six critiques, added 2026-12-29T08:41:20Z)
+
+**Round GU (12 files; 6 critics CCGU1–CCGU6; nothing trained). Report 197; the second joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GU1 the joint form run whole | CCGU1 | its lines (1) and (2) **in**; line (3) the fallback | fourteen assignments, not ten; no finding confirms it cleanly |
+| GU2 what feeds what | CCGU1 | table and rules in, corrected | eight entries marked "shown" are not |
+| GU3 slow marks | CCGU2 | part, waits to be joined | cold years that lower the wish: no evidence, and a slip in the algebra |
+| GU4 gladness | CCGU3 | in for five needs | its dulling would spend a holiday's joy by day eight |
+| GU5 thinking | CCGU4 | in, repaired | one memory would have taken over her mind |
+| GU6 seeing it differently | CCGU4 | in, asleep | operation.md keeps no guess for a past evening |
+| GU7 two at once | CCGU5 | two columns in, pace struck | threefold where people show 1.16 |
+| GU8 deeds and story | CCGU3 | the harm that stands in, its adding rule out | it would have grown without end |
+| GU9 how her inside shows | CCGU5 | base for the change of operation.md | a wish foretelling smiles better than feeling is not shown |
+| GU10 she lives from remembering | CCGU6 | "now as one of the pieces" in | its .33 is not the rule of the study it rests on |
+| GU11 warm stones | CCGU6 | reserve | no source for memories that cool, one against |
+| GU12 who she is | CCGU2 | for you, after repairs | only one of the three also acts differently |

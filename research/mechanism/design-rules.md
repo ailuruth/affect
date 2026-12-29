@@ -226,3 +226,13 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **She feels mostly how a lack stands; she acts on where it is heading** (CCGT5).
 - **Seven designers who read the same draft do not confirm it by agreeing** (CCGT6).
 - **Every sum is written out with its formula and each value;** no functions on a calculator (CCGT3).
+
+**Added after round GU (2026-12-29)**
+- **Count by GU1's rule:** everything worked out or carried on counts, the table included. "Ten" is not said any more.
+- **In the provoking test no act succeeds for certain:** the chance that a hurt is made good and that a kind bid is answered both come from her pieces. Give both cases (always made good; equally sure) (CCGU1, CCGU2).
+- **Run the sixth point at even and at low mood** (CCGU4).
+- **A sum over one evening is made again for a life** before a loop is called harmless (CCGU4).
+- **One steepness for each need in every sum** (CCGU1).
+- **What a thing does to a lack is given; what a thing is may be learned; a learned sign empties no lack** (GU2, CCGU1).
+- **If a form without the new part gives the same number, the finding is no test of it** (CCGU2).
+- **A change that lowers her wish for someone needs evidence in people;** none was found (GU3, CCGU2).
