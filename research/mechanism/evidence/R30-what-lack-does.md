@@ -2,13 +2,15 @@
 
 Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are verbatim. A size called d or g is in standard deviations; r is a correlation. "Cyberball" is a short computer ball game in which the others stop throwing to you: the usual way to make someone feel left out. Loneliness and isolation are in R11 and check-K3. Hour-by-hour wishing is in R26 and R27; two of their sources were read here too and are only pointed at.
 
+*Corrected 2026-12-29 after check-K17.md.*
+
 ## 1. In short
 
 - **Is there a need?** Hunger: yes (R30.1, R30.4). For belonging: being left out lowers feeling at once and, on average, strongly (R30.8). That shows a hurt. It does not by itself show a tank that empties.
-- **Like hunger?** For food, yes: eating to fullness lowers the liking and mostly the effort for *that* food (R30.1). For contact, not shown within a person from hour to hour, and after a bad day the wish was *lower* (R30.13).
+- **Like hunger?** For food, yes: eating to fullness lowers the liking for *that* food; about two thirds of people hardly changed their effort (R30.1). For contact, not shown within a person from hour to hour, and after a bad day the wish was *lower* (R30.13).
 - **What meets it?** For food, the very thing that is missing. For being left out, being included again; relief shows in seconds on children's faces (R30.11).
-- **Course.** The hurt comes within minutes and is about half as large some five minutes later (R30.8). A day's lack carries over into the next day by a quarter to under a half (R30.14).
-- **What lack does.** It makes the wanted thing look and feel better (R30.3), and people crosser (R30.4). It turns attention only slightly (R30.2). For social lack, the famous sharpening for smiles and faces is weakly supported (R30.10). In adults the face often hides it: they smile as much, or more (R30.12). On average people turn cooler or harsher after rejection, not kinder (R30.15).
+- **Course.** The hurt comes within minutes. Felt needs drop by about 2 SD and mood by about 0.5 to 0.75. A few minutes later the effect is smaller, but partly because a different question is asked (R30.8, check-K17). A day's lack carries over into the next day by a quarter to under a half (R30.14).
+- **What lack does.** It makes the wanted thing look and feel better (R30.3), and people crosser (R30.4). It turns attention only slightly (R30.2). For social lack, the famous sharpening for smiles and faces is weakly supported (R30.10). In adults the face often hides it: their smiling does not reliably drop (R30.12). On average people turn harsher after rejection; the loss of kindness is small, and was not clear after merely being ignored (R30.15).
 - **How sure?** Good for food and liking, and for the first hurt of exclusion. Poor for attention, memory and mimicry. Nothing here is about one partner over months.
 
 ## 2. Findings
@@ -29,12 +31,12 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Source:** Hardman and others (2021). Food-related attentional bias and its associations with appetitive motivation and body weight. *Appetite* 157, 104986. doi 10.1016/j.appet.2020.104986.
 - **Opened:** FULL TEXT (accepted manuscript: hunger results, discussion).
 - **Who, design:** systematic review and meta-analysis; 98 effects for hunger, mostly correlations between people.
-- **Numbers:** hunger r = .048 [.016, .079]. "Attentional bias predicted < 1% of variance in hunger" (section 3.2). Weak by the authors' own Bayesian test (BF 1.27), with signs of publication bias (p = .047). Felt *craving* did better: r = .134. Fullness: "satiety does not have a straightforward effect of reducing AB" (Discussion).
+- **Numbers:** hunger r = .048 [.016, .079]. "Attentional bias predicted < 1% of variance in hunger" (section 3.2). Weak by the authors' own Bayesian tests (BF 1.27, and 0.68 with an informed prior); direct measures such as eye tracking gave r = .089, with signs of publication bias (p = .047). Felt *craving* did better: r = .134. Fullness: "satiety does not have a straightforward effect of reducing AB" (Discussion).
 - **Nearby work, ABSTRACT ONLY:** Pool, Brosch, Delplanque, Sander (2016), *Psychological Bulletin*, doi 10.1037/bul0000026: 243 studies, attention to positive things in general g = .26, larger when the thing touches a present concern such as hunger. Feighan and others (2025), *Physiology & Behavior*, doi 10.1016/j.physbeh.2025.114993: the same 57 people looked at food longer before a meal than after. Against: Ballestero-Arnau and others (2026), *International Journal of Obesity*, doi 10.1038/s41366-026-02240-x: real food drew the eye "regardless of metabolic state".
 - **Strength:** meta-analysis; the effect is tiny, perhaps nil, between people. It may be larger within one person, on single studies.
 - **Shows:** lack tilts attention, it does not take it over. **Does not show:** a cause in most of the studies.
 
-#### R30.3 The one clean effect on the face: hungry people smile more at what would feed them, not at other pleasant things
+#### R30.3 One possible effect on the face, abstract only: the mouth-corner muscle of hungry people reacts more to food, not to other pleasant things
 
 - **Source:** Hoefling, Likowski, Deutsch and others (2009). When hunger finds no fault with moldy corn. *Emotion* 9, 50-58. doi 10.1037/a0014449.
 - **Opened:** ABSTRACT ONLY. The number of people is not in the abstract.
@@ -63,7 +65,7 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 
 - **Sources:** (a) Saker and others (2014). *PNAS*. doi 10.1073/pnas.1403382111. ABSTRACT and significance statement only; brain scans of about 20 adults. (b) Triscoli, Ackerley, Sailer (2014). Touch satiety. *PLoS ONE*. doi 10.1371/journal.pone.0113425. FULL TEXT.
 - **Who, design (b):** 12 and 17 adults, about 50 minutes of soft brush strokes given by a robot.
-- **Numbers:** (a) drinking is pleasant when thirsty; past fullness it "becomes unpleasant and, eventually, quite aversive". (b) Wanting fell more than liking over the repetitions (standardised slopes about −.44 to −.51 against −.40). Varied strokes held up better. "even after 50 minutes" the touch was "never rated as really unpleasant", so it "is rather robust against satiety, unlike gustatory stimuli" (Abstract, Discussion).
+- **Numbers:** (a) drinking is pleasant when thirsty; past fullness it "becomes unpleasant and, eventually, quite aversive". (b) Wanting fell more than liking over the repetitions (standardised slopes about −.44 to −.51 against −.40). Varied strokes held up better. "even after 50 minutes" the touch was "never rated as really unpleasant" (though the average was slightly below zero, and one person stopped because it was "intolerable"), so it "is rather robust against satiety, unlike gustatory stimuli" (Abstract, Discussion).
 - **Strength:** each a single small study.
 - **Shows:** satiety has two shapes: turning against a thing, or slowly caring less. **Does not show:** touch from a loved person.
 
@@ -74,13 +76,13 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Source:** Blackhart, Nelson, Knowles, Baumeister (2009). Rejection elicits emotional reactions but neither causes immediate distress nor lowers self-esteem. *Personality and Social Psychology Review* 13, 269-309. doi 10.1177/1088868309346065.
 - **Opened:** FULL TEXT (affect results, discussion).
 - **Who, design:** meta-analysis, 192 studies.
-- **Numbers:** rejected against everyone else, effect on feeling 0.27 in correlation units [0.22, 0.32]. On a scale from −10 to +10 rejected people averaged **+1.59**, neutral 3.14, accepted 3.46. "Feeling worse does not necessarily entail feeling bad" and "Laboratory rejection mainly seems to eliminate most of the good feeling" (Discussion). The numbers might seem to fit going numb, "but there are several reasons not to embrace that conclusion".
-- **Contested:** Gerber, Wheeler (2009), *Perspectives on Psychological Science*, doi 10.1111/j.1745-6924.2009.01158.x, 88 studies, ABSTRACT ONLY: found real drops in mood and self-esteem and no numbness. The two teams disputed each other's choice of studies.
+- **Numbers:** rejected against everyone else, effect on feeling 0.27 in correlation units [0.22, 0.32]. On a scale from −10 to +10 rejected people averaged **+1.59**, neutral 3.14, accepted 3.46 (only rejected and accepted differed reliably on this scale; the pooled effect against neutral was 0.26 and significant). "Feeling worse does not necessarily entail feeling bad" and "Laboratory rejection mainly seems to eliminate most of the good feeling" (Discussion). The numbers might seem to fit going numb, "but there are several reasons not to embrace that conclusion".
+- **Contested:** Gerber, Wheeler (2009), *Perspectives on Psychological Science*, doi 10.1111/j.1745-6924.2009.01158.x, 88 studies, ABSTRACT ONLY: found real drops in mood (d = −0.50), self-esteem (−0.70), belonging (0.69) and control (1.16), and no numbness. People turned antisocial where that could restore control (−1.17) and prosocial where it could not (1.21). The two teams disputed each other's choice of studies.
 - **Numbness may depend on severity:** Bernstein, Claypool (2012, online 2011), *PSPB*, doi 10.1177/0146167211422449, ABSTRACT ONLY: being told one will end up alone in life dulled pain; being left out of a game sharpened it.
 - **Strength:** meta-analysis for the drop; contested for its meaning.
 - **Shows:** a cause; felt, not shown; mainly students and strangers. **Does not show:** rejection by a partner.
 
-#### R30.8 The hurt is large at once and about half as large some five minutes later
+#### R30.8 Felt needs drop very strongly at once, mood moderately; both are smaller at a later question
 
 - **Source:** Hartgerink, van Beest, Wicherts, Williams (2015). The ordinal effects of ostracism. *PLoS ONE*. doi 10.1371/journal.pone.0127002.
 - **Opened:** FULL TEXT (results, discussion).
@@ -88,7 +90,7 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Numbers:** first measure d = −1.36 [−1.54, −1.18]; last measure "(M time = 4.85 minutes) ... around −0.73 standard deviation units lower" (Results). How long after the game people were asked did *not* predict the size of the last measure, so this is not a clean decay curve. Behaviour towards others changed less than self-reports.
 - **Caution:** the first measure usually asks "did you feel you belonged?", which is close to asking what just happened. The comparison is with being included, not with nothing. Small studies gave larger effects; the authors doubt publication bias explains it.
 - **Strength:** meta-analysis, very large body of work.
-- **Shows:** a cause; fast and strong; felt. **Does not show:** that the first and last measures are the same thing fading. They are often different questions.
+- **Shows:** a cause; fast and strong; felt. **Does not show:** that the first and last measures are the same thing fading. They are often different questions. From the authors' own data (check-K17): needs −2.01 first and −0.98 last; other self-reports −0.76 and −0.64. The time was estimated at 6 seconds a question; half the later estimates are 2.4 minutes or less.
 
 #### R30.9 Left out again and again within a week: neither numb nor rawer, but relief grows
 
@@ -96,7 +98,7 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Opened:** FULL TEXT (hypotheses, results, discussion).
 - **Who, design:** Study 1: 194 adults, three games three days apart. Study 2: 183 adults who did or did not feel left out in life.
 - **Numbers:** hurt after each of three exclusions was the same (p = .761; the data were 12 times likelier if nothing changed). After two exclusions, being *included* left less need unmet (2.38) than it did after two inclusions (3.56). People became "hypersensitive to inclusion, but not to exclusion" (Abstract). In Study 2, people chronically left out were hurt just as much by a new episode; they showed no extra relief and were more distressed in general.
-- **Long lack:** Marinucci and others (2020), *British Journal of Social Psychology*, doi 10.1111/bjso.12410, ABSTRACT ONLY: 112 asylum seekers, three times over six months; exclusion predicted later resignation (feeling helpless, alienated, low). Same direction in homeless people (doi 10.1111/bjso.12657, ABSTRACT ONLY).
+- **Long lack:** Marinucci and Riva (2021, online 2020), *British Journal of Social Psychology*, doi 10.1111/bjso.12410, ABSTRACT ONLY: 112 asylum seekers, three times over six months; exclusion predicted later resignation (feeling helpless, alienated, low). Homeless people score higher on resignation than others (d = 1.26 and 1.01; doi 10.1111/bjso.12657), but this compares groups at one time.
 - **Strength:** single studies, reasonably sized.
 - **Shows:** the reaction to an episode stays the same size over a week; months of lack go with giving up. **Does not show:** a pull that grows without limit. Nobody measured that.
 
@@ -120,7 +122,7 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Source:** Mulder, Bakermans-Kranenburg, Veenstra, Tiemeier, van IJzendoorn (2023). Facing ostracism. *BMC Psychology*. doi 10.1186/s40359-023-01219-x.
 - **Opened:** FULL TEXT.
 - **Who, design:** 4,813 ten-year-olds filmed in Cyberball, about 50 seconds of it left out. No group that was never excluded.
-- **Numbers:** 75.1% showed some sadness and 70.1% some anger; 87.9% of those with any negative expression showed more of it while left out. Expression "was less intense each time the child received the ball" (Results). Face and feeling during the game: only β = 0.09. Face and feeling after it: zero. Reported feeling had eased by then (from 2.85 to 1.57 on a scale of 1 to 5).
+- **Numbers:** 75.1% showed some sadness and 70.1% some anger; 87.9% of those with any negative expression showed more of it while left out. Expression "was less intense each time the child received the ball" (Results). Face and feeling during the game: only β = 0.09. Face and feeling after it: zero. Reported bad feeling was 2.85 for "during" and 1.57 for "now" on a scale of 1 to 5; both were asked after the game, with different questions.
 - **Strength:** single very large study; sadness was hard to code reliably (agreement .44).
 - **Shows:** quick rise and quick relief, on the face, in children. **Does not show:** adults; nor that one can read the feeling off the face.
 
@@ -129,8 +131,8 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Sources:** (a) Svetieva, Zadro, Kim, Hurley, Goodacre (2019). Facing exclusion and smiling through the pain. *Psychology Research and Behavior Management*. doi 10.2147/prbm.s195752. (b) Basset, Testa, Turati, Quadrelli, Bulf (2025). Ostracism affects children's behavioral reactivity and gaze cueing of attention. *PLoS ONE*. doi 10.1371/journal.pone.0320338.
 - **Opened:** FULL TEXT of both (method, results).
 - **Who, design:** filmed and coded by hand. (a) Web conference with strangers; 45 faces coded in the second experiment. (b) 50 adults, 40 ten-year-olds, 40 six-year-olds in Cyberball.
-- **Numbers:** (a) left-out people felt angrier (1.96 against 1.10) and sadder (2.09 against 1.29), smiled just as much (6.81 against 6.95), and showed *less* sadness (0.15 against 0.95). "facial expressions of emotion in ostracized individuals do not betray their exclusion". (b) During the unfair part of the game left-out adults smiled 35% of the time, included adults 2%. Ten-year-olds went the other way (4.9% against 13.1%). Signs of disappointment also rose, all ages together (11% against 3%).
-- **Against a flat "nothing shows":** Goharbakhsh, Kulke (2026, FULL TEXT, above): with real people in the room, left-out adults showed clearly more negative signs (pulling back, sad or angry face), r = .62, 40 people.
+- **Numbers:** (a) left-out people felt angrier (1.96 against 1.10) and sadder (2.09 against 1.29), smiled just as much (6.81 against 6.95), and showed *less* sadness (0.15 against 0.95). "facial expressions of emotion in ostracized individuals do not betray their exclusion". (b) During the unfair part of the game smiles were 35% of the coded behaviours of left-out adults and 2% of those of included adults (a share of behaviours, not of time; a one-sided smile counted). Ten-year-olds went the other way (4.9% against 13.1%). Signs of disappointment also rose, all ages together (11% against 3%).
+- **Against a flat "nothing shows":** Goharbakhsh, Kulke (2026, FULL TEXT, above): with real people in the room, left-out adults showed clearly more negative signs (pulling back, sad or angry face), r = .62, 40 people, and no more positive signs, smiling included (10.8 against 17.0, not significant).
 - **Tiny muscles, ABSTRACT ONLY:** Philipp and others (2021), *Journal of Social Psychology*, doi 10.1080/00224545.2020.1854648, 48 people: after exclusion more mouth-corner activity to true than to posed smiles. Brandenburg and others (2022), *Cognition & Emotion*, doi 10.1080/02699931.2022.2041404: more activity round the eyes while being excluded.
 - **Mimicry:** Lakin, Chartrand, Arkin (2008), *Psychological Science* 19, 816, doi 10.1111/j.1467-9280.2008.02162.x, ABSTRACT ONLY: left-out people copied the next partner's movements more. A related pre-registered test found nothing: Giesen, Nagel, Rudolph, Rothermund (2021), *Experimental Psychology*, doi 10.1027/1618-3169/a000516, FULL TEXT, 72 and 58 people: "Even a joint analysis of both experiments did not show the expected modulation". It tested copying of key presses, not of gestures. See also R11 on lonely people who smile back less.
 - **Strength:** small studies, partly at odds. That adult smiling does not drop was seen twice, independently.
@@ -156,17 +158,17 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 - **Numbers, from one day to the next (Table 4 for closeness; 1 would be full carry-over):** closeness had .25 [.16, .33], closeness lacked .37 [.28, .45]. For acting freely .44 had and .27 lacked; for being capable .19 and .35 (Tables 3 and 5).
 - **Repeated in kind:** Neubauer and others (2021), *Child Development*, doi 10.1111/cdev.13515, FULL TEXT of the relevant part: 535 parents over 21 days; today's having and lacking each predicted tomorrow's. The sizes stand in a supplement I did not open.
 - **Strength:** seen in two samples; sizes from one.
-- **Shows:** a carry-over of .37 leaves about a seventh after two days, *if* it simply repeats (my sum). **Does not show:** a cause. The same circumstances may simply last two days. This is the feeling of lacking, not the wish.
+- **Shows:** a carry-over of .37 leaves about a seventh after two days, *if* it simply repeats; following the model's other links too, about a quarter (check-K17). The figure is net of how people handled their feelings. **Does not show:** a cause. The same circumstances may simply last two days. This is the feeling of lacking, not the wish.
 
 #### R30.15 After rejection people are on average less kind and more aggressive, not more eager to please
 
 - **Source:** Quarmley, Feldman, Grossman, Clarkson, Moyer, Jarcho (2022). Testing effects of social rejection on aggressive and prosocial behavior. *Aggressive Behavior*. doi 10.1002/ab.22026.
 - **Opened:** FULL TEXT (abstract, methods, main results, limits).
 - **Who, design:** three meta-analyses, 3,864 people.
-- **Numbers:** more aggression d = 0.41 (19 studies); less kindness d = 0.59 (only 7 studies); where both were open, d = 0.71 towards the harsher (15 studies). "These results cast doubt on the theory that rejection triggers prosocial behavior" (Abstract).
+- **Numbers:** more aggression d = 0.41 (19 studies); less kindness d = 0.59 (only 7 studies; 1.02 after open rejection, 0.26 and not significant after being ignored; a later meta-analysis of 53 studies gives r = −.10, about 0.2 SD); where both were open, d = 0.71 towards the harsher (15 studies). "These results cast doubt on the theory that rejection triggers prosocial behavior" (Abstract).
 - **Towards new people it may differ, ABSTRACT ONLY:** Pang, Wang, Lin (2024), *British Journal of Social Psychology*, doi 10.1111/bjso.12753, 488 students: a short exclusion "increased the desire to establish new connections"; long-lasting exclusion went with preferring to be alone. Sheldon, Abad, Hinsch (2011), *JPSP*, doi 10.1037/a0022407: those who felt more cut off during 48 hours without Facebook used it more afterwards.
 - **Strength:** meta-analysis; it varies much between studies. Many were set up so that aggression was the thing on offer.
-- **Shows:** a cause, towards strangers, often the rejecters. **Does not show:** what one does towards a partner who was merely away.
+- **Shows:** a cause, towards strangers; whether the target was the rejecter made no difference. Copying and other friendly signals were left out of this meta-analysis on purpose. **Does not show:** what one does towards a partner who was merely away.
 
 ## 3. Answers to the eight questions
 
@@ -176,8 +178,8 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 4. **The course?** Seconds to a minute for the hurt to show and to ease in children (R30.11). Half the first size about five minutes on (R30.8). Day to day .25 to .44 (R30.14). No filling or emptying rate for closeness.
 5. **What does lack do?** *Feeling:* less good feeling more than great distress (R30.7), and crossness in hunger (R30.4). *Noticing:* a slight tilt to food (R30.2); for faces contested (R30.10). *Remembering:* one old claim, not replicated as far as I found. *Face:* brighter towards what would meet the need (R30.3, one study); little sign of the lack itself in adults (R30.12). *Voice:* this field does not say. *Doing:* more effort for the needed thing and less for others (R30.5); after rejection cooler or harsher (R30.15).
 6. **Lasting lack?** Over a week: the same (R30.9). Over months: resignation, by correlation. Numbness was shown only for one drastic message in the laboratory (R30.7). A pull growing without end was seen nowhere.
-7. **How large?** First hurt of exclusion −1.4 SD, soon −0.7. Attention in hunger r = .05. Crossness in hunger: 1.6 points in 100 for every 10 points hungrier, a third of the difference between people. Smile reading after exclusion: 0.1 to 0.3 SD.
-8. **Too much?** Water turns unpleasant, soft touch only fades (R30.6). For attention from others: a pre-registered meta-analysis (2023, *Cognition & Emotion*, doi 10.1080/02699931.2022.2163619, ABSTRACT ONLY, 22 studies, 2,757 people) found that getting *more* than one's share of the ball still felt slightly better, by less than being left out feels worse. No sign of "too much" on average, in minutes of a game.
+7. **How large?** First hurt of exclusion: felt needs about −2 SD, mood about −0.5 to −0.75 SD. Attention in hunger r = .05. Crossness in hunger: 1.6 points in 100 for every 10 points hungrier, a third of the difference between people. Smile reading after exclusion: 0.1 to 0.3 SD.
+8. **Too much?** Water turns unpleasant, soft touch only fades (R30.6). For attention from others: a pre-registered meta-analysis (2023, *Cognition & Emotion*, doi 10.1080/02699931.2022.2163619, ABSTRACT ONLY, 22 studies, 2,757 people) found that getting *more* than one's share of the ball lifted mood slightly and felt needs moderately, by less than being left out feels worse. No sign of "too much" on average, in minutes of a game.
 
 ## 4. Times and sizes that could be used
 
@@ -190,16 +192,17 @@ Reader R30, 2026-12-29. "Opened" means what it says in each finding. Quotes are 
 | Irritable; angry; pleasure | 10 points hungrier than usual (of 100) | +1.6; +1.0; −1.1 points | hours | | R30.4 | two diary studies, correlation |
 | Thinking | about 12 hours without food | none (g = 0.02) | | | R30.5 | meta-analysis |
 | Liking and wanting of soft touch | repetition | slopes −.40; −.44 to −.51; never unpleasant | over 50 minutes | | R30.6 | small study |
-| Feeling, sense of belonging | being left out against included | −1.36 SD | minutes | −0.73 SD at about 5 minutes; no clean curve | R30.8 | meta-analysis |
+| Felt needs | being left out against included | −2.01 SD, at a later question −0.98 | minutes | | R30.8 | meta-analysis, split by checker K17 |
+| Mood and other self-reports | same | −0.76 SD, at a later question −0.64 | minutes | | R30.8 | meta-analysis, split by checker K17 |
 | Same hurt, third time in a week | repeated exclusion | no change | | | R30.9 | single study |
 | Relief at being included | two exclusions before | 1.2 points better than without them, about 0.8 SD (my sum) | about 6 days | | R30.9 | single study, not found in Study 2 |
 | Negative expression, children | being left out | in most children | under a minute | eases at each return of the ball | R30.11 | single very large study |
 | Smiling, adults | being left out | no change, or up | about a minute | | R30.12 | two small studies |
 | Reading true smiles | being left out | 0.1 to 0.3 SD, uncertain | | | R30.10 | contested |
 | Wish for closeness | a day of more lack | same day +.23; next day −.18 | the day | | R30.13 | single small study |
-| Feeling of lacking closeness | yesterday's | .37 carried over | | mostly gone in 2 to 3 days, if it just repeats | R30.14 | sizes from one sample |
+| Feeling of lacking closeness | yesterday's | .37 carried over | | about a quarter left after 2 days, a sixth after 3 (check-K17) | R30.14 | sizes from one sample |
 | Feeling of having closeness | yesterday's | .25 carried over | | the same, faster | R30.14 | sizes from one sample |
-| Aggression; kindness | rejection | +0.41; −0.59 SD | minutes | | R30.15 | meta-analysis |
+| Aggression; kindness | rejection | +0.41; kindness −0.2 (53 studies) to −0.59 (7 studies) SD | minutes | | R30.15 | meta-analysis |
 
 ## 5. What must not be concluded
 
