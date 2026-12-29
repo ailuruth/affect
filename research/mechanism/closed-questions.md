@@ -29,3 +29,8 @@
 
 - **May she have needs (FB2)?** Answered by the operator on 2026-12-29: yes, each on published psychology, with Principle 6 unchanged. *Amended the same day:* the full set of human needs, and Principle 6 reads "Needs as in humans" (problem-core-operation.md, last section). With it I read `attn.feeds`, `seek.forecast` with L27, "shall the need wait for her hearing" and, for needs, `own.time` as answered.
 - **Beside needs (FB2, not written, waiting for you):** the reaction network showed that in our design nothing in her is ever *over because it came out*. Something that fills, presses to come out and is then sated is half of a need (three critics, each alone). So no round takes it up before your answer about needs.
+
+## His no (closed 2026-12-29)
+
+- **May she ever go against his no? A price or a bar? An exception for danger?** Answered by the operator on 2026-12-29: *"his no is not a bar. As with people, she may sometimes not listen. When and how often comes out of what she feels, needs and has lived with him, not from a rule or a set rate."* Recorded in problem-core-operation.md, last section.
+- **Is hurting him against his no at once (B), only when he says so (A), or as in C′?** Falls away with it: all three were rules for a named situation, and the same decision forbids those.

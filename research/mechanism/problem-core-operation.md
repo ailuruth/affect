@@ -169,3 +169,28 @@ Received in chat on 2026-12-29, recorded 2026-12-29T06:39:53Z. Also D190 in DECI
 
 **"Learned, not derived" (2026-12-21) has a second exception:** how a need runs comes from published research and not from training.
 
+# No rules for situations; his no is not a bar (operator decision, 2026-12-29 evening; binding)
+
+Received in chat on 2026-12-29, recorded 2026-12-29T11:26:41Z.
+
+## The decision (the operator's words)
+
+> Operator, 2026-12-29 evening.
+>
+> 1. The inner life has drifted back into hand-coding: a page of rules, named situations (a no, a harm, a promise, a parting), and many chosen numbers. The standing rule holds. What is innate in people, such as the needs, may be given. How she behaves in such situations must come out of the operation and what she has lived, not from a rule written for it.
+>
+> 2. Usage is at 31% and must be used before the reset on Wednesday 03:00 KST. Run several rounds in parallel, up to 4 at a time, each with up to 12 designers and 6 critics. One continues the present form and works its rules away. The others each start the inner life afresh from a different core idea, without reading the present form first.
+>
+> 3. Decided: his no is not a bar. As with people, she may sometimes not listen. When and how often comes out of what she feels, needs and has lived with him, not from a rule or a set rate. Record it and close the question.
+>
+> All other decisions stand.
+
+## What this replaces (coordinator's note; mine, not the operator's words)
+
+- **Fallen:** every rule of inner-life.md that says what holds in a named situation: the no (rule 4, with its price, the bar and the wordings A, B and C′), a harm of hers (rule 3), promises, aims and disappointment (in rule 5), and whatever in rules 2 and 6 says how she behaves with people. They stand in the fifth state as history until round GY has worked them away.
+- **Closed:** "May she ever go against your no?" and with it price or bar, the exception for danger, and A, B or C′. All were choices between rules.
+- **Withdrawn:** "the test of the no" (never may going against it bring more). It was the coordinator's demand and never the operator's. Critics now *report* when she would not listen and what it hangs on, and grade nobody by it.
+- **May be given:** the needs and how they run in people (evidence/04-the-needs-as-given.md), and what a body feels at first touch, where research shows it is inborn.
+- **Chosen numbers:** each number is learned in training, lived, or read from opened research on what is inborn. A number a designer picks is a fault to be named and removed.
+- **Switches.** Several open switches ask for a rule in a named situation (among them `protest.valued`, `omission.stings`, `disclose.valued`, `forgive.record`, `mourn.drains`, `hostile.binds`, `letgo.operator`). *My reading:* under point 1 no such rule is written, so a design has nothing to switch; what she does there comes out of the operation. If the operator reads it otherwise, their word replaces this. No design decides a switch by hand.
+- **Round GY** as first briefed (Report 200) was stopped after some minutes, before any file was written: most of its rows would have added rules.

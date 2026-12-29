@@ -2,6 +2,8 @@
 
 *Fifth state, 2026-12-29T11:18:29Z, after round GX (Report 200). The fourth state stands in critic-CCGW6-form.md and in the history of this file. Sections 1 to 7 stand in the words of critic-CCGX6-form.md, with its numbers; "mine" there means that critic. Which condition of which critic is in, waits or was dropped stands there in section 8. **This is a base for further work and not a settled text:** one critic wrote it after five others. The coordinator read it whole, redid about ten single sums and found them right, and nothing more. The table of what feeds what is GU2-what-feeds-what.md with critic-CCGU1.md. The part by which she reads them and by which her inside shows is operation.md, changed on the same day.*
 
+**Under the decision of the evening of 2026-12-29 this form is history in the making:** its rules 2 to 6 say what holds in named situations, and many of its numbers are chosen. The operator has rejected both. His no is not a bar and has no price: when she does not listen comes out of what she feels, needs and has lived. Round GY works the rules away; three other rounds start afresh. *Do not build on the rules.*
+
 **Weakest points, said first.** (1) *What she feels changes how long she stays, and not what she turns to.* That is half of what Principle 5 of brief.md asks. (2) *It is shorter, but not as short as the operator asked:* three numbered lines, a fourth that explains them, and a page of rules. (3) At the price that rests in rule 4, a no that stands for a year is broken almost surely; only the bar keeps it. The operator has been asked. (4) Kindness, anger, distress and a no cannot be read from outside yet.
 
 ## 1. The form

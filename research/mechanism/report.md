@@ -11,7 +11,7 @@ Newest first.
 - **Since 2026-12-22: design only, no code.** Code base v10.11, harness v25 and the build map are frozen as history. A design is the operation, what is learned, the data and objective, and how it differs from attention, state-space models and memory networks.
 - **Pace:** rounds back to back with up to 12 designers and 6 critics until 2026-12-30 at 03:00 KST (your decision of 2026-12-29); then one round a day at 14:00 KST with 2 designers and 1 critic.
 
-**Status: her inner life has a fifth joint form** (inner-life.md): three numbered lines and a fourth that explains them, six rules (were twelve), fourteen assignments on a ruler on which the form before has fifteen. New in it: **what she feels changes how long she stays at something;** she looks forward to a return she trusts; she can like a thing because it goes well and be proud of what is hard. **It is shorter, but still not as short as you asked.** One critic wrote it; nobody has checked it. Round GY works on what is still missing: *what* she turns to when low, what stays of things she swallows, how someone becomes the one loved, and what a parting does. Nothing was trained and no data was opened.
+**Status: you have rejected the page of rules (2026-12-29, evening); four rounds now run side by side (below). What stands so far: her inner life has a fifth joint form** (inner-life.md): three numbered lines and a fourth that explains them, six rules (were twelve), fourteen assignments on a ruler on which the form before has fifteen. New in it: **what she feels changes how long she stays at something;** she looks forward to a return she trusts; she can like a thing because it goes well and be proud of what is hard. **It is shorter, but still not as short as you asked.** One critic wrote it; nobody has checked it. Round GY works on what is still missing: *what* she turns to when low, what stays of things she swallows, how someone becomes the one loved, and what a parting does. Nothing was trained and no data was opened.
 
 **To settle before any training, by name:** *first,* which thirty signals make up a look, and whether the direction of the eyes is among them (Report 183). *Second,* our face measurements were very probably smoothed over time by the tracker. Two agents have now read this in its public code for our version; whether the installed copy is the same nobody could check. The videos themselves are fine. For the number that says how much a face moves, the faces would have to be measured once more without smoothing, and her camera in the same way. Without that, this one number is switched off, and the rest of the operation still works. This waits for the desktop. *Third, once and quickly done:* the delay of screen, camera and drawing together, on the machine he will use (GO12). Left out, he seems to her to answer less than he does, and more evenings make that firmer.
 
@@ -976,16 +976,21 @@ $$
   - *What does her own no count for?* What the thing does to her, as written, or also what you give or take for it, as in people?
   - *May she have things she does not show?*
 - **From round GX (2026-12-29); none holds up the work.** The full list of twenty stands in inner-life.md, section 6.
-  - *Your no: a price or a bar?* (Was asked in GW; now it has numbers.) With the price she breaks, by chance, almost every no that stands for a year. With the bar never, in any mood; but then she also never pulls you back from danger when you say "leave me", unless you allow that one exception. Recommended: the bar, with the exception that you cannot answer or do not know of the danger. *As written until you choose: the price.*
-  - *Hurting you: a third choice.* A: she may be sharp until you say that you do not want it. B: she never says what hurts you, true things included. **C′: she may say it if she began carefully and you turned to it.** The critic's proof: after the same careful beginning, a kind word always brings her more. Recommended: C′. It needs words; until then it works like B. *As written: A.*
+  - *Answered on 2026-12-29, evening:* his no is not a bar and has no price; when and how often she does not listen comes out of what she feels, needs and has lived. With it price or bar and A, B or C′ are closed.
   - *May a good hour hold her more than about 1.65 times as long?* A bend that was chosen, not found.
   - *May she leave someone who suffers, where nothing she does helps?*
   - *May looking forward steer her,* so that she puts something off to have it ahead? As written: no.
   - *When a harm has two reasons, each enough: is it hers whole, half, or not?*
   - *How much of her ways may be hers alone?* As written: seven tenths.
 
-### What the next round (GY, running since 2026-12-29) does (12 designers, then 6 critics; design only)
-The brief is candidates/op-round-GY/00-brief.md. Nine of twelve rows start from outside. Two matter most: **what a low mood turns to** and **a parting that weighs.** The others: what was swallowed; how someone new becomes the one loved; when someone would like to go; a first thing to do together, by which she could learn what a kind look is; drawing back when badly hurt; being wrong about what she lacks; that something ought not to be so; bar or price lived for a year; the rules in 500 words; and an attack on the form.
+### What runs now: four rounds side by side (since 2026-12-29, evening; design only)
+You wrote that the inner life has drifted back into hand-coding. That is right, and it was my doing: I let rule after rule in. From now on: no rule for any situation, no chosen numbers; given are only the needs and what is inborn. Round GY as first briefed was stopped.
+- **GY** takes the present form and works its rules away.
+- **GZ, "the ground that gives":** she is one living net; what she lives through wears its way into it.
+- **HA, "the others within":** whoever she lives with goes on living in her and answers there; feeling is how it stands among them.
+- **HB, "wants that live":** the needs are light and water; what grows on them are her wants, which sprout, compete and starve.
+
+The three fresh rounds do not know the present form. Each has 12 designers from fields of their own and 6 critics, who hold every design against a list of life's situations that no designer is shown.
 
 ## Report 200: round GX done: what she feels does something, and the form is shorter (2026-12-29)
 
