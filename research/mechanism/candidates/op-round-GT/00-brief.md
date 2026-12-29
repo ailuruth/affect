@@ -1,6 +1,6 @@
 # Round GT, part A (fixed 2026-12-29; the needs nobody has read about yet, and a life of her own; five rows; design only)
 
-Under the operator decision "change of centre" (problem-core-operation.md, last section; brief.md, Principle 6). **Part B, the building of the centre, is at the end of this file** (added when five of the six critics of round GS were in).
+Under the operator decision "change of centre" (problem-core-operation.md, last section; brief.md, Principle 6). **Part B, the building of the centre, is at the end of this file** (added when the critics of round GS were in).
 
 Needs exactly as in humans: the full set. GS1 (../op-round-GS/GS1-which-needs.md) found four without a row and three nobody has read. *No reason against a need:* that recordings cannot teach it, that it does not help to foretell a face, that she cannot hear or has no body yet. *What still counts:* that nobody has shown it in people. Then say so, and say what is most likely and why. Needs may be named, emotions may not.
 
@@ -52,7 +52,10 @@ GT5 needs 1, 5, 6 and 7 and its table of options. Keep each file short enough fo
 10. **The provoking test,** critic-CCGS1.md section 7, five men, two starts: every design runs it by hand and states the result.
 11. **Lasting change** only as published research carries it: evidence/01 and the R files; the direction needs a finding for each change.
 
-*Still open while you write:* critic-CCGS5.md (needs of the mind; how needs compete) and GT3 (time to oneself). Look for both before you finish, and use them if they are there.
+12. **How a wish turns into doing** (critic-CCGS5.md): GS12's worth goes inside GS9's half; a wish begun is held by a term that grows with progress and can end; the cost of going without sleep must steepen. *Being able* is met by reaching what she **meant**, not by having any effect: otherwise upsetting him would feed her. A quarrel and its making-up are stored as one piece. The wish for the new also needs a slow part, over days.
+13. **Two lacks at once** have been studied in people after all (Axelsson 2026, short sleep crossed with a vaccine): their effects on wishes *add*.
+
+*Still open while you write:* GT3 (time to oneself). Look for it before you finish, and use it if it is there. Its critic and those of GT1, GT2, GT4 and GT5 come later.
 
 ## The rows of part B
 
