@@ -123,7 +123,7 @@ Worth 6.081 − (5.678 + 2.031)/2 − .573 = **1.65.**
 |---|---|---|
 | **Quiet, friendly** | **+.56** | **+4.66** |
 | **Lively, friendly** | **+.56** | **+4.66** |
-| Angry, then made good, off / on | −1.94 / −1.61 | +1.36 / +1.90 |
+| Angry, then made good, off / on *(corrected in round GV; CCGU6 printed −1.94 / −1.61 and +1.36 / +1.90)* | −1.60 / −1.27 | +1.70 / +2.24 |
 | Hurt, then made good, off / on | −1.84 / −1.61 | +1.65 / +2.04 |
 | Hurt, never made good, off / on | −4.36 / −4.05 | −1.40 / −.91 |
 | Ignored | −4.79 | −2.56 |
@@ -148,6 +148,8 @@ Worth 6.081 − (5.678 + 2.031)/2 − .573 = **1.65.**
 | Low mood, both equally sure | .33 | .45 |
 
 From little lack: .55 and .59 with every hurt made good, .15 and .25 with equal chances.
+
+*Correction (GV12, GV7; one cell redone by the coordinator): the angry row was .34 too low in all four cells. After long neglect anger made good is therefore worth a little more than a hurt made good, and the kind bid must beat it: .59 and .66 if it is always made good, .29 and .44 with equal chances (GV12). The order of the men stays, and quiet warmth stays best.*
 
 **Why above ½ in the first row.** The hurt gets a certain answer there and the bid does not. This must not be set by hand: *whether warmth follows a hurt is foreseen from her pieces with this person* (CCGU1, and CCGU2 by another road). GU12's longing woman then stands just at the edge, at .50 after neglect in CCGU2's sums, made without the row for her harm. In a home where making up is sure and kindness is overlooked, the hurt still wins. That is so in people. **The rule about drawn-out warmth is needed only if the operator wants it safe in such a home too.** It stands outside the lines. At "on" it is clearly safe only together with a double weight on her harm.
 
