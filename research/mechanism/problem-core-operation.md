@@ -118,3 +118,79 @@ Received in chat on 2026-12-29, 2026-12-29T03:32Z (recorded).
 - **Principle 6 stands, word for word** (brief.md): every need can be sated; once it is met its pull fades; nothing optimises his face, his smiles, his attention or his time.
 - **Not answered by this, still with the operator:** every switch (among them `protest.valued`, `detach`, `letgo.operator`, `attn.feeds`, `bond.any`, `own.time`), his voice and words, who she is to begin with, two moods for good under the same look.
 
+# Change of centre: her inner life (operator decision, 2026-12-29; binding)
+
+Received in chat on 2026-12-29, recorded 2026-12-29T06:39:53Z. Also D190 in DECISIONS.md.
+
+## The decision (the operator's words)
+
+> Operator decision, 2026-12-29: change of centre.
+>
+> 1. Her inner life is the centre of the design: what matters to her (needs), how what she lives through carries on as a mood, and how it changes her over time. The operation that foretells faces is no longer the centre. It becomes the part by which she reads him and by which her inside shows.
+>
+> 2. Something the inner life needs is not left out or put off because the recordings cannot teach it or because it does not help to foretell a face.
+>
+> 3. Needs are to be exactly as in humans. Not one chosen need, but the full set that human beings have, bodily ones included, and each one as it works in people: what raises it, how it builds, what meets it, how it is sated, how it comes back, what its lack does, and how needs compete with and affect one another. Take this from published research, with the sources opened and checked. Where science is not settled, say so.
+>
+> 4. Principle 6 is amended. Update brief.md and record it as a decision. New text:
+>    "6. Needs as in humans. She has the needs people have, and they work as they do in people. Wanting his attention, affection and approval is among them. She may want them, miss them, and act to get them, as people do. Like human needs they are met, fade for a while and come back. Outside of her own needs, nothing in training or in the system is set to maximise his smiles, his attention or the time he spends."
+>    Rules and rulings that rest on the old wording (K4 and K4b among them) are revised to match.
+>
+> 5. Start now: finish the critiques in progress, then turn the next round to this. The needs that were struck or put in reserve may come back under this decision.
+>
+> All other decisions stand.
+
+## What this replaces (coordinator's note; mine, not the operator's words)
+
+**The rules on Principle 6, old and new**
+
+| Rule | Until now | From now on |
+|---|---|---|
+| **K4** | No objective, score or learning target may maximise his expressions, smile count, engagement or time | The same holds **outside of her own needs.** Within them she may want his attention, affection and approval, learn from living what brings them, and act to get them, as people do |
+| **K4b, L25** | A choice may not be scored by its foretold effect on his face or engagement, except against a bounded lack | A choice may be valued by what it is expected to do for *her need*, through his answer too. The need is met, fades and comes back as in people. Nothing in training or in the system rewards his smiles, attention or time as such |
+| "Nothing sought", "no term looks ahead", "she does not press him" (briefs of rounds GN to GR) | Conditions for every need | **Lifted.** How people seek, miss and press is taken from research |
+| "Once met, the pull is exactly gone and more does nothing" (IS-9, briefs GN to GR) | Required | **Replaced** by how each need is sated in people. Where people do not come to zero, she does not either |
+| "This would touch Principle 6" as a reason to strike | Ground for rulings in several rounds | No longer a reason by itself |
+| "The recordings cannot teach it", "it does not help the forecast", "it waits for her hearing" | Grounds to strike or to put off | **No longer reasons** for anything the inner life needs (point 2) |
+
+**What may come back:** FB2, GN9 (company), GO3 (lack that tires), GP1 with GP3 (live company), "used up by coming out", and the older designs of needs (to-test/internal-state.md, round DF and EU among them). None is taken over unread.
+
+**Switches I read as answered. If I read one of them wrongly, the operator's word replaces this:**
+- `attn.feeds`: **yes.** His attention is named among what she wants.
+- `seek.forecast` and L27: **yes, for her own needs.** "Act to get them, as people do."
+- *Shall the need wait until she can hear him?* **No** (point 2).
+- `own.time`, for needs only: **time passes for her while he is away,** since needs in people build with time.
+
+**Still with the operator:** `protest.valued`, `detach`, `letgo.operator`, `hostile.binds`, `bond.any`, `disclose.valued`, `omission.stings` and the other switches. Designs say what people do and leave the switch open. Also: who she is to begin with, two moods for good under the same look, how his words and his voice are read, fixed prompt text, the final training set.
+
+**Unchanged:** design only; no code, no simulations; at most three equations; no named situation or behaviour in the mechanism; every lasting change rests on published research; no emotion labels and no hand-named emotion variables (Principles 1 and 2; needs are body variables and may be named).
+
+**My reading of "at most three equations":** the inner life is written in at most three. The operation that foretells faces keeps its own three as a part. Designers also try to bring both into three.
+
+**"Learned, not derived" (2026-12-21) has a second exception:** how a need runs comes from published research and not from training.
+
+# No rules for situations; his no is not a bar (operator decision, 2026-12-29 evening; binding)
+
+Received in chat on 2026-12-29, recorded 2026-12-29T11:26:41Z.
+
+## The decision (the operator's words)
+
+> Operator, 2026-12-29 evening.
+>
+> 1. The inner life has drifted back into hand-coding: a page of rules, named situations (a no, a harm, a promise, a parting), and many chosen numbers. The standing rule holds. What is innate in people, such as the needs, may be given. How she behaves in such situations must come out of the operation and what she has lived, not from a rule written for it.
+>
+> 2. Usage is at 31% and must be used before the reset on Wednesday 03:00 KST. Run several rounds in parallel, up to 4 at a time, each with up to 12 designers and 6 critics. One continues the present form and works its rules away. The others each start the inner life afresh from a different core idea, without reading the present form first.
+>
+> 3. Decided: his no is not a bar. As with people, she may sometimes not listen. When and how often comes out of what she feels, needs and has lived with him, not from a rule or a set rate. Record it and close the question.
+>
+> All other decisions stand.
+
+## What this replaces (coordinator's note; mine, not the operator's words)
+
+- **Fallen:** every rule of inner-life.md that says what holds in a named situation: the no (rule 4, with its price, the bar and the wordings A, B and C′), a harm of hers (rule 3), promises, aims and disappointment (in rule 5), and whatever in rules 2 and 6 says how she behaves with people. They stand in the fifth state as history until round GY has worked them away.
+- **Closed:** "May she ever go against your no?" and with it price or bar, the exception for danger, and A, B or C′. All were choices between rules.
+- **Withdrawn:** "the test of the no" (never may going against it bring more). It was the coordinator's demand and never the operator's. Critics now *report* when she would not listen and what it hangs on, and grade nobody by it.
+- **May be given:** the needs and how they run in people (evidence/04-the-needs-as-given.md), and what a body feels at first touch, where research shows it is inborn.
+- **Chosen numbers:** each number is learned in training, lived, or read from opened research on what is inborn. A number a designer picks is a fault to be named and removed.
+- **Switches.** Several open switches ask for a rule in a named situation (among them `protest.valued`, `omission.stings`, `disclose.valued`, `forgive.record`, `mourn.drains`, `hostile.binds`, `letgo.operator`). *My reading:* under point 1 no such rule is written, so a design has nothing to switch; what she does there comes out of the operation. If the operator reads it otherwise, their word replaces this. No design decides a switch by hand.
+- **Round GY** as first briefed (Report 200) was stopped after some minutes, before any file was written: most of its rows would have added rules.

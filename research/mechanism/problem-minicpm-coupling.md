@@ -111,7 +111,7 @@ It must also fit in the memory budget next to the engine.
 - **Q42:** should MiniCPM-o's video see faces, or should faces be masked? This bears directly on requirement 3, the two visual routes.
 - The build session notes a tension with the wording of Principles 4 and 10. That is the operator's to resolve; the design will state how it relates to both.
 
-**My earlier note on the operator's recordings** (the agent must not learn from his face, K4) stands as a design rule until he says otherwise. His recordings may train the engine's face reading and serve as inputs, never as behavioural targets for the agent.
+**My earlier note on the operator's recordings** (the agent must not learn from his face, K4) is replaced since 2026-12-29: see problem-core-operation.md, last section. *As it stood:* His recordings may train the engine's face reading and serve as inputs, never as behavioural targets for the agent.
 
 ## Feasibility findings from reading round 5 (the MiniCPM-o reader, 2026-11-30; notes/minicpm-o-4-5-*.md, notes/cosyvoice2-2024.md)
 

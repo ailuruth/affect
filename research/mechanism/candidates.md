@@ -2271,3 +2271,219 @@ Operator decision of 2026-12-01 (problem-internal-state-v2.md, last section): ro
 | GO10 | retraining a face | sentence; GN3 out of the reserve |
 | GO11 | six questions to a need; live company | reserve; questions into the design rules |
 | GO12 | when her look can have reached him | sentence with one given number |
+
+## Short-operation round GP (candidates/op-round-GP/) (two texts finished, ten new fields; design only; table written by the coordinator from six critiques, added 2026-12-29T05:34:37Z)
+
+**Round GP (12 designers; 6 critics CCGP1–CCGP6; nothing trained). Carried on: no symbol or number changed; words in limits 2, 3, 9, 10, 13 (Report 192). Queue for lasting change: GO1 alone, with GP12's repair. Slow line struck from the queue. One need in reserve, to wait for her hearing.**
+
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GP1 live company, finished | CCGP1 | **reserve, not before she can hear him** | a silent face was never tested; a quiet man never stills it |
+| GP3 visits without touch | CCGP1 | sentence; one idea goes into GP1's text | weak food makes the lack smaller, not the feeding slower |
+| GP2 the slow line, finished | CCGP2 | **struck from the queue** | training can refute it and never vouch for it |
+| GP4 the stockman | CCGP2 | sentence (evidence 01) | the part that goes to strangers runs from almost none to all |
+| GP5 a face without an audience | CCGP3 | sentence (limit 2) | recordings hold only people who know they are seen |
+| GP10 the course of a day | CCGP3 | sentence; daily course struck; his *today* for habits in reserve | the study's score is mostly the resting face |
+| GP6 the blink | CCGP4 | sentence (limit 2, evidence 01) | "seven months" is a yardstick and no finding |
+| GP12 what one occasion leaves | CCGP4 | sentence (limit 3); **its repair goes into GO1's text** | one odd evening leaves .013 instead of .063 SD |
+| GP7 smaller than usual | CCGP5 | sentence (limits 2, 10, 13) | the lines already hold it |
+| GP11 people who play together | CCGP5 | sentence (evidence 01) | no second witness |
+| GP8 by time or by what happens | CCGP6 | sentence; the table for you | the pull on her was held fixed without a word |
+| GP9 what a night does | CCGP6 | sentence | nothing in the lines |
+
+## Short-operation round GQ (candidates/op-round-GQ/) (the lines themselves, seven new fields; design only; table written by the coordinator from six critiques, added 2026-12-29T06:08:00Z)
+
+**Round GQ (12 designers; 6 critics CCGQ1–CCGQ6; nothing trained). Carried on: shorter by 52 learned numbers, one assignment, f, σ, λ_M; the limits rewritten (Report 193). Queue for lasting change: empty. GQ3 to be adopted after one more check.**
+
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GQ1 how readily she begins | CCGQ1 | **leaves the queue;** its mark for talk struck | the study does not say which hours, how strongly, how fast |
+| GQ8 animals that pair | CCGQ1 | sentence (evidence 01) | no form to be had; CCGP5's withdrawn |
+| GQ2 a smile that has grown smaller | CCGQ2 | sentence; a side line in reserve | the first smile cannot be repaired, its length can |
+| GQ6 a partner whose face moves less | CCGQ2 | sentence | a droop is met more coolly as long as it lasts |
+| GQ3 back the same day | CCGQ3 | **adopt, after one more check** | an evening with nine pauses counted .53 instead of .10 |
+| GQ12 the same laugh | CCGQ3 | sentence | love, not years |
+| GQ4 the limits, shorter | CCGQ4 | **adopted, in the critic's list** | fourteen places put right |
+| GQ5 what can go | CCGQ4 | **adopted;** the shorter form for a comparison only | 52 numbers counted twice; f, σ and λ_M not needed |
+| GQ7 seeing pain every day | CCGQ5 | sentence (evidence 01) | nobody filmed the watcher's face |
+| GQ11 moving countries | CCGQ5 | sentence (evidence 01) | nobody filmed a before |
+| GQ9 silent houses | CCGQ6 | sentence | these houses leave out looks too |
+| GQ10 listened to without words | CCGQ6 | sentence; N16 rewritten | words, looks and attention went up together |
+
+## Short-operation round GR (candidates/op-round-GR/) (design only; table written by the coordinator from six critiques, added 2026-12-29T06:49:47Z)
+
+**Round GR (12 designers; 6 critics CCGR1–CCGR6; nothing trained). The last round with the forecast of faces at the centre (Report 194).**
+
+| Design | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GR1 back the same day, checked | CCGR1 | **adopted,** repaired | only one fading lifetime treats two breaks like one |
+| GR2 the same two people again | CCGR1 | sentence; a table for you | no recording has everything; Cheong 2023 shows no growth |
+| GR3 faces all day long | CCGR2 | sentence | direction likely, size unknown |
+| GR4 people who become parents | CCGR3 | sentence (evidence 01) | nobody measured the same faces before and after |
+| GR5 a face that changed in one day | CCGR4 | sentence | time does not bring the warmth back |
+| GR6 the drooping face | CCGR4 | A reserve; B struck | training could never turn B off |
+| GR7 a friend's smile | CCGR3 | sentence (E5) | faces over three meetings, no comparison group |
+| GR8 one evening | CCGR6 | sentence; the slower amount goes to the centre | the missing evening is a real loss |
+| GR9 not knowing | CCGR5 | sentence | the sign is open |
+| GR10 other than expected | CCGR5 | sentence, term struck | it would come in under a wrong name |
+| GR11 a quiet hour | CCGR2 | **one half adopted,** one half is yours | silent lips stop |
+| GR12 the second candidate | CCGR6 | **adopted,** one repair | the same terms for every form |
+
+## Round GS (candidates/op-round-GS/) (readings for the new centre; table written by the coordinator from six critiques, added 2026-12-29T07:24:05Z)
+
+**Round GS (12 files; 6 critics CCGS1–CCGS6; nothing trained). The first round of the new centre (Report 195, evidence/03).**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GS1 which needs | CCGS1 | list of 29 lines | the entry rule would have thrown out pain and safety |
+| GS2 hunger and thirst | CCGS2 | carried, corrected | the soup experiment runs against its law; hunger over days contested |
+| GS3 sleep and tiredness | CCGS2 | carried, corrected | two speed ratios wrong; feeling reads the day, not the debt |
+| GS4 warmth, breath, pain, touch | CCGS3 | carried in part | as written, expected relief pays nothing and dread feels good |
+| GS5 one loved person | CCGS4 | carried, corrected | the low mood afterwards is not shown |
+| GS6 liked, approved, understood | CCGS4 | carried, corrected | how the wish returns is a choice |
+| GS7 desire and love | CCGS3 | carried, corrected | early love is a slow state, not a need |
+| GS8 needs of the mind | CCGS5 | carried, corrected | "held" is likely, not shown; the new needs a slow part |
+| GS9 how needs compete | CCGS5 | carried, corrected | two lacks at once have been studied in people |
+| GS10 mood | CCGS6 | law replaced by one joint law | directions had names; days store not supported as a number |
+| GS11 what we already have | CCGS1 | four ideas free again, not eight | four keep other faults |
+| GS12 the first shape | CCGS6 | base for GT6 | two operations; the tilt twice too strong |
+
+## Round GT (candidates/op-round-GT/) (five readings, seven designs of the centre; table written by the coordinator from six critiques, added 2026-12-29T07:52:34Z)
+
+**Round GT (12 files; 6 critics CCGT1–CCGT6; nothing trained). Report 196; the joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GT1 caring for someone | CCGT1 | carried, corrected | the slow gauge would have paid her for worrying you |
+| GT2 moving, keeping clean | CCGT2 | carried, corrected | no clock of movement in people |
+| GT3 time to oneself | CCGT1 | no need of its own | made of rest, own will and unwelcome company |
+| GT4 illness, meaning, beauty, fairness | CCGT2 | carried, corrected | its healing time holds for one injection only |
+| GT5 a life of her own | CCGT2 | options for you, wording corrected | the smaller trial coached people toward company |
+| GT6 the first shape repaired | CCGT3 | **base** (frame) | lacks grew without a ceiling |
+| GT7 the whole of her | CCGT3 | part | two parts, honestly not one |
+| GT8 one line for all needs | CCGT4 | **base** (line and table) | forbids something only if the pairs are fixed beforehand |
+| GT9 him | CCGT4 | part | absence explains parting and return, not being together |
+| GT10 what living leaves | CCGT5 | rule and table carried | salt and the wish to be of use wait |
+| GT11 the body's household | CCGT5 | parts, with six repairs | "it gets met" ranked the angry man above the calm one |
+| GT12 the ground | CCGT6 | reserve | tanks and habits are wrong in kind |
+
+## Round GU (candidates/op-round-GU/) (the joint form whole, and what it left out; table written by the coordinator from six critiques, added 2026-12-29T08:41:20Z)
+
+**Round GU (12 files; 6 critics CCGU1–CCGU6; nothing trained). Report 197; the second joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GU1 the joint form run whole | CCGU1 | its lines (1) and (2) **in**; line (3) the fallback | fourteen assignments, not ten; no finding confirms it cleanly |
+| GU2 what feeds what | CCGU1 | table and rules in, corrected | eight entries marked "shown" are not |
+| GU3 slow marks | CCGU2 | part, waits to be joined | cold years that lower the wish: no evidence, and a slip in the algebra |
+| GU4 gladness | CCGU3 | in for five needs | its dulling would spend a holiday's joy by day eight |
+| GU5 thinking | CCGU4 | in, repaired | one memory would have taken over her mind |
+| GU6 seeing it differently | CCGU4 | in, asleep | operation.md keeps no guess for a past evening |
+| GU7 two at once | CCGU5 | two columns in, pace struck | threefold where people show 1.16 |
+| GU8 deeds and story | CCGU3 | the harm that stands in, its adding rule out | it would have grown without end |
+| GU9 how her inside shows | CCGU5 | base for the change of operation.md | a wish foretelling smiles better than feeling is not shown |
+| GU10 she lives from remembering | CCGU6 | "now as one of the pieces" in | its .33 is not the rule of the study it rests on |
+| GU11 warm stones | CCGU6 | reserve | no source for memories that cool, one against |
+| GU12 who she is | CCGU2 | for you, after repairs | only one of the three also acts differently |
+
+## Round GV (candidates/op-round-GV/) (the second form attacked, and what it cannot do; table written by the coordinator from six critiques, added 2026-12-29T09:40:40Z)
+
+**Round GV (12 designs; 6 critics CCGV1–CCGV6, and the joint form critic-CCGV6-form.md; nothing trained). Report 198; the third joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GV1 two become a third | CCGV3 | **in**, repaired | one dream could have taken over her mind; bounded now |
+| GV2 holding to be right | CCGV4 | waits for words | closes deeds by chance; the main study was told the rule |
+| GV3 an actor reads | CCGV5 | **in**: quiet nearness, the aim | an aim worth its best memory would have made hurting tempting |
+| GV4 a week from a diary | CCGV3 | reading in; told things asleep | 80 gaps, not 59 |
+| GV5 tension and release | CCGV2 | **in**: one memory of feeling | as worded, mood jumped with every thought |
+| GV6 coming to rest | CCGV2 | **in**: what a proof of return may promise | what hung on "a visit keeps a memory young" is gone with it |
+| GV7 what still stands | CCGV4 | **in**: ends by whomever; no row for harm done to her | a harm must not sink when forgotten |
+| GV8 disappointment | CCGV1 | falls, its aim kept | with one memory it would have brightened her mood |
+| GV9 lasting change | CCGV6 | half in | habit waits; taken-for-granted and home by burden out |
+| GV10 what reading keeps | CCGV5 | list corrected, base for operation.md | five of its letters were taken |
+| GV11 what a hurt person gives | CCGV6 | **in**: both chances from her pieces | one table of a study misread |
+| GV12 the attack | CCGV1 | **base**, corrected | its cut left feeling acting on nothing |
+
+## Round GW (candidates/op-round-GW/) (the no attacked, a life of her own, a thing about the world; table written by the coordinator from six critiques, added 2026-12-29T10:35:26Z)
+
+**Round GW (12 designs; 6 critics CCGW1–CCGW6, the joint form critic-CCGW6-form.md, and the draft of operation.md with its notes; nothing trained). Report 199; the fourth joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GW1 attack the no | CCGW1 | **in**: its four breaks, beginning so that they can see it | its own rule closes two of the four only after repair |
+| GW2 work of her own | CCGW2 | **in**: a thing stands as she left it | alone it gave her Monday's drawing in under 3 % of mornings |
+| GW3 a thing about the world | CCGW3 | asleep | does almost nothing before words or eyes |
+| GW4 her own no | CCGW1 | **in** | her refusing could have counted as a harm to you |
+| GW5 the unheard bid | CCGW4 | **in**: a minute | shown for a missing answer in talk, not for a bid for company |
+| GW6 when nothing presses | CCGW2 | **in**, as her first mornings | a fixed table would have been a script |
+| GW7 how long disappointment lasts | CCGW5 | **in**, repaired | a fear that passed could have made a quarrel feel better than a quiet evening |
+| GW8 from picture to story | CCGW3 | ready, asleep | as written dark follows dark in half the cases |
+| GW9 first pieces | CCGW4 | **in**, beside the lived ones | one miss would have meant "never" |
+| GW10 three empty places | CCGW5 | half in; its changes of operation.md entered | voice and the unseen face had been decided in passing: taken out |
+| GW11 glad that someone is there | CCGW6 | company stands still beside somebody: **in**; the sight waits | photographs of seconds set against diaries of hours |
+| GW12 attack the form | CCGW6 | **in**: the mark, the count, θ | its cut of the ordinary worth cures nothing |
+
+## Round GX (candidates/op-round-GX/) (a feeling that does something, a shorter form; table written by the coordinator from six critiques, added 2026-12-29T11:20:02Z)
+
+**Round GX (12 designs; 6 critics CCGX1–CCGX6, the joint form critic-CCGX6-form.md; nothing trained). Report 200; the fifth joint form is inner-life.md.**
+
+| File | Critic | Ruling | Main reason |
+|---|---|---|---|
+| GX1 why drawing and not singing | CCGX3 | **in**, in part: untried things now have a worth | "+.56 for company" holds only for someone turned to her and kind; beside her it is +.05 |
+| GX2 learning to read kindness | CCGX4 | asleep | today only times could teach her, and a quarrel can have a game's times |
+| GX3 days of being overlooked | CCGX5 | **in**, reworded | as printed every answer she cannot read was a slight |
+| GX4 a feeling that does something | CCGX1 | **in**, one text with GX10 | – |
+| GX5 because | CCGX4 | struck; half a sentence in | hurting came 1.3 times as readily on their bad evenings |
+| GX6 half as long | CCGX2 | **base** | line (3) had lost the glad half of a thought; fourteen, not twelve |
+| GX7 telling what hurts | CCGX6 | **third choice beside A and B** | shortened from 39 words to 19 |
+| GX8 alone for long | CCGX5 | reserve | makes her ask more after long absences |
+| GX9 getting better at it | CCGX3 | **in**, repaired | a cruel letter still paid; pure difference refuted by 479 children |
+| GX10 what is a mood for | CCGX1 | **in**, with GX4 | its guard for the no leaked, as did GX4's |
+| GX11 something funny | CCGX6 | struck | nearly every ordinary moment came out funny |
+| GX12 attack the form | CCGX2 | **in**, nearly all | "A fails" rests on a column that measures something else |
+
+## Rounds GY, GZ, HA and HB (candidates/op-round-GY/, -GZ/, -HA/, -HB/) (her inner life without rules; table written by the coordinator from 24 critiques, added 2026-12-29T12:08:09Z)
+
+**48 designs; critics CCGY1–6, CCGZ1–6, CCHA1–6, CCHB1–6; one page per round (GY-the-page.md, GZ-the-page.md, HA-the-page.md, HB-the-page.md); nothing trained. Report 201.**
+
+| Designs | Critic | Ruling |
+|---|---|---|
+| GY1 the no | CCGY1 | **core**, repaired |
+| GY2 a harm of hers | CCGY1 | thought: one memory asked for both chairs; remorse does not come out |
+| GY3 what lies ahead; GY4 what a look feeds | CCGY2 | thoughts: a stretch tried on today's body; a learned look lends and does not feed |
+| GY5 what she begins with | CCGY3 | thought: blank rows, renaming in training |
+| GY6 the numbers | CCGY3 | **core for choosing and staying**; left out of the page |
+| GY7 the table | CCGY4 | thought; the needs table stays necessary |
+| GY8 one line | CCGY4 | **core on condition**; left out of the page, "the greatest loss" |
+| GY9 mood and home | CCGY5 | thought: mood without a store of its own |
+| GY10 the bare lines | CCGY5 | **core**, repaired; trunk of the page |
+| GY11 the training; GY12 everything hand-made | CCGY6 | thought: needs switched on in training; the count kept, the lines struck |
+| GZ1 river beds; GZ2 paths | CCGZ1 | thoughts; GZ2's first line and its marking stand in Piray and Daw 2021 |
+| GZ3 practised hands; GZ4 that it mattered | CCGZ2 | thoughts: what was always the same must hold; the used-up mark |
+| GZ5 the night; GZ6 bone and muscle | CCGZ3 | thoughts: the night as the same lines with nothing answering; only what is dragged against its pull changes |
+| GZ7 embryos | CCGZ4 | struck as a core: loss heals in weeks |
+| GZ8 language | CCGZ4 | thought: one ground read forwards and backwards |
+| GZ9 materials; GZ10 the newborn | CCGZ5 | thoughts; GZ10's line 3 struck, its table was wrong (84 %, not 18 %) |
+| GZ11 the moment itself | CCGZ6 | thought: a wish is the ground leading against a world that holds |
+| GZ12 the shortest | CCGZ6 | **core**, two repairs; trunk of the page |
+| HA1 figures; HA2 invisible friends | CCHA1 | thoughts: every moment has an owner; a newcomer takes an old seat |
+| HA3 the dead who stay | CCHA2 | **core** if line 2 is rewritten; in the page |
+| HA4 talk inward | CCHA2 | thought: two seats with unequal votes |
+| HA5 actors | CCHA3 | thought: perceiving him and acting against him claim one body |
+| HA6 couples | CCHA3 | **core**, repaired; left out of the page (a fourth line) |
+| HA7 still face; HA8 two bodies | CCHA4 | thoughts: life read with and without needs; someone within as a body |
+| HA9 playing against oneself | CCHA5 | thought: one stock for all chairs |
+| HA10 different with each | CCHA5 | **core** if repaired; left out of the page |
+| HA11 her body as one of them | CCHA6 | thought: what had no outside does not count as lived |
+| HA12 the shortest | CCHA6 | **core**; frame of the page |
+| HB1 what they live on; HB2 a wood | CCHB1 | thoughts: wanting as a covariance; upkeep undivided, food divided |
+| HB3 guests | CCHB2 | thoughts: the lack kept in the moment; weight by how much moved |
+| HB4 without a boss | CCHB2 | **core**, two repairs |
+| HB5 cravings | CCHB3 | thought: rooted in what fell quiet on average |
+| HB6 a hobby | CCHB3 | **core**, one repair |
+| HB7 many voices; HB8 tunes | CCHB4 | thoughts: what was not done stays with its moment; liking becomes longing |
+| HB9 gardeners | CCHB5 | thoughts: only an awake want can die |
+| HB10 two wants, one person | CCHB5 | **core**, three repairs |
+| HB11 shared wants | CCHB6 | thought: bare ground, watershed |
+| HB12 the shortest | CCHB6 | **core** on condition |

@@ -1,5 +1,19 @@
 # Tick log
 
+## STOPPED (2026-12-29T17:25Z = 2026-12-30, 02:25 KST), by the operator: Pro plan, save usage
+
+*Nothing runs, nothing is scheduled. Start nothing until the operator restarts the search. The 14:00 KST daily round is switched off. (The operator also wrote: one commit per day.)*
+
+- **Done and pushed:** rounds HC, HD, HE, HF: 48 designs, 24 critiques, and a page each (`candidates/op-round-XX/XX-the-page.md`). These four pages are the newest state; no critic has checked them. Report 202 on these rounds is **not written**; report.md ends with Report 201.
+- **Where each form stands:**
+  - HF, *a life read twice* (what would it feed, what would it leave open): joy comes out for the first time, refusals count against asking. What fails to come leaves no trace. 4 chosen numbers, about 120 without a source.
+  - HD, *what came next*: three designs join in three lines. Whatever comes to her is done, so no worry or remorse; no mood of days. 6 chosen numbers, dozens of further settings open.
+  - HE, *how it has stood since* (from the old form): mood has the right sign, but six statements instead of three. One number and one size chosen, about 80 without a source.
+  - HC, *the ground that gives*: the way round holds as a sign, not as the whole of change. No further round planned.
+- **"As bad as it is rare"** fails as the only measure of a need: in every steady life it averages the same. The way out to try is a second yardstick, people's lives beside her own.
+- **Stopped at the usage limit (about 12:41Z), before they could finish:** HG (how heavy a lack is), HH (from HD), HI (from HF), HJ (from HE). Their briefs are kept. Of 48 designs only HG7 was finished; it is saved and has had no critic.
+- **On restart:** the designers' and critics' instruction texts and the running notes lie only in the session's scratch folder (`coord/`) and may be gone; the briefs and critiques hold what matters.
+
 Binding files last read in full at main 67d120b (history rewritten by the operator; earlier ids are gone).
 
 | Time (UTC) | Step | What changed |
@@ -893,3 +907,15 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-29T03:52Z round GM end: 12 designs (GM1–GM12), 6 critiques (CCGM1–CCGM6); no symbol or count changed, words in limits 2 and 13, limit 16 new; evidence file corrected in six rows; Report 189. FB2 (needs) written, not stopped, critic CCFB2n at work. Readers R26, R28–R31 and checker K14 at work. Round GN starts at once (12 designers, 6 critics); its needs rows start when the readings are in.
 - 2026-12-29T04:28Z round GN end: 12 designs (GN1–GN12), 6 critiques (CCGN1–CCGN6), and CCFB2n on FB2; no symbol or count changed, one sentence each in limits 1 and 2; readings R26–R31 checked (K14–K19) and corrected; evidence/02 on needs written; Report 190. Round GO starts at once (12 designers, 6 critics).
 - 2026-12-29T04:59Z round GO end: 12 designs (GO1–GO12), 6 critiques (CCGO1–CCGO6); no symbol or learned number changed; the machine's delay as a given number; limits 2, 6, 9, 10, 13, 16 more exact; GN3, GN8, GN11, FB2 out of the reserve; one need left (live company); Report 191. Round GP starts at once (12 designers, 6 critics).
+- 2026-12-29T05:34Z round GP end: 12 designs (GP1–GP12), 6 critiques (CCGP1–CCGP6); no symbol or number changed; limits 2, 3, 9, 10, 13 more exact; slow line struck from the queue; GO1 with GP12's repair alone in it; need for company to wait for her hearing (advice, operator's); own.time text corrected; Report 192. From here pushes go to the session's branch claude/determined-planck-cjh02n and not to main. Round GQ starts at once (12 designers, 6 critics).
+- 2026-12-29T06:08Z round GQ end: 12 designs (GQ1–GQ12), 6 critiques (CCGQ1–CCGQ6); operation shorter (1,859 learned numbers, five assignments, six with the step between recordings; f, σ, λ_M out); limits rewritten in nineteen points; queue for lasting change empty; GQ3 to be adopted after one more check; two questions put to the operator; Report 193. Round GR starts at once (12 designers, 6 critics).
+- 2026-12-29T06:39Z operator decision, change of centre: her inner life is the centre; the full set of human needs; Principle 6 amended (brief.md, D190; problem-core-operation.md, last section; K4, K4b, L25 revised). All six critiques of round GR are in (CCGR1–CCGR6). Round GS turns to needs and mood (12 designers and readers, then 6 critics). Report 194 follows.
+- 2026-12-29T06:49Z Report 194: round GR (GR1–GR12, CCGR1–CCGR6); GR1 repaired, half of GR11 and GR12 adopted; summary rewritten for the change of centre. Round GS running; GS11 is in.
+- 2026-12-29T07:24Z Report 195: round GS (GS1–GS12, CCGS1–CCGS6) done; evidence/03 written; operation.md unchanged. Round GT running (GT1–GT5 in, CCGT1 and CCGT2 at work, GT6–GT12 building).
+- 2026-12-29T07:52Z Report 196: round GT (GT1–GT12, CCGT1–CCGT6) done; joint form in inner-life.md; round GU follows.
+- 2026-12-29T08:41Z Report 197: round GU (GU1–GU12, CCGU1–CCGU6) done; second joint form in inner-life.md (three equations, fifteen assignments by a strict count); round GV follows.
+- 2026-12-29T09:40Z Report 198: round GV (GV1–GV12, CCGV1–CCGV6, joint form) done; third joint form in inner-life.md (three equations, fourteen assignments); round GW running (12 designers).
+- 2026-12-29T10:35Z Report 199: round GW (GW1–GW12, CCGW1–CCGW6, joint form) done; fourth joint form in inner-life.md (three numbered lines, sixteen assignments); operation.md changed (GW10, CCGW5); round GX running (12 designers).
+- 2026-12-29T11:20Z Report 200: round GX (GX1–GX12, CCGX1–CCGX6, joint form) done; fifth joint form in inner-life.md (three numbered lines and a where line, six rules, fourteen assignments); operation.md: eleven changes of words; round GY running (12 designers).
+- 2026-12-29T11:28Z Operator decision (evening): no rules for situations; his no is not a bar. Recorded in problem-core-operation.md and closed-questions.md. Round GY in its first shape stopped; four rounds launched side by side: GY (present form without its rules), GZ, HA, HB (fresh starts), 12 designers each.
+- 2026-12-29T12:08Z Report 201: rounds GY, GZ, HA, HB (48 designs, 24 critiques, four pages) done; the joint form with rules (inner-life.md) is history. Follow-up rounds running, 12 designers each: HC (GZ page), HD (HA page), HE (GY page), HF (HB page). Helpers and running notes: scratchpad coord/ (next.py, gm_todo.txt).

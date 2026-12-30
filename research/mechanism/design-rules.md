@@ -183,3 +183,102 @@ Rules above that speak of places, amounts, tables, gates or rates apply where yo
 - **Is the ceiling an average or a limit?** (CCGO2)
 - **Is the thing tested the thing lived with?** (GO9, CCGO2)
 - **In which clock is a time told: together, waking, or by the calendar?** (CCGO1)
+- **Can training ever vouch for this, or only refute it?** (CCGP2)
+- **When two numbers are read from the same study, was the third held fixed?** (CCGP6)
+- **What does the strongest single evening leave?** (GP12)
+- **How many minutes of a common thing does one minute of a rare one weigh?** (CCGP4)
+- **Did the ruler stay the same between two visits?** (CCGP4)
+- **What kind of man never stills it, or is always met more coolly?** (CCGP1, CCGP5)
+- **A refusal counts for all agents of a round,** and is written in the brief of the next.
+- **Does the finding say which hours count, how strongly and how fast?** If not, those are choices and must be called that (CCGQ1).
+- **"Further apart closed more" proves nothing** if the start is used twice (GQ8).
+- **What does an ordinary man leave behind?** Nothing, or it is a drift (CCGQ1).
+- **Say "we found none" and never "there is none"** (CCGQ1, CCGQ5).
+- **When several things were raised together, no one of them is the cause** (CCGQ6).
+- **A new limit goes into the short list only if an old one gives way** (GQ4).
+
+**Added on 2026-12-29 after the change of centre**
+- **"The recordings cannot teach it" and "it does not help the forecast" are no reasons** against anything her inner life needs.
+- **A need is given as it runs in people:** what raises it, how it builds, what meets it, how it is sated, how it comes back, what its lack does, what it does to other needs. A blank is written as a blank.
+- **Not settled is said as not settled,** and the choice made in its place is called a choice.
+- *Older rules that rest on the old Principle 6* ("nothing sought", "the pull is exactly gone", "she does not press him") no longer hold.
+- **A change with someone over time counts only beside the same people with somebody new** (CCGR3).
+- **Two rulers are never divided by one another** (CCGR2).
+- **Does the mean over the pieces hide one odd piece?** (CCGR1 on Cheong 2023)
+- **Would it still be true under another name?** (CCGR5)
+
+**Added after round GS (2026-12-29)**
+- A need is told by what meets it, not by whether it comes back. For each need say: what raises it (time without it, what she does, a disturbance, a chance), what in particular meets it, what only quiets it for a while, how it comes back, and what its lack does. A blank is written as a blank and puts nothing out. A mood has nothing in particular that meets it: it fades, or what feeds it ends. Time alone meets no need. Where a state passes with time, say what the time did (rest, healing, the danger being gone). If all you can name is a feeling (anger, boredom, disappointment), it is not the need: write down what is missing. *(CCGS1; it replaces "a mood dies away by itself, a need comes back by itself".)*
+- **Every design runs the five men** (critic-CCGS1.md, section 7; evidence/03, section 1), from little lack and after long neglect, and states the result.
+- **His distress is a lack of hers,** and it ends when he is better, whoever helped (CCGS1, CCGS4, CCGS6).
+- **Being able is met by reaching what she meant,** not by having any effect. **Care meets only a lack that is there** (CCGS5).
+- **What does the line pay her while she only waits?** (CCGS3)
+- **Does the printed middle lie in the middle of its printed range?** (CCGS3)
+- **An ordinary human already has needs.** What is learned from recordings holds them; add only what differs (CCGS6).
+- **A number from a large study is given with the group it came from** (CCGS5).
+
+**Added after round GT (2026-12-29)**
+- **Not every need fills by a clock.** Take how each runs from inner-life.md, section 3.
+- **Time alone never raises a lack without a ceiling** (CCGT3).
+- **The table of what feeds what is fixed before any sum is made with it** (CCGT4, CCGT6).
+- **The provoking test has a sixth point:** a kind bid is better for her than a hurt (CCGT3; the rule it needs is a choice).
+- **A place without a source stays still** (GT10).
+- **She feels mostly how a lack stands; she acts on where it is heading** (CCGT5).
+- **Seven designers who read the same draft do not confirm it by agreeing** (CCGT6).
+- **Every sum is written out with its formula and each value;** no functions on a calculator (CCGT3).
+
+**Added after round GU (2026-12-29)**
+- **Count by GU1's rule:** everything worked out or carried on counts, the table included. "Ten" is not said any more.
+- **In the provoking test no act succeeds for certain:** the chance that a hurt is made good and that a kind bid is answered both come from her pieces. Give both cases (always made good; equally sure) (CCGU1, CCGU2).
+- **Run the sixth point at even and at low mood** (CCGU4).
+- **A sum over one evening is made again for a life** before a loop is called harmless (CCGU4).
+- **One steepness for each need in every sum** (CCGU1).
+- **What a thing does to a lack is given; what a thing is may be learned; a learned sign empties no lack** (GU2, CCGU1).
+- **If a form without the new part gives the same number, the finding is no test of it** (CCGU2).
+- **A change that lowers her wish for someone needs evidence in people;** none was found (GU3, CCGU2).
+
+**Added after round GV (2026-12-29)**
+- **The test of the no:** after long neglect, in low mood, with every other harm forgiven, going against another's no must not bring more than leaving them be. Say every case in which it does (coordinator's demand; the operator's word replaces it).
+- **Nothing they do or leave undone is "ignoring" unless she had turned to them** (GV3, CCGV5).
+- **Give the sixth point with an unheard bid at one minute and at two hours** (CCGV5, CCGV6).
+- **Whatever is written into the memory of feeling moves mood and feeling in opposite directions.** What lowers both must come as a moment (CCGV6).
+- **A harm stands whether she thinks of it or not; it is felt only while on her mind** (CCGV4).
+- **An imagined piece fills nothing and teaches nothing about them** (GV1, CCGV3).
+- **A proof of return says only: back to the mood that lacks and pieces hold** (GV6).
+- **A condition of a critic is either in the form or named as dropped, with the reason** (GV12).
+- **A departure from people on purpose is said as such.**
+
+**Added after round GW (2026-12-29)**
+- **A proof about a no is tried on:** a second time, a third person, doubt, a yes out of fear or after asking often, a no to one part (GW1).
+- **A constant taken from a worth cannot change what neglect does** (CCGW6). Give both what a deed is worth and how much more often it comes.
+- **A table of what people do is data only if living can overrule it;** otherwise it is a script (CCGW2).
+- **What is not read moves nothing** (GW10, CCGW5).
+- **What comes later in a story does not count for what was done earlier in it** (GW8, CCGW3).
+- **A finding seen before the rule was written is no test of it.** Name findings before the sum (GW7, CCGW5).
+- **Whatever would decide an operator's question in passing is taken out** (voice, unseen face, wording A or B).
+- **Sixteen assignments are the ceiling; every new rule replaces an old one** (coordinator, from the operator's "at most three equations").
+- **Ask of every part: take it out, what does she do differently?** If nothing, it offends Principle 5.
+
+**Added after round GX (2026-12-29)**
+- **Two assignments counts are compared only on the same ruler;** say which (CCGX2).
+- **A chance per choice is always also said for an evening, a week and a year** (GX12, CCGX2).
+- **Two repairs that are each right can undo each other:** whoever joins them redoes the sum the first repair was made for (CCGX6: share and loss).
+- **Agreement between two designers who start from the same base is no proof** (coordinator).
+- **What eases a harm on somebody's bad day makes hurting them cheap on that day** (CCGX4).
+- **A term that says how long never says where to;** say of each part which of the two it does (GX4).
+- **What she cannot read may not harm her, and may not hide her own harm either** (GX2, CCGX4).
+- **Price or bar, A, B or C′ are the operator's.** Every part must work under each (coordinator).
+- **Fourteen assignments on the ruler of inner-life.md, section 1, is the ceiling.**
+
+**New regime since 2026-12-29, evening (operator).** What stands above about counting assignments, price or bar, and choices A, B and C′ is history.
+- **No rule in words, no named situation, no chosen number.** Three equations and a table of signs. Given are only the needs as published and what is there at first touch.
+- **Every number says where it comes from:** trained, lived or inborn. Blanks are counted too, those in the table of the needs included; an operation hidden in a letter counts.
+- **His no is not a bar.** That she sometimes does not listen is reported, not scored; the same holds for sulking or hurting that pays once it has worked.
+
+**Six faults to be met or named (rounds GY to HB, 2026-12-29)**
+- **Doing alone must not strengthen:** put ten refusals in a row through the lines (GY3, GY5, GY8, GY11, HA1, HB6).
+- **Duration is not weight:** one row per split second lets dull hours drown what mattered (HB4, HB8, HB12).
+- **A teacher needs a sign,** or harm is engraved like kindness (GZ4, GZ5, GZ10).
+- **The imagined must not count as lived** (HA3, HA4, HA12, HB1).
+- **Late effects must reach the deed.**
+- **Say how much of a difference is lived** and how much hangs on a size nobody has (GY6: .14 of .49).
