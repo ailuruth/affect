@@ -1,10 +1,17 @@
 # Tick log
 
-## STOPPED (2026-12-29T17:25Z = 2026-12-30, 02:25 KST), by the operator: Pro plan, save usage
+## NOW: one small piece a day at 14:00 KST, one commit a day on main (operator, 2027-01-01)
 
-*Nothing runs, nothing is scheduled. Start nothing until the operator restarts the search. The 14:00 KST daily round is switched off. (The operator also wrote: one commit per day.)*
+| Day (KST) | Piece |
+|---|---|
+| 2027-01-01 | **done:** critique of the page of round HF (`candidates/op-round-HF/critic-of-the-page.md`) |
+| 2027-01-02 | critique of the page of round HD |
+| 2027-01-03 | critique of the page of round HE |
+| after that | one design on what these critiques leave open; the briefs of HG to HJ are the list of questions |
 
-- **Done and pushed:** rounds HC, HD, HE, HF: 48 designs, 24 critiques, and a page each (`candidates/op-round-XX/XX-the-page.md`). These four pages are the newest state; no critic has checked them. Report 202 on these rounds is **not written**; report.md ends with Report 201.
+## State of 2026-12-30 (the stop itself is lifted since 2027-01-01)
+
+- **Done and pushed:** rounds HC, HD, HE, HF: 48 designs, 24 critiques, and a page each (`candidates/op-round-XX/XX-the-page.md`). Critiques of the pages themselves: HF done (2027-01-01); HD and HE follow; HC none planned. Report 202 on these rounds is **not written**; report.md ends with Report 201.
 - **Where each form stands:**
   - HF, *a life read twice* (what would it feed, what would it leave open): joy comes out for the first time, refusals count against asking. What fails to come leaves no trace. 4 chosen numbers, about 120 without a source.
   - HD, *what came next*: three designs join in three lines. Whatever comes to her is done, so no worry or remorse; no mood of days. 6 chosen numbers, dozens of further settings open.
@@ -919,3 +926,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-29T11:20Z Report 200: round GX (GX1–GX12, CCGX1–CCGX6, joint form) done; fifth joint form in inner-life.md (three numbered lines and a where line, six rules, fourteen assignments); operation.md: eleven changes of words; round GY running (12 designers).
 - 2026-12-29T11:28Z Operator decision (evening): no rules for situations; his no is not a bar. Recorded in problem-core-operation.md and closed-questions.md. Round GY in its first shape stopped; four rounds launched side by side: GY (present form without its rules), GZ, HA, HB (fresh starts), 12 designers each.
 - 2026-12-29T12:08Z Report 201: rounds GY, GZ, HA, HB (48 designs, 24 critiques, four pages) done; the joint form with rules (inner-life.md) is history. Follow-up rounds running, 12 designers each: HC (GZ page), HD (HA page), HE (GY page), HF (HB page). Helpers and running notes: scratchpad coord/ (next.py, gm_todo.txt).
+- 2027-01-01T09:24Z Restart by the operator at one piece and one commit a day, on main. Critique of the page of round HF: core with two repairs; Report 202.

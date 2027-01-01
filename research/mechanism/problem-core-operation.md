@@ -194,3 +194,9 @@ Received in chat on 2026-12-29, recorded 2026-12-29T11:26:41Z.
 - **Chosen numbers:** each number is learned in training, lived, or read from opened research on what is inborn. A number a designer picks is a fault to be named and removed.
 - **Switches.** Several open switches ask for a rule in a named situation (among them `protest.valued`, `omission.stings`, `disclose.valued`, `forgive.record`, `mourn.drains`, `hostile.binds`, `letgo.operator`). *My reading:* under point 1 no such rule is written, so a design has nothing to switch; what she does there comes out of the operation. If the operator reads it otherwise, their word replaces this. No design decides a switch by hand.
 - **Round GY** as first briefed (Report 200) was stopped after some minutes, before any file was written: most of its rows would have added rules.
+
+# Restart at a small pace (operator decision, 2027-01-01; binding)
+
+> Operator, 2027-01-01: restart. The full stop of 2026-12-30 was a mistake. What I want is what I wrote just before it: I am on Pro, so keep going with one commit per day. (1) Continue from main, not from claude/determined-planck-cjh02n; its work is already on main as one commit (3ca17eb). (2) Every day at 14:00 KST do one small piece of work yourself, without subagents: one design or one critique. Then make exactly one commit, directly on main. No commits in between. (3) Start today, right now, so that today has its commit. First pieces: critique the unreviewed pages of rounds HF, HD and HE, one per day. (4) Write the commit rule into research/mechanism/README.md. (5) All my design decisions stand.
+
+*Coordinator's note:* this ends the stop of 2026-12-30 and replaces the pace of 2026-12-29 (rounds with designers and critics, and one round a day with two designers and one critic). The briefs of rounds HG, HH, HI and HJ are kept as lists of questions; they do not run as rounds.

@@ -2,7 +2,7 @@
 
 Newest first.
 
-**Stopped by the operator (Pro plan), 2026-12-30 KST. Nothing runs.** Rounds HC to HF are done but not yet reported here; where it stands is at the top of log.md. "What runs now" below is out of date.
+**Since 2027-01-01: one small piece a day, one commit a day.** Newest: Report 202. The summary below is of 2026-12-29 and does not yet hold rounds HC to HF; where they stand is at the top of log.md. "What runs now" is out of date: no rounds run.
 
 ## Summary: where the search stands (updated 2026-12-29T12:08:09Z, after rounds GY, GZ, HA and HB; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
@@ -988,6 +988,26 @@ Each takes one of the four pages further, with 12 designers and 6 critics. The t
 - **HF, "a life read twice"** (from HB): how something comes to mean a slight or a loss, and where joy is if wanting is a difference.
 
 In every round one designer works only on the numbers without a source, one on how it is learned, and one starts again from nothing.
+
+## Report 202: the page of round HF under critique: "a life read twice" (2027-01-01)
+
+*Written 2027-01-01T09:24Z. The coordinator's own critique, without other agents; checked by nobody else.*
+
+**For you:** nothing to decide.
+
+**The form:** for every moment like this one her life is read twice: what would it feed in her now, and what would it leave open? The difference draws her and is what she feels.
+
+**Verdict:** it stays as a base, with two repairs. The page's sums hold.
+
+- **A hole:** refusals were measured against "a place where nothing happens", but moments in which nothing happened are not kept at all. So in some lives a thousand noes would have changed nothing in what she does.
+- **First repair:** she also keeps that nothing happened. This closes the hole. A crumb no longer counts as a feast, and somebody who only slightly resembles a cruel person no longer frightens her as much as that person would. It costs one number.
+- **Second repair:** what was fed is measured as the lack it took away. Then joy is something she *feels* and not only something that draws her, and one chosen number goes. The price: a very great want keeps asking for long, in the example 37 times for one yes.
+- **Still missing:** a mood of days. A heavy week changes nothing about things that have nothing to do with it. Trust is nearly full after ten good evenings, so nobody grows dear over a year. What fails to come leaves no trace.
+- **Comes out by itself:** somebody always there counts, though they never let her lack anything; she sits up with them when they are ill, if her care is clearly greater than her tiredness.
+
+**Numbers:** four chosen, about 120 without a source, as before. *All figures come from made-up examples and show a direction only.*
+
+**Next:** the page of round HD (2027-01-02), then HE.
 
 ## Report 201: four rounds side by side: her inner life without a page of rules (2026-12-29)
 

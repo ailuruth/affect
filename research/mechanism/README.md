@@ -1,5 +1,11 @@
 # The mechanism search (research/mechanism/)
 
+## Pace and commits (operator, 2027-01-01; binding, replaces every earlier pace)
+
+- **One small piece a day, at 14:00 KST:** one design or one critique, done by the coordinating session itself, without subagents.
+- **Then exactly one commit a day, directly on `main`.** No commits in between, no work on other branches. Whatever belongs to the day (the piece, the log, the report) goes into that one commit.
+- **Design only, as before:** no code, no simulations, no experiments on real data. All design decisions of the operator stand (problem-core-operation.md).
+
 Started 2026-11-29T16:43:54Z. A cloud session invents candidate core mechanisms; the session on the operator's Mac builds and tests them on real data. This folder is the only place the cloud session writes.
 
 - **notes/**: one note per primary source read, and **index.md** with one line each.
