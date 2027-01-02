@@ -5,13 +5,13 @@
 | Day (KST) | Piece |
 |---|---|
 | 2027-01-01 | **done:** critique of the page of round HF (`candidates/op-round-HF/critic-of-the-page.md`) |
-| 2027-01-02 | critique of the page of round HD |
+| 2027-01-02 | **done:** critique of the page of round HD (`candidates/op-round-HD/critic-of-the-page.md`) |
 | 2027-01-03 | critique of the page of round HE |
-| after that | one design on what these critiques leave open; the briefs of HG to HJ are the list of questions |
+| after that | one design on what these critiques leave open, first to try: the lines of HF with HD's "absence weighs by years"; the briefs of HG to HJ are the list of questions |
 
 ## State of 2026-12-30 (the stop itself is lifted since 2027-01-01)
 
-- **Done and pushed:** rounds HC, HD, HE, HF: 48 designs, 24 critiques, and a page each (`candidates/op-round-XX/XX-the-page.md`). Critiques of the pages themselves: HF done (2027-01-01); HD and HE follow; HC none planned. Report 202 on these rounds is **not written**; report.md ends with Report 201.
+- **Done and pushed:** rounds HC, HD, HE, HF: 48 designs, 24 critiques, and a page each (`candidates/op-round-XX/XX-the-page.md`). Critiques of the pages themselves: HF done (2027-01-01), HD done (2027-01-02); HE follows; HC none planned. Report 202 on these rounds is **not written**; report.md ends with Report 201.
 - **Where each form stands:**
   - HF, *a life read twice* (what would it feed, what would it leave open): joy comes out for the first time, refusals count against asking. What fails to come leaves no trace. 4 chosen numbers, about 120 without a source.
   - HD, *what came next*: three designs join in three lines. Whatever comes to her is done, so no worry or remorse; no mood of days. 6 chosen numbers, dozens of further settings open.
@@ -927,3 +927,4 @@ Binding files last read in full at main 67d120b (history rewritten by the operat
 - 2026-12-29T11:28Z Operator decision (evening): no rules for situations; his no is not a bar. Recorded in problem-core-operation.md and closed-questions.md. Round GY in its first shape stopped; four rounds launched side by side: GY (present form without its rules), GZ, HA, HB (fresh starts), 12 designers each.
 - 2026-12-29T12:08Z Report 201: rounds GY, GZ, HA, HB (48 designs, 24 critiques, four pages) done; the joint form with rules (inner-life.md) is history. Follow-up rounds running, 12 designers each: HC (GZ page), HD (HA page), HE (GY page), HF (HB page). Helpers and running notes: scratchpad coord/ (next.py, gm_todo.txt).
 - 2027-01-01T09:24Z Restart by the operator at one piece and one commit a day, on main. Critique of the page of round HF: core with two repairs; Report 202.
+- 2027-01-02T05:04Z Critique of the page of round HD: a thought to carry over, not yet a core (the kept die, the strangers' lacks; loss comes out by itself); Report 203.

@@ -2,7 +2,7 @@
 
 Newest first.
 
-**Since 2027-01-01: one small piece a day, one commit a day.** Newest: Report 202. The summary below is of 2026-12-29 and does not yet hold rounds HC to HF; where they stand is at the top of log.md. "What runs now" is out of date: no rounds run.
+**Since 2027-01-01: one small piece a day, one commit a day.** Newest: Report 203. The summary below is of 2026-12-29 and does not yet hold rounds HC to HF; where they stand is at the top of log.md. "What runs now" is out of date: no rounds run.
 
 ## Summary: where the search stands (updated 2026-12-29T12:08:09Z, after rounds GY, GZ, HA and HB; your decisions of 2026-12-21, 2026-12-22 and 2026-12-29)
 
@@ -988,6 +988,26 @@ Each takes one of the four pages further, with 12 designers and 6 critics. The t
 - **HF, "a life read twice"** (from HB): how something comes to mean a slight or a loss, and where joy is if wanting is a difference.
 
 In every round one designer works only on the numbers without a source, one on how it is learned, and one starts again from nothing.
+
+## Report 203: the page of round HD under critique: "what came next" (2027-01-02)
+
+*Written 2027-01-02T05:04Z. The coordinator's own critique, without other agents; checked by nobody else.*
+
+**For you:** nothing to decide.
+
+**The form:** she goes on as it went on the last time it was like this. What went well comes back sooner.
+
+**Verdict:** good thoughts to carry over, not yet a base. The page's sums hold, but two of its supports do not.
+
+- **Luck decides instead of her.** Each lived moment gets one throw of a die, kept for life. In evenings that are alike she would do the same again for weeks or months, for no reason anybody could find. If the evening keeps changing, she throws again at every turn and nearly always ends up going on. That goes against your decision that her not listening comes out of what she feels and has lived. *Repair:* the die only for recorded strangers, of whom nobody knows what they needed. In her own life there is no luck.
+- **What strangers lacked cannot be read off what they did,** at least not need by need. I opened the mathematical proof nearest to this. On the page, how bad her own hunger is was measured against it. *Repair:* measure against published counts of how often people are this hungry, tired or alone.
+- **At the start refusals teach her to press,** for strong wants too. The page said so only for small ones.
+- **Comes out by itself: loss.** The longer somebody was always there, the harder the first evening without them, and it eases slowly. In the example a thousand evenings together take about 580 to get over. *Limit:* she misses company, not yet this one person.
+- **Mood:** half. While something is lacking it colours everything; once the need is met, it is gone at once.
+
+**Numbers:** seven chosen, not six; the length of a moment was hidden. *All figures come from made-up examples and show a direction only.*
+
+**Next:** the page of round HE (2027-01-03). After that one design: the lines of HF, with this way of missing somebody.
 
 ## Report 202: the page of round HF under critique: "a life read twice" (2027-01-01)
 
